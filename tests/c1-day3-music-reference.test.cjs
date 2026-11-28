@@ -10,6 +10,6 @@ test('C1 Day 3 resolves the supplied recording with German and English reference
  assert.equal(musicTrackFromKey(key).id,song.id);assert.equal(musicKeyFromAutoId(song.id),key);
  let status,body;const res={setHeader(){},status(n){status=n;return this},json(v){body=v;return this}};
  await createLyricsHandler({env:{},fetchImpl:async()=>{throw Error('offline')}})({method:'GET',query:{track:song.id}},res);
- assert.equal(status,200);assert.equal(body.referenceOnly,true);assert.deepEqual(body.cues,[]);
+ assert.equal(status,200);assert.equal(body.referenceOnly,true);assert.equal(body.timingStatus,'estimated');assert.equal(body.cues.length,18);
  assert.match(body.lyrics,/Ich schicke die Quelle mit/);assert.equal(body.englishTranslation.lines.length,18);
 });

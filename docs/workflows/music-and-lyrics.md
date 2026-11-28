@@ -314,3 +314,20 @@ The shared C1 Day 3 catalog and workbook use `music/c1/day-03/Die Quelle mit.mp3
 ## A1 Day 22 · Ich brauche einen Termin
 
 The shared catalog and workbook use `music/a1/day-22/Ich brauche einen Termin.mp3`. The previous `Arzttermin.mp3` is retired from public discovery and playback; its stored object remains. Supplied lyrics and matching English are untimed reference text pending recording verification.
+
+## Public library timing audit — 28 November 2026
+
+The production catalog, static class-song timings and dynamic discovery were
+checked against the current pinned catalog. Superseded recordings hidden by
+the player were excluded. Nine of the 81 songs in the resulting catalog needed
+timing. The missing cues were estimated offline from the exact public MP3s and
+are stored in `library-timing-estimates.json`. Reference lyrics and their
+English translations follow the recording when the supplied lines match the
+audio. Automatically transcribed words are shown as a draft when no reliable
+reference match is available. Estimates still need listening review.
+
+For A1 Day 22, the supplied `Ich brauche einen Termin.mp3` has the same SHA-256
+as the public MP3. All 24 supplied lyric lines have estimated cue intervals,
+including the repeated chorus. The German subtitle file starts at the
+recording's original playback time and can be used in a video with the same
+audio start.

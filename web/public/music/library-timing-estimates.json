@@ -1,0 +1,2557 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "objectKey": "music/a1/day-12/Samstag um zehn.mp3",
+      "recordingSha256": "66d7df1265dcbd884237f588c705e6e03667f6d5387abfc084f99b8cb89310ad",
+      "duration": 77.2,
+      "trackId": "r2-a1-day-12-b64_U2Ftc3RhZyB1bSB6ZWhuLm1wMw",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Anna", "start": 1.8, "end": 2.76 },
+        { "text": "ruft", "start": 2.76, "end": 3.08 },
+        { "text": "mich", "start": 3.08, "end": 3.24 },
+        { "text": "heute", "start": 3.24, "end": 3.8 },
+        { "text": "an,", "start": 3.8, "end": 4.36 },
+        { "text": "wann", "start": 4.7, "end": 5.78 },
+        { "text": "kommst", "start": 5.78, "end": 6.1 },
+        { "text": "du", "start": 6.1, "end": 6.26 },
+        { "text": "sag", "start": 6.26, "end": 6.66 },
+        { "text": "mir", "start": 6.66, "end": 7.0 },
+        { "text": "wann", "start": 7.0, "end": 7.6 },
+        { "text": "Am", "start": 7.6, "end": 8.72 },
+        { "text": "Samstag", "start": 8.72, "end": 9.28 },
+        { "text": "hab", "start": 9.28, "end": 9.78 },
+        { "text": "ich", "start": 9.78, "end": 10.16 },
+        { "text": "Zeit,", "start": 10.16, "end": 10.94 },
+        { "text": "um", "start": 11.34, "end": 11.8 },
+        { "text": "10", "start": 11.8, "end": 12.14 },
+        { "text": "Uhr", "start": 12.14, "end": 12.56 },
+        { "text": "bin", "start": 12.56, "end": 12.88 },
+        { "text": "ich", "start": 12.88, "end": 13.04 },
+        { "text": "bereit", "start": 13.04, "end": 13.6 },
+        { "text": "Oh", "start": 15.9, "end": 16.38 },
+        { "text": "oh,", "start": 16.38, "end": 16.84 },
+        { "text": "Samstag", "start": 17.08, "end": 17.7 },
+        { "text": "um", "start": 17.7, "end": 18.0 },
+        { "text": "10,", "start": 18.0, "end": 18.56 },
+        { "text": "wir", "start": 19.38, "end": 20.42 },
+        { "text": "werden", "start": 20.42, "end": 20.82 },
+        { "text": "uns", "start": 20.82, "end": 21.22 },
+        { "text": "sehen", "start": 21.22, "end": 21.98 },
+        { "text": "Oh", "start": 21.98, "end": 22.74 },
+        { "text": "oh,", "start": 22.74, "end": 23.3 },
+        { "text": "der", "start": 23.46, "end": 23.62 },
+        { "text": "fünfte", "start": 23.62, "end": 24.1 },
+        { "text": "Mai,", "start": 24.1, "end": 24.98 },
+        { "text": "ich", "start": 25.66, "end": 26.72 },
+        { "text": "bin", "start": 26.72, "end": 26.92 },
+        { "text": "dabei", "start": 26.92, "end": 27.52 },
+        { "text": "Am", "start": 27.52, "end": 28.7 },
+        { "text": "Samstag", "start": 28.7, "end": 29.04 },
+        { "text": "fahre", "start": 29.04, "end": 29.38 },
+        { "text": "ich", "start": 29.38, "end": 29.5 },
+        { "text": "mit", "start": 29.5, "end": 29.68 },
+        { "text": "dem", "start": 29.68, "end": 29.9 },
+        { "text": "Bus,", "start": 29.9, "end": 30.36 },
+        { "text": "Anna", "start": 30.38, "end": 32.12 },
+        { "text": "wartet", "start": 32.12, "end": 32.54 },
+        { "text": "schon", "start": 32.54, "end": 32.78 },
+        { "text": "auf", "start": 32.78, "end": 33.04 },
+        { "text": "mich", "start": 33.04, "end": 33.3 },
+        { "text": "Wir", "start": 34.2, "end": 34.96 },
+        { "text": "trinken", "start": 34.96, "end": 35.26 },
+        { "text": "Kaffee", "start": 35.26, "end": 35.8 },
+        { "text": "um", "start": 35.8, "end": 35.98 },
+        { "text": "halb", "start": 35.98, "end": 36.2 },
+        { "text": "elf,", "start": 36.2, "end": 36.58 },
+        { "text": "um", "start": 37.8, "end": 38.06 },
+        { "text": "zwölf", "start": 38.06, "end": 38.38 },
+        { "text": "Uhr", "start": 38.38, "end": 38.48 },
+        { "text": "fahre", "start": 38.48, "end": 38.86 },
+        { "text": "ich", "start": 38.86, "end": 39.1 },
+        { "text": "nach", "start": 39.1, "end": 39.28 },
+        { "text": "Haus", "start": 39.28, "end": 39.68 },
+        { "text": "Oh", "start": 40.72, "end": 41.48 },
+        { "text": "oh,", "start": 41.48, "end": 41.94 },
+        { "text": "Samstag", "start": 42.16, "end": 42.76 },
+        { "text": "um", "start": 42.76, "end": 43.04 },
+        { "text": "zehn,", "start": 43.04, "end": 43.7 },
+        { "text": "wir", "start": 44.82, "end": 45.54 },
+        { "text": "werden", "start": 45.54, "end": 45.9 },
+        { "text": "uns", "start": 45.9, "end": 46.34 },
+        { "text": "sehen", "start": 46.34, "end": 47.12 },
+        { "text": "Oh", "start": 47.12, "end": 47.8 },
+        { "text": "oh,", "start": 47.8, "end": 48.28 },
+        { "text": "der", "start": 48.56, "end": 48.7 },
+        { "text": "fünfte", "start": 48.7, "end": 49.16 },
+        { "text": "Mai,", "start": 49.16, "end": 49.98 },
+        { "text": "ich", "start": 51.04, "end": 51.78 },
+        { "text": "bin", "start": 51.78, "end": 51.98 },
+        { "text": "dabei", "start": 51.98, "end": 52.56 },
+        { "text": "Oh", "start": 52.56, "end": 54.0 },
+        { "text": "oh,", "start": 54.0, "end": 54.78 },
+        { "text": "wie", "start": 55.26, "end": 55.56 },
+        { "text": "schön", "start": 55.56, "end": 56.04 },
+        { "text": "der", "start": 56.04, "end": 56.34 },
+        { "text": "Tag", "start": 56.34, "end": 56.94 },
+        { "text": "Bis", "start": 59.97, "end": 60.58 },
+        { "text": "nächsten", "start": 60.58, "end": 61.8 },
+        { "text": "Samstag", "start": 61.8, "end": 62.42 }
+      ],
+      "lyrics": "Anna ruft mich heute an,\nwann kommst du sag mir wann\nAm Samstag hab ich Zeit,\num 10 Uhr bin ich bereit\nOh oh, Samstag um 10,\nwir werden uns sehen\nOh oh, der fünfte Mai,\nich bin dabei\nAm Samstag fahre ich mit dem Bus,\nAnna wartet schon auf mich\nWir trinken Kaffee um halb elf,\num zwölf Uhr fahre ich nach Haus\nOh oh, Samstag um zehn,\nwir werden uns sehen\nOh oh, der fünfte Mai,\nich bin dabei\nOh oh, wie schön der Tag\nBis nächsten Samstag",
+      "cues": [
+        {
+          "text": "Anna ruft mich heute an,",
+          "start": 1.8,
+          "end": 4.36
+        },
+        {
+          "text": "wann kommst du sag mir wann",
+          "start": 4.7,
+          "end": 7.6
+        },
+        {
+          "text": "Am Samstag hab ich Zeit,",
+          "start": 7.6,
+          "end": 10.94
+        },
+        {
+          "text": "um 10 Uhr bin ich bereit",
+          "start": 11.34,
+          "end": 13.6
+        },
+        {
+          "text": "Oh oh, Samstag um 10,",
+          "start": 15.9,
+          "end": 18.56
+        },
+        {
+          "text": "wir werden uns sehen",
+          "start": 19.38,
+          "end": 21.98
+        },
+        {
+          "text": "Oh oh, der fünfte Mai,",
+          "start": 21.98,
+          "end": 24.98
+        },
+        {
+          "text": "ich bin dabei",
+          "start": 25.66,
+          "end": 27.52
+        },
+        {
+          "text": "Am Samstag fahre ich mit dem Bus,",
+          "start": 27.52,
+          "end": 30.36
+        },
+        {
+          "text": "Anna wartet schon auf mich",
+          "start": 30.38,
+          "end": 33.3
+        },
+        {
+          "text": "Wir trinken Kaffee um halb elf,",
+          "start": 34.2,
+          "end": 36.58
+        },
+        {
+          "text": "um zwölf Uhr fahre ich nach Haus",
+          "start": 37.8,
+          "end": 39.68
+        },
+        {
+          "text": "Oh oh, Samstag um zehn,",
+          "start": 40.72,
+          "end": 43.7
+        },
+        {
+          "text": "wir werden uns sehen",
+          "start": 44.82,
+          "end": 47.12
+        },
+        {
+          "text": "Oh oh, der fünfte Mai,",
+          "start": 47.12,
+          "end": 49.98
+        },
+        {
+          "text": "ich bin dabei",
+          "start": 51.04,
+          "end": 52.56
+        },
+        {
+          "text": "Oh oh, wie schön der Tag",
+          "start": 52.56,
+          "end": 56.94
+        },
+        {
+          "text": "Bis nächsten Samstag",
+          "start": 59.97,
+          "end": 62.42
+        }
+      ],
+      "transcriptionStatus": "automatic"
+    },
+    {
+      "objectKey": "music/a1/day-17/Auf Wiedersehen, Berlin.mp3",
+      "recordingSha256": "c3ad2ddc300ff9ec744fec09629980f7db7fb4def496762259996163ed7adf8f",
+      "duration": 172.36,
+      "trackId": "r2-a1-day-17-b64_QXVmIFdpZWRlcnNlaGVuLCBCZXJsaW4ubXAz",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Ich", "start": 11.58, "end": 12.88 },
+        { "text": "bin", "start": 12.88, "end": 13.04 },
+        { "text": "nach", "start": 13.04, "end": 13.32 },
+        { "text": "Berlin", "start": 13.32, "end": 13.78 },
+        { "text": "gefahren.", "start": 13.78, "end": 14.64 },
+        { "text": "Ich", "start": 16.48, "end": 17.78 },
+        { "text": "habe", "start": 17.78, "end": 17.96 },
+        { "text": "eine", "start": 17.96, "end": 18.3 },
+        { "text": "Fahrkarte", "start": 18.3, "end": 19.1 },
+        { "text": "gekauft.", "start": 19.1, "end": 19.8 },
+        { "text": "Ich", "start": 22.48, "end": 23.2 },
+        { "text": "bin", "start": 23.2, "end": 23.38 },
+        { "text": "durch", "start": 23.38, "end": 23.62 },
+        { "text": "die", "start": 23.62, "end": 23.92 },
+        { "text": "Stadt", "start": 23.92, "end": 24.32 },
+        { "text": "gegangen", "start": 24.32, "end": 24.88 },
+        { "text": "Ich", "start": 24.88, "end": 28.12 },
+        { "text": "habe", "start": 28.12, "end": 28.32 },
+        { "text": "viele", "start": 28.32, "end": 28.66 },
+        { "text": "Fotos", "start": 28.66, "end": 29.34 },
+        { "text": "gemacht", "start": 29.34, "end": 30.02 },
+        { "text": "Gehen", "start": 30.94, "end": 31.66 },
+        { "text": "Sie", "start": 31.66, "end": 31.82 },
+        { "text": "gerade", "start": 31.82, "end": 32.12 },
+        { "text": "aus,", "start": 32.12, "end": 32.88 },
+        { "text": "biegen", "start": 34.08, "end": 34.22 },
+        { "text": "Sie", "start": 34.22, "end": 34.52 },
+        { "text": "links", "start": 34.52, "end": 34.88 },
+        { "text": "ab", "start": 34.88, "end": 35.38 },
+        { "text": "Gehen", "start": 35.38, "end": 36.86 },
+        { "text": "Sie", "start": 36.86, "end": 37.04 },
+        { "text": "bis", "start": 37.04, "end": 37.24 },
+        { "text": "zur", "start": 37.24, "end": 37.58 },
+        { "text": "Ampel,", "start": 37.58, "end": 38.08 },
+        { "text": "dann", "start": 38.44, "end": 38.76 },
+        { "text": "biegen", "start": 38.76, "end": 39.4 },
+        { "text": "Sie", "start": 39.4, "end": 39.7 },
+        { "text": "rechts", "start": 39.7, "end": 40.08 },
+        { "text": "ab", "start": 40.08, "end": 40.46 },
+        { "text": "Ich", "start": 53.48, "end": 54.44 },
+        { "text": "bin", "start": 54.44, "end": 54.66 },
+        { "text": "in", "start": 54.66, "end": 54.86 },
+        { "text": "den", "start": 54.86, "end": 55.14 },
+        { "text": "Park", "start": 55.14, "end": 55.62 },
+        { "text": "gegangen", "start": 55.62, "end": 56.28 },
+        { "text": "Ich", "start": 56.28, "end": 59.38 },
+        { "text": "habe", "start": 59.38, "end": 59.58 },
+        { "text": "viele", "start": 59.58, "end": 59.92 },
+        { "text": "Schilder", "start": 59.92, "end": 60.6 },
+        { "text": "gesehen", "start": 60.6, "end": 61.34 },
+        { "text": "Rauchen", "start": 64.0, "end": 64.88 },
+        { "text": "ist", "start": 64.88, "end": 65.26 },
+        { "text": "hier", "start": 65.26, "end": 65.66 },
+        { "text": "verboten,", "start": 65.66, "end": 66.7 },
+        { "text": "Radfahren", "start": 66.88, "end": 67.68 },
+        { "text": "ist", "start": 67.68, "end": 68.1 },
+        { "text": "hier", "start": 68.1, "end": 68.38 },
+        { "text": "erlaubt", "start": 68.38, "end": 69.16 },
+        { "text": "Parken", "start": 69.16, "end": 70.18 },
+        { "text": "ist", "start": 70.18, "end": 70.44 },
+        { "text": "hier", "start": 70.44, "end": 70.84 },
+        { "text": "verboten,", "start": 70.84, "end": 71.96 },
+        { "text": "Fotografieren", "start": 72.28, "end": 73.38 },
+        { "text": "ist", "start": 73.38, "end": 73.74 },
+        { "text": "erlaubt", "start": 73.74, "end": 74.62 },
+        { "text": "Bei", "start": 74.62, "end": 75.04 },
+        { "text": "Rot", "start": 75.04, "end": 75.4 },
+        { "text": "bleiben", "start": 75.4, "end": 76.12 },
+        { "text": "sie", "start": 76.12, "end": 76.4 },
+        { "text": "still,", "start": 76.4, "end": 77.04 },
+        { "text": "Bei", "start": 77.52, "end": 80.12 },
+        { "text": "Grün", "start": 80.12, "end": 80.7 },
+        { "text": "dürfen", "start": 80.7, "end": 81.32 },
+        { "text": "sie", "start": 81.32, "end": 81.68 },
+        { "text": "gehen", "start": 81.68, "end": 82.32 },
+        { "text": "Gehen", "start": 82.32, "end": 83.82 },
+        { "text": "sie", "start": 83.82, "end": 83.98 },
+        { "text": "gerade", "start": 83.98, "end": 84.34 },
+        { "text": "aus,", "start": 84.34, "end": 85.0 },
+        { "text": "Gehen", "start": 86.24, "end": 86.44 },
+        { "text": "sie", "start": 86.44, "end": 86.7 },
+        { "text": "links", "start": 86.7, "end": 87.04 },
+        { "text": "ab", "start": 87.04, "end": 87.48 },
+        { "text": "Gehen", "start": 88.34, "end": 89.08 },
+        { "text": "Sie", "start": 89.08, "end": 89.24 },
+        { "text": "bis", "start": 89.24, "end": 89.42 },
+        { "text": "zur", "start": 89.42, "end": 89.76 },
+        { "text": "Ampel,", "start": 89.76, "end": 90.26 },
+        { "text": "dann", "start": 90.66, "end": 90.92 },
+        { "text": "biegen", "start": 90.92, "end": 91.66 },
+        { "text": "Sie", "start": 91.66, "end": 91.9 },
+        { "text": "rechts", "start": 91.9, "end": 92.34 },
+        { "text": "ab.", "start": 92.34, "end": 92.64 },
+        { "text": "Ich", "start": 115.66, "end": 116.9 },
+        { "text": "bin", "start": 116.9, "end": 117.08 },
+        { "text": "ins", "start": 117.08, "end": 117.36 },
+        { "text": "Museum", "start": 117.36, "end": 117.98 },
+        { "text": "gegangen", "start": 117.98, "end": 118.68 },
+        { "text": "Ich", "start": 120.98, "end": 122.38 },
+        { "text": "habe", "start": 122.38, "end": 122.58 },
+        { "text": "schöne", "start": 122.58, "end": 122.92 },
+        { "text": "Bilder", "start": 122.92, "end": 123.44 },
+        { "text": "gesehen,", "start": 123.44, "end": 124.4 },
+        { "text": "ich", "start": 124.86, "end": 127.84 },
+        { "text": "habe", "start": 127.84, "end": 128.08 },
+        { "text": "im", "start": 128.08, "end": 128.44 },
+        { "text": "Hotel", "start": 128.44, "end": 128.82 },
+        { "text": "geschlafen,", "start": 128.82, "end": 130.1 },
+        { "text": "Berlin", "start": 131.24, "end": 132.76 },
+        { "text": "war", "start": 132.76, "end": 134.58 },
+        { "text": "wunderschön.", "start": 134.58, "end": 135.84 },
+        { "text": "Mmh,", "start": 137.46, "end": 138.86 },
+        { "text": "Berlin,", "start": 139.02, "end": 139.54 },
+        { "text": "Berlin", "start": 139.76, "end": 140.58 },
+        { "text": "Ich", "start": 140.58, "end": 143.74 },
+        { "text": "möchte", "start": 143.74, "end": 144.0 },
+        { "text": "dich", "start": 144.0, "end": 144.52 },
+        { "text": "wiedersehen", "start": 144.52, "end": 145.92 },
+        { "text": "Ich", "start": 147.88, "end": 149.28 },
+        { "text": "bin", "start": 149.28, "end": 149.52 },
+        { "text": "nach", "start": 149.52, "end": 149.8 },
+        { "text": "Hause", "start": 149.8, "end": 150.36 },
+        { "text": "gefahren", "start": 150.36, "end": 151.44 },
+        { "text": "Auf", "start": 151.44, "end": 153.66 },
+        { "text": "Wiedersehen", "start": 153.66, "end": 154.72 },
+        { "text": "Berlin", "start": 154.72, "end": 156.28 },
+        { "text": "Copyright", "start": 167.52, "end": 168.92 }
+      ],
+      "lyrics": "[Verse 1]\nIch bin nach Berlin gefahren,\nIch habe eine Fahrkarte gekauft.\nIch bin durch die Stadt gegangen,\nIch habe viele Fotos gemacht.\n\n[Chorus]\nGehen Sie geradeaus,\nBiegen Sie links ab.\nGehen Sie bis zur Ampel,\nDann biegen Sie rechts ab.\n\n[Verse 2]\nIch bin in den Park gegangen,\nIch habe viele Schilder gesehen.\nRauchen ist hier verboten,\nRadfahren ist hier erlaubt.\nParken ist hier verboten,\nFotografieren ist erlaubt.\nBei Rot bleiben Sie stehen,\nBei Grün dürfen Sie gehen.\n\n[Chorus]\nGehen Sie geradeaus,\nBiegen Sie links ab.\nGehen Sie bis zur Ampel,\nDann biegen Sie rechts ab.\n\n[Verse 3]\nIch bin ins Museum gegangen,\nIch habe schöne Bilder gesehen.\nIch habe im Hotel geschlafen,\nBerlin war wunderschön.\n\n[Outro]\nHmm, Berlin, Berlin,\nIch möchte dich wiedersehen.\nIch bin nach Hause gefahren,\nAuf Wiedersehen, Berlin.",
+      "assignmentKey": "A1-11",
+      "draftTitle": "Ich bin nach Berlin gefahren",
+      "cues": [
+        {
+          "start": 11.46,
+          "end": 14.8,
+          "text": "Ich bin nach Berlin gefahren,"
+        },
+        {
+          "start": 16.36,
+          "end": 19.96,
+          "text": "Ich habe eine Fahrkarte gekauft."
+        },
+        {
+          "start": 22.36,
+          "end": 24.76,
+          "text": "Ich bin durch die Stadt gegangen,"
+        },
+        {
+          "start": 24.76,
+          "end": 30.18,
+          "text": "Ich habe viele Fotos gemacht."
+        },
+        {
+          "start": 30.82,
+          "end": 31.98,
+          "text": "Gehen Sie geradeaus,"
+        },
+        {
+          "start": 33.96,
+          "end": 35.26,
+          "text": "Biegen Sie links ab."
+        },
+        {
+          "start": 35.26,
+          "end": 38.24,
+          "text": "Gehen Sie bis zur Ampel,"
+        },
+        {
+          "start": 38.32,
+          "end": 40.62,
+          "text": "Dann biegen Sie rechts ab."
+        },
+        {
+          "start": 53.36,
+          "end": 56.16,
+          "text": "Ich bin in den Park gegangen,"
+        },
+        {
+          "start": 56.16,
+          "end": 61.5,
+          "text": "Ich habe viele Schilder gesehen."
+        },
+        {
+          "start": 63.88,
+          "end": 66.76,
+          "text": "Rauchen ist hier verboten,"
+        },
+        {
+          "start": 66.76,
+          "end": 69.04,
+          "text": "Radfahren ist hier erlaubt."
+        },
+        {
+          "start": 69.04,
+          "end": 72.12,
+          "text": "Parken ist hier verboten,"
+        },
+        {
+          "start": 72.16,
+          "end": 74.5,
+          "text": "Fotografieren ist erlaubt."
+        },
+        {
+          "start": 74.5,
+          "end": 76.56,
+          "text": "Bei Rot bleiben Sie stehen,"
+        },
+        {
+          "start": 77.4,
+          "end": 82.2,
+          "text": "Bei Grün dürfen Sie gehen."
+        },
+        {
+          "start": 82.2,
+          "end": 84.14,
+          "text": "Gehen Sie geradeaus,"
+        },
+        {
+          "start": 86.32,
+          "end": 87.64,
+          "text": "Biegen Sie links ab."
+        },
+        {
+          "start": 88.22,
+          "end": 90.42,
+          "text": "Gehen Sie bis zur Ampel,"
+        },
+        {
+          "start": 90.54,
+          "end": 92.8,
+          "text": "Dann biegen Sie rechts ab."
+        },
+        {
+          "start": 115.54,
+          "end": 118.84,
+          "text": "Ich bin ins Museum gegangen,"
+        },
+        {
+          "start": 120.86,
+          "end": 124.56,
+          "text": "Ich habe schöne Bilder gesehen."
+        },
+        {
+          "start": 124.74,
+          "end": 130.26,
+          "text": "Ich habe im Hotel geschlafen,"
+        },
+        {
+          "start": 131.12,
+          "end": 136.0,
+          "text": "Berlin war wunderschön."
+        },
+        {
+          "start": 138.9,
+          "end": 140.46,
+          "text": "Hmm, Berlin, Berlin,"
+        },
+        {
+          "start": 140.46,
+          "end": 146.08,
+          "text": "Ich möchte dich wiedersehen."
+        },
+        {
+          "start": 147.76,
+          "end": 151.32,
+          "text": "Ich bin nach Hause gefahren,"
+        },
+        {
+          "start": 151.32,
+          "end": 156.44,
+          "text": "Auf Wiedersehen, Berlin."
+        }
+      ],
+      "matchCoverage": 0.96,
+      "weakestLineCoverage": 0.667,
+      "totalLines": 28
+    },
+    {
+      "objectKey": "music/a1/day-21/Bina, tut mir leid.mp3",
+      "recordingSha256": "e9cad386354a36b692998ac5c0c252b310641ef1743972dcc5fcc38e037c57ce",
+      "duration": 132.0,
+      "trackId": "r2-a1-day-21-b64_QmluYSwgdHV0IG1pciBsZWlkLm1wMw",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Heute", "start": 10.92, "end": 11.76 },
+        { "text": "treffe", "start": 11.76, "end": 12.18 },
+        { "text": "ich", "start": 12.18, "end": 12.58 },
+        { "text": "Bina,", "start": 12.58, "end": 13.0 },
+        { "text": "doch", "start": 13.1, "end": 13.22 },
+        { "text": "der", "start": 13.22, "end": 13.44 },
+        { "text": "Himmel", "start": 13.44, "end": 13.86 },
+        { "text": "ist", "start": 13.86, "end": 14.14 },
+        { "text": "grau", "start": 14.14, "end": 14.68 },
+        { "text": "Jedes", "start": 14.68, "end": 15.84 },
+        { "text": "regnet,", "start": 15.84, "end": 16.38 },
+        { "text": "ich", "start": 16.48, "end": 16.6 },
+        { "text": "bleibe", "start": 16.6, "end": 16.92 },
+        { "text": "heutzu", "start": 16.92, "end": 17.42 },
+        { "text": "haus", "start": 17.42, "end": 17.84 },
+        { "text": "So,", "start": 17.84, "end": 18.1 },
+        { "text": "Bina", "start": 18.26, "end": 18.54 },
+        { "text": "tut", "start": 18.54, "end": 18.74 },
+        { "text": "mir", "start": 18.74, "end": 18.94 },
+        { "text": "leid", "start": 18.94, "end": 19.54 },
+        { "text": "Keine", "start": 19.54, "end": 22.04 },
+        { "text": "Zeit", "start": 22.04, "end": 22.44 },
+        { "text": "Das", "start": 23.82, "end": 24.5 },
+        { "text": "Wetter", "start": 24.5, "end": 24.76 },
+        { "text": "ist", "start": 24.76, "end": 25.12 },
+        { "text": "nicht", "start": 25.12, "end": 25.3 },
+        { "text": "gut", "start": 25.3, "end": 25.96 },
+        { "text": "Alles", "start": 25.96, "end": 28.32 },
+        { "text": "gut", "start": 28.32, "end": 28.76 },
+        { "text": "Ich", "start": 30.58, "end": 31.26 },
+        { "text": "rufe", "start": 31.26, "end": 31.52 },
+        { "text": "Bina", "start": 31.52, "end": 31.96 },
+        { "text": "an", "start": 31.96, "end": 32.24 },
+        { "text": "und", "start": 32.24, "end": 32.38 },
+        { "text": "sage", "start": 32.38, "end": 32.6 },
+        { "text": "heute", "start": 32.6, "end": 33.04 },
+        { "text": "nicht", "start": 33.04, "end": 33.56 },
+        { "text": "Freitag,", "start": 34.62, "end": 35.3 },
+        { "text": "vielleicht", "start": 35.3, "end": 35.62 },
+        { "text": "bei", "start": 35.62, "end": 35.92 },
+        { "text": "Sonnenlicht", "start": 35.92, "end": 36.7 },
+        { "text": "So,", "start": 36.7, "end": 37.04 },
+        { "text": "Bina", "start": 37.16, "end": 37.48 },
+        { "text": "tut", "start": 37.48, "end": 37.68 },
+        { "text": "mir", "start": 37.68, "end": 37.88 },
+        { "text": "leid", "start": 37.88, "end": 38.56 },
+        { "text": "Keine", "start": 38.56, "end": 40.96 },
+        { "text": "Zeit", "start": 40.96, "end": 41.74 },
+        { "text": "Das", "start": 42.82, "end": 43.46 },
+        { "text": "Wetter", "start": 43.46, "end": 43.72 },
+        { "text": "ist", "start": 43.72, "end": 44.04 },
+        { "text": "nicht", "start": 44.04, "end": 44.22 },
+        { "text": "gut,", "start": 44.22, "end": 44.62 },
+        { "text": "mmh,", "start": 44.66, "end": 45.64 },
+        { "text": "mmh,", "start": 45.64, "end": 46.28 },
+        { "text": "mmh,", "start": 46.28, "end": 46.78 },
+        { "text": "mmh,", "start": 46.78, "end": 46.98 },
+        { "text": "alles", "start": 46.98, "end": 47.24 },
+        { "text": "gut", "start": 47.24, "end": 47.84 },
+        { "text": "Ey,", "start": 48.52, "end": 49.16 },
+        { "text": "der", "start": 49.42, "end": 49.74 },
+        { "text": "Regenfeld,", "start": 49.74, "end": 50.86 },
+        { "text": "mmh,", "start": 51.04, "end": 56.18 },
+        { "text": "mmh,", "start": 56.18, "end": 56.3 },
+        { "text": "bis", "start": 56.38, "end": 56.44 },
+        { "text": "Freitag", "start": 56.44, "end": 56.84 },
+        { "text": "dann", "start": 56.84, "end": 57.32 },
+        { "text": "Heute", "start": 58.86, "end": 59.5 },
+        { "text": "treffe", "start": 59.5, "end": 59.88 },
+        { "text": "ich", "start": 59.88, "end": 60.04 },
+        { "text": "Bina,", "start": 60.04, "end": 60.4 },
+        { "text": "doch", "start": 60.5, "end": 60.56 },
+        { "text": "der", "start": 60.56, "end": 60.82 },
+        { "text": "Himmel", "start": 60.82, "end": 61.22 },
+        { "text": "ist", "start": 61.22, "end": 61.56 },
+        { "text": "grau", "start": 61.56, "end": 62.06 },
+        { "text": "Mmh,", "start": 62.06, "end": 63.02 },
+        { "text": "es", "start": 63.02, "end": 63.2 },
+        { "text": "regnet,", "start": 63.2, "end": 63.72 },
+        { "text": "ich", "start": 63.86, "end": 63.98 },
+        { "text": "bleibe", "start": 63.98, "end": 64.28 },
+        { "text": "heute", "start": 64.28, "end": 64.58 },
+        { "text": "zu", "start": 64.58, "end": 64.8 },
+        { "text": "Hause", "start": 64.8, "end": 65.12 },
+        { "text": "So", "start": 65.12, "end": 65.46 },
+        { "text": "Bina", "start": 65.46, "end": 65.9 },
+        { "text": "tut", "start": 65.9, "end": 66.1 },
+        { "text": "mir", "start": 66.1, "end": 66.3 },
+        { "text": "leid,", "start": 66.3, "end": 66.78 },
+        { "text": "mmh,", "start": 67.0, "end": 68.38 },
+        { "text": "mmh,", "start": 68.38, "end": 69.06 },
+        { "text": "keine", "start": 69.06, "end": 69.38 },
+        { "text": "Zeit", "start": 69.38, "end": 69.78 },
+        { "text": "Das", "start": 71.22, "end": 71.9 },
+        { "text": "Wetter", "start": 71.9, "end": 72.12 },
+        { "text": "ist", "start": 72.12, "end": 72.46 },
+        { "text": "nicht", "start": 72.46, "end": 72.64 },
+        { "text": "gut,", "start": 72.64, "end": 73.12 },
+        { "text": "alles", "start": 73.14, "end": 75.66 },
+        { "text": "gut", "start": 75.66, "end": 76.22 },
+        { "text": "Ich", "start": 76.22, "end": 78.6 },
+        { "text": "rufe", "start": 78.6, "end": 78.88 },
+        { "text": "Bina", "start": 78.88, "end": 79.28 },
+        { "text": "an", "start": 79.28, "end": 79.6 },
+        { "text": "und", "start": 79.6, "end": 79.76 },
+        { "text": "sage", "start": 79.76, "end": 79.96 },
+        { "text": "heute", "start": 79.96, "end": 80.4 },
+        { "text": "nicht", "start": 80.4, "end": 80.94 },
+        { "text": "Der", "start": 81.38, "end": 81.72 },
+        { "text": "Regen", "start": 81.72, "end": 82.1 },
+        { "text": "fällt", "start": 82.1, "end": 82.26 },
+        { "text": "so", "start": 82.26, "end": 82.46 },
+        { "text": "stark,", "start": 82.46, "end": 82.86 },
+        { "text": "kein", "start": 83.06, "end": 83.24 },
+        { "text": "Sonnenlicht", "start": 83.24, "end": 84.02 },
+        { "text": "Bina", "start": 84.02, "end": 84.44 },
+        { "text": "sagt,", "start": 84.44, "end": 84.78 },
+        { "text": "ist", "start": 84.94, "end": 85.08 },
+        { "text": "okay", "start": 85.08, "end": 85.64 },
+        { "text": "Wir", "start": 85.64, "end": 86.08 },
+        { "text": "treffen", "start": 86.08, "end": 86.36 },
+        { "text": "uns", "start": 86.36, "end": 86.68 },
+        { "text": "am", "start": 86.68, "end": 86.86 },
+        { "text": "Freitag,", "start": 86.86, "end": 87.7 },
+        { "text": "ich", "start": 87.74, "end": 88.4 },
+        { "text": "freu", "start": 88.4, "end": 88.74 },
+        { "text": "mich,", "start": 88.74, "end": 89.1 },
+        { "text": "hoffentlich", "start": 89.1, "end": 89.76 },
+        { "text": "ist", "start": 89.76, "end": 90.24 },
+        { "text": "das", "start": 90.24, "end": 90.42 },
+        { "text": "Wetter", "start": 90.42, "end": 90.68 },
+        { "text": "gut", "start": 90.68, "end": 91.18 },
+        { "text": "Oh,", "start": 91.18, "end": 91.54 },
+        { "text": "Bina", "start": 91.66, "end": 91.96 },
+        { "text": "tut", "start": 91.96, "end": 92.18 },
+        { "text": "mir", "start": 92.18, "end": 92.38 },
+        { "text": "leid", "start": 92.38, "end": 93.02 },
+        { "text": "Keine", "start": 93.02, "end": 95.48 },
+        { "text": "Zeit", "start": 95.48, "end": 95.9 },
+        { "text": "Das", "start": 97.52, "end": 97.94 },
+        { "text": "Wetter", "start": 97.94, "end": 98.18 },
+        { "text": "ist", "start": 98.18, "end": 98.52 },
+        { "text": "nicht", "start": 98.52, "end": 98.72 },
+        { "text": "gut", "start": 98.72, "end": 99.18 },
+        { "text": "Alles", "start": 99.18, "end": 101.76 },
+        { "text": "gut", "start": 101.76, "end": 102.2 },
+        { "text": "Oh,", "start": 103.1, "end": 103.58 },
+        { "text": "Bina", "start": 104.24, "end": 104.56 },
+        { "text": "tut", "start": 104.56, "end": 104.8 },
+        { "text": "mir", "start": 104.8, "end": 105.02 },
+        { "text": "leid", "start": 105.02, "end": 105.74 },
+        { "text": "Keine", "start": 105.74, "end": 108.12 },
+        { "text": "Zeit", "start": 108.12, "end": 108.72 },
+        { "text": "Am", "start": 109.74, "end": 110.16 },
+        { "text": "Freitag", "start": 110.16, "end": 110.58 },
+        { "text": "sehen", "start": 110.58, "end": 110.9 },
+        { "text": "wir", "start": 110.9, "end": 111.2 },
+        { "text": "uns", "start": 111.2, "end": 111.86 },
+        { "text": "Das", "start": 111.86, "end": 114.26 },
+        { "text": "wird", "start": 114.26, "end": 114.48 },
+        { "text": "gut", "start": 114.48, "end": 115.38 },
+        { "text": "Hey,", "start": 115.38, "end": 116.28 },
+        { "text": "der", "start": 116.74, "end": 116.92 },
+        { "text": "Regenfreund", "start": 116.92, "end": 118.38 },
+        { "text": "Mhh,", "start": 119.62, "end": 120.16 },
+        { "text": "bis", "start": 120.26, "end": 120.42 },
+        { "text": "Freitag", "start": 120.42, "end": 120.82 },
+        { "text": "dann", "start": 120.82, "end": 121.16 }
+      ],
+      "lyrics": "Heute treffe ich Bina,\ndoch der Himmel ist grau\nJedes regnet, ich bleibe heutzu haus\nSo, Bina tut mir leid\nKeine Zeit\nDas Wetter ist nicht gut\nAlles gut\nIch rufe Bina an und sage heute nicht\nFreitag, vielleicht bei Sonnenlicht\nSo, Bina tut mir leid\nKeine Zeit\nDas Wetter ist nicht gut, mmh, mmh, mmh, mmh,\nalles gut\nEy, der Regenfeld, mmh, mmh,\nbis Freitag dann\nHeute treffe ich Bina,\ndoch der Himmel ist grau\nMmh, es regnet, ich bleibe heute zu Hause\nSo Bina tut mir leid, mmh, mmh,\nkeine Zeit\nDas Wetter ist nicht gut,\nalles gut\nIch rufe Bina an und sage heute nicht\nDer Regen fällt so stark, kein Sonnenlicht\nBina sagt, ist okay\nWir treffen uns am Freitag,\nich freu mich, hoffentlich ist das Wetter gut\nOh, Bina tut mir leid\nKeine Zeit\nDas Wetter ist nicht gut\nAlles gut\nOh, Bina tut mir leid\nKeine Zeit\nAm Freitag sehen wir uns\nDas wird gut\nHey, der Regenfreund\nMhh, bis Freitag dann",
+      "cues": [
+        {
+          "text": "Heute treffe ich Bina,",
+          "start": 10.92,
+          "end": 13.0
+        },
+        {
+          "text": "doch der Himmel ist grau",
+          "start": 13.1,
+          "end": 14.68
+        },
+        {
+          "text": "Jedes regnet, ich bleibe heutzu haus",
+          "start": 14.68,
+          "end": 17.84
+        },
+        {
+          "text": "So, Bina tut mir leid",
+          "start": 17.84,
+          "end": 19.54
+        },
+        {
+          "text": "Keine Zeit",
+          "start": 19.54,
+          "end": 22.44
+        },
+        {
+          "text": "Das Wetter ist nicht gut",
+          "start": 23.82,
+          "end": 25.96
+        },
+        {
+          "text": "Alles gut",
+          "start": 25.96,
+          "end": 28.76
+        },
+        {
+          "text": "Ich rufe Bina an und sage heute nicht",
+          "start": 30.58,
+          "end": 33.56
+        },
+        {
+          "text": "Freitag, vielleicht bei Sonnenlicht",
+          "start": 34.62,
+          "end": 36.7
+        },
+        {
+          "text": "So, Bina tut mir leid",
+          "start": 36.7,
+          "end": 38.56
+        },
+        {
+          "text": "Keine Zeit",
+          "start": 38.56,
+          "end": 41.74
+        },
+        {
+          "text": "Das Wetter ist nicht gut, mmh, mmh, mmh, mmh,",
+          "start": 42.82,
+          "end": 46.98
+        },
+        {
+          "text": "alles gut",
+          "start": 46.98,
+          "end": 47.84
+        },
+        {
+          "text": "Ey, der Regenfeld, mmh, mmh,",
+          "start": 48.52,
+          "end": 56.3
+        },
+        {
+          "text": "bis Freitag dann",
+          "start": 56.38,
+          "end": 57.32
+        },
+        {
+          "text": "Heute treffe ich Bina,",
+          "start": 58.86,
+          "end": 60.4
+        },
+        {
+          "text": "doch der Himmel ist grau",
+          "start": 60.5,
+          "end": 62.06
+        },
+        {
+          "text": "Mmh, es regnet, ich bleibe heute zu Hause",
+          "start": 62.06,
+          "end": 65.12
+        },
+        {
+          "text": "So Bina tut mir leid, mmh, mmh,",
+          "start": 65.12,
+          "end": 69.06
+        },
+        {
+          "text": "keine Zeit",
+          "start": 69.06,
+          "end": 69.78
+        },
+        {
+          "text": "Das Wetter ist nicht gut,",
+          "start": 71.22,
+          "end": 73.12
+        },
+        {
+          "text": "alles gut",
+          "start": 73.14,
+          "end": 76.22
+        },
+        {
+          "text": "Ich rufe Bina an und sage heute nicht",
+          "start": 76.22,
+          "end": 80.94
+        },
+        {
+          "text": "Der Regen fällt so stark, kein Sonnenlicht",
+          "start": 81.38,
+          "end": 84.02
+        },
+        {
+          "text": "Bina sagt, ist okay",
+          "start": 84.02,
+          "end": 85.64
+        },
+        {
+          "text": "Wir treffen uns am Freitag,",
+          "start": 85.64,
+          "end": 87.7
+        },
+        {
+          "text": "ich freu mich, hoffentlich ist das Wetter gut",
+          "start": 87.74,
+          "end": 91.18
+        },
+        {
+          "text": "Oh, Bina tut mir leid",
+          "start": 91.18,
+          "end": 93.02
+        },
+        {
+          "text": "Keine Zeit",
+          "start": 93.02,
+          "end": 95.9
+        },
+        {
+          "text": "Das Wetter ist nicht gut",
+          "start": 97.52,
+          "end": 99.18
+        },
+        {
+          "text": "Alles gut",
+          "start": 99.18,
+          "end": 102.2
+        },
+        {
+          "text": "Oh, Bina tut mir leid",
+          "start": 103.1,
+          "end": 105.74
+        },
+        {
+          "text": "Keine Zeit",
+          "start": 105.74,
+          "end": 108.72
+        },
+        {
+          "text": "Am Freitag sehen wir uns",
+          "start": 109.74,
+          "end": 111.86
+        },
+        {
+          "text": "Das wird gut",
+          "start": 111.86,
+          "end": 115.38
+        },
+        {
+          "text": "Hey, der Regenfreund",
+          "start": 115.38,
+          "end": 118.38
+        },
+        {
+          "text": "Mhh, bis Freitag dann",
+          "start": 119.62,
+          "end": 121.16
+        }
+      ],
+      "transcriptionStatus": "automatic"
+    },
+    {
+      "objectKey": "music/a1/day-22/Ich brauche einen Termin.mp3",
+      "recordingSha256": "2789dd99bc3c750515657931aa375840cc87024bf5bd6ed2f90336a7f0a5ca41",
+      "duration": 202.72,
+      "trackId": "r2-a1-day-22-b64_SWNoIGJyYXVjaGUgZWluZW4gVGVybWluLm1wMw",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps with targeted re-transcription of verse 2; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Ich", "start": 18.96, "end": 20.18 },
+        { "text": "bin", "start": 20.18, "end": 20.48 },
+        { "text": "heute", "start": 20.48, "end": 20.88 },
+        { "text": "krank", "start": 20.88, "end": 21.58 },
+        { "text": "Mein", "start": 21.58, "end": 25.16 },
+        { "text": "Kopf", "start": 25.16, "end": 25.68 },
+        { "text": "tut", "start": 25.68, "end": 26.04 },
+        { "text": "weh", "start": 26.04, "end": 27.04 },
+        { "text": "Ich", "start": 30.0, "end": 30.68 },
+        { "text": "habe", "start": 30.68, "end": 31.06 },
+        { "text": "auch", "start": 31.06, "end": 31.46 },
+        { "text": "Fieber", "start": 31.46, "end": 32.62 },
+        { "text": "und", "start": 32.62, "end": 35.42 },
+        { "text": "mein", "start": 35.42, "end": 35.94 },
+        { "text": "Hals", "start": 35.94, "end": 36.32 },
+        { "text": "tut", "start": 36.32, "end": 36.68 },
+        { "text": "weh", "start": 36.68, "end": 39.76 },
+        { "text": "Mir", "start": 40.63, "end": 41.16 },
+        { "text": "geht", "start": 41.16, "end": 41.58 },
+        { "text": "es", "start": 41.58, "end": 41.92 },
+        { "text": "nicht", "start": 41.92, "end": 42.18 },
+        { "text": "gut,", "start": 42.18, "end": 43.76 },
+        { "text": "ich", "start": 43.76, "end": 46.56 },
+        { "text": "brauche", "start": 46.56, "end": 47.08 },
+        { "text": "etwas", "start": 47.08, "end": 47.62 },
+        { "text": "Ruhe", "start": 47.62, "end": 49.66 },
+        { "text": "Ich", "start": 51.12, "end": 52.52 },
+        { "text": "muss", "start": 52.52, "end": 52.84 },
+        { "text": "zum", "start": 52.84, "end": 53.24 },
+        { "text": "Arzt,", "start": 53.24, "end": 55.28 },
+        { "text": "ich", "start": 55.4, "end": 55.52 },
+        { "text": "brauche", "start": 55.52, "end": 56.24 },
+        { "text": "einen", "start": 56.24, "end": 57.72 },
+        { "text": "Termin", "start": 57.72, "end": 58.96 },
+        { "text": "Ich", "start": 82.58, "end": 83.98 },
+        { "text": "rufe", "start": 83.98, "end": 84.36 },
+        { "text": "beim", "start": 84.36, "end": 84.8 },
+        { "text": "Arzt", "start": 84.8, "end": 85.52 },
+        { "text": "an.", "start": 85.52, "end": 85.8 },
+        { "text": "Haben", "start": 87.84, "end": 88.9 },
+        { "text": "Sie", "start": 88.9, "end": 89.16 },
+        { "text": "einen", "start": 89.16, "end": 89.74 },
+        { "text": "Termin?", "start": 89.74, "end": 90.66 },
+        { "text": "Vielleicht", "start": 94.14, "end": 94.72 },
+        { "text": "heute", "start": 94.72, "end": 95.34 },
+        { "text": "Nachmittag", "start": 95.34, "end": 97.08 },
+        { "text": "Um", "start": 97.08, "end": 99.44 },
+        { "text": "halb", "start": 99.44, "end": 99.8 },
+        { "text": "vier", "start": 99.8, "end": 100.08 },
+        { "text": "kann", "start": 100.08, "end": 100.48 },
+        { "text": "ich", "start": 100.48, "end": 100.8 },
+        { "text": "kommen", "start": 100.8, "end": 101.28 },
+        { "text": "Ich", "start": 104.0, "end": 105.18 },
+        { "text": "nehme", "start": 105.18, "end": 105.7 },
+        { "text": "den", "start": 105.7, "end": 106.2 },
+        { "text": "Bus,", "start": 106.2, "end": 106.66 },
+        { "text": "die", "start": 107.98, "end": 110.58 },
+        { "text": "Praxis", "start": 110.58, "end": 111.08 },
+        { "text": "ist", "start": 111.08, "end": 111.46 },
+        { "text": "nicht", "start": 111.46, "end": 111.78 },
+        { "text": "weit,", "start": 111.78, "end": 112.44 },
+        { "text": "der", "start": 113.58, "end": 115.94 },
+        { "text": "Arzt", "start": 115.94, "end": 116.32 },
+        { "text": "untersucht", "start": 116.32, "end": 117.44 },
+        { "text": "mich", "start": 117.44, "end": 118.1 },
+        { "text": "und", "start": 118.1, "end": 121.28 },
+        { "text": "nimmt", "start": 121.28, "end": 121.52 },
+        { "text": "sich", "start": 121.52, "end": 121.84 },
+        { "text": "etwas", "start": 121.84, "end": 122.3 },
+        { "text": "Zeit.", "start": 122.3, "end": 122.9 },
+        { "text": "mehr", "start": 125.12, "end": 126.46 },
+        { "text": "geht", "start": 126.46, "end": 126.88 },
+        { "text": "es", "start": 126.88, "end": 127.22 },
+        { "text": "nicht", "start": 127.22, "end": 127.48 },
+        { "text": "gut,", "start": 127.48, "end": 129.32 },
+        { "text": "ich", "start": 129.32, "end": 131.9 },
+        { "text": "brauche", "start": 131.9, "end": 132.44 },
+        { "text": "etwas", "start": 132.44, "end": 132.92 },
+        { "text": "Ruhe", "start": 132.92, "end": 134.98 },
+        { "text": "ich", "start": 137.19, "end": 137.86 },
+        { "text": "muss", "start": 137.86, "end": 138.12 },
+        { "text": "zum", "start": 138.12, "end": 138.52 },
+        { "text": "Arzt,", "start": 138.52, "end": 140.62 },
+        { "text": "ich", "start": 140.74, "end": 140.86 },
+        { "text": "brauche", "start": 140.86, "end": 141.66 },
+        { "text": "einen", "start": 141.66, "end": 143.02 },
+        { "text": "Termin", "start": 143.02, "end": 145.12 },
+        { "text": "Ich", "start": 146.72, "end": 147.84 },
+        { "text": "trinke", "start": 147.84, "end": 148.38 },
+        { "text": "viel", "start": 148.38, "end": 148.84 },
+        { "text": "Tee,", "start": 148.84, "end": 151.1 },
+        { "text": "ich", "start": 151.3, "end": 153.16 },
+        { "text": "bleibe", "start": 153.16, "end": 153.74 },
+        { "text": "im", "start": 153.74, "end": 154.28 },
+        { "text": "Bett", "start": 154.28, "end": 154.66 },
+        { "text": "Morgen", "start": 157.58, "end": 158.7 },
+        { "text": "geht", "start": 158.7, "end": 159.22 },
+        { "text": "es", "start": 159.22, "end": 159.54 },
+        { "text": "mir,", "start": 159.54, "end": 159.94 },
+        { "text": "hoffentlich", "start": 161.06, "end": 164.66 },
+        { "text": "besser", "start": 164.66, "end": 165.32 }
+      ],
+      "lyrics": "[Verse 1]\nIch bin heute krank,\nmein Kopf tut weh.\nIch habe auch Fieber,\nund mein Hals tut weh.\n\n[Chorus]\nMir geht es nicht gut,\nich brauche etwas Ruhe.\nIch muss zum Arzt,\nich brauche einen Termin.\n\n[Instrumental – Soft Guitar]\n\n[Verse 2]\nIch rufe beim Arzt an.\nHaben Sie einen Termin?\nVielleicht heute Nachmittag?\nUm halb vier kann ich kommen.\n\nIch nehme den Bus,\ndie Praxis ist nicht weit.\nDer Arzt untersucht mich,\nund nimmt sich etwas Zeit.\n\n[Chorus]\nMir geht es nicht gut,\nich brauche etwas Ruhe.\nIch muss zum Arzt,\nich brauche einen Termin.\n\n[Outro]\nIch trinke viel Tee,\nich bleibe im Bett.\nMorgen geht es mir\nhoffentlich besser.\n\n[Instrumental Fade Out]",
+      "cues": [
+        {
+          "start": 18.84,
+          "end": 21.46,
+          "text": "Ich bin heute krank,"
+        },
+        {
+          "start": 21.46,
+          "end": 27.2,
+          "text": "mein Kopf tut weh."
+        },
+        {
+          "start": 29.88,
+          "end": 32.5,
+          "text": "Ich habe auch Fieber,"
+        },
+        {
+          "start": 32.5,
+          "end": 39.92,
+          "text": "und mein Hals tut weh."
+        },
+        {
+          "start": 40.51,
+          "end": 43.64,
+          "text": "Mir geht es nicht gut,"
+        },
+        {
+          "start": 43.64,
+          "end": 49.82,
+          "text": "ich brauche etwas Ruhe."
+        },
+        {
+          "start": 51.0,
+          "end": 55.28,
+          "text": "Ich muss zum Arzt,"
+        },
+        {
+          "start": 55.28,
+          "end": 59.12,
+          "text": "ich brauche einen Termin."
+        },
+        {
+          "start": 82.46,
+          "end": 85.96,
+          "text": "Ich rufe beim Arzt an."
+        },
+        {
+          "start": 87.72,
+          "end": 90.82,
+          "text": "Haben Sie einen Termin?"
+        },
+        {
+          "start": 94.02,
+          "end": 96.96,
+          "text": "Vielleicht heute Nachmittag?"
+        },
+        {
+          "start": 96.96,
+          "end": 101.44,
+          "text": "Um halb vier kann ich kommen."
+        },
+        {
+          "start": 103.88,
+          "end": 106.82,
+          "text": "Ich nehme den Bus,"
+        },
+        {
+          "start": 107.86,
+          "end": 112.6,
+          "text": "die Praxis ist nicht weit."
+        },
+        {
+          "start": 113.46,
+          "end": 117.98,
+          "text": "Der Arzt untersucht mich,"
+        },
+        {
+          "start": 117.98,
+          "end": 123.06,
+          "text": "und nimmt sich etwas Zeit."
+        },
+        {
+          "start": 126.34,
+          "end": 129.2,
+          "text": "Mir geht es nicht gut,"
+        },
+        {
+          "start": 129.2,
+          "end": 135.14,
+          "text": "ich brauche etwas Ruhe."
+        },
+        {
+          "start": 137.07,
+          "end": 140.62,
+          "text": "Ich muss zum Arzt,"
+        },
+        {
+          "start": 140.62,
+          "end": 145.28,
+          "text": "ich brauche einen Termin."
+        },
+        {
+          "start": 146.6,
+          "end": 151.18,
+          "text": "Ich trinke viel Tee,"
+        },
+        {
+          "start": 151.18,
+          "end": 154.82,
+          "text": "ich bleibe im Bett."
+        },
+        {
+          "start": 157.46,
+          "end": 160.1,
+          "text": "Morgen geht es mir"
+        },
+        {
+          "start": 160.94,
+          "end": 165.48,
+          "text": "hoffentlich besser."
+        }
+      ],
+      "assignmentKey": "A1-14.1",
+      "draftTitle": "Ich brauche einen Termin",
+      "matchCoverage": 0.99,
+      "weakestLineCoverage": 0.8,
+      "totalLines": 24
+    },
+    {
+      "objectKey": "music/a2/day-11/Wieder zu spät.mp3",
+      "recordingSha256": "5cf8cd85c467c0d8d198bcad8536d9628ba1c2af5a95cb4bd150702067d9a361",
+      "duration": 104.8,
+      "trackId": "r2-a2-day-11-b64_V2llZGVyIHp1IHNww6R0Lm1wMw",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "7", "start": 13.04, "end": 13.72 },
+        { "text": "Uhr,", "start": 13.72, "end": 14.26 },
+        { "text": "ich", "start": 14.46, "end": 14.56 },
+        { "text": "muss", "start": 14.56, "end": 14.72 },
+        { "text": "los,", "start": 14.72, "end": 15.72 },
+        { "text": "am", "start": 15.72, "end": 17.58 },
+        { "text": "Bahnhof", "start": 17.58, "end": 18.12 },
+        { "text": "ist", "start": 18.12, "end": 18.3 },
+        { "text": "viel", "start": 18.3, "end": 18.54 },
+        { "text": "los,", "start": 18.54, "end": 19.12 },
+        { "text": "mein", "start": 19.46, "end": 21.26 },
+        { "text": "Zug", "start": 21.26, "end": 21.5 },
+        { "text": "kommt", "start": 21.5, "end": 21.78 },
+        { "text": "heute", "start": 21.78, "end": 22.04 },
+        { "text": "nicht,", "start": 22.04, "end": 22.8 },
+        { "text": "ich", "start": 24.76, "end": 25.06 },
+        { "text": "schaue", "start": 25.06, "end": 25.34 },
+        { "text": "auf", "start": 25.34, "end": 25.68 },
+        { "text": "die", "start": 25.68, "end": 25.92 },
+        { "text": "Uhr", "start": 25.92, "end": 26.74 },
+        { "text": "Wieder", "start": 28.22, "end": 29.02 },
+        { "text": "zu", "start": 29.02, "end": 29.28 },
+        { "text": "spät,", "start": 29.28, "end": 29.78 },
+        { "text": "mein", "start": 29.8, "end": 32.32 },
+        { "text": "Zug", "start": 32.32, "end": 32.58 },
+        { "text": "hat", "start": 32.58, "end": 32.82 },
+        { "text": "Verspätung", "start": 32.82, "end": 33.92 },
+        { "text": "Wieder", "start": 35.56, "end": 36.36 },
+        { "text": "zu", "start": 36.36, "end": 36.66 },
+        { "text": "spät,", "start": 36.66, "end": 38.14 },
+        { "text": "ich", "start": 39.16, "end": 39.26 },
+        { "text": "brauche", "start": 39.26, "end": 39.66 },
+        { "text": "eine", "start": 39.66, "end": 40.1 },
+        { "text": "Fappin", "start": 40.1, "end": 40.96 },
+        { "text": "Der", "start": 43.04, "end": 43.84 },
+        { "text": "Zug", "start": 43.84, "end": 44.08 },
+        { "text": "fällt", "start": 44.08, "end": 44.36 },
+        { "text": "aus,", "start": 44.36, "end": 44.86 },
+        { "text": "ich", "start": 45.66, "end": 45.76 },
+        { "text": "muss", "start": 45.76, "end": 45.92 },
+        { "text": "umsteigen", "start": 45.92, "end": 46.8 },
+        { "text": "Der", "start": 46.8, "end": 47.1 },
+        { "text": "Bahnsteig", "start": 47.1, "end": 47.82 },
+        { "text": "ist", "start": 47.82, "end": 48.06 },
+        { "text": "voll,", "start": 48.06, "end": 48.46 },
+        { "text": "ich", "start": 49.26, "end": 49.42 },
+        { "text": "muss", "start": 49.42, "end": 49.6 },
+        { "text": "hier", "start": 49.6, "end": 49.86 },
+        { "text": "bleiben", "start": 49.86, "end": 50.52 },
+        { "text": "Ich", "start": 50.52, "end": 50.86 },
+        { "text": "rufe", "start": 50.86, "end": 51.16 },
+        { "text": "meinen", "start": 51.16, "end": 51.64 },
+        { "text": "Chef", "start": 51.64, "end": 52.24 },
+        { "text": "an,", "start": 52.24, "end": 52.68 },
+        { "text": "ich", "start": 52.94, "end": 53.1 },
+        { "text": "komme", "start": 53.1, "end": 53.4 },
+        { "text": "später", "start": 53.4, "end": 54.06 },
+        { "text": "Kein", "start": 54.06, "end": 55.02 },
+        { "text": "guter", "start": 55.02, "end": 55.4 },
+        { "text": "Start,", "start": 55.4, "end": 55.68 },
+        { "text": "ein", "start": 56.36, "end": 56.88 },
+        { "text": "langer", "start": 56.88, "end": 57.28 },
+        { "text": "Tag", "start": 57.28, "end": 57.8 },
+        { "text": "wieder", "start": 57.8, "end": 58.52 },
+        { "text": "zu", "start": 58.52, "end": 58.8 },
+        { "text": "spiel", "start": 58.8, "end": 59.3 },
+        { "text": "Mein", "start": 61.06, "end": 61.86 },
+        { "text": "Zug", "start": 61.86, "end": 62.12 },
+        { "text": "hat", "start": 62.12, "end": 62.34 },
+        { "text": "verspeltung,", "start": 62.34, "end": 63.34 },
+        { "text": "wieder", "start": 63.34, "end": 65.92 },
+        { "text": "zu", "start": 65.92, "end": 66.2 },
+        { "text": "spiel", "start": 66.2, "end": 67.74 },
+        { "text": "Ich", "start": 67.74, "end": 68.8 },
+        { "text": "brauche", "start": 68.8, "end": 69.2 },
+        { "text": "eine", "start": 69.2, "end": 69.64 },
+        { "text": "Verbindung,", "start": 69.64, "end": 70.6 },
+        { "text": "denn", "start": 70.9, "end": 73.22 },
+        { "text": "ich", "start": 73.22, "end": 73.46 },
+        { "text": "bin", "start": 73.46, "end": 73.7 },
+        { "text": "nicht", "start": 73.7, "end": 73.9 },
+        { "text": "da", "start": 73.9, "end": 74.34 },
+        { "text": "Alles", "start": 74.34, "end": 75.2 },
+        { "text": "wieder", "start": 75.2, "end": 75.64 },
+        { "text": "buh,", "start": 75.64, "end": 76.54 },
+        { "text": "morgen", "start": 76.66, "end": 77.04 },
+        { "text": "fahre", "start": 77.04, "end": 77.44 },
+        { "text": "ich", "start": 77.44, "end": 77.6 },
+        { "text": "früher,", "start": 77.6, "end": 78.0 },
+        { "text": "wenn", "start": 78.0, "end": 78.32 },
+        { "text": "der", "start": 78.32, "end": 78.54 },
+        { "text": "Zug", "start": 78.54, "end": 78.92 },
+        { "text": "aufhört", "start": 78.92, "end": 80.36 },
+        { "text": "Feierabendab", "start": 81.78, "end": 82.9 },
+        { "text": "nach", "start": 82.9, "end": 83.12 },
+        { "text": "Haus,", "start": 83.12, "end": 83.9 },
+        { "text": "hoffentlich", "start": 84.6, "end": 86.02 },
+        { "text": "fällt", "start": 86.02, "end": 86.34 },
+        { "text": "kein", "start": 86.34, "end": 86.64 },
+        { "text": "Zug", "start": 86.64, "end": 86.94 },
+        { "text": "aus", "start": 86.94, "end": 87.5 }
+      ],
+      "lyrics": "[Verse 1]\nSieben Uhr, ich muss los,\nAm Bahnhof ist viel los.\nMein Zug kommt heute nicht,\nIch schaue auf die Uhr.\n\n[Chorus]\nWieder zu spät,\nMein Zug hat Verspätung.\nWieder zu spät,\nIch brauche eine Verbindung.\n\n[Verse 2]\nDer Zug fällt aus,\nIch muss umsteigen.\nDer Bahnsteig ist voll,\nIch muss hier bleiben.\nIch rufe meinen Chef an,\nIch komme später an.\nKein guter Start,\nEin langer Tag.\n\n[Chorus]\nWieder zu spät,\nMein Zug hat Verspätung.\nWieder zu spät,\nIch brauche eine Verbindung.\n\n[Verse 3]\nEndlich bin ich da,\nAlles wieder gut.\nMorgen fahre ich früher,\nWenn der Zug auch fährt.\n\n[Outro]\nFeierabend, ab nach Haus,\nHoffentlich fällt kein Zug aus.",
+      "assignmentKey": "A2-4.11",
+      "draftTitle": "Mein Zug kommt zu spät",
+      "cues": [
+        {
+          "start": 13.6,
+          "end": 15.6,
+          "text": "Sieben Uhr, ich muss los,"
+        },
+        {
+          "start": 15.6,
+          "end": 19.28,
+          "text": "Am Bahnhof ist viel los."
+        },
+        {
+          "start": 19.34,
+          "end": 22.96,
+          "text": "Mein Zug kommt heute nicht,"
+        },
+        {
+          "start": 24.64,
+          "end": 26.9,
+          "text": "Ich schaue auf die Uhr."
+        },
+        {
+          "start": 28.1,
+          "end": 29.68,
+          "text": "Wieder zu spät,"
+        },
+        {
+          "start": 29.68,
+          "end": 34.08,
+          "text": "Mein Zug hat Verspätung."
+        },
+        {
+          "start": 35.44,
+          "end": 38.3,
+          "text": "Wieder zu spät,"
+        },
+        {
+          "start": 39.04,
+          "end": 40.26,
+          "text": "Ich brauche eine Verbindung."
+        },
+        {
+          "start": 42.92,
+          "end": 45.02,
+          "text": "Der Zug fällt aus,"
+        },
+        {
+          "start": 45.54,
+          "end": 46.68,
+          "text": "Ich muss umsteigen."
+        },
+        {
+          "start": 46.68,
+          "end": 48.62,
+          "text": "Der Bahnsteig ist voll,"
+        },
+        {
+          "start": 49.14,
+          "end": 50.4,
+          "text": "Ich muss hier bleiben."
+        },
+        {
+          "start": 50.4,
+          "end": 52.82,
+          "text": "Ich rufe meinen Chef an,"
+        },
+        {
+          "start": 52.82,
+          "end": 53.94,
+          "text": "Ich komme später an."
+        },
+        {
+          "start": 53.94,
+          "end": 55.84,
+          "text": "Kein guter Start,"
+        },
+        {
+          "start": 56.24,
+          "end": 57.68,
+          "text": "Ein langer Tag."
+        },
+        {
+          "start": 57.68,
+          "end": 58.96,
+          "text": "Wieder zu spät,"
+        },
+        {
+          "start": 60.94,
+          "end": 62.5,
+          "text": "Mein Zug hat Verspätung."
+        },
+        {
+          "start": 63.22,
+          "end": 66.36,
+          "text": "Wieder zu spät,"
+        },
+        {
+          "start": 67.62,
+          "end": 70.76,
+          "text": "Ich brauche eine Verbindung."
+        },
+        {
+          "start": 73.34,
+          "end": 74.22,
+          "text": "Endlich bin ich da,"
+        },
+        {
+          "start": 74.22,
+          "end": 75.8,
+          "text": "Alles wieder gut."
+        },
+        {
+          "start": 76.54,
+          "end": 77.88,
+          "text": "Morgen fahre ich früher,"
+        },
+        {
+          "start": 77.88,
+          "end": 79.08,
+          "text": "Wenn der Zug auch fährt."
+        },
+        {
+          "start": 82.78,
+          "end": 84.06,
+          "text": "Feierabend, ab nach Haus,"
+        },
+        {
+          "start": 84.48,
+          "end": 87.66,
+          "text": "Hoffentlich fällt kein Zug aus."
+        }
+      ],
+      "matchCoverage": 0.874,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 26
+    },
+    {
+      "objectKey": "music/a2/day-15/Fußball mit Freunden.mp3",
+      "recordingSha256": "3c4f366d53482ec37ba4d63df7a4fa3a012a8c48c1c673c0b5143f4244c899c5",
+      "duration": 213.8,
+      "trackId": "r2-a2-day-15-b64_RnXDn2JhbGwgbWl0IEZyZXVuZGVuLm1wMw",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Am", "start": 21.12, "end": 21.84 },
+        { "text": "Samstag", "start": 21.84, "end": 22.28 },
+        { "text": "ging", "start": 22.28, "end": 22.74 },
+        { "text": "ich", "start": 22.74, "end": 23.02 },
+        { "text": "in", "start": 23.02, "end": 23.34 },
+        { "text": "den", "start": 23.34, "end": 23.58 },
+        { "text": "Park", "start": 23.58, "end": 24.1 },
+        { "text": "Die", "start": 24.1, "end": 27.14 },
+        { "text": "Sonne", "start": 27.14, "end": 27.5 },
+        { "text": "schien,", "start": 27.5, "end": 28.08 },
+        { "text": "der", "start": 28.42, "end": 28.5 },
+        { "text": "Himmel", "start": 28.5, "end": 28.86 },
+        { "text": "war", "start": 28.86, "end": 29.06 },
+        { "text": "blau", "start": 29.06, "end": 29.64 },
+        { "text": "Meine", "start": 31.68, "end": 32.8 },
+        { "text": "Freunde", "start": 32.8, "end": 33.4 },
+        { "text": "waren", "start": 33.4, "end": 33.9 },
+        { "text": "schon", "start": 33.9, "end": 34.3 },
+        { "text": "da", "start": 34.3, "end": 34.92 },
+        { "text": "Das", "start": 34.92, "end": 37.72 },
+        { "text": "große", "start": 37.72, "end": 38.18 },
+        { "text": "Spiel", "start": 38.18, "end": 38.7 },
+        { "text": "fing", "start": 38.7, "end": 39.0 },
+        { "text": "bald", "start": 39.0, "end": 39.48 },
+        { "text": "an", "start": 39.48, "end": 39.94 },
+        { "text": "Fußball", "start": 42.16, "end": 42.72 },
+        { "text": "ist", "start": 42.72, "end": 43.28 },
+        { "text": "mein", "start": 43.28, "end": 43.68 },
+        { "text": "Lieblingssport", "start": 43.68, "end": 45.3 },
+        { "text": "Mit", "start": 45.3, "end": 47.02 },
+        { "text": "meinen", "start": 47.02, "end": 47.56 },
+        { "text": "Freunden", "start": 47.56, "end": 48.5 },
+        { "text": "an", "start": 48.5, "end": 49.06 },
+        { "text": "diesem", "start": 49.06, "end": 49.76 },
+        { "text": "Ort", "start": 49.76, "end": 50.84 },
+        { "text": "Ob", "start": 50.84, "end": 52.36 },
+        { "text": "wir", "start": 52.36, "end": 52.72 },
+        { "text": "gewinnen", "start": 52.72, "end": 53.44 },
+        { "text": "oder", "start": 53.44, "end": 55.2 },
+        { "text": "verlieren", "start": 55.2, "end": 56.6 },
+        { "text": "Ich", "start": 56.6, "end": 58.38 },
+        { "text": "will", "start": 58.38, "end": 58.86 },
+        { "text": "diese", "start": 58.86, "end": 59.56 },
+        { "text": "Freude", "start": 59.56, "end": 60.42 },
+        { "text": "spüren", "start": 60.42, "end": 61.6 },
+        { "text": "Chelsea", "start": 84.38, "end": 85.78 },
+        { "text": "gegen", "start": 85.78, "end": 86.96 },
+        { "text": "Manchester,", "start": 86.96, "end": 87.76 },
+        { "text": "das", "start": 89.04, "end": 90.3 },
+        { "text": "Spiel", "start": 90.3, "end": 90.92 },
+        { "text": "war", "start": 90.92, "end": 91.8 },
+        { "text": "wunderbar", "start": 91.8, "end": 93.06 },
+        { "text": "Das", "start": 95.08, "end": 96.48 },
+        { "text": "erste", "start": 96.48, "end": 96.82 },
+        { "text": "Tor", "start": 96.82, "end": 97.56 },
+        { "text": "für", "start": 97.56, "end": 98.2 },
+        { "text": "Chelsea,", "start": 98.2, "end": 98.94 },
+        { "text": "die", "start": 100.18, "end": 100.98 },
+        { "text": "Freude", "start": 100.98, "end": 101.92 },
+        { "text": "war", "start": 101.92, "end": 102.5 },
+        { "text": "schon", "start": 102.5, "end": 103.14 },
+        { "text": "da", "start": 103.14, "end": 104.06 },
+        { "text": "Dann", "start": 105.66, "end": 107.02 },
+        { "text": "stand", "start": 107.02, "end": 107.32 },
+        { "text": "es", "start": 107.32, "end": 107.76 },
+        { "text": "eins", "start": 107.76, "end": 108.52 },
+        { "text": "zu", "start": 108.52, "end": 109.08 },
+        { "text": "eins,", "start": 109.08, "end": 109.62 },
+        { "text": "es", "start": 110.02, "end": 112.38 },
+        { "text": "blieben", "start": 112.38, "end": 112.8 },
+        { "text": "auch", "start": 112.8, "end": 113.14 },
+        { "text": "etwas", "start": 113.14, "end": 113.76 },
+        { "text": "Zeit", "start": 113.76, "end": 114.82 },
+        { "text": "Chelsea", "start": 116.3, "end": 117.66 },
+        { "text": "schoss", "start": 117.66, "end": 118.66 },
+        { "text": "das", "start": 118.66, "end": 119.0 },
+        { "text": "zweite", "start": 119.0, "end": 119.44 },
+        { "text": "Tor,", "start": 119.44, "end": 120.02 },
+        { "text": "wir", "start": 121.48, "end": 122.36 },
+        { "text": "waren", "start": 122.36, "end": 123.54 },
+        { "text": "voller", "start": 123.54, "end": 124.28 },
+        { "text": "Freude", "start": 124.28, "end": 125.52 },
+        { "text": "Fußball", "start": 125.52, "end": 128.2 },
+        { "text": "ist", "start": 128.2, "end": 128.62 },
+        { "text": "mein", "start": 128.62, "end": 128.98 },
+        { "text": "Lieblingsport", "start": 128.98, "end": 130.58 },
+        { "text": "Mit", "start": 130.58, "end": 132.36 },
+        { "text": "meinen", "start": 132.36, "end": 132.9 },
+        { "text": "Freunden", "start": 132.9, "end": 133.76 },
+        { "text": "an", "start": 133.76, "end": 134.42 },
+        { "text": "diesem", "start": 134.42, "end": 135.06 },
+        { "text": "Ort", "start": 135.06, "end": 136.34 },
+        { "text": "Ob", "start": 136.34, "end": 137.7 },
+        { "text": "wir", "start": 137.7, "end": 138.06 },
+        { "text": "gewinnen", "start": 138.06, "end": 138.8 },
+        { "text": "oder", "start": 138.8, "end": 140.56 },
+        { "text": "verlieren", "start": 140.56, "end": 142.36 },
+        { "text": "Ich", "start": 142.36, "end": 143.74 },
+        { "text": "will", "start": 143.74, "end": 144.2 },
+        { "text": "diese", "start": 144.2, "end": 144.92 },
+        { "text": "Freude", "start": 144.92, "end": 145.76 },
+        { "text": "spüren", "start": 145.76, "end": 147.02 },
+        { "text": "Chelsea", "start": 147.02, "end": 149.74 },
+        { "text": "gewanns", "start": 149.74, "end": 150.94 },
+        { "text": "weit", "start": 150.94, "end": 151.22 },
+        { "text": "zu", "start": 151.22, "end": 151.64 },
+        { "text": "eins", "start": 151.64, "end": 152.26 },
+        { "text": "Wir", "start": 153.66, "end": 155.06 },
+        { "text": "gingen", "start": 155.06, "end": 155.48 },
+        { "text": "wirklich", "start": 155.48, "end": 156.26 },
+        { "text": "ein", "start": 156.26, "end": 157.4 },
+        { "text": "Ein", "start": 158.9, "end": 160.3 },
+        { "text": "schöner", "start": 160.3, "end": 160.8 },
+        { "text": "Tag", "start": 160.8, "end": 161.16 },
+        { "text": "mit", "start": 161.16, "end": 162.16 },
+        { "text": "Freunden", "start": 162.16, "end": 163.08 },
+        { "text": "So", "start": 163.08, "end": 165.0 },
+        { "text": "soll", "start": 165.0, "end": 165.96 },
+        { "text": "das", "start": 165.96, "end": 166.38 },
+        { "text": "Leben", "start": 166.38, "end": 167.0 },
+        { "text": "sein", "start": 167.0, "end": 167.96 },
+        { "text": "Copyright", "start": 208.62, "end": 210.02 }
+      ],
+      "lyrics": "[Verse 1]\nAm Samstag ging ich in den Park,\ndie Sonne schien, der Himmel war blau.\nMeine Freunde waren schon da,\ndas große Spiel fing bald an.\n\n[Chorus]\nFußball ist mein Lieblingssport,\nmit meinen Freunden an diesem Ort.\nOb wir gewinnen oder verlieren,\nich will diese Freude spüren.\n\n[Instrumental – Soft Guitar]\n\n[Verse 2]\nChelsea gegen Manchester,\ndas Spiel war wunderbar.\nDas erste Tor für Chelsea,\ndie Freude war schon da.\n\nDann stand es eins zu eins,\nes blieb noch etwas Zeit.\nChelsea schoss das zweite Tor,\nwir waren voller Freude.\n\n[Chorus]\nFußball ist mein Lieblingssport,\nmit meinen Freunden an diesem Ort.\nOb wir gewinnen oder verlieren,\nich will diese Freude spüren.\n\n[Outro – Soft and melodic]\nChelsea gewann zwei zu eins,\nwir gingen glücklich heim.\nEin schöner Tag mit Freunden,\nso soll das Leben sein.\n\n[Instrumental Fade Out]",
+      "assignmentKey": "A2-6.15",
+      "draftTitle": "Fußball mit Freunden",
+      "cues": [
+        {
+          "start": 21.0,
+          "end": 23.98,
+          "text": "Am Samstag ging ich in den Park,"
+        },
+        {
+          "start": 23.98,
+          "end": 29.8,
+          "text": "die Sonne schien, der Himmel war blau."
+        },
+        {
+          "start": 31.56,
+          "end": 34.8,
+          "text": "Meine Freunde waren schon da,"
+        },
+        {
+          "start": 34.8,
+          "end": 40.1,
+          "text": "das große Spiel fing bald an."
+        },
+        {
+          "start": 42.04,
+          "end": 45.18,
+          "text": "Fußball ist mein Lieblingssport,"
+        },
+        {
+          "start": 45.18,
+          "end": 50.72,
+          "text": "mit meinen Freunden an diesem Ort."
+        },
+        {
+          "start": 50.72,
+          "end": 56.48,
+          "text": "Ob wir gewinnen oder verlieren,"
+        },
+        {
+          "start": 56.48,
+          "end": 61.76,
+          "text": "ich will diese Freude spüren."
+        },
+        {
+          "start": 84.26,
+          "end": 87.92,
+          "text": "Chelsea gegen Manchester,"
+        },
+        {
+          "start": 88.92,
+          "end": 93.22,
+          "text": "das Spiel war wunderbar."
+        },
+        {
+          "start": 94.96,
+          "end": 99.1,
+          "text": "Das erste Tor für Chelsea,"
+        },
+        {
+          "start": 100.06,
+          "end": 104.22,
+          "text": "die Freude war schon da."
+        },
+        {
+          "start": 105.54,
+          "end": 109.78,
+          "text": "Dann stand es eins zu eins,"
+        },
+        {
+          "start": 109.9,
+          "end": 114.98,
+          "text": "es blieb noch etwas Zeit."
+        },
+        {
+          "start": 116.18,
+          "end": 120.18,
+          "text": "Chelsea schoss das zweite Tor,"
+        },
+        {
+          "start": 121.36,
+          "end": 125.4,
+          "text": "wir waren voller Freude."
+        },
+        {
+          "start": 125.4,
+          "end": 129.14,
+          "text": "Fußball ist mein Lieblingssport,"
+        },
+        {
+          "start": 130.46,
+          "end": 136.22,
+          "text": "mit meinen Freunden an diesem Ort."
+        },
+        {
+          "start": 136.22,
+          "end": 142.24,
+          "text": "Ob wir gewinnen oder verlieren,"
+        },
+        {
+          "start": 142.24,
+          "end": 146.9,
+          "text": "ich will diese Freude spüren."
+        },
+        {
+          "start": 146.9,
+          "end": 152.42,
+          "text": "Chelsea gewann zwei zu eins,"
+        },
+        {
+          "start": 153.54,
+          "end": 155.64,
+          "text": "wir gingen glücklich heim."
+        },
+        {
+          "start": 158.78,
+          "end": 162.96,
+          "text": "Ein schöner Tag mit Freunden,"
+        },
+        {
+          "start": 162.96,
+          "end": 168.12,
+          "text": "so soll das Leben sein."
+        }
+      ],
+      "matchCoverage": 0.942,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 24
+    },
+    {
+      "objectKey": "music/c1/day-01/Lernen mit Verstand.mp3",
+      "recordingSha256": "597a6fa912f9e23e871abf69fbc29eab59f3053222748e830272d1800619855a",
+      "duration": 223.44,
+      "trackId": "r2-c1-day-01-b64_TGVybmVuIG1pdCBWZXJzdGFuZC5tcDM",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps with targeted re-transcription and monotonic fuzzy word matching; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Hmm,", "start": 7.02, "end": 8.08 },
+        { "text": "oh", "start": 8.58, "end": 8.94 },
+        { "text": "yeah.", "start": 8.94, "end": 9.5 },
+        { "text": "Wissen", "start": 10.86, "end": 11.58 },
+        { "text": "wächst", "start": 11.58, "end": 11.9 },
+        { "text": "mit", "start": 11.9, "end": 12.12 },
+        { "text": "der", "start": 12.12, "end": 12.32 },
+        { "text": "Zeit,", "start": 12.32, "end": 13.02 },
+        { "text": "neugier", "start": 13.84, "end": 14.76 },
+        { "text": "macht", "start": 14.76, "end": 15.0 },
+        { "text": "den", "start": 15.0, "end": 15.26 },
+        { "text": "Geist", "start": 15.26, "end": 15.62 },
+        { "text": "bereit", "start": 15.62, "end": 17.92 },
+        { "text": "Wissen", "start": 21.54, "end": 22.26 },
+        { "text": "lässt", "start": 22.26, "end": 22.56 },
+        { "text": "sich", "start": 22.56, "end": 22.78 },
+        { "text": "nicht", "start": 22.78, "end": 22.96 },
+        { "text": "erzwingen,", "start": 22.96, "end": 25.02 },
+        { "text": "lernt", "start": 25.02, "end": 25.5 },
+        { "text": "muss", "start": 25.5, "end": 25.72 },
+        { "text": "an", "start": 25.72, "end": 25.84 },
+        { "text": "Tiefel", "start": 25.84, "end": 26.5 },
+        { "text": "gewinnen", "start": 26.5, "end": 27.18 },
+        { "text": "Statt", "start": 27.18, "end": 29.16 },
+        { "text": "nur", "start": 29.16, "end": 29.36 },
+        { "text": "Fakten", "start": 29.36, "end": 29.92 },
+        { "text": "zu", "start": 29.92, "end": 30.16 },
+        { "text": "speichern", "start": 30.16, "end": 31.04 },
+        { "text": "Will", "start": 31.04, "end": 32.3 },
+        { "text": "ich", "start": 32.3, "end": 32.5 },
+        { "text": "mein", "start": 32.5, "end": 32.72 },
+        { "text": "Verständnis", "start": 32.72, "end": 33.58 },
+        { "text": "erweitern", "start": 33.58, "end": 35.64 },
+        { "text": "Gezielt", "start": 35.64, "end": 36.32 },
+        { "text": "das", "start": 36.32, "end": 36.52 },
+        { "text": "Wissen", "start": 36.52, "end": 36.88 },
+        { "text": "aktivieren", "start": 36.88, "end": 38.02 },
+        { "text": "Komplexe", "start": 38.02, "end": 40.1 },
+        { "text": "in", "start": 40.1, "end": 40.36 },
+        { "text": "alte", "start": 40.36, "end": 40.6 },
+        { "text": "Strukturierungen", "start": 40.6, "end": 41.9 },
+        { "text": "Zusammenhänge", "start": 43.26, "end": 44.38 },
+        { "text": "klar", "start": 44.38, "end": 44.9 },
+        { "text": "erkennen", "start": 44.9, "end": 45.46 },
+        { "text": "Und", "start": 45.46, "end": 46.7 },
+        { "text": "sie", "start": 46.7, "end": 46.92 },
+        { "text": "mit", "start": 46.92, "end": 47.18 },
+        { "text": "eigenen", "start": 47.18, "end": 47.68 },
+        { "text": "Worten", "start": 47.68, "end": 48.58 },
+        { "text": "benennen", "start": 48.58, "end": 49.12 },
+        { "text": "Lernen", "start": 50.24, "end": 51.12 },
+        { "text": "mit", "start": 51.12, "end": 51.36 },
+        { "text": "Verstand,", "start": 51.36, "end": 51.92 },
+        { "text": "mit", "start": 53.2, "end": 54.04 },
+        { "text": "Methode", "start": 54.04, "end": 54.66 },
+        { "text": "und", "start": 54.66, "end": 54.96 },
+        { "text": "System,", "start": 54.96, "end": 55.46 },
+        { "text": "Was", "start": 57.32, "end": 57.58 },
+        { "text": "ich", "start": 57.58, "end": 57.86 },
+        { "text": "heute", "start": 57.86, "end": 58.16 },
+        { "text": "noch", "start": 58.16, "end": 58.48 },
+        { "text": "nicht", "start": 58.48, "end": 58.7 },
+        { "text": "weiß,", "start": 58.7, "end": 59.12 },
+        { "text": "kann", "start": 60.74, "end": 61.14 },
+        { "text": "mich", "start": 61.14, "end": 61.36 },
+        { "text": "morgen", "start": 61.36, "end": 61.68 },
+        { "text": "schon", "start": 61.68, "end": 61.98 },
+        { "text": "verstehen", "start": 61.98, "end": 62.8 },
+        { "text": "Lernen", "start": 64.18, "end": 65.28 },
+        { "text": "mit", "start": 65.28, "end": 65.6 },
+        { "text": "Verstehen,", "start": 65.6, "end": 66.34 },
+        { "text": "neue", "start": 66.72, "end": 68.32 },
+        { "text": "Wege", "start": 68.32, "end": 68.88 },
+        { "text": "ausprobieren", "start": 68.88, "end": 70.0 },
+        { "text": "Aus", "start": 70.0, "end": 71.78 },
+        { "text": "den", "start": 71.78, "end": 71.98 },
+        { "text": "Fehlern", "start": 71.98, "end": 72.44 },
+        { "text": "konsequenzen", "start": 72.44, "end": 73.46 },
+        { "text": "zieh", "start": 73.46, "end": 74.0 },
+        { "text": "'n", "start": 74.0, "end": 74.55 },
+        { "text": "Das", "start": 74.55, "end": 75.37 },
+        { "text": "gelernte", "start": 75.37, "end": 75.93 },
+        { "text": "Reflektiv,", "start": 75.93, "end": 77.17 },
+        { "text": "die", "start": 77.19, "end": 78.65 },
+        { "text": "war", "start": 78.65, "end": 78.93 },
+        { "text": "der", "start": 78.93, "end": 79.13 },
+        { "text": "richtigen", "start": 79.13, "end": 79.77 },
+        { "text": "Strategie", "start": 79.77, "end": 81.57 },
+        { "text": "Hängt", "start": 81.57, "end": 81.99 },
+        { "text": "von", "start": 81.99, "end": 82.21 },
+        { "text": "jeweiligen", "start": 82.21, "end": 83.05 },
+        { "text": "Lernzieher,", "start": 83.05, "end": 84.13 },
+        { "text": "regelmäßiges", "start": 84.47, "end": 86.83 },
+        { "text": "Wiederhol", "start": 86.83, "end": 87.95 },
+        { "text": "Aufgespeichertes", "start": 88.55, "end": 90.45 },
+        { "text": "Wissen,", "start": 90.45, "end": 90.91 },
+        { "text": "von", "start": 91.05, "end": 92.99 },
+        { "text": "besonderer", "start": 92.99, "end": 93.99 },
+        { "text": "Bedeutung", "start": 93.99, "end": 94.99 },
+        { "text": "Ist", "start": 95.55, "end": 96.43 },
+        { "text": "die", "start": 96.43, "end": 96.71 },
+        { "text": "aktive", "start": 96.71, "end": 97.23 },
+        { "text": "Anwendung", "start": 97.23, "end": 99.75 },
+        { "text": "Durchbewusste", "start": 99.75, "end": 100.79 },
+        { "text": "Selbstreflexion", "start": 100.79, "end": 102.33 },
+        { "text": "entsteht", "start": 102.33, "end": 103.05 },
+        { "text": "nachhaltige", "start": 103.05, "end": 104.49 },
+        { "text": "Veränderung", "start": 104.49, "end": 106.03 },
+        { "text": "Lern", "start": 107.15, "end": 107.81 },
+        { "text": "mit", "start": 107.81, "end": 108.13 },
+        { "text": "Verstand,", "start": 108.13, "end": 108.73 },
+        { "text": "mit", "start": 109.73, "end": 110.79 },
+        { "text": "Methode", "start": 110.79, "end": 111.39 },
+        { "text": "und", "start": 111.39, "end": 111.71 },
+        { "text": "System", "start": 111.71, "end": 112.17 },
+        { "text": "Was", "start": 113.69, "end": 114.35 },
+        { "text": "ich", "start": 114.35, "end": 114.61 },
+        { "text": "heute", "start": 114.61, "end": 114.89 },
+        { "text": "noch", "start": 114.89, "end": 115.23 },
+        { "text": "nicht", "start": 115.23, "end": 115.47 },
+        { "text": "weiß,", "start": 115.47, "end": 115.91 },
+        { "text": "kann", "start": 116.37, "end": 117.89 },
+        { "text": "ich", "start": 117.89, "end": 118.13 },
+        { "text": "morgen", "start": 118.13, "end": 118.41 },
+        { "text": "schon", "start": 118.41, "end": 118.73 },
+        { "text": "verstehen", "start": 118.73, "end": 119.73 },
+        { "text": "Lern", "start": 121.37, "end": 122.03 },
+        { "text": "mit", "start": 122.03, "end": 122.31 },
+        { "text": "Verstand,", "start": 122.31, "end": 123.03 },
+        { "text": "neue", "start": 123.95, "end": 125.07 },
+        { "text": "Wege", "start": 125.07, "end": 125.63 },
+        { "text": "ausprobieren", "start": 125.63, "end": 126.79 },
+        { "text": "Aus", "start": 126.79, "end": 128.55 },
+        { "text": "den", "start": 128.55, "end": 128.73 },
+        { "text": "Fehlern", "start": 128.73, "end": 129.21 },
+        { "text": "Konsequenzen", "start": 129.21, "end": 130.19 },
+        { "text": "ziehn,", "start": 130.19, "end": 130.99 },
+        { "text": "das", "start": 131.77, "end": 132.11 },
+        { "text": "gelernte", "start": 132.11, "end": 132.73 },
+        { "text": "Reflektiv", "start": 132.73, "end": 133.89 },
+        { "text": "Je", "start": 135.61, "end": 136.11 },
+        { "text": "gezielter", "start": 136.11, "end": 136.79 },
+        { "text": "wir", "start": 136.79, "end": 137.01 },
+        { "text": "reflektieren,", "start": 137.01, "end": 138.75 },
+        { "text": "desto", "start": 138.89, "end": 139.39 },
+        { "text": "besser", "start": 139.39, "end": 139.67 },
+        { "text": "können", "start": 139.67, "end": 140.17 },
+        { "text": "wir", "start": 140.17, "end": 140.73 },
+        { "text": "reagieren", "start": 140.73, "end": 142.23 },
+        { "text": "Wer", "start": 142.23, "end": 142.49 },
+        { "text": "seine", "start": 142.49, "end": 142.85 },
+        { "text": "Schwächen", "start": 142.85, "end": 143.31 },
+        { "text": "analysiert,", "start": 143.31, "end": 145.87 },
+        { "text": "erkennt", "start": 146.15, "end": 146.77 },
+        { "text": "was", "start": 146.77, "end": 147.05 },
+        { "text": "zum", "start": 147.05, "end": 147.39 },
+        { "text": "Fortschritt", "start": 147.39, "end": 148.25 },
+        { "text": "führt", "start": 148.25, "end": 148.65 },
+        { "text": "Nicht", "start": 148.65, "end": 149.77 },
+        { "text": "die", "start": 149.77, "end": 150.01 },
+        { "text": "Menge", "start": 150.01, "end": 150.33 },
+        { "text": "ist", "start": 150.33, "end": 150.73 },
+        { "text": "entscheidend,", "start": 150.73, "end": 151.91 },
+        { "text": "sondern", "start": 152.69, "end": 153.41 },
+        { "text": "wie", "start": 153.41, "end": 153.75 },
+        { "text": "man", "start": 153.75, "end": 153.95 },
+        { "text": "wissen", "start": 153.95, "end": 154.29 },
+        { "text": "vernetzt", "start": 154.29, "end": 155.79 },
+        { "text": "Ein", "start": 155.79, "end": 156.87 },
+        { "text": "Konzept,", "start": 156.87, "end": 157.33 },
+        { "text": "der", "start": 157.45, "end": 157.71 },
+        { "text": "ist", "start": 157.71, "end": 157.89 },
+        { "text": "verständlich,", "start": 157.89, "end": 159.15 },
+        { "text": "wenn", "start": 159.39, "end": 159.73 },
+        { "text": "man", "start": 159.73, "end": 160.05 },
+        { "text": "es", "start": 160.05, "end": 160.25 },
+        { "text": "in", "start": 160.25, "end": 160.45 },
+        { "text": "die", "start": 160.45, "end": 160.59 },
+        { "text": "Praxis", "start": 160.59, "end": 161.13 },
+        { "text": "umsetzt", "start": 161.13, "end": 163.05 },
+        { "text": "Lern", "start": 163.79, "end": 164.53 },
+        { "text": "mit", "start": 164.53, "end": 164.79 },
+        { "text": "Verstand,", "start": 164.79, "end": 165.41 },
+        { "text": "mit", "start": 166.19, "end": 166.39 },
+        { "text": "Ausdauer", "start": 166.39, "end": 167.29 },
+        { "text": "und", "start": 167.29, "end": 167.71 },
+        { "text": "Motivation", "start": 167.71, "end": 168.71 },
+        { "text": "Jeder", "start": 169.64, "end": 170.19 },
+        { "text": "Rückschlag", "start": 170.19, "end": 171.13 },
+        { "text": "birgt", "start": 171.13, "end": 171.69 },
+        { "text": "die", "start": 171.69, "end": 171.87 },
+        { "text": "Chance", "start": 171.87, "end": 172.59 },
+        { "text": "auf", "start": 172.59, "end": 173.67 },
+        { "text": "persönliche", "start": 173.67, "end": 174.65 },
+        { "text": "Transformation", "start": 174.65, "end": 175.83 },
+        { "text": "Lern", "start": 177.49, "end": 178.59 },
+        { "text": "mit", "start": 178.59, "end": 178.93 },
+        { "text": "Verstand,", "start": 178.93, "end": 179.69 },
+        { "text": "die", "start": 179.75, "end": 181.79 },
+        { "text": "Neugier", "start": 181.79, "end": 182.27 },
+        { "text": "bleibt", "start": 182.27, "end": 182.55 },
+        { "text": "bestehen", "start": 182.55, "end": 183.67 },
+        { "text": "Denn", "start": 183.67, "end": 185.17 },
+        { "text": "es", "start": 185.17, "end": 185.37 },
+        { "text": "geht", "start": 185.37, "end": 185.59 },
+        { "text": "nicht", "start": 185.59, "end": 185.79 },
+        { "text": "nur", "start": 185.79, "end": 186.07 },
+        { "text": "ums", "start": 186.07, "end": 186.31 },
+        { "text": "Wissen,", "start": 186.31, "end": 186.73 },
+        { "text": "sondern", "start": 187.05, "end": 188.75 },
+        { "text": "darum", "start": 188.75, "end": 189.29 },
+        { "text": "zu", "start": 189.29, "end": 189.53 },
+        { "text": "verstehen", "start": 189.53, "end": 190.35 },
+        { "text": "Wissen", "start": 190.35, "end": 192.75 },
+        { "text": "vernetzen,", "start": 192.75, "end": 193.71 },
+        { "text": "Ziele", "start": 194.45, "end": 196.27 },
+        { "text": "bewusst", "start": 196.27, "end": 196.87 },
+        { "text": "setzen", "start": 196.87, "end": 197.65 },
+        { "text": "Erkenntnisse", "start": 197.65, "end": 199.97 },
+        { "text": "gewinnen,", "start": 199.97, "end": 200.73 },
+        { "text": "immer", "start": 202.15, "end": 202.89 },
+        { "text": "wieder", "start": 202.89, "end": 203.29 },
+        { "text": "neu", "start": 203.29, "end": 203.67 },
+        { "text": "beginnen", "start": 203.67, "end": 204.77 },
+        { "text": "Oh,", "start": 205.72, "end": 206.34 },
+        { "text": "Lernen", "start": 206.64, "end": 207.0 },
+        { "text": "mit", "start": 207.0, "end": 207.18 },
+        { "text": "Verstand.", "start": 207.18, "end": 207.84 },
+        { "text": "Lernen", "start": 220.51, "end": 221.04 },
+        { "text": "mit", "start": 221.04, "end": 221.34 },
+        { "text": "Verstand.", "start": 221.34, "end": 221.82 }
+      ],
+      "lyrics": "[Intro]\nHmm, oh yeah …\nWissen wächst mit der Zeit,\nNeugier macht den Geist bereit.\n\n[Strophe 1]\nWissen lässt sich nicht erzwingen,\nLernen muss an Tiefe gewinnen.\nStatt nur Fakten zu speichern,\nWill ich mein Verständnis erweitern.\n\nGezielt das Wissen aktivieren,\nKomplexe Inhalte strukturieren.\nZusammenhänge klar erkennen,\nUnd sie mit eigenen Worten benennen.\n\n[Refrain]\nLernen mit Verstand,\nMit Methode und System.\nWas ich heute noch nicht weiß,\nKann ich morgen schon verstehen.\n\nLernen mit Verstand,\nNeue Wege ausprobieren.\nAus den Fehlern Konsequenzen ziehen,\nDas Gelernte reflektieren.\n\n[Strophe 2]\nDie Wahl der richtigen Strategie\nHängt vom jeweiligen Lernziel ab.\nRegelmäßiges Wiederholen\nRuft gespeichertes Wissen ab.\n\nVon besonderer Bedeutung\nIst die aktive Anwendung.\nDurch bewusste Selbstreflexion\nEntsteht nachhaltige Veränderung.\n\n[Refrain]\nLernen mit Verstand,\nMit Methode und System.\nWas ich heute noch nicht weiß,\nKann ich morgen schon verstehen.\n\nLernen mit Verstand,\nNeue Wege ausprobieren.\nAus den Fehlern Konsequenzen ziehen,\nDas Gelernte reflektieren.\n\n[Bridge]\nJe gezielter wir reflektieren,\nDesto besser können wir reagieren.\nWer seine Schwächen analysiert,\nErkennt, was zum Fortschritt führt.\n\nNicht die Menge ist entscheidend,\nSondern wie man Wissen vernetzt.\nEin Konzept wird erst verständlich,\nWenn man es in die Praxis umsetzt.\n\n[Finaler Refrain]\nLernen mit Verstand,\nMit Ausdauer und Motivation.\nJeder Rückschlag birgt die Chance\nAuf persönliche Transformation.\n\nLernen mit Verstand,\nHmm, die Neugier bleibt bestehen.\nDenn es geht nicht nur ums Wissen,\nSondern darum, zu verstehen.\n\n[Outro]\nWissen vernetzen,\nZiele bewusst setzen.\nErkenntnisse gewinnen,\nImmer wieder neu beginnen.\n\nOh, Lernen mit Verstand …\nLernen mit Verstand.",
+      "cues": [
+        {
+          "text": "Hmm, oh yeah …",
+          "start": 7.02,
+          "end": 9.5
+        },
+        {
+          "text": "Wissen wächst mit der Zeit,",
+          "start": 10.86,
+          "end": 13.02
+        },
+        {
+          "text": "Neugier macht den Geist bereit.",
+          "start": 13.84,
+          "end": 17.92
+        },
+        {
+          "text": "Wissen lässt sich nicht erzwingen,",
+          "start": 21.54,
+          "end": 25.02
+        },
+        {
+          "text": "Lernen muss an Tiefe gewinnen.",
+          "start": 25.02,
+          "end": 27.18
+        },
+        {
+          "text": "Statt nur Fakten zu speichern,",
+          "start": 27.18,
+          "end": 31.04
+        },
+        {
+          "text": "Will ich mein Verständnis erweitern.",
+          "start": 31.04,
+          "end": 35.64
+        },
+        {
+          "text": "Gezielt das Wissen aktivieren,",
+          "start": 35.64,
+          "end": 38.02
+        },
+        {
+          "text": "Komplexe Inhalte strukturieren.",
+          "start": 38.02,
+          "end": 41.9
+        },
+        {
+          "text": "Zusammenhänge klar erkennen,",
+          "start": 43.26,
+          "end": 45.46
+        },
+        {
+          "text": "Und sie mit eigenen Worten benennen.",
+          "start": 45.46,
+          "end": 49.12
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 50.24,
+          "end": 51.92
+        },
+        {
+          "text": "Mit Methode und System.",
+          "start": 53.2,
+          "end": 55.46
+        },
+        {
+          "text": "Was ich heute noch nicht weiß,",
+          "start": 57.32,
+          "end": 59.12
+        },
+        {
+          "text": "Kann ich morgen schon verstehen.",
+          "start": 60.74,
+          "end": 62.8
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 64.18,
+          "end": 66.34
+        },
+        {
+          "text": "Neue Wege ausprobieren.",
+          "start": 66.72,
+          "end": 70.0
+        },
+        {
+          "text": "Aus den Fehlern Konsequenzen ziehen,",
+          "start": 70.0,
+          "end": 74.0
+        },
+        {
+          "text": "Das Gelernte reflektieren.",
+          "start": 74.55,
+          "end": 77.17
+        },
+        {
+          "text": "Die Wahl der richtigen Strategie",
+          "start": 77.19,
+          "end": 81.57
+        },
+        {
+          "text": "Hängt vom jeweiligen Lernziel ab.",
+          "start": 81.57,
+          "end": 84.13
+        },
+        {
+          "text": "Regelmäßiges Wiederholen",
+          "start": 84.47,
+          "end": 87.95
+        },
+        {
+          "text": "Ruft gespeichertes Wissen ab.",
+          "start": 88.55,
+          "end": 90.91
+        },
+        {
+          "text": "Von besonderer Bedeutung",
+          "start": 91.05,
+          "end": 94.99
+        },
+        {
+          "text": "Ist die aktive Anwendung.",
+          "start": 95.55,
+          "end": 99.75
+        },
+        {
+          "text": "Durch bewusste Selbstreflexion",
+          "start": 99.75,
+          "end": 102.33
+        },
+        {
+          "text": "Entsteht nachhaltige Veränderung.",
+          "start": 102.33,
+          "end": 106.03
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 107.15,
+          "end": 108.73
+        },
+        {
+          "text": "Mit Methode und System.",
+          "start": 109.73,
+          "end": 112.17
+        },
+        {
+          "text": "Was ich heute noch nicht weiß,",
+          "start": 113.69,
+          "end": 115.91
+        },
+        {
+          "text": "Kann ich morgen schon verstehen.",
+          "start": 116.37,
+          "end": 119.73
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 121.37,
+          "end": 123.03
+        },
+        {
+          "text": "Neue Wege ausprobieren.",
+          "start": 123.95,
+          "end": 126.79
+        },
+        {
+          "text": "Aus den Fehlern Konsequenzen ziehen,",
+          "start": 126.79,
+          "end": 130.99
+        },
+        {
+          "text": "Das Gelernte reflektieren.",
+          "start": 131.77,
+          "end": 133.89
+        },
+        {
+          "text": "Je gezielter wir reflektieren,",
+          "start": 135.61,
+          "end": 138.75
+        },
+        {
+          "text": "Desto besser können wir reagieren.",
+          "start": 138.89,
+          "end": 142.23
+        },
+        {
+          "text": "Wer seine Schwächen analysiert,",
+          "start": 142.23,
+          "end": 145.87
+        },
+        {
+          "text": "Erkennt, was zum Fortschritt führt.",
+          "start": 146.15,
+          "end": 148.65
+        },
+        {
+          "text": "Nicht die Menge ist entscheidend,",
+          "start": 148.65,
+          "end": 151.91
+        },
+        {
+          "text": "Sondern wie man Wissen vernetzt.",
+          "start": 152.69,
+          "end": 155.79
+        },
+        {
+          "text": "Ein Konzept wird erst verständlich,",
+          "start": 155.79,
+          "end": 159.15
+        },
+        {
+          "text": "Wenn man es in die Praxis umsetzt.",
+          "start": 159.39,
+          "end": 163.05
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 163.79,
+          "end": 165.41
+        },
+        {
+          "text": "Mit Ausdauer und Motivation.",
+          "start": 166.19,
+          "end": 168.71
+        },
+        {
+          "text": "Jeder Rückschlag birgt die Chance",
+          "start": 169.64,
+          "end": 172.59
+        },
+        {
+          "text": "Auf persönliche Transformation.",
+          "start": 172.59,
+          "end": 175.83
+        },
+        {
+          "text": "Lernen mit Verstand,",
+          "start": 177.49,
+          "end": 179.69
+        },
+        {
+          "text": "Hmm, die Neugier bleibt bestehen.",
+          "start": 179.75,
+          "end": 183.67
+        },
+        {
+          "text": "Denn es geht nicht nur ums Wissen,",
+          "start": 183.67,
+          "end": 186.73
+        },
+        {
+          "text": "Sondern darum, zu verstehen.",
+          "start": 187.05,
+          "end": 190.35
+        },
+        {
+          "text": "Wissen vernetzen,",
+          "start": 190.35,
+          "end": 193.71
+        },
+        {
+          "text": "Ziele bewusst setzen.",
+          "start": 194.45,
+          "end": 197.65
+        },
+        {
+          "text": "Erkenntnisse gewinnen,",
+          "start": 197.65,
+          "end": 200.73
+        },
+        {
+          "text": "Immer wieder neu beginnen.",
+          "start": 202.15,
+          "end": 204.77
+        },
+        {
+          "text": "Oh, Lernen mit Verstand …",
+          "start": 205.72,
+          "end": 207.84
+        },
+        {
+          "text": "Lernen mit Verstand.",
+          "start": 220.51,
+          "end": 221.82
+        }
+      ],
+      "assignmentKey": "C1-1.1",
+      "draftTitle": "Lernen mit Verstand",
+      "matchCoverage": 0.966,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 57
+    },
+    {
+      "objectKey": "music/c1/day-02/Zwischen allen Ufern.mp3",
+      "recordingSha256": "c7f2587d5266406dd54838a6b268261549a08e27bf85de4ac890e741fcc26cbe",
+      "duration": 162.56,
+      "trackId": "r2-c1-day-02-b64_Wndpc2NoZW4gYWxsZW4gVWZlcm4ubXAz",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Am", "start": 11.92, "end": 13.08 },
+        { "text": "Telefon", "start": 13.08, "end": 14.24 },
+        { "text": "wechselt", "start": 14.24, "end": 14.92 },
+        { "text": "meine", "start": 14.92, "end": 15.18 },
+        { "text": "Stimme", "start": 15.18, "end": 15.74 },
+        { "text": "Als", "start": 15.74, "end": 19.22 },
+        { "text": "öffnete", "start": 19.22, "end": 19.8 },
+        { "text": "sich", "start": 19.8, "end": 20.14 },
+        { "text": "ein", "start": 20.14, "end": 20.36 },
+        { "text": "zweites", "start": 20.36, "end": 20.92 },
+        { "text": "Fenster", "start": 20.92, "end": 21.86 },
+        { "text": "In", "start": 23.9, "end": 24.82 },
+        { "text": "einer", "start": 24.82, "end": 25.06 },
+        { "text": "Sprache", "start": 25.06, "end": 25.78 },
+        { "text": "bin", "start": 25.78, "end": 26.2 },
+        { "text": "ich", "start": 26.2, "end": 26.46 },
+        { "text": "Tochter,", "start": 26.46, "end": 27.26 },
+        { "text": "In", "start": 27.64, "end": 28.66 },
+        { "text": "einer", "start": 28.66, "end": 28.88 },
+        { "text": "anderen", "start": 28.88, "end": 29.54 },
+        { "text": "Längstkollegin", "start": 29.54, "end": 32.86 },
+        { "text": "Ich", "start": 32.86, "end": 33.84 },
+        { "text": "lebe", "start": 33.84, "end": 34.14 },
+        { "text": "zwischen", "start": 34.14, "end": 34.38 },
+        { "text": "allen", "start": 34.38, "end": 34.96 },
+        { "text": "Ufern,", "start": 34.96, "end": 35.68 },
+        { "text": "doch", "start": 36.28, "end": 36.64 },
+        { "text": "nirgendwo", "start": 36.64, "end": 37.38 },
+        { "text": "nur", "start": 37.38, "end": 37.78 },
+        { "text": "halb", "start": 37.78, "end": 39.04 },
+        { "text": "Die", "start": 39.04, "end": 39.4 },
+        { "text": "Sprachen,", "start": 39.4, "end": 39.9 },
+        { "text": "die", "start": 39.9, "end": 40.18 },
+        { "text": "mich", "start": 40.18, "end": 40.6 },
+        { "text": "tragen,", "start": 40.6, "end": 41.04 },
+        { "text": "machen", "start": 41.5, "end": 41.82 },
+        { "text": "meine", "start": 41.82, "end": 42.56 },
+        { "text": "Welt", "start": 42.56, "end": 43.02 },
+        { "text": "nicht", "start": 43.02, "end": 43.38 },
+        { "text": "kleiner", "start": 43.38, "end": 43.92 },
+        { "text": "Ein", "start": 54.26, "end": 55.5 },
+        { "text": "fremder", "start": 55.5, "end": 56.08 },
+        { "text": "fragt", "start": 56.08, "end": 56.7 },
+        { "text": "nach", "start": 56.7, "end": 56.9 },
+        { "text": "meiner", "start": 56.9, "end": 57.42 },
+        { "text": "Herkunft", "start": 57.42, "end": 58.7 },
+        { "text": "und", "start": 58.7, "end": 61.16 },
+        { "text": "meint", "start": 61.16, "end": 61.48 },
+        { "text": "damit", "start": 61.48, "end": 61.9 },
+        { "text": "ein", "start": 61.9, "end": 62.32 },
+        { "text": "einziges", "start": 62.32, "end": 63.08 },
+        { "text": "Land", "start": 63.08, "end": 63.92 },
+        { "text": "Ich", "start": 65.52, "end": 66.76 },
+        { "text": "könnte", "start": 66.76, "end": 67.16 },
+        { "text": "ihm", "start": 67.16, "end": 67.62 },
+        { "text": "den", "start": 67.62, "end": 67.86 },
+        { "text": "Namen", "start": 67.86, "end": 68.48 },
+        { "text": "nennen,", "start": 68.48, "end": 69.42 },
+        { "text": "doch", "start": 69.42, "end": 72.38 },
+        { "text": "damit", "start": 72.38, "end": 72.76 },
+        { "text": "wäre", "start": 72.76, "end": 73.2 },
+        { "text": "wenig", "start": 73.2, "end": 73.9 },
+        { "text": "gesagt", "start": 73.9, "end": 75.26 },
+        { "text": "Jeder", "start": 77.12, "end": 78.26 },
+        { "text": "Stadt", "start": 78.26, "end": 78.66 },
+        { "text": "blieb", "start": 78.66, "end": 79.3 },
+        { "text": "etwas", "start": 79.3, "end": 79.9 },
+        { "text": "häng,", "start": 79.9, "end": 80.86 },
+        { "text": "Ein", "start": 82.14, "end": 82.44 },
+        { "text": "Blick,", "start": 82.44, "end": 82.78 },
+        { "text": "ein", "start": 83.44, "end": 83.6 },
+        { "text": "Satz,", "start": 83.6, "end": 84.14 },
+        { "text": "ein", "start": 84.38, "end": 84.82 },
+        { "text": "neuer", "start": 84.82, "end": 85.38 },
+        { "text": "Takt.", "start": 85.38, "end": 85.94 },
+        { "text": "Wurzeln", "start": 89.12, "end": 90.26 },
+        { "text": "können", "start": 90.26, "end": 90.5 },
+        { "text": "tiefer", "start": 90.5, "end": 91.04 },
+        { "text": "wachsen,", "start": 91.04, "end": 91.62 },
+        { "text": "Ohne", "start": 93.98, "end": 95.12 },
+        { "text": "meine", "start": 95.12, "end": 95.4 },
+        { "text": "Schritte", "start": 95.4, "end": 95.82 },
+        { "text": "festzuhalten.", "start": 95.82, "end": 97.2 },
+        { "text": "Ich", "start": 121.54, "end": 122.78 },
+        { "text": "antworte", "start": 122.78, "end": 123.36 },
+        { "text": "mit", "start": 123.36, "end": 123.74 },
+        { "text": "meiner", "start": 123.74, "end": 124.3 },
+        { "text": "Geschichte,", "start": 124.3, "end": 125.12 },
+        { "text": "sie", "start": 126.46, "end": 128.36 },
+        { "text": "passt", "start": 128.36, "end": 128.7 },
+        { "text": "in", "start": 128.7, "end": 129.08 },
+        { "text": "keinem", "start": 129.08, "end": 129.88 },
+        { "text": "kurzen", "start": 129.88, "end": 130.34 },
+        { "text": "Rahmen.", "start": 130.34, "end": 130.96 },
+        { "text": "Copyright", "start": 161.14, "end": 162.54 }
+      ],
+      "lyrics": "[Verse 1]\nAm Telefon wechselt meine Stimme,\nals öffnete sich ein zweites Fenster.\nIn einer Sprache bin ich Tochter,\nin einer anderen längst Kollegin.\n\n[Chorus]\nIch lebe zwischen allen Ufern,\ndoch nirgendwo nur halb.\nDie Sprachen, die mich tragen,\nmachen meine Welt nicht kleiner.\n\n[Verse 2]\nEin Fremder fragt nach meiner Herkunft,\nund meint damit ein einziges Land.\nIch könnte ihm den Namen nennen,\ndoch damit wäre wenig gesagt.\nIn jeder Stadt blieb etwas hängen,\nein Blick, ein Satz, ein neuer Takt.\n\n[Bridge]\nWurzeln können tiefer wachsen,\nohne meine Schritte festzuhalten.\n\n[Outro]\nIch antworte mit meiner Geschichte.\nSie passt in keinen kurzen Rahmen.",
+      "assignmentKey": "C1-1.2",
+      "draftTitle": "Zwischen allen Ufern",
+      "cues": [
+        {
+          "start": 11.8,
+          "end": 15.62,
+          "text": "Am Telefon wechselt meine Stimme,"
+        },
+        {
+          "start": 15.62,
+          "end": 22.02,
+          "text": "als öffnete sich ein zweites Fenster."
+        },
+        {
+          "start": 23.78,
+          "end": 27.42,
+          "text": "In einer Sprache bin ich Tochter,"
+        },
+        {
+          "start": 27.52,
+          "end": 29.7,
+          "text": "in einer anderen längst Kollegin."
+        },
+        {
+          "start": 32.74,
+          "end": 35.84,
+          "text": "Ich lebe zwischen allen Ufern,"
+        },
+        {
+          "start": 36.16,
+          "end": 38.92,
+          "text": "doch nirgendwo nur halb."
+        },
+        {
+          "start": 38.92,
+          "end": 41.2,
+          "text": "Die Sprachen, die mich tragen,"
+        },
+        {
+          "start": 41.38,
+          "end": 44.08,
+          "text": "machen meine Welt nicht kleiner."
+        },
+        {
+          "start": 54.14,
+          "end": 58.58,
+          "text": "Ein Fremder fragt nach meiner Herkunft,"
+        },
+        {
+          "start": 58.58,
+          "end": 64.08,
+          "text": "und meint damit ein einziges Land."
+        },
+        {
+          "start": 65.4,
+          "end": 69.3,
+          "text": "Ich könnte ihm den Namen nennen,"
+        },
+        {
+          "start": 69.3,
+          "end": 75.42,
+          "text": "doch damit wäre wenig gesagt."
+        },
+        {
+          "start": 77.0,
+          "end": 80.06,
+          "text": "In jeder Stadt blieb etwas hängen,"
+        },
+        {
+          "start": 82.02,
+          "end": 86.1,
+          "text": "ein Blick, ein Satz, ein neuer Takt."
+        },
+        {
+          "start": 89.0,
+          "end": 91.78,
+          "text": "Wurzeln können tiefer wachsen,"
+        },
+        {
+          "start": 93.86,
+          "end": 97.36,
+          "text": "ohne meine Schritte festzuhalten."
+        },
+        {
+          "start": 121.42,
+          "end": 125.28,
+          "text": "Ich antworte mit meiner Geschichte."
+        },
+        {
+          "start": 126.34,
+          "end": 131.12,
+          "text": "Sie passt in keinen kurzen Rahmen."
+        }
+      ],
+      "matchCoverage": 0.948,
+      "weakestLineCoverage": 0.6,
+      "totalLines": 18
+    },
+    {
+      "objectKey": "music/c1/day-03/Die Quelle mit.mp3",
+      "recordingSha256": "57074a9e9166557147be7e1f7e83a1b640db928cf541f8055273b4fdd4f1dd91",
+      "duration": 183.56,
+      "trackId": "r2-c1-day-03-b64_RGllIFF1ZWxsZSBtaXQubXAz",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "wordTimestamps": [
+        { "text": "Ein", "start": 20.9, "end": 21.82 },
+        { "text": "Satz", "start": 21.82, "end": 22.36 },
+        { "text": "zieht", "start": 22.36, "end": 22.64 },
+        { "text": "Kreise", "start": 22.64, "end": 23.54 },
+        { "text": "durch", "start": 23.54, "end": 23.86 },
+        { "text": "die", "start": 23.86, "end": 24.16 },
+        { "text": "Nacht,", "start": 24.16, "end": 25.48 },
+        { "text": "geteilt,", "start": 25.48, "end": 27.58 },
+        { "text": "verpürzt", "start": 27.76, "end": 28.32 },
+        { "text": "und", "start": 28.32, "end": 28.52 },
+        { "text": "neu", "start": 28.52, "end": 28.9 },
+        { "text": "behauptet.", "start": 28.9, "end": 29.9 },
+        { "text": "Wer", "start": 31.06, "end": 32.2 },
+        { "text": "ihn", "start": 32.2, "end": 32.36 },
+        { "text": "ursprünglich", "start": 32.36, "end": 33.22 },
+        { "text": "ausgesprochen", "start": 33.22, "end": 34.44 },
+        { "text": "hat,", "start": 34.44, "end": 35.84 },
+        { "text": "verliert", "start": 35.84, "end": 37.5 },
+        { "text": "sich", "start": 37.5, "end": 37.66 },
+        { "text": "zwischen", "start": 37.66, "end": 38.14 },
+        { "text": "fremden", "start": 38.14, "end": 38.9 },
+        { "text": "Stimmen.", "start": 38.9, "end": 39.52 },
+        { "text": "Nicht", "start": 42.02, "end": 43.16 },
+        { "text": "alles,", "start": 43.16, "end": 43.52 },
+        { "text": "was", "start": 43.72, "end": 43.86 },
+        { "text": "laut", "start": 43.86, "end": 44.34 },
+        { "text": "klingt,", "start": 44.34, "end": 44.84 },
+        { "text": "trägt", "start": 45.14, "end": 45.32 },
+        { "text": "Beweise,", "start": 45.32, "end": 46.08 },
+        { "text": "nicht", "start": 47.0, "end": 48.18 },
+        { "text": "jede", "start": 48.18, "end": 48.44 },
+        { "text": "Zahl", "start": 48.44, "end": 48.9 },
+        { "text": "erzählt", "start": 48.9, "end": 49.5 },
+        { "text": "die", "start": 49.5, "end": 49.88 },
+        { "text": "Welt.", "start": 49.88, "end": 50.42 },
+        { "text": "Ich", "start": 52.86, "end": 53.86 },
+        { "text": "halte", "start": 53.86, "end": 54.26 },
+        { "text": "eine", "start": 54.26, "end": 54.64 },
+        { "text": "Frage", "start": 54.64, "end": 55.24 },
+        { "text": "offen,", "start": 55.24, "end": 56.2 },
+        { "text": "bis", "start": 56.84, "end": 58.54 },
+        { "text": "sich", "start": 58.54, "end": 58.7 },
+        { "text": "der", "start": 58.7, "end": 58.88 },
+        { "text": "Staub", "start": 58.88, "end": 59.44 },
+        { "text": "der", "start": 59.44, "end": 59.78 },
+        { "text": "Eile", "start": 59.78, "end": 60.12 },
+        { "text": "leh", "start": 60.12, "end": 60.56 },
+        { "text": "'n", "start": 60.56, "end": 61.24 },
+        { "text": "Die", "start": 84.02, "end": 85.2 },
+        { "text": "Nachricht", "start": 85.2, "end": 85.8 },
+        { "text": "sei", "start": 85.8, "end": 86.12 },
+        { "text": "bestätigt", "start": 86.12, "end": 87.0 },
+        { "text": "heißt", "start": 87.0, "end": 87.36 },
+        { "text": "es,", "start": 87.36, "end": 88.56 },
+        { "text": "doch", "start": 88.56, "end": 90.54 },
+        { "text": "niemand", "start": 90.54, "end": 90.84 },
+        { "text": "nennt", "start": 90.84, "end": 91.4 },
+        { "text": "mir", "start": 91.4, "end": 91.6 },
+        { "text": "ihre", "start": 91.6, "end": 92.16 },
+        { "text": "Quelle.", "start": 92.16, "end": 93.84 },
+        { "text": "Ich", "start": 95.31, "end": 95.9 },
+        { "text": "folge", "start": 95.9, "end": 96.32 },
+        { "text": "links", "start": 96.32, "end": 96.68 },
+        { "text": "durch", "start": 96.68, "end": 96.98 },
+        { "text": "alte", "start": 96.98, "end": 97.56 },
+        { "text": "Archive,", "start": 97.56, "end": 98.74 },
+        { "text": "bis", "start": 99.64, "end": 101.26 },
+        { "text": "ich", "start": 101.26, "end": 101.42 },
+        { "text": "den", "start": 101.42, "end": 101.64 },
+        { "text": "fehlenden", "start": 101.64, "end": 102.42 },
+        { "text": "Kontext", "start": 102.42, "end": 103.36 },
+        { "text": "finde.", "start": 103.36, "end": 103.9 },
+        { "text": "Die", "start": 105.38, "end": 106.62 },
+        { "text": "Wahrheit", "start": 106.62, "end": 107.12 },
+        { "text": "wird", "start": 107.12, "end": 107.32 },
+        { "text": "nun", "start": 107.32, "end": 107.66 },
+        { "text": "weniger", "start": 107.66, "end": 108.3 },
+        { "text": "bequem", "start": 108.3, "end": 109.32 },
+        { "text": "Aber", "start": 109.32, "end": 112.2 },
+        { "text": "deutlich", "start": 112.2, "end": 112.68 },
+        { "text": "schwerer", "start": 112.68, "end": 113.28 },
+        { "text": "wegzuwischen", "start": 113.28, "end": 114.24 },
+        { "text": "Zweifel", "start": 117.62, "end": 118.32 },
+        { "text": "ist", "start": 118.32, "end": 118.64 },
+        { "text": "nicht", "start": 118.64, "end": 118.96 },
+        { "text": "immer", "start": 118.96, "end": 119.6 },
+        { "text": "schwächer", "start": 119.6, "end": 120.24 },
+        { "text": "Manchmal", "start": 120.24, "end": 123.26 },
+        { "text": "schützt", "start": 123.26, "end": 123.78 },
+        { "text": "er", "start": 123.78, "end": 123.96 },
+        { "text": "das", "start": 123.96, "end": 124.24 },
+        { "text": "Gespräch", "start": 124.24, "end": 124.9 },
+        { "text": "Ich", "start": 147.36, "end": 148.72 },
+        { "text": "teile", "start": 148.72, "end": 149.52 },
+        { "text": "keine", "start": 149.52, "end": 150.44 },
+        { "text": "schnelle", "start": 150.44, "end": 151.18 },
+        { "text": "Antwort", "start": 151.18, "end": 151.86 },
+        { "text": "Ich", "start": 151.86, "end": 159.36 },
+        { "text": "schicke", "start": 159.36, "end": 159.8 },
+        { "text": "die", "start": 159.8, "end": 160.44 },
+        { "text": "Quelle", "start": 160.44, "end": 161.06 },
+        { "text": "an", "start": 161.06, "end": 161.34 },
+        { "text": "mir", "start": 161.34, "end": 161.54 },
+        { "text": "SWR", "start": 182.14, "end": 183.54 }
+      ],
+      "lyrics": "[Verse 1]\nEin Satz zieht Kreise durch die Nacht,\ngeteilt, verkürzt und neu behauptet.\nWer ihn ursprünglich ausgesprochen hat,\nverliert sich zwischen fremden Stimmen.\n\n[Chorus]\nNicht alles, was laut klingt, trägt Beweise;\nnicht jede Zahl erzählt die Welt.\nIch halte eine Frage offen,\nbis sich der Staub der Eile legt.\n\n[Verse 2]\nDie Nachricht sei bestätigt, heißt es,\ndoch niemand nennt mir ihre Quelle.\nIch folge Links durch alte Archive,\nbis ich den fehlenden Kontext finde.\nDie Wahrheit wirkt nun weniger bequem,\naber deutlich schwerer wegzuwischen.\n\n[Bridge]\nZweifel ist nicht immer Schwäche.\nManchmal schützt er das Gespräch.\n\n[Outro]\nIch teile keine schnelle Antwort.\nIch schicke die Quelle mit.",
+      "assignmentKey": "C1-1.3",
+      "draftTitle": "Die Quelle mit",
+      "cues": [
+        {
+          "start": 20.78,
+          "end": 25.36,
+          "text": "Ein Satz zieht Kreise durch die Nacht,"
+        },
+        {
+          "start": 25.36,
+          "end": 30.06,
+          "text": "geteilt, verkürzt und neu behauptet."
+        },
+        {
+          "start": 30.94,
+          "end": 35.72,
+          "text": "Wer ihn ursprünglich ausgesprochen hat,"
+        },
+        {
+          "start": 35.72,
+          "end": 39.68,
+          "text": "verliert sich zwischen fremden Stimmen."
+        },
+        {
+          "start": 41.9,
+          "end": 46.24,
+          "text": "Nicht alles, was laut klingt, trägt Beweise;"
+        },
+        {
+          "start": 46.88,
+          "end": 50.58,
+          "text": "nicht jede Zahl erzählt die Welt."
+        },
+        {
+          "start": 52.74,
+          "end": 56.36,
+          "text": "Ich halte eine Frage offen,"
+        },
+        {
+          "start": 56.72,
+          "end": 60.28,
+          "text": "bis sich der Staub der Eile legt."
+        },
+        {
+          "start": 83.9,
+          "end": 88.44,
+          "text": "Die Nachricht sei bestätigt, heißt es,"
+        },
+        {
+          "start": 88.44,
+          "end": 94.0,
+          "text": "doch niemand nennt mir ihre Quelle."
+        },
+        {
+          "start": 95.19,
+          "end": 98.9,
+          "text": "Ich folge Links durch alte Archive,"
+        },
+        {
+          "start": 99.52,
+          "end": 104.06,
+          "text": "bis ich den fehlenden Kontext finde."
+        },
+        {
+          "start": 105.26,
+          "end": 109.2,
+          "text": "Die Wahrheit wirkt nun weniger bequem,"
+        },
+        {
+          "start": 109.2,
+          "end": 114.4,
+          "text": "aber deutlich schwerer wegzuwischen."
+        },
+        {
+          "start": 117.5,
+          "end": 119.76,
+          "text": "Zweifel ist nicht immer Schwäche."
+        },
+        {
+          "start": 120.12,
+          "end": 125.06,
+          "text": "Manchmal schützt er das Gespräch."
+        },
+        {
+          "start": 147.24,
+          "end": 151.74,
+          "text": "Ich teile keine schnelle Antwort."
+        },
+        {
+          "start": 151.74,
+          "end": 161.22,
+          "text": "Ich schicke die Quelle mit."
+        }
+      ],
+      "matchCoverage": 0.95,
+      "weakestLineCoverage": 0.8,
+      "totalLines": 18
+    }
+  ]
+}

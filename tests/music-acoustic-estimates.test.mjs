@@ -110,3 +110,30 @@ test('B1 Day 19 has one exact recording identity and 17 estimated bilingual cues
  assert.ok(result.cues[0].start>=11);
  assert.deepEqual(result.englishTranslation.lines.map(line=>line.de),result.cues.map(cue=>cue.text));
 });
+
+test('newly aligned public MP3s expose complete estimated cues through the lyrics API', async () => {
+ const {recordings}=require('../web/public/music/library-timing-estimates.json');
+ const handler=createLyricsHandler({env:{}});
+ assert.equal(recordings.length,9);
+ assert.equal(new Set(recordings.map(row=>row.objectKey)).size,recordings.length);
+ for(const row of recordings){
+  const result=res();
+  await handler({method:'GET',query:{track:row.trackId}},result);
+  assert.equal(result.code,200,row.objectKey);
+  assert.equal(result.body.objectKey,row.objectKey);
+  assert.equal(result.body.timingStatus,'estimated',row.objectKey);
+  assert.equal(result.body.referenceOnly,true,row.objectKey);
+  assert.deepEqual(result.body.cues,row.cues,row.objectKey);
+  const cues=validateCues(result.body.cues,result.body.lyrics);
+  assert.equal(cues.length,row.cues.length,row.objectKey);
+  for(const [index,cue] of cues.entries()){
+   assert.equal(activeLyricIndex(cues,(cue.start+cue.end)/2),index,row.objectKey);
+  }
+  if(row.transcriptionStatus==='automatic'){
+   assert.equal(result.body.transcriptionStatus,'automatic',row.objectKey);
+  }else{
+   assert.deepEqual(result.body.englishTranslation?.lines.map(line=>line.de),
+    cues.map(cue=>cue.text),row.objectKey);
+  }
+ }
+});

@@ -19,11 +19,11 @@ test('A2 Day 11 uses the replacement and retires the old public recording',()=>{
  const oldId='r2-a2-day-11-b64_'+Buffer.from('Mit dem Rad, mit dem Zug.mp3').toString('base64url');
  assert.equal(musicKeyFromAutoId(oldId),'');
 });
-test('replacement offers exact German and English reference lyrics with no invented timing',async()=>{
+test('replacement offers exact German and English reference lyrics with estimated vocal timing',async()=>{
  const song=catalog.tracks.find(x=>x.objectKey===key);
  let status,body; const res={setHeader(){},status(n){status=n;return this},json(data){body=data;return this}};
  await createLyricsHandler({env:{},fetchImpl:async()=>{throw Error('offline')}})({method:'GET',query:{track:song.id}},res);
  assert.equal(status,200); assert.equal(body.objectKey,key); assert.equal(body.referenceOnly,true);
- assert.deepEqual(body.cues,[]); assert.match(body.lyrics,/Mein Zug hat Verspätung/);
+ assert.equal(body.timingStatus,'estimated');assert.equal(body.cues.length,26); assert.match(body.lyrics,/Mein Zug hat Verspätung/);
  assert.equal(body.englishTranslation.source,'course-draft'); assert.equal(body.englishTranslation.lines.length,26);
 });
