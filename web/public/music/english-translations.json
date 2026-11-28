@@ -9525,6 +9525,112 @@
           "en": "I include the source."
         }
       ]
+    },
+    {
+      "objectKey": "music/a1/day-22/Ich brauche einen Termin.mp3",
+      "source": "course-draft",
+      "level": "A1",
+      "day": 22,
+      "assignmentKey": "A1-14.1",
+      "draftTitle": "Ich brauche einen Termin",
+      "lines": [
+        {
+          "de": "Ich bin heute krank,",
+          "en": "I am ill today,"
+        },
+        {
+          "de": "mein Kopf tut weh.",
+          "en": "my head hurts."
+        },
+        {
+          "de": "Ich habe auch Fieber,",
+          "en": "I also have a fever,"
+        },
+        {
+          "de": "und mein Hals tut weh.",
+          "en": "and my throat hurts."
+        },
+        {
+          "de": "Mir geht es nicht gut,",
+          "en": "I do not feel well,"
+        },
+        {
+          "de": "ich brauche etwas Ruhe.",
+          "en": "I need some rest."
+        },
+        {
+          "de": "Ich muss zum Arzt,",
+          "en": "I have to go to the doctor,"
+        },
+        {
+          "de": "ich brauche einen Termin.",
+          "en": "I need an appointment."
+        },
+        {
+          "de": "Ich rufe beim Arzt an.",
+          "en": "I call the doctor’s office."
+        },
+        {
+          "de": "Haben Sie einen Termin?",
+          "en": "Do you have an appointment?"
+        },
+        {
+          "de": "Vielleicht heute Nachmittag?",
+          "en": "Perhaps this afternoon?"
+        },
+        {
+          "de": "Um halb vier kann ich kommen.",
+          "en": "I can come at half past three."
+        },
+        {
+          "de": "Ich nehme den Bus,",
+          "en": "I take the bus,"
+        },
+        {
+          "de": "die Praxis ist nicht weit.",
+          "en": "the doctor’s office is not far."
+        },
+        {
+          "de": "Der Arzt untersucht mich,",
+          "en": "The doctor examines me,"
+        },
+        {
+          "de": "und nimmt sich etwas Zeit.",
+          "en": "and takes some time."
+        },
+        {
+          "de": "Mir geht es nicht gut,",
+          "en": "I do not feel well,"
+        },
+        {
+          "de": "ich brauche etwas Ruhe.",
+          "en": "I need some rest."
+        },
+        {
+          "de": "Ich muss zum Arzt,",
+          "en": "I have to go to the doctor,"
+        },
+        {
+          "de": "ich brauche einen Termin.",
+          "en": "I need an appointment."
+        },
+        {
+          "de": "Ich trinke viel Tee,",
+          "en": "I drink lots of tea,"
+        },
+        {
+          "de": "ich bleibe im Bett.",
+          "en": "I stay in bed."
+        },
+        {
+          "de": "Morgen geht es mir",
+          "en": "Tomorrow I hope"
+        },
+        {
+          "de": "hoffentlich besser.",
+          "en": "I will feel better."
+        }
+      ]
     }
   ],
   "transcripts": [
