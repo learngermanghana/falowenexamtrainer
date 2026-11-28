@@ -302,3 +302,7 @@ assert lyric approval or line synchronization.
 The teacher-supplied Day 2 German text and matching English are now available
 as an untimed reference draft for that exact key. No cue timing or acoustic
 verification is asserted; the recording must be checked before timing publication.
+
+## A2 Day 15 · Fußball mit Freunden
+
+The shared catalog and workbook select `music/a2/day-15/Fußball mit Freunden.mp3`. The former Kleine Momente recording is retired from public discovery and playback; its R2 object is not deleted. The teacher-supplied German and matching English are untimed reference lyrics until checked against the exact recording. No timing cues are asserted.
