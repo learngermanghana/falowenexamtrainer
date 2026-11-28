@@ -139,18 +139,21 @@ test('all 48 new acoustic packs highlight the played line and retain estimate la
   }finally{dom.window.close();}
  }
 });
-test('both catalogued class songs have native line timing tied to the exact audio URL',async()=>{
+test('both catalogued class songs have exact audio timing and matching English',async()=>{
  const rows=JSON.parse(read('web/public/music/class-timings.json')).recordings;
  const catalog=JSON.parse(read('web/public/music/catalog.json')).tracks;
+ const translations=JSON.parse(read('web/public/music/english-translations.json'));
  assert.equal(rows.length,2);
  for(const pack of rows){
   const track=catalog.find(t=>t.id===pack.trackId);
-  const {w,a,dom}=await room(track,null,{classTimings:[pack]});
+  const {w,a,dom}=await room(track,null,{classTimings:[pack],translations});
   try{
    const d=w.document;d.querySelector('[data-tab="lyrics"]').click();
    assert.equal(d.getElementById('follow-lyrics').disabled,false);
    a.currentTime=(pack.cues[2].start+pack.cues[2].end)/2;a.dispatchEvent(new w.Event('timeupdate'));
    assert.equal(d.querySelector('[aria-current="true"]')?.dataset.line,'2');
+   assert.equal(d.getElementById('show-english').disabled,false);
+   assert.equal(d.querySelectorAll('.english-line').length,pack.cues.length);
   }finally{dom.window.close();}
  }
 });

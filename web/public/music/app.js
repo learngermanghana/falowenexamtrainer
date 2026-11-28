@@ -608,7 +608,9 @@ function renderLyrics(lesson) {
   const root = byId("lyrics-text");
   root.replaceChildren();
   renderedCues = validateCues(lesson.cues, lesson.lyrics);
-  activeEnglishPack = lesson.transcriptionStatus === "automatic" ? matchingTranscriptEnglishTranslation(englishTranslations, selected, lesson) : lesson.referenceOnly
+  const transcriptTrack = selected?.level === "ALL" && lesson.objectKey === "catalog:" + selected.id
+    ? {...selected, objectKey:lesson.objectKey} : selected;
+  activeEnglishPack = lesson.transcriptionStatus === "automatic" ? matchingTranscriptEnglishTranslation(englishTranslations, transcriptTrack, lesson) : lesson.referenceOnly
     ? matchingDraftEnglishTranslation(englishTranslations, selected, lesson) || matchingEnglishTranslation({recordings:[{...lesson.englishTranslation,objectKey:lesson.objectKey}]},selected?.objectKey,lesson.lyrics)
     : matchingEnglishTranslation(englishTranslations, selected?.objectKey, lesson.lyrics);
   const translateControl = byId("show-english");
