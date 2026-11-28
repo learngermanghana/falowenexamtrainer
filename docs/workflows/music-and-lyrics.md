@@ -331,3 +331,14 @@ as the public MP3. All 24 supplied lyric lines have estimated cue intervals,
 including the repeated chorus. The German subtitle file starts at the
 recording's original playback time and can be used in a video with the same
 audio start.
+
+## A2 Day 3 · Zwei Städte
+
+Falowen Music selects `music/a2/day-03/Zwei Welten.mp3` for A2-1.3 and lists
+its genre as Amapiano. The supplied file and the downloaded public recording
+have identical SHA-256 fingerprints. The Hamburg and Cologne lyrics have 19
+estimated line cues, including both choruses and backing vocals, with matching
+English. Cue boundaries remain estimates pending listening review.
+
+The previous `Zwei Städte.mp3` is retired from public discovery and playback
+by the catalog and API.
