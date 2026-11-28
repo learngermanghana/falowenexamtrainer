@@ -13035,6 +13035,646 @@
           "en": "Copyright WDR 2021 [transcript artefact]."
         }
       ]
+    },
+    {
+      "objectKey": "music/a1/day-12/Samstag um zehn.mp3",
+      "recordingSha256": "66d7df1265dcbd884237f588c705e6e03667f6d5387abfc084f99b8cb89310ad",
+      "source": "automatic-transcript",
+      "lines": [
+        {
+          "de": "Anna ruft mich heute an,",
+          "en": "Anna calls me today,"
+        },
+        {
+          "de": "wann kommst du sag mir wann",
+          "en": "When are you coming? Tell me when."
+        },
+        {
+          "de": "Am Samstag hab ich Zeit,",
+          "en": "I’m free on Saturday,"
+        },
+        {
+          "de": "um 10 Uhr bin ich bereit",
+          "en": "I’ll be ready at ten."
+        },
+        {
+          "de": "Oh oh, Samstag um 10,",
+          "en": "Oh, oh, Saturday at ten,"
+        },
+        {
+          "de": "wir werden uns sehen",
+          "en": "we’ll see each other."
+        },
+        {
+          "de": "Oh oh, der fünfte Mai,",
+          "en": "Oh, oh, the fifth of May,"
+        },
+        {
+          "de": "ich bin dabei",
+          "en": "I’ll be there."
+        },
+        {
+          "de": "Am Samstag fahre ich mit dem Bus,",
+          "en": "On Saturday I take the bus,"
+        },
+        {
+          "de": "Anna wartet schon auf mich",
+          "en": "Anna is already waiting for me."
+        },
+        {
+          "de": "Wir trinken Kaffee um halb elf,",
+          "en": "We have coffee at half past ten,"
+        },
+        {
+          "de": "um zwölf Uhr fahre ich nach Haus",
+          "en": "and I go home at twelve."
+        },
+        {
+          "de": "Oh oh, Samstag um zehn,",
+          "en": "Oh, oh, Saturday at ten,"
+        },
+        {
+          "de": "wir werden uns sehen",
+          "en": "we’ll see each other."
+        },
+        {
+          "de": "Oh oh, der fünfte Mai,",
+          "en": "Oh, oh, the fifth of May,"
+        },
+        {
+          "de": "ich bin dabei",
+          "en": "I’ll be there."
+        },
+        {
+          "de": "Oh oh, wie schön der Tag",
+          "en": "Oh, oh, what a lovely day."
+        },
+        {
+          "de": "Bis nächsten Samstag",
+          "en": "See you next Saturday."
+        }
+      ]
+    },
+    {
+      "objectKey": "music/a1/day-21/Bina, tut mir leid.mp3",
+      "recordingSha256": "e9cad386354a36b692998ac5c0c252b310641ef1743972dcc5fcc38e037c57ce",
+      "source": "automatic-transcript",
+      "lines": [
+        {
+          "de": "Heute treffe ich Bina,",
+          "en": "I’m meeting Bina today,"
+        },
+        {
+          "de": "doch der Himmel ist grau",
+          "en": "but the sky is grey."
+        },
+        {
+          "de": "Jedes regnet, ich bleibe heutzu haus",
+          "en": "[Unclear opening] It’s raining, so I’m staying home today."
+        },
+        {
+          "de": "So, Bina tut mir leid",
+          "en": "So, Bina, I’m sorry."
+        },
+        {
+          "de": "Keine Zeit",
+          "en": "I don’t have time."
+        },
+        {
+          "de": "Das Wetter ist nicht gut",
+          "en": "The weather isn’t good."
+        },
+        {
+          "de": "Alles gut",
+          "en": "It’s all right."
+        },
+        {
+          "de": "Ich rufe Bina an und sage heute nicht",
+          "en": "I call Bina and say, “I can’t today.”"
+        },
+        {
+          "de": "Freitag, vielleicht bei Sonnenlicht",
+          "en": "Friday, maybe there’ll be sunshine."
+        },
+        {
+          "de": "So, Bina tut mir leid",
+          "en": "So, Bina, I’m sorry."
+        },
+        {
+          "de": "Keine Zeit",
+          "en": "I don’t have time."
+        },
+        {
+          "de": "Das Wetter ist nicht gut, mmh, mmh, mmh, mmh,",
+          "en": "The weather isn’t good, mmh, mmh, mmh, mmh."
+        },
+        {
+          "de": "alles gut",
+          "en": "It’s all right."
+        },
+        {
+          "de": "Ey, der Regenfeld, mmh, mmh,",
+          "en": "Hey, [unclear line about rain], mmh, mmh."
+        },
+        {
+          "de": "bis Freitag dann",
+          "en": "See you Friday, then."
+        },
+        {
+          "de": "Heute treffe ich Bina,",
+          "en": "I’m meeting Bina today,"
+        },
+        {
+          "de": "doch der Himmel ist grau",
+          "en": "but the sky is grey."
+        },
+        {
+          "de": "Mmh, es regnet, ich bleibe heute zu Hause",
+          "en": "Mmh, it’s raining, so I’m staying home today."
+        },
+        {
+          "de": "So Bina tut mir leid, mmh, mmh,",
+          "en": "So, Bina, I’m sorry, mmh, mmh."
+        },
+        {
+          "de": "keine Zeit",
+          "en": "I don’t have time."
+        },
+        {
+          "de": "Das Wetter ist nicht gut,",
+          "en": "The weather isn’t good."
+        },
+        {
+          "de": "alles gut",
+          "en": "It’s all right."
+        },
+        {
+          "de": "Ich rufe Bina an und sage heute nicht",
+          "en": "I call Bina and say, “I can’t today.”"
+        },
+        {
+          "de": "Der Regen fällt so stark, kein Sonnenlicht",
+          "en": "The rain is falling hard, and there’s no sunshine."
+        },
+        {
+          "de": "Bina sagt, ist okay",
+          "en": "Bina says, “It’s okay.”"
+        },
+        {
+          "de": "Wir treffen uns am Freitag,",
+          "en": "We’ll meet on Friday,"
+        },
+        {
+          "de": "ich freu mich, hoffentlich ist das Wetter gut",
+          "en": "I’m looking forward to it. I hope the weather is good."
+        },
+        {
+          "de": "Oh, Bina tut mir leid",
+          "en": "Oh, Bina, I’m sorry."
+        },
+        {
+          "de": "Keine Zeit",
+          "en": "I don’t have time."
+        },
+        {
+          "de": "Das Wetter ist nicht gut",
+          "en": "The weather isn’t good."
+        },
+        {
+          "de": "Alles gut",
+          "en": "It’s all right."
+        },
+        {
+          "de": "Oh, Bina tut mir leid",
+          "en": "Oh, Bina, I’m sorry."
+        },
+        {
+          "de": "Keine Zeit",
+          "en": "I don’t have time."
+        },
+        {
+          "de": "Am Freitag sehen wir uns",
+          "en": "We’ll see each other on Friday."
+        },
+        {
+          "de": "Das wird gut",
+          "en": "That’ll be good."
+        },
+        {
+          "de": "Hey, der Regenfreund",
+          "en": "Hey, [unclear line]."
+        },
+        {
+          "de": "Mhh, bis Freitag dann",
+          "en": "Mmh, see you Friday, then."
+        }
+      ]
+    },
+    {
+      "objectKey": "catalog:gemeinsam-schaffen-wir-das",
+      "recordingSha256": "d67e82641c5f577298fb52e44ea1a4b346f1a6270f5524839754395c138af68c",
+      "source": "automatic-transcript",
+      "lines": [
+        {
+          "de": "I know you're more than I know you're",
+          "en": "[Unclear opening] I know you’re"
+        },
+        {
+          "de": "tough A little more courage than yesterday You",
+          "en": "tough. A little more courage than yesterday. You"
+        },
+        {
+          "de": "have a goal,",
+          "en": "have a goal,"
+        },
+        {
+          "de": "you have a dream And every step will",
+          "en": "you have a dream And every step will"
+        },
+        {
+          "de": "lead the way Sometimes you the words, sometimes",
+          "en": "lead the way. Sometimes [unclear words], sometimes"
+        },
+        {
+          "de": "you don't know what to say But with",
+          "en": "you don't know what to say But with"
+        },
+        {
+          "de": "every new word, you're getting stronger every day",
+          "en": "every new word, you're getting stronger every day"
+        },
+        {
+          "de": "Have no courage, never give up Every journey",
+          "en": "[Unclear opening] Never give up. Every journey"
+        },
+        {
+          "de": "has its time We're going this way together",
+          "en": "has its time We're going this way together"
+        },
+        {
+          "de": "Your dreams and mine will shine Together we'll",
+          "en": "Your dreams and mine will shine Together we'll"
+        },
+        {
+          "de": "make it",
+          "en": "make it"
+        },
+        {
+          "de": "Together we can",
+          "en": "Together we can"
+        },
+        {
+          "de": "Together we grow Step by step we'll go",
+          "en": "Together we grow Step by step we'll go"
+        },
+        {
+          "de": "on There's so much more for us to",
+          "en": "on There's so much more for us to"
+        },
+        {
+          "de": "know Together we'll it Even if the path",
+          "en": "know. Together we’ll [unclear word], even if the path"
+        },
+        {
+          "de": "isn't easy With Verloven we'll find our way",
+          "en": "isn’t easy. With [unclear name], we’ll find our way."
+        },
+        {
+          "de": "A new beginning every day",
+          "en": "A new beginning every day"
+        },
+        {
+          "de": "A new beginning every day",
+          "en": "A new beginning every day"
+        },
+        {
+          "de": "A new word, a new sentence, a new",
+          "en": "A new word, a new sentence, a new"
+        },
+        {
+          "de": "beginning starts with you Du lernst und wechst",
+          "en": "beginning starts with you. You learn and grow"
+        },
+        {
+          "de": "mit jedem Tag And every little dream comes",
+          "en": "with every day. And every little dream comes"
+        },
+        {
+          "de": "true Hab keine Angst vor kleinen Feiern They're",
+          "en": "true. Don’t be afraid of little [unclear word]. They’re"
+        },
+        {
+          "de": "part of learning something new Du bist stärker",
+          "en": "part of learning something new. You’re stronger"
+        },
+        {
+          "de": "als du denkst Just keep believing in you",
+          "en": "than you think. Just keep believing in you."
+        },
+        {
+          "de": "Wir glauben an das, was morgen kommt In",
+          "en": "We believe in what tomorrow brings, in"
+        },
+        {
+          "de": "everything that we can be Mit Geduld und",
+          "en": "everything that we can be. With patience and"
+        },
+        {
+          "de": "Zuversicht We'll find the strength to reach our",
+          "en": "confidence, we’ll find the strength to reach our"
+        },
+        {
+          "de": "dream Meinsam schaffen wir das Together we can,",
+          "en": "dream. Together we can do it. Together we can,"
+        },
+        {
+          "de": "together we grow Step by step we go",
+          "en": "together we grow Step by step we go"
+        },
+        {
+          "de": "on There's so much more for us to",
+          "en": "on There's so much more for us to"
+        },
+        {
+          "de": "know Together we'll it Even if the path",
+          "en": "know. Together we’ll [unclear word], even if the path"
+        },
+        {
+          "de": "isn't easy We'll follow, we'll find our way",
+          "en": "isn't easy We'll follow, we'll find our way"
+        },
+        {
+          "de": "A new beginning every day",
+          "en": "A new beginning every day"
+        },
+        {
+          "de": "When you fall, stand up again Tomorrow brings",
+          "en": "When you fall, stand up again Tomorrow brings"
+        },
+        {
+          "de": "another chance Every step brings you forward Your",
+          "en": "another chance Every step brings you forward Your"
+        },
+        {
+          "de": "future is in your hands You're not alone",
+          "en": "future is in your hands You're not alone"
+        },
+        {
+          "de": "on this journey We are here to cheer",
+          "en": "on this journey We are here to cheer"
+        },
+        {
+          "de": "you on Here at Fallow, we together And",
+          "en": "you on. Here at [unclear name], we’re together and"
+        },
+        {
+          "de": "together we belong",
+          "en": "together we belong"
+        },
+        {
+          "de": "Together we can Together we can",
+          "en": "Together we can Together we can"
+        },
+        {
+          "de": "Together we grow Step by step, we go",
+          "en": "Together we grow Step by step, we go"
+        },
+        {
+          "de": "on There's so much more for us to",
+          "en": "on There's so much more for us to"
+        },
+        {
+          "de": "know Reminds I'm shoving near us Wir glauben",
+          "en": "know. [Unclear lyric] We believe"
+        },
+        {
+          "de": "fest an unser Ziel We'll follow,",
+          "en": "firmly in our goal. We’ll follow,"
+        },
+        {
+          "de": "we'll find our way",
+          "en": "we'll find our way"
+        },
+        {
+          "de": "Together we can",
+          "en": "Together we can"
+        },
+        {
+          "de": "Every day",
+          "en": "Every day"
+        },
+        {
+          "de": "Every day",
+          "en": "Every day"
+        },
+        {
+          "de": "We come by follow",
+          "en": "[Unclear line]"
+        },
+        {
+          "de": "We're happy you're here Dein Deutschkurs begin gleich,",
+          "en": "We’re happy you’re here. Your German class is about to begin,"
+        },
+        {
+          "de": "your German journey continues here",
+          "en": "your German journey continues here"
+        },
+        {
+          "de": "Gemeinsam schaffen wir das",
+          "en": "Together we can do it."
+        },
+        {
+          "de": "You",
+          "en": "[Unclear ending]"
+        }
+      ]
+    },
+    {
+      "objectKey": "catalog:schritt-fuer-schritt",
+      "recordingSha256": "000cd8df46b05204e7721b1eeb8c42f9c3629469b8a9697e65e4b4336b2a74c9",
+      "source": "automatic-transcript",
+      "lines": [
+        {
+          "de": "Hello, hello,",
+          "en": "Hello, hello,"
+        },
+        {
+          "de": "welcome today.",
+          "en": "welcome today."
+        },
+        {
+          "de": "Welcome, we're glad you're here.",
+          "en": "Welcome, we're glad you're here."
+        },
+        {
+          "de": "Good morning means good morning.",
+          "en": "Good morning means good morning."
+        },
+        {
+          "de": "Good evening,",
+          "en": "Good evening,"
+        },
+        {
+          "de": "my dear.",
+          "en": "my dear."
+        },
+        {
+          "de": "Every little word you're learning is another step,",
+          "en": "Every little word you're learning is another step,"
+        },
+        {
+          "de": "another sign Schritt für Schritt, step by step,",
+          "en": "another sign. Step by step,"
+        },
+        {
+          "de": "take your time, don't forget Ich kann das,",
+          "en": "take your time, don’t forget. I can do it,"
+        },
+        {
+          "de": "yes, I can,",
+          "en": "yes, I can,"
+        },
+        {
+          "de": "keep on going,",
+          "en": "keep on going,"
+        },
+        {
+          "de": "that's the plan Give me stuff, don't give",
+          "en": "that’s the plan. [Unclear phrase] Don’t give"
+        },
+        {
+          "de": "up",
+          "en": "up"
+        },
+        {
+          "de": "Every day you're growing strong We schaffen das",
+          "en": "Every day you’re growing strong. We can do it."
+        },
+        {
+          "de": "We can do it At Verloben, you belong",
+          "en": "We can do it. At [unclear name], you belong."
+        },
+        {
+          "de": "Please thank me, thank you Yes means yes",
+          "en": "[Unclear opening] Thank you. Yes means yes"
+        },
+        {
+          "de": "and no means no I learn German, I'm",
+          "en": "and no means no I learn German, I'm"
+        },
+        {
+          "de": "learning German Little by little, watch me grow",
+          "en": "learning German Little by little, watch me grow"
+        },
+        {
+          "de": "I understand,",
+          "en": "I understand,"
+        },
+        {
+          "de": "I understand",
+          "en": "I understand"
+        },
+        {
+          "de": "Once more, one more time",
+          "en": "Once more, one more time"
+        },
+        {
+          "de": "If it's difficult, keep on trying",
+          "en": "If it's difficult, keep on trying"
+        },
+        {
+          "de": "Every mountain takes a climb Schritt für Schritt",
+          "en": "Every mountain takes a climb. Step by step,"
+        },
+        {
+          "de": "step by step Take your time, don't forget",
+          "en": "step by step Take your time, don't forget"
+        },
+        {
+          "de": "Ich kann das, yes I can Keep on",
+          "en": "I can do it, yes I can. Keep on"
+        },
+        {
+          "de": "going,",
+          "en": "going,"
+        },
+        {
+          "de": "that's the plan Gib nicht auch, don't give",
+          "en": "that’s the plan. [Unclear phrase] Don’t give"
+        },
+        {
+          "de": "up Every day you're growing strong Wir schaffen",
+          "en": "up. Every day you’re growing strong. We can"
+        },
+        {
+          "de": "das,",
+          "en": "do it,"
+        },
+        {
+          "de": "we can do it At Verloben, you belong",
+          "en": "we can do it. At [unclear name], you belong."
+        },
+        {
+          "de": "Some days the words won't come Some days",
+          "en": "Some days the words won't come Some days"
+        },
+        {
+          "de": "the road feels long Failures aren't okay Mistakes",
+          "en": "the road feels long. [Unclear phrase] Mistakes"
+        },
+        {
+          "de": "are okay Keep learning, you're growing strong You're",
+          "en": "are okay Keep learning, you're growing strong You're"
+        },
+        {
+          "de": "not alone You're not alone We learn together,",
+          "en": "not alone You're not alone We learn together,"
+        },
+        {
+          "de": "we learn together Your teacher is here Your",
+          "en": "we learn together Your teacher is here Your"
+        },
+        {
+          "de": "friends are here We keep on learning together",
+          "en": "friends are here We keep on learning together"
+        },
+        {
+          "de": "Step by step,",
+          "en": "Step by step,"
+        },
+        {
+          "de": "one more word, one more breath I can",
+          "en": "one more word, one more breath I can"
+        },
+        {
+          "de": "do this, yes I can",
+          "en": "do this, yes I can"
+        },
+        {
+          "de": "I'll keep learning,",
+          "en": "I'll keep learning,"
+        },
+        {
+          "de": "that's my plan Give me a thought,",
+          "en": "that’s my plan. [Unclear phrase],"
+        },
+        {
+          "de": "don't give up Let your confidence shine through",
+          "en": "don't give up Let your confidence shine through"
+        },
+        {
+          "de": "Follow me, we're learning together And we believe",
+          "en": "Follow me, we're learning together And we believe"
+        },
+        {
+          "de": "in you",
+          "en": "in you"
+        },
+        {
+          "de": "You",
+          "en": "[Unclear ending]"
+        }
+      ]
     }
   ]
 }

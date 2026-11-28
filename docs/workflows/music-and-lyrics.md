@@ -342,3 +342,10 @@ English. Cue boundaries remain estimates pending listening review.
 
 The previous `Zwei Städte.mp3` is retired from public discovery and playback
 by the catalog and API.
+
+## English for the remaining timed drafts
+
+The English toggle now covers “Samstag um zehn”, “Bina, tut mir leid”,
+and the two bilingual class songs. English follows the displayed automatic
+transcript. Unclear phrases are marked for review. The translations match the
+recording fingerprint and every displayed line, including repeated choruses.
