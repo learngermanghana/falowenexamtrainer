@@ -310,3 +310,7 @@ The shared catalog and workbook select `music/a2/day-15/Fußball mit Freunden.mp
 ## C1 Day 3 · Die Quelle mit
 
 The shared C1 Day 3 catalog and workbook use `music/c1/day-03/Die Quelle mit.mp3`. The teacher-supplied lyrics and exact-line English are untimed reference text pending verification against this recording; no line cues are claimed.
+
+## A1 Day 22 · Ich brauche einen Termin
+
+The shared catalog and workbook use `music/a1/day-22/Ich brauche einen Termin.mp3`. The previous `Arzttermin.mp3` is retired from public discovery and playback; its stored object remains. Supplied lyrics and matching English are untimed reference text pending recording verification.
