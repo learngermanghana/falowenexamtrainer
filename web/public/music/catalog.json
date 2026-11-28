@@ -556,6 +556,25 @@
       "objectKey": "music/a2/day-11/Wieder zu spät.mp3",
       "approved": true,
       "autoDiscovered": true
+    },
+    {
+      "id": "r2-c1-day-03-b64_RGllIFF1ZWxsZSBtaXQubXAz",
+      "title": "Die Quelle mit",
+      "level": "C1",
+      "day": 3,
+      "assignmentKey": "C1-1.3",
+      "topic": "Medien und Informationskompetenz",
+      "type": "Learning song",
+      "genre": "West African Palm Wine · Afro-Soul",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-c1-day-03-b64_RGllIFF1ZWxsZSBtaXQubXAz",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/c1/day-03/Die Quelle mit.mp3",
+      "approved": true,
+      "autoDiscovered": true
     }
   ]
 }
