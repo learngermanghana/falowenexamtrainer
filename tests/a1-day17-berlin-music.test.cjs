@@ -21,7 +21,7 @@ test('Day 17 plays the new recording, retires the old track, and serves matching
  assert.equal(status,200);
  assert.equal(body.referenceOnly,true);
  assert.equal(body.objectKey,key);
- assert.deepEqual(body.cues,[]);
+ assert.equal(body.timingStatus,'estimated');assert.equal(body.cues.length,28);
  assert.match(body.lyrics,/Bei Rot bleiben Sie stehen/);
  assert.equal(body.englishTranslation.source,'course-draft');
  assert.equal(body.englishTranslation.lines.length,28);

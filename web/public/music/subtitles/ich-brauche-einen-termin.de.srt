@@ -1,0 +1,95 @@
+1
+00:00:18,840 --> 00:00:21,460
+Ich bin heute krank,
+
+2
+00:00:21,460 --> 00:00:27,200
+mein Kopf tut weh.
+
+3
+00:00:29,880 --> 00:00:32,500
+Ich habe auch Fieber,
+
+4
+00:00:32,500 --> 00:00:39,920
+und mein Hals tut weh.
+
+5
+00:00:40,510 --> 00:00:43,640
+Mir geht es nicht gut,
+
+6
+00:00:43,640 --> 00:00:49,820
+ich brauche etwas Ruhe.
+
+7
+00:00:51,000 --> 00:00:55,280
+Ich muss zum Arzt,
+
+8
+00:00:55,280 --> 00:00:59,120
+ich brauche einen Termin.
+
+9
+00:01:22,460 --> 00:01:25,960
+Ich rufe beim Arzt an.
+
+10
+00:01:27,720 --> 00:01:30,820
+Haben Sie einen Termin?
+
+11
+00:01:34,020 --> 00:01:36,960
+Vielleicht heute Nachmittag?
+
+12
+00:01:36,960 --> 00:01:41,440
+Um halb vier kann ich kommen.
+
+13
+00:01:43,880 --> 00:01:46,820
+Ich nehme den Bus,
+
+14
+00:01:47,860 --> 00:01:52,600
+die Praxis ist nicht weit.
+
+15
+00:01:53,460 --> 00:01:57,980
+Der Arzt untersucht mich,
+
+16
+00:01:57,980 --> 00:02:03,060
+und nimmt sich etwas Zeit.
+
+17
+00:02:06,340 --> 00:02:09,200
+Mir geht es nicht gut,
+
+18
+00:02:09,200 --> 00:02:15,140
+ich brauche etwas Ruhe.
+
+19
+00:02:17,070 --> 00:02:20,620
+Ich muss zum Arzt,
+
+20
+00:02:20,620 --> 00:02:25,280
+ich brauche einen Termin.
+
+21
+00:02:26,600 --> 00:02:31,180
+Ich trinke viel Tee,
+
+22
+00:02:31,180 --> 00:02:34,820
+ich bleibe im Bett.
+
+23
+00:02:37,460 --> 00:02:40,100
+Morgen geht es mir
+
+24
+00:02:40,940 --> 00:02:45,480
+hoffentlich besser.

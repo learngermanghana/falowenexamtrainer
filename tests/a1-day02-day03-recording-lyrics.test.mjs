@@ -48,15 +48,18 @@ test('approved text never applies to another filename, day or private Hören key
  }
 });
 
-test('A1 Day21 stays untimed while Day22 uses estimated real-MP3 timestamps',()=>{
- for(const key of ['A1-13','A1-14.1']){
-  const pack=allRecordings.find(p=>p.assignmentKey===key);assert.ok(pack);
-  if(key==='A1-13') assert.deepEqual(pack.cues,[]);
-  else {assert.equal(pack.cues.length,33);assert.equal(pack.timingStatus,'estimated');}
-  assert.equal(musicTrackFromKey(pack.objectKey).assignmentKey,key);
-  const questions=recordingQuestions(pack.lyrics);assert.equal(questions.length,3);
-  for(const q of questions.filter(q=>q.type==='listening')){assert.equal(q.options[q.correctIndex],q.answer);assert.ok(pack.lyrics.includes(q.evidence));}
- }
- const doctor=allRecordings.find(p=>p.assignmentKey==='A1-14.1');assert.equal(doctor.recordingSha256,'2ec00cb7004809e6b34e103e943ac1a6fe29d9bab4d410f4febe0d00412a349b');
- assert.equal(recordingQuestions(doctor.lyrics)[0].answer,'Um zehn Uhr.');
+test('A1 Day 21 serves an estimated transcript for the currently discoverable Bina recording',async()=>{
+ const key='music/a1/day-21/Bina, tut mir leid.mp3';
+ const track=musicTrackFromKey(key);
+ assert.equal(track.day,21);
+ assert.equal(musicKeyFromAutoId(track.id),key);
+ const result=response();
+ await createLyricsHandler({env,fetchImpl:async()=>new Response('',{status:404})})({method:'GET',query:{track:track.id}},result);
+ assert.equal(result.code,200);
+ assert.equal(result.body.objectKey,key);
+ assert.equal(result.body.transcriptionStatus,'automatic');
+ assert.equal(result.body.referenceOnly,true);
+ assert.equal(result.body.timingStatus,'estimated');
+ assert.match(result.body.lyrics,/Bina tut mir leid/);
+ assert.deepEqual(result.body.cues.map(cue=>cue.text),lyricLines(result.body.lyrics));
 });
