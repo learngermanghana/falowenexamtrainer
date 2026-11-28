@@ -2615,170 +2615,115 @@
       "timingMethod": "Waveform-guided approximate per-line cue windows derived from supplied MP3 and known sung order; not word-aligned or ear-certified. Vocal-free la-la interlude is intentionally not represented as text."
     },
     {
-      "trackId": "r2-a2-day-03-b64_WndlaSBTdMOkZHRlLm1wMw",
-      "objectKey": "music/a2/day-03/Zwei Städte.mp3",
+      "trackId": "r2-a2-day-03-b64_WndlaSBXZWx0ZW4ubXAz",
+      "objectKey": "music/a2/day-03/Zwei Welten.mp3",
       "assignmentKey": "A2-1.3",
       "title": "Zwei Städte",
-      "lyrics": "[Verse 1]\nLetzten Sommer war ich in Berlin,\nich blieb dort eine ganze Woche.\nIch besuchte das Brandenburger Tor,\nund machte viele schöne Fotos.\nAm Abend ging ich mit Freunden aus,\nwir aßen zusammen im Restaurant.\nIch fuhr oft mit Bus und U-Bahn,\nund entdeckte jeden Tag etwas Neues.\n\n[Chorus]\nZwei Städte, so viel zu erleben,\nso viele Orte, die ich noch nicht kannte.\nIch habe schöne Tage verbracht,\nund denke gern an diese Reise.\n\n[Verse 2]\nDanach fuhr ich mit dem Zug nach Hamburg,\ndie Fahrt war angenehm und ruhig.\nAm Hafen sah ich große Schiffe,\nund machte einen Spaziergang an der Elbe.\nAm nächsten Tag besuchte ich den Fischmarkt,\nund probierte ein frisches Fischbrötchen.\nAm Abend saß ich an der Alster,\nund genoss die Ruhe am Wasser.\n\n[Chorus]\nZwei Städte, so viel zu erleben,\nso viele Orte, die ich noch nicht kannte.\nIch habe schöne Tage verbracht,\nund denke gern an diese Reise.\n\n[Outro]\nBerlin ist größer und lebhafter,\nHamburg fand ich ruhiger und grüner.\nIn Berlin gefiel mir das Nachtleben,\nin Hamburg war der Hafen am schönsten.\nBeide Städte haben mir gefallen,\ndoch Hamburg passt ein bisschen besser zu mir.",
+      "lyrics": "[Intro – Palm-wine Guitar]\n[Verse 1]\nIch war in Hamburg, direkt am Hafen.\nDie Schiffe waren groß, die Luft war frisch.\n[Chorus – Soft Backing Vocals]\nZwei Städte, zwei Welten,\nZwei Welten …\nBeide gefallen mir.\nMal bin ich dort, mal bin ich hier.\nMal dort, mal hier …\n[Instrumental – Guitar & Percussion]\n[Verse 2]\nDann fuhr ich nach Köln, dort war es wärmer.\nDie Straßen waren voller, das Leben war bunter.\nHamburg ist größer, Köln ist etwas kleiner.\nIn Hamburg an der Elbe, in Köln direkt am Rhein.\n[Chorus – With Vocal Variation]\nZwei Städte, zwei Welten,\nOh, zwei Welten …\nBeide gefallen mir.\nMal bin ich dort, mal bin ich hier.\nSo schön, so schön …\n[Outro – Gentle Vocals]\nHamburg oder Köln? Die Wahl fällt mir schwer.\nBeide sind schön, ich mag sie beide sehr.\nBeide sind schön …\n[Instrumental Fade Out]",
       "cues": [
         {
-          "start": 16.1,
-          "end": 19.1,
-          "text": "Letzten Sommer war ich in Berlin,"
+          "text": "Ich war in Hamburg, direkt am Hafen.",
+          "start": 18.68,
+          "end": 26.02
         },
         {
-          "start": 19.9,
-          "end": 22.55,
-          "text": "ich blieb dort eine ganze Woche."
+          "text": "Die Schiffe waren groß, die Luft war frisch.",
+          "start": 26.02,
+          "end": 34.34
         },
         {
-          "start": 23.25,
-          "end": 26.25,
-          "text": "Ich besuchte das Brandenburger Tor,"
+          "text": "Zwei Städte, zwei Welten,",
+          "start": 36.5,
+          "end": 39.4
         },
         {
-          "start": 26.95,
-          "end": 30.1,
-          "text": "und machte viele schöne Fotos."
+          "text": "Zwei Welten …",
+          "start": 39.44,
+          "end": 40.7
         },
         {
-          "start": 30.95,
-          "end": 34,
-          "text": "Am Abend ging ich mit Freunden aus,"
+          "text": "Beide gefallen mir.",
+          "start": 41.4,
+          "end": 43.34
         },
         {
-          "start": 34.75,
-          "end": 37.75,
-          "text": "wir aßen zusammen im Restaurant."
+          "text": "Mal bin ich dort, mal bin ich hier.",
+          "start": 46.42,
+          "end": 52.94
         },
         {
-          "start": 38.5,
-          "end": 41.35,
-          "text": "Ich fuhr oft mit Bus und U-Bahn,"
+          "text": "Mal dort, mal hier …",
+          "start": 53.58,
+          "end": 55.44
         },
         {
-          "start": 42.2,
-          "end": 46.4,
-          "text": "und entdeckte jeden Tag etwas Neues."
+          "text": "Dann fuhr ich nach Köln, dort war es wärmer.",
+          "start": 91.78,
+          "end": 98.98
         },
         {
-          "start": 49,
-          "end": 51.85,
-          "text": "Zwei Städte, so viel zu erleben,"
+          "text": "Die Straßen waren voller, das Leben war bunter.",
+          "start": 101.5,
+          "end": 108.3
         },
         {
-          "start": 52.55,
-          "end": 55.6,
-          "text": "so viele Orte, die ich noch nicht kannte."
+          "text": "Hamburg ist größer, Köln ist etwas kleiner.",
+          "start": 110.26,
+          "end": 117.34
         },
         {
-          "start": 56.3,
-          "end": 59.5,
-          "text": "Ich habe schöne Tage verbracht,"
+          "text": "In Hamburg an der Elbe, in Köln direkt am Rhein.",
+          "start": 117.34,
+          "end": 126.4
         },
         {
-          "start": 60.2,
-          "end": 63.95,
-          "text": "und denke gern an diese Reise."
+          "text": "Zwei Städte, zwei Welten,",
+          "start": 128.42,
+          "end": 131.26
         },
         {
-          "start": 77.8,
-          "end": 81.1,
-          "text": "Danach fuhr ich mit dem Zug nach Hamburg,"
+          "text": "Oh, zwei Welten …",
+          "start": 131.3,
+          "end": 133.08
         },
         {
-          "start": 81.75,
-          "end": 84.9,
-          "text": "die Fahrt war angenehm und ruhig."
+          "text": "Beide gefallen mir.",
+          "start": 133.08,
+          "end": 135.58
         },
         {
-          "start": 85.55,
-          "end": 88.15,
-          "text": "Am Hafen sah ich große Schiffe,"
+          "text": "Mal bin ich dort, mal bin ich hier.",
+          "start": 138.4,
+          "end": 145.12
         },
         {
-          "start": 88.8,
-          "end": 92.2,
-          "text": "und machte einen Spaziergang an der Elbe."
+          "text": "So schön, so schön …",
+          "start": 145.12,
+          "end": 147.72
         },
         {
-          "start": 92.8,
-          "end": 96.1,
-          "text": "Am nächsten Tag besuchte ich den Fischmarkt,"
+          "text": "Hamburg oder Köln? Die Wahl fällt mir schwer.",
+          "start": 147.96,
+          "end": 154.32
         },
         {
-          "start": 96.7,
-          "end": 100.15,
-          "text": "und probierte ein frisches Fischbrötchen."
+          "text": "Beide sind schön, ich mag sie beide sehr.",
+          "start": 155.1,
+          "end": 163.16
         },
         {
-          "start": 100.7,
-          "end": 103.9,
-          "text": "Am Abend saß ich an der Alster,"
-        },
-        {
-          "start": 104.5,
-          "end": 107.4,
-          "text": "und genoss die Ruhe am Wasser."
-        },
-        {
-          "start": 108,
-          "end": 110.9,
-          "text": "Zwei Städte, so viel zu erleben,"
-        },
-        {
-          "start": 111.6,
-          "end": 114.7,
-          "text": "so viele Orte, die ich noch nicht kannte."
-        },
-        {
-          "start": 115.35,
-          "end": 118.55,
-          "text": "Ich habe schöne Tage verbracht,"
-        },
-        {
-          "start": 119.2,
-          "end": 122.75,
-          "text": "und denke gern an diese Reise."
-        },
-        {
-          "start": 124.2,
-          "end": 126.85,
-          "text": "Berlin ist größer und lebhafter,"
-        },
-        {
-          "start": 127.45,
-          "end": 129.95,
-          "text": "Hamburg fand ich ruhiger und grüner."
-        },
-        {
-          "start": 130.6,
-          "end": 133.25,
-          "text": "In Berlin gefiel mir das Nachtleben,"
-        },
-        {
-          "start": 133.9,
-          "end": 136.45,
-          "text": "in Hamburg war der Hafen am schönsten."
-        },
-        {
-          "start": 137.2,
-          "end": 139.95,
-          "text": "Beide Städte haben mir gefallen,"
-        },
-        {
-          "start": 140.65,
-          "end": 146.4,
-          "text": "doch Hamburg passt ein bisschen besser zu mir."
+          "text": "Beide sind schön …",
+          "start": 163.76,
+          "end": 166.04
         }
       ],
       "strictRecordingLyrics": true,
-      "recordingSha256": "52e2d4b834dde2a2ee07850d6e813231e777eef6d95831337b24ac9bd896a361",
-      "duration": 156.384,
-      "genre": "Acoustic Afro-Soul",
-      "source": "Owner-provided 'Zwei Städte.mp3' and matching exact text, Nov 1, 2026; R2 object key independently confirmed by live discovery. Remote R2 bytes not SHA-compared.",
+      "recordingSha256": "41eccd105e91640b2738e266d550dafae84f5cac73f558195389eb36f5d5939f",
+      "duration": 206.8,
+      "genre": "Amapiano",
+      "source": "Owner-supplied lyrics and MP3; uploaded file matches the public MP3 SHA-256.",
       "timingStatus": "estimated",
-      "timingMethod": "Approximate vocal line windows against supplied recording, including both separately sung choruses and instrumental breaks. Needs manual playback review; not word-level or ear-certified. Teacher-reported chorus highlighting lag (2026-11-10): both four-line choruses advanced by 0.50 s; all verses/outro unchanged. Still estimated pending audio-by-audio listening review."
+      "timingMethod": "Whisper small German word timestamps aligned to the supplied recording text; listening review pending."
     },
     {
       "trackId": "r2-a2-day-01-b64_RWluIG5ldHRlcyBHZXNwcsOkY2gubXAz",
