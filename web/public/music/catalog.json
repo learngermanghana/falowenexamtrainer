@@ -112,21 +112,21 @@
       "approved": true
     },
     {
-      "id": "r2-a1-day-22-b64_QXJ6dHRlcm1pbi5tcDM",
-      "title": "Arzttermin",
+      "id": "r2-a1-day-22-b64_SWNoIGJyYXVjaGUgZWluZW4gVGVybWluLm1wMw",
+      "title": "Ich brauche einen Termin",
       "level": "A1",
       "day": 22,
       "assignmentKey": "A1-14.1",
-      "topic": "Day 22 · German learning",
+      "topic": "Gesundheit · Ein Termin beim Arzt",
       "type": "Learning story",
-      "genre": "Warm German Pop",
+      "genre": "",
       "language": "German",
-      "audioUrl": "https://www.falowen.app/api/music?track=r2-a1-day-22-b64_QXJ6dHRlcm1pbi5tcDM",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-a1-day-22-b64_SWNoIGJyYXVjaGUgZWluZW4gVGVybWluLm1wMw",
       "featured": true,
       "attendance": true,
       "coursebook": true,
       "slides": true,
-      "objectKey": "music/a1/day-22/Arzttermin.mp3",
+      "objectKey": "music/a1/day-22/Ich brauche einen Termin.mp3",
       "approved": true
     },
     {
