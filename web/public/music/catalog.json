@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updated": "2026-11-20",
+  "version": 13,
+  "updated": "2026-11-29",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
     {
@@ -575,6 +575,24 @@
       "objectKey": "music/c1/day-03/Die Quelle mit.mp3",
       "approved": true,
       "autoDiscovered": true
+    },
+    {
+      "id": "r2-a1-day-08-b64_Vm9uIExhbmQgenUgTGFuZC5tcDM",
+      "title": "Von Land zu Land",
+      "level": "A1",
+      "day": 8,
+      "assignmentKey": "A1-4",
+      "topic": "Länder und Sprachen",
+      "type": "Learning story",
+      "genre": "West African Afro-soul",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-a1-day-08-b64_Vm9uIExhbmQgenUgTGFuZC5tcDM",
+      "featured": true,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/a1/day-08/Von Land zu Land.mp3",
+      "approved": true
     }
   ]
 }
