@@ -257,4 +257,46 @@ describe("Firebase auth + Firestore integration", () => {
     await writeFirestoreDocument(signup.idToken, profilePath, profileData);
     expect(await readFirestoreDocument(signup.idToken, profilePath)).toMatchObject(profileData);
   });
+
+  it("enforces signup permits only when the emulator policy is enabled", async () => {
+    const email = `permit-profile-${Date.now()}@example.com`;
+    const signup = await signUpWithEmail(email, "StrongPass123!");
+    const studentId = signup.localId;
+    const profilePath = `students/${studentId}`;
+    const profile = {
+      uid: studentId, role: "student", email, phone: "0200000000",
+      level: "A1", program: "german", courseType: "full_course",
+      status: "pending", paymentStatus: "pending", initialPaymentAmount: 0, balanceDue: 3000,
+    };
+    // Emulator-only privileged fixtures; production network policy remains unchanged.
+    const adminWrite = async (path, fields) => {
+      const response = await fetch(`${FIRESTORE_REST_URL}/documents/${path}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer owner" },
+        body: JSON.stringify({ fields }),
+      });
+      if (!response.ok) throw new Error(`Emulator fixture write failed: ${response.status} ${await response.text()}`);
+    };
+    const policy = "signupNetworkConfig/policy";
+    const permitId = "a".repeat(48);
+    const permitPath = `signupTrialPermits/${permitId}`;
+    try {
+      await adminWrite(policy, { enforced: { booleanValue: true } });
+      await expect(writeFirestoreDocument(signup.idToken, profilePath, profile)).rejects.toThrow("Firestore write failed: 403");
+      await expect(writeFirestoreDocument(signup.idToken, profilePath, { ...profile, signupTrialPermit: "invalid" })).rejects.toThrow("Firestore write failed: 403");
+      await adminWrite(permitPath, {
+        email: { stringValue: email },
+        program: { stringValue: "german" },
+        phone: { stringValue: profile.phone },
+        studentCode: { stringValue: "" },
+        expiresAt: { timestampValue: new Date(Date.now() + 600000).toISOString() },
+      });
+      await expect(writeFirestoreDocument(signup.idToken, profilePath, { ...profile, phone: "0210000000", signupTrialPermit: permitId })).rejects.toThrow("Firestore write failed: 403");
+      await writeFirestoreDocument(signup.idToken, profilePath, { ...profile, signupTrialPermit: permitId });
+      expect(await readFirestoreDocument(signup.idToken, profilePath)).toMatchObject(profile);
+    } finally {
+      await adminWrite(policy, { enforced: { booleanValue: false } });
+    }
+  });
+
 });
