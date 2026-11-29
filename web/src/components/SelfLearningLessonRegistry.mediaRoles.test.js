@@ -11,10 +11,10 @@ describe("B2 and C1 lesson media roles", () => {
     });
   });
 
-  test("C1 keeps its explicit Day 1 AI lesson video", () => {
-    expect(getLesson("C1", 1)?.videoResource).toEqual(
-      expect.objectContaining({ url: "https://www.youtube.com/watch?v=u41XmMwb5PU" }),
-    );
+  test.each(Array.from({ length: 28 }, (_, index) => index + 1))("C1 Day %i does not reuse retired AI lesson videos", day => {
+    const lesson = getLesson("C1", day);
+    expect(lesson).toBeDefined();
+    expect(lesson.videoResource).toBeNull();
   });
 
   test("retired B2 writing videos no longer map into the redesigned course", () => {

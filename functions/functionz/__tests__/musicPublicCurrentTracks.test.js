@@ -18,7 +18,9 @@ test('public catalog lists latest approved classroom recordings without older A1
   expect(keys).not.toContain('music/a1/day-04/welche-nummer-hast-du.mp3');
   expect(keys).not.toContain('music/a1/day-22/mein-kopf-tut-weh.mp3');
   expect(pins.find(t=>t.assignmentKey==='A1-2').title).toBe('Das ist meine Nummer');
-  expect(pins.find(t=>t.assignmentKey==='A1-14.1').title).toBe('Arzttermin');
+  const currentHealth=pins.find(t=>t.assignmentKey==='A1-14.1');
+  expect(currentHealth.title).toBe('Ich brauche einen Termin');
+  expect(currentHealth.objectKey).toBe('music/a1/day-22/Ich brauche einen Termin.mp3');
   for(const t of pins){
     expect(t.audioUrl).toBe('https://www.falowen.app/api/music?track='+t.id);
     expect(t.objectKey.startsWith('music/'+t.level.toLowerCase()+'/day-'+String(t.day).padStart(2,'0')+'/')).toBe(true);

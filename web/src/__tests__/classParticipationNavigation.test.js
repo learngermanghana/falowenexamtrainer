@@ -25,7 +25,7 @@ describe("Class Participation navigation", () => {
     expect(source).toContain('activeTab === "participation"');
     expect(source).toContain('get("tab") || "billing"');
     expect(source).toContain('{ key: "studentData", label: t("accountSettings.tabs.studentData") }');
-    expect(source).toContain('{ key: "billing", label: t("accountSettings.tabs.billing") }');
+    expect(source).toContain('{ key: "billing", label: "Billing / Pay tuition" }');
     expect(source).toContain('onClick={() => selectAccountTab(tab.key)}');
     expect(source).toContain('<ClassParticipationCard />');
     expect(source).toContain('onClick={() => selectAccountTab("studentData")}');
