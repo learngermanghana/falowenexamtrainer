@@ -32,34 +32,11 @@ test("old question-only drafts remain automatic", () => {
   expect(migrateGuidedWritingState({ answers: { a: "one" }, view: "questions" }).combinedDraftMode).toBe("auto");
 });
 
-test("C1 opinion writing uses the revised concise approved scaffold", () => {
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "In der heutigen Zeit wird oft über [Thema] diskutiert.",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Dieses Thema ist von großer Bedeutung, da es sowohl [Bereich 1] als auch [Bereich 2] betrifft.",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Ich vertrete die Ansicht, dass [eigene Meinung].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Zunächst ist festzustellen, dass [Grund / Hauptargument].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Andererseits sollte berücksichtigt werden, dass [Gegenargument / Nachteil].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Eine mögliche Lösung oder Alternative wäre, dass [Vorschlag / Alternative].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Zusammenfassend lässt sich festhalten, dass [kurzes Fazit].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).toContain(
-    "Ich bin der Auffassung, dass [eigene Position].",
-  );
-  expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("Einerseits bietet");
-  expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("INTRODUCTION");
-  expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("personalisierte Werbung");
+test("C1 opinion writing uses the same new scaffold in the fallback workspace", () => {
+  expect(C1_OPINION_ESSAY_TEMPLATE.split(/\n\n+/)).toHaveLength(5);
+  ["öffentlichen Diskurs","In Anbetracht","am Beispiel","Ungeachtet","Eine erfolgversprechende Möglichkeit"].forEach(phrase => expect(C1_OPINION_ESSAY_TEMPLATE).toContain(phrase));
+  expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("Zunächst lässt sich anführen");
+  expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("der globalen Medien");
 });
 
 test.each(LEGACY_C1_OPINION_ESSAY_TEMPLATES)(
