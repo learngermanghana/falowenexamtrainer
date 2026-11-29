@@ -1,0 +1,25 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { swahiliMusicKey, isSwahiliMusicKey } = require('../server/swahiliMusic.cjs');
+const { createLyricsHandler } = require('../server/musicLyrics.cjs');
+const catalog = require('../web/public/music/swahili-catalog.json');
+const fs = require('node:fs');
+const path = require('node:path');
+test('B1 Day 26 registers the song but not its private listening recording', async () => {
+  const id = 'swahili-b1-day-26';
+  const key = 'swahili/music/B1/day-26/Safari Bila Stress.mp3';
+  assert.equal(swahiliMusicKey(id), key);
+  assert.equal(isSwahiliMusicKey('swahili/B1/day-26/swahili-listening matitizo.mp3'), false);
+  assert.ok(catalog.tracks.some(t => t.id === id && t.objectKey === key && t.coursebook));
+  const res = { setHeader(){}, status(code){this.code=code;return this;}, json(body){return {code:this.code,body};} };
+  const result = await createLyricsHandler({env:{}})({method:'GET',query:{track:id}},res);
+  assert.equal(result.code,200);
+  assert.equal(result.body.objectKey,key);
+  assert.equal(result.body.cues.length,0);
+  assert.equal(result.body.englishTranslation.lines.length,40);
+  assert.match(result.body.lyrics,/Nilipoteza begi, sikupoteza tiketi/);
+  assert.ok(result.body.story?.sw);
+  const workbook = fs.readFileSync(path.join(__dirname,'../web/src/components/SwahiliB1Day26Workbook.jsx'),'utf8');
+  assert.match(workbook,/WorkbookDayMusic program="swahili" level="B1" day=\{26\}/);
+  assert.ok(workbook.includes('/api/course-media/swahili/b1/day-26/audio-url'));
+});
