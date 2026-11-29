@@ -4,6 +4,8 @@ import {
   B2_COURSE_BOOK_SECTIONS,
   B2_EXAM_TRAINING_PLAN,
   getB2CourseBookSection,
+  B2_REQUIRED_SOURCE_DAYS,
+  getB2CoreNavigation,
 } from "../data/b2CoreCurriculum";
 
 test("B2 has twenty core chapters and preserves all 28 original lesson days exactly once", () => {
@@ -26,4 +28,14 @@ test("related original lessons map to a single chapter without changing their ro
 
 test("eight exam training sessions are a plan, not replacement lesson or assessment IDs", () => {
   expect(B2_EXAM_TRAINING_PLAN.map(item => item.session)).toEqual([21,22,23,24,25,26,27,28]);
+});
+
+test("core navigation skips optional practice while keeping original source routes", () => {
+  expect(B2_REQUIRED_SOURCE_DAYS).toEqual([1,3,5,6,8,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27]);
+  expect(getB2CoreNavigation(1)).toEqual({previousDay:null,nextDay:3});
+  expect(getB2CoreNavigation(2)).toEqual({previousDay:1,nextDay:3});
+  expect(getB2CoreNavigation(21)).toEqual({previousDay:11,nextDay:12});
+  expect(getB2CoreNavigation(20)).toEqual({previousDay:19,nextDay:22});
+  expect(getB2CoreNavigation(27)).toEqual({previousDay:26,nextDay:null});
+  expect(getB2CoreNavigation(28)).toEqual({previousDay:27,nextDay:null});
 });
