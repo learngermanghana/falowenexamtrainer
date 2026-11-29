@@ -1,6 +1,6 @@
 "use strict";
 const crypto=require("crypto");
-const {preparePlan,paymentLifecycle,payableStatus}=require("./levelUpgradeLifecycle");
+const {preparePlan,paymentLifecycle,payableStatus,isManagedUpgrade,dateOnly,addMonths}=require("./levelUpgradeLifecycle");
 const {calculateSharedPaystackFee}=require("./paystackFeePolicy");
 const LEVEL_ID=/^(german|swahili)-(A1|A2|B1|B2|C1|C2)$/;
 const PRODUCT="falowen_level_enrollment";
@@ -18,9 +18,19 @@ function legacyUpgradeOverlap(student,row){
     String(student?.upgradeToLevel||"").toUpperCase()===row?.level &&
     (String(student?.program||student?.language||"german").toLowerCase().replace(/^kiswahili$/,"swahili")===row?.program);
 }
-function checkoutCredit(row,amount,student) {
+function partialRecoveryEnded(row, date) {
+  const deadline = row?.paymentDeadline;
+  if (!dateOnly(deadline) || !dateOnly(date) || !dateOnly(row.contractStart) ||
+      !dateOnly(row.contractEnd) || deadline < row.contractStart ||
+      row.contractEnd < row.contractStart || !(row.paid > 0) ||
+      !(ledgerBalance(row) > 0) || row.accessType === "complimentary") return false;
+  const lastDay = new Date(Date.parse(deadline) + 30 * 86400000).toISOString().slice(0, 10);
+  return date > lastDay;
+}
+function checkoutCredit(row,amount,student,date=new Date().toISOString().slice(0,10)) {
   if (legacyUpgradeOverlap(student,row)) throw new Error("An earlier upgrade exists for this level. Contact Falowen to verify your balance before paying again.");
   const balance=ledgerBalance(row),credit=moneyCents(amount);
+  if (partialRecoveryEnded(row,date)) throw new Error("The 30-day period to pay has ended. Please register again.");
   if (!payableStatus(row)) throw new Error("Contact Falowen about this enrollment before paying.");
   if (balance===null||balance===0||credit===null||credit<=0||credit>balance) throw new Error("The level balance changed or is not verified. Refresh and review your tuition.");
   if (credit<200000&&credit!==balance) throw new Error("Minimum installment is GH₵2,000, or pay the full remaining balance.");
@@ -143,7 +153,14 @@ async function processLevelEnrollmentWebhook({admin,data}){
     }
     const remaining=balance-amount;
     let lifecycle;
-    try{if(legacyUpgradeOverlap(student.data(),row))throw Error("Overlapping upgrade");lifecycle=paymentLifecycle(row,remaining/100,date);}catch(error){
+    try{
+      if(legacyUpgradeOverlap(student.data(),row))throw Error("Overlapping upgrade");
+      if(partialRecoveryEnded(row,date))throw Error("The 30-day period to pay has ended.");
+      lifecycle=paymentLifecycle(row,remaining/100,date);
+      if(!isManagedUpgrade(row)&&remaining===0&&row.paid>0&&dateOnly(row.contractStart)&&dateOnly(row.contractEnd)&&dateOnly(row.paymentDeadline)){
+        lifecycle={status:"active",contractEnd:addMonths(row.contractStart,6),paymentDeadline:""};
+      }
+    }catch(error){
       tx.update(paymentRef,{status:"paid_unallocated",allocationError:error.message,paidAt:stamp,paystackTransactionId:data.id||null});
       tx.set(db.collection("auditLogs").doc(),{...record,type:"student.levelPaymentNeedsAllocation",reason:error.message,createdAt:stamp});
       return {status:200,body:{status:"paid_unallocated",reference}};
