@@ -100,3 +100,24 @@ test('staff can save Swahili timings but cannot save German timings with Swahili
   assert.equal(denied.statusCode,403);
   assert.equal(calls.some(call=>call.options.method==='PUT'),false);
 });
+
+test('lip-sync sidecar read is language-scoped, bounded and never writes',async()=>{
+  const swKey='swahili/music/A1/day-05/Karibu Kufahamu Familia Yangu.mp3';
+  const pack={version:1,recordingSha256:'a'.repeat(64),mouthCues:[{start:0,end:1,value:'X'}]};
+  const calls=[];
+  const fetchImpl=async(url,options={})=>{
+    calls.push({url,options});
+    if(url.startsWith('https://identitytoolkit'))return new Response(JSON.stringify({users:[{localId:'staff'}]}));
+    if(url.endsWith('/music-studio/timing-access'))return new Response(JSON.stringify({ok:JSON.parse(options.body).language==='swahili'}),{status:JSON.parse(options.body).language==='swahili'?200:403});
+    return new Response(JSON.stringify(pack),{headers:{'content-type':'application/json'}});
+  };
+  const handler=createSaveHandler({env,fetchImpl});
+  const allowed=fakeRes();await handler(request({action:'readLipSync',objectKey:swKey}),allowed);
+  assert.equal(allowed.statusCode,200);assert.deepEqual(allowed.body.pack,pack);
+  assert.match(calls.at(-1).url,/\.lipsync\.json/);
+  assert.ok(calls.every(call=>call.options.method!=='PUT'));
+  calls.length=0;const denied=fakeRes();await handler(request({action:'readLipSync',objectKey}),denied);
+  assert.equal(denied.statusCode,403);assert.equal(calls.length,2);
+  const invalid=fakeRes();await handler(request({action:'readLipSync',objectKey:'private/secret.mp3'}),invalid);
+  assert.equal(invalid.statusCode,400);
+});
