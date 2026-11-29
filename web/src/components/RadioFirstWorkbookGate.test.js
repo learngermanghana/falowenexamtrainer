@@ -147,7 +147,8 @@ describe("Radio link gating", () => {
     })).toBe(false);
   });
 
-  test("still recognises a configured C1 Radio override with a playable link", () => {
-    expect(shouldShowRadioFirst("C1", 11)).toBe(true);
+  test.each(Array.from({ length: 28 }, (_, index) => index + 1))("retired C1 Day %i Radio does not gate the workbook", day => {
+    expect(shouldShowRadioFirst("C1", day)).toBe(false);
+    expect(resolveRadioFirstWorkbookResource("C1", day)).toBeNull();
   });
 });
