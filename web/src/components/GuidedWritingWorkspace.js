@@ -244,6 +244,7 @@ export default function GuidedWritingWorkspace({
   storageKey,
   cloudField,
   onStatusChange,
+  showPlanningNotes = true,
 }) {
   const { user, idToken, studentProfile } = useAuth();
   const { showToast } = useToast();
@@ -594,7 +595,9 @@ export default function GuidedWritingWorkspace({
             <strong>Main writing task</strong>
             <span style={{ color: "#475569", lineHeight: 1.65 }}>{promptText}</span>
             <small style={{ color: "#1e3a8a", fontWeight: 800 }}>
-              First write simple points in English or German, then use the template to turn those ideas into one complete German text.
+              {showPlanningNotes
+                ? "First write simple points in English or German, then use the template to turn those ideas into one complete German text."
+                : "Schreibe deine Stellungnahme auf Deutsch in das Textfeld unten."}
             </small>
           </div>
         ) : (
@@ -752,7 +755,7 @@ export default function GuidedWritingWorkspace({
               : "You are editing the combined version"}
         </small>
 
-        {singleBoxMode ? (
+        {singleBoxMode && showPlanningNotes ? (
           <div style={{ border: "1px solid #c4b5fd", borderRadius: 14, padding: 12, background: "#faf5ff", display: "grid", gap: 8 }}>
             <strong>Step 1 · My points first</strong>
             <span style={{ color: "#5b21b6", lineHeight: 1.65 }}>
@@ -783,7 +786,7 @@ export default function GuidedWritingWorkspace({
 
         {singleBoxMode && templateText ? (
           <div style={{ border: "1px solid #fed7aa", borderRadius: 14, padding: 12, background: "#fffbeb", display: "grid", gap: 8 }}>
-            <strong>Step 2 · Turn your points into German</strong>
+            <strong>{showPlanningNotes ? "Step 2 · Turn your points into German" : "Redemittel für deine Stellungnahme"}</strong>
             <span style={{ color: "#92400e", lineHeight: 1.65 }}>
               The template gives only sentence starters. Replace every <strong>...</strong> with your own content and build the full answer yourself.
             </span>

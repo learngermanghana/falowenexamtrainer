@@ -31,9 +31,27 @@ export const getC1SpeakGrammarData = (lesson, branchesOverride = null) => {
   };
 };
 
-export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, showGrammar = false, showSpeaking = true }) {
+export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, showGrammar = false, showSpeaking = true, pointsOnly = false }) {
   const guide = getC1SpeakGrammarData(lesson, branchesOverride);
   const [support, setSupport] = useState("full");
+
+  if (pointsOnly) {
+    const points = branchesOverride || guide.branches;
+    return <div style={{ display: "grid", gap: 12 }}>
+      <NoteBox tone="amber"><strong>Leitfrage:</strong> {guide.question}</NoteBox>
+      <section style={panelStyle} aria-label="Sprechpunkte mit Beispielen">
+        <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
+        <p style={{ margin: 0 }}>Wähle zwei bis vier Punkte und begründe deine Position mit konkreten Beispielen.</p>
+        <ul style={{ ...listStyle, display: "grid", gap: 8 }}>
+          {points.map((point) => <li key={point.id || point.title}>
+            <strong>{point.title}</strong>
+            <div>{point.example}</div>
+          </li>)}
+        </ul>
+      </section>
+    </div>;
+  }
+
 
   return <div style={{ display: "grid", gap: 12 }}>
     {showGrammar ? <section style={{ ...styles.card, display: "grid", gap: 12, border: "1px solid #bfdbfe", borderRadius: 16 }}>

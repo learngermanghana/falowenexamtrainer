@@ -69,7 +69,7 @@ const SpeakingBuilder = ({ lesson }) => {
   const branches = day === 2
     ? c1Day2LearningSpeakingGuide.speaking.branches
     : (lesson.speakingBuilder?.branches || []);
-  return <C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches} />;
+  return <C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches} pointsOnly={day === 2} />;
 };
 
 export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = null }) {
@@ -93,12 +93,13 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
   const workbookUrl = canonicalLesson?.resources?.workbook?.url || lesson.resources?.workbook?.url || "";
   const assignmentId = canonicalLesson?.submission?.assignmentId;
   const canSubmit = Boolean(canonicalLesson?.submission?.enabled && assignmentId);
+  const isDay2 = Number(lesson.day) === 2;
   const fullEssay = getAdvancedWritingPhase(lesson.level, lesson.day) === "full-essay";
   const effectiveWritingComplete = fullEssay ? progress.aiWritingDone : writing.complete;
   const finishRequirements = [
     { key: "learn", label: "answer all Learn knowledge questions correctly", complete: progress.learnDone },
     { key: "speak", label: "complete a speaking practice", complete: progress.speakDone },
-    { key: "write", label: fullEssay ? "use AI Analyse / Mark My Letter and review the corrections" : "complete the guided writing questions", complete: effectiveWritingComplete },
+    { key: "write", label: fullEssay ? "use AI Analyse / Mark My Letter and review the corrections" : isDay2 ? "complete your German Stellungnahme" : "complete the guided writing questions", complete: effectiveWritingComplete },
   ];
   const missingRequirements = finishRequirements.filter((item) => !item.complete);
   const finishReady = missingRequirements.length === 0;
@@ -165,7 +166,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel />
             <label style={fieldLabel}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} />I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
-          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} showPlanningNotes={!isDay2} />}
         </WritingCheatSheetTabs>
       </Section> : null}
 
