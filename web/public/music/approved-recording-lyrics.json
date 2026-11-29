@@ -4168,11 +4168,11 @@
         },
         {
           "start": 99.18,
-          "end": 101.0,
+          "end": 101,
           "text": "Leo ni Jumatano,"
         },
         {
-          "start": 101.0,
+          "start": 101,
           "end": 103.04,
           "text": "Jana ilikuwa Jumanne."
         },
@@ -4278,11 +4278,11 @@
         },
         {
           "start": 142.5,
-          "end": 144.0,
+          "end": 144,
           "text": "Angalia kalenda!"
         },
         {
-          "start": 144.0,
+          "start": 144,
           "end": 146.18,
           "text": "Oh-oh, siku saba za wiki!"
         },
@@ -4305,6 +4305,15 @@
       "source": "owner-supplied",
       "timingStatus": "estimated",
       "recordingSha256": "7802329a2a98fb5f369830180cd9b73e0a1b2dbd44a0ae1c8ecb0524cc02d626"
+    },
+    {
+      "trackId": "swahili-b1-day-26",
+      "objectKey": "swahili/music/B1/day-26/Safari Bila Stress.mp3",
+      "title": "Safari Bila Stress",
+      "lyrics": "[Intro – Melodic Call and Response]\nHabari za asubuhi? (Nzuri sana!)\nHabari za safari? (Salama sana!)\nUko tayari? (Tuko tayari!)\nTwende pamoja, safari njema!\n\n[Verse 1]\nAsubuhi mapema nilijiandaa,\nTiketi na pasipoti nilikagua,\nHata hivyo, treni ilichelewa,\nKwa sababu ya matatizo ya kiufundi.\nTukatafuta usafiri mwingine,\nIngawa tulichelewa kwa saa moja,\nHatukukosa miadi yetu,\nMwishowe, tulifika salama.\n\n[Chorus – Catchy Melodic Hook]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Verse 2 – Melodic Flow]\nNilipoteza begi, sikupoteza tiketi,\nPasipoti yangu ilikuwa salama,\nNilitengeneza nakala za nyaraka,\nIli nisipate shida ugenini.\nNilipiga simu ili nipate msaada,\nKwa bahati nzuri, begi lilipatikana,\nNdege ikifutwa, tafuta suluhisho,\nUsikate tamaa, endelea na safari.\n\n[Final Chorus – Layered Vocals]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Outro – Call and Response]\nUmefika salama? (Nimefika salama!)\nHabari za safari? (Nzuri sana!)\nMpaka safari nyingine,\nKwaheri, tutaonana!",
+      "cues": [],
+      "source": "owner-supplied",
+      "recordingSha256": "675427aa4e1b108572b8ffdc1ba27f594f96bb1aa664728803f148b3ea1b8ef4"
     }
   ]
 }
