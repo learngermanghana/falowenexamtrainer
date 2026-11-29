@@ -23,8 +23,11 @@ import { getAccessibleLevels, LEVEL_ORDER, normalizeCourseLevel } from "../utils
 import { db, doc, serverTimestamp, setDoc } from "../firebase";
 import { useLessonProgress } from "../hooks/useLessonProgress";
 import { useC2CourseProgress } from "../hooks/useC2CourseProgress";
+import { useB2CourseProgress } from "../hooks/useB2CourseProgress";
+import { getB2CompletionSectionState } from "../data/courseCompletionJourney";
 import { getC2SkillLabel } from "../data/c2SkillCycle";
 import { getB2SkillLabel } from "../data/b2SkillCycle";
+import { B2_COURSE_BOOK_SECTIONS, B2_CORE_CHAPTERS, getB2CourseBookSection } from "../data/b2CoreCurriculum";
 import { getTimedAssignmentConfig, getTimedAssignmentPhase } from "../data/timedAssignmentConfig";
 import { getA2B1WorkbookIncludedSectionLabels } from "./a2B1WorkbookSectionProfile";
 import { courseBookStyles } from "./courseBookStyles";
@@ -641,6 +644,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
     level: selectedCourseLevel,
   });
   const isC2Selected = String(selectedCourseLevel || "").toUpperCase() === "C2";
+  const b2 = useB2CourseProgress({enabled: !isFrenchProgram && String(selectedCourseLevel || "").toUpperCase() === "B2", user});
   const { byDay: c2ProgressByDay, summary: c2SkillSummary, loading: loadingC2Progress } = useC2CourseProgress({
     enabled: isC2Selected,
   });
@@ -712,9 +716,9 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
         : buildCourseCompletionProgress({
             level: normalizedSelectedCourseLevel,
             progressByAssignmentId,
-            selfLearningProgressByDay: readSelfLearningProgressByDay(normalizedSelectedCourseLevel),
+            selfLearningProgressByDay: isB2CourseBook && user?.uid ? b2.byDay : readSelfLearningProgressByDay(normalizedSelectedCourseLevel),
           }),
-    [isC2CourseBook, normalizedSelectedCourseLevel, practiceProgress, progressByAssignmentId],
+    [isC2CourseBook, isB2CourseBook, normalizedSelectedCourseLevel, practiceProgress, progressByAssignmentId, b2.byDay, user?.uid],
   );
   const effectivePracticeProgress = useMemo(() => {
     if (!isC2CourseBook) return practiceProgress;
@@ -764,7 +768,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
   );
 
   useEffect(() => {
-    if (testingLevel || isC2CourseBook || loadingLessonProgress || !user?.uid || !courseCompletion?.total) return undefined;
+    if (testingLevel || isC2CourseBook || loadingLessonProgress || b2.loading || b2.error || !user?.uid || !courseCompletion?.total) return undefined;
     const timer = setTimeout(() => {
       persistCourseCompletionSnapshot({
         progress: courseCompletion,
@@ -776,7 +780,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
       });
     }, 500);
     return () => clearTimeout(timer);
-  }, [courseCompletion, isC2CourseBook, loadingLessonProgress, normalizedSelectedCourseLevel, studentProfile, user, testingLevel]);
+  }, [courseCompletion, isC2CourseBook, loadingLessonProgress, b2.loading, b2.error, normalizedSelectedCourseLevel, studentProfile, user, testingLevel]);
 
   const practiceEntries = useMemo(() => decoratedSchedule.filter((entry) => !entry.isTutorMarked && !entry.isMilestone), [decoratedSchedule]);
   const practicalCompletedCount = practiceEntries.filter((entry) => effectivePracticeProgress[entry.assignmentKey]?.completed).length;
@@ -799,6 +803,16 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
   );
 
   const groupedLessons = useMemo(() => {
+    if (isB2CourseBook && !isFrenchProgram) {
+      const groups = {};
+      B2_COURSE_BOOK_SECTIONS.forEach((section) => {
+        const entries = visibleLessons.filter((entry) => getB2CourseBookSection(entry)?.key === section.key);
+        if (entries.length) groups[section.key] = entries;
+      });
+      const otherEntries = visibleLessons.filter((entry) => !getB2CourseBookSection(entry));
+      if (otherEntries.length) groups["Additional resources"] = otherEntries;
+      return groups;
+    }
     if (!isA1CourseBook) return groupLessonsByWeek(visibleLessons);
     return visibleLessons.reduce((groups, entry) => {
       const section = getA1CourseBookSection(entry);
@@ -807,11 +821,12 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
       groups[key].push(entry);
       return groups;
     }, {});
-  }, [isA1CourseBook, visibleLessons]);
+  }, [isA1CourseBook, isB2CourseBook, isFrenchProgram, visibleLessons]);
   const weekEntries = Object.entries(groupedLessons).map(([label, lessons]) => [
     label,
     lessons,
-    isA1CourseBook ? A1_COURSE_BOOK_SECTIONS.find(({ key }) => key === label) : null,
+    isB2CourseBook && !isFrenchProgram ? B2_COURSE_BOOK_SECTIONS.find(({ key }) => key === label) :
+      isA1CourseBook ? A1_COURSE_BOOK_SECTIONS.find(({ key }) => key === label) : null,
   ]);
 
   const persistPracticeProgress = async (entry, nextValue) => {
@@ -953,7 +968,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   {isC2CourseBook
                     ? "Follow the 28-day C2 rotation. Grammar/Learn and the daily main skill sync automatically across your devices."
                     : "Follow the lessons in order. Your badges now use real submissions and marked scores from Falowen."}
-                  {loadingLessonProgress || (isC2CourseBook && loadingC2Progress) ? " Syncing progress..." : ""}
+                  {loadingLessonProgress || b2.loading || (isC2CourseBook && loadingC2Progress) ? " Syncing progress..." : ""}
                 </p>
                 {lessonProgressError ? <p style={{ margin: "6px 0 0", color: "#fee2e2", fontSize: 13 }}>{lessonProgressError}</p> : null}
               </div>
@@ -1032,7 +1047,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
               <div style={courseBookStyles.progressShell}>
                 <div style={{ ...courseBookStyles.progressFill, width: `${progressPercent}%` }} />
               </div>
-              <p style={{ margin: 0, color: "#dbeafe", fontSize: 13 }}>{isC2CourseBook ? `${completedCount} of ${courseLessons.length} days completed` : `${completedCount} of ${courseCompletion?.total || 0} required ${courseCompletion?.mode === "self-learning" ? "lessons" : "assignments"} completed`}</p>
+              <p style={{ margin: 0, color: "#dbeafe", fontSize: 13 }}>{isC2CourseBook ? `${completedCount} of ${courseLessons.length} days completed` : `${completedCount} of ${courseCompletion?.total || 0} required ${isB2CourseBook ? "core chapters" : courseCompletion?.mode === "self-learning" ? "lessons" : "assignments"} completed`}</p>
             </div>
           </section>
 
@@ -1141,7 +1156,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             {trialLevel && <a href="/campus/account?tab=billing">Join the full course</a>}
             <div style={courseBookStyles.toolbarTop}>
               <div>
-                <h3 style={{ margin: 0, fontSize: 18 }}>Lessons</h3>
+                <h3 style={{ margin: 0, fontSize: 18 }}>{isB2CourseBook && !isFrenchProgram ? `${B2_CORE_CHAPTERS.length} core chapters` : "Lessons"}</h3>
+                {isB2CourseBook && !isFrenchProgram ? <p style={{ ...styles.helperText, margin: "4px 0 0" }}>Complete the 20 core chapters. Seven supporting lessons and the existing exam practice remain optional. Original lesson numbers are preserved.</p> : null}
                 <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visibleLessons.length} shown from {decoratedSchedule.length}</p>
               </div>
               <div className="course-book-filter-row" data-a1-coursebook-tabs="true" role="group" aria-label="Course Book lesson filters" style={courseBookStyles.filterRow}>
@@ -1161,7 +1177,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 <details
                   key={weekLabel}
                   className="course-book-week"
-                  data-a1-course-section={section?.key}
+                  data-a1-course-section={isA1CourseBook ? section?.key : undefined}
+                  data-b2-course-section={isB2CourseBook ? section?.key : undefined}
                   open={!usesSharedA2B1Design || !lessons.every((entry) => isCourseBookEntryComplete(entry, practiceProgress))}
                   style={courseBookStyles.weekSection}
                 >
@@ -1198,7 +1215,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                     const canonicalSelfLearningState = !isC2CourseBook && isSelfLearningLevel
                       ? courseCompletion?.states?.find((item) => Number(item.requirement?.day) === Number(entry.day)) || null
                       : null;
-                    const canonicalSelfLearningComplete = Boolean(canonicalSelfLearningState?.completed);
+                    const canonicalSelfLearningComplete = isB2CourseBook && user?.uid ? getB2CompletionSectionState(entry.day, b2.byDay[entry.day] || {}).completed : Boolean(canonicalSelfLearningState?.completed);
                     const practiceMeta = isSelfLearningLevel
                       ? (canonicalSelfLearningComplete ? ASSIGNMENT_STATUSES.milestoneComplete : ASSIGNMENT_STATUSES.inProgress)
                       : (practiceState.completed ? ASSIGNMENT_STATUSES.selfMarkedComplete : ASSIGNMENT_STATUSES.practiceOnly);
@@ -1219,6 +1236,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                 {isCurrent ? <span style={{ ...courseBookStyles.chip, background: "#dbeafe", borderColor: "#93c5fd", color: "#1d4ed8" }}>Current</span> : null}
                                 {isC2CourseBook ? <span style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getC2SkillLabel(entry.day)?.label}</span> : null}
                                 {isB2CourseBook ? <span data-b2-main-skill={getB2SkillLabel(entry.day)?.label || ""} style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getB2SkillLabel(entry.day)?.label}</span> : null}
+                                {isB2CourseBook && section?.coreDay && Number(entry.day) !== section.coreDay ? <span style={courseBookStyles.chip}>Vertiefung · Optional</span> : null}
+                                {isB2CourseBook && section?.key === "b2-exam-preparation" ? <span style={courseBookStyles.chip}>Optional exam practice</span> : null}
                                 {entry.chapter ? <span style={courseBookStyles.chip}>Chapter {entry.chapter}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
                                 {entry.sessionType === "app_assessment" ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}

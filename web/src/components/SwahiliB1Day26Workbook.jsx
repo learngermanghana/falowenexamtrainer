@@ -1,6 +1,7 @@
 import SwahiliObjectiveQuestions, { allObjectiveQuestionsAnswered } from "./SwahiliObjectiveQuestions";
 import { ReadingExamFrame, ReadingExamDocument } from "./ReadingExamLayout";
 import React from "react";
+import WorkbookDayMusic from "./WorkbookDayMusic";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { db } from "../firebase";
@@ -13,7 +14,34 @@ import { Day26Grammar, Day26Speaking, Day26Writing } from "./SwahiliB1Day26Learn
 import SwahiliReviewDraft, { SwahiliFinalSubmit } from "./SwahiliReviewDraft";
 import "./SwahiliCourseBook.css";
 
-const tabs = SWAHILI_B1_WORKBOOK_TABS;
+const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS];
+const musicQuestions = [
+  {
+    "prompt": "Kwa nini treni ilichelewa?",
+    "answer": "Kwa sababu ya matatizo ya kiufundi.",
+    "english": "Why was the train delayed?"
+  },
+  {
+    "prompt": "Wasafiri walichelewa kwa muda gani?",
+    "answer": "Walichelewa kwa saa moja.",
+    "english": "How long were the travellers delayed?"
+  },
+  {
+    "prompt": "Ni kitu gani kilipotea, na ni vitu gani vilibaki salama?",
+    "answer": "Begi lilipotea; tiketi haikupotea na pasipoti ilikuwa salama.",
+    "english": "What was lost, and what remained safe?"
+  },
+  {
+    "prompt": "Kwa nini msafiri alitengeneza nakala za nyaraka?",
+    "answer": "Ili asipate shida ugenini.",
+    "english": "Why did the traveller make copies of the documents?"
+  },
+  {
+    "prompt": "Wimbo unatoa ushauri gani kuhusu matatizo ya safari?",
+    "answer": "Jiandae mapema, kuwa na subira, tafuta suluhisho na usikate tamaa.",
+    "english": "What advice does the song give about travel problems?"
+  }
+];
 export default function SwahiliB1Day26Workbook({uid}) {
   const {user} = useAuth();
   const [activeTab, selectTab] = useSwahiliWorkbookTab(tabs);
@@ -26,6 +54,7 @@ export default function SwahiliB1Day26Workbook({uid}) {
     <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 26 · 9.26</p><h1>{title}</h1><p>Jifunze kueleza changamoto za safari, kutoa suluhisho na ushauri kwa kutumia viunganishi vya B1.</p></header>
     <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 26" renderLegacyGrammarPanel={false} />
     <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab=>tab.key===activeTab).label}>
+      {activeTab==="references" && <><WorkbookDayMusic program="swahili" level="B1" day={26} hideLegacyNotes /><section><h3>Maswali kuhusu wimbo</h3>{musicQuestions.map(q => <details key={q.prompt}><summary>{q.prompt}</summary><p>{q.answer}</p></details>)}</section></>}
       {activeTab==="grammar" && <Day26Grammar />}
       {activeTab==="sprechen" && <Day26Speaking />}
       {activeTab==="schreiben" && <Day26Writing value={essay} onChange={value=>update("writing","essay",value)} />}

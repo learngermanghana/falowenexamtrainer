@@ -5,6 +5,7 @@ import {
 } from "../data/courseCompletionJourney";
 import { persistCourseCompletionSnapshot } from "../services/courseCompletionSnapshotService";
 import { useLessonProgress } from "./useLessonProgress";
+import { useB2CourseProgress } from "./useB2CourseProgress";
 
 export const COURSE_COMPLETION_PROGRESS_EVENT = "falowen:course-completion-progress";
 
@@ -12,6 +13,7 @@ export const useCourseCompletionProgress = ({ studentProfile, user, level } = {}
   const normalizedLevel = String(level || studentProfile?.level || "").trim().toUpperCase();
   const [revision, setRevision] = useState(0);
   const lessonProgress = useLessonProgress({ studentProfile, user, level: normalizedLevel });
+  const b2 = useB2CourseProgress({enabled: normalizedLevel === "B2", user});
   const refresh = useCallback(() => {
     setRevision((value) => value + 1);
     if (typeof lessonProgress.refresh === "function") lessonProgress.refresh();
@@ -35,13 +37,13 @@ export const useCourseCompletionProgress = ({ studentProfile, user, level } = {}
       buildCourseCompletionProgress({
         level: normalizedLevel,
         progressByAssignmentId: lessonProgress.progressByAssignmentId,
-        selfLearningProgressByDay: readSelfLearningProgressByDay(normalizedLevel),
+        selfLearningProgressByDay: normalizedLevel === "B2" && user?.uid ? b2.byDay : readSelfLearningProgressByDay(normalizedLevel),
       }),
-    [lessonProgress.progressByAssignmentId, normalizedLevel, revision],
+    [lessonProgress.progressByAssignmentId, normalizedLevel, revision, b2.byDay, user?.uid],
   );
 
   useEffect(() => {
-    if (lessonProgress.loading || !user?.uid || !progress?.total) return undefined;
+    if (lessonProgress.loading || b2.loading || b2.error || !user?.uid || !progress?.total) return undefined;
 
     const timer = setTimeout(() => {
       persistCourseCompletionSnapshot({
@@ -55,12 +57,12 @@ export const useCourseCompletionProgress = ({ studentProfile, user, level } = {}
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [lessonProgress.loading, normalizedLevel, progress, studentProfile, user]);
+  }, [lessonProgress.loading, b2.loading, b2.error, normalizedLevel, progress, studentProfile, user]);
 
   return {
     progress,
-    loading: lessonProgress.loading,
-    error: lessonProgress.error,
+    loading: lessonProgress.loading || b2.loading,
+    error: b2.error || lessonProgress.error,
     source: lessonProgress.source,
     refresh,
   };

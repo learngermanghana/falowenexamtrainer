@@ -63,6 +63,22 @@ function createSaveHandler({env=process.env,fetchImpl=fetch}={}) {
       });
       const account=identity.ok?(await identity.json()).users?.[0]:null;
       if(!account?.localId || account.disabled)return res.status(401).json({ok:false,error:'Your Falowen session has expired.'});
+      if(req.body?.action==='readLipSync') {
+        const objectKey=req.body.objectKey;
+        if(typeof objectKey!=='string' || (!musicTrackFromKey(objectKey) && !isSwahiliMusicKey(objectKey)))return res.status(400).json({ok:false,error:'Choose an exact music recording.'});
+        if(!ownerAllowed(account.localId,env) && !await verifyStaffTimingAccess(token,objectKey,fetchImpl))return res.status(403).json({ok:false,error:'Music Studio access for this recording’s language is required.'});
+        const sidecar=objectKey.replace(/\.mp3(?:\.mpeg)?$/i,'.lipsync.json');
+        const response=await fetchImpl(signObject({key:sidecar},env).url,{signal:AbortSignal.timeout(10000)});
+        if(response.status===404)return res.status(404).json({ok:false,error:'No matching lip-sync available.'});
+        if(!response.ok)return res.status(503).json({ok:false,error:'Lip-sync storage is unavailable.'});
+        if(Number(response.headers.get('content-length'))>3000000)return res.status(413).json({ok:false,error:'Lip-sync file is too large.'});
+        const reader=response.body.getReader(), chunks=[];let size=0;
+        try { while(true) {const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>3000000)throw Error('Lip-sync file is too large');chunks.push(Buffer.from(value));} }
+        finally {await reader.cancel().catch(()=>{});}
+        const pack=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if(pack?.version!==1 || !/^[a-f0-9]{64}$/.test(pack.recordingSha256||'') || !Array.isArray(pack.mouthCues) || pack.mouthCues.length>50000)return res.status(422).json({ok:false,error:'Invalid lip-sync sidecar.'});
+        return res.status(200).json({ok:true,pack});
+      }
       const payload=validateTimingUpload(req.body);
       if(!ownerAllowed(account.localId,env) && !await verifyStaffTimingAccess(token,payload.objectKey,fetchImpl))return res.status(403).json({ok:false,error:'Music Studio access for this recording’s language is required.'});
       const mp3=signObject({key:payload.objectKey},env);

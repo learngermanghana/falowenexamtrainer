@@ -1,3 +1,4 @@
+import { C1_OPINION_TEMPLATE_CHEAT_SHEET_ITEMS } from "./c1ApprovedOpinionEssayTemplate";
 import { LETTER_PATTERNS } from "./consistentWritingPatterns";
 import { C1_FORMAL_EMAIL_TEMPLATE } from "./c1FormalEmailTemplate";
 
@@ -56,19 +57,9 @@ export const C1_WRITING_CHEAT_SHEET = [
   },
   {
     id: "c1-opinion-essay-template",
-    title: "C1 MEINUNGSBEITRAG / ERÖRTERUNG · Use this for C1 opinion essay questions with Pflichtpunkte, Gegenargument and proposal",
+    title: "C1 MEINUNGSBEITRAG / ERÖRTERUNG · Gleiche Vorlage wie im Schreibfeld",
     layout: "template",
-    items: [
-      { phrase: "Aufgabe lesen", meaning: "Markiere zuerst: Thema, Leitfrage, Pflichtpunkte, gefordertes Register und Wortzahl." },
-      { phrase: "Einleitung", meaning: "In der aktuellen Diskussion um [Thema] stellt sich die Frage, inwiefern [Leitfrage]. Dabei geht es nicht nur um [Aspekt 1], sondern auch um [Aspekt 2]." },
-      { phrase: "These / Position", meaning: "Ich vertrete die Auffassung, dass [klare Position], sofern [Bedingung oder Einschränkung]." },
-      { phrase: "Argument 1 + Beispiel", meaning: "Ein zentrales Argument dafür ist, dass [Argument 1]. Dies zeigt sich beispielsweise daran, dass [konkretes Beispiel]." },
-      { phrase: "Argument 2 + Folge", meaning: "Darüber hinaus wirkt sich [Aspekt] positiv/negativ auf [Bereich] aus, weil [Begründung]. Folglich [Konsequenz]." },
-      { phrase: "Herausforderung / Gegenargument", meaning: "Kritiker führen an, dass [Gegenargument]. Diese Position ist insofern nachvollziehbar, als [Teilzustimmung]. Dem ist jedoch entgegenzuhalten, dass [Entkräftung]." },
-      { phrase: "Kritische Distanzierung", meaning: "Häufig wird behauptet, [Konjunktiv I/II: es sei / es könne / es müsse]. Diese Sichtweise greift jedoch zu kurz, da [eigene Bewertung]." },
-      { phrase: "Eigene Lösung / Vorschlag", meaning: "Aus diesem Grund sollte [Akteur: Staat/Schule/Unternehmen/Gesellschaft] [konkrete Maßnahme] umsetzen. Entscheidend wäre dabei, dass [Bedingung]." },
-      { phrase: "Schluss", meaning: "Zusammenfassend lässt sich feststellen, dass [Thema] differenziert betrachtet werden muss. Unter Berücksichtigung beider Seiten überwiegt aus meiner Sicht [abschließende Bewertung], solange [Bedingung/Ausblick]." },
-    ],
+    items: C1_OPINION_TEMPLATE_CHEAT_SHEET_ITEMS,
   },
   {
     id: "c1-formal-letter-template",

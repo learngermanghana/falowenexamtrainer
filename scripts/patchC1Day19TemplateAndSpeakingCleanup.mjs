@@ -42,26 +42,9 @@ Eine mögliche Alternative bestünde darin, ... Ich bin der Auffassung, dass die
 
 Zusammenfassend lässt sich festhalten, dass [Thema] differenziert betrachtet werden muss. Meines Erachtens sollte eine ausgewogene und sinnvolle Lösung gefunden werden, da sowohl individuelle Bedürfnisse als auch gesellschaftliche Interessen berücksichtigt werden müssen.`;
 
-const newTemplateBody = `In der heutigen Zeit wird oft über [Thema] diskutiert. Dieses Thema ist von großer Bedeutung, da es sowohl [Bereich 1] als auch [Bereich 2] betrifft. Ich vertrete die Ansicht, dass [eigene Meinung].
-
-Zunächst ist festzustellen, dass [Grund / Hauptargument].
-
-Andererseits sollte berücksichtigt werden, dass [Gegenargument / Nachteil].
-
-Eine mögliche Lösung oder Alternative wäre, dass [Vorschlag / Alternative].
-
-Zusammenfassend lässt sich festhalten, dass [kurzes Fazit]. Ich bin der Auffassung, dass [eigene Position].`;
-
 let workspace = fs.readFileSync(workspacePath, "utf8");
-const declaration = (body) => `export const C1_OPINION_ESSAY_TEMPLATE = \`${body}\`;`;
-const newDeclaration = declaration(newTemplateBody);
-
-for (const oldBody of [legacyAdvantagesTemplate, previousGoetheTemplate, lighterGoetheTemplate]) {
-  const oldDeclaration = declaration(oldBody);
-  if (workspace.includes(oldDeclaration)) workspace = workspace.replace(oldDeclaration, newDeclaration);
-}
-if (!workspace.includes(newDeclaration)) {
-  throw new Error("The approved concise C1 essay template is missing.");
+if (!workspace.includes("export const C1_OPINION_ESSAY_TEMPLATE = C1_APPROVED_OPINION_ESSAY_TEMPLATE;")) {
+  throw new Error("The shared C1 essay template is missing.");
 }
 
 const legacyAnchor = "export const LEGACY_C1_OPINION_ESSAY_TEMPLATES = [";
@@ -86,4 +69,4 @@ if (lessonPage.includes("C1SpeakGrammarGuide") && duplicateCount > 0) {
 }
 
 fs.writeFileSync(lessonPagePath, lessonPage, "utf8");
-console.log("C1 now migrates untouched drafts to the approved concise template and keeps one speaking question.");
+console.log("C1 now migrates untouched drafts to the shared four-point template and keeps one speaking question.");

@@ -3,17 +3,17 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 
-test("C1 Course Book cheat sheet shows the new six-part opinion template", () => {
+test("C1 Course Book cheat sheet shows the new four-point Redemittel and examples", () => {
   render(<WritingCheatSheetTabs level="C1" day={9}><div>Writing task</div></WritingCheatSheetTabs>);
   userEvent.click(screen.getByRole("tab", { name: "Cheat Sheet" }));
-
   expect(screen.getByText(/Das Thema \[Thema\] gewinnt im öffentlichen Diskurs/)).toBeInTheDocument();
-  expect(screen.getByText(/Zunächst lässt sich anführen, dass \[Hauptargument\]/)).toBeInTheDocument();
-  expect(screen.getByText(/Als anschauliches Beispiel hierfür lässt sich \[konkretes Beispiel\]/)).toBeInTheDocument();
-  expect(screen.getByText(/Demgegenüber muss jedoch eingeräumt werden/)).toBeInTheDocument();
-  expect(screen.getByText(/Um dieser Herausforderung wirksam zu begegnen/)).toBeInTheDocument();
-  expect(screen.getByText(/Zusammenfassend lässt sich festhalten, dass trotz der Einwände/)).toBeInTheDocument();
-  expect(screen.queryByText(/In der heutigen Zeit wird oft über \[Thema\] diskutiert/)).not.toBeInTheDocument();
+  expect(screen.getByText(/1\. Erklären/)).toBeInTheDocument();
+  expect(screen.getByText(/In Anbetracht der aktuellen Lage/)).toBeInTheDocument();
+  expect(screen.getByText(/am Beispiel der globalen Medien/)).toBeInTheDocument();
+  expect(screen.getByText(/Ungeachtet vermeintlicher Vorteile/)).toBeInTheDocument();
+  expect(screen.getByText(/lokale Bildungsprojekte gezielt zu fördern/)).toBeInTheDocument();
+  expect(screen.queryByText(/Zunächst lässt sich anführen, dass \[Hauptargument\]/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Zusammenfassend lässt sich festhalten, dass trotz der Einwände/)).not.toBeInTheDocument();
 });
 
 test("C1 Course Book formal email cheat sheet includes subject, polite argument and Konjunktiv II", () => {

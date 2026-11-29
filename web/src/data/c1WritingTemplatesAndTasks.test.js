@@ -16,16 +16,17 @@ describe("C1 writing practice template consistency", () => {
     expect(section.items[6].meaning).toContain("Mit freundlichen Grüßen");
   });
 
-  test("C1 opinion template has six complete paragraphs including concrete example and counterargument", () => {
+  test("C1 opinion template has introduction and four content points, shared with cheat sheet", () => {
     const paragraphs = C1_APPROVED_OPINION_ESSAY_TEMPLATE.split(/\n\n+/);
-    expect(paragraphs).toHaveLength(6);
-    expect(paragraphs[0]).toContain("öffentlichen Diskurs");
-    expect(paragraphs[1]).toContain("Zunächst lässt sich anführen");
-    expect(paragraphs[2]).toContain("Als anschauliches Beispiel");
-    expect(paragraphs[3]).toContain("Nichtsdestoweniger");
-    expect(paragraphs[4]).toContain("zielführende Alternative");
-    expect(paragraphs[5]).toContain("trotz der Einwände");
-    expect(C1_APPROVED_OPINION_ESSAY_TEMPLATE).not.toContain("In der heutigen Zeit wird oft");
+    const section = C1_WRITING_CHEAT_SHEET.find(({id}) => id === "c1-opinion-essay-template");
+    expect(paragraphs).toHaveLength(5);
+    expect(section.items.map(item => item.meaning)).toEqual(paragraphs);
+    expect(section.items.slice(1).every(item => item.grammar && item.example)).toBe(true);
+    expect(paragraphs[1]).toContain("In Anbetracht");
+    expect(paragraphs[2]).toContain("am Beispiel");
+    expect(paragraphs[3]).toContain("Ungeachtet");
+    expect(paragraphs[4]).toContain("Eine erfolgversprechende Möglichkeit");
+    expect(C1_APPROVED_OPINION_ESSAY_TEMPLATE).not.toContain("Nichtsdestoweniger");
   });
 
   test("C1 Exams Room has 10 unique four-point tasks in each of two parts", () => {
