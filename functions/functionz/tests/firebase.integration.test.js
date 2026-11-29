@@ -99,7 +99,7 @@ const writeFirestoreDocument = async (idToken, path, fields) => {
   });
 
   if (!response.ok) {
-    throw new Error(`Firestore write failed: ${response.status}`);
+    throw new Error(`Firestore write failed: ${response.status} ${await response.text()}`);
   }
 
   return response.json();

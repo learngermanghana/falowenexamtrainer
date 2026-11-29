@@ -82,8 +82,8 @@ const fields = (values) => ({
   ),
 });
 
-const write = (token, path, values) =>
-  fetch(`${DB_URL}/${path}`, {
+const write = async (token, path, values) => {
+  const response = await fetch(`${DB_URL}/${path}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -91,6 +91,9 @@ const write = (token, path, values) =>
     },
     body: JSON.stringify(fields(values)),
   });
+  if (response.status === 400) throw new Error(`Firestore emulator rejected test write: ${await response.text()}`);
+  return response;
+};
 
 const read = (token, path) =>
   fetch(`${DB_URL}/${path}`, {
