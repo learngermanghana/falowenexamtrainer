@@ -6,6 +6,7 @@ const COURSE_LISTENING_DAYS = Object.freeze({
   A2: new Set([6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 24, 26, 27, 28]),
   B1: new Set([6, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28]),
   B2: new Set([2, 6, 10, 14, 18, 22, 26]),
+  C1: new Set([2]),
   C2: new Set([2, 6, 10, 14, 18, 22, 26]),
 });
 const A1_LISTENING_DAYS = COURSE_LISTENING_DAYS.A1;
@@ -126,6 +127,7 @@ const validateCourseAudioKey = ({ level, day, key }) => {
   // Only the reviewed Day 21 classroom object may receive an authenticated signed URL.
   if (normalizedLevel === "A2" && normalizedDay === 21
     && normalizedKey !== "a2/day-21/day-21.mp3") return null;
+  if (normalizedLevel === "C1" && normalizedKey !== "c1/day-02/falowen-c1-hoeren-kultur-und-identitat.mp3") return null;
   if (!isAudioObjectKey(normalizedKey)) return null;
 
   return { level: normalizedLevel, day: normalizedDay, key: normalizedKey };

@@ -509,3 +509,18 @@ describe("A1/A2/B1/B2/C2 R2 course audio", () => {
     expect(b2.level).toBe("B2");
   });
 });
+
+
+test("C1 Day 2 signs only the approved recording, not other course or exam assets", async () => {
+  const key = "c1/day-02/falowen-c1-hoeren-kultur-und-identitat.mp3";
+  expect(validateCourseAudioKey({ level: "C1", day: 2, key })).toEqual({ level: "C1", day: 2, key });
+  expect(validateCourseAudioKey({ level: "C1", day: 3, key })).toBeNull();
+  expect(validateCourseAudioKey({ level: "C1", day: 2, key: "c1/day-02/other.mp3" })).toBeNull();
+  expect(validateCourseAudioKey({ level: "C1", day: 2, key: "c1/exam-horen-1/teil-1.mp3" })).toBeNull();
+  const { createCourseAudioSignedUrl } = require("../r2CourseAudio");
+  const signed = await createCourseAudioSignedUrl({ level: "C1", day: 2, key, env: {
+    R2_ACCOUNT_ID: "1234567890abcdef", R2_ACCESS_KEY_ID: "test-access", R2_SECRET_ACCESS_KEY: "test-secret", R2_AUDIO_BUCKET: "falowen-course-audio"
+  } });
+  expect(signed.url).toContain("/" + key);
+  expect(signed.url).toContain("X-Amz-Signature=");
+});

@@ -284,68 +284,60 @@ export const C1_PHASE2_LESSONS = [
         "multilayered"
       ]
     ],
-    "instruction": "Hören Sie die drei Buchvorstellungen einmal. Ordnen Sie jede Aussage dem passenden Buch zu. A: Zwischen zwei Sprachen; B: Zugehörigkeit im Wandel; C: Begegnungen in der Stadt. Mehrfachzuordnungen sind möglich.",
-    "text": "Willkommen in unserem Bücherpodcast. Heute stellen wir drei erfundene Bücher über Identität vor. Buch A, Zwischen zwei Sprachen, begleitet Familien, deren Kinder mit mehreren Sprachen aufwachsen. Die Autorin beobachtet, wie Geschwister ihre Sprachen je nach Gesprächspartner wechseln. Sie widerspricht der Annahme, ein solcher Wechsel sei automatisch Ausdruck sprachlicher Unsicherheit. Stattdessen könne er eine kommunikative Ressource sein. Auf institutionelle Fragen geht sie kaum ein. Buch B, Zugehörigkeit im Wandel, nimmt die Perspektive von Menschen ein, die im Erwachsenenalter ihr Herkunftsland verlassen haben. Es beruht auf wiederholten Interviews über mehrere Jahre. Besonders interessant ist, dass sich die Selbsteinschätzung einiger Befragter veränderte, obwohl ihre Lebensumstände weitgehend gleich blieben. Der Autor warnt davor, Zugehörigkeit als unveränderliche Eigenschaft zu verstehen. Buch C, Begegnungen in der Stadt, untersucht öffentliche Bibliotheken und Nachbarschaftszentren. An konkreten Beispielen wird gezeigt, wie gemeinsame Aktivitäten Begegnungen ermöglichen. Allerdings reicht ein kostenloses Angebot allein nicht aus: Öffnungszeiten und sprachliche Barrieren können den Zugang einschränken. Das Buch enthält praktische Empfehlungen für kommunale Einrichtungen.",
+    "instruction": "Lesen Sie zuerst die Fragen. Hören Sie das Gespräch zwischen Elena und Leon und wählen Sie jeweils die richtige Antwort.",
+    "audioKey": "c1/day-02/falowen-c1-hoeren-kultur-und-identitat.mp3",
+    "audioTitle": "Kultur und Identität",
+    "text": "",
     "questions": [
       [
-        "1. Sprachwechsel wird als mögliche Stärke verstanden.",
+        "Was vermutet Elena bezüglich der Sprache und der Identität?",
         [
-          "A",
-          "B",
-          "C"
+          "Dass Sprache unser Weltbild so fundamental bestimmt, dass man in jeder Sprache ein anderer Mensch ist",
+          "Dass Sprache keinerlei Einfluss auf unser Verhalten hat",
+          "Dass nur mehrsprachige Menschen eine echte Identität besitzen"
         ],
         0,
-        "Buch A bezeichnet den Wechsel als kommunikative Ressource."
+        "dass Sprache unser Weltbild so fundamental bestimmt, dass man in jeder Sprache quasi ein anderer Mensch ist"
       ],
       [
-        "2. Die Untersuchung begleitet dieselben Personen über längere Zeit.",
+        "Wie bewertet Leon die These, dass die Muttersprache unser Denken vollständig determiniert?",
         [
-          "A",
-          "B",
-          "C"
+          "Er stimmt ihr bedingungslos zu",
+          "Er findet sie übertrieben und meint, sie determiniert das Denken nicht vollständig",
+          "Er hält sie für wissenschaftlich unbestätigt"
         ],
         1,
-        "Buch B beruht auf wiederholten Interviews über mehrere Jahre."
+        "Natürlich prägt die Muttersprache unser Denken, aber sie determiniert es doch nicht vollständig."
       ],
       [
-        "3. Empfehlungen richten sich an öffentliche Einrichtungen.",
+        "Welches Phänomen bemerkt Elena oft, wenn sie sich in einer Fremdsprache bewegt?",
         [
-          "A",
-          "B",
-          "C"
-        ],
-        2,
-        "Buch C enthält Empfehlungen für kommunale Einrichtungen."
-      ],
-      [
-        "4. Ein kostenloses Angebot genügt nicht für gleichberechtigten Zugang.",
-        [
-          "A",
-          "B",
-          "C"
-        ],
-        2,
-        "Öffnungszeiten und sprachliche Barrieren werden in Buch C genannt."
-      ],
-      [
-        "5. Eine veränderte Selbstwahrnehmung ist auch ohne neue Lebensumstände möglich.",
-        [
-          "A",
-          "B",
-          "C"
+          "Dass sie ihre Muttersprache vergisst",
+          "Dass sie Nuancen in ihrem Verhalten anpasst",
+          "Dass sie sich unsicher und fremd fühlt"
         ],
         1,
-        "Genau das beobachtet Buch B bei einigen Befragten."
+        "dass ich Nuancen in meinem Verhalten anpasse."
       ],
       [
-        "6. Die Wahl der Sprache hängt von der Gesprächssituation ab.",
+        "Wie charakterisiert Leon die Identität in der heutigen globalisierten Welt?",
         [
-          "A",
-          "B",
-          "C"
+          "Als etwas streng Monolithisches",
+          "Als durch hybride Identitäten geprägt",
+          "Als rein nationale Zugehörigkeit"
         ],
-        0,
-        "Buch A beschreibt den Wechsel je nach Gesprächspartner."
+        1,
+        "viele Menschen doch durch hybride Identitäten geprägt."
+      ],
+      [
+        "Wie definiert Leon den Begriff Kultur am Ende des Gesprächs?",
+        [
+          "Als ein starres Korsett",
+          "Als eine veraltete Tradition",
+          "Als einen dynamischen Prozess"
+        ],
+        2,
+        "Kultur ist eben kein starres Korsett, sondern ein dynamischer Prozess."
       ]
     ]
   },

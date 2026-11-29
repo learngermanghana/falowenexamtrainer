@@ -47,7 +47,7 @@ const { PART_KEYS: B1_MOCK3_AUDIO, verifyB1Mock3Audio } = require("./b1Mock3Publ
 const { PART_KEYS: B1_MOCK4_AUDIO, verifyB1Mock4Audio } = require("./b1Mock4PublishedAudio");
 const { resolveTrialAudioRequest } = require("./freeHoerenTrial");
 const { getPublishableLessons, isPublisherOwner, validatePublication, publishHoerenLesson, signedStudioUrl, toStudentLesson, scoreHoerenLesson, normaliseAssignmentId } = require("./courseHoerenPublishing");
-const { validateA1AudioKey, validateA1MockAudioKey, validateA1ExamHorenAudioKey, validateA2AudioKey, validateA2MockAudioKey, validateB1AudioKey, validateB1MockAudioKey, validateB2MockAudioKey, validateC1ExamHorenAudioKey, validateC2AudioKey, validateB2AudioKey, createA1AudioSignedUrl, createA1MockAudioSignedUrl, createA1ExamHorenAudioSignedUrl, createA2AudioSignedUrl, createA2MockAudioSignedUrl, createB1AudioSignedUrl, createB1MockAudioSignedUrl, createB2MockAudioSignedUrl, createC1ExamHorenAudioSignedUrl, createC2AudioSignedUrl, createB2AudioSignedUrl, hasCourseMediaStaffAccess, hasCourseMediaLevelAccess } = require("./r2CourseAudio");
+const { validateCourseAudioKey, createCourseAudioSignedUrl, validateA1AudioKey, validateA1MockAudioKey, validateA1ExamHorenAudioKey, validateA2AudioKey, validateA2MockAudioKey, validateB1AudioKey, validateB1MockAudioKey, validateB2MockAudioKey, validateC1ExamHorenAudioKey, validateC2AudioKey, validateB2AudioKey, createA1AudioSignedUrl, createA1MockAudioSignedUrl, createA1ExamHorenAudioSignedUrl, createA2AudioSignedUrl, createA2MockAudioSignedUrl, createB1AudioSignedUrl, createB1MockAudioSignedUrl, createB2MockAudioSignedUrl, createC1ExamHorenAudioSignedUrl, createC2AudioSignedUrl, createB2AudioSignedUrl, hasCourseMediaStaffAccess, hasCourseMediaLevelAccess } = require("./r2CourseAudio");
 const { appendStudentToStudentsSheetSafely } = require("./studentsSheet");
 const { createLogger, logRequest } = require("./logger");
 const { incrementCounter, getMetricsSnapshot } = require("./metrics");
@@ -1730,6 +1730,50 @@ app.get("/course-media/c2/audio-url", async (req, res) => {
     }
     console.error("Failed to create C2 audio playback URL", error);
     return res.status(500).json({ error: "Could not prepare this C2 audio right now." });
+  }
+});
+
+app.get("/course-media/c1/audio-url", async (req, res) => {
+  try {
+    const authedUser = await requireAuthenticatedUser(req, res, { allowGuest: false });
+    if (!authedUser) return;
+
+    const day = Number(req.query?.day);
+    const key = String(req.query?.key || "").trim();
+    const validated = validateCourseAudioKey({ level: "C1", day, key });
+    if (!validated) {
+      return res.status(400).json({ error: "Invalid C1 audio request" });
+    }
+
+    const db = getFirestoreSafe();
+    if (!db) return res.status(503).json({ error: "Student access service is unavailable" });
+
+    const profileMatch = await findAuthedStudentProfile(db, authedUser);
+    const student = profileMatch?.data || null;
+    const accessBlockReason = getC1MediaAccessBlockReason({ authedUser, student });
+    if (accessBlockReason) {
+      return res.status(403).json({
+        error: "C1 audio access is not available for this account.",
+        code: accessBlockReason,
+      });
+    }
+
+    const signed = await createCourseAudioSignedUrl(validated);
+    res.set("Cache-Control", "private, no-store");
+    return res.json({
+      url: signed.url,
+      expiresAt: signed.expiresAt,
+    });
+  } catch (error) {
+    if (error?.code === "R2_AUDIO_NOT_CONFIGURED") {
+      console.error("C1 R2 audio is not configured", error?.missing || error?.message);
+      return res.status(503).json({ error: "C1 audio storage is not configured yet." });
+    }
+    if (error?.code === "INVALID_COURSE_AUDIO_KEY") {
+      return res.status(400).json({ error: "Invalid C1 audio request" });
+    }
+    console.error("Failed to create C1 audio playback URL", error);
+    return res.status(500).json({ error: "Could not prepare this C1 audio right now." });
   }
 });
 
