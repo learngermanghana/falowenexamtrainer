@@ -1,4 +1,7 @@
 import { getCurriculumEntriesForLevel } from "./curriculumManifest";
+import { B2_REQUIRED_SOURCE_DAYS, getB2CourseBookSection } from "./b2CoreCurriculum";
+import { getB2SkillFocus } from "./b2SkillCycle";
+import { getB2ListeningPractice, hasB2ListeningSource } from "./b2ListeningPractice";
 
 const DEFAULT_COMPLETION_JOURNEY = {
   videoUrl: "",
@@ -80,7 +83,7 @@ export const COURSE_COMPLETION_TOTALS = Object.freeze({
   A1: 19,
   A2: 28,
   B1: 28,
-  B2: 28,
+  B2: B2_REQUIRED_SOURCE_DAYS.length,
   C1: 28,
 });
 
@@ -210,13 +213,11 @@ const getTutorRequirements = (level) => {
 };
 
 const getSelfLearningRequirements = (level) => {
-  const entries = getCurriculumEntriesForLevel(level).filter((entry) => {
-    const day = numericDay(entry);
-    return day >= 1 && day <= COURSE_COMPLETION_TOTALS[level];
-  });
+  const requiredDays = level === "B2" ? B2_REQUIRED_SOURCE_DAYS : Array.from({ length: COURSE_COMPLETION_TOTALS[level] }, (_, index) => index + 1);
+  const entries = getCurriculumEntriesForLevel(level).filter(entry => requiredDays.includes(numericDay(entry)));
 
   const requirements = [];
-  for (let day = 1; day <= COURSE_COMPLETION_TOTALS[level]; day += 1) {
+  for (const day of requiredDays) {
     const dayEntries = entries.filter((entry) => numericDay(entry) === day);
     const preferred = dayEntries.find((entry) => entry.progressionEligible === true) || dayEntries[0] || {};
     const base = requirementFromEntry({ ...preferred, assignmentDay: day }, level);
@@ -224,7 +225,7 @@ const getSelfLearningRequirements = (level) => {
       ...base,
       day,
       assignmentKey: `${level}-DAY-${day}`,
-      label: buildRequirementLabel({ chapter: base.chapter, day, title: base.title }),
+      label: level === "B2" ? getB2CourseBookSection({day}).title : buildRequirementLabel({ chapter: base.chapter, day, title: base.title }),
       route: buildCourseRoute({ level, day, chapter: base.chapter }),
       kind: "lesson",
     });
@@ -300,6 +301,18 @@ export const getSelfLearningSectionState = (progress = {}) => {
   };
 };
 
+// B2 uses Grammar/Learn + the original day's rotating main skill. C1 keeps
+// the legacy Learn/Speak/Write/Finish contract. Match the B2 workbook's
+// existing policy when an authored listening recording is not yet available.
+export const getB2CompletionSectionState = (day, progress = {}) => {
+  const skill = getB2SkillFocus(day);
+  const learn = progress.learnDone === true;
+  const skillField = {lesen:"lesenDone",hoeren:"hoerenDone",speak:"speakDone",write:"writeDone"}[skill];
+  const waitingForListeningSource = skill === "hoeren" && !hasB2ListeningSource(getB2ListeningPractice(day));
+  const skillDone = Boolean(skillField && (progress[skillField] === true || waitingForListeningSource));
+  return { learn, skill, skillDone, waitingForListeningSource, completed: learn && skillDone };
+};
+
 export const getSelfLearningProgressStorageKey = (level, day) =>
   `falowen:${normalizeLevel(level).toLowerCase()}:day${Number(day || 0)}:standard-journey:progress`;
 
@@ -310,9 +323,11 @@ export const readSelfLearningProgressByDay = (level = "", storage) => {
   if (!activeStorage) return {};
 
   const result = {};
-  for (let day = 1; day <= COURSE_COMPLETION_TOTALS[normalizedLevel]; day += 1) {
+  const sourceDayCount = normalizedLevel === "B2" ? 28 : COURSE_COMPLETION_TOTALS[normalizedLevel];
+  for (let day = 1; day <= sourceDayCount; day += 1) {
     try {
-      const raw = activeStorage.getItem(getSelfLearningProgressStorageKey(normalizedLevel, day));
+      const key = getSelfLearningProgressStorageKey(normalizedLevel, day);
+      const raw = normalizedLevel === "B2" ? activeStorage.getItem(key + "-v2") : activeStorage.getItem(key);
       result[day] = raw ? JSON.parse(raw) : {};
     } catch {
       result[day] = {};
@@ -359,7 +374,9 @@ export const buildCourseCompletionProgress = ({
         ...tutorRequirementState(record),
       };
     }
-    const sectionState = getSelfLearningSectionState(selfLearningProgressByDay[requirement.day] || {});
+    const sectionState = normalizedLevel === "B2"
+      ? getB2CompletionSectionState(requirement.day, selfLearningProgressByDay[requirement.day] || {})
+      : getSelfLearningSectionState(selfLearningProgressByDay[requirement.day] || {});
     return {
       requirement,
       completed: sectionState.completed,

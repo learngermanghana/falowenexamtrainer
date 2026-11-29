@@ -1,6 +1,6 @@
-// Presentation-only curriculum map. Source days are immutable lesson/assessment/media identities.
+// Canonical B2 core completion map. Source days are immutable lesson/assessment/media identities.
 // Core chapter numbers are NEW presentation labels; never use them as route day or assignment IDs.
-// Completion requirements remain unchanged until coordinated server/admin migration.
+// Only core source days count toward Course Book completion; supporting days remain accessible.
 const rows = [
   [
     "Müllvermeidung und Recycling",
@@ -114,3 +114,16 @@ export const B2_EXAM_TRAINING_PLAN = Object.freeze([
   "Intensives Sprechtraining", "Prüfungssimulation", "Fehleranalyse und Wiederholung",
   "Gezieltes Prüfungstraining", "Abschlussprüfung",
 ].map((title, index) => Object.freeze({ session: 21 + index, title })));
+
+export const B2_REQUIRED_SOURCE_DAYS = Object.freeze(B2_CORE_CHAPTERS.map(chapter => chapter.coreDay));
+export const isB2RequiredSourceDay = day => B2_REQUIRED_SOURCE_DAYS.includes(Number(day));
+export const getB2CoreNavigation = day => {
+  const section = getB2CourseBookSection({ day });
+  const index = B2_CORE_CHAPTERS.indexOf(section);
+  if (section === B2_EXAM_PREPARATION) return { previousDay: B2_REQUIRED_SOURCE_DAYS.at(-1), nextDay: null };
+  if (index < 0) return { previousDay: null, nextDay: null };
+  return {
+    previousDay: Number(day) === section.coreDay ? B2_CORE_CHAPTERS[index - 1]?.coreDay ?? null : section.coreDay,
+    nextDay: B2_CORE_CHAPTERS[index + 1]?.coreDay ?? null,
+  };
+};

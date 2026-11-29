@@ -115,7 +115,7 @@ describe("canonical course completion engine", () => {
     expect(result.masteryPercent).toBe(0);
   });
 
-  test("B2/C1 require Learn + Speak + Write + Finish and ignore passive activity", () => {
+  test("C1 requires Learn + Speak + Write + Finish and ignores passive activity", () => {
     expect(
       getSelfLearningSectionState({
         learnDone: true,
@@ -142,7 +142,7 @@ describe("canonical course completion engine", () => {
     ).toBe(false);
 
     const result = buildCourseCompletionProgress({
-      level: "B2",
+      level: "C1",
       selfLearningProgressByDay: {
         1: { learnDone: true, quizDone: true, speakDone: true, writeDone: true, completed: true },
         2: { learnDone: true, quizDone: true, speakDone: true, completed: true },
@@ -183,4 +183,17 @@ describe("canonical course completion engine", () => {
     expect(getCourseCompletionMilestone(90)).toEqual({ achieved: 90, next: 100 });
     expect(getCourseCompletionMilestone(100)).toEqual({ achieved: 100, next: null });
   });
+});
+test("B2 counts exactly the twenty original core days and ignores optional practice", () => {
+  const required = [1,3,5,6,8,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27];
+  expect(getCanonicalCourseRequirements("B2").map(item => item.day)).toEqual(required);
+  const full = { learnDone: true, lesenDone: true, hoerenDone: true, speakDone: true, writeDone: true };
+  const onlyOptional = Object.fromEntries([2,4,7,9,10,14,21,28].map(day => [day,full]));
+  expect(buildCourseCompletionProgress({ level:"B2", selfLearningProgressByDay:onlyOptional })).toMatchObject({ completed:0,total:20,courseWorkCompleted:false });
+  const first = buildCourseCompletionProgress({ level:"B2", selfLearningProgressByDay:{ 1:{learnDone:true,lesenDone:true},3:{learnDone:true,writeDone:true}, ...onlyOptional } });
+  expect(first.completed).toBe(1);
+  expect(first.next.day).toBe(3);
+  const finished = buildCourseCompletionProgress({ level:"B2", selfLearningProgressByDay:Object.fromEntries(required.map(day => [day,full])) });
+  expect(finished).toMatchObject({completed:20,total:20,completionPercent:100,courseWorkCompleted:true,next:null});
+  expect(getCanonicalCourseRequirements("C1")).toHaveLength(28);
 });

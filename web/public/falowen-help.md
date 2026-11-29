@@ -103,6 +103,8 @@ A2 and B1 use a consistent lesson flow with grammar/learning material, workbook 
 
 B2 and C1 are self-learning tracks with AI support. Published teacher-marked lessons can still show a locked teacher-submission panel. Planned assignments should not be presented as available before they are published.
 
+**B2 Course Book completion:** Complete the 20 core chapters, each with Grammar/Learn and its assigned rotating skill (Lesen, Hören, Sprechen or Schreiben). Review is for revision and does not add a required assignment. If an assigned listening recording is not yet available, the existing workbook completion rule permits completing Grammar/Learn without that unavailable recording. The seven supporting lessons (original Days 2, 4, 7, 9, 10, 14 and 21) and existing Day 28 exam practice are optional. Original lesson numbers and links are retained; the required source days are 1, 3, 5, 6, 8, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26 and 27. Signed-in progress uses the existing B2 cloud workbook records. New intensive exam-training sessions are not yet published. C1 retains its existing 28-chapter completion structure.
+
 For B2/C1 self-learning students, **Exam File and Date is available in the Exams Room**. Standard class **Attendance and Class Members** remain hidden. Their Campus destinations include Course Book, Music, Vocab, Results and Account.
 
 ### C2
