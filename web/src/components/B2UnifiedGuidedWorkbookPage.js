@@ -20,6 +20,7 @@ import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { getB2LessonContentAlignment } from "../data/b2LessonContentAlignment";
 import { applyB2WritingTaskToLesson, getB2WritingTask } from "../data/b2WritingTasks";
 import { getB2GrammarLesson } from "../data/b2GrammarLessons";
+import { getB2CoreTeaching } from "../data/b2CoreTeaching";
 import { getB2ListeningPractice, hasB2ListeningSource } from "../data/b2ListeningPractice";
 import { getB2ReadingPractice } from "../data/b2ReadingPractice";
 import InlineReadingTranslations from "./InlineReadingTranslations";
@@ -51,6 +52,25 @@ const toYoutubeEmbedUrl = (url = "") => {
   } catch {
     return "";
   }
+};
+
+const CoreTeaching = ({ day, review = false }) => {
+  const profile = getB2CoreTeaching(day);
+  if (!profile) return null;
+  if (review) return <Section title="Kapitel-Fazit"><p>{profile.summary}</p><p>Wiederhole: {profile.vocabulary.join(" · ")}</p></Section>;
+  return <Section title={`Kapitel ${profile.number} · ${profile.topic}`}>
+    <div data-b2-core-teaching={profile.number} style={sub}>
+      <strong>{day === profile.coreDay ? "Kernkapitel" : "Vertiefung zum Kernkapitel"} · Grammatik im Kontext</strong>
+      <strong>{profile.grammar}</strong><p>{profile.explanation}</p><p><strong>Beispiel:</strong> {profile.example}</p>
+      <p><strong>Satztraining:</strong> {profile.exercise}</p>
+      <details><summary>Musterlösung</summary><p>{profile.solution}</p></details>
+      <strong>Wortschatz und Kollokationen</strong><ul>{profile.vocabulary.map(term => <li key={term}>{term}</li>)}</ul>
+      <strong>Sprechen · zusätzliche Übung</strong><p>{profile.question}</p>
+      <ul>{profile.ideas.map(idea => <li key={idea}>{idea}</li>)}</ul>
+      <strong>Schreiben · zusätzliche Übung</strong><p>{profile.writing}</p>
+      <p>{profile.summary}</p>
+    </div>
+  </Section>;
 };
 
 const GrammarLessonContent = ({ day }) => {
@@ -469,6 +489,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
+      <CoreTeaching day={day} />
       <ChapterVocabulary day={day} />
       <Section title="Grammar / Learn">
         <GrammarLessonContent day={day} />
@@ -507,7 +528,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     {active === "hoeren" ? <ListeningPractice day={day} progress={progress} setProgress={setProgress} /> : null}
     {active === "speak" ? <Section title="Sprechen"><B2SpeakingSupportGuide lesson={lesson} /><EmbeddedSpeechPracticePanel /><LiveSpeakInlinePractice level="B2" topic={alignment.lessonTopic || alignment.title} source="b2-workbook" /><label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700 }}><input type="checkbox" checked={Boolean(progress.speakDone)} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />Ich habe die Sprechaufgabe abgeschlossen.</label></Section> : null}
     {active === "write" ? <Section title="Schreiben"><WritingCheatSheetTabs level="B2" day={day}><WritingTaskPrompt lesson={writingLesson} /><GuidedWritingWorkspace config={writingConfig} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={({ complete }) => setProgress((old) => old.writeDone === Boolean(complete) ? old : ({ ...old, writeDone: Boolean(complete) }))} /></WritingCheatSheetTabs></Section> : null}
-    {active === "review" ? <Review day={day} alignment={alignment} lesson={lesson} skillLabel={skillLabel} ready={ready} progress={progress} /> : null}
+    {active === "review" ? <><Review day={day} alignment={alignment} lesson={lesson} skillLabel={skillLabel} ready={ready} progress={progress} /><CoreTeaching day={day} review /></> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="B2" lesson={lesson} workbookId={`B2-day-${day}`} /> : null}
 
     <nav aria-label="B2 workbook navigation" style={{ ...card, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
