@@ -30,12 +30,6 @@ const B1_COURSE_BOOK_SECTIONS = [
   { key: "b1-exam", title: "B1 Exam Orientation", days: "Day 29", firstDay: 29, lastDay: 29 },
 ];
 
-const B2_COURSE_BOOK_SECTIONS = [
-  { key: "orientation", title: "Orientation", days: "Day 0", firstDay: 0, lastDay: 0 },
-  { key: "b2-1", title: "B2.1 – Independent Communication and Analysis", days: "Days 1–14", firstDay: 1, lastDay: 14, introTitle: "Develop independent B2 communication", intro: "Go beyond describing everyday situations. Compare viewpoints, justify opinions and communicate with greater independence and detail." },
-  { key: "b2-2", title: "B2.2 – Argumentation, Precision and Readiness", days: "Days 15–28", firstDay: 15, lastDay: 28, introTitle: "Strengthen argumentation and precision", intro: "Use more precise language, clearer paragraph structure and stronger examples while improving your own speaking and writing through active correction." },
-];
-
 const C1_COURSE_BOOK_SECTIONS = [
   { key: "orientation", title: "Orientation", days: "Day 0", firstDay: 0, lastDay: 0 },
   { key: "c1-1", title: "C1.1 – Advanced Expression and Analysis", days: "Days 1–14", firstDay: 1, lastDay: 14, introTitle: "Build advanced expression and analytical control", intro: "Work on nuanced opinions, precise vocabulary, complex sentence patterns and well-developed reasoning." },
@@ -51,6 +45,7 @@ const COURSE_BOOK_PRESENTATION_SECTIONS = {
 };
 
 const getCourseBookPresentationSection = (entry, level) => {
+  if (level === "B2") return getB2CourseBookSection(entry);
   const day = Number(entry.displayDay ?? entry.day);
   return (COURSE_BOOK_PRESENTATION_SECTIONS[level] || []).find(({ firstDay, lastDay }) => day >= firstDay && day <= lastDay);
 };
@@ -271,6 +266,16 @@ const grouping = `  const presentationSections = COURSE_BOOK_PRESENTATION_SECTIO
   const usesStructuredCourseBookSections = Boolean(presentationSections);
 
   const groupedLessons = useMemo(() => {
+    if (normalizedSelectedCourseLevel === "B2" && !isFrenchProgram) {
+      const groups = {};
+      B2_COURSE_BOOK_SECTIONS.forEach((section) => {
+        const entries = visibleLessons.filter((entry) => getB2CourseBookSection(entry)?.key === section.key);
+        if (entries.length) groups[section.key] = entries;
+      });
+      const otherEntries = visibleLessons.filter((entry) => !getB2CourseBookSection(entry));
+      if (otherEntries.length) groups["Additional resources"] = otherEntries;
+      return groups;
+    }
     if (!usesStructuredCourseBookSections) return groupLessonsByWeek(visibleLessons);
     return visibleLessons.reduce((groups, entry) => {
       const section = getCourseBookPresentationSection(entry, normalizedSelectedCourseLevel);
@@ -279,7 +284,7 @@ const grouping = `  const presentationSections = COURSE_BOOK_PRESENTATION_SECTIO
       groups[key].push(entry);
       return groups;
     }, {});
-  }, [normalizedSelectedCourseLevel, usesStructuredCourseBookSections, visibleLessons]);
+  }, [normalizedSelectedCourseLevel, usesStructuredCourseBookSections, isFrenchProgram, visibleLessons]);
 
   const weekEntries = Object.entries(groupedLessons).map(([label, lessons]) => [
     label,
@@ -357,7 +362,7 @@ if (!source.includes("data-course-week-goal")) {
   source = source.replace(articleMarker, goalPanel);
 }
 
-for (const label of ["B1.1 – Independent Everyday Communication", "B1 Exam Orientation", "B2.1 – Independent Communication and Analysis", "C1.1 – Advanced Expression and Analysis"]) {
+for (const label of ["B1.1 – Independent Everyday Communication", "B1 Exam Orientation", "getB2CourseBookSection", "C1.1 – Advanced Expression and Analysis"]) {
   if (!source.includes(label)) throw new Error("Missing section label");
 }
 if (!source.includes("data-course-week-goal")) throw new Error("Missing weekly Course Book goal card");
