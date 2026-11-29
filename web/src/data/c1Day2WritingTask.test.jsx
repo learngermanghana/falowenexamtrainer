@@ -5,6 +5,12 @@ import { alignC1LessonContent } from "./c1ContentRefresh";
 import { getStandardWritingConfig } from "./standardLessonJourney";
 import { C1_DAY2_WRITING_CONTEXT, C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TITLE } from "./c1Day2WritingTask";
 import WritingTaskPrompt from "../components/WritingTaskPrompt";
+import GuidedWritingWorkspace from "../components/GuidedWritingWorkspace";
+import C1SpeakGrammarGuide from "../components/C1SpeakGrammarGuide";
+import guide from "./selfLearningLessons/c1/day2LearningSpeakingGuide";
+
+jest.mock("../context/AuthContext", () => ({ useAuth: () => ({}) }));
+jest.mock("../context/ToastContext", () => ({ useToast: () => ({ showToast: jest.fn() }) }));
 
 test("Day 2 renders the replacement Stellungnahme and aligns the guided builder", () => {
   const aligned = alignC1LessonContent(lesson);
@@ -17,4 +23,21 @@ test("Day 2 renders the replacement Stellungnahme and aligns the guided builder"
   const config = getStandardWritingConfig(aligned);
   expect(config.writingPromptBullets).toEqual(C1_DAY2_WRITING_POINTS);
   C1_DAY2_WRITING_POINTS.forEach((point, index) => expect(config.questions[index + 1].question).toBe(point));
+});
+
+test("Day 2 writing offers one German draft field", () => {
+  const config = getStandardWritingConfig(alignC1LessonContent(lesson));
+  render(<GuidedWritingWorkspace config={config} storageKey="test-c1-day2" showPlanningNotes={false} />);
+  expect(screen.getAllByRole("textbox")).toHaveLength(1);
+  expect(screen.queryByRole("textbox", { name: "My writing points" })).toBeNull();
+  expect(screen.getByText("Schreibe deine Stellungnahme auf Deutsch in das Textfeld unten.")).toBeTruthy();
+});
+
+test("Day 2 speaking presents the existing Leitfrage and a list of examples", () => {
+  const aligned = alignC1LessonContent(lesson);
+  render(<C1SpeakGrammarGuide lesson={aligned} branchesOverride={guide.speaking.branches} pointsOnly />);
+  expect(screen.getByText(/Inwiefern entsteht kulturelle Identität/)).toBeTruthy();
+  expect(screen.getAllByRole("listitem")).toHaveLength(guide.speaking.branches.length);
+  guide.speaking.branches.forEach(({ example }) => expect(screen.getByText(example)).toBeTruthy());
+  expect(screen.getAllByText("Leitfrage:")).toHaveLength(1);
 });
