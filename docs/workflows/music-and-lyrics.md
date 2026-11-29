@@ -349,3 +349,7 @@ The English toggle now covers “Samstag um zehn”, “Bina, tut mir leid”,
 and the two bilingual class songs. English follows the displayed automatic
 transcript. Unclear phrases are marked for review. The translations match the
 recording fingerprint and every displayed line, including repeated choruses.
+
+## Animation mouth-cue sidecars
+
+The existing authenticated music timing service can read the `.lipsync.json` alongside an exact public music recording for Music Studio users with permission for that recording's language. It does not generate, write, or publish mouth cues. A missing sidecar returns 404; the Admin browser independently verifies the recording SHA-256 and cue boundaries before use. Mouth timing remains a draft until manually reviewed. The service reads at most 3 MB per request and does not expose private Hören keys.
