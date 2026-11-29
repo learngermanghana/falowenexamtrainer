@@ -1,3 +1,4 @@
+import { C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TOPIC } from "../../c1Day2WritingTask.js";
 import { makeLesson } from "../buildSelfLearningLesson";
 
 const c1Day2KulturUndIdentitaet = makeLesson({
@@ -113,78 +114,28 @@ const c1Day2KulturUndIdentitaet = makeLesson({
     ],
   },
   writingTaskType: "C1 opinion essay / Stellungnahme",
-  writingTopic: "Schreiben: Kultur und Identität. Verfassen Sie eine C1-Stellungnahme zu diesem Thema: Wie stark prägt Kultur die persönliche Identität? Bearbeiten Sie alle Punkte: Erklären Sie, welche Rolle Kultur für das Selbstverständnis eines Menschen spielt. Argumentieren Sie anhand eines konkreten Beispiels. Nennen Sie mögliche Einwände gegen eine zu starre kulturelle Zuordnung. Erläutern Sie eine Alternative, die Identität als flexibel und vielschichtig versteht.",
+  writingTopic: C1_DAY2_WRITING_TOPIC,
+  writingPromptBullets: C1_DAY2_WRITING_POINTS,
   writingBuilder: {
     wordTarget: "180–220 Wörter",
-    thinkingQuestions: [
-      "Worum geht es in dieser Aufgabe genau: Herkunft, Sprache, Werte, Zugehörigkeit oder Selbstbild?",
-      "Welche Rolle spielt Kultur für das Selbstverständnis eines Menschen?",
-      "Welche konkrete Person oder Situation kann als Beispiel dienen?",
-      "Was ist problematisch an einer zu starren kulturellen Zuordnung?",
-      "Wie kann man Identität flexibler und vielschichtiger verstehen?",
-    ],
+    thinkingQuestions: ["Welche Chancen und Risiken entstehen durch die weltweite Vernetzung?", ...C1_DAY2_WRITING_POINTS],
     ideaPrompts: [
-      "Nenne zwei Faktoren, die Identität prägen: z. B. Sprache, Familie, Religion, Schule, Medien, Migration oder Alltag.",
-      "Notiere ein konkretes Beispiel: eine Person, die in mehreren kulturellen Kontexten lebt.",
-      "Notiere einen Einwand: Menschen dürfen nicht nur auf Herkunft reduziert werden.",
-      "Notiere eine Alternative: Identität als Entwicklung, Mehrfachzugehörigkeit oder flexible Selbstbeschreibung.",
+      "Bedeutung: Zugehörigkeit, Muttersprache, Traditionen und Selbstverständnis.",
+      "Beispiel: Internationale Medien, Konsumgewohnheiten oder Sprachgebrauch und ihre konkreten Folgen.",
+      "Gegenargumente zur Vereinheitlichung: Verlust lokaler Sprachen, kulturellen Wissens und unterschiedlicher Perspektiven.",
+      "Förderung: Erklären Sie eine konkrete Maßnahme, etwa mehrsprachige Bildung oder lokale Kulturangebote.",
     ],
-    structure: [
-      "Einleitung: Stellen Sie das Thema Kultur und Identität vor und zeigen Sie, warum es aktuell ist.",
-      "Erklären Sie: Welche Rolle spielt Kultur für das Selbstverständnis eines Menschen?",
-      "Argumentieren Sie anhand eines Beispiels: Zeigen Sie konkret, wie Sprache, Familie, Migration oder Alltag Identität prägen kann.",
-      "Nennen Sie mögliche Einwände: Welche Probleme entstehen, wenn Menschen nur einer Kultur zugeordnet werden?",
-      "Erläutern Sie eine Alternative: Beschreiben Sie ein flexibles, mehrschichtiges Verständnis von Identität.",
-      "Schluss: Formulieren Sie ein differenziertes Fazit mit Ihrer eigenen Position.",
-    ],
+    structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY2_WRITING_POINTS, "Schluss: Formulieren Sie ein differenziertes Fazit."],
     paragraphTasks: [
-      {
-        id: "introduction",
-        title: "Einleitung",
-        instruction: "Schreibe nur die Einleitung. Stelle das Thema vor und erkläre, warum Kultur und Identität heute diskutiert werden.",
-      },
-      {
-        id: "role",
-        title: "Rolle der Kultur",
-        instruction: "Erkläre, wie Sprache, Familie, Alltag, Religion, Medien oder Migration das Selbstverständnis prägen können.",
-      },
-      {
-        id: "example",
-        title: "Konkretes Beispiel",
-        instruction: "Beschreibe eine konkrete Person oder Situation, zum Beispiel Menschen, die in zwei Kulturen aufgewachsen sind.",
-      },
-      {
-        id: "counterargument",
-        title: "Einwand",
-        instruction: "Zeige, warum eine starre kulturelle Zuordnung problematisch sein kann.",
-      },
-      {
-        id: "alternative",
-        title: "Alternative",
-        instruction: "Erläutere ein flexibles und vielschichtiges Verständnis von Identität.",
-      },
-      {
-        id: "conclusion",
-        title: "Schluss",
-        instruction: "Formuliere ein differenziertes Fazit: Kultur prägt Identität, bestimmt sie aber nicht vollständig.",
-      },
+      { id: "introduction", title: "Einleitung", instruction: "Führen Sie in das Thema kulturelle Globalisierung ein." },
+      { id: "role", title: "Bedeutung kultureller Identität", instruction: C1_DAY2_WRITING_POINTS[0] },
+      { id: "example", title: "Konkretes Beispiel", instruction: C1_DAY2_WRITING_POINTS[1] },
+      { id: "counterargument", title: "Einwände gegen Vereinheitlichung", instruction: C1_DAY2_WRITING_POINTS[2] },
+      { id: "alternative", title: "Förderung kultureller Vielfalt", instruction: C1_DAY2_WRITING_POINTS[3] },
+      { id: "conclusion", title: "Schluss", instruction: "Fassen Sie Ihre begründete Position zusammen." },
     ],
-    usefulLines: [
-      "Kultur und Identität stehen in einem engen, aber nicht einfachen Zusammenhang.",
-      "Eine kulturell geprägte Identität entsteht durch Sprache, Familie, Alltag und persönliche Erfahrungen.",
-      "Ein anschauliches Beispiel hierfür sind Menschen, die in mehreren kulturellen Kontexten aufwachsen.",
-      "Kritisch zu betrachten ist jedoch, dass eine starre Zuordnung Menschen auf ihre Herkunft reduzieren kann.",
-      "Eine sinnvolle Alternative wäre ein Identitätsverständnis, das Mehrfachzugehörigkeit anerkennt.",
-      "Zusammenfassend lässt sich festhalten, dass Kultur Identität prägt, sie aber nicht vollständig bestimmt.",
-    ],
-    checklist: [
-      "Ich habe erklärt, welche Rolle Kultur für das Selbstverständnis spielt.",
-      "Ich habe ein konkretes Beispiel verwendet.",
-      "Ich habe einen Einwand gegen starre kulturelle Zuordnung genannt.",
-      "Ich habe eine flexible Alternative erläutert.",
-      "Ich habe mindestens zwei C1-Formulierungen oder Partizipialattribute benutzt.",
-      "Mein Fazit ist differenziert und nicht zu absolut.",
-    ],
+    usefulLines: ["Angesichts der zunehmenden weltweiten Vernetzung ...", "Von besonderer Bedeutung ist, dass ...", "Ein anschauliches Beispiel hierfür ist ...", "Gegen eine kulturelle Vereinheitlichung spricht, dass ...", "Eine Möglichkeit zur Förderung kultureller Vielfalt bestünde darin, ...", "Zusammenfassend lässt sich festhalten, dass ..."],
+    checklist: ["Die Bedeutung kultureller Identität wird erklärt.", "Die Folgen kultureller Globalisierung werden anhand eines Beispiels erörtert.", "Gründe gegen kulturelle Vereinheitlichung werden genannt.", "Eine konkrete Maßnahme zur Förderung kultureller Vielfalt wird erläutert.", "Die Stellungnahme ist klar gegliedert und sprachlich angemessen."],
   },
   phrases: [
     "eine kulturell geprägte Identität",
@@ -199,7 +150,7 @@ const c1Day2KulturUndIdentitaet = makeLesson({
   ],
   tasks: {
     speaking: "Sprich 2 Minuten über Kultur und Identität. Nenne Faktoren, ein Beispiel, einen Einwand und eine Alternative.",
-    writing: "Schreibe 180–220 Wörter als C1-Stellungnahme über Kultur und Identität. Beantworte Erklärung, Beispiel, Einwand und Alternative.",
+    writing: C1_DAY2_WRITING_TOPIC,
     reading: "Wähle einen Artikel über Kultur, Migration, Identität oder Zugehörigkeit. Notiere Hauptaussage, 5 Wörter und deine Meinung.",
     listening: "Wähle ein Audio oder Video über Kultur, Migration oder Identität. Fasse es in 4–5 Sätzen zusammen.",
   },
