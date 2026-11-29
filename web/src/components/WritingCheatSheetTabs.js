@@ -1,5 +1,4 @@
 import React, { useEffect, useId, useState } from "react";
-import C1_APPROVED_OPINION_ESSAY_TEMPLATE from "../data/c1ApprovedOpinionEssayTemplate";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
 import {
   getWritingVideoResource,
@@ -10,36 +9,6 @@ import {
   A2LetterTemplateCheatSheet,
   A2WritingPlanner,
 } from "./A2WritingWorkspaceSupport";
-
-const C1_TEMPLATE_LABELS = [
-  "Einleitung / Hook & Stance",
-  "Hauptargumentation & Kriterien",
-  "Konkretes Beispiel",
-  "Gegenargument & Relativierung",
-  "Alternative / Lösungssatz",
-  "Fazit",
-];
-
-const syncC1OpinionTemplateSection = (sections = [], normalizedLevel = "") => {
-  if (normalizedLevel !== "C1") return sections;
-  const templateItems = C1_APPROVED_OPINION_ESSAY_TEMPLATE
-    .split(/\n\n+/)
-    .map((meaning, index) => ({
-      phrase: C1_TEMPLATE_LABELS[index] || `Abschnitt ${index + 1}`,
-      meaning,
-    }));
-
-  return sections.map((section) =>
-    section.id === "c1-opinion-essay-template"
-      ? {
-          ...section,
-          title: "C1 MEINUNGSBEITRAG / ERÖRTERUNG · Gleiche Vorlage wie im Schreibfeld",
-          layout: "template",
-          items: templateItems,
-        }
-      : section,
-  );
-};
 
 export const WritingVideoSupportCard = ({ writingVideo, writingVideoEmbed }) => {
   if (!writingVideo?.url) return null;
@@ -134,10 +103,7 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
   const [writeView, setWriteView] = useState("task");
   const normalizedLevel = String(level || "").trim().toUpperCase();
   const isA2 = normalizedLevel === "A2";
-  const writingCheatSheet = syncC1OpinionTemplateSection(
-    getWritingCheatSheet(level, day),
-    normalizedLevel,
-  );
+  const writingCheatSheet = getWritingCheatSheet(level, day);
   const writingVideo = getWritingVideoResource(level, day);
   const writingVideoEmbed = getYouTubeEmbedUrl(writingVideo?.url);
   const hasWritingVideo = Boolean(writingVideo?.url);
@@ -270,9 +236,11 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
                       }}
                     >
                       <strong style={{ color: "#0f172a" }}>{item.phrase}</strong>
-                      <span style={{ color: "#475569", whiteSpace: "pre-line", lineHeight: 1.7 }}>
-                        {item.meaning}
-                      </span>
+                      <div style={{ color: "#475569", whiteSpace: "pre-line", lineHeight: 1.7 }}>
+                        <div>{item.meaning}</div>
+                        {item.grammar ? <div style={{ marginTop: 6, fontSize: ".86rem" }}><strong>Grammatik:</strong> {item.grammar}</div> : null}
+                        {item.example ? <div style={{ marginTop: 6 }}><strong>Beispiel:</strong> {item.example}</div> : null}
+                      </div>
                     </div>
                   ))}
                 </div>
