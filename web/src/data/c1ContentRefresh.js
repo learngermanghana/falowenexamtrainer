@@ -1,3 +1,4 @@
+import { C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TOPIC } from "./c1Day2WritingTask.js";
 import { C1_DAY1_WRITING_POINTS, C1_DAY1_WRITING_TOPIC } from "./c1Day1WritingTask.js";
 import { getC1AcademicDay } from "./c1AcademicCurriculum.js";
 import { getC1Phase2Lesson } from "./c1Phase2Lessons.js";
@@ -306,8 +307,10 @@ export const alignC1LessonContent = (lesson) => {
   const originalGrammar = lesson.grammarLesson || {};
   const writing = day === 1
     ? { ...makeWritingContent(canonicalLesson, profile), topic: C1_DAY1_WRITING_TOPIC, structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY1_WRITING_POINTS, "Schluss: Fassen Sie Ihre begründete Empfehlung zusammen."] }
-    : makeWritingContent(canonicalLesson, profile);
-  const writingPoints = day === 1 ? C1_DAY1_WRITING_POINTS : profile.points;
+    : day === 2
+      ? { ...makeWritingContent(canonicalLesson, profile), topic: C1_DAY2_WRITING_TOPIC, structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY2_WRITING_POINTS, "Schluss: Formulieren Sie ein differenziertes Fazit."] }
+      : makeWritingContent(canonicalLesson, profile);
+  const writingPoints = day === 1 ? C1_DAY1_WRITING_POINTS : day === 2 ? C1_DAY2_WRITING_POINTS : profile.points;
   const originalWritingBuilder = lesson.writingBuilder || {};
   const originalExamples = Array.isArray(originalGrammar.examples) ? originalGrammar.examples : [];
   const originalRules = Array.isArray(originalGrammar.rules) ? originalGrammar.rules : [];
