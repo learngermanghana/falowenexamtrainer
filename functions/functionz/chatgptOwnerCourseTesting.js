@@ -10,8 +10,8 @@ function ownerPreviewRequest(name,args={}){
   return TEST_LEVELS.includes(args.level)&&Number.isInteger(args.day)&&args.day>=1&&args.day<=50&&
     (name!=="get_my_falowen_revision_lesson"||args.program==="german");
 }
-async function verifiedOwnerPreview({session,student,admin,name,args}){
-  if(!ownerPreviewRequest(name,args)||!session?.uid||session.emailVerified!==true||
+async function verifiedCourseTestingOwner({session,student,admin}){
+  if(!session?.uid||session.emailVerified!==true||
     String(session.email||"").trim().toLowerCase()!==OWNER_EMAIL||
     !student?.id||String(student.data?.accountType||"").toLowerCase()==="exam_only"||
     (student.data?.uid&&student.data.uid!==session.uid))return false;
@@ -21,6 +21,9 @@ async function verifiedOwnerPreview({session,student,admin,name,args}){
       String(user.email||"").trim().toLowerCase()===OWNER_EMAIL&&policy.data()?.examOnly!==true;
   }catch{return false;}
 }
+async function verifiedOwnerPreview({session,student,admin,name,args}){
+  return ownerPreviewRequest(name,args) && verifiedCourseTestingOwner({session,student,admin});
+}
 const previewInfo=()=>({enabled:true,program:"german",levels:[...TEST_LEVELS],readOnly:true,officialSubmission:false,
   guidance:"Developer Testing Access: explicitly request a German level with get_my_falowen_revision_lesson, get_my_falowen_lesson_content or get_my_falowen_practice_guide. This previews learner-facing course content only. Recorded enrolments, grades, exam access, payments and submissions remain unchanged."});
-module.exports={verifiedOwnerPreview,ownerPreviewRequest,previewInfo};
+module.exports={verifiedCourseTestingOwner,verifiedOwnerPreview,ownerPreviewRequest,previewInfo};
