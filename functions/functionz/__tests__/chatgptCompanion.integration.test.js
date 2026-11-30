@@ -721,7 +721,21 @@ test("discovery and PKCE grants separate draft writes from read-only and assignm
         annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false, idempotentHint: true },
       });
       const readOnly = (await connectStudent(origin, "owner-preview", "draft-read")).tokens.access_token;
-      const consented = (await connectStudent(origin, "owner-preview", "draft-write", constants.SCOPE + " " + SCOPE)).tokens.access_token;
+      const grant = await connectStudent(origin, "owner-preview", "draft-write", constants.SCOPE + " " + SCOPE);
+      expect(grant.response.status).toBe(200);
+      expect(grant.tokens.scope.split(/\s+/)).toEqual([constants.SCOPE, SCOPE]);
+      const refreshedResponse = await fetch(origin + "/api/chatgpt/token", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "refresh_token", client_id: constants.CLIENT_ID,
+          resource: constants.RESOURCE, refresh_token: grant.tokens.refresh_token,
+        }),
+      });
+      expect(refreshedResponse.status).toBe(200);
+      const refreshed = await refreshedResponse.json();
+      expect(refreshed.scope.split(/\s+/)).toEqual([constants.SCOPE, SCOPE]);
+      const consented = refreshed.access_token;
       const c1 = { program: "german", level: "C1", day: 2, chapter: "1.2" };
       const current = (await call(readOnly, READ, c1)).structuredContent;
       expect(current).toMatchObject({ available: true, canWrite: false, developerTesting: true, text: "Erster Satz.\nZweiter Satz." });

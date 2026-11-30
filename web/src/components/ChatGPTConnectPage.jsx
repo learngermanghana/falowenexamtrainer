@@ -23,9 +23,18 @@ export default function ChatGPTConnectPage({ user, studentProfile }) {
   }, []);
   const name = String(studentProfile?.name || studentProfile?.fullName || user?.displayName || user?.email || "Student");
   const hasRequest = AUTH_FIELDS.every((field) => Boolean(params[field]));
-  const wantsPracticeWrite = params.scope.split(/\\s+/).includes("falowen:practice:write");
+  const wantsPracticeWrite = params.scope.split(/\s+/).includes("falowen:practice:write");
   const wantsDraftWrite = params.scope.split(/\s+/).includes("falowen:drafts:write");
-  const wantsAssignmentWrite = params.scope.split(/\\s+/).includes("falowen:assignments:write");
+  const wantsAssignmentWrite = params.scope.split(/\s+/).includes("falowen:assignments:write");
+
+  const requestedWrites = [
+    wantsDraftWrite && "draft editing",
+    wantsPracticeWrite && "practice saving",
+    wantsAssignmentWrite && "confirmed A1 assignment submission",
+  ].filter(Boolean);
+  const consentLabel = requestedWrites.length
+    ? "Allow reading and " + requestedWrites.join(", ")
+    : "Allow read-only access";
 
   const authorize = async () => {
     setLoading(true);
@@ -126,7 +135,7 @@ export default function ChatGPTConnectPage({ user, studentProfile }) {
           <p role="alert" style={{ color: "#b21d2d" }}>The ChatGPT connection request is incomplete. Start again from ChatGPT.</p>
         ) : (
           <button style={{ ...styles.button, opacity: loading ? .65 : 1 }} type="button" onClick={authorize} disabled={loading || !user}>
-            {loading ? "Connecting…" : wantsAssignmentWrite ? "Allow reading and confirmed A1 assignment submission" : wantsPracticeWrite ? "Allow reading and optional practice saving" : "Allow read-only access"}
+            {loading ? "Connecting…" : consentLabel}
           </button>
         )}
         <p style={{ textAlign: "center", marginTop: 20 }}>
