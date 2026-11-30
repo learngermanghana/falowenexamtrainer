@@ -132,7 +132,7 @@ const B1_RESOURCE_OVERRIDES = Object.freeze({
     workbook: route(17, "workbook"),
     grammarTopic: "Wegen und trotz mit Genitiv; formelle Fragen und Bitten",
     goal: "Einen Termin vereinbaren, einen Behördenhinweis lesen und ein Formular ausfüllen.",
-    instruction: "Lies zuerst die Grammatiknotizen. Bearbeite danach Teil 1 bis Teil 4 im Workbook. Reiche Schreiben, Lesen und Hören über den Submit-Tab ein.",
+    instruction: "Bearbeite das neue unbewertete Workbook zu Behörden und Formularen. Bereits zugewiesene Aufgaben zu Lernstrategien bleiben im bisherigen Workbook verfügbar.",
   }),
   18: Object.freeze({
     chapter: "6.18",

@@ -512,6 +512,13 @@ export default function CourseLessonPage() {
 
   if (level === "B1") {
     const dayNumber = Number(day);
+    // The new Day 17 study workbook is separate from the historical graded
+    // Lernstrategien workbook. Existing assessment identities stay unchanged.
+    if (dayNumber === 17 && normalizedWorkbookView === "workbook" && query.get("legacy") !== "1") {
+      return <B1StudyMaterialLayout day={dayNumber}>
+        <B1GoethePractice day={dayNumber} expanded />
+      </B1StudyMaterialLayout>;
+    }
     if (normalizedWorkbookView === "grammar" && [7, 15, 17, 23].includes(dayNumber)) {
       return <B1StudyMaterialLayout day={dayNumber}>
         <B1GoethePractice day={dayNumber} expanded />
@@ -532,7 +539,7 @@ export default function CourseLessonPage() {
       const WorkbookPage = B1_WORKBOOK_PAGES[dayNumber];
       return (
         <RadioFirstWorkbookGate level={level} day={dayNumber}>
-          <B1GoethePractice day={dayNumber} />
+          {dayNumber !== 17 && <B1GoethePractice day={dayNumber} />}
           <WorkbookPage />
         </RadioFirstWorkbookGate>
       );
