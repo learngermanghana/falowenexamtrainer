@@ -6,7 +6,8 @@
   "scopes_supported": [
     "falowen:read",
     "falowen:practice:write",
-    "falowen:assignments:write"
+    "falowen:assignments:write",
+    "falowen:drafts:write"
   ],
   "resource_documentation": "https://www.falowen.app/help"
 }

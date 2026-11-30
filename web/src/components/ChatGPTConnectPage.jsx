@@ -24,6 +24,7 @@ export default function ChatGPTConnectPage({ user, studentProfile }) {
   const name = String(studentProfile?.name || studentProfile?.fullName || user?.displayName || user?.email || "Student");
   const hasRequest = AUTH_FIELDS.every((field) => Boolean(params[field]));
   const wantsPracticeWrite = params.scope.split(/\\s+/).includes("falowen:practice:write");
+  const wantsDraftWrite = params.scope.split(/\s+/).includes("falowen:drafts:write");
   const wantsAssignmentWrite = params.scope.split(/\\s+/).includes("falowen:assignments:write");
 
   const authorize = async () => {
@@ -63,6 +64,7 @@ export default function ChatGPTConnectPage({ user, studentProfile }) {
           <strong>ChatGPT can read:</strong>
           <ul style={{ lineHeight: 1.85, marginBottom: 0 }}>
             <li>Your course level, actual lesson topics, and available learner-facing Course Book passages and exercises</li>
+            <li>Your saved untimed B2, C1 or C2 Schreiben drafts for supported Course Book activities, when available</li>
             <li>Your assignment list and links to Campus</li>
             <li>Your recorded marks and teacher feedback</li>
             <li>Your assigned class timetable, session topics and saved Zoom join link (when available)</li>
@@ -85,6 +87,16 @@ export default function ChatGPTConnectPage({ user, studentProfile }) {
               grades and submissions, and have a 90-day expiry marker. You can request deletion through Falowen Help. You can decline by
               cancelling and reconnecting with read-only access. This permission does not allow
               ChatGPT to submit or mark exams, change tutor scores or access other students.
+            </p>
+          </div>
+        )}
+        {wantsDraftWrite && (
+          <div style={{ padding: "12px 18px", background: "#fff5e8", border: "1px solid #c98930", borderRadius: 12, marginTop: 16 }}>
+            <strong>Additional permission requested to edit my saved Schreiben drafts</strong>
+            <p style={{ marginBottom: 0, lineHeight: 1.6 }}>
+              With <code>falowen:drafts:write</code>, ChatGPT can save a change to your own eligible untimed
+              Course Book draft after showing you the edit and getting your explicit confirmation. This
+              permission covers draft text only. Cancel and reconnect with read-only access to decline.
             </p>
           </div>
         )}

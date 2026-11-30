@@ -9,10 +9,12 @@ jest.mock("../firebase", () => ({
   query: jest.fn(),
   serverTimestamp: jest.fn(),
   setDoc: jest.fn(),
+  runTransaction: jest.fn(),
   where: jest.fn(),
 }));
 
-import { __TESTING__ } from "./writingProgressService";
+import { runTransaction } from "../firebase";
+import { __TESTING__, courseWritingDraftVersion, saveCourseWritingDraft } from "./writingProgressService";
 
 describe("writingProgressService workspace identity", () => {
   test("preserves the legacy document ID when no workspace is supplied", () => {
@@ -53,4 +55,24 @@ describe("writingProgressService workspace identity", () => {
       "formal-letter-teil-2",
     );
   });
+});
+
+test("a delayed Campus save refuses to overwrite a newer cloud revision", async () => {
+  const field = "standardC1Day2GuidedWriting";
+  const old = { finalEssay: "Original", editVersion: "original" };
+  const current = { finalEssay: "Changed in ChatGPT", editVersion: "chatgpt-edit", writingHistory: ["history"] };
+  const tx = {
+    get: async () => ({ exists: () => true, data: () => ({ [field]: current }) }),
+    set: jest.fn(),
+    update: jest.fn(),
+  };
+  runTransaction.mockImplementation((_db, callback) => callback(tx));
+  const payload = { userId: "student", field, draft: { finalEssay: "Pending browser edit", editVersion: "browser-edit" } };
+  expect(await saveCourseWritingDraft({ ...payload, expected: courseWritingDraftVersion(old) })).toEqual({ status: "conflict", latest: current });
+  expect(tx.set).not.toHaveBeenCalled();
+  expect(tx.update).not.toHaveBeenCalled();
+  expect(await saveCourseWritingDraft({ ...payload, expected: courseWritingDraftVersion(current) })).toEqual({ status: "saved" });
+  expect(tx.update).toHaveBeenCalledWith(undefined, expect.objectContaining({
+    [field]: expect.objectContaining({ finalEssay: "Pending browser edit", writingHistory: ["history"] }),
+  }));
 });

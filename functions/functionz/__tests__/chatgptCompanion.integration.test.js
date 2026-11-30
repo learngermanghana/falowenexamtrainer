@@ -24,6 +24,13 @@ function mockFirebase() {
     ["student-class", { uid: "student-class", role: "student", level: "A1", classId: "class-genuine", name: "Class Learner" }],
   ]);
   collections.set("students", studentData);
+  collections.set("writingProgress", new Map([["owner-preview__course", {
+    userId: "owner-preview", mode: "course",
+    standardC1Day2GuidedWriting: { finalEssay: "Erster Satz.\nZweiter Satz." },
+  }]]));
+  collections.set("users/owner-preview/c2Drafts", new Map([["day-4", {
+    ownerUid: "owner-preview", opinionDraft: "Ein C2-Testtext.",
+  }]]));
   collections.set("mockSubscriptions", new Map([["exam-learner_A2",{uid:"exam-learner",level:"A2",scope:"level",status:"active",expiresAtMs:Date.now()+86400000}]]));
   collections.set("classes", new Map([
     ["class-genuine", { name: "A1 Genuine Klasse", levelId: "A1", status: "active", timezone: "Africa/Accra", zoomProfileId: "profile-genuine" }],
@@ -74,6 +81,18 @@ function mockFirebase() {
       const pending = [];
       const tx = {
         async get(ref) { return ref.get(); },
+        create(ref, data) { pending.push(() => ref.create(data)); },
+        update(ref, fields) {
+          pending.push(async () => {
+            const next = structuredClone((await ref.get()).data());
+            for (const [key, value] of Object.entries(fields)) {
+              const [outer, nested] = key.split(".");
+              if (nested) next[outer][nested] = value;
+              else next[outer] = value;
+            }
+            await ref.set(next);
+          });
+        },
         delete(ref) { pending.push(async () => { getStore(ref.collectionName).delete(ref.id); }); },
       };
       // Explicit transaction adapter keyed to a one-time grant, not a real Firestore emulator.
@@ -683,3 +702,43 @@ describe("Saved revision OAuth boundaries",()=>{
 });
 
  test("verified owner can preview every German course without altering actual enrolment; ordinary students cannot",async()=>{await withServer(async origin=>{const owner=await connectStudent(origin,"owner-preview","owner-test");const ordinary=await connectStudent(origin,"student-1","ordinary-test");const call=async(token,name,args={})=>(await postJson(origin+"/api/chatgpt/mcp",{jsonrpc:"2.0",id:201,method:"tools/call",params:{name,arguments:args}},token)).data.result.structuredContent;const token=owner.tokens.access_token;const levels=await call(token,"get_my_falowen_revision_levels");expect(levels.programs.german.current).toBe("A2");expect(levels.programs.german.full).toEqual(["A2"]);expect(levels.developerTesting.levels).toEqual(["A1","A2","B1","B2","C1","C2"]);for(const level of levels.developerTesting.levels){const lesson=await call(token,"get_my_falowen_revision_lesson",{program:"german",level,day:3,section:"overview"});expect(lesson.available).toBe(true);expect(lesson.level).toBe(level);expect(lesson.developerTesting).toBe(true);expect(lesson.officialSubmission).toBe(false);}const c1=await call(token,"get_my_falowen_lesson_content",{level:"C1",day:3,section:"grammar"});expect(c1.available).toBe(true);expect(c1.recordedLevel).toBe("A2");const denied=await call(ordinary.tokens.access_token,"get_my_falowen_revision_lesson",{program:"german",level:"C1",day:3,section:"overview"});expect(denied.available).toBe(false);expect(denied.developerTesting).toBeUndefined();expect((await call(token,"get_my_falowen_profile")).germanLevel).toBe("A2");});});
+
+test("discovery and PKCE grants separate draft writes from read-only and assignment scopes", async () => {
+  const flag = process.env.CHATGPT_WRITING_DRAFTS_ENABLED;
+  process.env.CHATGPT_WRITING_DRAFTS_ENABLED = "true";
+  try {
+    await withServer(async (origin) => {
+      const { READ, UPDATE, SCOPE } = require("../chatgptWritingDraft");
+      const endpoint = origin + "/api/chatgpt/mcp";
+      const rpc = (method, params, token) => postJson(endpoint, { jsonrpc: "2.0", id: 1, method, params }, token);
+      const call = async (token, name, args) => (await rpc("tools/call", { name, arguments: args }, token)).data.result;
+      const metadata = await fetch(origin + "/api/chatgpt/.well-known/oauth-protected-resource");
+      expect((await metadata.json()).scopes_supported).toContain(SCOPE);
+      const list = (await rpc("tools/list")).data.result.tools;
+      expect(list.find(tool => tool.name === READ).securitySchemes[0].scopes).toEqual([constants.SCOPE]);
+      expect(list.find(tool => tool.name === UPDATE)).toMatchObject({
+        securitySchemes: [{ type: "oauth2", scopes: [constants.SCOPE, SCOPE] }],
+        annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false, idempotentHint: true },
+      });
+      const readOnly = (await connectStudent(origin, "owner-preview", "draft-read")).tokens.access_token;
+      const consented = (await connectStudent(origin, "owner-preview", "draft-write", constants.SCOPE + " " + SCOPE)).tokens.access_token;
+      const c1 = { program: "german", level: "C1", day: 2, chapter: "1.2" };
+      const current = (await call(readOnly, READ, c1)).structuredContent;
+      expect(current).toMatchObject({ available: true, canWrite: false, developerTesting: true, text: "Erster Satz.\nZweiter Satz." });
+      const edit = { ...c1, operation: "replace_selection", selection: "Erster Satz.", text: "Neue Einleitung.",
+        revision: current.revision, requestId: "first-c1-edit", confirmed: true };
+      expect((await call(readOnly, UPDATE, edit)).isError).toBe(true);
+      expect((await call(consented, UPDATE, edit)).structuredContent).toMatchObject({ saved: true, text: "Neue Einleitung.\nZweiter Satz." });
+      const c2 = { program: "german", level: "C2", day: 4 };
+      const c2Draft = (await call(consented, READ, c2)).structuredContent;
+      expect(c2Draft).toMatchObject({ available: true, text: "Ein C2-Testtext." });
+      expect((await call(consented, UPDATE, { ...c2, operation: "append", text: " Ein weiterer Satz.",
+        revision: c2Draft.revision, requestId: "first-c2-edit", confirmed: true })).structuredContent).toMatchObject({ saved: true });
+      expect((await call(consented, "get_my_falowen_profile", {})).structuredContent.germanLevel).toBe("A2");
+      expect((await call(consented, "submit_my_falowen_assignment", {})).isError).toBe(true);
+    });
+  } finally {
+    if (flag === undefined) delete process.env.CHATGPT_WRITING_DRAFTS_ENABLED;
+    else process.env.CHATGPT_WRITING_DRAFTS_ENABLED = flag;
+  }
+});

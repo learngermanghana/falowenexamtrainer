@@ -125,13 +125,13 @@ function OpinionWrite({standard,day,completed,onCompleteChange}){
  const[analysisError,setAnalysisError]=useState("");
  useEffect(()=>{try{localStorage.setItem(key,draft)}catch{}},[key,draft]);
  useEffect(()=>{try{if(feedbackData)localStorage.setItem(feedbackKey,JSON.stringify(feedbackData));else localStorage.removeItem(feedbackKey)}catch{}},[feedbackKey,feedbackData]);
- useC2CloudDraftField({day,field:"opinionDraft",value:draft,setValue:setDraft,seedCloudWhenMissing:legacyDraftSeedAllowed,defaultValue:template});
+ const {conflict,feedbackStale,reloadCloudDraft,editDraft}=useC2CloudDraftField({day,field:"opinionDraft",value:draft,setValue:setDraft,seedCloudWhenMissing:legacyDraftSeedAllowed,defaultValue:template});
  useC2CloudDraftField({day,field:"writingFeedback",value:feedbackData,setValue:setFeedbackData,seedCloudWhenMissing:legacyFeedbackSeedAllowed,defaultValue:null});
  const words=useMemo(()=>draft.trim()?draft.trim().split(/\s+/).length:0,[draft]);
  const hasPlaceholders=/\[[^\]]+\]/.test(draft);
  const restoreTemplate=()=>{
   if(draft.trim()&&draft!==template&&typeof window!=="undefined"&&!window.confirm("Die aktuelle Antwort wird durch die C2-Vorlage ersetzt. Fortfahren?"))return;
-  setDraft(template);
+  editDraft(template);
   setFeedbackData(null);
  };
  const analyseDraft=async()=>{
@@ -152,7 +152,7 @@ function OpinionWrite({standard,day,completed,onCompleteChange}){
     idToken,
    });
    if(String(draft||"").trim()!==text){setAnalysisError("Your text changed while analysis was running. Click Analyse my text again for the newest version.");return;}
-   setFeedbackData(result?.structuredFeedback||result);
+   setFeedbackData({ feedback: result?.structuredFeedback||result, reviewedText: text });
   }catch(error){
    setAnalysisError(error?.response?.data?.error||error?.message||"Falowen could not analyse your text right now. Please try again.");
   }finally{setAnalysing(false);}
@@ -165,15 +165,17 @@ function OpinionWrite({standard,day,completed,onCompleteChange}){
    <span style={{lineHeight:1.65}}>Nutzen Sie die Satzanfänge und Abschnittshinweise nur als Gerüst. Entwickeln Sie Ihre eigenen Argumente, Beispiele und Bewertungen. Ihre gespeicherte Antwort bleibt beim erneuten Öffnen erhalten.</span>
    <div><button type="button" onClick={restoreTemplate} style={styles.secondaryButton}>Vorlage wiederherstellen</button></div>
   </div>
-  <textarea data-c2-opinion-editor="true" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Schreiben Sie hier Ihren vollständigen C2-Text ..." style={{minHeight:520,border:"1px solid #94a3b8",borderRadius:12,padding:14,font:"inherit",lineHeight:1.75,overflowAnchor:"none"}}/>
-  <div style={{fontWeight:700,color:"#475569"}}>{words} Wörter · Ziel: circa {format.targetWords} Wörter · automatisch gespeichert</div>
+  <textarea data-c2-opinion-editor="true" value={draft} onChange={e=>editDraft(e.target.value)} placeholder="Schreiben Sie hier Ihren vollständigen C2-Text ..." style={{minHeight:520,border:"1px solid #94a3b8",borderRadius:12,padding:14,font:"inherit",lineHeight:1.75,overflowAnchor:"none"}}/>
+  <div style={{fontWeight:700,color:"#475569"}}>{words} Wörter · Ziel: circa {format.targetWords} Wörter · {conflict?"Nur auf diesem Gerät gespeichert":"automatisch gespeichert"}</div>
+  {conflict?<p role="alert">Die Cloud-Version wurde geändert. Kopieren Sie Ihren lokalen Text, um die Änderungen zusammenzuführen. <button type="button" onClick={reloadCloudDraft}>Cloud-Version laden</button></p>:null}
   <div style={{...sub,background:"#eff6ff",borderColor:"#bfdbfe"}}>
    <strong>AI-Schreibanalyse</strong>
    <span>Wenn Ihr Text fertig ist, kann Falowen ihn auf C2-Niveau bewerten: Aufgabenbezug, Kohäsion, Grammatik, Wortschatz, Register, Nuance und Präzision.</span>
    <div><button type="button" onClick={analyseDraft} disabled={analysing} style={styles.primaryButton}>{analysing?"Analysing your text…":feedbackData?"Analyse again":"Analyse my text"}</button></div>
    {analysisError?<div role="alert" style={{color:"#b91c1c",fontWeight:700}}>{analysisError}</div>:null}
   </div>
-  {feedbackData?<WritingFeedbackCard level="C2" draft={draft} structuredFeedback={feedbackData}/>:null}
+  {feedbackData&&(feedbackData.reviewedText ? feedbackData.reviewedText!==draft.trim() : feedbackStale)?<p role="status">Das Feedback bezieht sich auf eine frühere Version des Textes.</p>:null}
+  {feedbackData?<WritingFeedbackCard level="C2" draft={draft} structuredFeedback={feedbackData.reviewedText ? feedbackData.feedback : feedbackData}/>:null}
   <label style={{display:"flex",gap:8,alignItems:"center",fontWeight:700}}><input type="checkbox" checked={Boolean(completed)} onChange={e=>onCompleteChange?.(e.target.checked)}/>Ich habe die Aufgabe vollständig bearbeitet und meinen Text überarbeitet.</label>
  </Section>;
 }

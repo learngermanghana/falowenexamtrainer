@@ -61,6 +61,9 @@ export function buildStudyPrompt(lesson, mode = "explain", section = "", level =
     WORKBOOK_SOURCE_POLICY,
     startInstruction(option.key),
     FLEXIBLE_COURSE_TUTORING,
+    ["B2", "C1", "C2"].includes(level) && lesson.kind !== "assignment"
+      ? "Teach by default. If I ask to edit my saved untimed Schreiben draft, read it using the Falowen draft tool for this exact lesson. Show the intended edit and wait for my explicit permission to save. If the draft tools are missing, tell me to refresh Falowen in ChatGPT and reconnect with optional draft-write permission."
+      : "",
     level === "B2" ? "Use B2-level vocabulary, collocations and complex but natural sentences. Train the current skill with authorized Falowen tasks or clearly labeled teaching examples based on them: reading paraphrases and evidence, listening for detail using audio only when available, structured presentations and discussions, or forum posts and formal messages. Do not claim a text-only exercise is listening practice." : "",
     level === "C1" ? "Use natural advanced German for practice, precise vocabulary, nuanced argumentation, counterarguments, cohesive structure and register. Encourage independent reformulation." : "",
     level === "C2" ? "Use precise, idiomatic German, nuanced interpretation, reformulation, coherent arguments and appropriate register. Respect the actual daily skill rotation." : "",

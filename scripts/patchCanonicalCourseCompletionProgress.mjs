@@ -265,7 +265,7 @@ writing = replaceOnce(
 const nextWritingEffect = `  useEffect(() => {
     if (singleBoxMode) return;`;
 const writingCompletionEffect = `  useEffect(() => {
-    if (!cloudLoaded || typeof window === "undefined") return;
+    if (!cloudLoaded || state.editedBy === "chatgpt" || typeof window === "undefined") return;
     const level = String(config.level || "").trim().toUpperCase();
     const day = Number(config.day || lessonDay || 0);
     const writingComplete = allComplete && Boolean(finalEssay.trim());
@@ -284,7 +284,7 @@ const writingCompletionEffect = `  useEffect(() => {
     } catch {
       // Device storage can be unavailable in private/restricted browser modes.
     }
-  }, [allComplete, cloudLoaded, config.day, config.level, finalEssay, lessonDay]);
+  }, [allComplete, cloudLoaded, config.day, config.level, finalEssay, lessonDay, state.editedBy]);
 
 ${nextWritingEffect}`;
 writing = replaceOnce(writing, nextWritingEffect, writingCompletionEffect, "GuidedWriting self-learning write completion");

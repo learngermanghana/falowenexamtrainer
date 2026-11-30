@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { db, doc, onSnapshot, serverTimestamp, setDoc } from "../firebase";
+import { db, doc, onSnapshot, runTransaction, serverTimestamp, setDoc } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 
 const SAVE_DELAY_MS = 350;
@@ -11,6 +11,8 @@ const serialize = (value) => {
     return "";
   }
 };
+
+const opinionDraftRevision = (data) => serialize([data.opinionDraftEditVersion ?? data.opinionDraftUpdatedAt ?? null, data.opinionDraft ?? null]);
 
 export const shouldPreserveNewerLocalC2Draft = ({
   remoteSerialized,
@@ -27,6 +29,12 @@ export const buildC2CloudDraftDocId = (day) => `day-${Number(day)}`;
 export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhenMissing = false, defaultValue }) => {
   const { user } = useAuth();
   const [cloudReady, setCloudReady] = useState(false);
+  const [conflict, setConflict] = useState(false);
+  const [feedbackStale, setFeedbackStale] = useState(false);
+  const revisionRef = useRef(null);
+  const latestRef = useRef(null);
+  const conflictRef = useRef(false);
+  const guarded = field === "opinionDraft";
   const valueRef = useRef(value);
   const remoteSerializedRef = useRef(null);
   const skipNextSaveRef = useRef(false);
@@ -42,6 +50,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
     ? `falowen:c2:cloud-migrated:${user.uid}:${Number(day)}:${field}`
     : "";
   const defaultSerialized = serialize(defaultValue);
+  const pendingKey = guarded && migrationKey ? `${migrationKey}:pending` : "";
 
   valueRef.current = value;
 
@@ -52,11 +61,26 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
     }
 
     const pending = pendingSaveRef.current;
-    if (!pending) return;
+    if (!pending || conflictRef.current) return;
 
     pendingSaveRef.current = null;
-    setDoc(pending.draftRef, pending.payload, { merge: true })
-      .then(() => {
+    const save = guarded ? runTransaction(db, async (tx) => {
+      const snapshot = await tx.get(pending.draftRef);
+      const data = snapshot.data() || {};
+      if (opinionDraftRevision(data) !== pending.expected) return { data };
+      tx.set(pending.draftRef, pending.payload, { merge: true });
+      return true;
+    }) : setDoc(pending.draftRef, pending.payload, { merge: true });
+    save.then((saved) => {
+        if (guarded && saved !== true) {
+          latestRef.current = saved.data[field] ?? JSON.parse(defaultSerialized || "null");
+          revisionRef.current = opinionDraftRevision(saved.data);
+          conflictRef.current = true;
+          setConflict(true);
+          return;
+        }
+        if (guarded) return;
+
         remoteSerializedRef.current = pending.serializedValue;
         if (serialize(valueRef.current) === pending.serializedValue) {
           dirtySerializedRef.current = null;
@@ -72,12 +96,16 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
       .catch((error) => {
         console.error(`C2 cloud draft save failed for ${field}`, error);
       });
-  }, [field, migrationKey]);
+  }, [defaultSerialized, field, guarded, migrationKey]);
 
   useEffect(() => {
     setCloudReady(false);
     remoteSerializedRef.current = null;
     skipNextSaveRef.current = false;
+    conflictRef.current = false;
+    dirtySerializedRef.current = null;
+    revisionRef.current = null;
+    setConflict(false);
 
     if (!db || !user?.uid || !Number(day) || !field) {
       return undefined;
@@ -86,8 +114,40 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
     const draftRef = doc(db, "users", user.uid, "c2Drafts", buildC2CloudDraftDocId(day));
     const unsubscribe = onSnapshot(
       draftRef,
+      { includeMetadataChanges: true },
       (snapshot) => {
+        if (guarded && (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites)) return;
         const data = snapshot.exists() ? snapshot.data() || {} : {};
+        if (guarded) {
+          const nextRevision = opinionDraftRevision(data);
+          latestRef.current = data[field] ?? defaultValue;
+          setFeedbackStale(data.writingFeedbackStale === true);
+          let cachedPending = null;
+          if (revisionRef.current === null && pendingKey) {
+            try {
+              cachedPending = JSON.parse(window.localStorage.getItem(pendingKey) || "null");
+            } catch (_error) {
+              cachedPending = null;
+            }
+            if (cachedPending) dirtySerializedRef.current = serialize(valueRef.current);
+          }
+          const externalChange = (cachedPending && cachedPending.base !== nextRevision) ||
+            (revisionRef.current !== null && revisionRef.current !== nextRevision &&
+            data.opinionDraftWriterId !== writerIdRef.current);
+          if (externalChange && dirtySerializedRef.current !== null && serialize(latestRef.current) !== serialize(valueRef.current)) {
+            conflictRef.current = true;
+            pendingSaveRef.current = null;
+            setConflict(true);
+          }
+          if (pendingKey && serialize(latestRef.current) === serialize(valueRef.current)) {
+            try { window.localStorage.removeItem(pendingKey); } catch (_error) { /* Best effort. */ }
+          }
+          revisionRef.current = nextRevision;
+          if (conflictRef.current) {
+            setCloudReady(true);
+            return;
+          }
+        }
         const hasRemoteField = Object.prototype.hasOwnProperty.call(data, field);
         const localSerialized = serialize(valueRef.current);
         let migrationComplete = false;
@@ -142,6 +202,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
         setCloudReady(true);
       },
       (error) => {
+        if (guarded) return;
         console.error(`C2 cloud draft load failed for ${field}`, error);
         if (!seedCloudWhenMissing) {
           remoteSerializedRef.current = serialize(valueRef.current);
@@ -151,7 +212,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
     );
 
     return unsubscribe;
-  }, [day, defaultSerialized, field, migrationKey, seedCloudWhenMissing, setValue, user?.uid]);
+  }, [day, defaultSerialized, field, guarded, migrationKey, pendingKey, seedCloudWhenMissing, setValue, user?.uid]);
 
   useEffect(() => {
     if (saveTimerRef.current) {
@@ -159,7 +220,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
       saveTimerRef.current = null;
     }
 
-    if (!cloudReady || !db || !user?.uid || !Number(day) || !field) {
+    if (conflict || !cloudReady || !db || !user?.uid || !Number(day) || !field) {
       return undefined;
     }
 
@@ -177,6 +238,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
     pendingSaveRef.current = {
       draftRef,
       serializedValue,
+      expected: revisionRef.current,
       payload: {
         ownerUid: user.uid,
         uid: user.uid,
@@ -184,6 +246,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
         level: "C2",
         day: Number(day),
         [field]: value,
+        ...(guarded ? { opinionDraftEditVersion: globalThis.crypto.randomUUID() } : {}),
         [`${field}WriterId`]: writerIdRef.current,
         [`${field}UpdatedAt`]: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -197,7 +260,7 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
         saveTimerRef.current = null;
       }
     };
-  }, [cloudReady, day, field, flushPendingSave, user?.uid, value]);
+  }, [cloudReady, conflict, day, field, flushPendingSave, guarded, user?.uid, value]);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -214,5 +277,30 @@ export const useC2CloudDraftField = ({ day, field, value, setValue, seedCloudWhe
   return {
     cloudEnabled: Boolean(db && user?.uid),
     cloudReady,
+    conflict,
+    feedbackStale,
+    editDraft: (next) => {
+      dirtySerializedRef.current = serialize(next);
+      if (pendingKey) {
+        try {
+          const prior = JSON.parse(window.localStorage.getItem(pendingKey) || "null");
+          window.localStorage.setItem(pendingKey, JSON.stringify({ base: conflictRef.current ? prior?.base : revisionRef.current }));
+        } catch (_error) { /* The editor still retains the current text. */ }
+      }
+      setValue(next);
+    },
+    reloadCloudDraft: () => {
+      if (!window.confirm("Replace this device's unsaved text with the cloud version? Copy your text first if you want to merge it.")) return;
+      pendingSaveRef.current = null;
+      if (pendingKey) {
+        try { window.localStorage.removeItem(pendingKey); } catch (_error) { /* Best effort. */ }
+      }
+      dirtySerializedRef.current = null;
+      remoteSerializedRef.current = serialize(latestRef.current);
+      conflictRef.current = false;
+      skipNextSaveRef.current = true;
+      setValue(latestRef.current);
+      setConflict(false);
+    },
   };
 };
