@@ -1,3 +1,4 @@
+import B1GoethePractice from "./B1GoethePractice";
 import React, { useEffect, useRef } from "react";
 import { useLocation, useParams, Navigate } from "react-router-dom";
 import B1Day1TraumweltWorkbookPage from "./B1Day1TraumweltWorkbookPage";
@@ -469,7 +470,10 @@ export default function CourseLessonPage() {
     // even when an old bookmarked link requests view=radio.
     return level === "A2"
       ? <A2Day22DieWochePlanungWorkbookPage />
-      : <B1Day23ErstesDateWorkbookPage />;
+      : <>
+          <B1GoethePractice day={23} />
+          <B1Day23ErstesDateWorkbookPage />
+        </>;
   }
   const requestedChapter = String(query.get("chapter") || "").trim();
 
@@ -508,6 +512,11 @@ export default function CourseLessonPage() {
 
   if (level === "B1") {
     const dayNumber = Number(day);
+    if (normalizedWorkbookView === "grammar" && [7, 15, 17, 23].includes(dayNumber)) {
+      return <B1StudyMaterialLayout day={dayNumber}>
+        <B1GoethePractice day={dayNumber} expanded />
+      </B1StudyMaterialLayout>;
+    }
     const sectionRoute = resolveB1LessonSectionRoute({
       day: dayNumber,
       view: normalizedWorkbookView,
@@ -523,6 +532,7 @@ export default function CourseLessonPage() {
       const WorkbookPage = B1_WORKBOOK_PAGES[dayNumber];
       return (
         <RadioFirstWorkbookGate level={level} day={dayNumber}>
+          <B1GoethePractice day={dayNumber} />
           <WorkbookPage />
         </RadioFirstWorkbookGate>
       );

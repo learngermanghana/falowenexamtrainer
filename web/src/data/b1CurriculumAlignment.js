@@ -56,6 +56,13 @@ export const alignB1CurriculumEntry = (entry = {}, parentContext = {}) => {
     aligned.workbook_link = workbookRoute;
   }
 
+  if (isTopLevel && day === 17) {
+    aligned.title = "Behörden und Formulare";
+    aligned.topic = "Behörden und Formulare";
+    aligned.goal = "Einen Termin beim Bürgerbüro vereinbaren, ein Formular verstehen und höflich nach Unterlagen fragen.";
+    aligned.instruction = "Bearbeiten Sie die Goethe-B1-Übung. Das bestehende Workbook zu Lernstrategien bleibt für bereits zugewiesene Aufgaben verfügbar.";
+  }
+
   if (isTopLevel && lessonMetadata) {
     aligned.topic = lessonMetadata.title;
     aligned.goal = lessonMetadata.goal;

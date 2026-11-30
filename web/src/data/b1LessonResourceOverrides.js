@@ -127,11 +127,11 @@ const B1_RESOURCE_OVERRIDES = Object.freeze({
   }),
   17: Object.freeze({
     chapter: "5.17",
-    title: "Wie lernt man am besten?",
+    title: "Behörden und Formulare",
     grammarBook: route(17, "grammar"),
     workbook: route(17, "workbook"),
-    grammarTopic: "Effektiv lernen: Lernmethoden, Lernumgebung, Zeitmanagement, Motivation und Wiederholung",
-    goal: "Eigene Lernmethoden beschreiben, effektives Lernen erklären und eine B1-Meinung zu Lernstrategien schreiben.",
+    grammarTopic: "Wegen und trotz mit Genitiv; formelle Fragen und Bitten",
+    goal: "Einen Termin vereinbaren, einen Behördenhinweis lesen und ein Formular ausfüllen.",
     instruction: "Lies zuerst die Grammatiknotizen. Bearbeite danach Teil 1 bis Teil 4 im Workbook. Reiche Schreiben, Lesen und Hören über den Submit-Tab ein.",
   }),
   18: Object.freeze({

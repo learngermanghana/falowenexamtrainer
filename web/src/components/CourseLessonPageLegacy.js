@@ -1,3 +1,4 @@
+import B1GoethePractice from "./B1GoethePractice";
 import React, { useMemo } from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import { useLocation, useParams } from "react-router-dom";
@@ -487,6 +488,7 @@ const CourseLessonPage = ({ routeState = null, routeLevel = "", routeDay = null 
     >
       <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
 
+      {level === "B1" && <B1GoethePractice day={day} />}
       <article style={{ display: "grid", gap: 14 }}>
         <header
           style={{

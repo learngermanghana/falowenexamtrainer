@@ -1516,10 +1516,10 @@ const RAW_COURSE_SCHEDULES = {
     },
     {
       day: 17,
-      topic: "Wie lernt man am besten? 5.17",
+      topic: "Behörden und Formulare 5.17",
       chapter: "5.17",
-      goal: "Lerntipps geben und Lernstrategien vorstellen.",
-      instruction: "Schau das Video, wiederhole die Grammatik und mache die Aufgabe.",
+      goal: "Einen Termin vereinbaren, einen Behördenhinweis lesen und ein Formular ausfüllen.",
+      instruction: "Bearbeiten Sie die Goethe-B1-Übung. Das frühere Workbook bleibt verfügbar.",
       assignment: true,
       lesen_hören: {
         video: "",
@@ -1604,11 +1604,11 @@ const RAW_COURSE_SCHEDULES = {
     },
     {
       day: 23,
-      topic: "Erstes Date – Typische Situationen 7.23",
+      topic: "Goethe B1 Speaking Mock",
       chapter: "7.23",
-      goal: "Beschreibe typische Situationen beim ersten Date, vergleiche Optionen und begründe angemessenes Verhalten.",
-      instruction: "Open the workbook and complete all three parts. Use Teil 1 for group speaking practice, then submit your final answers for Schreiben and Lesen in the assignment area.",
-      grammar_topic: "Erstes Date: situative Kommunikation, Höflichkeit, Gesprächsführung und Eindruck",
+      goal: "Gemeinsam planen, ein Thema präsentieren und Rückfragen beantworten.",
+      instruction: "Rehearse the three speaking tasks, then open the digital speaking mock.",
+      grammar_topic: "Vorschläge, Begründungen und Rückfragen",
       assignment: true,
       lesen_hören: {
         video: "",
