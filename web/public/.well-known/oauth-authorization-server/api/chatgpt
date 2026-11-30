@@ -15,7 +15,8 @@
   "scopes_supported": [
     "falowen:read",
     "falowen:practice:write",
-    "falowen:assignments:write"
+    "falowen:assignments:write",
+    "falowen:drafts:write"
   ],
   "token_endpoint_auth_methods_supported": [
     "none"

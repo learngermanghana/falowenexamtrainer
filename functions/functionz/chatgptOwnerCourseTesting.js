@@ -10,17 +10,22 @@ function ownerPreviewRequest(name,args={}){
   return TEST_LEVELS.includes(args.level)&&Number.isInteger(args.day)&&args.day>=1&&args.day<=50&&
     (name!=="get_my_falowen_revision_lesson"||args.program==="german");
 }
+function verifiedOwnerIdentity({session,student,user,policy}){
+  return Boolean(session?.uid && session.emailVerified===true &&
+    String(session.email||"").trim().toLowerCase()===OWNER_EMAIL &&
+    student?.id && String(student.data?.accountType||"").toLowerCase()!=="exam_only" &&
+    (!student.data?.uid || student.data.uid===session.uid) &&
+    user?.uid===session.uid && user.emailVerified===true && user.disabled!==true &&
+    String(user.email||"").trim().toLowerCase()===OWNER_EMAIL && policy?.examOnly!==true);
+}
 async function verifiedOwnerPreview({session,student,admin,name,args}){
   if(!ownerPreviewRequest(name,args)||!session?.uid||session.emailVerified!==true||
-    String(session.email||"").trim().toLowerCase()!==OWNER_EMAIL||
-    !student?.id||String(student.data?.accountType||"").toLowerCase()==="exam_only"||
-    (student.data?.uid&&student.data.uid!==session.uid))return false;
+    String(session.email||"").trim().toLowerCase()!==OWNER_EMAIL)return false;
   try{
     const [user,policy]=await Promise.all([admin.auth().getUser(session.uid),admin.firestore().collection("courseAccountAccess").doc(session.uid).get()]);
-    return user?.uid===session.uid&&user.emailVerified===true&&user.disabled!==true&&
-      String(user.email||"").trim().toLowerCase()===OWNER_EMAIL&&policy.data()?.examOnly!==true;
+    return verifiedOwnerIdentity({session,student,user,policy:policy.data()});
   }catch{return false;}
 }
 const previewInfo=()=>({enabled:true,program:"german",levels:[...TEST_LEVELS],readOnly:true,officialSubmission:false,
   guidance:"Developer Testing Access: explicitly request a German level with get_my_falowen_revision_lesson, get_my_falowen_lesson_content or get_my_falowen_practice_guide. This previews learner-facing course content only. Recorded enrolments, grades, exam access, payments and submissions remain unchanged."});
-module.exports={verifiedOwnerPreview,ownerPreviewRequest,previewInfo};
+module.exports={verifiedOwnerIdentity,verifiedOwnerPreview,ownerPreviewRequest,previewInfo};

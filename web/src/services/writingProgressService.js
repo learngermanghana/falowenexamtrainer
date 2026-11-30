@@ -6,6 +6,8 @@ import {
   getDocs,
   isFirebaseConfigured,
   limit,
+  onSnapshot,
+  runTransaction,
   query,
   serverTimestamp,
   setDoc,
@@ -108,6 +110,35 @@ export const saveWritingProgress = async ({
     console.error("Failed to save writing progress to Firebase", error);
     return false;
   }
+};
+
+export const watchCourseWritingDraft = ({ userId, studentCode, field }, onChange, onError) => {
+  if (!isFirebaseConfigured || !db || !userId) return undefined;
+  const ref = doc(db, COLLECTION_NAME, buildDocId({ userId, studentCode, mode: "course" }));
+  return onSnapshot(ref, { includeMetadataChanges: true }, (snapshot) => {
+    if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
+    onChange(snapshot.data()?.[field] ?? null);
+  }, onError);
+};
+
+export const courseWritingDraftVersion = (draft) =>
+  draft && JSON.stringify([draft.editVersion ?? null, draft.updatedAt ?? null, draft.finalEssay ?? null]);
+
+export const saveCourseWritingDraft = async ({ userId, studentCode, field, draft, expected }) => {
+  if (!isFirebaseConfigured || !db || !userId) return { status: "error" };
+  const ref = doc(db, COLLECTION_NAME, buildDocId({ userId, studentCode, mode: "course" }));
+  return runTransaction(db, async (tx) => {
+    const snapshot = await tx.get(ref);
+    const latest = snapshot.data()?.[field] ?? null;
+    if (courseWritingDraftVersion(latest) !== expected) return { status: "conflict", latest };
+    if (snapshot.exists()) {
+      tx.update(ref, { [field]: { ...snapshot.data()[field], ...draft }, updatedAt: serverTimestamp() });
+    } else {
+      tx.set(ref, { userId, studentCode: studentCode || null, mode: "course", workspaceKey: null,
+        [field]: draft, updatedAt: serverTimestamp() });
+    }
+    return { status: "saved" };
+  });
 };
 
 export const saveWritingAttempt = async ({

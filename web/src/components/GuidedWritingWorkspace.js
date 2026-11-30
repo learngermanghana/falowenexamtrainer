@@ -4,9 +4,10 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import {
   loadWritingAttempts,
-  loadWritingProgress,
+  courseWritingDraftVersion,
+  watchCourseWritingDraft,
   saveWritingAttempt,
-  saveWritingProgress,
+  saveCourseWritingDraft,
 } from "../services/writingProgressService";
 import { markLetterWithAI } from "../services/coachService";
 import { styles } from "../styles";
@@ -171,7 +172,7 @@ const normalizeSavedFeedback = (feedback) => {
 };
 
 export const migrateGuidedWritingState = (saved = {}) => {
-  const { writingHistory: _legacyHistory, ...rest } = saved || {};
+  const { writingHistory: _legacyHistory, cloudPending: _cloudPending, cloudBase: _cloudBase, cloudConflict: _cloudConflict, ...rest } = saved || {};
   return {
     ...emptyState(),
     ...rest,
@@ -269,6 +270,8 @@ export default function GuidedWritingWorkspace({
   );
   const [cloudLoaded, setCloudLoaded] = useState(false);
   const [saveStatus, setSaveStatus] = useState("idle");
+  const [remoteDraft, setRemoteDraft] = useState(null);
+  const sync = useRef({ base: null, dirty: false, saving: null, conflict: false });
   const [analysisStatus, setAnalysisStatus] = useState("idle");
   const [analysisError, setAnalysisError] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
@@ -332,13 +335,16 @@ export default function GuidedWritingWorkspace({
     : PLANNING_NOTES_PLACEHOLDER;
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
-  const update = (updater) =>
+  const update = (updater) => {
+    sync.current.dirty = true;
     setState((old) => ({
       ...(typeof updater === "function"
         ? updater(old)
         : { ...old, ...updater }),
+      editedBy: "campus",
       updatedAt: new Date().toISOString(),
     }));
+  };
 
   const insertTemplate = (template = templateText) => {
     if (!template) return;
@@ -356,17 +362,20 @@ export default function GuidedWritingWorkspace({
       combinedDraftMode: "manual",
       analysisFeedback: null,
       analysisUpdatedAt: "",
+      feedbackStale: false,
     }));
     setCopyMessage("Template inserted. Replace every [placeholder] before analysis.");
     window.setTimeout(() => combinedDraftRef.current?.focus(), 0);
   };
 
   useEffect(() => {
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify({ ...state, finalEssay }),
-    );
-  }, [finalEssay, state, storageKey]);
+    localStorage.setItem(storageKey, JSON.stringify({
+      ...state, finalEssay,
+      cloudPending: sync.current.dirty || Boolean(sync.current.saving) || sync.current.conflict || Boolean(sync.current.unsynced),
+      cloudBase: sync.current.base,
+      cloudConflict: sync.current.conflict,
+    }));
+  }, [finalEssay, saveStatus, state, storageKey]);
 
   useEffect(() => {
     onStatusChange?.({
@@ -374,6 +383,7 @@ export default function GuidedWritingWorkspace({
       completedQuestions: singleBoxMode ? (allComplete ? 1 : 0) : completeCount,
       totalQuestions: singleBoxMode ? 1 : questions.length,
       wordCount: finalWordCount,
+      cloudEdited: state.editedBy === "chatgpt",
     });
   }, [
     allComplete,
@@ -383,6 +393,7 @@ export default function GuidedWritingWorkspace({
     singleBoxMode,
     onStatusChange,
     questions.length,
+    state.editedBy,
   ]);
 
   useEffect(() => {
@@ -395,89 +406,104 @@ export default function GuidedWritingWorkspace({
   }, [singleBoxMode, questions, showToast]);
 
   useEffect(() => {
+    if (!hasCloudOwner) return undefined;
     let active = true;
-    if (!hasCloudOwner) {
-      setCloudLoaded(true);
-      setSaveStatus("device");
-      return undefined;
-    }
-
+    const state = {
+      base: initialSnapshot.cloudBase ?? null,
+      dirty: initialSnapshot.cloudPending === true,
+      saving: null,
+      conflict: false,
+    };
+    sync.current = state;
+    setCloudLoaded(false);
     setSaveStatus("loading");
-    Promise.all([
-      loadWritingProgress({ userId, studentCode, mode: "course" }),
-      loadWritingAttempts({
-        userId,
-        studentCode,
-        mode: "course",
-        level: config.level,
-        workbookId: storageKey,
-        pageSize: 25,
-      }),
-    ])
-      .then(([saved, attempts]) => {
-        if (!active) return;
-        const draft = saved?.[cloudField];
-        const legacyHistory = Array.isArray(draft?.writingHistory)
-          ? draft.writingHistory
-          : [];
-
-        if (draft) {
-          setState((local) =>
-            Date.parse(local.updatedAt || "") >
-            Date.parse(draft.updatedAt || "")
-              ? local
-              : migrateGuidedWritingState(draft),
-          );
-        }
-
-        setWritingHistory((local) =>
-          dedupeAttempts([...(attempts || []), ...legacyHistory, ...local]),
-        );
+    loadWritingAttempts({ userId, studentCode, mode: "course", level: config.level, workbookId: storageKey, pageSize: 25 })
+      .then((attempts) => {
+        if (active) setWritingHistory((local) => dedupeAttempts([...attempts, ...local]));
+      });
+    const unsubscribe = watchCourseWritingDraft({ userId, studentCode, field: cloudField }, (draft) => {
+      const version = courseWritingDraftVersion(draft);
+      if ((state.saving && version === state.saving) || (state.ready && version === state.base)) return;
+      const resumePending = !state.ready && state.dirty && !initialSnapshot.cloudConflict && state.base === version;
+      if (resumePending) {
+        setSaveStatus("pending");
+      } else if (draft && (state.dirty || state.saving || (!state.ready &&
+          Date.parse(initialSnapshot.updatedAt || "") > Date.parse(draft.updatedAt || "") &&
+          initialSnapshot.finalEssay !== draft.finalEssay))) {
+        state.conflict = true;
+        setRemoteDraft(draft);
+        setSaveStatus("conflict");
+      } else if (draft) {
+        setState(migrateGuidedWritingState(draft));
+        setWritingHistory((local) => dedupeAttempts([...(draft.writingHistory || []), ...local]));
         setSaveStatus("saved");
-      })
-      .catch(() => active && setSaveStatus("error"))
-      .finally(() => active && setCloudLoaded(true));
-
+      } else if (state.dirty || state.saving) {
+        state.conflict = true;
+        setRemoteDraft(null);
+        setSaveStatus("conflict");
+      } else {
+        state.dirty = Boolean(!state.ready && (state.dirty || initialSnapshot.updatedAt));
+        setSaveStatus("device");
+      }
+      state.base = version;
+      state.ready = true;
+      setCloudLoaded(true);
+    }, () => setSaveStatus("error"));
     return () => {
       active = false;
+      unsubscribe?.();
     };
-  }, [
-    cloudField,
-    config.level,
-    hasCloudOwner,
-    storageKey,
-    studentCode,
-    userId,
-  ]);
+  }, [cloudField, config.level, hasCloudOwner, initialSnapshot, storageKey, studentCode, userId]);
 
   useEffect(() => {
-    if (!cloudLoaded || !hasCloudOwner) return undefined;
-    setSaveStatus("saving");
+    const snapshot = sync.current;
+    if (!cloudLoaded || !hasCloudOwner || !snapshot.dirty || snapshot.conflict || snapshot.saving) return undefined;
     const timer = window.setTimeout(async () => {
-      const saved = await saveWritingProgress({
-        userId,
-        studentCode,
-        mode: "course",
-        data: {
-          [cloudField]: {
-            ...state,
-            finalEssay,
-          },
-        },
-      });
-      setSaveStatus(saved ? "saved" : "error");
+      if (snapshot.conflict) return;
+      const draft = { ...state, finalEssay, editVersion: window.crypto.randomUUID() };
+      const version = courseWritingDraftVersion(draft);
+      snapshot.saving = version;
+      snapshot.unsynced = false;
+      snapshot.dirty = false;
+      setSaveStatus("saving");
+      try {
+        const { status, latest } = await saveCourseWritingDraft({
+          userId, studentCode, field: cloudField, draft, expected: snapshot.base,
+        });
+        if (sync.current !== snapshot) return;
+        if (status === "saved" && !snapshot.conflict) {
+          snapshot.base = version;
+          setSaveStatus("saved");
+        } else if (status === "conflict") {
+          snapshot.dirty = true;
+          if (!snapshot.conflict) {
+            snapshot.base = courseWritingDraftVersion(latest);
+            setRemoteDraft(latest);
+          }
+          snapshot.conflict = true;
+          setSaveStatus("conflict");
+        } else if (!snapshot.conflict) {
+          setSaveStatus("error");
+        }
+      } catch {
+        if (sync.current === snapshot && !snapshot.conflict) {
+          snapshot.unsynced = true;
+          setSaveStatus("error");
+        }
+      } finally {
+        snapshot.saving = null;
+        if (snapshot.dirty && !snapshot.conflict && sync.current === snapshot) setSaveStatus("pending");
+      }
     }, 800);
-
     return () => window.clearTimeout(timer);
-  }, [
-    cloudField,
-    cloudLoaded,
-    finalEssay,
-    hasCloudOwner,
-    state,
-    studentCode,
-    userId,
-  ]);
+  }, [cloudField, cloudLoaded, finalEssay, hasCloudOwner, saveStatus, state, studentCode, userId]);
+
+  const reloadCloudDraft = () => {
+    if (!window.confirm("Replace this device's unsaved text with the cloud version? Copy your text first if you want to merge it.")) return;
+    Object.assign(sync.current, { conflict: false, dirty: false });
+    setState(migrateGuidedWritingState(remoteDraft || {}));
+    setSaveStatus(remoteDraft ? "saved" : "device");
+  };
 
   const analyse = async () => {
     const draft = finalEssay.trim();
@@ -526,6 +552,7 @@ export default function GuidedWritingWorkspace({
       update((old) => ({
         ...old,
         analysisFeedback: normalized,
+        feedbackStale: false,
         analysisUpdatedAt: new Date().toISOString(),
       }));
       setWritingHistory((old) => dedupeAttempts([historyRecord, ...old]));
@@ -553,7 +580,9 @@ export default function GuidedWritingWorkspace({
         ? "Saving to Falowen..."
         : saveStatus === "error"
           ? "Cloud save failed — device copy is safe"
-          : "Saved to Falowen";
+          : saveStatus === "conflict"
+            ? "Cloud draft changed. Copy your local text, then load the cloud draft to merge."
+            : saveStatus === "device" ? "Saved on this device" : "Saved to Falowen";
   const buttonLabel =
     analysisStatus === "loading"
       ? "Analysing your text..."
@@ -618,6 +647,7 @@ export default function GuidedWritingWorkspace({
         >
           {saveLabel}
         </small>
+        {saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}
       </header>
 
       {!singleBoxMode ? (
@@ -884,6 +914,9 @@ export default function GuidedWritingWorkspace({
         />
         {state.analysisFeedback ? (
           <div data-analysis-feedback style={{ marginTop: 8 }}>
+            {state.feedbackStale && (
+              <p role="status">This feedback is for an earlier version of the draft.</p>
+            )}
             <WritingFeedbackCard
               level={config.level}
               draft={finalEssay}
