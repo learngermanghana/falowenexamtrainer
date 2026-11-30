@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import A1StudyPartner from "./A1StudyPartner";
+import A1FiveDayPractice from "./A1FiveDayPractice";
 import A1ExamObjectPicture from "./A1ExamObjectPicture";
 import { styles } from "../styles";
 
@@ -258,6 +259,7 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
       </a>
     </Section>
 
+    <A1FiveDayPractice day={15} />
     <Section eyebrow="Self-check" title="You are ready when you can do these three things">
       <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, lineHeight: 1.65 }}>
         <li>Explain what happens in Teil 1, Teil 2 and Teil 3.</li>

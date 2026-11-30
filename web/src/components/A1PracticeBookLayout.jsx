@@ -3,6 +3,7 @@ import WorkbookDayMusic, { normalizeWorkbookSong } from "./WorkbookDayMusic";
 import { getYouTubeVideoId } from "./A1WorkbookMediaPanel";
 import { styles } from "../styles";
 import A1StudyPartner from "./A1StudyPartner";
+import A1FiveDayPractice from "./A1FiveDayPractice";
 
 // This wrapper is for independent A1 practice books only. Do not mount it
 // around A1TutorMarkedWorkbookShell or any submission/assessment route.
@@ -156,6 +157,7 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
           {/* Keep the original component mounted when switching tabs so typed
               answers, controls, class discussion state and exercise order survive. */}
           {children}
+          <A1FiveDayPractice key={day} day={Number(day)} />
         </div>
 
         {hasMusic && tab === "music" ? (
