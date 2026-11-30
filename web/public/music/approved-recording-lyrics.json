@@ -4311,9 +4311,212 @@
       "objectKey": "swahili/music/B1/day-26/Safari Bila Stress.mp3",
       "title": "Safari Bila Stress",
       "lyrics": "[Intro – Melodic Call and Response]\nHabari za asubuhi? (Nzuri sana!)\nHabari za safari? (Salama sana!)\nUko tayari? (Tuko tayari!)\nTwende pamoja, safari njema!\n\n[Verse 1]\nAsubuhi mapema nilijiandaa,\nTiketi na pasipoti nilikagua,\nHata hivyo, treni ilichelewa,\nKwa sababu ya matatizo ya kiufundi.\nTukatafuta usafiri mwingine,\nIngawa tulichelewa kwa saa moja,\nHatukukosa miadi yetu,\nMwishowe, tulifika salama.\n\n[Chorus – Catchy Melodic Hook]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Verse 2 – Melodic Flow]\nNilipoteza begi, sikupoteza tiketi,\nPasipoti yangu ilikuwa salama,\nNilitengeneza nakala za nyaraka,\nIli nisipate shida ugenini.\nNilipiga simu ili nipate msaada,\nKwa bahati nzuri, begi lilipatikana,\nNdege ikifutwa, tafuta suluhisho,\nUsikate tamaa, endelea na safari.\n\n[Final Chorus – Layered Vocals]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Outro – Call and Response]\nUmefika salama? (Nimefika salama!)\nHabari za safari? (Nzuri sana!)\nMpaka safari nyingine,\nKwaheri, tutaonana!",
-      "cues": [],
+      "cues": [
+        {
+          "start": 5.54,
+          "end": 9.52,
+          "text": "Habari za asubuhi? (Nzuri sana!)"
+        },
+        {
+          "start": 9.52,
+          "end": 13.86,
+          "text": "Habari za safari? (Salama sana!)"
+        },
+        {
+          "start": 13.86,
+          "end": 18.1,
+          "text": "Uko tayari? (Tuko tayari!)"
+        },
+        {
+          "start": 18.1,
+          "end": 21.62,
+          "text": "Twende pamoja, safari njema!"
+        },
+        {
+          "start": 21.62,
+          "end": 24.3,
+          "text": "Asubuhi mapema nilijiandaa,"
+        },
+        {
+          "start": 24.3,
+          "end": 28.92,
+          "text": "Tiketi na pasipoti nilikagua,"
+        },
+        {
+          "start": 28.92,
+          "end": 33.02,
+          "text": "Hata hivyo, treni ilichelewa,"
+        },
+        {
+          "start": 33.02,
+          "end": 37.78,
+          "text": "Kwa sababu ya matatizo ya kiufundi."
+        },
+        {
+          "start": 38.3,
+          "end": 41.48,
+          "text": "Tukatafuta usafiri mwingine,"
+        },
+        {
+          "start": 41.48,
+          "end": 45.7,
+          "text": "Ingawa tulichelewa kwa saa moja,"
+        },
+        {
+          "start": 46.3,
+          "end": 49.72,
+          "text": "Hatukukosa miadi yetu,"
+        },
+        {
+          "start": 49.72,
+          "end": 53.86,
+          "text": "Mwishowe, tulifika salama."
+        },
+        {
+          "start": 54.72,
+          "end": 57.62,
+          "text": "Safari bila stress, bila stress,"
+        },
+        {
+          "start": 57.62,
+          "end": 60.56,
+          "text": "Changamoto zipo, usikate tamaa,"
+        },
+        {
+          "start": 60.56,
+          "end": 63.8,
+          "text": "Kila tatizo lina suluhisho,"
+        },
+        {
+          "start": 63.8,
+          "end": 66.16,
+          "text": "Jiandae mapema, twende salama."
+        },
+        {
+          "start": 66.72,
+          "end": 70.26,
+          "text": "Bila stress, bila stress,"
+        },
+        {
+          "start": 70.26,
+          "end": 72.16,
+          "text": "Tukiwa na subira, tutafika,"
+        },
+        {
+          "start": 72.16,
+          "end": 73.72,
+          "text": "Mpango mbadala, tuko tayari,"
+        },
+        {
+          "start": 74.42,
+          "end": 77.18,
+          "text": "Safari njema, twende zetu!"
+        },
+        {
+          "start": 84.72,
+          "end": 88.78,
+          "text": "Nilipoteza begi, sikupoteza tiketi,"
+        },
+        {
+          "start": 88.78,
+          "end": 92.24,
+          "text": "Pasipoti yangu ilikuwa salama,"
+        },
+        {
+          "start": 92.24,
+          "end": 96.5,
+          "text": "Nilitengeneza nakala za nyaraka,"
+        },
+        {
+          "start": 96.5,
+          "end": 100.76,
+          "text": "Ili nisipate shida ugenini."
+        },
+        {
+          "start": 101.72,
+          "end": 104.72,
+          "text": "Nilipiga simu ili nipate msaada,"
+        },
+        {
+          "start": 104.72,
+          "end": 109,
+          "text": "Kwa bahati nzuri, begi lilipatikana,"
+        },
+        {
+          "start": 109,
+          "end": 113.52,
+          "text": "Ndege ikifutwa, tafuta suluhisho,"
+        },
+        {
+          "start": 113.52,
+          "end": 117.3,
+          "text": "Usikate tamaa, endelea na safari."
+        },
+        {
+          "start": 117.3,
+          "end": 119.76,
+          "text": "Safari bila stress, bila stress,"
+        },
+        {
+          "start": 120.96,
+          "end": 124.06,
+          "text": "Changamoto zipo, usikate tamaa,"
+        },
+        {
+          "start": 124.06,
+          "end": 127.14,
+          "text": "Kila tatizo lina suluhisho,"
+        },
+        {
+          "start": 127.14,
+          "end": 129.48,
+          "text": "Jiandae mapema, twende salama."
+        },
+        {
+          "start": 129.48,
+          "end": 131.4,
+          "text": "Bila stress, bila stress,"
+        },
+        {
+          "start": 133.36,
+          "end": 135.6,
+          "text": "Tukiwa na subira, tutafika,"
+        },
+        {
+          "start": 135.6,
+          "end": 137.74,
+          "text": "Mpango mbadala, tuko tayari,"
+        },
+        {
+          "start": 137.74,
+          "end": 140.52,
+          "text": "Safari njema, twende zetu!"
+        },
+        {
+          "start": 141.38,
+          "end": 145.02,
+          "text": "Umefika salama? (Nimefika salama!)"
+        },
+        {
+          "start": 145.02,
+          "end": 148.84,
+          "text": "Habari za safari? (Nzuri sana!)"
+        },
+        {
+          "start": 148.84,
+          "end": 151.74,
+          "text": "Mpaka safari nyingine,"
+        },
+        {
+          "start": 151.74,
+          "end": 155.96,
+          "text": "Kwaheri, tutaonana!"
+        }
+      ],
       "source": "owner-supplied",
-      "recordingSha256": "675427aa4e1b108572b8ffdc1ba27f594f96bb1aa664728803f148b3ea1b8ef4"
+      "recordingSha256": "675427aa4e1b108572b8ffdc1ba27f594f96bb1aa664728803f148b3ea1b8ef4",
+      "timingStatus": "estimated",
+      "timingMethod": "Kiswahili Whisper word boundaries matched to the supplied lyric lines"
     }
   ]
 }

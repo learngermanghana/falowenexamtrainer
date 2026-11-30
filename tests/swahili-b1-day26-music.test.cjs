@@ -15,8 +15,14 @@ test('B1 Day 26 registers the song but not its private listening recording', asy
   const result = await createLyricsHandler({env:{}})({method:'GET',query:{track:id}},res);
   assert.equal(result.code,200);
   assert.equal(result.body.objectKey,key);
-  assert.equal(result.body.cues.length,0);
-  assert.equal(result.body.englishTranslation.lines.length,40);
+  assert.equal(result.body.timingStatus,'estimated');
+  assert.equal(result.body.cues.length,40);
+  assert.equal(result.body.recordingSha256,'675427aa4e1b108572b8ffdc1ba27f594f96bb1aa664728803f148b3ea1b8ef4');
+  assert.equal(result.body.cues[0].start,5.54);
+  assert.equal(result.body.cues[20].start,84.72);
+  assert.ok(result.body.cues[39].end<159.984);
+  assert.ok(result.body.cues.every(({start,end},i,cues)=>end>start&&(!i||start>=cues[i-1].end)));
+  assert.deepEqual(result.body.englishTranslation.lines.map(line=>line.de),result.body.cues.map(cue=>cue.text));
   assert.match(result.body.lyrics,/Nilipoteza begi, sikupoteza tiketi/);
   assert.ok(result.body.story?.sw);
   const workbook = fs.readFileSync(path.join(__dirname,'../web/src/components/SwahiliB1Day26Workbook.jsx'),'utf8');
