@@ -199,15 +199,15 @@ const familyQuiz = [
   },
   {
     id: "f2",
-    stem: "2. What is 'brother' in German?",
+    stem: "2. Complete the sentence: Das ist ___ Bruder.",
     correct: "B",
-    options: { A: "die Cousine", B: "der Bruder", C: "der Onkel", D: "der Sohn" },
+    options: { A: "meine", B: "mein", C: "meinen", D: "mein Name" },
   },
   {
     id: "f3",
-    stem: "3. What does 'die Eltern' mean?",
+    stem: "3. Complete the sentence: Das ist ___ Mutter.",
     correct: "C",
-    options: { A: "children", B: "siblings", C: "parents", D: "grandparents" },
+    options: { A: "mein", B: "meinen", C: "meine", D: "mein Name" },
   },
 ];
 
