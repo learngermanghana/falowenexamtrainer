@@ -124,3 +124,12 @@ test("A1 final mock counts only the verified four-part first attempt", () => {
   ] });
   expect(practice["A1-FINAL-MOCK"]).toBeUndefined();
 });
+
+test("historical B1 Day 23 work remains separate from current speaking completion", () => {
+  const historical = {assignmentId:"B1-7.23",level:"B1",score:98,status:"passed"};
+  const current = {assignmentId:"B1-7.23",level:"B1",source:"course_speaking_mock",score:73,status:"passed"};
+  const progress = results => buildProgressByAssignmentId({level:"B1",results})["B1-7.23"];
+  expect(progress([historical]).status).toBe("not_started");
+  expect(progress([historical,current]).bestScore).toBe(73);
+  expect(historical.score).toBe(98);
+});

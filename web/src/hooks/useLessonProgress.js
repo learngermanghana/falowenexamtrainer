@@ -168,10 +168,11 @@ const buildBucketStatus = ({ assignmentId, submissions = [], results = [] }) => 
   // but evaluate course completion from the new speaking mock when present.
   const mockResult = normalizeKey(assignmentId) === "A1-FINAL-MOCK";
   results = mockResult ? results.filter(isVerifiedA1FinalMockResult) : results;
-  const preferredResults = ["A2-8.22", "B1-7.23"].includes(normalizeKey(assignmentId))
-    && results.some(row => row?.source === "course_speaking_mock")
+  const b1SpeakingMock = normalizeKey(assignmentId) === "B1-7.23";
+  const preferredResults = (b1SpeakingMock || (normalizeKey(assignmentId) === "A2-8.22"
+    && results.some(row => row?.source === "course_speaking_mock")))
     ? results.filter(row => row?.source === "course_speaking_mock") : results;
-  const latestSubmission = preferredResults.some(row => row?.source === "course_speaking_mock")
+  const latestSubmission = b1SpeakingMock || preferredResults.some(row => row?.source === "course_speaking_mock")
     ? null : pickLatest(submissions, getSubmissionMillis);
   const latestResult = pickLatest(preferredResults, getResultMillis);
   const latestSubmissionMillis = getSubmissionMillis(latestSubmission);

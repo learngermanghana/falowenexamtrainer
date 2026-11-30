@@ -16,6 +16,9 @@ const dateMillis = v => v?.toMillis?.() ?? new Date(v || 0).getTime();
 function germanRule(student, args, rules) {
   const { germanLevel:level, primaryProgram } = germanEnrollment(student);
   const id = norm(args?.assignmentId).toUpperCase();
+  // Day 17 public-office work is a distinct practice edition. Historical
+  // learning-strategy submissions remain available in Campus.
+  if (id === "B1-5.17" || id === "B1-7.23") return null;
   const rule = rules?.german?.[id];
   // Secondary German contracts require a separately verified entitlement path.
   if (primaryProgram !== "german" || !["A2","B1"].includes(level) ||

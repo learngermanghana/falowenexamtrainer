@@ -322,10 +322,21 @@ describe("Original Falowen grammar teaching and remaining workbook gaps", () => 
     expect(JSON.stringify(day1.material)).not.toContain('"answer"');
   });
 
-  test("makes the actual B1 grammar notes readable across all 28 days", () => {
+  test("makes B1 grammar readable and uses the speaking format on Day 23", () => {
     for (let day = 1; day <= 28; day += 1) {
       const grammar = lessonContentResponse("B1", day, "grammar");
+      if (day === 23) {
+        expect(grammar.available).toBe(false);
+        const speaking = lessonContentResponse("B1", 23, "speaking");
+        expect(speaking.material.parts).toHaveLength(3);
+        continue;
+      }
       expect(grammar.available).toBe(true);
+      if (day === 17) {
+        expect(grammar.material.focus).toMatch(/wegen und trotz/);
+        expect(lessonContentResponse("B1", 17, "listening").material.questions).toHaveLength(3);
+        continue;
+      }
       expect(grammar.material.orderedNotes.length).toBeGreaterThan(20);
       expect(grammar.material.sections.length).toBeGreaterThan(0);
     }

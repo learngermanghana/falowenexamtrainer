@@ -1,3 +1,5 @@
+import { b1Day17PublicOffice } from "../web/src/data/b1Day17PublicOffice.js";
+import { getB1GoethePractice } from "../web/src/data/b1GoethePractice.js";
 /**
  * Build a server-readable, answer-safe copy of canonical A1–C2 learner-facing Course Books.
  *
@@ -308,6 +310,32 @@ const b1Day2Reading = {
 for (let day = 1; day <= 28; day += 1) {
   const lesson = b1Entries.find((x) => Number(x.day ?? x.assignmentDay) === day);
   if (!lesson) throw new Error("Missing canonical B1 lesson day " + day);
+  if (day === 17 || day === 23) {
+    const practice = getB1GoethePractice(day);
+    const url = "/campus/course/lesson/B1/" + day + "?view=workbook";
+    const publicContent = { level:"B1", day, chapter:lesson.chapter, title:practice.title,
+      topic:practice.title, skillFocus:day === 17 ? "lesen_hoeren" : "sprechen",
+      goal:day === 17 ? "Formulare verstehen und höflich mit Behörden kommunizieren." : "Planen, präsentieren, Rückmeldung geben und Fragen beantworten.",
+      campusTabs:day === 17 ? ["Grammar","Wortschatz","Sprechen","Schreiben","Lesen","Hören"] : ["Sprechen"],
+      workbook:{ chapters:[{chapter:lesson.chapter,title:practice.title,sections:day === 17
+        ? ["Grammar","Wortschatz","Sprechen","Schreiben","Lesen","Hören"] : ["Teil 1","Teil 2","Teil 3"],route:url}] },
+      ...day === 17 ? {
+        vocabulary:{terms:b1Day17PublicOffice.vocabulary.map(({expression,meaning,example})=>({term:expression,meaning,example}))},
+        grammar:{focus:b1Day17PublicOffice.grammar.focus,examples:b1Day17PublicOffice.grammar.examples, fullExplanationIncluded:true,
+          orderedNotes:b1Day17PublicOffice.grammar.examples.map((value,index)=>({order:index+1,type:"paragraph",text:value})),
+          questions:publicQuestions(b1Day17PublicOffice.grammar.questions)},
+        speaking:b1Day17PublicOffice.speaking,
+        writing:{type:b1Day17PublicOffice.writing.type,prompt:b1Day17PublicOffice.writing.prompt,
+          instructions:b1Day17PublicOffice.writing.checklist},
+        reading:{...b1Day17PublicOffice.reading,questions:publicQuestions(b1Day17PublicOffice.reading.questions)},
+        listening:{title:b1Day17PublicOffice.listening.title,practiceUrl:url,
+          questions:publicQuestions(b1Day17PublicOffice.listening.questions)},
+      } : { speaking:{type:"Dreiteiliger Sprechmock",prompt:practice.tasks.map(task=>task.prompt).join(" "),
+        parts:practice.tasks,practiceUrl:url} },
+    };
+    B1[String(day)] = publicContent;
+    continue;
+  }
   const task = B1_READING_TASKS[day] || null;
   const workbookReading = task?.text;
   const reading = day === 1
@@ -624,7 +652,7 @@ if (Object.values(C2).filter(entry => entry.grammar?.fullExplanationIncluded && 
 
 const grammarCoverage = Object.fromEntries(Object.entries({ A2, B1, B2, C1 }).map(([level, lessons]) => [level,
   Object.values(lessons).filter((entry) => entry.grammar?.fullExplanationIncluded).length]));
-if (Object.values(A2).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28 || Object.values(B1).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28 || grammarCoverage.B2 !== 28 || Object.values(B2).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28 || Object.values(C1).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28) {
+if (Object.values(A2).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28 || Object.values(B1).filter(entry => entry.grammar?.orderedNotes?.length).length !== 27 || grammarCoverage.B2 !== 28 || Object.values(B2).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28 || Object.values(C1).filter(entry => entry.grammar?.orderedNotes?.length).length !== 28) {
   throw new Error("Insufficient actual grammar pages exported: " + JSON.stringify(grammarCoverage));
 }
 // Only explicit learner-facing fields; never copy an entire workbook object.
