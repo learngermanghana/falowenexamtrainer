@@ -13,7 +13,7 @@ if len(audio) > 32000000 or hashlib.sha256(audio).hexdigest() != "675427aa4e1b10
 Path("/tmp/safari.mp3").write_bytes(audio)
 rows = json.loads(Path("web/public/music/approved-recording-lyrics.json").read_text())["recordings"]
 row = next(r for r in rows if r.get("trackId") == "swahili-b1-day-26")
-model = WhisperModel("small", device="cpu", compute_type="int8")
+model = WhisperModel("medium", device="cpu", compute_type="int8")
 segments, info = model.transcribe("/tmp/safari.mp3", language="sw", word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False)
 words = [{"text": w.word.strip(), "start": w.start, "end": w.end} for segment in segments for w in segment.words or [] if w.end > w.start and w.word.strip()]
 result = {"objectKey":row["objectKey"],"lyrics":row["lyrics"],"duration":info.duration,"recordingSha256":hashlib.sha256(audio).hexdigest(),"wordTimestamps":words}
