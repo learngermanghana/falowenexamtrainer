@@ -103,5 +103,10 @@ test('A1 Day 7 serves the corrected Euro lyric with aligned cues and English', a
  const index = response.body.cues.findIndex(cue => cue.text.startsWith('Ein Euro, zwei Euro'));
  assert.ok(index >= 0);
  assert.equal(response.body.cues[index].text, lyricLines(response.body.lyrics)[index]);
+ assert.match(response.body.lyrics, /ein Stück Brot\./);
+ assert.match(response.body.lyrics, /hier gibt es Brot\. Die Blumen\nsind gelb/);
+ assert.match(response.body.lyrics, /Mia kauft zwei rote Rosen/);
+ assert.match(response.body.lyrics, /trinken wir noch Tee/);
+ assert.doesNotMatch(response.body.lyrics, /\b(?:Bro|Gumm|teel)\b/);
  assert.ok(response.body.englishTranslation);
 });
