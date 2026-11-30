@@ -2,6 +2,292 @@
   "version": 1,
   "recordings": [
     {
+      "objectKey": "music/b1/day-01/Ein Traum geht nicht verloren.mp3",
+      "recordingSha256": "dd94cd3df0c24400437feac93933047c57a0f0b222edb85c89762cfb8a77fd0f",
+      "duration": 202.8,
+      "assignmentKey": "B1-1.1",
+      "draftTitle": "Ein Traum geht nicht verloren",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word alignment",
+      "lyrics": "[Verse 1]\nIm Keller finde ich einen alten Koffer.\nDarin liegt mein Reisebuch von damals.\nAls Kind wollte ich um die Welt fahren,\ndoch später blieb für Träume kaum Zeit.\n\n[Chorus]\nEin Traum geht nicht einfach verloren,\nauch wenn die Jahre weiterziehen.\nHeute mach ich wieder einen Schritt,\ndenn meine Träume reisen mit.\n\nEin Traum geht nicht einfach verloren,\nes ist noch nicht zu spät.\nIch möchte neue Länder sehen,\nbevor die Zeit vergeht.\n\n[Verse 2]\nIch erzähle Mia von meinem großen Wunsch.\nSie sagt, dass ich noch immer reisen kann.\nWir suchen gemeinsam nach günstigen Tickets,\nobwohl die Reise noch weit entfernt ist.\n\nIch lege jeden Monat Geld zurück,\ndenn Reisen kostet ziemlich viel.\nAuch wenn ich noch lange warten muss,\nkomme ich näher an mein Ziel.\n\n[Chorus]\nEin Traum geht nicht einfach verloren,\nauch wenn die Jahre weiterziehen.\nHeute mach ich wieder einen Schritt,\ndenn meine Träume reisen mit.\n\nEin Traum geht nicht einfach verloren,\nes ist noch nicht zu spät.\nIch möchte neue Länder sehen,\nbevor die Zeit vergeht.\n\n[Instrumental]\n\n[Verse 3]\nIch würde gern nach Wien reisen,\ndurch die alten Straßen gehen.\nNeue Menschen kennenlernen,\nandere Kulturen verstehen.\n\nVielleicht fahre ich nach Spanien,\nvielleicht auch irgendwann ans Meer.\nHätte ich schon früher angefangen,\nwäre ich vielleicht schon dort.\n\n[Bridge]\nWas ich früher nur erträumt hab,\nmöchte ich nun wirklich wagen.\nStatt die Reise zu verschieben,\nwill ich neue Wege gehen.\n\n[Final Chorus]\nEin Traum geht nicht einfach verloren,\nauch wenn die Jahre weiterziehen.\nHeute mach ich wieder einen Schritt,\ndenn meine Träume reisen mit.\n\nEin Traum geht nicht einfach verloren,\nes ist noch nicht zu spät.\nIch möchte neue Länder sehen,\nbevor die Zeit vergeht.\n\n[Outro]\nAm Abend liegt ein Plan auf dem Tisch.\nDer erste Ort auf meiner Liste heißt Wien.\nMit Falowen finde ich neue Worte\nfür meine alten Träume.\n\nOh, yeah…\nEin Traum geht nicht verloren.",
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.08,
+          "text": "Im Keller finde ich einen alten Koffer."
+        },
+        {
+          "start": 4.08,
+          "end": 7.02,
+          "text": "Darin liegt mein Reisebuch von damals."
+        },
+        {
+          "start": 7.02,
+          "end": 10.46,
+          "text": "Als Kind wollte ich um die Welt fahren,"
+        },
+        {
+          "start": 10.46,
+          "end": 13.58,
+          "text": "doch später blieb für Träume kaum Zeit."
+        },
+        {
+          "start": 13.58,
+          "end": 18.24,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 19.9,
+          "end": 24.8,
+          "text": "auch wenn die Jahre weiterziehen."
+        },
+        {
+          "start": 24.8,
+          "end": 28.1,
+          "text": "Heute mach ich wieder einen Schritt,"
+        },
+        {
+          "start": 28.8,
+          "end": 31.18,
+          "text": "denn meine Träume reisen mit."
+        },
+        {
+          "start": 32.78,
+          "end": 35.08,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 35.68,
+          "end": 38.06,
+          "text": "es ist noch nicht zu spät."
+        },
+        {
+          "start": 38.06,
+          "end": 40.08,
+          "text": "Ich möchte neue Länder sehen,"
+        },
+        {
+          "start": 40.08,
+          "end": 43.38,
+          "text": "bevor die Zeit vergeht."
+        },
+        {
+          "start": 43.38,
+          "end": 46.54,
+          "text": "Ich erzähle Mia von meinem großen Wunsch."
+        },
+        {
+          "start": 46.54,
+          "end": 49.68,
+          "text": "Sie sagt, dass ich noch immer reisen kann."
+        },
+        {
+          "start": 49.68,
+          "end": 53.42,
+          "text": "Wir suchen gemeinsam nach günstigen Tickets,"
+        },
+        {
+          "start": 53.42,
+          "end": 57.08,
+          "text": "obwohl die Reise noch weit entfernt ist."
+        },
+        {
+          "start": 57.08,
+          "end": 60.62,
+          "text": "Ich lege jeden Monat Geld zurück,"
+        },
+        {
+          "start": 60.74,
+          "end": 64.28,
+          "text": "denn Reisen kostet ziemlich viel."
+        },
+        {
+          "start": 64.28,
+          "end": 68.18,
+          "text": "Auch wenn ich noch lange warten muss,"
+        },
+        {
+          "start": 68.18,
+          "end": 71.48,
+          "text": "komme ich näher an mein Ziel."
+        },
+        {
+          "start": 71.96,
+          "end": 76.68,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 78.68,
+          "end": 83.42,
+          "text": "auch wenn die Jahre weiterziehen."
+        },
+        {
+          "start": 83.42,
+          "end": 86.8,
+          "text": "Heute mach ich wieder einen Schritt,"
+        },
+        {
+          "start": 87.4,
+          "end": 90.24,
+          "text": "denn meine Träume reisen mit."
+        },
+        {
+          "start": 90.94,
+          "end": 93.62,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 94.1,
+          "end": 96.32,
+          "text": "es ist noch nicht zu spät."
+        },
+        {
+          "start": 96.32,
+          "end": 98.64,
+          "text": "Ich möchte neue Länder sehen,"
+        },
+        {
+          "start": 98.64,
+          "end": 101.58,
+          "text": "bevor die Zeit vergeht."
+        },
+        {
+          "start": 113.42,
+          "end": 115.8,
+          "text": "Ich würde gern nach Wien reisen,"
+        },
+        {
+          "start": 115.8,
+          "end": 117.34,
+          "text": "durch die alten Straßen gehen."
+        },
+        {
+          "start": 117.34,
+          "end": 119.4,
+          "text": "Neue Menschen kennenlernen,"
+        },
+        {
+          "start": 119.4,
+          "end": 120.78,
+          "text": "andere Kulturen verstehen."
+        },
+        {
+          "start": 120.78,
+          "end": 122.84,
+          "text": "Vielleicht fahre ich nach Spanien,"
+        },
+        {
+          "start": 122.84,
+          "end": 124.4,
+          "text": "vielleicht auch irgendwann ans Meer."
+        },
+        {
+          "start": 124.4,
+          "end": 126.38,
+          "text": "Hätte ich schon früher angefangen,"
+        },
+        {
+          "start": 126.38,
+          "end": 127.98,
+          "text": "wäre ich vielleicht schon dort."
+        },
+        {
+          "start": 128.54,
+          "end": 130.48,
+          "text": "Was ich früher nur erträumt hab,"
+        },
+        {
+          "start": 131.34,
+          "end": 133.96,
+          "text": "möchte ich nun wirklich wagen."
+        },
+        {
+          "start": 134.7,
+          "end": 137.44,
+          "text": "Statt die Reise zu verschieben,"
+        },
+        {
+          "start": 138.28,
+          "end": 140.3,
+          "text": "will ich neue Wege gehen."
+        },
+        {
+          "start": 143.4,
+          "end": 147.42,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 147.42,
+          "end": 154.34,
+          "text": "auch wenn die Jahre weiterziehen."
+        },
+        {
+          "start": 154.34,
+          "end": 157.36,
+          "text": "Heute mach ich wieder einen Schritt,"
+        },
+        {
+          "start": 157.36,
+          "end": 161.14,
+          "text": "denn meine Träume reisen mit."
+        },
+        {
+          "start": 161.68,
+          "end": 164.56,
+          "text": "Ein Traum geht nicht einfach verloren,"
+        },
+        {
+          "start": 164.56,
+          "end": 167.52,
+          "text": "es ist noch nicht zu spät."
+        },
+        {
+          "start": 167.52,
+          "end": 169.56,
+          "text": "Ich möchte neue Länder sehen,"
+        },
+        {
+          "start": 169.56,
+          "end": 172.64,
+          "text": "bevor die Zeit vergeht."
+        },
+        {
+          "start": 172.64,
+          "end": 175.28,
+          "text": "Am Abend liegt ein Plan auf dem Tisch."
+        },
+        {
+          "start": 175.28,
+          "end": 178.34,
+          "text": "Der erste Ort auf meiner Liste heißt Wien."
+        },
+        {
+          "start": 179.54,
+          "end": 183.26,
+          "text": "Mit Falowen finde ich neue Worte"
+        },
+        {
+          "start": 184.42,
+          "end": 188.52,
+          "text": "für meine alten Träume."
+        },
+        {
+          "start": 188.52,
+          "end": 190.1,
+          "text": "Oh, yeah…"
+        },
+        {
+          "start": 191.54,
+          "end": 193.98,
+          "text": "Ein Traum geht nicht verloren."
+        }
+      ],
+      "matchCoverage": 0.943,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 54
+    },
+    {
       "objectKey": "music/a1/day-12/Samstag um zehn.mp3",
       "recordingSha256": "66d7df1265dcbd884237f588c705e6e03667f6d5387abfc084f99b8cb89310ad",
       "duration": 77.2,
