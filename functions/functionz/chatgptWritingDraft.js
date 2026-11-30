@@ -57,7 +57,7 @@ function resolveTarget(args, lesson) {
       (args.taskId !== undefined && args.taskId !== taskId)) return null;
   return {
     program, level, day, taskId, chapter: lesson.chapter,
-    campusUrl: `https://www.falowen.app/campus/course/lesson/${level}/${day}?chapter=${encodeURIComponent(lesson.chapter)}&radio=done&view=${level === "C1" ? "workbook" : "write"}`,
+    campusUrl: `https://www.falowen.app/campus/course/lesson/${level}/${day}?chapter=${encodeURIComponent(lesson.chapter)}&radio=done&view=write`,
   };
 }
 

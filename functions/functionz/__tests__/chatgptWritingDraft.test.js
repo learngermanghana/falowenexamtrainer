@@ -81,6 +81,7 @@ test("replaces only the selected C1 Day 2 sentence and saves once", async () => 
   const { documents, changes, read, update } = fixture();
   const initial = await read();
   expect(initial.text).toBe(opening + rest);
+  expect(initial.campusUrl).toBe("https://www.falowen.app/campus/course/lesson/C1/2?chapter=1.2&radio=done&view=write");
   const saved = await update(initial.revision);
   expect(saved).toMatchObject({ saved: true, text: "Kultur beeinflusst unser Handeln." + rest });
   expect(documents.get("writingProgress/test-001__course")).toMatchObject({
