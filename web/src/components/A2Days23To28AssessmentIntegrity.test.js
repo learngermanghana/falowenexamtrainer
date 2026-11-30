@@ -27,7 +27,7 @@ describe("A2 Days 23-28 assessment integrity", () => {
   });
 
   test("Day 26 uses Gefühle reactions Lesen and protected graded Hören", () => {
-    expect(A2_READING_TASKS[26].title).toBe("Gefühle und Reaktionen im Gespräch");
+    expect(A2_READING_TASKS[26].title).toBe("Fünf Nachrichten, fünf Gefühle");
     expect(A2_READING_TASKS[26].questions).toHaveLength(5);
     expect(A2_LISTENING_TASKS[26].mode).toBe(A2_LISTENING_MODES.GRADED);
     expect(A2_LISTENING_TASKS[26].audioKey).toBe("a2/day-26/day-26.mp3");
@@ -35,7 +35,7 @@ describe("A2 Days 23-28 assessment integrity", () => {
   });
 
   test("Day 27 keeps digital-communication Lesen and protected graded Hören", () => {
-    expect(A2_READING_TASKS[27].title).toBe("Digitale Mitteilungen & Online-Anzeigen");
+    expect(A2_READING_TASKS[27].title).toBe("Digital unterwegs");
     expect(A2_READING_TASKS[27].questions).toHaveLength(5);
     expect(A2_LISTENING_TASKS[27].mode).toBe(A2_LISTENING_MODES.GRADED);
     expect(A2_LISTENING_TASKS[27].audioKey).toBe("a2/day-27/day-27.mp3");
@@ -43,7 +43,7 @@ describe("A2 Days 23-28 assessment integrity", () => {
   });
 
   test("Day 28 keeps future-plans Lesen and protected graded Hören", () => {
-    expect(A2_READING_TASKS[28].title).toBe("Reisepläne für Hamburg");
+    expect(A2_READING_TASKS[28].title).toBe("Meine Pläne für das nächste Jahr");
     expect(A2_READING_TASKS[28].questions).toHaveLength(5);
     expect(A2_LISTENING_TASKS[28].mode).toBe(A2_LISTENING_MODES.GRADED);
     expect(A2_LISTENING_TASKS[28].audioKey).toBe("a2/day-28/day-28.mp3");
