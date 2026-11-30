@@ -105,3 +105,18 @@ test('A1 Day 7 serves the corrected Euro lyric with aligned cues and English', a
  assert.equal(response.body.cues[index].text, lyricLines(response.body.lyrics)[index]);
  assert.ok(response.body.englishTranslation);
 });
+
+test('B1 Day 1 retires the earlier take and serves the new recording’s untimed lyrics', async () => {
+ const {musicTrackFromKey}=require('../server/musicDiscovery.cjs');
+ const objectKey='music/b1/day-01/Ein Traum geht nicht verloren.mp3';
+ assert.equal(musicTrackFromKey(objectKey)?.objectKey,objectKey);
+ assert.equal(musicTrackFromKey(objectKey.replace('.mp3','(1).mp3')),null);
+ const handler=createLyricsHandler({env,fetchImpl:async()=>new Response(null,{status:404})});
+ const response=res();
+ await handler({method:'GET',query:{key:objectKey}},response);
+ assert.equal(response.code,200);
+ assert.equal(response.body.referenceOnly,true);
+ assert.deepEqual(response.body.cues,[]);
+ assert.match(response.body.lyrics,/Ich würde gern nach Wien reisen/);
+ assert.match(response.body.lyrics,/Ein Traum geht nicht verloren\.$/);
+});
