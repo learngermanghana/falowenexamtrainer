@@ -125,10 +125,12 @@ async function writingDraft({ admin, session, student, name, args, lesson, canAc
     const chapterKey = idPart("chapter-" + target.chapter);
     const lock = db.collection("submissionLocks").doc([scopeKey, target.level.toLowerCase(), chapterKey].join("__"));
     const timed = db.collection("timedAssignmentAttempts").doc("timed__" + idPart(uid) + "__" + idPart(target.level + "-" + target.chapter));
-    const mocks = ["a1", "a2", "b1", "b2", "c1", "c2"].map(level => db.collection(level + "MockExamUsers")
-      .doc(uid).collection("attempts").where("status", "==", "in_progress").limit(1));
-    const [locked, timer, ...attempts] = await Promise.all([tx.get(lock), tx.get(timed), ...mocks.map(query => tx.get(query))]);
-    if (locked.exists || timer.exists || attempts.some(snapshot => !snapshot.empty)) {
+    // A mock in a different course level cannot own this Course Book draft.
+    // Keep the same-level active mock and exact task lock/timer protections.
+    const mock = db.collection(target.level.toLowerCase() + "MockExamUsers")
+      .doc(uid).collection("attempts").where("status", "==", "in_progress").limit(1);
+    const [locked, timer, attempt] = await Promise.all([tx.get(lock), tx.get(timed), tx.get(mock)]);
+    if (locked.exists || timer.exists || !attempt.empty) {
       return unavailable("Draft access is unavailable for timed, active mock or locked tutor work.", target);
     }
 
