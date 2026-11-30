@@ -138,11 +138,11 @@ const lessonCatalog = Object.freeze([
     "kind": "lesen_hören",
     "grammarPage": "/campus/course/a1-day-7-asking-about-prices-and-preferences",
     "workbookRoute": "https://drive.google.com/file/d/1W5GCdtp-NzSQWMz_ir7uQSKJc3F4LGPb/view?usp=sharing",
-    "video": "https://youtu.be/Ioq0_bNJ1bE",
+    "video": "https://youtu.be/8Z4-XfHmXIM",
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/Ioq0_bNJ1bE"
+    "teacherVideo": "https://youtu.be/8Z4-XfHmXIM"
   },
   {
     "id": "A1-4",
