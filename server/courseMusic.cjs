@@ -272,6 +272,7 @@ const CLASSROOM_RECORDINGS = Object.freeze({
   // Day 10 classroom city conversation is distinct from the graded learner workbook track.
   'A2-10': Object.freeze({ id: 'a2-day10-stadt-classroom', key: 'a2/day-10/eine-stadt-entdecken-und-etwas-erleben.mp3' }),
   'A2-11': Object.freeze({ id: 'a2-day11-verkehrsmittel-classroom', key: 'a2/day-11/falowen-a2-hoeren-verkehrsmittel-vergleichen.mp3' }),
+  'A2-12': Object.freeze({ id: 'a2-day12-traumberuf-classroom', key: 'a2/day-12/falowen-a2-hoeren-mein-traumberuf.mp3' }),
   'A2-18': Object.freeze({ id: 'a2-day18-bank-telephone', key: 'a2/day-18/bank-telefonat.mp3' }),
   'A2-20': Object.freeze({ id: 'a2-day20-complaint', key: 'a2/day-20/reklamation-falsches-hemd.mp3' }),
   'A2-19': Object.freeze({ id: 'a2-day19-shopping', key: 'a2/day-19/einkaufen-wo-und-wie.mp3' }),
