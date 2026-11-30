@@ -1,3 +1,4 @@
+import B1GoethePractice from "./B1GoethePractice";
 import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -115,13 +116,13 @@ export default function B1TutorLessonPage({ canonicalLesson }) {
   const raw = canonicalLesson?.raw || {};
   const level = "B1";
   const day = Number(canonicalLesson?.day || raw.day || raw.assignmentDay || 0);
-  const radio = canonicalLesson?.resources?.falowenRadio || null;
+  const radio = [17, 23].includes(day) ? null : canonicalLesson?.resources?.falowenRadio || null;
   const workbookUrl = useMemo(
     () => firstWorkbookUrl(canonicalLesson),
     [canonicalLesson],
   );
   const [hasPassedRadio, setHasPassedRadio] = useState(
-    () => !shouldShowB1RadioEntrance(canonicalLesson),
+    () => !radio,
   );
 
   const openWorkbook = () => {
@@ -243,7 +244,8 @@ export default function B1TutorLessonPage({ canonicalLesson }) {
         ) : null}
       </header>
 
-      <B1TopicCollocationPractice day={day} />
+      <B1GoethePractice day={day} />
+      {![17, 23].includes(day) && <B1TopicCollocationPractice day={day} />}
       <B1TutorResources canonicalLesson={canonicalLesson} />
 
       {canSubmit ? (

@@ -1128,7 +1128,7 @@ const lessonCatalog = Object.freeze([
     "sequence": 18,
     "day": 17,
     "chapter": "5.17",
-    "title": "Wie lernt man am besten? 5.17",
+    "title": "Behörden und Formulare 5.17",
     "assignmentId": "B1-5.17",
     "assignmentType": "Lesen & Hören",
     "workbookRoute": "https://drive.google.com/file/d/1U2qtjXfid8Aj5LOqP2Uqpbv18-utgZIh/view?usp=sharing",
