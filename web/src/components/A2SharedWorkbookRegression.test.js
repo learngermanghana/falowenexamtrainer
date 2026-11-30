@@ -63,9 +63,9 @@ describe("shared A2 workbook regression", () => {
   it("keeps Day 20 Radio-first and complaint-specific", () => {
     expect(day20).toContain('<RadioFirstWorkbookGate level="A2" day={20}>');
     expect(day20).toContain('chapter="7.20"');
-    expect(A2_READING_TASKS[20].title).toBe("Der neue Wasserkocher funktioniert nicht");
+    expect(A2_READING_TASKS[20].title).toBe("Rückgabe im Kaufhaus Linden");
     expect(A2_LISTENING_TASKS[20].audioUrl).toBe("https://youtu.be/pH1X3E7vOao");
-    expect(A2_READING_TASKS[20].text).toContain("Wasserkocher");
+    expect(A2_READING_TASKS[20].text).toContain("Originalverpackung");
     expect(A2_READING_TASKS[20].questions).toHaveLength(5);
     expect(day20).not.toMatch(/Frauensachen|Berufswahl|vor 50 Jahren/i);
     expect(day20).not.toMatch(/1BWtDeohvS8Qekv0ZLsexBxqNqFhlwtf3|1OfbZTKr9ePe5OqV9GNgE7D3tfoMAPOAD/);
@@ -120,7 +120,7 @@ describe("shared A2 workbook regression", () => {
 
   it("keeps Day 26 focused on feelings", () => {
     expect(day26).toContain('chapter="10.26"');
-    expect(A2_READING_TASKS[26].title).toBe("Gefühle und Reaktionen im Gespräch");
+    expect(A2_READING_TASKS[26].title).toBe("Fünf Nachrichten, fünf Gefühle");
     expect(A2_LISTENING_TASKS[26].audioKey).toBe("a2/day-26/day-26.mp3");
     expect(A2_LISTENING_TASKS[26].audioUrl).toBe("");
     expect(A2_LISTENING_TASKS[26].mode).toBe(A2_LISTENING_MODES.GRADED);
@@ -132,7 +132,7 @@ describe("shared A2 workbook regression", () => {
   it("preserves the already-clean Day 27 digital communication lesson", () => {
     expect(day27).toContain('chapter="10.27"');
     expect(day27).toContain("Digitale Kommunikation");
-    expect(A2_READING_TASKS[27].title).toBe("Digitale Mitteilungen & Online-Anzeigen");
+    expect(A2_READING_TASKS[27].title).toBe("Digital unterwegs");
     expect(day27).toContain("A2Days26To28LearningUpgrade");
     expect(A2_LISTENING_TASKS[27].audioKey).toBe("a2/day-27/day-27.mp3");
     expect(A2_LISTENING_TASKS[27].audioUrl).toBe("");
@@ -141,7 +141,7 @@ describe("shared A2 workbook regression", () => {
 
   it("keeps Day 28 future-focused with standard Grammar and Submit ownership", () => {
     expect(day28).toContain('chapter="10.28"');
-    expect(A2_READING_TASKS[28].title).toBe("Reisepläne für Hamburg");
+    expect(A2_READING_TASKS[28].title).toBe("Meine Pläne für das nächste Jahr");
     expect(day28).toContain("A2Days26To28LearningUpgrade");
     expect(A2_LISTENING_TASKS[28].audioKey).toBe("a2/day-28/day-28.mp3");
     expect(A2_LISTENING_TASKS[28].audioUrl).toBe("");

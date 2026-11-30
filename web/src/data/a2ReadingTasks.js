@@ -407,23 +407,16 @@ Secondhand-Laden: Mittwoch bis Freitag, 11–18 Uhr. Kleidung und kleine Haushal
   },
   20: {
     chapter: "7.20",
-    format: "Reklamations-E-Mail",
-    title: "Der neue Wasserkocher funktioniert nicht",
-    strategy: "Suche zuerst: Was wurde gekauft? Was ist das Problem? Was möchte die Person jetzt?",
-    text: `Sehr geehrte Damen und Herren,
-
-am Montag habe ich in Ihrer Filiale einen Wasserkocher für 39 Euro gekauft. Zu Hause habe ich das Gerät einmal benutzt. Seit Dienstag schaltet es sich nicht mehr ein. Ich habe die Steckdose geprüft; andere Geräte funktionieren dort normal.
-
-Leider finde ich den Kassenbon nicht mehr, aber ich habe die Kartenzahlung in meiner Banking-App. Kann ich den Wasserkocher am Samstag in die Filiale bringen? Ich möchte gern ein neues Gerät oder mein Geld zurück.
-
-Mit freundlichen Grüßen
-Daniel Koch`,
+    format: "Rückgabe- und Erstattungsregeln",
+    title: "Rückgabe im Kaufhaus Linden",
+    strategy: "Lies die Fristen und prüfe, welche Belege du brauchst.",
+    text: `Unbenutzte Ware können Sie innerhalb von 30 Tagen zurückgeben. Bringen Sie die Originalverpackung und den Kassenbon mit. Bei Onlinekäufen genügt die Bestellbestätigung. Wenn ein Gerät defekt ist, prüfen wir es zuerst am Servicepunkt im Erdgeschoss. Ist eine Reparatur nicht möglich, bieten wir einen Umtausch oder eine Erstattung an. Die Erstattung erfolgt auf demselben Weg wie die Zahlung. Der Servicepunkt ist samstags bis 16 Uhr geöffnet.`,
     questions: [
-      { stem: "Was hat Daniel gekauft?", options: ["A) Eine Kaffeemaschine", "B) Einen Wasserkocher", "C) Einen Toaster", "D) Einen Fernseher"] },
-      { stem: "Wie viel hat das Gerät gekostet?", options: ["A) 19 Euro", "B) 29 Euro", "C) 39 Euro", "D) 49 Euro"] },
-      { stem: "Was ist das Problem?", options: ["A) Das Gerät ist zu laut.", "B) Es schaltet sich nicht mehr ein.", "C) Es fehlt ein Kabel.", "D) Die Farbe ist falsch."] },
-      { stem: "Was fehlt Daniel?", options: ["A) Der Kassenbon", "B) Die Verpackung", "C) Die Bankkarte", "D) Die Adresse der Filiale"] },
-      { stem: "Was möchte Daniel?", options: ["A) Eine Beratung über Kaffee", "B) Ein neues Gerät oder sein Geld zurück", "C) Einen Rabatt auf Kleidung", "D) Einen Termin beim Techniker zu Hause"] },
+      { stem: "Wie lange kann man unbenutzte Ware zurückgeben?", options: ["A) 14 Tage", "B) 30 Tage", "C) 60 Tage", "D) Nur am Kauftag"] },
+      { stem: "Was reicht als Beleg bei Onlinekäufen?", options: ["A) Ein Foto", "B) Die Verpackung", "C) Die Bestellbestätigung", "D) Die Bankkarte"] },
+      { stem: "Was passiert zuerst mit einem defekten Gerät?", options: ["A) Es wird sofort ersetzt.", "B) Es wird am Servicepunkt geprüft.", "C) Es wird weggeschickt.", "D) Der Kunde erhält sofort Bargeld."] },
+      { stem: "Wann schließt der Servicepunkt am Samstag?", options: ["A) Um 16 Uhr", "B) Um 17 Uhr", "C) Um 18 Uhr", "D) Um 20 Uhr"] },
+      { stem: "Wie wird das Geld erstattet?", options: ["A) Immer bar", "B) Auf demselben Weg wie die Zahlung", "C) Mit einem Gutschein", "D) Nur per Überweisung"] },
     ],
   },
   21: {
@@ -558,81 +551,64 @@ Für den zweiten Tag merke ich mir einen zweistündigen Besuch im Hafenmuseum vo
   },
   26: {
     chapter: "10.26",
-    format: "Gefühle und Reaktionen im Gespräch",
-    title: "Gefühle und Reaktionen im Gespräch",
-    strategy: "Lies die fünf Situationen und achte auf die Reaktion des Touristen. Entscheide, welches Gefühl oder welche Haltung seine Worte ausdrücken.",
-    text: `Situation 1: Die Mitarbeiterin schlägt eine einstündige Hafenrundfahrt vor. Der Tourist ist begeistert und sagt: „Das klingt toll.“
+    format: "Kurze persönliche Nachrichten",
+    title: "Fünf Nachrichten, fünf Gefühle",
+    strategy: "Achte auf Wörter, die zeigen, wie sich die Person fühlt.",
+    text: `1. Endlich ist die Prüfung vorbei! Ich habe bestanden und kann jetzt wieder ruhig schlafen.
 
-Situation 2: Der Tourist möchte am Abend etwas Kulturelles unternehmen. Er zeigt sein Interesse mit den Worten: „Ich interessiere mich auch für Musik.“
+2. Mein Bruder wollte mich heute besuchen. Jetzt muss er arbeiten und kann nicht kommen. Darauf hatte ich mich so gefreut.
 
-Situation 3: Die Mitarbeiterin erklärt, dass es für das Orchesterkonzert nur noch Karten auf den hinteren Plätzen gibt. Der Tourist bleibt gelassen und antwortet: „Das ist nicht schlimm.“
+3. Morgen spreche ich zum ersten Mal vor der ganzen Klasse. Mein Herz schlägt schon jetzt schnell.
 
-Situation 4: Für das Abendessen empfiehlt die Mitarbeiterin das Restaurant Seeblick im Hafen. Der Tourist freut sich über die Empfehlung: „Super Tipp. Danke.“
+4. Du hast mir gestern beim Umzug geholfen. Ohne dich hätte ich das nicht geschafft. Vielen Dank!
 
-Situation 5: Für den zweiten Tag wird ein kurzer Besuch im Hafenmuseum und ein Spaziergang im Stadtpark empfohlen. Der Tourist ist zufrieden: „Das gefällt mir.“`,
+5. Vor Kurzem konnte ich kaum schwimmen. Heute habe ich zum ersten Mal zehn Bahnen geschafft. Ich bin stolz auf mich.`,
     questions: [
-      { stem: "Wie reagiert der Tourist auf den Vorschlag für die Hafenrundfahrt?", options: ["A) Er ist unsicher und möchte lieber warten.", "B) Er findet die Idee sehr gut („Das klingt toll“).", "C) Er reagiert verärgert über den Preis."] },
-      { stem: "Wie drückt der Tourist sein Interesse an einem Konzert aus?", options: ["A) „Ich interessiere mich auch für Musik.“", "B) „Ich habe keine Lust auf Musik.“", "C) „Musik ist mir zu teuer.“"] },
-      { stem: "Welches Gefühl zeigt der Tourist, als es nur noch hintere Plätze im Konzert gibt?", options: ["A) Er ist enttäuscht und geht nicht hin.", "B) Er ist gelassen und nimmt die Karten trotzdem („Das ist nicht schlimm“).", "C) Er ist wütend auf die Mitarbeiterin."] },
-      { stem: "Wie fühlt sich der Tourist nach dem Restauranttipp der Mitarbeiterin?", options: ["A) Er freut sich über den guten Rat („Super Tipp. Danke“).", "B) Er ist traurig, weil es keinen Fisch gibt.", "C) Er möchte lieber im Hotel essen."] },
-      { stem: "Was bedeutet die Reaktion „Das gefällt mir“ beim Tagesprogramm für Tag 2?", options: ["A) Der Tourist ist mit dem Plan für Museum und Stadtpark zufrieden.", "B) Der Tourist möchte den Plan komplett ändern.", "C) Der Tourist versteht den Stadtplan nicht."] },
+      { stem: "Wie fühlt sich die Person nach der Prüfung?", options: ["A) Ärgerlich", "B) Erleichtert", "C) Einsam"] },
+      { stem: "Warum ist die Person in Nachricht 2 enttäuscht?", options: ["A) Der Bruder kann nicht kommen.", "B) Der Bruder zieht um.", "C) Sie muss selbst arbeiten."] },
+      { stem: "Wie fühlt sich die Person vor dem Vortrag?", options: ["A) Gelassen", "B) Nervös", "C) Gelangweilt"] },
+      { stem: "Wofür bedankt sich die Person?", options: ["A) Für Hilfe beim Umzug", "B) Für einen Schwimmkurs", "C) Für eine Einladung"] },
+      { stem: "Worauf ist die Person in Nachricht 5 stolz?", options: ["A) Auf zehn geschwommene Bahnen", "B) Auf die erste Prüfung", "C) Auf eine neue Wohnung"] },
     ],
   },
   27: {
     chapter: "10.27",
-    format: "Digitale Mitteilungen & Online-Anzeigen",
-    title: "Digitale Mitteilungen & Online-Anzeigen",
-    strategy: "Lies zuerst die fünf Fragen. Ordne dann die Informationen aus App, E-Mail, Website und Digital-Info gezielt nach Vorteil, Sitzplatz, Reservierung, Dauer und Download.",
-    text: `Anzeige A: Hamburg-App Notification
+    format: "App-Meldungen und E-Mails",
+    title: "Digital unterwegs",
+    strategy: "Suche in jeder Nachricht nach der nächsten Handlung oder der wichtigsten Zeitangabe.",
+    text: `A · Kurs-App: Der Unterricht beginnt morgen eine Stunde später, um 10 Uhr. Der Raum bleibt gleich.
 
-Gästekarte Hamburg Digital
-Fahren Sie zwei Tage lang unbegrenzt mit Bus und Bahn! Nutzen Sie 20 % Rabatt bei der Hafenrundfahrt an den Landungsbrücken (20 € statt 25 €) sowie Rabatte in vielen Museen. Kaufen und aktivieren Sie die Karte direkt in der App.
+B · E-Mail vom Kundenservice: Wir haben Ihr Ersatzhandy verschickt. Sie finden die Nummer zur Sendungsverfolgung unten in dieser E-Mail.
 
-Anzeige B: E-Mail-Bestätigung — Kultur-Ticket
+C · Messenger: Ich habe die Adresse aus Versehen in die falsche Gruppe geschickt. Bitte lösche die Nachricht und leite sie nicht weiter.
 
-Elbphilharmonie Hamburg — Ihre Buchung
-Vielen Dank für Ihre Bestellung! Ihr Ticket für das Orchesterkonzert heute Abend um 20:00 Uhr ist bestätigt. Hinweis: Sie buchten Plätze in der letzten Reihe (hintere Plätze). Bitte zeigen Sie den QR-Code auf Ihrem Smartphone am Eingang vor.
-
-Anzeige C: Website-Anzeige — Gastronomie
-
-Restaurant Seeblick am Hafen
-Lust auf frischen Fisch am Hafen? Besuchen Sie uns! Hervorragende Küche zu günstigen Preisen. Öffnungszeiten & Tischreservierung online unter www.seeblick-hamburg.de.
-
-Anzeige D: Digitaler Stadtplan & Museumsinfos
-
-Hafenmuseum & Stadtpark Info
-Das Hafenmuseum ist klein und sehr interessant. Planen Sie etwa 2 Stunden für Ihren Besuch ein. Lade dir jetzt den digitalen Stadtplan mit allen Markierungen auf dein Handy herunter!`,
+D · Passwort-Hilfe: Der Link zum Ändern Ihres Passworts ist zwei Stunden gültig. Bestellen Sie danach einen neuen Link. Geben Sie Ihr Passwort niemals per Chat weiter.`,
     questions: [
-      { stem: "Was bietet die digitale Gästekarte in der App?", options: ["A) Kostenlosen Eintritt in alle Fischrestaurants", "B) Freie Fahrt mit Bus und Bahn für zwei Tage sowie Rabatte", "C) Ein Gratis-Ticket für das Orchesterkonzert"] },
-      { stem: "Welche Information steht in der E-Mail der Elbphilharmonie?", options: ["A) Das Konzert ist abgesagt.", "B) Die Vorstellung beginnt bereits um 12:00 Uhr.", "C) Die gebuchten Plätze befinden sich auf den hinteren Rängen."] },
-      { stem: "Wo kann man online einen Tisch für frischen Fisch buchen?", options: ["A) Auf der Website des Restaurants Seeblick", "B) In der App des Hafenmuseums", "C) Per SMS bei der Touristeninformation"] },
-      { stem: "Wie lange dauert ein Besuch im Hafenmuseum laut Digital-Info?", options: ["A) Den ganzen Tag", "B) Ungefähr zwei Stunden", "C) Genau zehn Minuten"] },
-      { stem: "Was kann man auf das Smartphone herunterladen?", options: ["A) Eine kostenlose Fahrkarte für die Elbphilharmonie", "B) Einen digitalen Stadtplan mit Markierungen für Sehenswürdigkeiten", "C) Ein Kochbuch für Fischgerichte"] },
+      { stem: "Wann beginnt der Unterricht morgen?", options: ["A) Um 9 Uhr", "B) Um 10 Uhr", "C) Um 11 Uhr"] },
+      { stem: "Was steht unten in der E-Mail?", options: ["A) Der Kaufpreis", "B) Eine neue Adresse", "C) Die Nummer zur Sendungsverfolgung"] },
+      { stem: "Was soll man im Messenger tun?", options: ["A) Die Nachricht löschen", "B) Die Adresse weiterleiten", "C) Die Gruppe umbenennen"] },
+      { stem: "Wie lange ist der Passwort-Link gültig?", options: ["A) Eine Stunde", "B) Zwei Stunden", "C) Einen Tag"] },
+      { stem: "Was soll man nach Ablauf des Links tun?", options: ["A) Das Passwort per Chat senden", "B) Einen neuen Link bestellen", "C) Ein neues Handy kaufen"] },
     ],
   },
   28: {
     chapter: "10.28",
     format: "E-Mail über Zukunftspläne",
-    title: "Reisepläne für Hamburg",
-    strategy: "Lies zuerst die fünf Fragen. Achte dann auf Reihenfolge und Zeitangaben wie heute Abend, morgen, nachmittags und zwei Tage lang.",
+    title: "Meine Pläne für das nächste Jahr",
+    strategy: "Ordne die Pläne ihren Zeitangaben zu.",
     text: `Hallo Jan,
 
-ich bin gut in Hamburg angekommen! Ich bleibe zwei Tage hier und habe schon viele Pläne.
+im Januar werde ich einen Abendkurs besuchen. Er beginnt am 12. Januar um 18 Uhr. Dort lerne ich, wie man einfache Webseiten erstellt. Im Frühjahr möchte ich mich für ein Praktikum in einer kleinen Firma bewerben. Nach dem Praktikum werde ich mit einer Freundin eine eigene Webseite für unseren Sportverein bauen. Dafür wollen wir uns jeden Samstag treffen. Im Sommer möchte ich außerdem drei Wochen in Österreich verbringen und dort mein Deutsch verbessern.
 
-Heute Abend werde ich im Restaurant Seeblick im Hafen frischen Fisch essen. Danach gehe ich um 20:00 Uhr in die Elbphilharmonie. Dort spielt ein Orchester.
-
-Morgen möchte ich zuerst das Hafenmuseum besuchen. Die Mitarbeiterin in der Touristeninformation hat gesagt, dass zwei Stunden dort reichen. Nachmittags werde ich im Stadtpark spazieren gehen und einen Kaffee trinken.
-
-Für die zwei Tage kaufe ich mir eine Gästekarte. Damit kann ich zwei Tage lang mit Bus und Bahn fahren und bekomme Rabatt im Museum und auf dem Schiff.
-
-Bis bald und liebe Grüße
+Welche Pläne hast du?
+Viele Grüße
 Markus`,
     questions: [
-      { stem: "Was wird Markus heute Abend als Erstes machen?", options: ["A) Er wird im Stadtpark spazieren gehen.", "B) Er wird im Restaurant Seeblick Fisch essen.", "C) Er wird das Hafenmuseum besuchen."] },
-      { stem: "Wann geht Markus in die Elbphilharmonie?", options: ["A) Heute Abend um 20:00 Uhr", "B) Morgen Nachmittag", "C) In zwei Wochen"] },
-      { stem: "Was hat Markus für morgen Vormittag geplant?", options: ["A) Er möchte eine Hafenrundfahrt buchen.", "B) Er möchte das Hafenmuseum besuchen.", "C) Er möchte den ganzen Tag im Hotel bleiben."] },
-      { stem: "Was wird Markus nach dem Museumsbesuch machen?", options: ["A) Er wird direkt nach Hause fahren.", "B) Er wird im Stadtpark spazieren gehen.", "C) Er wird ein neues Ticket für die Bahn kaufen."] },
-      { stem: "Wie lange möchte Markus die Gästekarte nutzen?", options: ["A) Nur für eine Stunde", "B) Einen ganzen Monat", "C) Zwei Tage lang für Bus und Bahn"] },
+      { stem: "Was plant Markus für Januar?", options: ["A) Ein Praktikum", "B) Einen Abendkurs", "C) Eine Reise nach Österreich"] },
+      { stem: "Wann beginnt der Kurs?", options: ["A) Am 12. Januar um 18 Uhr", "B) Am 18. Januar um 12 Uhr", "C) Im Frühjahr"] },
+      { stem: "Was möchte Markus im Frühjahr tun?", options: ["A) Eine Firma gründen", "B) Sich für ein Praktikum bewerben", "C) Einen Sportverein eröffnen"] },
+      { stem: "Was will Markus nach dem Praktikum machen?", options: ["A) Wieder zur Schule gehen", "B) Eine Webseite für den Sportverein bauen", "C) Einen neuen Abendkurs suchen"] },
+      { stem: "Wie lange möchte Markus in Österreich bleiben?", options: ["A) Ein Wochenende", "B) Zwei Monate", "C) Drei Wochen"] },
     ],
   },
 };
