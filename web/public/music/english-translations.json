@@ -7894,24 +7894,24 @@
       ]
     },
     {
+      "objectKey": "music/b1/day-01/Ein Traum geht nicht verloren.mp3",
       "source": "course-draft",
-      "objectKey": "music/b1/day-01/Ein Traum geht nicht verloren(1).mp3",
       "level": "B1",
       "day": 1,
       "assignmentKey": "B1-1.1",
-      "draftTitle": "Der Traum im alten Koffer",
+      "draftTitle": "Ein Traum geht nicht verloren",
       "lines": [
         {
           "de": "Im Keller finde ich einen alten Koffer.",
-          "en": "In the cellar, I find an old suitcase."
+          "en": "I find an old suitcase in the basement."
         },
         {
           "de": "Darin liegt mein Reisebuch von damals.",
-          "en": "Inside is my travel book from back then."
+          "en": "Inside is my travel journal from back then."
         },
         {
           "de": "Als Kind wollte ich um die Welt fahren,",
-          "en": "As a child, I wanted to travel the world,"
+          "en": "As a child, I wanted to travel around the world,"
         },
         {
           "de": "doch später blieb für Träume kaum Zeit.",
@@ -7919,55 +7919,203 @@
         },
         {
           "de": "Ein Traum geht nicht einfach verloren,",
-          "en": "A dream doesn't simply disappear,"
+          "en": "A dream does not just disappear,"
         },
         {
           "de": "auch wenn die Jahre weiterziehen.",
           "en": "even as the years go by."
         },
         {
-          "de": "Heute mach ich wieder einen Schritt.",
-          "en": "Today, I'm taking another step."
+          "de": "Heute mach ich wieder einen Schritt,",
+          "en": "Today I take another step,"
         },
         {
-          "de": "Ich erzähle Mia von meinem großen Wunsch.",
-          "en": "I tell Mia about my big dream."
-        },
-        {
-          "de": "Sie sagt, dass ich noch immer reisen kann.",
-          "en": "She says that I can still travel."
-        },
-        {
-          "de": "Wir suchen gemeinsam nach günstigen Tickets,",
-          "en": "Together, we look for cheap tickets,"
-        },
-        {
-          "de": "obwohl die Reise noch weit entfernt ist.",
-          "en": "although the trip is still a long way off."
+          "de": "denn meine Träume reisen mit.",
+          "en": "because my dreams travel with me."
         },
         {
           "de": "Ein Traum geht nicht einfach verloren,",
-          "en": "A dream doesn't simply disappear,"
+          "en": "A dream does not just disappear,"
+        },
+        {
+          "de": "es ist noch nicht zu spät.",
+          "en": "it is not too late."
+        },
+        {
+          "de": "Ich möchte neue Länder sehen,",
+          "en": "I want to see new countries"
+        },
+        {
+          "de": "bevor die Zeit vergeht.",
+          "en": "before time runs out."
+        },
+        {
+          "de": "Ich erzähle Mia von meinem großen Wunsch.",
+          "en": "I tell Mia about my biggest wish."
+        },
+        {
+          "de": "Sie sagt, dass ich noch immer reisen kann.",
+          "en": "She says I can still travel."
+        },
+        {
+          "de": "Wir suchen gemeinsam nach günstigen Tickets,",
+          "en": "We look for cheap tickets together,"
+        },
+        {
+          "de": "obwohl die Reise noch weit entfernt ist.",
+          "en": "even though the trip is still a long way off."
+        },
+        {
+          "de": "Ich lege jeden Monat Geld zurück,",
+          "en": "I put money aside every month,"
+        },
+        {
+          "de": "denn Reisen kostet ziemlich viel.",
+          "en": "because traveling costs quite a lot."
+        },
+        {
+          "de": "Auch wenn ich noch lange warten muss,",
+          "en": "Even if I still have a long wait,"
+        },
+        {
+          "de": "komme ich näher an mein Ziel.",
+          "en": "I am getting closer to my goal."
+        },
+        {
+          "de": "Ein Traum geht nicht einfach verloren,",
+          "en": "A dream does not just disappear,"
         },
         {
           "de": "auch wenn die Jahre weiterziehen.",
           "en": "even as the years go by."
         },
         {
-          "de": "Heute mach ich wieder einen Schritt.",
-          "en": "Today, I'm taking another step."
+          "de": "Heute mach ich wieder einen Schritt,",
+          "en": "Today I take another step,"
         },
         {
-          "de": "Am Abend liegt ein kleiner Plan auf dem Tisch.",
-          "en": "In the evening, a little plan lies on the table."
+          "de": "denn meine Träume reisen mit.",
+          "en": "because my dreams travel with me."
+        },
+        {
+          "de": "Ein Traum geht nicht einfach verloren,",
+          "en": "A dream does not just disappear,"
+        },
+        {
+          "de": "es ist noch nicht zu spät.",
+          "en": "it is not too late."
+        },
+        {
+          "de": "Ich möchte neue Länder sehen,",
+          "en": "I want to see new countries"
+        },
+        {
+          "de": "bevor die Zeit vergeht.",
+          "en": "before time runs out."
+        },
+        {
+          "de": "Ich würde gern nach Wien reisen,",
+          "en": "I would love to travel to Vienna,"
+        },
+        {
+          "de": "durch die alten Straßen gehen.",
+          "en": "and walk through the old streets."
+        },
+        {
+          "de": "Neue Menschen kennenlernen,",
+          "en": "Meet new people,"
+        },
+        {
+          "de": "andere Kulturen verstehen.",
+          "en": "and understand other cultures."
+        },
+        {
+          "de": "Vielleicht fahre ich nach Spanien,",
+          "en": "Maybe I will go to Spain,"
+        },
+        {
+          "de": "vielleicht auch irgendwann ans Meer.",
+          "en": "or maybe to the seaside someday."
+        },
+        {
+          "de": "Hätte ich schon früher angefangen,",
+          "en": "If I had started earlier,"
+        },
+        {
+          "de": "wäre ich vielleicht schon dort.",
+          "en": "I might already be there."
+        },
+        {
+          "de": "Was ich früher nur erträumt hab,",
+          "en": "What I used to only dream about"
+        },
+        {
+          "de": "möchte ich nun wirklich wagen.",
+          "en": "I now want to dare to do."
+        },
+        {
+          "de": "Statt die Reise zu verschieben,",
+          "en": "Instead of putting the trip off,"
+        },
+        {
+          "de": "will ich neue Wege gehen.",
+          "en": "I want to take new paths."
+        },
+        {
+          "de": "Ein Traum geht nicht einfach verloren,",
+          "en": "A dream does not just disappear,"
+        },
+        {
+          "de": "auch wenn die Jahre weiterziehen.",
+          "en": "even as the years go by."
+        },
+        {
+          "de": "Heute mach ich wieder einen Schritt,",
+          "en": "Today I take another step,"
+        },
+        {
+          "de": "denn meine Träume reisen mit.",
+          "en": "because my dreams travel with me."
+        },
+        {
+          "de": "Ein Traum geht nicht einfach verloren,",
+          "en": "A dream does not just disappear,"
+        },
+        {
+          "de": "es ist noch nicht zu spät.",
+          "en": "it is not too late."
+        },
+        {
+          "de": "Ich möchte neue Länder sehen,",
+          "en": "I want to see new countries"
+        },
+        {
+          "de": "bevor die Zeit vergeht.",
+          "en": "before time runs out."
+        },
+        {
+          "de": "Am Abend liegt ein Plan auf dem Tisch.",
+          "en": "That evening, there is a plan on the table."
         },
         {
           "de": "Der erste Ort auf meiner Liste heißt Wien.",
           "en": "The first place on my list is Vienna."
         },
         {
-          "de": "Mit Falowen finde ich neue Worte für alte Träume.",
-          "en": "With Falowen, I find new words for old dreams."
+          "de": "Mit Falowen finde ich neue Worte",
+          "en": "With Falowen, I find new words"
+        },
+        {
+          "de": "für meine alten Träume.",
+          "en": "for my old dreams."
+        },
+        {
+          "de": "Oh, yeah…",
+          "en": "Oh, yeah…"
+        },
+        {
+          "de": "Ein Traum geht nicht verloren.",
+          "en": "A dream does not disappear."
         }
       ]
     },
