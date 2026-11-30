@@ -5547,167 +5547,215 @@
       ]
     },
     {
-      "objectKey": "swahili/music/B1/day-26/Safari Bila Stress.mp3",
+      "objectKey": "swahili/music/B1/day-26/6Tulia, Tafuta Suluhisho.mp3",
       "lines": [
         {
-          "de": "Habari za asubuhi? (Nzuri sana!)",
-          "en": "Good morning! (Very well!)"
+          "de": "Uko tayari? Uko tayari?",
+          "en": "Are you ready? Are you ready?"
         },
         {
-          "de": "Habari za safari? (Salama sana!)",
-          "en": "How was the journey? (Very safe!)"
+          "de": "Safari ina changamoto,",
+          "en": "Travel has its challenges,"
         },
         {
-          "de": "Uko tayari? (Tuko tayari!)",
-          "en": "Are you ready? (We are ready!)"
+          "de": "Tulia, usikate tamaa,",
+          "en": "Stay calm, don’t give up,"
         },
         {
-          "de": "Twende pamoja, safari njema!",
-          "en": "Let’s go together, have a safe trip!"
+          "de": "Tafuta msaada!",
+          "en": "Seek help!"
         },
         {
-          "de": "Asubuhi mapema nilijiandaa,",
-          "en": "Early in the morning I got ready,"
+          "de": "Asubuhi na mapema, nilijiandaa,",
+          "en": "Early in the morning, I got ready,"
         },
         {
-          "de": "Tiketi na pasipoti nilikagua,",
-          "en": "I checked my ticket and passport,"
+          "de": "Tiketi na pasipoti, vyote nilibeba.",
+          "en": "I brought both my ticket and my passport."
         },
         {
-          "de": "Hata hivyo, treni ilichelewa,",
-          "en": "However, the train was delayed,"
+          "de": "Nilifika kituoni, basi halikuja,",
+          "en": "I arrived at the station, but the bus never came,"
         },
         {
-          "de": "Kwa sababu ya matatizo ya kiufundi.",
-          "en": "Because of technical problems."
+          "de": "Nikaenda kuuliza, “Kuna tatizo gani?”",
+          "en": "So I went to ask, “What’s the problem?”"
         },
         {
-          "de": "Tukatafuta usafiri mwingine,",
-          "en": "So we looked for another means of transport,"
+          "de": "“Safari imefutwa,” mhudumu akasema,",
+          "en": "“The trip has been cancelled,” the attendant said,"
         },
         {
-          "de": "Ingawa tulichelewa kwa saa moja,",
-          "en": "Although we were an hour late,"
+          "de": "Nikavuta pumzi, nikatulia.",
+          "en": "I took a breath and calmed down."
         },
         {
-          "de": "Hatukukosa miadi yetu,",
-          "en": "We did not miss our appointment,"
+          "de": "“Naweza kupata basi jingine?",
+          "en": "“Can I get another bus?"
         },
         {
-          "de": "Mwishowe, tulifika salama.",
-          "en": "In the end, we arrived safely."
+          "de": "Au kurudishiwa fedha zangu?”",
+          "en": "Or get my money back?”"
         },
         {
-          "de": "Safari bila stress, bila stress,",
-          "en": "Travel without stress, without stress,"
+          "de": "Tulia, tulia,",
+          "en": "Stay calm, stay calm,"
         },
         {
-          "de": "Changamoto zipo, usikate tamaa,",
-          "en": "There are challenges; do not give up,"
+          "de": "Tafuta suluhisho.",
+          "en": "Look for a solution."
         },
         {
-          "de": "Kila tatizo lina suluhisho,",
-          "en": "Every problem has a solution,"
+          "de": "Uliza, uliza,",
+          "en": "Ask, ask,"
         },
         {
-          "de": "Jiandae mapema, twende salama.",
-          "en": "Prepare early; let’s travel safely."
+          "de": "Utapata msaada.",
+          "en": "You’ll get help."
         },
         {
-          "de": "Bila stress, bila stress,",
-          "en": "Without stress, without stress,"
+          "de": "Usikate tamaa,",
+          "en": "Don’t give up,"
         },
         {
-          "de": "Tukiwa na subira, tutafika,",
-          "en": "If we are patient, we will arrive,"
+          "de": "Chukua hatua.",
+          "en": "Take action."
         },
         {
-          "de": "Mpango mbadala, tuko tayari,",
-          "en": "An alternative plan; we are ready,"
+          "de": "Kwanza pata taarifa,",
+          "en": "Get the information first,"
         },
         {
-          "de": "Safari njema, twende zetu!",
-          "en": "Have a safe journey; let’s go!"
+          "de": "Kisha panga safari.",
+          "en": "Then plan your journey."
         },
         {
-          "de": "Nilipoteza begi, sikupoteza tiketi,",
-          "en": "I lost my bag, but I did not lose my ticket,"
+          "de": "Treni imechelewa, muda unapita,",
+          "en": "The train is late and time is passing,"
         },
         {
-          "de": "Pasipoti yangu ilikuwa salama,",
-          "en": "My passport was safe,"
+          "de": "Angalia taarifa, usibaki na maswali.",
+          "en": "Check the updates and get your questions answered."
         },
         {
-          "de": "Nilitengeneza nakala za nyaraka,",
-          "en": "I made copies of the documents,"
+          "de": "“Itakuja saa ngapi? Nisubiri hapa?",
+          "en": "“What time will it arrive? Should I wait here?"
         },
         {
-          "de": "Ili nisipate shida ugenini.",
-          "en": "So that I would not have trouble abroad."
+          "de": "Kuna njia nyingine ya kufika ninakoenda?”",
+          "en": "Is there another way to get where I’m going?”"
         },
         {
-          "de": "Nilipiga simu ili nipate msaada,",
-          "en": "I made a phone call to get help,"
+          "de": "Ndege ikifutwa, nenda kaunta,",
+          "en": "If your flight is cancelled, go to the counter,"
         },
         {
-          "de": "Kwa bahati nzuri, begi lilipatikana,",
-          "en": "Fortunately, the bag was found,"
+          "de": "Onyesha tiketi, omba msaada.",
+          "en": "Show your ticket and ask for help."
         },
         {
-          "de": "Ndege ikifutwa, tafuta suluhisho,",
-          "en": "If a flight is cancelled, look for a solution,"
+          "de": "Piga simu kwa anayekusubiri,",
+          "en": "Call the person waiting for you,"
         },
         {
-          "de": "Usikate tamaa, endelea na safari.",
-          "en": "Do not give up; continue your journey."
+          "de": "Mwambie, “Nimechelewa, nitakujulisha.”",
+          "en": "Tell them, “I’m running late. I’ll keep you posted.”"
         },
         {
-          "de": "Safari bila stress, bila stress,",
-          "en": "Travel without stress, without stress,"
+          "de": "Tulia, tulia,",
+          "en": "Stay calm, stay calm,"
         },
         {
-          "de": "Changamoto zipo, usikate tamaa,",
-          "en": "There are challenges; do not give up,"
+          "de": "Tafuta suluhisho.",
+          "en": "Look for a solution."
         },
         {
-          "de": "Kila tatizo lina suluhisho,",
-          "en": "Every problem has a solution,"
+          "de": "Uliza, uliza,",
+          "en": "Ask, ask,"
         },
         {
-          "de": "Jiandae mapema, twende salama.",
-          "en": "Prepare early; let’s travel safely."
+          "de": "Utapata msaada.",
+          "en": "You’ll get help."
         },
         {
-          "de": "Bila stress, bila stress,",
-          "en": "Without stress, without stress,"
+          "de": "Usikate tamaa,",
+          "en": "Don’t give up,"
         },
         {
-          "de": "Tukiwa na subira, tutafika,",
-          "en": "If we are patient, we will arrive,"
+          "de": "Chukua hatua.",
+          "en": "Take action."
         },
         {
-          "de": "Mpango mbadala, tuko tayari,",
-          "en": "An alternative plan; we are ready,"
+          "de": "Kwanza pata taarifa,",
+          "en": "Get the information first,"
         },
         {
-          "de": "Safari njema, twende zetu!",
-          "en": "Have a safe journey; let’s go!"
+          "de": "Kisha panga safari.",
+          "en": "Then plan your journey."
         },
         {
-          "de": "Umefika salama? (Nimefika salama!)",
-          "en": "Have you arrived safely? (I have arrived safely!)"
+          "de": "Tiketi yangu imepotea,",
+          "en": "I’ve lost my ticket,"
         },
         {
-          "de": "Habari za safari? (Nzuri sana!)",
-          "en": "How was the journey? (Very good!)"
+          "de": "Nifanye nini sasa?",
+          "en": "What should I do now?"
         },
         {
-          "de": "Mpaka safari nyingine,",
-          "en": "Until the next journey,"
+          "de": "Natafuta nakala kwenye simu,",
+          "en": "I look for a copy on my phone,"
         },
         {
-          "de": "Kwaheri, tutaonana!",
-          "en": "Goodbye, see you again!"
+          "de": "Ninamwomba mhudumu msaada.",
+          "en": "I ask the attendant for help."
+        },
+        {
+          "de": "Sijaelewa maelekezo,",
+          "en": "I didn’t understand the directions,"
+        },
+        {
+          "de": "“Naomba urudie tena.”",
+          "en": "“Please say that again.”"
+        },
+        {
+          "de": "Baada ya kupata taarifa,",
+          "en": "Once I have the information,"
+        },
+        {
+          "de": "Ninajua hatua inayofuata.",
+          "en": "I know what to do next."
+        },
+        {
+          "de": "Tulia, tulia,",
+          "en": "Stay calm, stay calm,"
+        },
+        {
+          "de": "Tafuta suluhisho.",
+          "en": "Look for a solution."
+        },
+        {
+          "de": "Uliza, uliza,",
+          "en": "Ask, ask,"
+        },
+        {
+          "de": "Utapata msaada.",
+          "en": "You’ll get help."
+        },
+        {
+          "de": "Hatua moja, kisha nyingine,",
+          "en": "One step, then another,"
+        },
+        {
+          "de": "Usikate tamaa.",
+          "en": "Don’t give up."
+        },
+        {
+          "de": "Panga upya, endelea,",
+          "en": "Make a new plan and keep going,"
+        },
+        {
+          "de": "Safari njema!",
+          "en": "Have a safe journey!"
         }
       ]
     }

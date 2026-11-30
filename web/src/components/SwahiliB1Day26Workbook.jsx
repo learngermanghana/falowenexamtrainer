@@ -17,29 +17,29 @@ import "./SwahiliCourseBook.css";
 const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS];
 const musicQuestions = [
   {
-    "prompt": "Kwa nini treni ilichelewa?",
-    "answer": "Kwa sababu ya matatizo ya kiufundi.",
-    "english": "Why was the train delayed?"
+    "prompt": "Mhudumu alisema nini kuhusu safari ya basi?",
+    "answer": "Alisema safari imefutwa.",
+    "english": "What did the attendant say about the bus trip?"
   },
   {
-    "prompt": "Wasafiri walichelewa kwa muda gani?",
-    "answer": "Walichelewa kwa saa moja.",
-    "english": "How long were the travellers delayed?"
+    "prompt": "Msafiri aliomba chaguo gani mbili?",
+    "answer": "Aliomba basi jingine au kurudishiwa fedha zake.",
+    "english": "Which two options did the traveller ask for?"
   },
   {
-    "prompt": "Ni kitu gani kilipotea, na ni vitu gani vilibaki salama?",
-    "answer": "Begi lilipotea; tiketi haikupotea na pasipoti ilikuwa salama.",
-    "english": "What was lost, and what remained safe?"
+    "prompt": "Ndege ikifutwa, wimbo unapendekeza ufanye nini?",
+    "answer": "Nenda kaunta, onyesha tiketi na omba msaada.",
+    "english": "What does the song suggest you do if your flight is cancelled?"
   },
   {
-    "prompt": "Kwa nini msafiri alitengeneza nakala za nyaraka?",
-    "answer": "Ili asipate shida ugenini.",
-    "english": "Why did the traveller make copies of the documents?"
+    "prompt": "Tiketi ikipotea, msafiri anatafuta nakala wapi?",
+    "answer": "Anatafuta nakala kwenye simu.",
+    "english": "Where does the traveller look for a copy after losing the ticket?"
   },
   {
-    "prompt": "Wimbo unatoa ushauri gani kuhusu matatizo ya safari?",
-    "answer": "Jiandae mapema, kuwa na subira, tafuta suluhisho na usikate tamaa.",
-    "english": "What advice does the song give about travel problems?"
+    "prompt": "Kwa mujibu wa kiitikio, ufanye nini kabla ya kupanga safari?",
+    "answer": "Kwanza pata taarifa, kisha panga safari.",
+    "english": "According to the chorus, what should you do before planning the journey?"
   }
 ];
 export default function SwahiliB1Day26Workbook({uid}) {
@@ -52,6 +52,13 @@ export default function SwahiliB1Day26Workbook({uid}) {
   return <main className="swahili-book swahili-book--workbook swahili-b1-study" lang="sw">
     <Link to="/campus/course">← Kitabu cha kozi</Link>
     <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 26 · 9.26</p><h1>{title}</h1><p>Jifunze kueleza changamoto za safari, kutoa suluhisho na ushauri kwa kutumia viunganishi vya B1.</p></header>
+    <section className="swahili-book__tile" aria-label="Video ya AI">
+      <h2>Video ya AI · Matatizo ya safari</h2>
+      <iframe title="Video ya AI · Matatizo ya safari" loading="lazy" allowFullScreen
+        style={{ width: "100%", aspectRatio: "16 / 9", border: 0 }}
+        src="https://www.youtube-nocookie.com/embed/dsNg0Hh9SbI" />
+      <a href="https://youtu.be/dsNg0Hh9SbI" target="_blank" rel="noopener noreferrer">Tazama video kwenye YouTube</a>
+    </section>
     <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 26" renderLegacyGrammarPanel={false} />
     <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab=>tab.key===activeTab).label}>
       {activeTab==="references" && <><WorkbookDayMusic program="swahili" level="B1" day={26} hideLegacyNotes /><section><h3>Maswali kuhusu wimbo</h3>{musicQuestions.map(q => <details key={q.prompt}><summary>{q.prompt}</summary><p>{q.answer}</p></details>)}</section></>}
