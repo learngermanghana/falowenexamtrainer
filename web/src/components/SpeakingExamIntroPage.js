@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import A1StudyPartner from "./A1StudyPartner";
-import A1FiveDayPractice from "./A1FiveDayPractice";
 import A1ExamObjectPicture from "./A1ExamObjectPicture";
 import { styles } from "../styles";
 
@@ -259,13 +258,12 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
       </a>
     </Section>
 
-    <A1FiveDayPractice day={15} />
     <Section eyebrow="Self-check" title="You are ready when you can do these three things">
       <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, lineHeight: 1.65 }}>
         <li>Explain what happens in Teil 1, Teil 2 and Teil 3.</li>
         <li>Choose the correct verb for a picture card (for example <strong>öffnen</strong> for <strong>Flasche</strong>).</li>
         <li>Make a request with <strong>Können Sie bitte ...?</strong> without copying a model.</li>
-        <li>Respond naturally with a short acceptance or refusal.</li>
+        <li>Practise with a partner: ask for water or a pen, and ask them to open a door. Respond politely, then swap roles.</li>
       </ul>
     </Section>
     <button type="button" style={{ ...styles.primaryButton, width: "fit-content" }} onClick={() => chooseTab("ai-practice", true)}>Continue to AI Practice</button>
