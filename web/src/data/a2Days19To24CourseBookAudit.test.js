@@ -37,7 +37,7 @@ describe("A2 Course Book continuation audit · Days 19–24", () => {
     expect(source).toContain("A2StandardTabbedWorkbookPage");
     expect(source).toContain('chapter="7.20"');
     expect(source).toContain('<RadioFirstWorkbookGate level="A2" day={20}>');
-    expect(A2_READING_TASKS[20].title).toBe("Der neue Wasserkocher funktioniert nicht");
+    expect(A2_READING_TASKS[20].title).toBe("Rückgabe im Kaufhaus Linden");
     expect(source).not.toMatch(/Frauensachen|Berufswahl|vor 50 Jahren/i);
   });
 
