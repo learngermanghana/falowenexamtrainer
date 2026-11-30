@@ -171,7 +171,7 @@ const sentenceBuilderTasks = [
 ];
 const responsePracticeTasks = [
   {question:"Wann beginnt der Deutschkurs?",choices:["Er kostet 20 Euro.","Er beginnt um 18 Uhr.","Ich bin 20 Jahre alt."],correct:1,tip:"Wann asks when something happens."},
-  {question:"Wie viel kostet das Buch?",choices:["Das Buch kostet 15 Euro.","Am Dienstag.","Um 9 Uhr."],correct:0,tip:"Wie viel kostet asks for a price."},
+  {question:"Das Buch kostet 15 Euro. Wie viel kostet das Buch?",choices:["Es kostet 15 Euro.","Am Dienstag.","Um 9 Uhr."],correct:0,tip:"Wie viel kostet asks for a price."},
 ];
 const grammarStrip = {display:"flex",gap:6,flexWrap:"wrap",alignItems:"stretch"};
 const grammarCell = (background) => ({background,borderRadius:9,padding:"12px 14px",display:"grid",gap:3,minWidth:110,flex:"1 1 110px"});
