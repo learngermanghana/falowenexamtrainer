@@ -18,21 +18,21 @@ function makeResponse() {
     end() { return this; },
   };
 }
-function handlerForRole(role) {
+function handlerForRole(role, claims = {}) {
   const fetchImpl = async () => ({
     ok: true,
     json: async () => ({
-      users: [{ localId: 'test-user', customAttributes: JSON.stringify({ role }) }],
+      users: [{ localId: 'test-user', customAttributes: JSON.stringify({ role, ...claims }) }],
     }),
   });
   return createClassroomBankAudioHandler({ env: ENV, fetchImpl });
 }
-async function request(day, key, {token = 'teacher-token', role = 'teacher'} = {}) {
+async function request(day, key, {token = 'teacher-token', role = 'teacher', claims = {}} = {}) {
   const url = new URL('https://www.falowen.app/api/course-media/a2/classroom-audio-url');
   url.searchParams.set('day', String(day));
   url.searchParams.set('key', key);
   const res = makeResponse();
-  await handlerForRole(role)({
+  await handlerForRole(role, claims)({
     method: 'GET',
     url: url.pathname + url.search,
     headers: { origin: 'https://admin.falowen.app', authorization: token ? 'Bearer ' + token : '' },
@@ -61,4 +61,14 @@ test('wrong day, wrong key, student and missing token cannot obtain a classroom 
   }
   expect((await request(12, AUDIO_KEY, {token: ''})).code).toBe(401);
   expect((await request(12, AUDIO_KEY, {role: 'student'})).code).toBe(403);
+});
+
+test('Day 12 and Day 11 playback supports scoped German teaching staff, not unrelated staff', async () => {
+  const claims = {staff: true, staffPages: ['teaching-slides'], staffLanguages: ['german']};
+  for (const [day, key] of [[12, AUDIO_KEY], [11, 'a2/day-11/falowen-a2-hoeren-verkehrsmittel-vergleichen.mp3']]) {
+    expect((await request(day, key, {role: 'staff', claims})).code).toBe(200);
+    expect((await request(day, key, {role: 'staff', claims: {...claims, staffPages: ['attendance']}})).code).toBe(403);
+    expect((await request(day, key, {role: 'staff', claims: {...claims, staffLanguages: ['swahili']}})).code).toBe(403);
+    expect((await request(day, key, {role: 'staff', claims: {...claims, staff: false}})).code).toBe(403);
+  }
 });
