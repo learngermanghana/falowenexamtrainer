@@ -28,3 +28,5 @@ jobs:
           path: /tmp/safari-review.json
           if-no-files-found: warn
           retention-days: 14
+
+# Second pass with a larger multilingual model.
