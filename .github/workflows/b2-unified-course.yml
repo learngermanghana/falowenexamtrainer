@@ -85,6 +85,9 @@ jobs:
           src/data/b2Day16Day17AiVideos.test.js
           src/data/writingVideoResources.test.js
           src/data/writingVideoResources.b2Day4.test.js
+      - name: Verify Schreiben draft synchronization
+        working-directory: web
+        run: npx jest --runInBand --runTestsByPath src/utils/c2CloudDraftSync.test.js src/services/writingProgressService.test.js
       - name: Build web app
         working-directory: web
         run: npm run build

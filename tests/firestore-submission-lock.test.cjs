@@ -260,3 +260,26 @@ test('independent ledger privacy and version changes protect direct work writes'
  await assertFails(setDoc(doc(owner,'submissionDrafts','ledger-after'),data));
  await assertSucceeds(setDoc(doc(owner,'submissionDrafts','ledger-a1'),{...data,level:'A1',assignmentKey:'A1-1.1'}));
 });
+
+test('course draft transactions can check a missing document and cannot read another learner’s draft', async () => {
+  const owner = env.authenticatedContext('draft-owner').firestore();
+  const other = env.authenticatedContext('other-draft-user').firestore();
+  const signedOut = env.unauthenticatedContext().firestore();
+  const path = 'writingProgress/draft-owner__course';
+  await assertSucceeds(getDoc(doc(owner, path)));
+  await assertFails(getDoc(doc(signedOut, path)));
+  await assertSucceeds(setDoc(doc(owner, path), { userId: 'draft-owner', mode: 'course', standardC1Day2GuidedWriting: { finalEssay: 'Test draft.' } }));
+  await assertSucceeds(getDoc(doc(owner, path)));
+  await assertFails(getDoc(doc(other, path)));
+  await assertFails(setDoc(doc(other, path), { userId: 'other-draft-user', mode: 'course' }));
+});
+
+test('draft receipts are writable only through the server', async () => {
+  const owner = env.authenticatedContext('draft-receipt-user').firestore();
+  const path = 'users/draft-receipt-user/chatgptDraftReceipts/test-receipt';
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), path), { revision: 'revision-hash' });
+  });
+  await assertFails(getDoc(doc(owner, path)));
+  await assertFails(setDoc(doc(owner, path), { revision: 'forged-hash' }));
+});

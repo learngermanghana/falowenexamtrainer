@@ -147,7 +147,7 @@ describe("Radio link gating", () => {
     })).toBe(false);
   });
 
-  test("still recognises a configured C1 Radio override with a playable link", () => {
-    expect(shouldShowRadioFirst("C1", 11)).toBe(true);
+  test("keeps the retired C1 Radio gate closed even on a formerly configured day", () => {
+    expect(shouldShowRadioFirst("C1", 11)).toBe(false);
   });
 });

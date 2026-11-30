@@ -48,7 +48,7 @@ describe("A1 Day 1 Falowen Radio", () => {
     expect(source).toContain('data-radio-first-workbook-gate="true"');
     expect(source).toContain("if (hasEnteredWorkbook) return children;");
     expect(source).toContain("export const resolveRadioFirstWorkbookResource = (level, day)");
-    expect(source).toContain("const explicitRadio = isFalowenRadioResource(resource) ? resource : null");
+    expect(source).toContain("const explicitRadio = !retiredC1Radio && isFalowenRadioResource(resource) ? resource : null");
     expect(source).toContain("const radio = explicitRadio || (transcriptIntro ? null : resolveRadioFirstWorkbookResource(level, day))");
   });
 });
