@@ -141,7 +141,7 @@ test.each([
   ["accountDeletionRequests/learner", { status: "pending" }],
   ["submissionLocks/learner__test-001__learner_example.test__c1__chapter-1.2", {}],
   ["timedAssignmentAttempts/timed__learner__c1-1.2", { status: "active" }],
-  ["a2MockExamUsers/learner/attempts/mock", { status: "in_progress" }],
+  ["c1MockExamUsers/learner/attempts/mock", { status: "in_progress" }],
   ["submissions/official", { studentId: "learner", assignmentKey: "C1-1.2" }],
 ])("denies access when %s exists", async (path, value) => {
   const { documents, read, changes } = fixture();
@@ -162,4 +162,16 @@ test("denies mismatched profile and draft ownership, unsupported chapter, missin
   expect(await read()).toMatchObject({ available: false, message: expect.stringMatching(/device-only/) });
   delete process.env.CHATGPT_WRITING_DRAFTS_ENABLED;
   expect(await read()).toMatchObject({ available: false, message: expect.stringMatching(/currently unavailable/) });
+});
+
+ test("unrelated active A2 mock does not block C1 Day 2 draft read or confirmed edit", async () => {
+  const { documents, read, update, changes } = fixture();
+  const mockPath = "a2MockExamUsers/learner/attempts/mock";
+  const mock = { status: "in_progress" };
+  documents.set(mockPath, mock);
+  const initial = await read();
+  expect(initial).toMatchObject({ available: true, text: opening + rest });
+  expect(await update(initial.revision)).toMatchObject({ saved: true, text: "Kultur beeinflusst unser Handeln." + rest });
+  expect(documents.get(mockPath)).toEqual(mock);
+  expect(changes).not.toContain(mockPath);
 });
