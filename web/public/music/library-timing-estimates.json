@@ -3,6 +3,7 @@
   "recordings": [
     {
       "objectKey": "music/b1/day-01/Ein Traum geht nicht verloren.mp3",
+      "trackId": "r2-b1-day-01-b64_RWluIFRyYXVtIGdlaHQgbmljaHQgdmVybG9yZW4ubXAz",
       "recordingSha256": "dd94cd3df0c24400437feac93933047c57a0f0b222edb85c89762cfb8a77fd0f",
       "duration": 202.8,
       "assignmentKey": "B1-1.1",

@@ -4308,12 +4308,275 @@
     },
     {
       "trackId": "swahili-b1-day-26",
-      "objectKey": "swahili/music/B1/day-26/Safari Bila Stress.mp3",
-      "title": "Safari Bila Stress",
-      "lyrics": "[Intro – Melodic Call and Response]\nHabari za asubuhi? (Nzuri sana!)\nHabari za safari? (Salama sana!)\nUko tayari? (Tuko tayari!)\nTwende pamoja, safari njema!\n\n[Verse 1]\nAsubuhi mapema nilijiandaa,\nTiketi na pasipoti nilikagua,\nHata hivyo, treni ilichelewa,\nKwa sababu ya matatizo ya kiufundi.\nTukatafuta usafiri mwingine,\nIngawa tulichelewa kwa saa moja,\nHatukukosa miadi yetu,\nMwishowe, tulifika salama.\n\n[Chorus – Catchy Melodic Hook]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Verse 2 – Melodic Flow]\nNilipoteza begi, sikupoteza tiketi,\nPasipoti yangu ilikuwa salama,\nNilitengeneza nakala za nyaraka,\nIli nisipate shida ugenini.\nNilipiga simu ili nipate msaada,\nKwa bahati nzuri, begi lilipatikana,\nNdege ikifutwa, tafuta suluhisho,\nUsikate tamaa, endelea na safari.\n\n[Final Chorus – Layered Vocals]\nSafari bila stress, bila stress,\nChangamoto zipo, usikate tamaa,\nKila tatizo lina suluhisho,\nJiandae mapema, twende salama.\nBila stress, bila stress,\nTukiwa na subira, tutafika,\nMpango mbadala, tuko tayari,\nSafari njema, twende zetu!\n\n[Outro – Call and Response]\nUmefika salama? (Nimefika salama!)\nHabari za safari? (Nzuri sana!)\nMpaka safari nyingine,\nKwaheri, tutaonana!",
-      "cues": [],
+      "objectKey": "swahili/music/B1/day-26/6Tulia, Tafuta Suluhisho.mp3",
+      "title": "Tulia, Tafuta Suluhisho",
+      "lyrics": "[Utangulizi]\nUko tayari? Uko tayari?\nSafari ina changamoto,\nTulia, usikate tamaa,\nTafuta msaada!\n\n[Ubeti wa 1]\nAsubuhi na mapema, nilijiandaa,\nTiketi na pasipoti, vyote nilibeba.\nNilifika kituoni, basi halikuja,\nNikaenda kuuliza, “Kuna tatizo gani?”\n\n“Safari imefutwa,” mhudumu akasema,\nNikavuta pumzi, nikatulia.\n“Naweza kupata basi jingine?\nAu kurudishiwa fedha zangu?”\n\n[Kiitikio]\nTulia, tulia,\nTafuta suluhisho.\nUliza, uliza,\nUtapata msaada.\n\nUsikate tamaa,\nChukua hatua.\nKwanza pata taarifa,\nKisha panga safari.\n\n[Ubeti wa 2]\nTreni imechelewa, muda unapita,\nAngalia taarifa, usibaki na maswali.\n“Itakuja saa ngapi? Nisubiri hapa?\nKuna njia nyingine ya kufika ninakoenda?”\n\nNdege ikifutwa, nenda kaunta,\nOnyesha tiketi, omba msaada.\nPiga simu kwa anayekusubiri,\nMwambie, “Nimechelewa, nitakujulisha.”\n\n[Kiitikio]\nTulia, tulia,\nTafuta suluhisho.\nUliza, uliza,\nUtapata msaada.\n\nUsikate tamaa,\nChukua hatua.\nKwanza pata taarifa,\nKisha panga safari.\n\n[Daraja]\nTiketi yangu imepotea,\nNifanye nini sasa?\nNatafuta nakala kwenye simu,\nNinamwomba mhudumu msaada.\n\nSijaelewa maelekezo,\n“Naomba urudie tena.”\nBaada ya kupata taarifa,\nNinajua hatua inayofuata.\n\n[Kiitikio cha mwisho]\nTulia, tulia,\nTafuta suluhisho.\nUliza, uliza,\nUtapata msaada.\n\nHatua moja, kisha nyingine,\nUsikate tamaa.\nPanga upya, endelea,\nSafari njema!",
+      "cues": [
+        {
+          "start": 12.22,
+          "end": 16.04,
+          "text": "Uko tayari? Uko tayari?"
+        },
+        {
+          "start": 16.04,
+          "end": 18.48,
+          "text": "Safari ina changamoto,"
+        },
+        {
+          "start": 18.94,
+          "end": 21.5,
+          "text": "Tulia, usikate tamaa,"
+        },
+        {
+          "start": 22.24,
+          "end": 23.66,
+          "text": "Tafuta msaada!"
+        },
+        {
+          "start": 30,
+          "end": 34.34,
+          "text": "Asubuhi na mapema, nilijiandaa,"
+        },
+        {
+          "start": 35,
+          "end": 39.98,
+          "text": "Tiketi na pasipoti, vyote nilibeba."
+        },
+        {
+          "start": 40.88,
+          "end": 45.38,
+          "text": "Nilifika kituoni, basi halikuja,"
+        },
+        {
+          "start": 46,
+          "end": 50.66,
+          "text": "Nikaenda kuuliza, “Kuna tatizo gani?”"
+        },
+        {
+          "start": 50.66,
+          "end": 55.12,
+          "text": "“Safari imefutwa,” mhudumu akasema,"
+        },
+        {
+          "start": 55.12,
+          "end": 60.62,
+          "text": "Nikavuta pumzi, nikatulia."
+        },
+        {
+          "start": 61.12,
+          "end": 64.54,
+          "text": "“Naweza kupata basi jingine?"
+        },
+        {
+          "start": 64.68,
+          "end": 67.46,
+          "text": "Au kurudishiwa fedha zangu?”"
+        },
+        {
+          "start": 67.46,
+          "end": 70.04,
+          "text": "Tulia, tulia,"
+        },
+        {
+          "start": 70.04,
+          "end": 72.7,
+          "text": "Tafuta suluhisho."
+        },
+        {
+          "start": 72.7,
+          "end": 75.4,
+          "text": "Uliza, uliza,"
+        },
+        {
+          "start": 75.4,
+          "end": 78,
+          "text": "Utapata msaada."
+        },
+        {
+          "start": 78,
+          "end": 79.74,
+          "text": "Usikate tamaa,"
+        },
+        {
+          "start": 81.12,
+          "end": 82.92,
+          "text": "Chukua hatua."
+        },
+        {
+          "start": 82.92,
+          "end": 85.02,
+          "text": "Kwanza pata taarifa,"
+        },
+        {
+          "start": 85.02,
+          "end": 88.02,
+          "text": "Kisha panga safari."
+        },
+        {
+          "start": 94.8,
+          "end": 99.94,
+          "text": "Treni imechelewa, muda unapita,"
+        },
+        {
+          "start": 100.92,
+          "end": 105.16,
+          "text": "Angalia taarifa, usibaki na maswali."
+        },
+        {
+          "start": 105.92,
+          "end": 110.54,
+          "text": "“Itakuja saa ngapi? Nisubiri hapa?"
+        },
+        {
+          "start": 110.54,
+          "end": 115.92,
+          "text": "Kuna njia nyingine ya kufika ninakoenda?”"
+        },
+        {
+          "start": 116.22,
+          "end": 118.92,
+          "text": "Ndege ikifutwa, nenda kaunta,"
+        },
+        {
+          "start": 119.14,
+          "end": 121.8,
+          "text": "Onyesha tiketi, omba msaada."
+        },
+        {
+          "start": 121.8,
+          "end": 124.66,
+          "text": "Piga simu kwa anayekusubiri,"
+        },
+        {
+          "start": 124.66,
+          "end": 127.94,
+          "text": "Mwambie, “Nimechelewa, nitakujulisha.”"
+        },
+        {
+          "start": 128.16,
+          "end": 129.88,
+          "text": "Tulia, tulia,"
+        },
+        {
+          "start": 129.94,
+          "end": 132.48,
+          "text": "Tafuta suluhisho."
+        },
+        {
+          "start": 132.6,
+          "end": 136.14,
+          "text": "Uliza, uliza,"
+        },
+        {
+          "start": 136.56,
+          "end": 137.94,
+          "text": "Utapata msaada."
+        },
+        {
+          "start": 138.14,
+          "end": 140.54,
+          "text": "Usikate tamaa,"
+        },
+        {
+          "start": 141,
+          "end": 142.62,
+          "text": "Chukua hatua."
+        },
+        {
+          "start": 143.48,
+          "end": 144.98,
+          "text": "Kwanza pata taarifa,"
+        },
+        {
+          "start": 146.08,
+          "end": 147.96,
+          "text": "Kisha panga safari."
+        },
+        {
+          "start": 149.52,
+          "end": 151.9,
+          "text": "Tiketi yangu imepotea,"
+        },
+        {
+          "start": 152.52,
+          "end": 154.2,
+          "text": "Nifanye nini sasa?"
+        },
+        {
+          "start": 155.3,
+          "end": 157.88,
+          "text": "Natafuta nakala kwenye simu,"
+        },
+        {
+          "start": 157.88,
+          "end": 160.12,
+          "text": "Ninamwomba mhudumu msaada."
+        },
+        {
+          "start": 160.12,
+          "end": 163.44,
+          "text": "Sijaelewa maelekezo,"
+        },
+        {
+          "start": 163.44,
+          "end": 165.7,
+          "text": "“Naomba urudie tena.”"
+        },
+        {
+          "start": 165.7,
+          "end": 168.76,
+          "text": "Baada ya kupata taarifa,"
+        },
+        {
+          "start": 168.8,
+          "end": 171.54,
+          "text": "Ninajua hatua inayofuata."
+        },
+        {
+          "start": 171.54,
+          "end": 174.38,
+          "text": "Tulia, tulia,"
+        },
+        {
+          "start": 174.38,
+          "end": 176.96,
+          "text": "Tafuta suluhisho."
+        },
+        {
+          "start": 177.7,
+          "end": 179.84,
+          "text": "Uliza, uliza,"
+        },
+        {
+          "start": 180.2,
+          "end": 181.56,
+          "text": "Utapata msaada."
+        },
+        {
+          "start": 181.56,
+          "end": 186.16,
+          "text": "Hatua moja, kisha nyingine,"
+        },
+        {
+          "start": 186.7,
+          "end": 189.8,
+          "text": "Usikate tamaa."
+        },
+        {
+          "start": 189.9,
+          "end": 192.24,
+          "text": "Panga upya, endelea,"
+        },
+        {
+          "start": 192.24,
+          "end": 194.14,
+          "text": "Safari njema!"
+        }
+      ],
       "source": "owner-supplied",
-      "recordingSha256": "675427aa4e1b108572b8ffdc1ba27f594f96bb1aa664728803f148b3ea1b8ef4"
+      "recordingSha256": "5d2cd668752a12ced479f411e75944678f76622bb2ca908e8a199278265dd4ac",
+      "timingStatus": "estimated",
+      "timingMethod": "Kiswahili Whisper word boundaries matched to the supplied lyric lines"
     }
   ]
 }

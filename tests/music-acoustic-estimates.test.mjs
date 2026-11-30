@@ -39,7 +39,7 @@ test('API serves an explicit estimate without pretending the draft words were ap
 
 test('all course timing drafts validate without promoting automatic transcripts to approved lyrics',()=>{
  const approved=require('../web/public/music/approved-recording-lyrics.json');
- assert.equal(estimates.recordings.length,48);
+ assert.equal(estimates.recordings.length,47);
  assert.equal(estimates.recordings.filter(p=>p.transcriptionStatus==='automatic').length,25);
  const keys=new Set();
  for(const row of estimates.recordings){
@@ -59,7 +59,7 @@ test('the complete current library has timing coverage: 69 course recordings plu
  const manifest=require('../web/public/music/timing-coverage.json');
  const known=[...require('../web/public/music/timings.json').recordings,
   ...require('../web/public/music/approved-recording-lyrics.json').recordings,
-  ...estimates.recordings,require('../web/public/music/a1-day-04-number-timing.json'),
+  ...estimates.recordings,...require("../web/public/music/library-timing-estimates.json").recordings,require('../web/public/music/a1-day-04-number-timing.json'),
   require('../web/public/music/b1-day-19-interview-timing.json'),
   require('../web/public/music/b1-day-10-screen-break-timing.json'),
   require('../web/public/music/b1-day-12-detour-timing.json')];
@@ -114,7 +114,7 @@ test('B1 Day 19 has one exact recording identity and 17 estimated bilingual cues
 test('newly aligned public MP3s expose complete estimated cues through the lyrics API', async () => {
  const {recordings}=require('../web/public/music/library-timing-estimates.json');
  const handler=createLyricsHandler({env:{}});
- assert.equal(recordings.length,9);
+ assert.equal(recordings.length,10);
  assert.equal(new Set(recordings.map(row=>row.objectKey)).size,recordings.length);
  for(const row of recordings){
   const result=res();

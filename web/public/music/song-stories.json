@@ -212,11 +212,11 @@
       "focusDe": "Uliza “Leo ni siku gani?”, “Tarehe ngapi?” na “Mwezi gani?” Tumia kalenda kutaja siku na tarehe.",
       "focusEn": "Ask “What day is today?”, “What date?” and “Which month?” Use a calendar to say days and dates."
     },
-    "swahili/music/B1/day-26/Safari Bila Stress.mp3": {
-      "storyDe": "Wimbo unaeleza safari yenye kuchelewa kwa treni na kupotea kwa begi. Wasafiri wanatafuta usafiri mwingine, wanahifadhi nyaraka na kuomba msaada. Ujumbe wake ni kujiandaa mapema, kuwa na subira na kuwa na mpango mbadala.",
-      "storyEn": "The song describes a journey involving a delayed train and a lost bag. The travellers look for alternative transport, keep documents safe and ask for help. Its message is to prepare early, be patient and have a backup plan.",
-      "focusDe": "Tambua viunganishi hata hivyo, ingawa, kwa sababu na ili. Eleza tatizo la safari na pendekeza suluhisho; linganisha nilipoteza na sikupoteza.",
-      "focusEn": "Identify the connectors however, although, because and in order to. Describe a travel problem and suggest a solution; compare I lost with I did not lose."
+    "swahili/music/B1/day-26/6Tulia, Tafuta Suluhisho.mp3": {
+      "storyDe": "Basi limefutwa, treni imechelewa na tiketi imepotea. Msafiri anatulia, anauliza kuhusu basi jingine au kurejeshewa fedha, na anatafuta nakala ya tiketi kwenye simu.",
+      "storyEn": "A bus is cancelled, a train is delayed and a ticket is lost. The traveller stays calm, asks about another bus or a refund, and looks for a copy of the ticket on their phone.",
+      "focusDe": "Tumia kauli za kuomba msaada, kuuliza kuhusu njia mbadala na kupanga hatua kwa kutumia kwanza, kisha na baada ya.",
+      "focusEn": "Practise asking for help and alternatives and ordering steps with first, then and after."
     }
   },
   "byTrackId": {
@@ -233,10 +233,10 @@
       "focusEn": "Talk about goals, progress, and motivation in German."
     },
     "swahili-b1-day-26": {
-      "storyDe": "Wimbo unaeleza safari yenye kuchelewa kwa treni na kupotea kwa begi. Wasafiri wanatafuta usafiri mwingine, wanahifadhi nyaraka na kuomba msaada. Ujumbe wake ni kujiandaa mapema, kuwa na subira na kuwa na mpango mbadala.",
-      "storyEn": "The song describes a journey involving a delayed train and a lost bag. The travellers look for alternative transport, keep documents safe and ask for help. Its message is to prepare early, be patient and have a backup plan.",
-      "focusDe": "Tambua viunganishi hata hivyo, ingawa, kwa sababu na ili. Eleza tatizo la safari na pendekeza suluhisho; linganisha nilipoteza na sikupoteza.",
-      "focusEn": "Identify the connectors however, although, because and in order to. Describe a travel problem and suggest a solution; compare I lost with I did not lose."
+      "storyDe": "Basi limefutwa, treni imechelewa na tiketi imepotea. Msafiri anatulia, anauliza kuhusu basi jingine au kurejeshewa fedha, na anatafuta nakala ya tiketi kwenye simu.",
+      "storyEn": "A bus is cancelled, a train is delayed and a ticket is lost. The traveller stays calm, asks about another bus or a refund, and looks for a copy of the ticket on their phone.",
+      "focusDe": "Tumia kauli za kuomba msaada, kuuliza kuhusu njia mbadala na kupanga hatua kwa kutumia kwanza, kisha na baada ya.",
+      "focusEn": "Practise asking for help and alternatives and ordering steps with first, then and after."
     }
   }
 }
