@@ -12,6 +12,7 @@ import { SWAHILI_B1_WORKBOOK_TABS, useSwahiliWorkbookTab, SwahiliWorkbookNavigat
 import { title, readingPassage, listeningDialogue, readingQuestions, listeningQuestions } from "../data/swahili/b1Day26";
 import { Day26Grammar, Day26Speaking, Day26Writing } from "./SwahiliB1Day26Learning";
 import SwahiliReviewDraft, { SwahiliFinalSubmit } from "./SwahiliReviewDraft";
+import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import "./SwahiliCourseBook.css";
 
 const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS];
@@ -42,7 +43,21 @@ const musicQuestions = [
     "english": "What advice does the song give about travel problems?"
   }
 ];
+const radioLesson = {
+  day: 26,
+  radio: {
+    resourceRole: "falowenRadio",
+    title: "Matatizo ya safari na suluhisho zake",
+    youtubeId: "FfNvqlOjBak",
+    instruction: "Sikiliza kipindi cha Falowen Radio, kisha endelea na kitabu cha kozi.",
+  },
+};
+
 export default function SwahiliB1Day26Workbook({uid}) {
+  return <SwahiliWorkbookRadio lesson={radioLesson} level="B1"><Workbook uid={uid} /></SwahiliWorkbookRadio>;
+}
+
+function Workbook({uid}) {
   const {user} = useAuth();
   const [activeTab, selectTab] = useSwahiliWorkbookTab(tabs);
   const {draft,loading,saving,submitted,notice,feedback,confirmationVersion,storageNotice,canSubmit,update,submit} = useSwahiliB1Workbook({uid,day:26,title,complete: d => Boolean(d.writing.essay?.trim()) && allObjectiveQuestionsAnswered(readingQuestions,d.reading) && allObjectiveQuestionsAnswered(listeningQuestions,d.listening)});
