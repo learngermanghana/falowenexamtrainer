@@ -121,10 +121,10 @@ export const DAY14_KNOWLEDGE_QUESTIONS = Object.freeze([
   {
     id: "infinitive-modal",
     category: "Grammar",
-    prompt: "Wir wollen am Bahnhof ___.",
-    options: ["steigen aus", "aussteigen", "aussteige"],
+    prompt: "Ich kann am Bahnhof ___.",
+    options: ["steige aus", "aussteigen", "aussteige"],
     answer: "aussteigen",
-    explanation: "After wollen, the whole separable infinitive aussteigen stays together.",
+    explanation: "After kann, the whole separable infinitive aussteigen stays together at the end.",
   },
   {
     id: "question",
