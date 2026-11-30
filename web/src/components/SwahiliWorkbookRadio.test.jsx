@@ -5,6 +5,7 @@ import SwahiliDaySixWorkbook from "./SwahiliDaySixWorkbook";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import SwahiliA1PracticeWorkbook from "./SwahiliA1PracticeWorkbook";
 import SwahiliB1Day28Workbook from "./SwahiliB1Day28Workbook";
+import SwahiliB1Day26Workbook from "./SwahiliB1Day26Workbook";
 import { SWAHILI_A1_PRACTICE_UNITS } from "../data/swahili/a1PracticeUnits";
 import { SWAHILI_DAY_ONE } from "../data/swahili/dayOne";
 import { buildCompletedRadioHref } from "./RadioFirstWorkbookGate";
@@ -64,4 +65,16 @@ test("B1 Day 28 uses the shared Radio screen with its podcast activities before 
   expect(screen.getByRole("heading", { name: "Maswali kuhusu podcast" })).toBeVisible();
   expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
   expect(screen.queryAllByRole("tab")).toHaveLength(0);
+});
+
+test("B1 Day 26 opens its Radio episode and continues to the workbook", () => {
+  const pathname = "/campus/course/swahili/b1/day-26";
+  const opening = render(<MemoryRouter initialEntries={[pathname]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
+  expect(screen.getByTitle(/^Falowen Radio:/).src).toContain("/embed/FfNvqlOjBak");
+  expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
+  expect(screen.queryAllByRole("tab")).toHaveLength(0);
+  opening.unmount();
+  render(<MemoryRouter initialEntries={[buildCompletedRadioHref({ pathname })]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
+  expect(screen.queryByTitle(/^Falowen Radio:/)).toBeNull();
+  expect(screen.getAllByRole("tab").length).toBeGreaterThan(0);
 });
