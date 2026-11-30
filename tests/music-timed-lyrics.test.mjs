@@ -91,3 +91,17 @@ test('A2 Day 1 uses word-aligned estimates but preserves reviewed timing precede
  const mismatched=res();await createLyricsHandler({env,approvedLyrics:{recordings:[{...approved,recordingSha256:'b'.repeat(64)}]},fetchImpl:async()=>new Response('',{status:404})})({method:'GET',query:{key:approved.objectKey}},mismatched);
  assert.deepEqual(mismatched.body.cues,approved.cues);
 });
+
+test('A1 Day 7 serves the corrected Euro lyric with aligned cues and English', async () => {
+ const objectKey = 'music/a1/day-07/Was kostet das_.mp3';
+ const response = res();
+ const handler = createLyricsHandler({env, fetchImpl: async () => new Response(null, {status: 404})});
+ await handler({method: 'GET', query: {key: objectKey}}, response);
+ assert.equal(response.code, 200);
+ assert.equal(response.body.timingStatus, 'estimated');
+ assert.equal(response.body.cues.length, 37);
+ const index = response.body.cues.findIndex(cue => cue.text.startsWith('Ein Euro, zwei Euro'));
+ assert.ok(index >= 0);
+ assert.equal(response.body.cues[index].text, lyricLines(response.body.lyrics)[index]);
+ assert.ok(response.body.englishTranslation);
+});

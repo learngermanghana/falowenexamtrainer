@@ -6944,7 +6944,7 @@
       "trackId": "r2-a1-day-07-b64_V2FzIGtvc3RldCBkYXNfLm1wMw",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
-      "lyrics": "Heute gehe ich auf den Markt, ich sehe\nÄpfel, Rot und Grün\nIch frage freundlich, was kostet das?\nDer Verkäufer sagt zwei Euro Ich nenne mir\nzwei, sie sehen gut aus Ich kaufe noch\nein Stück Bro Ich sage danke schön Tag\nUnd gehe weiter durch den Markt Hier gibt\nes Obst, hier gibt es Bro Die Gumm\nsind Geld, die Äpfel rot, ich sehe viel,\nich frage nach Und kaufe ein, was ich\ngern mag Wie viel kostet das, sag's mir\nIch möchte zwei,\nwas kosten die?\nEin Maro, zwei Euro, das ist okay Ich\nkaufe ein und geh dann Haben sie das?\nNa natürlich,\nich nehme es Vielen Dank, bitte schön und\nauf Wiedersehen Bis zum nächsten Mal\nEr möchte Blumen kaufen, sie sieht die Rosen\nnebenan Sie fragt die Frau, haben sie rot?\nDie Frau sagt ja,\nsehen sie mal Wie viel kosten diese Rosen?\n3 Euro für ein Stück\nMir kauft zwei rote Rosen\nUnd lächelt voller Glück\nWie viel kostet das?\nSag's mir,\nich möchte zwei Was kosten die?\n1 Euro, 2 Euro, das ist okay Ich\nkaufe ein und geh dann Haben sie das?\nNa natürlich Ich nehme es,\nvielen Dank, bitte schön und auf Wiedersehen\nBis zum nächsten Mal\nWir gehen langsam wieder heim, die Taschen sind\nnicht schwer\nZuhause trinken wir noch teel, morgen kommen wir\nwieder her",
+      "lyrics": "Heute gehe ich auf den Markt, ich sehe\nÄpfel, Rot und Grün\nIch frage freundlich, was kostet das?\nDer Verkäufer sagt zwei Euro Ich nenne mir\nzwei, sie sehen gut aus Ich kaufe noch\nein Stück Bro Ich sage danke schön Tag\nUnd gehe weiter durch den Markt Hier gibt\nes Obst, hier gibt es Bro Die Gumm\nsind Geld, die Äpfel rot, ich sehe viel,\nich frage nach Und kaufe ein, was ich\ngern mag Wie viel kostet das, sag's mir\nIch möchte zwei,\nwas kosten die?\nEin Euro, zwei Euro, das ist okay Ich\nkaufe ein und geh dann Haben sie das?\nNa natürlich,\nich nehme es Vielen Dank, bitte schön und\nauf Wiedersehen Bis zum nächsten Mal\nEr möchte Blumen kaufen, sie sieht die Rosen\nnebenan Sie fragt die Frau, haben sie rot?\nDie Frau sagt ja,\nsehen sie mal Wie viel kosten diese Rosen?\n3 Euro für ein Stück\nMir kauft zwei rote Rosen\nUnd lächelt voller Glück\nWie viel kostet das?\nSag's mir,\nich möchte zwei Was kosten die?\n1 Euro, 2 Euro, das ist okay Ich\nkaufe ein und geh dann Haben sie das?\nNa natürlich Ich nehme es,\nvielen Dank, bitte schön und auf Wiedersehen\nBis zum nächsten Mal\nWir gehen langsam wieder heim, die Taschen sind\nnicht schwer\nZuhause trinken wir noch teel, morgen kommen wir\nwieder her",
       "cues": [
         {
           "text": "Heute gehe ich auf den Markt, ich sehe",
@@ -7012,7 +7012,7 @@
           "end": 43.76
         },
         {
-          "text": "Ein Maro, zwei Euro, das ist okay Ich",
+          "text": "Ein Euro, zwei Euro, das ist okay Ich",
           "start": 44.42,
           "end": 47.72
         },
@@ -7579,7 +7579,7 @@
           "end": 44.54
         },
         {
-          "text": "Maro,",
+          "text": "Euro,",
           "start": 44.54,
           "end": 44.82
         },
