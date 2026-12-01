@@ -14,6 +14,7 @@ const updateFile = (relativePath, transform) => {
 const guidanceImport = 'import C1SpeakingGuidanceCards from "./C1SpeakingGuidanceCards";';
 
 updateFile("web/src/components/C1Day24To26GuidedLessonPage.js", (source) => {
+  if (source.includes('<C1SpeakGrammarGuide lesson={effectiveLesson} />')) return source;
   let updated = source;
   const importAnchor = 'import { EmbeddedSpeechPracticePanel } from "./selfLearning/EmbeddedPracticePanels";';
   if (!updated.includes(guidanceImport)) {
@@ -32,6 +33,7 @@ updateFile("web/src/components/C1Day24To26GuidedLessonPage.js", (source) => {
 });
 
 updateFile("web/src/components/C1Day27To28GuidedLessonPage.js", (source) => {
+  if (source.includes('<C1SpeakGrammarGuide lesson={lesson} />')) return source;
   let updated = source;
   const importAnchor = 'import { EmbeddedSpeechPracticePanel } from "./selfLearning/EmbeddedPracticePanels";';
   if (!updated.includes(guidanceImport)) {
@@ -55,8 +57,8 @@ updateFile("web/src/components/C1Day27To28GuidedLessonPage.js", (source) => {
 
 const day26 = fs.readFileSync(path.join(root, "web/src/components/C1Day24To26GuidedLessonPage.js"), "utf8");
 const day2728 = fs.readFileSync(path.join(root, "web/src/components/C1Day27To28GuidedLessonPage.js"), "utf8");
-if (!day26.includes("C1SpeakingGuidanceCards")) throw new Error("C1 Day 26 rich speaking guidance missing.");
-if (!day2728.includes("C1SpeakingGuidanceCards")) throw new Error("C1 Days 27-28 rich speaking guidance missing.");
+if (!day26.includes("C1SpeakingGuidanceCards") && !day26.includes("<C1SpeakGrammarGuide lesson={effectiveLesson} />")) throw new Error("C1 Day 26 rich speaking guidance missing.");
+if (!day2728.includes("C1SpeakingGuidanceCards") && !day2728.includes("<C1SpeakGrammarGuide lesson={lesson} />")) throw new Error("C1 Days 27-28 rich speaking guidance missing.");
 
 console.log("C1 Days 26-28 now show speaking idea examples, guidance questions and sentence starters.");
 await import("./patchC2Day1C1LearningMechanics.mjs");
