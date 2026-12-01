@@ -119,6 +119,8 @@ const SpeakingMindMap = ({ config }) => {
   const isA2 = level === "A2";
   const [selectedBranchId, setSelectedBranchId] = useState(firstBranchId);
   const [helpOpen, setHelpOpen] = useState(isA2);
+  const [keywordMode,setKeywordMode]=useState(false);
+  const guided=isA2&&safeConfig.presentation?.branches?.length===4;
   const focusModeEnabled = safeConfig.focusMode !== undefined ? Boolean(safeConfig.focusMode) : ["A2", "B1"].includes(level);
 
   useEffect(() => { setSelectedBranchId(firstBranchId); }, [firstBranchId]);
@@ -144,6 +146,12 @@ const SpeakingMindMap = ({ config }) => {
     );
   }
 
+  if(guided) return <section aria-label="A2 presentation task" className="speaking-mind-map">
+    <header><strong>Präsentation · Von sich erzählen</strong><h3>{safeConfig.presentation.prompt}</h3></header>
+    <div role="group" aria-label="Presentation mode"><button type="button" aria-pressed={!keywordMode} onClick={()=>setKeywordMode(false)}>Question mode</button> <button type="button" aria-pressed={keywordMode} onClick={()=>setKeywordMode(true)}>Keyword mode · exam practice</button></div>
+    <p>{keywordMode?"Sprich zu allen vier Stichpunkten.":"Beantworte die vier Fragen in ganzen Sätzen."}</p>
+    <ol>{safeConfig.presentation.branches.map(point=><li key={point.id}><strong>{keywordMode?point.label:point.question}</strong>{!keywordMode&&<details><summary>Satzanfang zeigen</summary><p>{point.starter}</p><details><summary>Beispiel zeigen</summary><p>{point.modelSentence}</p></details></details>}</li>)}</ol>
+  </section>;
   return (
     <section aria-label={`${safeConfig.title} interactive brain map`} className="speaking-mind-map" data-speaking-mind-map data-level={safeConfig.level} data-focus-mode={focusModeEnabled ? "true" : "false"} data-help-open={helpOpen ? "true" : "false"}>
       <header className="speaking-mind-map__header"><div><span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span><h3>Baue deine Antwort als Mindmap auf</h3><p>Frage lesen, einen Ast öffnen und die Ideen laut verbinden.</p></div></header>
