@@ -146,12 +146,6 @@ const SpeakingMindMap = ({ config }) => {
     );
   }
 
-  if(guided) return <section aria-label="A2 presentation task" className="speaking-mind-map">
-    <header><strong>Präsentation · Von sich erzählen</strong><h3>{safeConfig.presentation.prompt}</h3></header>
-    <div role="group" aria-label="Presentation mode"><button type="button" aria-pressed={!keywordMode} onClick={()=>setKeywordMode(false)}>Question mode</button> <button type="button" aria-pressed={keywordMode} onClick={()=>setKeywordMode(true)}>Keyword mode · exam practice</button></div>
-    <p>{keywordMode?"Sprich zu allen vier Stichpunkten.":"Beantworte die vier Fragen in ganzen Sätzen."}</p>
-    <ol>{safeConfig.presentation.branches.map(point=><li key={point.id}><strong>{keywordMode?point.label:point.question}</strong>{!keywordMode&&<details><summary>Satzanfang zeigen</summary><p>{point.starter}</p><details><summary>Beispiel zeigen</summary><p>{point.modelSentence}</p></details></details>}</li>)}</ol>
-  </section>;
   return (
     <section aria-label={`${safeConfig.title} interactive brain map`} className="speaking-mind-map" data-speaking-mind-map data-level={safeConfig.level} data-focus-mode={focusModeEnabled ? "true" : "false"} data-help-open={helpOpen ? "true" : "false"}>
       <header className="speaking-mind-map__header"><div><span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span><h3>Baue deine Antwort als Mindmap auf</h3><p>Frage lesen, einen Ast öffnen und die Ideen laut verbinden.</p></div></header>
@@ -161,10 +155,11 @@ const SpeakingMindMap = ({ config }) => {
           <h4 style={{ margin: "8px 0" }}>{safeConfig.presentation.prompt}</h4>
           <p>{safeConfig.presentation.instruction}</p>
           <p lang="en">{safeConfig.presentation.instructionEn}</p>
-          <p><strong>Stichpunkte:</strong> {safeConfig.presentation.keywords.join(" · ")}</p>
+          <div role="group" aria-label="Presentation mode"><button type="button" aria-pressed={!keywordMode} onClick={()=>setKeywordMode(false)}>Question mode</button> <button type="button" aria-pressed={keywordMode} onClick={()=>setKeywordMode(true)}>Keyword mode · exam practice</button></div>
+          {keywordMode?<p><strong>Stichpunkte:</strong> {safeConfig.presentation.keywords.join(" · ")}</p>:<ol>{safeConfig.presentation.branches.map(point=><li key={point.id}>{point.question}</li>)}</ol>}
         </section>
       ) : null}
-      <div className="speaking-mind-map__viewport">
+      {!(guided&&keywordMode)&&<><div className="speaking-mind-map__viewport">
         <div className="speaking-mind-map__canvas" data-testid="mind-map-canvas" data-mobile-layout="vertical-connected">
           <svg className="speaking-mind-map__connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {positions.map((position, index) => <line key={`${position.x}-${position.y}-${index}`} x1="50" y1="50" x2={position.x} y2={position.y} data-testid="mind-map-connection" />)}
@@ -192,7 +187,7 @@ const SpeakingMindMap = ({ config }) => {
       </article>
       <div className="speaking-mind-map__route"><strong>Route:</strong><span className="speaking-mind-map__route-copy">{safeConfig.speakingRoute.map((id) => safeConfig.branches.find((branch) => branch.id === id)?.label).filter(Boolean).join(" → ")}</span><div className="speaking-mind-map__route-buttons"><button type="button" style={styles.secondaryButton} onClick={() => selectRouteOffset(-1)} disabled={selectedRouteIndex === 0}>Previous</button><span>{selectedRouteIndex + 1}/{safeConfig.speakingRoute.length}</span><button type="button" style={styles.secondaryButton} onClick={() => selectRouteOffset(1)} disabled={selectedRouteIndex >= safeConfig.speakingRoute.length - 1}>Next</button></div></div>
       {focusModeEnabled ? <div className="speaking-mind-map__help-toggle"><button type="button" className="speaking-mind-map__help-button" style={styles.secondaryButton} onClick={() => setHelpOpen((current) => !current)} aria-expanded={helpOpen}>{helpOpen ? "Collapse speaking help" : "Expand speaking help"}</button><span>{isA2 ? "Speaking help is open by default so you do not miss it." : "Phrase bank · vocabulary · model answer · detailed instructions"}</span></div> : null}
-      {focusModeEnabled && helpOpen ? <ExtraHelpPanel help={safeConfig.extraHelp} selectedBranch={selectedBranch} /> : null}
+      {focusModeEnabled && helpOpen ? <ExtraHelpPanel help={safeConfig.extraHelp} selectedBranch={selectedBranch} /> : null}</>}
     </section>
   );
 };
