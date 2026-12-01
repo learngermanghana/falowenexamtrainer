@@ -1011,7 +1011,7 @@ const AppShell = ({
           />
           <Route path="/campus/course/preview/:level" element={<NextLevelPreviewPage />} />
           <Route path="/campus/course/swahili/b2/day-1" element={
-            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B2") || ["B2","C1","C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
+            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B2")
               ? <SwahiliB2PilotWorkbook key={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
           <Route path="/campus/course/swahili/b1/day-26" element={
