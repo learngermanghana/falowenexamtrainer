@@ -44,11 +44,11 @@ test.each([
   expect(screen.queryByText("Step 1 · My points first")).toBeNull();
 });
 
-test("Day 2 speaking presents the existing Leitfrage and a list of examples", () => {
+test("Day 2 speaking presents one question and five points with starters and examples", () => {
   const aligned = alignC1LessonContent(lesson);
   render(<C1SpeakGrammarGuide lesson={aligned} branchesOverride={guide.speaking.branches} pointsOnly />);
   expect(screen.getByText(/Inwiefern entsteht kulturelle Identität/)).toBeTruthy();
-  expect(screen.getAllByRole("listitem")).toHaveLength(guide.speaking.branches.length);
-  guide.speaking.branches.forEach(({ example }) => expect(screen.getByText(example)).toBeTruthy());
-  expect(screen.getAllByText("Leitfrage:")).toHaveLength(1);
+  expect(screen.getAllByRole("listitem")).toHaveLength(10);
+  expect(screen.getByText("Sprache")).toBeTruthy();
+  expect(screen.queryByText("Leitfrage:")).toBeNull();
 });
