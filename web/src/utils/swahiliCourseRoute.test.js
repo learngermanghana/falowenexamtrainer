@@ -1,4 +1,4 @@
-import { getSwahiliCampusRoute } from "./swahiliCourseRoute";
+import { getSwahiliCampusRoute, isSwahiliCampusLesson } from "./swahiliCourseRoute";
 
 const swahiliStudent = {
   user: { uid: "student-swahili" },
@@ -60,4 +60,9 @@ describe("Kiswahili uses the existing Falowen Campus shell", () => {
       studentProfile: { program: " SWAHILI " },
     })).toBe("/campus/course");
   });
+});
+
+test("B1 accepts new chapter URLs and historical workbook links",()=>{
+  for(const day of [18,19,20,26,27,28]) expect(isSwahiliCampusLesson(`/campus/course/swahili/b1/day-${day}`)).toBe(true);
+  expect(isSwahiliCampusLesson("/campus/course/swahili/b1/day-21")).toBe(false);
 });
