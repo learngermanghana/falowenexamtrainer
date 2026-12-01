@@ -1,0 +1,1002 @@
+{
+  "status": "unpublished_draft",
+  "module": 4,
+  "title": "Teknolojia na changamoto za dunia",
+  "chapters": [
+    {
+      "title": "Faragha na mitandao ya kijamii",
+      "skill": "Kuzungumza",
+      "objectives": [
+        "Kutathmini faida na hatari za kushiriki taarifa binafsi.",
+        "Kutetea msimamo kwa kutumia ushahidi, pingamizi na masharti.",
+        "Kujadili suluhisho linalolinda faragha na ushiriki wa kidijitali."
+      ],
+      "vocab": [
+        {
+          "term": "faragha",
+          "english": "privacy",
+          "example": "Faragha ya watumiaji inapaswa kuheshimiwa hata wanapotumia huduma za bure."
+        },
+        {
+          "term": "data binafsi",
+          "english": "personal data",
+          "example": "Kabla ya kushiriki data binafsi, soma masharti ya huduma kwa makini."
+        },
+        {
+          "term": "idhini",
+          "english": "consent",
+          "example": "Idhini ya mtumiaji iwe ya hiari na itokane na maelezo yanayoeleweka."
+        },
+        {
+          "term": "uchakataji wa data",
+          "english": "data processing",
+          "example": "Uchakataji wa data unapaswa kuwa na madhumuni yaliyofafanuliwa."
+        },
+        {
+          "term": "usalama wa kidijitali",
+          "english": "digital security",
+          "example": "Usalama wa kidijitali unahitaji teknolojia imara pamoja na elimu ya watumiaji."
+        },
+        {
+          "term": "nenosiri",
+          "english": "password",
+          "example": "Badilisha nenosiri iwapo unashuku kuwa mtu mwingine amelijua."
+        },
+        {
+          "term": "utambulisho",
+          "english": "identity",
+          "example": "Kampuni inapaswa kueleza kwa nini inahitaji kuthibitisha utambulisho wa mteja."
+        },
+        {
+          "term": "ufichuzi",
+          "english": "disclosure",
+          "example": "Ufichuzi wa taarifa bila idhini unaweza kuharibu uaminifu wa jamii."
+        },
+        {
+          "term": "unyanyasaji mtandaoni",
+          "english": "online harassment",
+          "example": "Shule inaweza kuweka njia salama za kuripoti unyanyasaji mtandaoni."
+        },
+        {
+          "term": "akaunti",
+          "english": "account",
+          "example": "Funga akaunti usiyoitumia ikiwa huna sababu ya kuihifadhi."
+        },
+        {
+          "term": "mipangilio",
+          "english": "settings",
+          "example": "Kagua mipangilio ya faragha kabla ya kuchapisha picha."
+        },
+        {
+          "term": "uwazi",
+          "english": "transparency",
+          "example": "Uwazi kuhusu matumizi ya data unasaidia watu kufanya maamuzi."
+        },
+        {
+          "term": "uwajibikaji",
+          "english": "accountability",
+          "example": "Uwajibikaji unamaanisha pia kueleza hatua zilizochukuliwa baada ya tatizo."
+        },
+        {
+          "term": "ufuatiliaji",
+          "english": "tracking",
+          "example": "Ufuatiliaji wa tabia za watumiaji unaweza kuibua maswali kuhusu faragha."
+        },
+        {
+          "term": "matangazo yaliyolengwa",
+          "english": "targeted advertising",
+          "example": "Baadhi ya huduma hutumia historia ya utafutaji kuonyesha matangazo yaliyolengwa."
+        },
+        {
+          "term": "kanuni",
+          "english": "regulations",
+          "example": "Kanuni za ulinzi wa data zinapaswa kueleweka kwa watu wa kawaida."
+        },
+        {
+          "term": "mtumiaji",
+          "english": "user",
+          "example": "Mtumiaji awe na uwezo wa kukataa matumizi yasiyo ya lazima ya taarifa zake."
+        },
+        {
+          "term": "mtoa huduma",
+          "english": "service provider",
+          "example": "Mtoa huduma ana wajibu wa kueleza jinsi anavyolinda taarifa za wateja."
+        },
+        {
+          "term": "ushahidi",
+          "english": "evidence",
+          "example": "Tofautisha ushahidi wa uvujaji wa taarifa na tuhuma ambazo hazijathibitishwa."
+        },
+        {
+          "term": "ulinzi",
+          "english": "protection",
+          "example": "Ulinzi wa faragha haupaswi kutegemea uwezo wa mtu kutumia teknolojia pekee."
+        },
+        {
+          "term": "kibali",
+          "english": "permission",
+          "example": "Omba kibali kabla ya kuchapisha picha inayomhusu mtu mwingine."
+        },
+        {
+          "term": "kushiriki",
+          "english": "to share",
+          "example": "Tukiamua kushiriki taarifa, tuzingatie madhumuni na hadhira inayotarajiwa."
+        },
+        {
+          "term": "kufuta",
+          "english": "to delete",
+          "example": "Watumiaji wanapaswa kujua kama wanaweza kufuta taarifa zao."
+        },
+        {
+          "term": "kuthibitisha",
+          "english": "to verify",
+          "example": "Ni muhimu kuthibitisha chanzo cha ujumbe kabla ya kufungua kiungo."
+        },
+        {
+          "term": "hatari",
+          "english": "risk",
+          "example": "Hatari ya taarifa kuenea huongezeka pale zinaposhirikiwa hadharani."
+        }
+      ],
+      "grammar": {
+        "topic": "Masharti na hoja yenye mipaka",
+        "explanation": "Tumia -ki- kwa sharti linalowezekana: tukishiriki, taarifa zinaweza kuenea. Tumia -nge- kwa hali ya kuwazia: watumiaji wangenufaika kama masharti yangekuwa wazi. Tumia -ngali- kwa hali isiyotokea zamani: kama angekagua, asingalisambaza. Matokeo hutegemea muktadha; epuka kudai kwamba -ki- daima huonyesha wakati ujao.",
+        "examples": [
+          "Tukielewa masharti, tunaweza kuchagua taarifa za kushiriki.",
+          "Kama huduma zingeeleza matumizi ya data, watu wangefanya maamuzi bora.",
+          "Kama angelisoma ujumbe kwa makini, asingalibofya kiungo."
+        ],
+        "exercise": "Andika sentensi tatu: sharti linalowezekana, hali ya kuwazia na hali ya zamani ambayo haikutokea."
+      },
+      "speaking": {
+        "question": "Ni kwa njia gani watu, kampuni na jamii wanaweza kulinda faragha bila kupunguza ushiriki wa kidijitali?",
+        "ideas": [
+          "Watumiaji — mipangilio, nywila, idhini",
+          "Kampuni — uwazi, usalama, kufuta data",
+          "Elimu — shule, familia, kampeni",
+          "Sheria — uangalizi, haki, malalamiko",
+          "Usawa — ufikiaji, biashara, mawasiliano"
+        ],
+        "expressions": [
+          "Kwa upande mmoja …; kwa upande mwingine …",
+          "Hata hivyo, hatua hiyo ingefaa zaidi ikiwa …",
+          "Ningependekeza … kwa sababu …"
+        ],
+        "preparation_minutes": 5,
+        "presentation_minutes": 4,
+        "followups": [
+          "Pendekezo lako linawezaje kusaidia biashara ndogo yenye rasilimali chache?",
+          "Je, mtu binafsi anatosha kujilinda bila uwajibikaji wa kampuni?"
+        ],
+        "discussion": "Jadilini na mwenzako kanuni tatu za kikundi cha biashara mtandaoni; fikia makubaliano."
+      },
+      "day": 16,
+      "chapter": "4.1",
+      "publication": "unpublished",
+      "validation": "Requires qualified Kiswahili tutor review",
+      "text_type": "original_course_text",
+      "main_text": [
+        "Mitandao ya kijamii huwezesha vikundi vya biashara na familia kuwasiliana kwa haraka. Hata hivyo, taarifa inayochapishwa kwa kundi dogo inaweza kunakiliwa na kusambazwa bila muktadha wake. Tatizo si kuwepo kwa teknolojia pekee, bali pia kutokueleweka kwa nani anayeweza kuona, kuhifadhi au kutumia taarifa hizo.",
+        "Katika kikundi cha vijana wa biashara, washiriki walipendekeza kuwa picha za wateja ziwekwe mtandaoni ili kutangaza huduma. Wengine waliona kwamba picha zinaweza kusaidia biashara ndogo; wengine walikumbusha kuwa mtu ana haki ya kukataa picha yake isitumiwe. Kikundi kikaamua kuomba idhini, kueleza matumizi ya picha na kutoa njia ya kuondoa idhini baadaye.",
+        "Suluhisho kama hilo linahitaji zaidi ya tahadhari ya mtu binafsi. Watoa huduma wanapaswa kufanya mipangilio ieleweke, na taasisi za elimu zinaweza kufundisha tathmini ya taarifa. Hata hivyo, kupunguza ushiriki wa mtandaoni kabisa kunaweza kuwanyima watu fursa za kazi na mawasiliano."
+      ],
+      "reading_or_listening_questions": [
+        "Taja faida mbili za mitandao katika kifungu.",
+        "Kwa nini idhini ilionekana kuwa muhimu?",
+        "Mwandishi ana mtazamo gani kuhusu kuacha mitandao kabisa? Toa ushahidi.",
+        "Tofautisha jukumu la mtumiaji na la mtoa huduma."
+      ],
+      "supporting_writing": "Andika barua pepe rasmi ya maneno 100–120 kwa mratibu wa kikundi ukipendekeza utaratibu wa kuomba idhini kabla ya kuchapisha picha.",
+      "tutor_assessed_assignment": "Wasilisha hoja ya dakika nne kwa mkufunzi, jibu maswali ya papo hapo na shiriki katika majadiliano ya dakika tatu.",
+      "revision": [
+        "Fupisha hoja kuu kwa sentensi mbili.",
+        "Tumia msamiati tano kwa muktadha unaofaa.",
+        "Kagua mifano ya sarufi na rekebisha sentensi yako."
+      ],
+      "references": [
+        "Makala au mswada wa somo",
+        "Maelezo ya sarufi na msamiati wa sura",
+        "Maoni ya mkufunzi baada ya tathmini"
+      ],
+      "audio": null
+    },
+    {
+      "title": "Sayansi, nishati na uvumbuzi",
+      "skill": "Kusoma",
+      "objectives": [
+        "Kulinganisha madai na ushahidi katika vyanzo viwili.",
+        "Kubaini mapungufu ya ushahidi na maslahi ya wadau.",
+        "Kufafanua athari za suluhisho la nishati kwa kutumia nomino na kauli ya kutendwa."
+      ],
+      "vocab": [
+        {
+          "term": "nishati jadidifu",
+          "english": "renewable energy",
+          "example": "Nishati jadidifu inaweza kupunguza utegemezi wa baadhi ya vyanzo vya nishati vinavyochafua mazingira."
+        },
+        {
+          "term": "umeme",
+          "english": "electricity",
+          "example": "Upatikanaji wa umeme unaweza kuboresha huduma katika vituo vya afya."
+        },
+        {
+          "term": "jua",
+          "english": "sun",
+          "example": "Nishati ya jua inategemea hali ya hewa na uwezo wa kuhifadhi umeme."
+        },
+        {
+          "term": "upepo",
+          "english": "wind",
+          "example": "Kabla ya kufunga mitambo ya upepo, wataalamu wachunguze mazingira ya eneo."
+        },
+        {
+          "term": "betri",
+          "english": "battery",
+          "example": "Betri zinaweza kuhifadhi umeme kwa matumizi ya baadaye."
+        },
+        {
+          "term": "gridi",
+          "english": "grid",
+          "example": "Kuunganisha kijiji na gridi kunaweza kuhitaji miundombinu mipya."
+        },
+        {
+          "term": "uwekezaji",
+          "english": "investment",
+          "example": "Uwekezaji katika teknolojia upimwe kwa faida na gharama za muda mrefu."
+        },
+        {
+          "term": "matengenezo",
+          "english": "maintenance",
+          "example": "Matengenezo ya mara kwa mara yanaweza kupunguza hitilafu za vifaa."
+        },
+        {
+          "term": "gharama",
+          "english": "cost",
+          "example": "Gharama za uendeshaji zilinganishwe na mapato yanayotarajiwa."
+        },
+        {
+          "term": "gharama za awali",
+          "english": "upfront costs",
+          "example": "Gharama za awali zinaweza kuwa kikwazo kwa kaya zenye kipato kidogo."
+        },
+        {
+          "term": "upatikanaji",
+          "english": "access",
+          "example": "Upatikanaji wa huduma si sawa iwapo kaya haziwezi kumudu ada."
+        },
+        {
+          "term": "utafiti",
+          "english": "research",
+          "example": "Utafiti wa muda mrefu unahitajika kabla ya kutoa hitimisho pana."
+        },
+        {
+          "term": "uvumbuzi",
+          "english": "innovation",
+          "example": "Uvumbuzi unaweza kutatua tatizo moja na wakati huohuo kuleta changamoto nyingine."
+        },
+        {
+          "term": "majaribio",
+          "english": "trials",
+          "example": "Majaribio yalifanywa katika maeneo mawili ili kulinganisha matokeo."
+        },
+        {
+          "term": "ushahidi",
+          "english": "evidence",
+          "example": "Ushahidi uliowasilishwa haujatosha kuthibitisha kwamba mradi utafaa kila mahali."
+        },
+        {
+          "term": "tathmini",
+          "english": "evaluation",
+          "example": "Tathmini ya mradi ijumuishe maoni ya watumiaji na gharama za matengenezo."
+        },
+        {
+          "term": "uchambuzi",
+          "english": "analysis",
+          "example": "Uchambuzi wa takwimu ulionyesha tofauti kati ya uzalishaji na matumizi."
+        },
+        {
+          "term": "uzalishaji",
+          "english": "generation",
+          "example": "Uzalishaji wa umeme ulipungua wakati hali ya hewa ilipobadilika."
+        },
+        {
+          "term": "matumizi",
+          "english": "usage",
+          "example": "Matumizi ya nishati yanaweza kupangwa kulingana na mahitaji ya kila kaya."
+        },
+        {
+          "term": "kuegemea",
+          "english": "reliability",
+          "example": "Kuegemea chanzo kimoja cha nishati kunaweza kuongeza hatari ya kukatika kwa huduma."
+        },
+        {
+          "term": "kijiji",
+          "english": "village",
+          "example": "Kijiji kilichaguliwa kwa majaribio kwa sababu kilikuwa mbali na gridi."
+        },
+        {
+          "term": "ushirikiano",
+          "english": "cooperation",
+          "example": "Ushirikiano kati ya wahandisi na wakazi unaweza kusaidia kubuni huduma inayofaa."
+        },
+        {
+          "term": "mzalishaji",
+          "english": "producer",
+          "example": "Mzalishaji wa umeme anapaswa kutoa maelezo kuhusu uwezo wa mitambo."
+        },
+        {
+          "term": "mteja",
+          "english": "customer",
+          "example": "Mteja anaweza kulinganisha gharama za huduma kabla ya kuchagua mkataba."
+        },
+        {
+          "term": "takwimu",
+          "english": "statistics",
+          "example": "Takwimu za mwezi mmoja hazionyeshi lazima hali ya mwaka mzima."
+        }
+      ],
+      "grammar": {
+        "topic": "Uundaji wa nomino na kauli ya kutendwa",
+        "explanation": "Nomino nyingi za mchakato huundwa kwa ku- pamoja na mzizi wa kitenzi, kama kuchunguza → uchunguzi na kutathmini → tathmini; maumbo haya si yote yanayotabirika na yanapaswa kujifunzwa kama maneno ya msamiati. Kauli ya kutendwa huweka lengo la kitendo mbele: mafundi walifunga vifaa → vifaa vilifungwa na mafundi. Upatanisho na wakati hubaki muhimu.",
+        "examples": [
+          "Watafiti walichunguza gharama; uchunguzi ulionyesha tofauti.",
+          "Vifaa vilifungwa na mafundi wa eneo hilo.",
+          "Matokeo yatachambuliwa kabla ya uamuzi."
+        ],
+        "exercise": "Badilisha sentensi mbili kutoka kutenda kwenda kutendwa, kisha tumia uchunguzi au tathmini katika sentensi yako."
+      },
+      "speaking": {
+        "question": "Ni mambo gani yanapaswa kuzingatiwa kabla ya kupanua mradi wa nishati ya jua katika jamii?",
+        "ideas": [
+          "Ushahidi — muda, sampuli, ulinganisho",
+          "Gharama — vifaa, malipo, matengenezo",
+          "Upatikanaji — kaya, shule, biashara",
+          "Wadau — wakazi, mafundi, viongozi",
+          "Ufuatiliaji — ubora, mafunzo, tathmini"
+        ],
+        "expressions": [
+          "Chanzo cha kwanza kinadai kuwa …",
+          "Ushahidi huo una mipaka kwa sababu …",
+          "Pendekezo langu linategemea sharti kwamba …"
+        ],
+        "preparation_minutes": 5,
+        "presentation_minutes": 4,
+        "followups": [
+          "Tungepima vipi ufanisi bila kudai uhusiano wa sababu mapema?",
+          "Nani achangie gharama za matengenezo?"
+        ],
+        "discussion": "Jadilini bajeti ndogo: boresheni huduma iliyopo au panua kwa kaya zaidi."
+      },
+      "day": 17,
+      "chapter": "4.2",
+      "publication": "unpublished",
+      "validation": "Requires qualified Kiswahili tutor review",
+      "text_type": "original_course_text",
+      "main_text": [
+        "Chanzo A — Taarifa ya kikundi cha nishati: Katika jaribio la miezi sita, kaya 40 zilipata umeme wa jua kupitia mfumo mdogo wa pamoja. Kikundi kinaripoti kuwa muda wa kusoma jioni uliongezeka kwa familia zilizoshiriki. Hata hivyo, hakikukusanya taarifa kutoka kijiji kingine cha kulinganisha, na betri ilihitaji matengenezo mara moja.",
+        "Chanzo B — Maoni ya mfanyabiashara: Mfumo wa pamoja unaweza kupunguza matumizi ya jenereta, lakini gharama za kuanza na malipo ya kila mwezi zinapaswa kufafanuliwa kabla ya kupanua mradi. Mfanyabiashara anapendekeza mfuko wa matengenezo na mafunzo ya mafundi. Yeye huuza vifaa vya umeme, hivyo anaweza pia kufaidika na mradi.",
+        "Vyanzo vyote viwili vinaonyesha uwezekano wa manufaa, lakini havithibitishi kuwa matokeo yatakuwa sawa kwa kila jamii. Uamuzi wa kupanua unahitaji taarifa kuhusu gharama za muda mrefu, ubora wa huduma na uwezo wa kaya mbalimbali kulipa."
+      ],
+      "reading_or_listening_questions": [
+        "Vyanzo vinakubaliana kuhusu nini?",
+        "Taja ushahidi unaotolewa na chanzo A na upungufu wake.",
+        "Kwa nini maslahi ya mwandishi wa chanzo B yanapaswa kuzingatiwa?",
+        "Pendekeza taarifa mbili za ziada zinazohitajika kabla ya kupanua mradi.",
+        "Tofautisha dai moja na ushahidi mmoja kutoka kifungu."
+      ],
+      "supporting_writing": "Andika muhtasari wa maneno 100–120 unaolinganisha hoja kuu za vyanzo bila kuongeza madai yasiyothibitishwa.",
+      "tutor_assessed_assignment": "Soma vyanzo viwili na jibu maswali matano kwa kutumia ushahidi wa maandishi; mkufunzi atapima tafsiri, ulinganisho na ubora wa ushahidi.",
+      "revision": [
+        "Fupisha hoja kuu kwa sentensi mbili.",
+        "Tumia msamiati tano kwa muktadha unaofaa.",
+        "Kagua mifano ya sarufi na rekebisha sentensi yako."
+      ],
+      "references": [
+        "Makala au mswada wa somo",
+        "Maelezo ya sarufi na msamiati wa sura",
+        "Maoni ya mkufunzi baada ya tathmini"
+      ],
+      "audio": null
+    },
+    {
+      "title": "Utalii endelevu na uchumi wa jamii",
+      "skill": "Kusikiliza",
+      "objectives": [
+        "Kubaini mitazamo tofauti katika majadiliano kuhusu utalii.",
+        "Kulinganisha manufaa, gharama na athari za mazingira.",
+        "Kupendekeza makubaliano yanayojumuisha jamii."
+      ],
+      "vocab": [
+        {
+          "term": "utalii endelevu",
+          "english": "sustainable tourism",
+          "example": "Utalii endelevu unazingatia mazingira pamoja na maslahi ya wakazi."
+        },
+        {
+          "term": "mgeni",
+          "english": "visitor",
+          "example": "Mgeni anaweza kujifunza kuhusu eneo bila kuharibu urithi wake."
+        },
+        {
+          "term": "mwongoza watalii",
+          "english": "tour guide",
+          "example": "Mwongoza watalii anahitaji kueleza kanuni za uhifadhi kwa wageni."
+        },
+        {
+          "term": "urithi",
+          "english": "heritage",
+          "example": "Urithi wa eneo haupaswi kutumiwa kibiashara bila kuwashirikisha wakazi."
+        },
+        {
+          "term": "jamii",
+          "english": "community",
+          "example": "Jamii yenyewe inapaswa kuwa na nafasi katika kupanga shughuli za utalii."
+        },
+        {
+          "term": "kipato",
+          "english": "income",
+          "example": "Kipato cha familia kinaweza kubadilika kadiri idadi ya wageni inavyobadilika."
+        },
+        {
+          "term": "ajira",
+          "english": "employment",
+          "example": "Ajira za msimu hazitoi uhakika wa kipato mwaka mzima."
+        },
+        {
+          "term": "mapato",
+          "english": "revenue",
+          "example": "Mapato ya mradi yanaweza kutumiwa kuboresha huduma za umma."
+        },
+        {
+          "term": "gharama",
+          "english": "cost",
+          "example": "Gharama za kulinda mazingira zizingatiwe kabla ya kuongeza idadi ya wageni."
+        },
+        {
+          "term": "mazingira",
+          "english": "environment",
+          "example": "Mazingira safi ni muhimu kwa wakazi na kwa wageni."
+        },
+        {
+          "term": "uhifadhi",
+          "english": "conservation",
+          "example": "Uhifadhi wa maliasili unahitaji mipango na rasilimali."
+        },
+        {
+          "term": "ushiriki",
+          "english": "participation",
+          "example": "Ushiriki wa wakazi husaidia kutambua mahitaji ambayo wawekezaji wanaweza kuyapuuza."
+        },
+        {
+          "term": "maamuzi",
+          "english": "decisions",
+          "example": "Maamuzi kuhusu mradi yafanywe baada ya kusikiliza mitazamo tofauti."
+        },
+        {
+          "term": "mkataba",
+          "english": "agreement",
+          "example": "Mkataba ueleze wajibu wa kampuni na wa washirika wa ndani."
+        },
+        {
+          "term": "mgawanyo",
+          "english": "distribution",
+          "example": "Mgawanyo wa mapato unapaswa kufafanuliwa mapema."
+        },
+        {
+          "term": "faida",
+          "english": "benefit",
+          "example": "Faida ya kiuchumi isilinganishwe na idadi ya wageni pekee."
+        },
+        {
+          "term": "hasara",
+          "english": "disadvantage",
+          "example": "Hasara inayotokana na uchafuzi inaweza kuendelea hata baada ya msimu kuisha."
+        },
+        {
+          "term": "ushahidi",
+          "english": "evidence",
+          "example": "Ushahidi kuhusu ajira unahitajika ili kutathmini manufaa ya mradi."
+        },
+        {
+          "term": "uchafuzi",
+          "english": "pollution",
+          "example": "Uchafuzi wa maji unaweza kuathiri afya ya wakazi na shughuli za utalii."
+        },
+        {
+          "term": "rasilimali",
+          "english": "resource",
+          "example": "Rasilimali zinazotumiwa na wageni pia zinahitajika na jamii."
+        },
+        {
+          "term": "kibali",
+          "english": "permit",
+          "example": "Kibali cha kuendesha shughuli kizingatie kanuni za eneo."
+        },
+        {
+          "term": "mafunzo",
+          "english": "training",
+          "example": "Mafunzo ya waongoza watalii yanaweza kuongeza ubora wa huduma."
+        },
+        {
+          "term": "msimu",
+          "english": "season",
+          "example": "Wakati wa msimu wenye wageni wachache, biashara zinaweza kukosa mapato."
+        },
+        {
+          "term": "usafiri",
+          "english": "transport",
+          "example": "Usafiri wa pamoja unaweza kupunguza idadi ya magari yanayoingia katika eneo la hifadhi."
+        },
+        {
+          "term": "tathmini",
+          "english": "evaluation",
+          "example": "Tathmini ya mara kwa mara itaonyesha kama makubaliano yanatekelezwa."
+        }
+      ],
+      "grammar": {
+        "topic": "Sababu, matokeo na madhumuni",
+        "explanation": "Kwa sababu huanzisha sababu, kwa hiyo huunganisha matokeo, na ili huanzisha madhumuni; baada ya ili mara nyingi hutumika hali ya utegemezi yenye -e katika vitenzi vya kawaida. Sentensi inaweza kuwa na sababu na lengo tofauti: tulifundisha waongoza watalii kwa sababu kulikuwa na nafasi, ili mapato yabaki katika jamii.",
+        "examples": [
+          "Kwa sababu wageni wameongezeka, huduma zinahitaji mpango.",
+          "Mapato yanapaswa kufuatiliwa ili jamii ione matumizi yake.",
+          "Taka zimeongezeka; kwa hiyo, vikundi vinapanga ukusanyaji."
+        ],
+        "exercise": "Unganisha mawazo kwa kwa sababu, kwa hiyo na ili; onyesha tofauti kati ya sababu na lengo."
+      },
+      "speaking": {
+        "question": "Utalii unawezaje kunufaisha jamii huku ukilinda mazingira na shughuli za wenyeji?",
+        "ideas": [
+          "Ajira — mafunzo, mikataba, vijana",
+          "Mapato — uwazi, huduma, mgawanyo",
+          "Mazingira — taka, maji, uhifadhi",
+          "Wenyeji — wavuvi, biashara, njia za pwani",
+          "Makubaliano — masharti, ufuatiliaji, marekebisho"
+        ],
+        "expressions": [
+          "Manufaa yanawezekana endapo …",
+          "Kwa kuzingatia athari kwa …",
+          "Tunaweza kufikia makubaliano kwa …"
+        ],
+        "preparation_minutes": 5,
+        "presentation_minutes": 4,
+        "followups": [
+          "Nani aamue mgawanyo wa mapato?",
+          "Je, utalii uwekewe kikomo wakati wa msimu wenye wageni wengi?"
+        ],
+        "discussion": "Mwakilishi wa waongoza watalii na mwakilishi wa wavuvi wajadiliane masharti matatu ya makubaliano."
+      },
+      "day": 18,
+      "chapter": "4.3",
+      "publication": "unpublished",
+      "validation": "Requires qualified Kiswahili tutor review",
+      "text_type": "unrecorded_listening_script",
+      "main_text": [
+        "MSWADA WA KUREKODI — HAUNA SAUTI ILIYOTHIBITISHWA. Msimamizi: Leo tunazungumzia utalii wa pwani. Asha, ni fursa gani unaiona? Asha, mwongoza watalii: Wageni wanaweza kuleta ajira, lakini mikataba inapaswa kuruhusu vijana wa eneo hili kupata mafunzo na kazi.",
+        "Msimamizi: Na changamoto ni nini, Musa? Musa, mvuvi: Mapato ni muhimu, lakini kuongezeka kwa taka na kuzuiwa kwa njia za pwani kunaweza kuathiri wavuvi. Hatupingi wageni; tunataka usafi na njia za wazi.",
+        "Asha: Tunaweza kuweka mafunzo na mpango wa taka katika makubaliano. Musa: Ningeunga mkono hilo ikiwa taarifa za mapato zingepatikana na wavuvi wangeshiriki katika maamuzi. Msimamizi: Hivyo mnakubaliana kuhusu ajira na mazingira, lakini mnasisitiza masharti tofauti."
+      ],
+      "reading_or_listening_questions": [
+        "Asha anataja fursa gani?",
+        "Musa anahofia athari zipi mbili?",
+        "Kwa nini si sahihi kusema Musa anapinga wageni wote?",
+        "Taja masharti mawili ya Musa ya kuunga mkono mpango.",
+        "Waelezaji wanakubaliana kuhusu nini, na wanatofautiana katika msisitizo gani?"
+      ],
+      "supporting_writing": "Andika taarifa fupi ya maneno 100–120 inayowasilisha mapendekezo mawili na hoja ya kila upande.",
+      "tutor_assessed_assignment": "Baada ya sauti ya majadiliano kurekodiwa na kuthibitishwa, sikiliza na jibu maswali matano; usichukulie mswada huu kama rekodi iliyopo.",
+      "revision": [
+        "Fupisha hoja kuu kwa sentensi mbili.",
+        "Tumia msamiati tano kwa muktadha unaofaa.",
+        "Kagua mifano ya sarufi na rekebisha sentensi yako."
+      ],
+      "references": [
+        "Makala au mswada wa somo",
+        "Maelezo ya sarufi na msamiati wa sura",
+        "Maoni ya mkufunzi baada ya tathmini"
+      ],
+      "audio": {
+        "status": "recording_not_available",
+        "note": "Script is a production draft; record and validate before publishing listening activity."
+      }
+    },
+    {
+      "title": "Ushirikiano wa kimataifa na maendeleo",
+      "skill": "Kuandika",
+      "objectives": [
+        "Kuunganisha taarifa na mitazamo katika hoja yenye msimamo.",
+        "Kutofautisha ushirikiano na utegemezi.",
+        "Kuandika insha ya hoja yenye pingamizi na pendekezo linalowezekana."
+      ],
+      "vocab": [
+        {
+          "term": "ushirikiano",
+          "english": "cooperation",
+          "example": "Ushirikiano wa kimataifa unapaswa kuzingatia vipaumbele vya washirika wote."
+        },
+        {
+          "term": "maendeleo",
+          "english": "development",
+          "example": "Maendeleo hayapimwi kwa ongezeko la mapato pekee."
+        },
+        {
+          "term": "ushirika",
+          "english": "partnership",
+          "example": "Ushirika wa wakulima unaweza kusimamia ununuzi wa vifaa kwa pamoja."
+        },
+        {
+          "term": "ufadhili",
+          "english": "funding",
+          "example": "Ufadhili ukikoma ghafla, mradi unaweza kukosa rasilimali za kuendelea."
+        },
+        {
+          "term": "uwezo",
+          "english": "capacity",
+          "example": "Uwezo wa taasisi za ndani ujengwe kabla ya kuhamisha majukumu yote."
+        },
+        {
+          "term": "uwajibikaji",
+          "english": "accountability",
+          "example": "Uwajibikaji unahitaji maelezo ya matumizi ya fedha na matokeo ya mradi."
+        },
+        {
+          "term": "uwazi",
+          "english": "transparency",
+          "example": "Uwazi katika mikataba unaweza kusaidia kuimarisha uaminifu."
+        },
+        {
+          "term": "vipaumbele",
+          "english": "priorities",
+          "example": "Vipaumbele vya jamii huenda vikatofautiana na vile vya wafadhili."
+        },
+        {
+          "term": "utegemezi",
+          "english": "dependency",
+          "example": "Utegemezi wa ufadhili wa nje unaweza kuathiri mipango ya muda mrefu."
+        },
+        {
+          "term": "ujuzi",
+          "english": "skills",
+          "example": "Ujuzi unaopatikana kupitia mafunzo unaweza kubaki hata baada ya mradi kuisha."
+        },
+        {
+          "term": "utekelezaji",
+          "english": "implementation",
+          "example": "Utekelezaji wa mpango unahitaji ratiba na mgawanyo wazi wa majukumu."
+        },
+        {
+          "term": "tathmini",
+          "english": "evaluation",
+          "example": "Tathmini huru inaweza kutambua mafanikio pamoja na mapungufu."
+        },
+        {
+          "term": "matokeo",
+          "english": "outcomes",
+          "example": "Matokeo yaliyotarajiwa yalinganishwe na matokeo yaliyopatikana."
+        },
+        {
+          "term": "riba",
+          "english": "interest",
+          "example": "Riba ya mkopo inaweza kuongeza gharama za mradi."
+        },
+        {
+          "term": "deni",
+          "english": "debt",
+          "example": "Deni lisipodhibitiwa linaweza kupunguza fedha zinazopatikana kwa huduma nyingine."
+        },
+        {
+          "term": "mchango",
+          "english": "contribution",
+          "example": "Mchango wa wataalamu wa ndani utambuliwe katika ripoti ya mradi."
+        },
+        {
+          "term": "ushiriki",
+          "english": "participation",
+          "example": "Ushiriki wa jamii usiwe wa kusikiliza taarifa tu, bali pia wa kutoa maoni."
+        },
+        {
+          "term": "mafunzo",
+          "english": "training",
+          "example": "Mafunzo ya vitendo yanaweza kuwasaidia wafanyakazi kutunza vifaa vipya."
+        },
+        {
+          "term": "teknolojia",
+          "english": "technology",
+          "example": "Teknolojia inayofaa eneo moja huenda isifae eneo jingine."
+        },
+        {
+          "term": "mkataba",
+          "english": "agreement",
+          "example": "Mkataba unaoeleweka unaweza kusaidia kuzuia migogoro ya baadaye."
+        },
+        {
+          "term": "masharti",
+          "english": "conditions",
+          "example": "Masharti ya ufadhili yajulikane kabla ya washirika kukubali mradi."
+        },
+        {
+          "term": "ushahidi",
+          "english": "evidence",
+          "example": "Ushahidi wa matokeo unahitajika kabla ya kupendekeza upanuzi wa mradi."
+        },
+        {
+          "term": "wadau",
+          "english": "stakeholders",
+          "example": "Wadau wakipewa nafasi ya kujadili, wanaweza kubaini hatari mapema."
+        },
+        {
+          "term": "rasilimali",
+          "english": "resources",
+          "example": "Rasilimali chache zinapaswa kutumika kulingana na mahitaji yaliyothibitishwa."
+        },
+        {
+          "term": "uendelevu",
+          "english": "sustainability",
+          "example": "Uendelevu wa mradi unategemea uwezo wa kuendelea bila msaada wa muda mfupi."
+        }
+      ],
+      "grammar": {
+        "topic": "Kueleza uwezekano na kuunganisha hoja",
+        "explanation": "Tumia huenda na inawezekana kuonyesha uwezekano badala ya uhakika. Viunganishi kama hata hivyo, kwa hiyo na kwa upande mwingine huonyesha uhusiano wa hoja. Hakikisha kiwakilishi na ngeli vinarejelea nomino sahihi: miradi hii inaweza kusaidia, lakini utekelezaji wake unahitaji uangalizi.",
+        "examples": [
+          "Huenda mradi ukasaidia shule, lakini matokeo yatategemea utekelezaji.",
+          "Inawezekana kwamba mafunzo yatabaki baada ya ufadhili kuisha.",
+          "Mkataba umeelezwa wazi; hata hivyo, gharama zake zinahitaji kuchunguzwa."
+        ],
+        "exercise": "Andika dai moja lenye uwezekano, pingamizi moja na hitimisho lenye sharti; linganisha matumizi ya huenda na hakika."
+      },
+      "speaking": {
+        "question": "Ni masharti gani yanaweza kufanya ushirikiano wa kimataifa uwe na manufaa ya muda mrefu kwa jamii?",
+        "ideas": [
+          "Mahitaji — huduma, vipaumbele vya wenyeji",
+          "Ufadhili — gharama, masharti, uwazi",
+          "Ujuzi — mafunzo, ajira, uongozi",
+          "Utekelezaji — wadau, muda, vifaa",
+          "Tathmini — matokeo, ushahidi, marekebisho"
+        ],
+        "expressions": [
+          "Kwanza, ni muhimu kuzingatia …",
+          "Wengine wanaweza kupinga kwamba …",
+          "Hata hivyo, pendekezo linaweza kufanikiwa ikiwa …"
+        ],
+        "preparation_minutes": 5,
+        "presentation_minutes": 4,
+        "followups": [
+          "Utafanyaje ikiwa wafadhili na wakazi wana vipaumbele tofauti?",
+          "Ni nani anapaswa kuchapisha matokeo?"
+        ],
+        "discussion": "Jadilini mgawanyo wa fedha kati ya vifaa na mafunzo ya muda mrefu."
+      },
+      "day": 19,
+      "chapter": "4.4",
+      "publication": "unpublished",
+      "validation": "Requires qualified Kiswahili tutor review",
+      "text_type": "original_course_text",
+      "main_text": [
+        "Halmashauri mbili zinajadili ushirikiano na taasisi ya kimataifa ili kuboresha mafunzo ya afya. Pendekezo la kwanza linatoa vifaa na wataalamu kwa miaka miwili. Pendekezo la pili linaweka sehemu kubwa ya fedha katika mafunzo ya wakufunzi wa eneo hilo, ingawa utekelezaji wake unaweza kuwa wa polepole zaidi.",
+        "Baadhi ya wakazi wanapendelea matokeo yanayoonekana haraka; wengine wanataka kujua nani atahudumia vifaa baada ya ufadhili kuisha. Hakuna takwimu za kutosha kuthibitisha kwamba pendekezo moja litafanikiwa zaidi. Mkataba ulio wazi, ushiriki wa watumiaji na tathmini ya muda mrefu vinaweza kusaidia kupima faida na gharama."
+      ],
+      "reading_or_listening_questions": [
+        "Linganisha vipaumbele vya mapendekezo mawili.",
+        "Kwa nini baadhi ya wakazi wanauliza kuhusu muda baada ya ufadhili?",
+        "Ni taarifa gani inayokosekana ili kulinganisha matokeo?",
+        "Eleza tofauti kati ya ukweli katika kifungu na pendekezo la mwandishi."
+      ],
+      "supporting_writing": "Andika insha ya hoja ya maneno 220–250: Je, ushirikiano wa kimataifa unapaswa kutanguliza matokeo ya haraka au kujenga uwezo wa muda mrefu? Eleza msimamo, tumia mfano, jadili pingamizi, pendekeza hatua na hitimisha.",
+      "tutor_assessed_assignment": "Wasilisha insha kwa mkufunzi baada ya kukagua kazi, muundo, rejesta, sarufi na uakifishaji.",
+      "revision": [
+        "Fupisha hoja kuu kwa sentensi mbili.",
+        "Tumia msamiati tano kwa muktadha unaofaa.",
+        "Kagua mifano ya sarufi na rekebisha sentensi yako."
+      ],
+      "references": [
+        "Makala au mswada wa somo",
+        "Maelezo ya sarufi na msamiati wa sura",
+        "Maoni ya mkufunzi baada ya tathmini"
+      ],
+      "audio": null
+    },
+    {
+      "title": "Changamoto za baadaye na suluhisho",
+      "skill": "Kuzungumza",
+      "objectives": [
+        "Kuunganisha mitazamo kuhusu changamoto zinazohusiana.",
+        "Kutetea na kurekebisha pendekezo baada ya pingamizi.",
+        "Kujadili makubaliano yenye vipaumbele na tathmini."
+      ],
+      "vocab": [
+        {
+          "term": "changamoto",
+          "english": "challenge",
+          "example": "Changamoto za baadaye zinahitaji mipango inayoweza kubadilishwa kulingana na hali."
+        },
+        {
+          "term": "suluhisho",
+          "english": "solution",
+          "example": "Suluhisho linalofaa linapaswa kuzingatia tatizo pamoja na matokeo yasiyotarajiwa."
+        },
+        {
+          "term": "kipaumbele",
+          "english": "priority",
+          "example": "Kipaumbele kiwekwe kwa hatua inayowanufaisha watu walio katika hali ngumu zaidi."
+        },
+        {
+          "term": "ushahidi",
+          "english": "evidence",
+          "example": "Ushahidi utumike kutathmini pendekezo badala ya kutegemea umaarufu wake."
+        },
+        {
+          "term": "utabiri",
+          "english": "forecast",
+          "example": "Utabiri unaweza kusaidia katika mipango, lakini hauhakikishi matokeo."
+        },
+        {
+          "term": "kutokuwa na uhakika",
+          "english": "uncertainty",
+          "example": "Kutokuwa na uhakika kunapaswa kutajwa wazi katika maelezo ya mradi."
+        },
+        {
+          "term": "rasilimali",
+          "english": "resources",
+          "example": "Rasilimali chache zinaweza kulazimisha jamii kuchagua kati ya mahitaji muhimu."
+        },
+        {
+          "term": "ufadhili",
+          "english": "funding",
+          "example": "Ufadhili wa muda mfupi hautoshi ikiwa mradi unahitaji matengenezo ya kudumu."
+        },
+        {
+          "term": "ushirikiano",
+          "english": "cooperation",
+          "example": "Ushirikiano kati ya taasisi unaweza kuzuia urudiaji wa kazi."
+        },
+        {
+          "term": "uwajibikaji",
+          "english": "accountability",
+          "example": "Uwajibikaji unaimarishwa pale ambapo majukumu yanafafanuliwa mapema."
+        },
+        {
+          "term": "utekelezaji",
+          "english": "implementation",
+          "example": "Utekelezaji uanze kwa hatua inayoweza kufuatiliwa na kutathminiwa."
+        },
+        {
+          "term": "tathmini",
+          "english": "evaluation",
+          "example": "Tathmini ya mpango inaweza kuonyesha kwamba baadhi ya malengo yanahitaji kubadilishwa."
+        },
+        {
+          "term": "marekebisho",
+          "english": "adjustments",
+          "example": "Marekebisho yafanywe kutokana na ushahidi mpya na maoni ya washiriki."
+        },
+        {
+          "term": "maelewano",
+          "english": "consensus",
+          "example": "Maelewano yanawezekana iwapo kila upande uko tayari kusikiliza mwingine."
+        },
+        {
+          "term": "mgongano wa maslahi",
+          "english": "conflict of interest",
+          "example": "Mgongano wa maslahi unaweza kuathiri uamuzi wa mtu anayesimamia mradi."
+        },
+        {
+          "term": "gharama",
+          "english": "cost",
+          "example": "Gharama za suluhisho zilinganishwe na zile za kutokuchukua hatua."
+        },
+        {
+          "term": "faida",
+          "english": "benefit",
+          "example": "Faida za mpango zielezwe kwa kutumia mifano na ushahidi."
+        },
+        {
+          "term": "athari",
+          "english": "impact",
+          "example": "Athari za muda mrefu zizingatiwe kabla ya kuidhinisha pendekezo."
+        },
+        {
+          "term": "usawa",
+          "english": "equity",
+          "example": "Usawa wa fursa unaweza kuimarishwa kwa kuwashirikisha watu waliopuuzwa."
+        },
+        {
+          "term": "uendelevu",
+          "english": "sustainability",
+          "example": "Uendelevu unahitaji mpango unaozingatia uchumi, jamii na mazingira."
+        },
+        {
+          "term": "muda mfupi",
+          "english": "short term",
+          "example": "Katika muda mfupi, jamii inaweza kuanza kwa mradi mdogo wa majaribio."
+        },
+        {
+          "term": "muda mrefu",
+          "english": "long term",
+          "example": "Katika muda mrefu, mradi unaweza kupanuliwa ikiwa matokeo yanaunga mkono hatua hiyo."
+        },
+        {
+          "term": "mafunzo",
+          "english": "training",
+          "example": "Mafunzo ya mara kwa mara yanaweza kusaidia jamii kukabiliana na mabadiliko."
+        },
+        {
+          "term": "hatari",
+          "english": "risk",
+          "example": "Hatari iliyotambuliwa mapema inaweza kupunguzwa kwa kupanga hatua mbadala."
+        },
+        {
+          "term": "kiashiria",
+          "english": "indicator",
+          "example": "Kiashiria kizuri cha maendeleo kinapaswa kuwa wazi na kupimika."
+        }
+      ],
+      "grammar": {
+        "topic": "Mapitio ya masharti, rejeshi na viunganishi",
+        "explanation": "Tumia rejeshi kuunganisha nomino na taarifa inayohusu nomino hiyo: hatua zinazopendekezwa; watu wanaoathirika. Ngeli huamua kiambishi cha rejeshi. Tumia masharti na viunganishi kuonyesha uwezekano, pingamizi na matokeo bila kuwasilisha utabiri kama ukweli uliothibitishwa.",
+        "examples": [
+          "Hatua zinazopendekezwa zinapaswa kupimwa.",
+          "Ikiwa fedha zitatosha, programu inaweza kupanuliwa.",
+          "Ingawa mafunzo yanahitaji muda, yanaweza kuboresha huduma."
+        ],
+        "exercise": "Andika pendekezo lenye rejeshi moja, sharti moja na pingamizi moja; hakiki upatanisho wa ngeli."
+      },
+      "speaking": {
+        "question": "Baraza la vijana lichague mradi gani na lihakikisheje kuwa uamuzi wake ni wa haki na endelevu?",
+        "ideas": [
+          "Mahitaji — wakazi, huduma, vipaumbele",
+          "Chaguo — taka, bustani, mafunzo",
+          "Rasilimali — bajeti, watu, muda",
+          "Usawa — makundi, ufikiaji, ushiriki",
+          "Tathmini — viashiria, miezi mitatu, marekebisho"
+        ],
+        "expressions": [
+          "Kwa kuzingatia ushahidi uliopo …",
+          "Ninakubali hoja hiyo kwa kiasi, lakini …",
+          "Tunaweza kukubaliana kwamba … mradi …"
+        ],
+        "preparation_minutes": 10,
+        "presentation_minutes": 4,
+        "followups": [
+          "Ni kikundi kipi kinaweza kuachwa nyuma na pendekezo lako?",
+          "Ungebadilisha nini kama bajeti ingepungua?"
+        ],
+        "discussion": "Jadilini kwa dakika sita na mkubaliane mradi, vigezo viwili na kiashiria kimoja cha mafanikio."
+      },
+      "day": 20,
+      "chapter": "4.5",
+      "publication": "unpublished",
+      "validation": "Requires qualified Kiswahili tutor review",
+      "text_type": "original_course_text",
+      "main_text": [
+        "Baraza la vijana limepewa bajeti ndogo ya kuanzisha mradi mmoja. Wanachama wanajadili mafunzo ya kidijitali, huduma ya ukusanyaji taka na bustani ya jamii. Kila mradi unaweza kusaidia kundi tofauti, lakini kila mmoja pia unahitaji watu wa kuusimamia na namna ya kupima matokeo.",
+        "Badala ya kuahidi kwamba mradi mmoja utatatua matatizo yote, baraza linahitaji kuchagua kipaumbele, kueleza vigezo na kuonyesha namna maoni ya watu wasiopata faida ya moja kwa moja yatakavyosikilizwa. Baada ya miezi mitatu, matokeo ya awali yanaweza kuchunguzwa na mpango kurekebishwa."
+      ],
+      "reading_or_listening_questions": [
+        "Kwa nini baraza haliwezi kutekeleza kila pendekezo mara moja?",
+        "Taja vigezo viwili vya kuchagua mradi.",
+        "Kwa nini maoni ya watu wasiopata faida ya moja kwa moja ni muhimu?",
+        "Je, kifungu kinathibitisha kuwa mradi mmoja utatatua matatizo yote? Eleza."
+      ],
+      "supporting_writing": "Andika muhtasari wa makubaliano ya majadiliano kwa maneno 100–120, ukitaja pendekezo na sababu zake.",
+      "tutor_assessed_assignment": "Toa wasilisho la dakika nne na ushiriki katika majadiliano ya dakika sita na mkufunzi; mkufunzi aweke alama kwa utendaji halisi wa mdomo.",
+      "revision": [
+        "Fupisha hoja kuu kwa sentensi mbili.",
+        "Tumia msamiati tano kwa muktadha unaofaa.",
+        "Kagua mifano ya sarufi na rekebisha sentensi yako."
+      ],
+      "references": [
+        "Makala au mswada wa somo",
+        "Maelezo ya sarufi na msamiati wa sura",
+        "Maoni ya mkufunzi baada ya tathmini"
+      ],
+      "audio": null
+    }
+  ],
+  "limitations": [
+    "Vocabulary now includes contextual examples for all 125 entries; collocations and native-speaker validation remain outstanding.",
+    "Grammar practice lacks interactive question and answer content.",
+    "Chapter 18 audio is not recorded.",
+    "Tutor assessment rubrics, answer keys and integrations are not yet implemented.",
+    "All text requires qualified Kiswahili tutor review."
+  ]
+}
