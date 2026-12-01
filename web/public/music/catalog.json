@@ -575,6 +575,25 @@
       "objectKey": "music/c1/day-03/Die Quelle mit.mp3",
       "approved": true,
       "autoDiscovered": true
+    },
+    {
+      "id": "r2-c1-day-04-b64_R2VtZWluc2FtIGhlacOfdCBuaWNodCBpbW1lci5tcDM",
+      "title": "Gemeinsam heißt nicht immer einig",
+      "level": "C1",
+      "day": 4,
+      "assignmentKey": "C1-1.4",
+      "topic": "Beziehungen und Teamarbeit",
+      "type": "Learning song",
+      "genre": "Indie-Soul",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-c1-day-04-b64_R2VtZWluc2FtIGhlacOfdCBuaWNodCBpbW1lci5tcDM",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/c1/day-04/Gemeinsam heißt nicht immer.mp3",
+      "approved": true,
+      "autoDiscovered": true
     }
   ]
 }
