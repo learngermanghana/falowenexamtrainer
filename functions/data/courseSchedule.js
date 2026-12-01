@@ -798,8 +798,8 @@ const courseSchedules = {
       lesen_hören: [
         {
           chapter: "12.1",
-          video: "https://youtu.be/-vTEvx9a8Ts",
-          youtube_link: "https://youtu.be/-vTEvx9a8Ts",
+          video: "https://youtu.be/dCgWeHm0TL0",
+          youtube_link: "https://youtu.be/dCgWeHm0TL0",
           assignment: true,
           grammarbook_link: "https://www.falowen.app/campus/course/two-case-prepositions-wechselpraepositionen-day-18",
           workbook_link: "https://drive.google.com/file/d/1A0NkFl1AG68jHeqSytI3ygJ0k7H74AEX/view?usp=sharing",
