@@ -37,6 +37,8 @@ function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
       if(!identity) return res.status(401).json({error:"Sign in again."});
       const work=normalizeWorkbook(req.body);
       if(!work) return res.status(400).json({error:"Invalid workbook submission."});
+      // B2 is in tutor review; preview access must never create official work.
+      if(work.level === "B2") return res.status(403).json({error:"Kiswahili B2 is not open for submissions yet."});
       const db=admin.firestore();
       const result=await db.runTransaction(async tx=>{
         const access=await readSwahiliAccess(db,identity.uid,work.level,tx);
