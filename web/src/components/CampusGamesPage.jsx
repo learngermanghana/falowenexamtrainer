@@ -45,9 +45,9 @@ function CityGame({storageKey}){
   e.preventDefault();move(...dirs[e.key]);
  }
  return <section className="city-games" aria-label="Falowen Games">
-  <header className="city-games-heading"><div><span className="city-eyebrow">FALOWEN SPIELWELT · A1–A2</span><h1>Falowen City</h1><p>Deutsch erleben · Explore the city, follow directions and speak German in everyday situations.</p></div><div className="city-xp"><strong>{state.best*100} XP</strong><small>Best progress · on this device</small></div></header>
+  <header className="city-games-heading"><div><span className="city-eyebrow">FALOWEN SPIELWELT · A1–A2</span><h1>Falowen City</h1><p>Deutsch erleben · Explore the city, follow directions and speak German in everyday situations.</p></div><div className="city-xp"><strong>{state.best*100} XP</strong><small>City best · on this device</small></div></header>
   <section className="city-character-picker" aria-label="Choose your character"><strong>Wähle deine Spielfigur</strong><div>{CHARACTERS.map(c=><button type="button" key={c.id} className="city-character city-secondary" aria-pressed={character===c.id} onClick={()=>setCharacter(c.id)}><CityAvatar character={c.id}/><span>{c.name}</span></button>)}</div></section>
-  <div className="city-mode-picker" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button></div>
+  <div className="city-mode-picker" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-label="Supermarket adventure" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button></div>
   {mode==="shop"?<CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={()=>setMode("city")}/>:<>
   <div className="city-progress"><span style={{width:(state.mission/MISSIONS.length*100)+"%"}}/></div>
   <p className="city-caption">{state.mission} of {MISSIONS.length} missions completed · Optional practice, not graded.</p>
