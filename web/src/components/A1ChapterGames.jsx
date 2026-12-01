@@ -2,6 +2,7 @@ import React,{useEffect,useState} from "react";
 import CityAvatar from "./CityAvatar";
 import A1SpeakingStudio from "./A1SpeakingStudio";
 import A1VisualGame from "./A1VisualGame";
+import {A1_GAME_FAMILIES,gameFamily,matchesGameFamily} from "../data/a1GameFamilies";
 import {VISUAL_GAMES,restoreVisualProgress,visualProgress,advanceVisual,replayVisual} from "../data/a1VisualGames";
 import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress,advanceChapter,replayChapter,shuffledCards,isCorrect} from "../data/a1ChapterGames";
 
@@ -17,6 +18,10 @@ export default function A1ChapterGames({storageKey,character,onExplore}){
  function openChapter(id,playVisual=false){setActive(id);setVisualActive(playVisual);}
  function closeChapter(){setActive(null);setVisualActive(false);}
  const [group,setGroup]=useState("all");
+ const [browse,setBrowse]=useState(false);
+ const [family,setFamily]=useState("all");
+ function browseFamily(id){setFamily(id);setGroup("all");setBrowse(true);}
+ const visibleMissions=A1_GAME_MISSIONS.filter(m=>matchesGameFamily(m.id,family)&&(group==="all"||(group==="1"?m.day<=12:m.day>=13)));
  const [saveError,setSaveError]=useState(false);
  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(progress));}catch{setSaveError(true);}},[progress,storageKey]);
  const completed=A1_GAME_MISSIONS.filter(m=>chapterProgress(progress,m.id).best).length;
@@ -28,7 +33,7 @@ export default function A1ChapterGames({storageKey,character,onExplore}){
  function next(value){setProgress(prev=>advanceChapter(prev,mission.id,value));}
  function replay(){setProgress(prev=>replayChapter(prev,mission.id));}
  return <section className="a1-game-hub" aria-label="A1 chapter games">
-  <header className="city-shop-header"><div><span className="city-eyebrow">DEUTSCH A1 · KAPITELSPIELE</span><h2>Deine A1-Spielreise</h2><p>Explore every teaching chapter with visual scenes, dress characters, build sentences and practise German.</p></div><CityAvatar character={character} size={64}/></header>
+  <header className="city-shop-header"><div><span className="city-eyebrow">DEUTSCH A1 · KAPITELSPIELE</span><h2>Deine A1-Spielreise</h2><p>Six familiar game families. Choose a game or revise any A1 chapter.</p></div><CityAvatar character={character} size={64}/></header>
   <div className="a1-game-stats"><strong>{completed} / {A1_GAME_MISSIONS.length} chapter missions completed</strong><span>{completed*100} Chapter XP</span><span>{visualCompleted} / {Object.keys(VISUAL_GAMES).length} visual badges</span></div>
   <progress value={completed} max={A1_GAME_MISSIONS.length} aria-label="A1 chapter game progress"/>
   {saveError&&<p role="status">Local storage is unavailable. Progress may not survive reload.</p>}
@@ -36,6 +41,7 @@ export default function A1ChapterGames({storageKey,character,onExplore}){
    <button type="button" className="city-secondary" onClick={closeChapter}>← All A1 chapters</button>
    <div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>
    {visualActive&&visualGame?<A1VisualGame key={mission.id} id={mission.id} progress={visualState} character={character} onAnswer={value=>setVisual(old=>advanceVisual(old,mission.id,value))} onReplay={()=>setVisual(old=>replayVisual(old,mission.id))} onBack={()=>setVisualActive(false)}/>:<>
+    {mission.related&&<div className="a1-visual-feature"><div><strong>Related adventure</strong><p>Practise this topic in an interactive environment.</p></div><button type="button" onClick={()=>onExplore(mission.related)}>Play {relatedLabels[mission.related]}</button></div>}
     {visualGame&&<div className="a1-visual-feature"><div><strong>{visualGame.icon} {visualGame.name}</strong><p>{visualState.best?"Visual badge earned · play again":visualState.next?"Resume visual game · "+visualState.next+"/3 rounds":"3 interactive visual rounds"}</p></div><button type="button" onClick={()=>setVisualActive(true)}>Play visual game</button></div>}
    {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p><p>Speaking activities are self-practice, not assessed recordings.</p>{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={closeChapter}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:<>
     <p className="city-caption">Challenge {p.next+1} / {mission.steps.length} · {p.best?"Previously completed":"In progress"}</p>
@@ -44,11 +50,14 @@ export default function A1ChapterGames({storageKey,character,onExplore}){
    </>}
   </div>:<>
    {recommended&&<section className="city-list"><span className="city-eyebrow">NEXT GAME TO TRY · GAME PROGRESS ONLY</span><h3>{recommended.icon} {recommended.name}</h3><p>{groupLabel(recommended)} · {recommended.title}</p><button type="button" onClick={()=>openChapter(recommended.id)}>Play recommended chapter</button></section>}
+   <section className="a1-family-hub" aria-label="Choose a game family"><h3>Choose a game</h3><div className="a1-family-hub-grid">{A1_GAME_FAMILIES.map(f=>{const done=f.ids.filter(id=>chapterProgress(progress,id).best).length;return <article key={f.id} className="a1-family-card"><span className="a1-family-icon" aria-hidden="true">{f.icon}</span><h4>{f.name}</h4><p>{f.description}</p><small>{done}/{f.ids.length} linked chapters completed{f.visual&&visualProgress(visual,f.visual).best?" · Visual badge earned":""}</small><div className="a1-family-actions">{f.visual?<button type="button" aria-label={"Play "+f.name} onClick={()=>openChapter(f.visual,true)}>Play game</button>:f.launch?<button type="button" onClick={()=>onExplore(f.launch)}>Play {f.id==="city"?"city":"supermarket"}</button>:null}<button type="button" className="city-secondary" aria-label={"Browse "+f.name+" chapters"} onClick={()=>browseFamily(f.id)}>Chapters</button>{f.id==="market"&&<button type="button" className="city-secondary" onClick={()=>onExplore("restaurant")}>Restaurant</button>}{f.id==="city"&&<button type="button" className="city-secondary" onClick={()=>onExplore("station")}>Train station</button>}</div></article>})}</div></section>
+   <button type="button" className="city-secondary" aria-expanded={browse} onClick={()=>{if(browse){setBrowse(false);}else{browseFamily("all");}}}>{browse?"Hide chapter browser":"Browse all chapters"}</button>
+   {browse&&<section className="a1-chapter-browser" aria-label="Chapter browser"><div className="a1-browser-header"><h3>{family==="all"?"All A1 chapters":gameFamily(family)?.name+" chapters"}</h3>{family!=="all"&&<button type="button" className="city-secondary" onClick={()=>browseFamily("all")}>Show all chapters</button>}</div>
    <div className="city-mode-picker" role="group" aria-label="Filter A1 chapters">{[["all","All chapters"],["1","A1.1 · Days 1–12"],["2","A1.2 · Days 13–22"]].map(([id,label])=><button type="button" key={id} className="city-secondary" aria-pressed={group===id} onClick={()=>setGroup(id)}>{label}</button>)}</div>
-   <div className="a1-mission-grid">{A1_GAME_MISSIONS.filter(m=>group==="all"||(group==="1"?m.day<=12:m.day>=13)).map(m=>{
+   <div className="a1-mission-grid">{visibleMissions.map(m=>{
     const saved=chapterProgress(progress,m.id);
-    return <div key={m.id} className="a1-mission-entry"><button type="button" className="city-secondary a1-mission-card" aria-label={groupLabel(m)+": "+m.name} onClick={()=>openChapter(m.id)}><span aria-hidden="true" className="a1-mission-icon">{m.icon}</span><span><small>{groupLabel(m)}</small><strong>{m.name}</strong><small>{m.title}</small><small className={saved.best?"a1-earned":""}>{saved.best?"Completed · 100 XP":saved.next?"Resume · "+saved.next+"/"+m.steps.length:"Play · "+m.steps.length+" challenges"}</small></span></button>{VISUAL_GAMES[m.id]&&<button type="button" className="a1-visual-launch" aria-label={"Play "+VISUAL_GAMES[m.id].name} onClick={()=>openChapter(m.id,true)}>{VISUAL_GAMES[m.id].icon} {VISUAL_GAMES[m.id].name} · {visualProgress(visual,m.id).best?"Badge earned":visualProgress(visual,m.id).next?"Resume":"Play"}</button>}</div>;
-   })}</div>
+    return <div key={m.id} className="a1-mission-entry"><button type="button" className="city-secondary a1-mission-card" aria-label={groupLabel(m)+": "+m.name} onClick={()=>openChapter(m.id)}><span aria-hidden="true" className="a1-mission-icon">{m.icon}</span><span><small>{groupLabel(m)}</small><strong>{m.name}</strong><small>{m.title}</small><small className={saved.best?"a1-earned":""}>{saved.best?"Completed · 100 XP":saved.next?"Resume · "+saved.next+"/"+m.steps.length:"Play · "+m.steps.length+" challenges"}</small></span></button>{VISUAL_GAMES[m.id]&&<button type="button" className="a1-visual-launch" aria-label={"Play "+VISUAL_GAMES[m.id].name+" · Day "+m.day} onClick={()=>openChapter(m.id,true)}>{VISUAL_GAMES[m.id].icon} {VISUAL_GAMES[m.id].name} · {visualProgress(visual,m.id).best?"Badge earned":visualProgress(visual,m.id).next?"Resume":"Play"}</button>}</div>;
+   })}</div>{!visibleMissions.length&&<p className="city-caption">No chapters in this part. Choose All chapters or another game family.</p>}</section>}
   </>}
   <footer><small>Optional revision · Progress stays on this device · Visual badges are separate from Chapter XP, city XP, official grades and workbook completion.</small></footer>
  </section>;
