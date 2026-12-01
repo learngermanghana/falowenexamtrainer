@@ -70,7 +70,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
           <div className="course-book-hero-copy">
             <p style={book.heroEyebrow}>Kiswahili {level} · Tutor guided</p>
             <h2 style={book.heroTitle}>Kitabu cha Kozi ya Kiswahili</h2>
-            <p style={book.heroText}>{allSubmitted ? "All published tutor assignments submitted." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : "Workbooks for this level are in preparation."}</p>
+            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : "Workbooks for this level are in preparation."}</p>
           </div>
           <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={book.heroActions}>
             {levelSelector}

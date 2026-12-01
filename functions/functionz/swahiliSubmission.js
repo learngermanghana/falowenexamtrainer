@@ -4,8 +4,8 @@ const {readSwahiliAccess} = require("./swahiliAccess");
 function normalizeWorkbook(input = {}) {
   const level = String(input.level || "").toUpperCase() === "BEGINNER" ? "A1" : String(input.level || "").toUpperCase();
   const day = Number(input.day);
-  if (!(level === "A1" && Number.isInteger(day) && day >= 1 && day <= 20) && !(level === "B1" && [26, 27, 28].includes(day))) return null;
-  const id = level === "B1" ? "b1-day-" + day : "day-" + day;
+  if (!(level === "A1" && Number.isInteger(day) && day >= 1 && day <= 20) && !(level === "B1" && [26, 27, 28].includes(day)) && !(level === "B2" && day === 1)) return null;
+  const id = level === "B2" ? "b2-day-" + day : level === "B1" ? "b1-day-" + day : "day-" + day;
   const answers = value => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return null;
     const entries = Object.entries(value);
@@ -17,6 +17,7 @@ function normalizeWorkbook(input = {}) {
       typeof input.title !== "string" || input.title.length > 250) return null;
   if (level === "B1" && day === 26 && (!writing.essay?.trim() || ["read-purpose","read-delays","read-documents","read-label","read-message"].some(key => !readingAnswers[key]?.trim()) || ["listen-delay","listen-repair","listen-alternative","listen-advice","listen-next"].some(key => !listeningAnswers[key]?.trim()))) return null;
   if (level === "B1" && day === 27 && (!writing.essay?.trim() || ["read-importance","read-challenges","read-waste","read-energy","read-connector"].some(key => !readingAnswers[key]?.trim()) || ["listen-plastic","listen-baskets","listen-ready","listen-bottles","listen-change"].some(key => !listeningAnswers[key]?.trim()))) return null;
+  if (level === "B2" && (String(writing.essay || "").trim().split(/\s+/).filter(Boolean).length < 80 || ["main","detail","stance","inference","evidence"].some(key=>!readingAnswers[key]?.trim()))) return null;
   const revisedTopic = level === "A1" && [12,13].includes(day) && input.contentVersion === 3;
   if (level === "A1" && [12,13].includes(day) && !revisedTopic) return null;
   if (revisedTopic) {
@@ -24,7 +25,7 @@ function normalizeWorkbook(input = {}) {
     if (!writing.response?.trim() || [1,2,3,4,5].some(n=>!readingAnswers[prefix+"-read-"+n]?.trim() || !listeningAnswers[prefix+"-listen-"+n]?.trim())) return null;
   }
   return {id, level, day, data:{program:"swahili", level: level === "A1" && day === 1 ? "beginner" : level, day,
-    lessonId:"swahili-"+id, title:input.title, status:"submitted", writing, readingAnswers, listeningAnswers,
+    lessonId:"swahili-"+id, title:level === "B2" ? "Mazingira na usimamizi wa taka" : input.title, status:"submitted", writing, readingAnswers, listeningAnswers,
     listeningTeacherLed:false, ...(revisedTopic ? {contentVersion:3} : {}), ...(level === "A1" && day === 4 && input.readingVersion === 2 ? {readingVersion:2}: {})}};
 }
 
