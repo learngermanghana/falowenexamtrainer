@@ -4577,6 +4577,21 @@
       "recordingSha256": "5d2cd668752a12ced479f411e75944678f76622bb2ca908e8a199278265dd4ac",
       "timingStatus": "estimated",
       "timingMethod": "Kiswahili Whisper word boundaries matched to the supplied lyric lines"
+    },
+    {
+      "trackId": "r2-a1-day-18-b64_V28gaXN0IG1laW4gU2NobMO8c3NlbF8ubXAz",
+      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
+      "assignmentKey": "A1-12.1",
+      "title": "Wo ist mein Schlüssel?",
+      "lyrics": "[Intro]\nHmm, yeah …\nOh, oh …\n\n[Verse 1]\nEs ist sieben Uhr am Morgen,\nmein Kaffee steht schon auf dem Tisch.\nHeute muss ich früh zur Arbeit,\ndoch mein Schlüssel fehlt.\n\n[Chorus]\nWo ist mein Schlüssel?\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Oh, oh …)\nNeben der Tür?\nWo ist mein Schlüssel?\nEr war doch hier!\n\n[Verse 2]\nMeine Jacke hängt an der Tür,\nmeine Tasche steht am Schrank.\nAuf dem Sofa liegt mein Handy,\nunter dem Tisch liegt ein Buch.\n\nDer Bus kommt in zehn Minuten,\nund ich bin noch nicht bereit.\nDann greife ich in meine Jacke,\nda ist er die ganze Zeit!\n\n[Chorus]\nWo ist mein Schlüssel? (Oh, yeah …)\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Hmm, hmm …)\nNeben der Tür?\nJetzt hab ich meinen Schlüssel,\njetzt ist er hier!\n\n[Outro]\nDie Tasche in der Hand,\nden Schlüssel in der Tasche.\nJetzt kann ich endlich gehen,\nhoffentlich kommt der Bus noch nicht.\n\nOh, oh …\nJetzt kann ich gehen.",
+      "cues": [],
+      "strictRecordingLyrics": true,
+      "recordingSha256": "042333f3d0481066d7109011e7af7a10e9cf0282180871f506fa2c0d64aa1171",
+      "duration": 137.64,
+      "genre": "Deep Soul Trap",
+      "source": "Teacher selected the new recording and preceding lyric draft on 2026-12-01; exact sung wording pending listening review.",
+      "timingStatus": "missing",
+      "timingMethod": "No old or fabricated cues; new recording requires review."
     }
   ]
 }

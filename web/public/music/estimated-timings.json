@@ -14,7 +14,7 @@
         {
           "text": "Am Morgen gehe ich aus dem Haus,",
           "start": 14.06,
-          "end": 18.0
+          "end": 18
         },
         {
           "text": "ich sehe mir vor der Tür",
@@ -261,7 +261,7 @@
         {
           "text": "Haus,",
           "start": 17.22,
-          "end": 18.0
+          "end": 18
         },
         {
           "text": "ich",
@@ -336,11 +336,11 @@
         {
           "text": "wie",
           "start": 26.34,
-          "end": 27.0
+          "end": 27
         },
         {
           "text": "geht",
-          "start": 27.0,
+          "start": 27,
           "end": 27.32
         },
         {
@@ -351,11 +351,11 @@
         {
           "text": "dir",
           "start": 27.62,
-          "end": 28.0
+          "end": 28
         },
         {
           "text": "Ich",
-          "start": 28.0,
+          "start": 28,
           "end": 29.12
         },
         {
@@ -416,11 +416,11 @@
         {
           "text": "Sie",
           "start": 35.82,
-          "end": 36.0
+          "end": 36
         },
         {
           "text": "sagt",
-          "start": 36.0,
+          "start": 36,
           "end": 36.26
         },
         {
@@ -1161,11 +1161,11 @@
         {
           "text": "Gute",
           "start": 137.8,
-          "end": 139.0
+          "end": 139
         },
         {
           "text": "Nacht.",
-          "start": 139.0,
+          "start": 139,
           "end": 139.6
         },
         {
@@ -1339,11 +1339,11 @@
         {
           "text": "dass ist mein Name, ja W I N",
           "start": 107.4,
-          "end": 111.0
+          "end": 111
         },
         {
           "text": "R So schreibt man mein Name Wie heist",
-          "start": 111.0,
+          "start": 111,
           "end": 115.18
         },
         {
@@ -1431,11 +1431,11 @@
         {
           "text": "Deutschkurs",
           "start": 28.16,
-          "end": 29.0
+          "end": 29
         },
         {
           "text": "machen.",
-          "start": 29.0,
+          "start": 29,
           "end": 29.78
         },
         {
@@ -1786,11 +1786,11 @@
         {
           "text": "Ich",
           "start": 65.4,
-          "end": 66.0
+          "end": 66
         },
         {
           "text": "heiße",
-          "start": 66.0,
+          "start": 66,
           "end": 66.42
         },
         {
@@ -2156,11 +2156,11 @@
         {
           "text": "N",
           "start": 110.62,
-          "end": 111.0
+          "end": 111
         },
         {
           "text": "R",
-          "start": 111.0,
+          "start": 111,
           "end": 111.36
         },
         {
@@ -2256,11 +2256,11 @@
         {
           "text": "O,",
           "start": 119.7,
-          "end": 120.0
+          "end": 120
         },
         {
           "text": "o,",
-          "start": 120.0,
+          "start": 120,
           "end": 121.16
         },
         {
@@ -2296,11 +2296,11 @@
         {
           "text": "Ich",
           "start": 143.2,
-          "end": 144.0
+          "end": 144
         },
         {
           "text": "heiße",
-          "start": 144.0,
+          "start": 144,
           "end": 144.52
         },
         {
@@ -2365,7 +2365,7 @@
     {
       "objectKey": "music/a1/day-03/Wer bist du_ Sag es mir!.mp3",
       "recordingSha256": "b76ead1ee8fd9ec0d1530f935c796e22daa27b7878560288b81e38d486366a4d",
-      "duration": 150.0,
+      "duration": 150,
       "trackId": "r2-a1-day-03-b64_V2VyIGJpc3QgZHVfIFNhZyBlcyBtaXIhLm1wMw",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
@@ -2393,7 +2393,7 @@
         },
         {
           "text": "ich heiße Ben.",
-          "start": 23.0,
+          "start": 23,
           "end": 23.74
         },
         {
@@ -2413,7 +2413,7 @@
         },
         {
           "text": "jetzt lernen wir zusammen Deutsch.",
-          "start": 35.0,
+          "start": 35,
           "end": 37.22
         },
         {
@@ -2665,7 +2665,7 @@
         },
         {
           "text": "ich",
-          "start": 23.0,
+          "start": 23,
           "end": 23.18
         },
         {
@@ -2696,11 +2696,11 @@
         {
           "text": "frage",
           "start": 27.38,
-          "end": 28.0
+          "end": 28
         },
         {
           "text": "ich?",
-          "start": 28.0,
+          "start": 28,
           "end": 28.42
         },
         {
@@ -2770,7 +2770,7 @@
         },
         {
           "text": "jetzt",
-          "start": 35.0,
+          "start": 35,
           "end": 35.14
         },
         {
@@ -2941,11 +2941,11 @@
         {
           "text": "antwortest",
           "start": 52.74,
-          "end": 54.0
+          "end": 54
         },
         {
           "text": "mir",
-          "start": 54.0,
+          "start": 54,
           "end": 54.42
         },
         {
@@ -3221,11 +3221,11 @@
         {
           "text": "bis",
           "start": 80.68,
-          "end": 81.0
+          "end": 81
         },
         {
           "text": "morgen",
-          "start": 81.0,
+          "start": 81,
           "end": 81.54
         },
         {
@@ -3256,11 +3256,11 @@
         {
           "text": "dann",
           "start": 84.3,
-          "end": 85.0
+          "end": 85
         },
         {
           "text": "Wer",
-          "start": 85.0,
+          "start": 85,
           "end": 85.78
         },
         {
@@ -3759,7 +3759,7 @@
         {
           "text": "wie ist deine Hausnummer hier?",
           "start": 121.08,
-          "end": 125.0
+          "end": 125
         },
         {
           "text": "Mein Name ist Ben,",
@@ -3856,11 +3856,11 @@
         {
           "text": "24",
           "start": 24.18,
-          "end": 25.0
+          "end": 25
         },
         {
           "text": "Jahre",
-          "start": 25.0,
+          "start": 25,
           "end": 25.6
         },
         {
@@ -3906,7 +3906,7 @@
         {
           "text": "Blumenstraße,",
           "start": 33.76,
-          "end": 35.0
+          "end": 35
         },
         {
           "text": "meine",
@@ -4021,11 +4021,11 @@
         {
           "text": "gern",
           "start": 46.56,
-          "end": 47.0
+          "end": 47
         },
         {
           "text": "1,",
-          "start": 47.0,
+          "start": 47,
           "end": 47.48
         },
         {
@@ -4451,11 +4451,11 @@
         {
           "text": "Jetzt",
           "start": 96.78,
-          "end": 97.0
+          "end": 97
         },
         {
           "text": "kannst",
-          "start": 97.0,
+          "start": 97,
           "end": 97.2
         },
         {
@@ -4686,7 +4686,7 @@
         {
           "text": "hier?",
           "start": 123.92,
-          "end": 125.0
+          "end": 125
         },
         {
           "text": "Mein",
@@ -5361,11 +5361,11 @@
         {
           "text": "reden",
           "start": 84.6,
-          "end": 85.0
+          "end": 85
         },
         {
           "text": "viel",
-          "start": 85.0,
+          "start": 85,
           "end": 85.9
         },
         {
@@ -5608,7 +5608,7 @@
       "cues": [
         {
           "text": "Am Sonntag scheint die Sonne, der Morgen fängt",
-          "start": 0.0,
+          "start": 0,
           "end": 4.68
         },
         {
@@ -5634,11 +5634,11 @@
         {
           "text": "die Musik klingt durch das Haus Wir haben",
           "start": 17.68,
-          "end": 22.0
+          "end": 22
         },
         {
           "text": "heute alle frei und niemand muss früh raus",
-          "start": 22.0,
+          "start": 22,
           "end": 26.82
         },
         {
@@ -5800,7 +5800,7 @@
       "wordTimestamps": [
         {
           "text": "Am",
-          "start": 0.0,
+          "start": 0,
           "end": 0.94
         },
         {
@@ -5826,11 +5826,11 @@
         {
           "text": "der",
           "start": 3.42,
-          "end": 4.0
+          "end": 4
         },
         {
           "text": "Morgen",
-          "start": 4.0,
+          "start": 4,
           "end": 4.36
         },
         {
@@ -5966,11 +5966,11 @@
         {
           "text": "haben",
           "start": 21.6,
-          "end": 22.0
+          "end": 22
         },
         {
           "text": "heute",
-          "start": 22.0,
+          "start": 22,
           "end": 22.44
         },
         {
@@ -6016,11 +6016,11 @@
         {
           "text": "bisschen",
           "start": 28.7,
-          "end": 29.0
+          "end": 29
         },
         {
           "text": "Zeit,",
-          "start": 29.0,
+          "start": 29,
           "end": 29.36
         },
         {
@@ -6100,7 +6100,7 @@
         },
         {
           "text": "wir",
-          "start": 38.0,
+          "start": 38,
           "end": 38.88
         },
         {
@@ -6335,7 +6335,7 @@
         },
         {
           "text": "nur",
-          "start": 66.0,
+          "start": 66,
           "end": 66.9
         },
         {
@@ -6948,7 +6948,7 @@
       "cues": [
         {
           "text": "Heute gehe ich auf den Markt, ich sehe",
-          "start": 0.0,
+          "start": 0,
           "end": 3.22
         },
         {
@@ -7135,7 +7135,7 @@
       "wordTimestamps": [
         {
           "text": "Heute",
-          "start": 0.0,
+          "start": 0,
           "end": 0.8
         },
         {
@@ -7596,11 +7596,11 @@
         {
           "text": "das",
           "start": 45.6,
-          "end": 46.0
+          "end": 46
         },
         {
           "text": "ist",
-          "start": 46.0,
+          "start": 46,
           "end": 46.34
         },
         {
@@ -7851,11 +7851,11 @@
         {
           "text": "Wie",
           "start": 82.72,
-          "end": 83.0
+          "end": 83
         },
         {
           "text": "viel",
-          "start": 83.0,
+          "start": 83,
           "end": 83.18
         },
         {
@@ -8036,11 +8036,11 @@
         {
           "text": "okay",
           "start": 104.34,
-          "end": 105.0
+          "end": 105
         },
         {
           "text": "Ich",
-          "start": 105.0,
+          "start": 105,
           "end": 105.72
         },
         {
@@ -8136,11 +8136,11 @@
         {
           "text": "auf",
           "start": 116.8,
-          "end": 117.0
+          "end": 117
         },
         {
           "text": "Wiedersehen",
-          "start": 117.0,
+          "start": 117,
           "end": 118.2
         },
         {
@@ -8283,7 +8283,7 @@
         },
         {
           "text": "ich wohne jetzt in Berlin In Ghana spricht",
-          "start": 23.0,
+          "start": 23,
           "end": 26.28
         },
         {
@@ -8465,7 +8465,7 @@
         },
         {
           "text": "ich",
-          "start": 23.0,
+          "start": 23,
           "end": 23.12
         },
         {
@@ -8566,11 +8566,11 @@
         {
           "text": "in",
           "start": 32.14,
-          "end": 33.0
+          "end": 33
         },
         {
           "text": "Frankreich",
-          "start": 33.0,
+          "start": 33,
           "end": 33.56
         },
         {
@@ -8721,7 +8721,7 @@
         {
           "text": "gern,",
           "start": 45.56,
-          "end": 46.0
+          "end": 46
         },
         {
           "text": "ich",
@@ -8886,11 +8886,11 @@
         {
           "text": "mehr",
           "start": 59.6,
-          "end": 60.0
+          "end": 60
         },
         {
           "text": "Viele",
-          "start": 60.0,
+          "start": 60,
           "end": 61.02
         },
         {
@@ -8920,7 +8920,7 @@
         },
         {
           "text": "groß",
-          "start": 64.0,
+          "start": 64,
           "end": 64.42
         },
         {
@@ -9156,11 +9156,11 @@
         {
           "text": "aus",
           "start": 97.72,
-          "end": 98.0
+          "end": 98
         },
         {
           "text": "Spanien,",
-          "start": 98.0,
+          "start": 98,
           "end": 98.64
         },
         {
@@ -9196,11 +9196,11 @@
         {
           "text": "kommst",
           "start": 101.62,
-          "end": 102.0
+          "end": 102
         },
         {
           "text": "du,",
-          "start": 102.0,
+          "start": 102,
           "end": 102.2
         },
         {
@@ -9256,11 +9256,11 @@
         {
           "text": "spreche",
           "start": 106.72,
-          "end": 107.0
+          "end": 107
         },
         {
           "text": "Englisch",
-          "start": 107.0,
+          "start": 107,
           "end": 107.44
         },
         {
@@ -9461,11 +9461,11 @@
         {
           "text": "ein",
           "start": 138.68,
-          "end": 139.0
+          "end": 139
         },
         {
           "text": "bisschen",
-          "start": 139.0,
+          "start": 139,
           "end": 139.38
         },
         {
@@ -9556,7 +9556,7 @@
           "text": "Eine Frau kommt aus dem Haus."
         },
         {
-          "start": 55.0,
+          "start": 55,
           "end": 57.92,
           "text": "Sie hat einen roten Ball."
         },
@@ -9619,7 +9619,7 @@
       "cues": [
         {
           "text": "Ich habe eine kleine Tasche, meine Tasche ist",
-          "start": 0.0,
+          "start": 0,
           "end": 4.86
         },
         {
@@ -9630,11 +9630,11 @@
         {
           "text": "einen Heft, das brauche ich auch Mein Handy",
           "start": 9.2,
-          "end": 12.0
+          "end": 12
         },
         {
           "text": "liegt auf dem Tisch,",
-          "start": 12.0,
+          "start": 12,
           "end": 13.44
         },
         {
@@ -9730,7 +9730,7 @@
         {
           "text": "Schreibtisch,",
           "start": 70.32,
-          "end": 71.0
+          "end": 71
         },
         {
           "text": "dort lerne ich auf der Lein",
@@ -9816,7 +9816,7 @@
       "wordTimestamps": [
         {
           "text": "Ich",
-          "start": 0.0,
+          "start": 0,
           "end": 1.1
         },
         {
@@ -9837,7 +9837,7 @@
         {
           "text": "Tasche,",
           "start": 2.28,
-          "end": 3.0
+          "end": 3
         },
         {
           "text": "meine",
@@ -9932,11 +9932,11 @@
         {
           "text": "Handy",
           "start": 11.76,
-          "end": 12.0
+          "end": 12
         },
         {
           "text": "liegt",
-          "start": 12.0,
+          "start": 12,
           "end": 12.36
         },
         {
@@ -9977,11 +9977,11 @@
         {
           "text": "Ich",
           "start": 15.88,
-          "end": 17.0
+          "end": 17
         },
         {
           "text": "habe",
-          "start": 17.0,
+          "start": 17,
           "end": 17.22
         },
         {
@@ -10027,11 +10027,11 @@
         {
           "text": "gegeben",
           "start": 20.38,
-          "end": 21.0
+          "end": 21
         },
         {
           "text": "Das",
-          "start": 21.0,
+          "start": 21,
           "end": 22.02
         },
         {
@@ -10072,11 +10072,11 @@
         {
           "text": "und",
           "start": 24.46,
-          "end": 25.0
+          "end": 25
         },
         {
           "text": "hier",
-          "start": 25.0,
+          "start": 25,
           "end": 25.14
         },
         {
@@ -10527,7 +10527,7 @@
         {
           "text": "Schreibtisch,",
           "start": 70.32,
-          "end": 71.0
+          "end": 71
         },
         {
           "text": "dort",
@@ -10707,7 +10707,7 @@
         {
           "text": "Stift,",
           "start": 86.56,
-          "end": 87.0
+          "end": 87
         },
         {
           "text": "das",
@@ -11105,7 +11105,7 @@
         {
           "text": "wieder eine Uhr",
           "start": 50.7,
-          "end": 52.0
+          "end": 52
         },
         {
           "text": "Von morgens bis abends zu geht mein Tag.",
@@ -11547,11 +11547,11 @@
         {
           "text": "nach",
           "start": 41.6,
-          "end": 42.0
+          "end": 42
         },
         {
           "text": "Haus",
-          "start": 42.0,
+          "start": 42,
           "end": 42.62
         },
         {
@@ -11677,7 +11677,7 @@
         {
           "text": "Uhr",
           "start": 51.46,
-          "end": 52.0
+          "end": 52
         },
         {
           "text": "Von",
@@ -11712,11 +11712,11 @@
         {
           "text": "mein",
           "start": 54.74,
-          "end": 55.0
+          "end": 55
         },
         {
           "text": "Tag.",
-          "start": 55.0,
+          "start": 55,
           "end": 55.36
         },
         {
@@ -12247,7 +12247,7 @@
         {
           "text": "fern,",
           "start": 107.32,
-          "end": 108.0
+          "end": 108
         },
         {
           "text": "um",
@@ -12507,11 +12507,11 @@
         {
           "text": "die",
           "start": 136.6,
-          "end": 137.0
+          "end": 137
         },
         {
           "text": "ich",
-          "start": 137.0,
+          "start": 137,
           "end": 137.42
         },
         {
@@ -12931,7 +12931,7 @@
     {
       "objectKey": "music/a1/day-12/Zeit und Datum.mp3",
       "recordingSha256": "444c0f306de7b261124e3446c5a30c32ca6effc3a67334691623aa8727ff3e73",
-      "duration": 186.0,
+      "duration": 186,
       "trackId": "r2-a1-day-12-b64_WmVpdCB1bmQgRGF0dW0ubXAz",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
@@ -12980,7 +12980,7 @@
         {
           "text": "Ich schreibe Datum und Uhrzeit auf.",
           "start": 42.34,
-          "end": 45.0
+          "end": 45
         },
         {
           "text": "Dann vergesse ich keinen Termin.",
@@ -13129,7 +13129,7 @@
         },
         {
           "text": "Dezember, das Jahr ist vorbei Um 8 Uhr,",
-          "start": 141.0,
+          "start": 141,
           "end": 144.58
         },
         {
@@ -13427,7 +13427,7 @@
         {
           "text": "auf.",
           "start": 44.42,
-          "end": 45.0
+          "end": 45
         },
         {
           "text": "Dann",
@@ -13567,11 +13567,11 @@
         {
           "text": "schnell",
           "start": 62.6,
-          "end": 63.0
+          "end": 63
         },
         {
           "text": "Juli,",
-          "start": 63.0,
+          "start": 63,
           "end": 64.3
         },
         {
@@ -14107,11 +14107,11 @@
         {
           "text": "März",
           "start": 131.7,
-          "end": 132.0
+          "end": 132
         },
         {
           "text": "und",
-          "start": 132.0,
+          "start": 132,
           "end": 132.16
         },
         {
@@ -14181,7 +14181,7 @@
         },
         {
           "text": "Dezember,",
-          "start": 141.0,
+          "start": 141,
           "end": 141.58
         },
         {
@@ -14446,7 +14446,7 @@
     {
       "objectKey": "music/a1/day-15/Bei Falowen übe ich das.mp3",
       "recordingSha256": "65d7e2a98345d61b63bdc8c8c72158345c70b23fe9895207040334ffa62655f5",
-      "duration": 158.0,
+      "duration": 158,
       "trackId": "r2-a1-day-15-b64_QmVpIEZhbG93ZW4gw7xiZSBpY2ggZGFzLm1wMw",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
@@ -14462,7 +14462,7 @@
           "text": "Mia sagt: Du schaffst das."
         },
         {
-          "start": 31.0,
+          "start": 31,
           "end": 33.86,
           "text": "Ich sage: Ich heiße Ben."
         },
@@ -15278,11 +15278,11 @@
         {
           "text": "nebenan",
           "start": 55.18,
-          "end": 56.0
+          "end": 56
         },
         {
           "text": "Jetzt",
-          "start": 56.0,
+          "start": 56,
           "end": 56.5
         },
         {
@@ -15528,11 +15528,11 @@
         {
           "text": "Ich",
           "start": 76.48,
-          "end": 77.0
+          "end": 77
         },
         {
           "text": "habe",
-          "start": 77.0,
+          "start": 77,
           "end": 77.22
         },
         {
@@ -15833,11 +15833,11 @@
         {
           "text": "der",
           "start": 102.8,
-          "end": 103.0
+          "end": 103
         },
         {
           "text": "Pass,",
-          "start": 103.0,
+          "start": 103,
           "end": 103.28
         },
         {
@@ -16075,1466 +16075,6 @@
       "transcriptionStatus": "automatic"
     },
     {
-      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
-      "recordingSha256": "78f01a9df35bb0ea09b8218a730ab190ede2f4c91ed7d7cf163611ffa516b54e",
-      "duration": 148.64,
-      "trackId": "r2-a1-day-18-b64_V28gaXN0IG1laW4gU2NobMO8c3NlbF8ubXAz",
-      "timingStatus": "estimated",
-      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
-      "lyrics": "Ich möchte heute einkaufen gehen, doch wo ist\nnur mein Schlüssel?\nIch suche ihn im ganzen Haus, ich kann\nihn leider nicht sehen.\nIch schaue auf den Tisch,\ndort liegt nun mein Handy.\nIch suche in meiner Tasche, doch mein Schlüssel\nist nicht da.\nVielleicht liegt er auf dem Sofa,\nvielleicht liegt er unter dem Bett Ich schaue\nneben die Lampe, doch dort finde ich ihn\nnicht Wo ist mein Schlösser?\nWo kann er sein?\nAuf dem Tisch?\nNein, nein, nein Unter dem Stuhl oder hinter\nder Tür Ich suche überall nach Ihnen In\nder Tasche, in dem Bett, zwischen den Büchern\nim Regal Ich schaue hier,\nich schaue dort Wo ist mein Schlüssel?\nMir kommt und fragt mich, warum bist du\nnoch zu Hause?\nIch sage, suche meinen Schlüssel Ich möchte endlich\nraus Sie schaut auf den kleinen Tisch, dort\nliegt ein großes Buch Unter dem Buch liegt\nmein Schlüssel, jetzt ist meine Suche vorbei Ich\nnehme meine Schlüssel und stecke ihn in die\nTasche\nIch ziehe meine Jacke an, jetzt können wir\nendlich gehen Wo ist mein Schlüssel?\nJetzt weiß ich es Er liegt unter meinem\nBuch, nicht auf dem Sofa, mich hinter der\nTür Ich habe ihn endlich gefunden Auf dem\nTisch und da den Buch Neben der Lampe\nhinter der Tür Jetzt habe ich meinen Schlüssel\nUnd geh' mit mir aus dem Haus Wir\ngehen zusammen zum Bäcker Wer ist gleich um\ndie Ecke?\nMein Schlüssel ist in meiner Tasche So jetzt\nkomm' der Tag beginn'",
-      "cues": [
-        {
-          "text": "Ich möchte heute einkaufen gehen, doch wo ist",
-          "start": 8.58,
-          "end": 12.04
-        },
-        {
-          "text": "nur mein Schlüssel?",
-          "start": 12.04,
-          "end": 12.94
-        },
-        {
-          "text": "Ich suche ihn im ganzen Haus, ich kann",
-          "start": 13.84,
-          "end": 16.46
-        },
-        {
-          "text": "ihn leider nicht sehen.",
-          "start": 16.46,
-          "end": 17.62
-        },
-        {
-          "text": "Ich schaue auf den Tisch,",
-          "start": 18.42,
-          "end": 20.26
-        },
-        {
-          "text": "dort liegt nun mein Handy.",
-          "start": 21.16,
-          "end": 22.84
-        },
-        {
-          "text": "Ich suche in meiner Tasche, doch mein Schlüssel",
-          "start": 23.5,
-          "end": 26.16
-        },
-        {
-          "text": "ist nicht da.",
-          "start": 26.16,
-          "end": 27.32
-        },
-        {
-          "text": "Vielleicht liegt er auf dem Sofa,",
-          "start": 27.32,
-          "end": 29.82
-        },
-        {
-          "text": "vielleicht liegt er unter dem Bett Ich schaue",
-          "start": 30.44,
-          "end": 33.1
-        },
-        {
-          "text": "neben die Lampe, doch dort finde ich ihn",
-          "start": 33.1,
-          "end": 36.78
-        },
-        {
-          "text": "nicht Wo ist mein Schlösser?",
-          "start": 36.78,
-          "end": 39.7
-        },
-        {
-          "text": "Wo kann er sein?",
-          "start": 40.52,
-          "end": 42.0
-        },
-        {
-          "text": "Auf dem Tisch?",
-          "start": 43.28,
-          "end": 44.6
-        },
-        {
-          "text": "Nein, nein, nein Unter dem Stuhl oder hinter",
-          "start": 45.46,
-          "end": 50.46
-        },
-        {
-          "text": "der Tür Ich suche überall nach Ihnen In",
-          "start": 50.46,
-          "end": 58.82
-        },
-        {
-          "text": "der Tasche, in dem Bett, zwischen den Büchern",
-          "start": 58.82,
-          "end": 61.9
-        },
-        {
-          "text": "im Regal Ich schaue hier,",
-          "start": 61.9,
-          "end": 63.98
-        },
-        {
-          "text": "ich schaue dort Wo ist mein Schlüssel?",
-          "start": 64.46,
-          "end": 67.94
-        },
-        {
-          "text": "Mir kommt und fragt mich, warum bist du",
-          "start": 68.74,
-          "end": 71.58
-        },
-        {
-          "text": "noch zu Hause?",
-          "start": 71.58,
-          "end": 72.62
-        },
-        {
-          "text": "Ich sage, suche meinen Schlüssel Ich möchte endlich",
-          "start": 72.94,
-          "end": 77.1
-        },
-        {
-          "text": "raus Sie schaut auf den kleinen Tisch, dort",
-          "start": 77.1,
-          "end": 80.6
-        },
-        {
-          "text": "liegt ein großes Buch Unter dem Buch liegt",
-          "start": 80.6,
-          "end": 84.04
-        },
-        {
-          "text": "mein Schlüssel, jetzt ist meine Suche vorbei Ich",
-          "start": 84.04,
-          "end": 87.8
-        },
-        {
-          "text": "nehme meine Schlüssel und stecke ihn in die",
-          "start": 87.8,
-          "end": 90.86
-        },
-        {
-          "text": "Tasche",
-          "start": 90.86,
-          "end": 91.4
-        },
-        {
-          "text": "Ich ziehe meine Jacke an, jetzt können wir",
-          "start": 92.29,
-          "end": 95.06
-        },
-        {
-          "text": "endlich gehen Wo ist mein Schlüssel?",
-          "start": 95.06,
-          "end": 98.56
-        },
-        {
-          "text": "Jetzt weiß ich es Er liegt unter meinem",
-          "start": 99.48,
-          "end": 102.8
-        },
-        {
-          "text": "Buch, nicht auf dem Sofa, mich hinter der",
-          "start": 102.8,
-          "end": 106.44
-        },
-        {
-          "text": "Tür Ich habe ihn endlich gefunden Auf dem",
-          "start": 106.44,
-          "end": 111.7
-        },
-        {
-          "text": "Tisch und da den Buch Neben der Lampe",
-          "start": 111.7,
-          "end": 114.64
-        },
-        {
-          "text": "hinter der Tür Jetzt habe ich meinen Schlüssel",
-          "start": 114.64,
-          "end": 119.76
-        },
-        {
-          "text": "Und geh' mit mir aus dem Haus Wir",
-          "start": 121.4,
-          "end": 126.12
-        },
-        {
-          "text": "gehen zusammen zum Bäcker Wer ist gleich um",
-          "start": 126.12,
-          "end": 129.56
-        },
-        {
-          "text": "die Ecke?",
-          "start": 129.56,
-          "end": 130.52
-        },
-        {
-          "text": "Mein Schlüssel ist in meiner Tasche So jetzt",
-          "start": 131.62,
-          "end": 134.9
-        },
-        {
-          "text": "komm' der Tag beginn'",
-          "start": 134.9,
-          "end": 138.24
-        }
-      ],
-      "wordTimestamps": [
-        {
-          "text": "Ich",
-          "start": 8.58,
-          "end": 9.22
-        },
-        {
-          "text": "möchte",
-          "start": 9.22,
-          "end": 9.44
-        },
-        {
-          "text": "heute",
-          "start": 9.44,
-          "end": 9.78
-        },
-        {
-          "text": "einkaufen",
-          "start": 9.78,
-          "end": 10.56
-        },
-        {
-          "text": "gehen,",
-          "start": 10.56,
-          "end": 11.06
-        },
-        {
-          "text": "doch",
-          "start": 11.22,
-          "end": 11.7
-        },
-        {
-          "text": "wo",
-          "start": 11.7,
-          "end": 11.9
-        },
-        {
-          "text": "ist",
-          "start": 11.9,
-          "end": 12.04
-        },
-        {
-          "text": "nur",
-          "start": 12.04,
-          "end": 12.2
-        },
-        {
-          "text": "mein",
-          "start": 12.2,
-          "end": 12.44
-        },
-        {
-          "text": "Schlüssel?",
-          "start": 12.44,
-          "end": 12.94
-        },
-        {
-          "text": "Ich",
-          "start": 13.84,
-          "end": 14.14
-        },
-        {
-          "text": "suche",
-          "start": 14.14,
-          "end": 14.48
-        },
-        {
-          "text": "ihn",
-          "start": 14.48,
-          "end": 14.64
-        },
-        {
-          "text": "im",
-          "start": 14.64,
-          "end": 14.8
-        },
-        {
-          "text": "ganzen",
-          "start": 14.8,
-          "end": 15.14
-        },
-        {
-          "text": "Haus,",
-          "start": 15.14,
-          "end": 15.9
-        },
-        {
-          "text": "ich",
-          "start": 16.16,
-          "end": 16.3
-        },
-        {
-          "text": "kann",
-          "start": 16.3,
-          "end": 16.46
-        },
-        {
-          "text": "ihn",
-          "start": 16.46,
-          "end": 16.6
-        },
-        {
-          "text": "leider",
-          "start": 16.6,
-          "end": 16.84
-        },
-        {
-          "text": "nicht",
-          "start": 16.84,
-          "end": 17.14
-        },
-        {
-          "text": "sehen.",
-          "start": 17.14,
-          "end": 17.62
-        },
-        {
-          "text": "Ich",
-          "start": 18.42,
-          "end": 19.06
-        },
-        {
-          "text": "schaue",
-          "start": 19.06,
-          "end": 19.3
-        },
-        {
-          "text": "auf",
-          "start": 19.3,
-          "end": 19.52
-        },
-        {
-          "text": "den",
-          "start": 19.52,
-          "end": 19.74
-        },
-        {
-          "text": "Tisch,",
-          "start": 19.74,
-          "end": 20.26
-        },
-        {
-          "text": "dort",
-          "start": 21.16,
-          "end": 21.38
-        },
-        {
-          "text": "liegt",
-          "start": 21.38,
-          "end": 21.64
-        },
-        {
-          "text": "nun",
-          "start": 21.64,
-          "end": 21.88
-        },
-        {
-          "text": "mein",
-          "start": 21.88,
-          "end": 22.22
-        },
-        {
-          "text": "Handy.",
-          "start": 22.22,
-          "end": 22.84
-        },
-        {
-          "text": "Ich",
-          "start": 23.5,
-          "end": 23.64
-        },
-        {
-          "text": "suche",
-          "start": 23.64,
-          "end": 24.0
-        },
-        {
-          "text": "in",
-          "start": 24.0,
-          "end": 24.2
-        },
-        {
-          "text": "meiner",
-          "start": 24.2,
-          "end": 24.48
-        },
-        {
-          "text": "Tasche,",
-          "start": 24.48,
-          "end": 25.02
-        },
-        {
-          "text": "doch",
-          "start": 25.1,
-          "end": 25.28
-        },
-        {
-          "text": "mein",
-          "start": 25.28,
-          "end": 25.66
-        },
-        {
-          "text": "Schlüssel",
-          "start": 25.66,
-          "end": 26.16
-        },
-        {
-          "text": "ist",
-          "start": 26.16,
-          "end": 26.54
-        },
-        {
-          "text": "nicht",
-          "start": 26.54,
-          "end": 26.94
-        },
-        {
-          "text": "da.",
-          "start": 26.94,
-          "end": 27.32
-        },
-        {
-          "text": "Vielleicht",
-          "start": 27.32,
-          "end": 28.2
-        },
-        {
-          "text": "liegt",
-          "start": 28.2,
-          "end": 28.5
-        },
-        {
-          "text": "er",
-          "start": 28.5,
-          "end": 28.76
-        },
-        {
-          "text": "auf",
-          "start": 28.76,
-          "end": 29.0
-        },
-        {
-          "text": "dem",
-          "start": 29.0,
-          "end": 29.24
-        },
-        {
-          "text": "Sofa,",
-          "start": 29.24,
-          "end": 29.82
-        },
-        {
-          "text": "vielleicht",
-          "start": 30.44,
-          "end": 30.5
-        },
-        {
-          "text": "liegt",
-          "start": 30.5,
-          "end": 30.92
-        },
-        {
-          "text": "er",
-          "start": 30.92,
-          "end": 31.22
-        },
-        {
-          "text": "unter",
-          "start": 31.22,
-          "end": 31.54
-        },
-        {
-          "text": "dem",
-          "start": 31.54,
-          "end": 31.9
-        },
-        {
-          "text": "Bett",
-          "start": 31.9,
-          "end": 32.28
-        },
-        {
-          "text": "Ich",
-          "start": 32.28,
-          "end": 32.84
-        },
-        {
-          "text": "schaue",
-          "start": 32.84,
-          "end": 33.1
-        },
-        {
-          "text": "neben",
-          "start": 33.1,
-          "end": 33.58
-        },
-        {
-          "text": "die",
-          "start": 33.58,
-          "end": 33.98
-        },
-        {
-          "text": "Lampe,",
-          "start": 33.98,
-          "end": 34.8
-        },
-        {
-          "text": "doch",
-          "start": 34.8,
-          "end": 35.1
-        },
-        {
-          "text": "dort",
-          "start": 35.1,
-          "end": 35.52
-        },
-        {
-          "text": "finde",
-          "start": 35.52,
-          "end": 35.82
-        },
-        {
-          "text": "ich",
-          "start": 35.82,
-          "end": 36.4
-        },
-        {
-          "text": "ihn",
-          "start": 36.4,
-          "end": 36.78
-        },
-        {
-          "text": "nicht",
-          "start": 36.78,
-          "end": 37.38
-        },
-        {
-          "text": "Wo",
-          "start": 37.38,
-          "end": 38.3
-        },
-        {
-          "text": "ist",
-          "start": 38.3,
-          "end": 38.62
-        },
-        {
-          "text": "mein",
-          "start": 38.62,
-          "end": 38.88
-        },
-        {
-          "text": "Schlösser?",
-          "start": 38.88,
-          "end": 39.7
-        },
-        {
-          "text": "Wo",
-          "start": 40.52,
-          "end": 40.72
-        },
-        {
-          "text": "kann",
-          "start": 40.72,
-          "end": 41.06
-        },
-        {
-          "text": "er",
-          "start": 41.06,
-          "end": 41.38
-        },
-        {
-          "text": "sein?",
-          "start": 41.38,
-          "end": 42.0
-        },
-        {
-          "text": "Auf",
-          "start": 43.28,
-          "end": 43.52
-        },
-        {
-          "text": "dem",
-          "start": 43.52,
-          "end": 43.84
-        },
-        {
-          "text": "Tisch?",
-          "start": 43.84,
-          "end": 44.6
-        },
-        {
-          "text": "Nein,",
-          "start": 45.46,
-          "end": 45.76
-        },
-        {
-          "text": "nein,",
-          "start": 45.92,
-          "end": 46.22
-        },
-        {
-          "text": "nein",
-          "start": 46.22,
-          "end": 47.02
-        },
-        {
-          "text": "Unter",
-          "start": 47.02,
-          "end": 48.2
-        },
-        {
-          "text": "dem",
-          "start": 48.2,
-          "end": 48.68
-        },
-        {
-          "text": "Stuhl",
-          "start": 48.68,
-          "end": 49.5
-        },
-        {
-          "text": "oder",
-          "start": 49.5,
-          "end": 49.86
-        },
-        {
-          "text": "hinter",
-          "start": 49.86,
-          "end": 50.46
-        },
-        {
-          "text": "der",
-          "start": 50.46,
-          "end": 51.2
-        },
-        {
-          "text": "Tür",
-          "start": 51.2,
-          "end": 51.48
-        },
-        {
-          "text": "Ich",
-          "start": 51.48,
-          "end": 53.0
-        },
-        {
-          "text": "suche",
-          "start": 53.0,
-          "end": 53.72
-        },
-        {
-          "text": "überall",
-          "start": 53.72,
-          "end": 54.86
-        },
-        {
-          "text": "nach",
-          "start": 54.86,
-          "end": 55.96
-        },
-        {
-          "text": "Ihnen",
-          "start": 55.96,
-          "end": 56.82
-        },
-        {
-          "text": "In",
-          "start": 56.82,
-          "end": 58.82
-        },
-        {
-          "text": "der",
-          "start": 58.82,
-          "end": 58.94
-        },
-        {
-          "text": "Tasche,",
-          "start": 58.94,
-          "end": 59.38
-        },
-        {
-          "text": "in",
-          "start": 59.7,
-          "end": 59.8
-        },
-        {
-          "text": "dem",
-          "start": 59.8,
-          "end": 60.06
-        },
-        {
-          "text": "Bett,",
-          "start": 60.06,
-          "end": 60.44
-        },
-        {
-          "text": "zwischen",
-          "start": 60.5,
-          "end": 61.0
-        },
-        {
-          "text": "den",
-          "start": 61.0,
-          "end": 61.32
-        },
-        {
-          "text": "Büchern",
-          "start": 61.32,
-          "end": 61.9
-        },
-        {
-          "text": "im",
-          "start": 61.9,
-          "end": 62.12
-        },
-        {
-          "text": "Regal",
-          "start": 62.12,
-          "end": 62.72
-        },
-        {
-          "text": "Ich",
-          "start": 62.72,
-          "end": 63.26
-        },
-        {
-          "text": "schaue",
-          "start": 63.26,
-          "end": 63.5
-        },
-        {
-          "text": "hier,",
-          "start": 63.5,
-          "end": 63.98
-        },
-        {
-          "text": "ich",
-          "start": 64.46,
-          "end": 64.52
-        },
-        {
-          "text": "schaue",
-          "start": 64.52,
-          "end": 64.76
-        },
-        {
-          "text": "dort",
-          "start": 64.76,
-          "end": 65.46
-        },
-        {
-          "text": "Wo",
-          "start": 65.46,
-          "end": 66.58
-        },
-        {
-          "text": "ist",
-          "start": 66.58,
-          "end": 66.9
-        },
-        {
-          "text": "mein",
-          "start": 66.9,
-          "end": 67.26
-        },
-        {
-          "text": "Schlüssel?",
-          "start": 67.26,
-          "end": 67.94
-        },
-        {
-          "text": "Mir",
-          "start": 68.74,
-          "end": 69.26
-        },
-        {
-          "text": "kommt",
-          "start": 69.26,
-          "end": 69.68
-        },
-        {
-          "text": "und",
-          "start": 69.68,
-          "end": 69.9
-        },
-        {
-          "text": "fragt",
-          "start": 69.9,
-          "end": 70.4
-        },
-        {
-          "text": "mich,",
-          "start": 70.4,
-          "end": 70.5
-        },
-        {
-          "text": "warum",
-          "start": 70.68,
-          "end": 70.92
-        },
-        {
-          "text": "bist",
-          "start": 70.92,
-          "end": 71.38
-        },
-        {
-          "text": "du",
-          "start": 71.38,
-          "end": 71.58
-        },
-        {
-          "text": "noch",
-          "start": 71.58,
-          "end": 71.88
-        },
-        {
-          "text": "zu",
-          "start": 71.88,
-          "end": 72.18
-        },
-        {
-          "text": "Hause?",
-          "start": 72.18,
-          "end": 72.62
-        },
-        {
-          "text": "Ich",
-          "start": 72.94,
-          "end": 73.06
-        },
-        {
-          "text": "sage,",
-          "start": 73.06,
-          "end": 73.28
-        },
-        {
-          "text": "suche",
-          "start": 73.7,
-          "end": 74.12
-        },
-        {
-          "text": "meinen",
-          "start": 74.12,
-          "end": 74.5
-        },
-        {
-          "text": "Schlüssel",
-          "start": 74.5,
-          "end": 75.72
-        },
-        {
-          "text": "Ich",
-          "start": 75.72,
-          "end": 76.08
-        },
-        {
-          "text": "möchte",
-          "start": 76.08,
-          "end": 76.32
-        },
-        {
-          "text": "endlich",
-          "start": 76.32,
-          "end": 77.1
-        },
-        {
-          "text": "raus",
-          "start": 77.1,
-          "end": 77.52
-        },
-        {
-          "text": "Sie",
-          "start": 77.52,
-          "end": 77.88
-        },
-        {
-          "text": "schaut",
-          "start": 77.88,
-          "end": 78.24
-        },
-        {
-          "text": "auf",
-          "start": 78.24,
-          "end": 78.74
-        },
-        {
-          "text": "den",
-          "start": 78.74,
-          "end": 79.1
-        },
-        {
-          "text": "kleinen",
-          "start": 79.1,
-          "end": 79.54
-        },
-        {
-          "text": "Tisch,",
-          "start": 79.54,
-          "end": 80.22
-        },
-        {
-          "text": "dort",
-          "start": 80.38,
-          "end": 80.6
-        },
-        {
-          "text": "liegt",
-          "start": 80.6,
-          "end": 81.08
-        },
-        {
-          "text": "ein",
-          "start": 81.08,
-          "end": 81.6
-        },
-        {
-          "text": "großes",
-          "start": 81.6,
-          "end": 82.06
-        },
-        {
-          "text": "Buch",
-          "start": 82.06,
-          "end": 82.6
-        },
-        {
-          "text": "Unter",
-          "start": 82.6,
-          "end": 83.14
-        },
-        {
-          "text": "dem",
-          "start": 83.14,
-          "end": 83.44
-        },
-        {
-          "text": "Buch",
-          "start": 83.44,
-          "end": 83.78
-        },
-        {
-          "text": "liegt",
-          "start": 83.78,
-          "end": 84.04
-        },
-        {
-          "text": "mein",
-          "start": 84.04,
-          "end": 84.3
-        },
-        {
-          "text": "Schlüssel,",
-          "start": 84.3,
-          "end": 84.86
-        },
-        {
-          "text": "jetzt",
-          "start": 84.98,
-          "end": 85.38
-        },
-        {
-          "text": "ist",
-          "start": 85.38,
-          "end": 85.54
-        },
-        {
-          "text": "meine",
-          "start": 85.54,
-          "end": 85.88
-        },
-        {
-          "text": "Suche",
-          "start": 85.88,
-          "end": 86.56
-        },
-        {
-          "text": "vorbei",
-          "start": 86.56,
-          "end": 87.08
-        },
-        {
-          "text": "Ich",
-          "start": 87.08,
-          "end": 87.8
-        },
-        {
-          "text": "nehme",
-          "start": 87.8,
-          "end": 87.98
-        },
-        {
-          "text": "meine",
-          "start": 87.98,
-          "end": 88.32
-        },
-        {
-          "text": "Schlüssel",
-          "start": 88.32,
-          "end": 88.74
-        },
-        {
-          "text": "und",
-          "start": 88.74,
-          "end": 89.88
-        },
-        {
-          "text": "stecke",
-          "start": 89.88,
-          "end": 90.18
-        },
-        {
-          "text": "ihn",
-          "start": 90.18,
-          "end": 90.6
-        },
-        {
-          "text": "in",
-          "start": 90.6,
-          "end": 90.72
-        },
-        {
-          "text": "die",
-          "start": 90.72,
-          "end": 90.86
-        },
-        {
-          "text": "Tasche",
-          "start": 90.86,
-          "end": 91.4
-        },
-        {
-          "text": "Ich",
-          "start": 92.29,
-          "end": 92.7
-        },
-        {
-          "text": "ziehe",
-          "start": 92.7,
-          "end": 92.98
-        },
-        {
-          "text": "meine",
-          "start": 92.98,
-          "end": 93.26
-        },
-        {
-          "text": "Jacke",
-          "start": 93.26,
-          "end": 93.7
-        },
-        {
-          "text": "an,",
-          "start": 93.7,
-          "end": 94.12
-        },
-        {
-          "text": "jetzt",
-          "start": 94.32,
-          "end": 94.5
-        },
-        {
-          "text": "können",
-          "start": 94.5,
-          "end": 94.82
-        },
-        {
-          "text": "wir",
-          "start": 94.82,
-          "end": 95.06
-        },
-        {
-          "text": "endlich",
-          "start": 95.06,
-          "end": 95.66
-        },
-        {
-          "text": "gehen",
-          "start": 95.66,
-          "end": 96.38
-        },
-        {
-          "text": "Wo",
-          "start": 96.38,
-          "end": 97.24
-        },
-        {
-          "text": "ist",
-          "start": 97.24,
-          "end": 97.62
-        },
-        {
-          "text": "mein",
-          "start": 97.62,
-          "end": 97.86
-        },
-        {
-          "text": "Schlüssel?",
-          "start": 97.86,
-          "end": 98.56
-        },
-        {
-          "text": "Jetzt",
-          "start": 99.48,
-          "end": 99.72
-        },
-        {
-          "text": "weiß",
-          "start": 99.72,
-          "end": 100.02
-        },
-        {
-          "text": "ich",
-          "start": 100.02,
-          "end": 100.44
-        },
-        {
-          "text": "es",
-          "start": 100.44,
-          "end": 101.22
-        },
-        {
-          "text": "Er",
-          "start": 101.22,
-          "end": 101.78
-        },
-        {
-          "text": "liegt",
-          "start": 101.78,
-          "end": 101.94
-        },
-        {
-          "text": "unter",
-          "start": 101.94,
-          "end": 102.36
-        },
-        {
-          "text": "meinem",
-          "start": 102.36,
-          "end": 102.8
-        },
-        {
-          "text": "Buch,",
-          "start": 102.8,
-          "end": 103.32
-        },
-        {
-          "text": "nicht",
-          "start": 103.32,
-          "end": 103.76
-        },
-        {
-          "text": "auf",
-          "start": 103.76,
-          "end": 104.1
-        },
-        {
-          "text": "dem",
-          "start": 104.1,
-          "end": 104.32
-        },
-        {
-          "text": "Sofa,",
-          "start": 104.32,
-          "end": 104.9
-        },
-        {
-          "text": "mich",
-          "start": 105.1,
-          "end": 105.3
-        },
-        {
-          "text": "hinter",
-          "start": 105.3,
-          "end": 105.84
-        },
-        {
-          "text": "der",
-          "start": 105.84,
-          "end": 106.44
-        },
-        {
-          "text": "Tür",
-          "start": 106.44,
-          "end": 106.8
-        },
-        {
-          "text": "Ich",
-          "start": 106.8,
-          "end": 107.5
-        },
-        {
-          "text": "habe",
-          "start": 107.5,
-          "end": 107.72
-        },
-        {
-          "text": "ihn",
-          "start": 107.72,
-          "end": 108.28
-        },
-        {
-          "text": "endlich",
-          "start": 108.28,
-          "end": 109.76
-        },
-        {
-          "text": "gefunden",
-          "start": 109.76,
-          "end": 110.7
-        },
-        {
-          "text": "Auf",
-          "start": 110.7,
-          "end": 111.48
-        },
-        {
-          "text": "dem",
-          "start": 111.48,
-          "end": 111.7
-        },
-        {
-          "text": "Tisch",
-          "start": 111.7,
-          "end": 112.04
-        },
-        {
-          "text": "und",
-          "start": 112.04,
-          "end": 112.3
-        },
-        {
-          "text": "da",
-          "start": 112.3,
-          "end": 112.54
-        },
-        {
-          "text": "den",
-          "start": 112.54,
-          "end": 112.8
-        },
-        {
-          "text": "Buch",
-          "start": 112.8,
-          "end": 113.3
-        },
-        {
-          "text": "Neben",
-          "start": 113.3,
-          "end": 113.8
-        },
-        {
-          "text": "der",
-          "start": 113.8,
-          "end": 114.2
-        },
-        {
-          "text": "Lampe",
-          "start": 114.2,
-          "end": 114.64
-        },
-        {
-          "text": "hinter",
-          "start": 114.64,
-          "end": 115.02
-        },
-        {
-          "text": "der",
-          "start": 115.02,
-          "end": 115.4
-        },
-        {
-          "text": "Tür",
-          "start": 115.4,
-          "end": 115.72
-        },
-        {
-          "text": "Jetzt",
-          "start": 115.72,
-          "end": 116.64
-        },
-        {
-          "text": "habe",
-          "start": 116.64,
-          "end": 117.04
-        },
-        {
-          "text": "ich",
-          "start": 117.04,
-          "end": 117.3
-        },
-        {
-          "text": "meinen",
-          "start": 117.3,
-          "end": 117.7
-        },
-        {
-          "text": "Schlüssel",
-          "start": 117.7,
-          "end": 119.76
-        },
-        {
-          "text": "Und",
-          "start": 121.4,
-          "end": 121.82
-        },
-        {
-          "text": "geh'",
-          "start": 121.82,
-          "end": 122.26
-        },
-        {
-          "text": "mit",
-          "start": 122.36,
-          "end": 122.72
-        },
-        {
-          "text": "mir",
-          "start": 122.72,
-          "end": 123.54
-        },
-        {
-          "text": "aus",
-          "start": 123.54,
-          "end": 124.38
-        },
-        {
-          "text": "dem",
-          "start": 124.38,
-          "end": 124.78
-        },
-        {
-          "text": "Haus",
-          "start": 124.78,
-          "end": 125.66
-        },
-        {
-          "text": "Wir",
-          "start": 125.66,
-          "end": 126.12
-        },
-        {
-          "text": "gehen",
-          "start": 126.12,
-          "end": 126.3
-        },
-        {
-          "text": "zusammen",
-          "start": 126.3,
-          "end": 126.88
-        },
-        {
-          "text": "zum",
-          "start": 126.88,
-          "end": 127.3
-        },
-        {
-          "text": "Bäcker",
-          "start": 127.3,
-          "end": 128.1
-        },
-        {
-          "text": "Wer",
-          "start": 128.1,
-          "end": 128.88
-        },
-        {
-          "text": "ist",
-          "start": 128.88,
-          "end": 128.98
-        },
-        {
-          "text": "gleich",
-          "start": 128.98,
-          "end": 129.2
-        },
-        {
-          "text": "um",
-          "start": 129.2,
-          "end": 129.56
-        },
-        {
-          "text": "die",
-          "start": 129.56,
-          "end": 129.9
-        },
-        {
-          "text": "Ecke?",
-          "start": 129.9,
-          "end": 130.52
-        },
-        {
-          "text": "Mein",
-          "start": 131.62,
-          "end": 131.94
-        },
-        {
-          "text": "Schlüssel",
-          "start": 131.94,
-          "end": 132.36
-        },
-        {
-          "text": "ist",
-          "start": 132.36,
-          "end": 132.86
-        },
-        {
-          "text": "in",
-          "start": 132.86,
-          "end": 133.12
-        },
-        {
-          "text": "meiner",
-          "start": 133.12,
-          "end": 133.54
-        },
-        {
-          "text": "Tasche",
-          "start": 133.54,
-          "end": 134.24
-        },
-        {
-          "text": "So",
-          "start": 134.24,
-          "end": 134.46
-        },
-        {
-          "text": "jetzt",
-          "start": 134.46,
-          "end": 134.9
-        },
-        {
-          "text": "komm'",
-          "start": 134.9,
-          "end": 135.48
-        },
-        {
-          "text": "der",
-          "start": 135.66,
-          "end": 136.16
-        },
-        {
-          "text": "Tag",
-          "start": 136.16,
-          "end": 136.84
-        },
-        {
-          "text": "beginn'",
-          "start": 136.84,
-          "end": 138.24
-        }
-      ],
-      "referenceOnly": true,
-      "transcriptionStatus": "automatic"
-    },
-    {
       "objectKey": "music/a1/day-19/So sprechen wir auf Deutsch.mp3",
       "recordingSha256": "8f3d3fee35865adc9baa21abbdf69733e52283b137c724443039d475e88fb635",
       "duration": 110.72,
@@ -17711,7 +16251,7 @@
         },
         {
           "text": "Doch morgen habe ich Zeit",
-          "start": 62.0,
+          "start": 62,
           "end": 64.04
         },
         {
@@ -17796,7 +16336,7 @@
         },
         {
           "text": "ich zertreffe mich um Dreiempark",
-          "start": 140.0,
+          "start": 140,
           "end": 143.16
         },
         {
@@ -18253,7 +16793,7 @@
         },
         {
           "text": "Doch",
-          "start": 62.0,
+          "start": 62,
           "end": 62.4
         },
         {
@@ -18554,11 +17094,11 @@
         {
           "text": "zu",
           "start": 110.68,
-          "end": 111.0
+          "end": 111
         },
         {
           "text": "Haus",
-          "start": 111.0,
+          "start": 111,
           "end": 111.5
         },
         {
@@ -18589,11 +17129,11 @@
         {
           "text": "Himmel",
           "start": 114.52,
-          "end": 115.0
+          "end": 115
         },
         {
           "text": "ist",
-          "start": 115.0,
+          "start": 115,
           "end": 115.34
         },
         {
@@ -18779,16 +17319,16 @@
         {
           "text": "wieder",
           "start": 138.5,
-          "end": 139.0
+          "end": 139
         },
         {
           "text": "blau,",
-          "start": 139.0,
+          "start": 139,
           "end": 139.68
         },
         {
           "text": "ich",
-          "start": 140.0,
+          "start": 140,
           "end": 140.04
         },
         {
@@ -18880,7 +17420,7 @@
         },
         {
           "start": 36.02,
-          "end": 40.0,
+          "end": 40,
           "text": "weiß ich, dass sie mich versteht."
         },
         {
@@ -18905,11 +17445,11 @@
         },
         {
           "start": 68.44,
-          "end": 72.0,
+          "end": 72,
           "text": "Sie arbeitet im Krankenhaus,"
         },
         {
-          "start": 72.0,
+          "start": 72,
           "end": 77.22,
           "text": "am Abend kommt sie müde nach Haus."
         },
@@ -19442,7 +17982,7 @@
         {
           "text": "Gläser Wasser, Danke sehr,",
           "start": 21.74,
-          "end": 24.0
+          "end": 24
         },
         {
           "text": "ein Abend zu zweit Was wollen wir mehr?",
@@ -19674,7 +18214,7 @@
         {
           "text": "sehr,",
           "start": 23.38,
-          "end": 24.0
+          "end": 24
         },
         {
           "text": "ein",
@@ -19849,11 +18389,11 @@
         {
           "text": "und",
           "start": 45.64,
-          "end": 46.0
+          "end": 46
         },
         {
           "text": "fragt,",
-          "start": 46.0,
+          "start": 46,
           "end": 46.68
         },
         {
@@ -20124,11 +18664,11 @@
         {
           "text": "wollen",
           "start": 74.62,
-          "end": 75.0
+          "end": 75
         },
         {
           "text": "wir",
-          "start": 75.0,
+          "start": 75,
           "end": 75.26
         },
         {
@@ -20189,11 +18729,11 @@
         {
           "text": "schön",
           "start": 81.22,
-          "end": 82.0
+          "end": 82
         },
         {
           "text": "heiß",
-          "start": 82.0,
+          "start": 82,
           "end": 82.6
         },
         {
@@ -20229,11 +18769,11 @@
         {
           "text": "Abend",
           "start": 86.66,
-          "end": 87.0
+          "end": 87
         },
         {
           "text": "zu",
-          "start": 87.0,
+          "start": 87,
           "end": 87.26
         },
         {
@@ -20347,11 +18887,11 @@
         {
           "text": "Nächstes Jahr fahren wir wieder hin Mit Verloven",
           "start": 90.26,
-          "end": 96.0
+          "end": 96
         },
         {
           "text": "kann ich von Reisen erzählen",
-          "start": 96.0,
+          "start": 96,
           "end": 98.58
         },
         {
@@ -20599,11 +19139,11 @@
         {
           "text": "Museum",
           "start": 54.54,
-          "end": 55.0
+          "end": 55
         },
         {
           "text": "gegangen,",
-          "start": 55.0,
+          "start": 55,
           "end": 55.52
         },
         {
@@ -20829,11 +19369,11 @@
         {
           "text": "Verloven",
           "start": 95.26,
-          "end": 96.0
+          "end": 96
         },
         {
           "text": "kann",
-          "start": 96.0,
+          "start": 96,
           "end": 96.64
         },
         {
@@ -20985,7 +19525,7 @@
           "text": "mein Kopf tut weh, mein Hals ist rot."
         },
         {
-          "start": 21.0,
+          "start": 21,
           "end": 24.18,
           "text": "Ich habe Husten und auch Schnupfen,"
         },
@@ -21184,7 +19724,7 @@
         },
         {
           "start": 73.36,
-          "end": 79.0,
+          "end": 79,
           "text": "Wo kaufen wir am besten ein?"
         },
         {
@@ -21292,11 +19832,11 @@
         {
           "text": "Komm wir machen etwas zusammen Ob in der",
           "start": 47.52,
-          "end": 53.0
+          "end": 53
         },
         {
           "text": "Stadt oder draußen am See Hauptsache wir haben",
-          "start": 53.0,
+          "start": 53,
           "end": 56.04
         },
         {
@@ -21779,11 +20319,11 @@
         {
           "text": "so",
           "start": 40.56,
-          "end": 41.0
+          "end": 41
         },
         {
           "text": "weit",
-          "start": 41.0,
+          "start": 41,
           "end": 41.42
         },
         {
@@ -21799,11 +20339,11 @@
         {
           "text": "endlich",
           "start": 45.14,
-          "end": 46.0
+          "end": 46
         },
         {
           "text": "frei",
-          "start": 46.0,
+          "start": 46,
           "end": 46.58
         },
         {
@@ -21844,11 +20384,11 @@
         {
           "text": "der",
           "start": 52.88,
-          "end": 53.0
+          "end": 53
         },
         {
           "text": "Stadt",
-          "start": 53.0,
+          "start": 53,
           "end": 53.16
         },
         {
@@ -22029,11 +20569,11 @@
         {
           "text": "Samstag",
           "start": 75.58,
-          "end": 76.0
+          "end": 76
         },
         {
           "text": "treffen",
-          "start": 76.0,
+          "start": 76,
           "end": 76.46
         },
         {
@@ -22329,11 +20869,11 @@
         {
           "text": "anderes",
           "start": 99.4,
-          "end": 100.0
+          "end": 100
         },
         {
           "text": "möchte",
-          "start": 100.0,
+          "start": 100,
           "end": 100.92
         },
         {
@@ -22349,11 +20889,11 @@
         {
           "text": "wir",
           "start": 101.86,
-          "end": 102.0
+          "end": 102
         },
         {
           "text": "miteinander",
-          "start": 102.0,
+          "start": 102,
           "end": 102.66
         },
         {
@@ -22474,11 +21014,11 @@
         {
           "text": "Hauptsache",
           "start": 119.52,
-          "end": 120.0
+          "end": 120
         },
         {
           "text": "wir",
-          "start": 120.0,
+          "start": 120,
           "end": 120.28
         },
         {
@@ -22674,11 +21214,11 @@
         {
           "text": "war",
           "start": 153.82,
-          "end": 154.0
+          "end": 154
         },
         {
           "text": "wirklich",
-          "start": 154.0,
+          "start": 154,
           "end": 154.32
         },
         {
@@ -23154,11 +21694,11 @@
         {
           "text": "ich",
           "start": 29.84,
-          "end": 30.0
+          "end": 30
         },
         {
           "text": "möchte",
-          "start": 30.0,
+          "start": 30,
           "end": 30.4
         },
         {
@@ -23479,11 +22019,11 @@
         {
           "text": "ändern",
           "start": 57.74,
-          "end": 58.0
+          "end": 58
         },
         {
           "text": "die",
-          "start": 58.0,
+          "start": 58,
           "end": 58.24
         },
         {
@@ -23614,11 +22154,11 @@
         {
           "text": "zusammen",
           "start": 82.2,
-          "end": 83.0
+          "end": 83
         },
         {
           "text": "Wir",
-          "start": 83.0,
+          "start": 83,
           "end": 83.54
         },
         {
@@ -23719,11 +22259,11 @@
         {
           "text": "Samstag",
           "start": 91.64,
-          "end": 92.0
+          "end": 92
         },
         {
           "text": "besuche",
-          "start": 92.0,
+          "start": 92,
           "end": 92.7
         },
         {
@@ -23779,11 +22319,11 @@
         {
           "text": "plane",
           "start": 97.68,
-          "end": 98.0
+          "end": 98
         },
         {
           "text": "ich",
-          "start": 98.0,
+          "start": 98,
           "end": 98.28
         },
         {
@@ -23949,11 +22489,11 @@
         {
           "text": "auch",
           "start": 121.42,
-          "end": 122.0
+          "end": 122
         },
         {
           "text": "sein",
-          "start": 122.0,
+          "start": 122,
           "end": 123.28
         },
         {
@@ -24189,11 +22729,11 @@
         {
           "text": "mich",
           "start": 143.5,
-          "end": 144.0
+          "end": 144
         },
         {
           "text": "Auf",
-          "start": 144.0,
+          "start": 144,
           "end": 145.2
         },
         {
@@ -24314,11 +22854,11 @@
         {
           "text": "Arbeit",
           "start": 163.66,
-          "end": 164.0
+          "end": 164
         },
         {
           "text": "und",
-          "start": 164.0,
+          "start": 164,
           "end": 164.36
         },
         {
@@ -24594,11 +23134,11 @@
         {
           "text": "ich",
           "start": 17.76,
-          "end": 18.0
+          "end": 18
         },
         {
           "text": "immer",
-          "start": 18.0,
+          "start": 18,
           "end": 18.26
         },
         {
@@ -24724,11 +23264,11 @@
         {
           "text": "durch",
           "start": 30.42,
-          "end": 31.0
+          "end": 31
         },
         {
           "text": "den",
-          "start": 31.0,
+          "start": 31,
           "end": 31.38
         },
         {
@@ -24819,11 +23359,11 @@
         {
           "text": "Morgen",
           "start": 40.7,
-          "end": 41.0
+          "end": 41
         },
         {
           "text": "ist",
-          "start": 41.0,
+          "start": 41,
           "end": 41.54
         },
         {
@@ -24844,11 +23384,11 @@
         {
           "text": "mit",
           "start": 42.7,
-          "end": 43.0
+          "end": 43
         },
         {
           "text": "dem",
-          "start": 43.0,
+          "start": 43,
           "end": 43.18
         },
         {
@@ -24969,11 +23509,11 @@
         {
           "text": "Die",
           "start": 55.12,
-          "end": 56.0
+          "end": 56
         },
         {
           "text": "frische",
-          "start": 56.0,
+          "start": 56,
           "end": 56.34
         },
         {
@@ -25169,21 +23709,21 @@
         {
           "text": "nicht",
           "start": 89.5,
-          "end": 90.0
+          "end": 90
         },
         {
           "text": "so",
-          "start": 90.0,
+          "start": 90,
           "end": 90.62
         },
         {
           "text": "weit",
           "start": 90.62,
-          "end": 91.0
+          "end": 91
         },
         {
           "text": "habe",
-          "start": 91.0,
+          "start": 91,
           "end": 91.68
         },
         {
@@ -25299,11 +23839,11 @@
         {
           "text": "ohne",
           "start": 103.6,
-          "end": 104.0
+          "end": 104
         },
         {
           "text": "Stress",
-          "start": 104.0,
+          "start": 104,
           "end": 104.62
         },
         {
@@ -25484,7 +24024,7 @@
         {
           "text": "Luft,",
           "start": 122.52,
-          "end": 123.0
+          "end": 123
         },
         {
           "text": "die",
@@ -25654,11 +24194,11 @@
         {
           "text": "Morgen",
           "start": 141.12,
-          "end": 142.0
+          "end": 142
         },
         {
           "text": "fahre",
-          "start": 142.0,
+          "start": 142,
           "end": 142.46
         },
         {
@@ -25701,7 +24241,7 @@
         },
         {
           "text": "Schon lange träume ich von Hamburg.",
-          "start": 14.0,
+          "start": 14,
           "end": 16.1
         },
         {
@@ -25903,7 +24443,7 @@
         },
         {
           "text": "Schon",
-          "start": 14.0,
+          "start": 14,
           "end": 14.58
         },
         {
@@ -26114,11 +24654,11 @@
         {
           "text": "mein",
           "start": 30.68,
-          "end": 31.0
+          "end": 31
         },
         {
           "text": "Koffer",
-          "start": 31.0,
+          "start": 31,
           "end": 31.68
         },
         {
@@ -26189,21 +24729,21 @@
         {
           "text": "neuer",
           "start": 38.7,
-          "end": 39.0
+          "end": 39
         },
         {
           "text": "Ort,",
-          "start": 39.0,
+          "start": 39,
           "end": 39.6
         },
         {
           "text": "am",
           "start": 39.68,
-          "end": 40.0
+          "end": 40
         },
         {
           "text": "Samstag",
-          "start": 40.0,
+          "start": 40,
           "end": 40.46
         },
         {
@@ -26279,11 +24819,11 @@
         {
           "text": "auf",
           "start": 53.52,
-          "end": 54.0
+          "end": 54
         },
         {
           "text": "dich",
-          "start": 54.0,
+          "start": 54,
           "end": 54.4
         },
         {
@@ -26314,11 +24854,11 @@
         {
           "text": "ich",
           "start": 67.68,
-          "end": 68.0
+          "end": 68
         },
         {
           "text": "nehme",
-          "start": 68.0,
+          "start": 68,
           "end": 68.22
         },
         {
@@ -26349,11 +24889,11 @@
         {
           "text": "Am",
           "start": 70.26,
-          "end": 71.0
+          "end": 71
         },
         {
           "text": "Samstag",
-          "start": 71.0,
+          "start": 71,
           "end": 71.44
         },
         {
@@ -26409,11 +24949,11 @@
         {
           "text": "Uhr",
           "start": 74.7,
-          "end": 75.0
+          "end": 75
         },
         {
           "text": "ab",
-          "start": 75.0,
+          "start": 75,
           "end": 75.44
         },
         {
@@ -26469,11 +25009,11 @@
         {
           "text": "mein",
           "start": 79.8,
-          "end": 80.0
+          "end": 80
         },
         {
           "text": "Zug",
-          "start": 80.0,
+          "start": 80,
           "end": 80.38
         },
         {
@@ -26654,7 +25194,7 @@
         {
           "text": "Dodu,",
           "start": 99.16,
-          "end": 100.0
+          "end": 100
         },
         {
           "text": "Hamburg,",
@@ -27082,12 +25622,12 @@
       "cues": [
         {
           "text": "Heute Morgen schreibt mir mir,",
-          "start": 0.0,
+          "start": 0,
           "end": 2.12
         },
         {
           "text": "sie fragt hast du heute Zeit",
-          "start": 4.0,
+          "start": 4,
           "end": 5.86
         },
         {
@@ -27209,7 +25749,7 @@
       "wordTimestamps": [
         {
           "text": "Heute",
-          "start": 0.0,
+          "start": 0,
           "end": 0.86
         },
         {
@@ -27234,7 +25774,7 @@
         },
         {
           "text": "sie",
-          "start": 4.0,
+          "start": 4,
           "end": 4.14
         },
         {
@@ -27320,11 +25860,11 @@
         {
           "text": "Handy",
           "start": 10.54,
-          "end": 11.0
+          "end": 11
         },
         {
           "text": "liegt",
-          "start": 11.0,
+          "start": 11,
           "end": 11.54
         },
         {
@@ -28236,7 +26776,7 @@
           "text": "Gute Freunde bleiben nicht nur im Bild,"
         },
         {
-          "start": 78.0,
+          "start": 78,
           "end": 82.94,
           "text": "sie hören zu, wenn das Leben laut wird."
         },
@@ -28251,7 +26791,7 @@
           "text": "An der alten Bank am Fluss warten wir."
         },
         {
-          "start": 102.0,
+          "start": 102,
           "end": 106.14,
           "text": "Manche Freundschaften finden zurück."
         },
@@ -28686,7 +27226,7 @@
         },
         {
           "text": "das",
-          "start": 55.0,
+          "start": 55,
           "end": 55.14
         },
         {
@@ -28882,11 +27422,11 @@
         {
           "text": "all",
           "start": 82.56,
-          "end": 83.0
+          "end": 83
         },
         {
           "text": "my",
-          "start": 83.0,
+          "start": 83,
           "end": 83.6
         },
         {
@@ -29204,7 +27744,7 @@
     {
       "objectKey": "music/b1/day-11/Nicht einer allein.mp3",
       "recordingSha256": "2d58310c88f5d543f89039f00d32cb187fc7b7ac10902f8cc00e3483325b978e",
-      "duration": 92.0,
+      "duration": 92,
       "trackId": "r2-b1-day-11-b64_TmljaHQgZWluZXIgYWxsZWluLm1wMw",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
@@ -29571,11 +28111,11 @@
         {
           "text": "echte",
           "start": 50.64,
-          "end": 51.0
+          "end": 51
         },
         {
           "text": "Gespräche",
-          "start": 51.0,
+          "start": 51,
           "end": 51.96
         },
         {
@@ -30758,16 +29298,16 @@
         },
         {
           "start": 73.4,
-          "end": 77.0,
+          "end": 77,
           "text": "Ein Plan kann sich ganz schnell ändern,"
         },
         {
-          "start": 77.0,
-          "end": 82.0,
+          "start": 77,
+          "end": 82,
           "text": "doch eine Lösung gibt es oft."
         },
         {
-          "start": 82.0,
+          "start": 82,
           "end": 83.74,
           "text": "Wir bleiben ruhig und fragen nach."
         },
@@ -30777,7 +29317,7 @@
           "text": "Mia lacht, als wir endlich aussteigen."
         },
         {
-          "start": 99.0,
+          "start": 99,
           "end": 103.58,
           "text": "Aus dem Problem wurde eine kleine Geschichte."
         },
@@ -30797,7 +29337,7 @@
     {
       "objectKey": "music/b1/day-27/Vor unserer Tür.mp3",
       "recordingSha256": "9813abe4cc3918693e7756137169fc12a1178bb7cac6afcc35c792e583a820c8",
-      "duration": 156.0,
+      "duration": 156,
       "trackId": "r2-b1-day-27-b64_Vm9yIHVuc2VyZXIgVMO8ci5tcDM",
       "timingStatus": "estimated",
       "timingMethod": "Whisper small German word timestamps; teacher listening review required",
@@ -31249,11 +29789,11 @@
         {
           "text": "weiter",
           "start": 55.94,
-          "end": 57.0
+          "end": 57
         },
         {
           "text": "Hm,",
-          "start": 57.0,
+          "start": 57,
           "end": 58.86
         },
         {
@@ -31404,11 +29944,11 @@
         {
           "text": "machen",
           "start": 88.08,
-          "end": 89.0
+          "end": 89
         },
         {
           "text": "muss.",
-          "start": 89.0,
+          "start": 89,
           "end": 89.54
         },
         {
@@ -31539,11 +30079,11 @@
         {
           "text": "Alltag",
           "start": 130.54,
-          "end": 131.0
+          "end": 131
         },
         {
           "text": "sieht",
-          "start": 131.0,
+          "start": 131,
           "end": 131.36
         },
         {
@@ -31780,11 +30320,11 @@
         {
           "text": " Freitagabend",
           "start": 16.22,
-          "end": 17.0
+          "end": 17
         },
         {
           "text": " geh",
-          "start": 17.0,
+          "start": 17,
           "end": 17.22
         },
         {
@@ -32185,11 +30725,11 @@
         {
           "text": " Dann",
           "start": 59.6,
-          "end": 61.0
+          "end": 61
         },
         {
           "text": " frage",
-          "start": 61.0,
+          "start": 61,
           "end": 61.44
         },
         {
