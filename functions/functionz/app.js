@@ -819,7 +819,7 @@ app.use(
 );
 
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
-const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels } = require("./levelEnrollmentAccess");
+const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
   if (!req.headers.authorization || (!limitedPracticePath.test(req.path) && req.path !== "/mock/practice/review")) return next();
@@ -832,6 +832,9 @@ async function enforceTrialPractice(req, res, next) {
     const profile = match?.data || {};
     if (ownsEnrollmentProfile(match, identity) && !profile.isTutor && !["admin","tutor","staff"].includes(String(profile.role||"").toLowerCase()) && profile.accountType !== "exam_only") {
       const rows = await enrollmentRows(match.snap.ref);
+      if (/^\/course-media\/c[12]\/audio-url$/.test(req.path)) {
+        req.courseMediaEnrollment = { profileId: match.snap.id, rows };
+      }
       if (req.path === "/speaking/analyze" || req.path === "/speaking/interaction-score") { req.levelEnrollmentPractice = { profile, rows }; }
       else if (practiceBlocked(req, profile, rows)) return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
     }
@@ -1706,7 +1709,15 @@ app.get("/course-media/c2/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getC2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = await enrolledCourseMediaAccess({
+      authedUser,
+      profileMatch,
+      existingEnrollment: req.courseMediaEnrollment,
+      level: "C2",
+      activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
+      hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
+      legacyBlockReason: getC2MediaAccessBlockReason({ authedUser, student }),
+    });
     if (accessBlockReason) {
       return res.status(403).json({
         error: "C2 audio access is not available for this account.",
@@ -1750,7 +1761,15 @@ app.get("/course-media/c1/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getC1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = await enrolledCourseMediaAccess({
+      authedUser,
+      profileMatch,
+      existingEnrollment: req.courseMediaEnrollment,
+      level: "C1",
+      activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
+      hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
+      legacyBlockReason: getC1MediaAccessBlockReason({ authedUser, student }),
+    });
     if (accessBlockReason) {
       return res.status(403).json({
         error: "C1 audio access is not available for this account.",
