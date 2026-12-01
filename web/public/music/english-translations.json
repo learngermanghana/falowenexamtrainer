@@ -5758,6 +5758,156 @@
           "en": "Have a safe journey!"
         }
       ]
+    },
+    {
+      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
+      "recordingSha256": "042333f3d0481066d7109011e7af7a10e9cf0282180871f506fa2c0d64aa1171",
+      "lines": [
+        {
+          "de": "Hmm, yeah …",
+          "en": "Hmm, yeah …"
+        },
+        {
+          "de": "Oh, oh …",
+          "en": "Oh, oh …"
+        },
+        {
+          "de": "Es ist sieben Uhr am Morgen,",
+          "en": "It's seven in the morning,"
+        },
+        {
+          "de": "mein Kaffee steht schon auf dem Tisch.",
+          "en": "my coffee is already on the table."
+        },
+        {
+          "de": "Heute muss ich früh zur Arbeit,",
+          "en": "Today I have to go to work early,"
+        },
+        {
+          "de": "doch mein Schlüssel fehlt.",
+          "en": "but my key is missing."
+        },
+        {
+          "de": "Wo ist mein Schlüssel?",
+          "en": "Where is my key?"
+        },
+        {
+          "de": "Wo kann er sein?",
+          "en": "Where could it be?"
+        },
+        {
+          "de": "Liegt er auf dem Tisch?",
+          "en": "Is it on the table?"
+        },
+        {
+          "de": "Oder im Schrank?",
+          "en": "Or in the cupboard?"
+        },
+        {
+          "de": "Unter dem Bett? (Oh, oh …)",
+          "en": "Under the bed? (Oh, oh …)"
+        },
+        {
+          "de": "Neben der Tür?",
+          "en": "Next to the door?"
+        },
+        {
+          "de": "Wo ist mein Schlüssel?",
+          "en": "Where is my key?"
+        },
+        {
+          "de": "Er war doch hier!",
+          "en": "It was right here!"
+        },
+        {
+          "de": "Meine Jacke hängt an der Tür,",
+          "en": "My jacket is hanging on the door,"
+        },
+        {
+          "de": "meine Tasche steht am Schrank.",
+          "en": "my bag is next to the cupboard."
+        },
+        {
+          "de": "Auf dem Sofa liegt mein Handy,",
+          "en": "My phone is on the sofa,"
+        },
+        {
+          "de": "unter dem Tisch liegt ein Buch.",
+          "en": "there's a book under the table."
+        },
+        {
+          "de": "Der Bus kommt in zehn Minuten,",
+          "en": "The bus arrives in ten minutes,"
+        },
+        {
+          "de": "und ich bin noch nicht bereit.",
+          "en": "and I'm not ready yet."
+        },
+        {
+          "de": "Dann greife ich in meine Jacke,",
+          "en": "Then I reach into my jacket,"
+        },
+        {
+          "de": "da ist er die ganze Zeit!",
+          "en": "it's been there the whole time!"
+        },
+        {
+          "de": "Wo ist mein Schlüssel? (Oh, yeah …)",
+          "en": "Where is my key? (Oh, yeah …)"
+        },
+        {
+          "de": "Wo kann er sein?",
+          "en": "Where could it be?"
+        },
+        {
+          "de": "Liegt er auf dem Tisch?",
+          "en": "Is it on the table?"
+        },
+        {
+          "de": "Oder im Schrank?",
+          "en": "Or in the cupboard?"
+        },
+        {
+          "de": "Unter dem Bett? (Hmm, hmm …)",
+          "en": "Under the bed? (Hmm, hmm …)"
+        },
+        {
+          "de": "Neben der Tür?",
+          "en": "Next to the door?"
+        },
+        {
+          "de": "Jetzt hab ich meinen Schlüssel,",
+          "en": "Now I've got my key,"
+        },
+        {
+          "de": "jetzt ist er hier!",
+          "en": "now it's here!"
+        },
+        {
+          "de": "Die Tasche in der Hand,",
+          "en": "My bag in my hand,"
+        },
+        {
+          "de": "den Schlüssel in der Tasche.",
+          "en": "my key in my bag."
+        },
+        {
+          "de": "Jetzt kann ich endlich gehen,",
+          "en": "Now I can finally go,"
+        },
+        {
+          "de": "hoffentlich kommt der Bus noch nicht.",
+          "en": "I hope the bus doesn't arrive just yet."
+        },
+        {
+          "de": "Oh, oh …",
+          "en": "Oh, oh …"
+        },
+        {
+          "de": "Jetzt kann ich gehen.",
+          "en": "Now I can go."
+        }
+      ]
     }
   ],
   "drafts": [
@@ -6638,84 +6788,6 @@
         {
           "de": "Mit Falowen finde ich den Weg.",
           "en": "With Falowen, I find my way."
-        }
-      ]
-    },
-    {
-      "source": "course-draft",
-      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
-      "level": "A1",
-      "day": 18,
-      "assignmentKey": "A1-12.1",
-      "draftTitle": "Wo ist mein Schlüssel?",
-      "lines": [
-        {
-          "de": "Ich suche meinen Schlüssel.",
-          "en": "I'm looking for my key."
-        },
-        {
-          "de": "Er liegt nicht auf dem Tisch.",
-          "en": "It's not on the table."
-        },
-        {
-          "de": "Mia fragt: Ist er in der Tasche?",
-          "en": "Mia asks: Is it in the bag?"
-        },
-        {
-          "de": "Ich sehe in die Tasche.",
-          "en": "I look inside the bag."
-        },
-        {
-          "de": "Auf dem Tisch, in der Tasche.",
-          "en": "On the table, in the bag."
-        },
-        {
-          "de": "Unter dem Stuhl, neben mir.",
-          "en": "Under the chair, next to me."
-        },
-        {
-          "de": "Wo ist er? Jetzt sehe ich ihn!",
-          "en": "Where is it? Now I can see it!"
-        },
-        {
-          "de": "Mein Schlüssel liegt unter dem Buch.",
-          "en": "My key is under the book."
-        },
-        {
-          "de": "Ich nehme ihn in die Hand.",
-          "en": "I take it in my hand."
-        },
-        {
-          "de": "Dann gehe ich mit Mia",
-          "en": "Then I go with Mia"
-        },
-        {
-          "de": "zum Bäcker um die Ecke.",
-          "en": "to the bakery around the corner."
-        },
-        {
-          "de": "Auf dem Tisch, in der Tasche.",
-          "en": "On the table, in the bag."
-        },
-        {
-          "de": "Unter dem Stuhl, neben mir.",
-          "en": "Under the chair, next to me."
-        },
-        {
-          "de": "Wo ist er? Jetzt sehe ich ihn!",
-          "en": "Where is it? Now I can see it!"
-        },
-        {
-          "de": "Jetzt habe ich meinen Schlüssel.",
-          "en": "Now I have my key."
-        },
-        {
-          "de": "Und wir sind schon unterwegs.",
-          "en": "And we're already on our way."
-        },
-        {
-          "de": "Bei Falowen weiß ich, wo es liegt.",
-          "en": "At Falowen, I know where it is."
         }
       ]
     },
@@ -12448,170 +12520,6 @@
         {
           "de": "Copyright",
           "en": "Copyright"
-        }
-      ]
-    },
-    {
-      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
-      "recordingSha256": "78f01a9df35bb0ea09b8218a730ab190ede2f4c91ed7d7cf163611ffa516b54e",
-      "source": "automatic-transcript",
-      "translationMethod": "Assistant-authored English of the displayed automatic German transcript; unclear source fragments are marked, not audio-verified.",
-      "lines": [
-        {
-          "de": "Ich möchte heute einkaufen gehen, doch wo ist",
-          "en": "I would like to go shopping today, but where"
-        },
-        {
-          "de": "nur mein Schlüssel?",
-          "en": "is my key?"
-        },
-        {
-          "de": "Ich suche ihn im ganzen Haus, ich kann",
-          "en": "I search the whole house for it, but unfortunately"
-        },
-        {
-          "de": "ihn leider nicht sehen.",
-          "en": "I cannot see it."
-        },
-        {
-          "de": "Ich schaue auf den Tisch,",
-          "en": "I look at the table,"
-        },
-        {
-          "de": "dort liegt nun mein Handy.",
-          "en": "Only my phone is lying there now."
-        },
-        {
-          "de": "Ich suche in meiner Tasche, doch mein Schlüssel",
-          "en": "I look in my bag, but my key"
-        },
-        {
-          "de": "ist nicht da.",
-          "en": "is not there."
-        },
-        {
-          "de": "Vielleicht liegt er auf dem Sofa,",
-          "en": "Maybe he's lying on the sofa,"
-        },
-        {
-          "de": "vielleicht liegt er unter dem Bett Ich schaue",
-          "en": "Perhaps it is under the bed. I look"
-        },
-        {
-          "de": "neben die Lampe, doch dort finde ich ihn",
-          "en": "beside the lamp, but there I cannot find"
-        },
-        {
-          "de": "nicht Wo ist mein Schlösser?",
-          "en": "it. Where are my locks [unclear transcript]?"
-        },
-        {
-          "de": "Wo kann er sein?",
-          "en": "Where could it be?"
-        },
-        {
-          "de": "Auf dem Tisch?",
-          "en": "On the table?"
-        },
-        {
-          "de": "Nein, nein, nein Unter dem Stuhl oder hinter",
-          "en": "No, no, no. Under the chair or behind"
-        },
-        {
-          "de": "der Tür Ich suche überall nach Ihnen In",
-          "en": "the door? I look everywhere for it [unclear transcript]. In"
-        },
-        {
-          "de": "der Tasche, in dem Bett, zwischen den Büchern",
-          "en": "the bag, in the bed, between the books"
-        },
-        {
-          "de": "im Regal Ich schaue hier,",
-          "en": "on the shelf. I look here,"
-        },
-        {
-          "de": "ich schaue dort Wo ist mein Schlüssel?",
-          "en": "I look there. Where is my key?"
-        },
-        {
-          "de": "Mir kommt und fragt mich, warum bist du",
-          "en": "Mir [unclear name] comes and asks me why are you"
-        },
-        {
-          "de": "noch zu Hause?",
-          "en": "still at home?"
-        },
-        {
-          "de": "Ich sage, suche meinen Schlüssel Ich möchte endlich",
-          "en": "I say I am looking for my key. I would finally like to"
-        },
-        {
-          "de": "raus Sie schaut auf den kleinen Tisch, dort",
-          "en": "leave. She looks at the small table. There"
-        },
-        {
-          "de": "liegt ein großes Buch Unter dem Buch liegt",
-          "en": "is a big book. Under the book is"
-        },
-        {
-          "de": "mein Schlüssel, jetzt ist meine Suche vorbei Ich",
-          "en": "my key. Now my search is over. I"
-        },
-        {
-          "de": "nehme meine Schlüssel und stecke ihn in die",
-          "en": "take my key and put it in my"
-        },
-        {
-          "de": "Tasche",
-          "en": "bag."
-        },
-        {
-          "de": "Ich ziehe meine Jacke an, jetzt können wir",
-          "en": "I put on my jacket. Now we can"
-        },
-        {
-          "de": "endlich gehen Wo ist mein Schlüssel?",
-          "en": "finally go. Where is my key?"
-        },
-        {
-          "de": "Jetzt weiß ich es Er liegt unter meinem",
-          "en": "Now I know. It is under my"
-        },
-        {
-          "de": "Buch, nicht auf dem Sofa, mich hinter der",
-          "en": "book, not on the sofa, [unclear transcript] behind the"
-        },
-        {
-          "de": "Tür Ich habe ihn endlich gefunden Auf dem",
-          "en": "door. I have finally found it. On the"
-        },
-        {
-          "de": "Tisch und da den Buch Neben der Lampe",
-          "en": "table and under the book [unclear transcript], beside the lamp,"
-        },
-        {
-          "de": "hinter der Tür Jetzt habe ich meinen Schlüssel",
-          "en": "behind the door. Now I have my key"
-        },
-        {
-          "de": "Und geh' mit mir aus dem Haus Wir",
-          "en": "and leave the house with me [unclear transcript]. We"
-        },
-        {
-          "de": "gehen zusammen zum Bäcker Wer ist gleich um",
-          "en": "walk to the bakery together. Who is just around"
-        },
-        {
-          "de": "die Ecke?",
-          "en": "the corner [unclear transcript]?"
-        },
-        {
-          "de": "Mein Schlüssel ist in meiner Tasche So jetzt",
-          "en": "My key is in my bag. Now"
-        },
-        {
-          "de": "komm' der Tag beginn'",
-          "en": "come on, let the day begin [unclear transcript]."
         }
       ]
     },

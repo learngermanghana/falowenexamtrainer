@@ -318,6 +318,64 @@
           "hint": "Antworte mit „Ich möchte nach … reisen, weil …“ oder erzähle von deinem Heimatland."
         }
       ]
+    },
+    "r2-a1-day-18-b64_V28gaXN0IG1laW4gU2NobMO8c3NlbF8ubXAz": {
+      "assignmentKey": "A1-12.1",
+      "title": "Wo ist mein Schlüssel?",
+      "summary": "Finding a missing key before work",
+      "lyrics": "[Intro]\nHmm, yeah …\nOh, oh …\n\n[Verse 1]\nEs ist sieben Uhr am Morgen,\nmein Kaffee steht schon auf dem Tisch.\nHeute muss ich früh zur Arbeit,\ndoch mein Schlüssel fehlt.\n\n[Chorus]\nWo ist mein Schlüssel?\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Oh, oh …)\nNeben der Tür?\nWo ist mein Schlüssel?\nEr war doch hier!\n\n[Verse 2]\nMeine Jacke hängt an der Tür,\nmeine Tasche steht am Schrank.\nAuf dem Sofa liegt mein Handy,\nunter dem Tisch liegt ein Buch.\n\nDer Bus kommt in zehn Minuten,\nund ich bin noch nicht bereit.\nDann greife ich in meine Jacke,\nda ist er die ganze Zeit!\n\n[Chorus]\nWo ist mein Schlüssel? (Oh, yeah …)\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Hmm, hmm …)\nNeben der Tür?\nJetzt hab ich meinen Schlüssel,\njetzt ist er hier!\n\n[Outro]\nDie Tasche in der Hand,\nden Schlüssel in der Tasche.\nJetzt kann ich endlich gehen,\nhoffentlich kommt der Bus noch nicht.\n\nOh, oh …\nJetzt kann ich gehen.",
+      "vocabulary": [
+        {
+          "de": "der Schlüssel",
+          "en": "key"
+        },
+        {
+          "de": "auf dem Tisch",
+          "en": "on the table"
+        },
+        {
+          "de": "unter dem Bett",
+          "en": "under the bed"
+        },
+        {
+          "de": "neben der Tür",
+          "en": "next to the door"
+        },
+        {
+          "de": "in der Jacke",
+          "en": "in the jacket"
+        }
+      ],
+      "questions": [
+        {
+          "type": "listening",
+          "prompt": "Was sucht die Person am Morgen?",
+          "answer": "Ihren Schlüssel.",
+          "options": [
+            "Ihren Schlüssel.",
+            "Ihr Handy.",
+            "Ihr Buch."
+          ],
+          "correctIndex": 0
+        },
+        {
+          "type": "listening",
+          "prompt": "Wo findet die Person den Schlüssel?",
+          "answer": "In ihrer Jacke.",
+          "options": [
+            "Unter dem Buch.",
+            "In ihrer Jacke.",
+            "Auf dem Sofa."
+          ],
+          "correctIndex": 1
+        },
+        {
+          "type": "speaking",
+          "prompt": "Wo liegt dein Schlüssel normalerweise?",
+          "hint": "Verwende auf, unter, neben oder in."
+        }
+      ],
+      "courseUrl": "https://www.falowen.app/campus/course/two-case-prepositions-wechselpraepositionen-day-18?view=workbook"
     }
   }
 }
