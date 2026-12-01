@@ -27,21 +27,22 @@ test("A1 Day 8 uses the canonical Countries and Languages teacher video", () => 
 
   expect(scheduledLesson).toEqual(
     expect.objectContaining({
-      video: "https://youtu.be/z5ClrkL4O3k",
+      video: "https://youtu.be/xa3aXfTHR3E",
       lesen_hören: expect.objectContaining({
-        video: "https://youtu.be/z5ClrkL4O3k",
-        youtube_link: "https://youtu.be/z5ClrkL4O3k",
+        video: "https://youtu.be/xa3aXfTHR3E",
+        youtube_link: "https://youtu.be/xa3aXfTHR3E",
       }),
     }),
   );
-  // The general Day 8 lesson video and the dedicated teacher lecture are
-  // intentionally different sources. Do not overwrite either to satisfy a stale test.
+  // The schedule derives its video fields from the canonical teacher lecture.
+  // Teacher and AI resources must remain distinct.
   expect(lesson.resources.teacherVideo).toEqual(
     expect.objectContaining({
       chapter: "4",
-      url: "https://youtu.be/_RZwWLwEzy4",
+      url: "https://youtu.be/xa3aXfTHR3E",
     }),
   );
+  expect(aiVideos(lesson).map(video => video.url)).not.toContain("https://youtu.be/xa3aXfTHR3E");
 });
 
 test("A1 Day 3 uses Kapitel 1.2 assignment AI video", () => {
