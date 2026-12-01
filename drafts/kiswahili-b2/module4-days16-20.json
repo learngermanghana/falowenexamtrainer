@@ -14,103 +14,128 @@
       "vocab": [
         {
           "term": "faragha",
-          "english": "privacy"
+          "english": "privacy",
+          "example": "Faragha ya watumiaji inapaswa kuheshimiwa hata wanapotumia huduma za bure."
         },
         {
           "term": "data binafsi",
-          "english": "personal data"
+          "english": "personal data",
+          "example": "Kabla ya kushiriki data binafsi, soma masharti ya huduma kwa makini."
         },
         {
           "term": "idhini",
-          "english": "consent"
+          "english": "consent",
+          "example": "Idhini ya mtumiaji iwe ya hiari na itokane na maelezo yanayoeleweka."
         },
         {
           "term": "uchakataji wa data",
-          "english": "data processing"
+          "english": "data processing",
+          "example": "Uchakataji wa data unapaswa kuwa na madhumuni yaliyofafanuliwa."
         },
         {
           "term": "usalama wa kidijitali",
-          "english": "digital security"
+          "english": "digital security",
+          "example": "Usalama wa kidijitali unahitaji teknolojia imara pamoja na elimu ya watumiaji."
         },
         {
           "term": "nenosiri",
-          "english": "password"
+          "english": "password",
+          "example": "Badilisha nenosiri iwapo unashuku kuwa mtu mwingine amelijua."
         },
         {
           "term": "utambulisho",
-          "english": "identity"
+          "english": "identity",
+          "example": "Kampuni inapaswa kueleza kwa nini inahitaji kuthibitisha utambulisho wa mteja."
         },
         {
           "term": "ufichuzi",
-          "english": "disclosure"
+          "english": "disclosure",
+          "example": "Ufichuzi wa taarifa bila idhini unaweza kuharibu uaminifu wa jamii."
         },
         {
           "term": "unyanyasaji mtandaoni",
-          "english": "online harassment"
+          "english": "online harassment",
+          "example": "Shule inaweza kuweka njia salama za kuripoti unyanyasaji mtandaoni."
         },
         {
           "term": "akaunti",
-          "english": "account"
+          "english": "account",
+          "example": "Funga akaunti usiyoitumia ikiwa huna sababu ya kuihifadhi."
         },
         {
           "term": "mipangilio",
-          "english": "settings"
+          "english": "settings",
+          "example": "Kagua mipangilio ya faragha kabla ya kuchapisha picha."
         },
         {
           "term": "uwazi",
-          "english": "transparency"
+          "english": "transparency",
+          "example": "Uwazi kuhusu matumizi ya data unasaidia watu kufanya maamuzi."
         },
         {
           "term": "uwajibikaji",
-          "english": "accountability"
+          "english": "accountability",
+          "example": "Uwajibikaji unamaanisha pia kueleza hatua zilizochukuliwa baada ya tatizo."
         },
         {
           "term": "ufuatiliaji",
-          "english": "tracking"
+          "english": "tracking",
+          "example": "Ufuatiliaji wa tabia za watumiaji unaweza kuibua maswali kuhusu faragha."
         },
         {
           "term": "matangazo yaliyolengwa",
-          "english": "targeted advertising"
+          "english": "targeted advertising",
+          "example": "Baadhi ya huduma hutumia historia ya utafutaji kuonyesha matangazo yaliyolengwa."
         },
         {
           "term": "kanuni",
-          "english": "regulations"
+          "english": "regulations",
+          "example": "Kanuni za ulinzi wa data zinapaswa kueleweka kwa watu wa kawaida."
         },
         {
           "term": "mtumiaji",
-          "english": "user"
+          "english": "user",
+          "example": "Mtumiaji awe na uwezo wa kukataa matumizi yasiyo ya lazima ya taarifa zake."
         },
         {
           "term": "mtoa huduma",
-          "english": "service provider"
+          "english": "service provider",
+          "example": "Mtoa huduma ana wajibu wa kueleza jinsi anavyolinda taarifa za wateja."
         },
         {
           "term": "ushahidi",
-          "english": "evidence"
+          "english": "evidence",
+          "example": "Tofautisha ushahidi wa uvujaji wa taarifa na tuhuma ambazo hazijathibitishwa."
         },
         {
           "term": "ulinzi",
-          "english": "protection"
+          "english": "protection",
+          "example": "Ulinzi wa faragha haupaswi kutegemea uwezo wa mtu kutumia teknolojia pekee."
         },
         {
           "term": "kibali",
-          "english": "permission"
+          "english": "permission",
+          "example": "Omba kibali kabla ya kuchapisha picha inayomhusu mtu mwingine."
         },
         {
           "term": "kushiriki",
-          "english": "to share"
+          "english": "to share",
+          "example": "Tukiamua kushiriki taarifa, tuzingatie madhumuni na hadhira inayotarajiwa."
         },
         {
           "term": "kufuta",
-          "english": "to delete"
+          "english": "to delete",
+          "example": "Watumiaji wanapaswa kujua kama wanaweza kufuta taarifa zao."
         },
         {
           "term": "kuthibitisha",
-          "english": "to verify"
+          "english": "to verify",
+          "example": "Ni muhimu kuthibitisha chanzo cha ujumbe kabla ya kufungua kiungo."
         },
         {
           "term": "hatari",
-          "english": "risk"
+          "english": "risk",
+          "example": "Hatari ya taarifa kuenea huongezeka pale zinaposhirikiwa hadharani."
         }
       ],
       "grammar": {
@@ -186,103 +211,128 @@
       "vocab": [
         {
           "term": "nishati jadidifu",
-          "english": "renewable energy"
+          "english": "renewable energy",
+          "example": "Nishati jadidifu inaweza kupunguza utegemezi wa baadhi ya vyanzo vya nishati vinavyochafua mazingira."
         },
         {
           "term": "umeme",
-          "english": "electricity"
+          "english": "electricity",
+          "example": "Upatikanaji wa umeme unaweza kuboresha huduma katika vituo vya afya."
         },
         {
           "term": "jua",
-          "english": "sun"
+          "english": "sun",
+          "example": "Nishati ya jua inategemea hali ya hewa na uwezo wa kuhifadhi umeme."
         },
         {
           "term": "upepo",
-          "english": "wind"
+          "english": "wind",
+          "example": "Kabla ya kufunga mitambo ya upepo, wataalamu wachunguze mazingira ya eneo."
         },
         {
           "term": "betri",
-          "english": "battery"
+          "english": "battery",
+          "example": "Betri zinaweza kuhifadhi umeme kwa matumizi ya baadaye."
         },
         {
           "term": "gridi",
-          "english": "grid"
+          "english": "grid",
+          "example": "Kuunganisha kijiji na gridi kunaweza kuhitaji miundombinu mipya."
         },
         {
           "term": "uwekezaji",
-          "english": "investment"
+          "english": "investment",
+          "example": "Uwekezaji katika teknolojia upimwe kwa faida na gharama za muda mrefu."
         },
         {
           "term": "matengenezo",
-          "english": "maintenance"
+          "english": "maintenance",
+          "example": "Matengenezo ya mara kwa mara yanaweza kupunguza hitilafu za vifaa."
         },
         {
           "term": "gharama",
-          "english": "cost"
+          "english": "cost",
+          "example": "Gharama za uendeshaji zilinganishwe na mapato yanayotarajiwa."
         },
         {
           "term": "gharama za awali",
-          "english": "upfront costs"
+          "english": "upfront costs",
+          "example": "Gharama za awali zinaweza kuwa kikwazo kwa kaya zenye kipato kidogo."
         },
         {
           "term": "upatikanaji",
-          "english": "access"
+          "english": "access",
+          "example": "Upatikanaji wa huduma si sawa iwapo kaya haziwezi kumudu ada."
         },
         {
           "term": "utafiti",
-          "english": "research"
+          "english": "research",
+          "example": "Utafiti wa muda mrefu unahitajika kabla ya kutoa hitimisho pana."
         },
         {
           "term": "uvumbuzi",
-          "english": "innovation"
+          "english": "innovation",
+          "example": "Uvumbuzi unaweza kutatua tatizo moja na wakati huohuo kuleta changamoto nyingine."
         },
         {
           "term": "majaribio",
-          "english": "trials"
+          "english": "trials",
+          "example": "Majaribio yalifanywa katika maeneo mawili ili kulinganisha matokeo."
         },
         {
           "term": "ushahidi",
-          "english": "evidence"
+          "english": "evidence",
+          "example": "Ushahidi uliowasilishwa haujatosha kuthibitisha kwamba mradi utafaa kila mahali."
         },
         {
           "term": "tathmini",
-          "english": "evaluation"
+          "english": "evaluation",
+          "example": "Tathmini ya mradi ijumuishe maoni ya watumiaji na gharama za matengenezo."
         },
         {
           "term": "uchambuzi",
-          "english": "analysis"
+          "english": "analysis",
+          "example": "Uchambuzi wa takwimu ulionyesha tofauti kati ya uzalishaji na matumizi."
         },
         {
           "term": "uzalishaji",
-          "english": "generation"
+          "english": "generation",
+          "example": "Uzalishaji wa umeme ulipungua wakati hali ya hewa ilipobadilika."
         },
         {
           "term": "matumizi",
-          "english": "usage"
+          "english": "usage",
+          "example": "Matumizi ya nishati yanaweza kupangwa kulingana na mahitaji ya kila kaya."
         },
         {
           "term": "kuegemea",
-          "english": "reliability"
+          "english": "reliability",
+          "example": "Kuegemea chanzo kimoja cha nishati kunaweza kuongeza hatari ya kukatika kwa huduma."
         },
         {
           "term": "kijiji",
-          "english": "village"
+          "english": "village",
+          "example": "Kijiji kilichaguliwa kwa majaribio kwa sababu kilikuwa mbali na gridi."
         },
         {
           "term": "ushirikiano",
-          "english": "cooperation"
+          "english": "cooperation",
+          "example": "Ushirikiano kati ya wahandisi na wakazi unaweza kusaidia kubuni huduma inayofaa."
         },
         {
           "term": "mzalishaji",
-          "english": "producer"
+          "english": "producer",
+          "example": "Mzalishaji wa umeme anapaswa kutoa maelezo kuhusu uwezo wa mitambo."
         },
         {
           "term": "mteja",
-          "english": "customer"
+          "english": "customer",
+          "example": "Mteja anaweza kulinganisha gharama za huduma kabla ya kuchagua mkataba."
         },
         {
           "term": "takwimu",
-          "english": "statistics"
+          "english": "statistics",
+          "example": "Takwimu za mwezi mmoja hazionyeshi lazima hali ya mwaka mzima."
         }
       ],
       "grammar": {
@@ -359,103 +409,128 @@
       "vocab": [
         {
           "term": "utalii endelevu",
-          "english": "sustainable tourism"
+          "english": "sustainable tourism",
+          "example": "Utalii endelevu unazingatia mazingira pamoja na maslahi ya wakazi."
         },
         {
           "term": "mgeni",
-          "english": "visitor"
+          "english": "visitor",
+          "example": "Mgeni anaweza kujifunza kuhusu eneo bila kuharibu urithi wake."
         },
         {
           "term": "mwongoza watalii",
-          "english": "tour guide"
+          "english": "tour guide",
+          "example": "Mwongoza watalii anahitaji kueleza kanuni za uhifadhi kwa wageni."
         },
         {
           "term": "urithi",
-          "english": "heritage"
+          "english": "heritage",
+          "example": "Urithi wa eneo haupaswi kutumiwa kibiashara bila kuwashirikisha wakazi."
         },
         {
           "term": "jamii",
-          "english": "community"
+          "english": "community",
+          "example": "Jamii yenyewe inapaswa kuwa na nafasi katika kupanga shughuli za utalii."
         },
         {
           "term": "kipato",
-          "english": "income"
+          "english": "income",
+          "example": "Kipato cha familia kinaweza kubadilika kadiri idadi ya wageni inavyobadilika."
         },
         {
           "term": "ajira",
-          "english": "employment"
+          "english": "employment",
+          "example": "Ajira za msimu hazitoi uhakika wa kipato mwaka mzima."
         },
         {
           "term": "mapato",
-          "english": "revenue"
+          "english": "revenue",
+          "example": "Mapato ya mradi yanaweza kutumiwa kuboresha huduma za umma."
         },
         {
           "term": "gharama",
-          "english": "cost"
+          "english": "cost",
+          "example": "Gharama za kulinda mazingira zizingatiwe kabla ya kuongeza idadi ya wageni."
         },
         {
           "term": "mazingira",
-          "english": "environment"
+          "english": "environment",
+          "example": "Mazingira safi ni muhimu kwa wakazi na kwa wageni."
         },
         {
           "term": "uhifadhi",
-          "english": "conservation"
+          "english": "conservation",
+          "example": "Uhifadhi wa maliasili unahitaji mipango na rasilimali."
         },
         {
           "term": "ushiriki",
-          "english": "participation"
+          "english": "participation",
+          "example": "Ushiriki wa wakazi husaidia kutambua mahitaji ambayo wawekezaji wanaweza kuyapuuza."
         },
         {
           "term": "maamuzi",
-          "english": "decisions"
+          "english": "decisions",
+          "example": "Maamuzi kuhusu mradi yafanywe baada ya kusikiliza mitazamo tofauti."
         },
         {
           "term": "mkataba",
-          "english": "agreement"
+          "english": "agreement",
+          "example": "Mkataba ueleze wajibu wa kampuni na wa washirika wa ndani."
         },
         {
           "term": "mgawanyo",
-          "english": "distribution"
+          "english": "distribution",
+          "example": "Mgawanyo wa mapato unapaswa kufafanuliwa mapema."
         },
         {
           "term": "faida",
-          "english": "benefit"
+          "english": "benefit",
+          "example": "Faida ya kiuchumi isilinganishwe na idadi ya wageni pekee."
         },
         {
           "term": "hasara",
-          "english": "disadvantage"
+          "english": "disadvantage",
+          "example": "Hasara inayotokana na uchafuzi inaweza kuendelea hata baada ya msimu kuisha."
         },
         {
           "term": "ushahidi",
-          "english": "evidence"
+          "english": "evidence",
+          "example": "Ushahidi kuhusu ajira unahitajika ili kutathmini manufaa ya mradi."
         },
         {
           "term": "uchafuzi",
-          "english": "pollution"
+          "english": "pollution",
+          "example": "Uchafuzi wa maji unaweza kuathiri afya ya wakazi na shughuli za utalii."
         },
         {
           "term": "rasilimali",
-          "english": "resource"
+          "english": "resource",
+          "example": "Rasilimali zinazotumiwa na wageni pia zinahitajika na jamii."
         },
         {
           "term": "kibali",
-          "english": "permit"
+          "english": "permit",
+          "example": "Kibali cha kuendesha shughuli kizingatie kanuni za eneo."
         },
         {
           "term": "mafunzo",
-          "english": "training"
+          "english": "training",
+          "example": "Mafunzo ya waongoza watalii yanaweza kuongeza ubora wa huduma."
         },
         {
           "term": "msimu",
-          "english": "season"
+          "english": "season",
+          "example": "Wakati wa msimu wenye wageni wachache, biashara zinaweza kukosa mapato."
         },
         {
           "term": "usafiri",
-          "english": "transport"
+          "english": "transport",
+          "example": "Usafiri wa pamoja unaweza kupunguza idadi ya magari yanayoingia katika eneo la hifadhi."
         },
         {
           "term": "tathmini",
-          "english": "evaluation"
+          "english": "evaluation",
+          "example": "Tathmini ya mara kwa mara itaonyesha kama makubaliano yanatekelezwa."
         }
       ],
       "grammar": {
@@ -535,103 +610,128 @@
       "vocab": [
         {
           "term": "ushirikiano",
-          "english": "cooperation"
+          "english": "cooperation",
+          "example": "Ushirikiano wa kimataifa unapaswa kuzingatia vipaumbele vya washirika wote."
         },
         {
           "term": "maendeleo",
-          "english": "development"
+          "english": "development",
+          "example": "Maendeleo hayapimwi kwa ongezeko la mapato pekee."
         },
         {
           "term": "ushirika",
-          "english": "partnership"
+          "english": "partnership",
+          "example": "Ushirika wa wakulima unaweza kusimamia ununuzi wa vifaa kwa pamoja."
         },
         {
           "term": "ufadhili",
-          "english": "funding"
+          "english": "funding",
+          "example": "Ufadhili ukikoma ghafla, mradi unaweza kukosa rasilimali za kuendelea."
         },
         {
           "term": "uwezo",
-          "english": "capacity"
+          "english": "capacity",
+          "example": "Uwezo wa taasisi za ndani ujengwe kabla ya kuhamisha majukumu yote."
         },
         {
           "term": "uwajibikaji",
-          "english": "accountability"
+          "english": "accountability",
+          "example": "Uwajibikaji unahitaji maelezo ya matumizi ya fedha na matokeo ya mradi."
         },
         {
           "term": "uwazi",
-          "english": "transparency"
+          "english": "transparency",
+          "example": "Uwazi katika mikataba unaweza kusaidia kuimarisha uaminifu."
         },
         {
           "term": "vipaumbele",
-          "english": "priorities"
+          "english": "priorities",
+          "example": "Vipaumbele vya jamii huenda vikatofautiana na vile vya wafadhili."
         },
         {
           "term": "utegemezi",
-          "english": "dependency"
+          "english": "dependency",
+          "example": "Utegemezi wa ufadhili wa nje unaweza kuathiri mipango ya muda mrefu."
         },
         {
           "term": "ujuzi",
-          "english": "skills"
+          "english": "skills",
+          "example": "Ujuzi unaopatikana kupitia mafunzo unaweza kubaki hata baada ya mradi kuisha."
         },
         {
           "term": "utekelezaji",
-          "english": "implementation"
+          "english": "implementation",
+          "example": "Utekelezaji wa mpango unahitaji ratiba na mgawanyo wazi wa majukumu."
         },
         {
           "term": "tathmini",
-          "english": "evaluation"
+          "english": "evaluation",
+          "example": "Tathmini huru inaweza kutambua mafanikio pamoja na mapungufu."
         },
         {
           "term": "matokeo",
-          "english": "outcomes"
+          "english": "outcomes",
+          "example": "Matokeo yaliyotarajiwa yalinganishwe na matokeo yaliyopatikana."
         },
         {
           "term": "riba",
-          "english": "interest"
+          "english": "interest",
+          "example": "Riba ya mkopo inaweza kuongeza gharama za mradi."
         },
         {
           "term": "deni",
-          "english": "debt"
+          "english": "debt",
+          "example": "Deni lisipodhibitiwa linaweza kupunguza fedha zinazopatikana kwa huduma nyingine."
         },
         {
           "term": "mchango",
-          "english": "contribution"
+          "english": "contribution",
+          "example": "Mchango wa wataalamu wa ndani utambuliwe katika ripoti ya mradi."
         },
         {
           "term": "ushiriki",
-          "english": "participation"
+          "english": "participation",
+          "example": "Ushiriki wa jamii usiwe wa kusikiliza taarifa tu, bali pia wa kutoa maoni."
         },
         {
           "term": "mafunzo",
-          "english": "training"
+          "english": "training",
+          "example": "Mafunzo ya vitendo yanaweza kuwasaidia wafanyakazi kutunza vifaa vipya."
         },
         {
           "term": "teknolojia",
-          "english": "technology"
+          "english": "technology",
+          "example": "Teknolojia inayofaa eneo moja huenda isifae eneo jingine."
         },
         {
           "term": "mkataba",
-          "english": "agreement"
+          "english": "agreement",
+          "example": "Mkataba unaoeleweka unaweza kusaidia kuzuia migogoro ya baadaye."
         },
         {
           "term": "masharti",
-          "english": "conditions"
+          "english": "conditions",
+          "example": "Masharti ya ufadhili yajulikane kabla ya washirika kukubali mradi."
         },
         {
           "term": "ushahidi",
-          "english": "evidence"
+          "english": "evidence",
+          "example": "Ushahidi wa matokeo unahitajika kabla ya kupendekeza upanuzi wa mradi."
         },
         {
           "term": "wadau",
-          "english": "stakeholders"
+          "english": "stakeholders",
+          "example": "Wadau wakipewa nafasi ya kujadili, wanaweza kubaini hatari mapema."
         },
         {
           "term": "rasilimali",
-          "english": "resources"
+          "english": "resources",
+          "example": "Rasilimali chache zinapaswa kutumika kulingana na mahitaji yaliyothibitishwa."
         },
         {
           "term": "uendelevu",
-          "english": "sustainability"
+          "english": "sustainability",
+          "example": "Uendelevu wa mradi unategemea uwezo wa kuendelea bila msaada wa muda mfupi."
         }
       ],
       "grammar": {
@@ -706,103 +806,128 @@
       "vocab": [
         {
           "term": "changamoto",
-          "english": "challenge"
+          "english": "challenge",
+          "example": "Changamoto za baadaye zinahitaji mipango inayoweza kubadilishwa kulingana na hali."
         },
         {
           "term": "suluhisho",
-          "english": "solution"
+          "english": "solution",
+          "example": "Suluhisho linalofaa linapaswa kuzingatia tatizo pamoja na matokeo yasiyotarajiwa."
         },
         {
           "term": "kipaumbele",
-          "english": "priority"
+          "english": "priority",
+          "example": "Kipaumbele kiwekwe kwa hatua inayowanufaisha watu walio katika hali ngumu zaidi."
         },
         {
           "term": "ushahidi",
-          "english": "evidence"
+          "english": "evidence",
+          "example": "Ushahidi utumike kutathmini pendekezo badala ya kutegemea umaarufu wake."
         },
         {
           "term": "utabiri",
-          "english": "forecast"
+          "english": "forecast",
+          "example": "Utabiri unaweza kusaidia katika mipango, lakini hauhakikishi matokeo."
         },
         {
           "term": "kutokuwa na uhakika",
-          "english": "uncertainty"
+          "english": "uncertainty",
+          "example": "Kutokuwa na uhakika kunapaswa kutajwa wazi katika maelezo ya mradi."
         },
         {
           "term": "rasilimali",
-          "english": "resources"
+          "english": "resources",
+          "example": "Rasilimali chache zinaweza kulazimisha jamii kuchagua kati ya mahitaji muhimu."
         },
         {
           "term": "ufadhili",
-          "english": "funding"
+          "english": "funding",
+          "example": "Ufadhili wa muda mfupi hautoshi ikiwa mradi unahitaji matengenezo ya kudumu."
         },
         {
           "term": "ushirikiano",
-          "english": "cooperation"
+          "english": "cooperation",
+          "example": "Ushirikiano kati ya taasisi unaweza kuzuia urudiaji wa kazi."
         },
         {
           "term": "uwajibikaji",
-          "english": "accountability"
+          "english": "accountability",
+          "example": "Uwajibikaji unaimarishwa pale ambapo majukumu yanafafanuliwa mapema."
         },
         {
           "term": "utekelezaji",
-          "english": "implementation"
+          "english": "implementation",
+          "example": "Utekelezaji uanze kwa hatua inayoweza kufuatiliwa na kutathminiwa."
         },
         {
           "term": "tathmini",
-          "english": "evaluation"
+          "english": "evaluation",
+          "example": "Tathmini ya mpango inaweza kuonyesha kwamba baadhi ya malengo yanahitaji kubadilishwa."
         },
         {
           "term": "marekebisho",
-          "english": "adjustments"
+          "english": "adjustments",
+          "example": "Marekebisho yafanywe kutokana na ushahidi mpya na maoni ya washiriki."
         },
         {
           "term": "maelewano",
-          "english": "consensus"
+          "english": "consensus",
+          "example": "Maelewano yanawezekana iwapo kila upande uko tayari kusikiliza mwingine."
         },
         {
           "term": "mgongano wa maslahi",
-          "english": "conflict of interest"
+          "english": "conflict of interest",
+          "example": "Mgongano wa maslahi unaweza kuathiri uamuzi wa mtu anayesimamia mradi."
         },
         {
           "term": "gharama",
-          "english": "cost"
+          "english": "cost",
+          "example": "Gharama za suluhisho zilinganishwe na zile za kutokuchukua hatua."
         },
         {
           "term": "faida",
-          "english": "benefit"
+          "english": "benefit",
+          "example": "Faida za mpango zielezwe kwa kutumia mifano na ushahidi."
         },
         {
           "term": "athari",
-          "english": "impact"
+          "english": "impact",
+          "example": "Athari za muda mrefu zizingatiwe kabla ya kuidhinisha pendekezo."
         },
         {
           "term": "usawa",
-          "english": "equity"
+          "english": "equity",
+          "example": "Usawa wa fursa unaweza kuimarishwa kwa kuwashirikisha watu waliopuuzwa."
         },
         {
           "term": "uendelevu",
-          "english": "sustainability"
+          "english": "sustainability",
+          "example": "Uendelevu unahitaji mpango unaozingatia uchumi, jamii na mazingira."
         },
         {
           "term": "muda mfupi",
-          "english": "short term"
+          "english": "short term",
+          "example": "Katika muda mfupi, jamii inaweza kuanza kwa mradi mdogo wa majaribio."
         },
         {
           "term": "muda mrefu",
-          "english": "long term"
+          "english": "long term",
+          "example": "Katika muda mrefu, mradi unaweza kupanuliwa ikiwa matokeo yanaunga mkono hatua hiyo."
         },
         {
           "term": "mafunzo",
-          "english": "training"
+          "english": "training",
+          "example": "Mafunzo ya mara kwa mara yanaweza kusaidia jamii kukabiliana na mabadiliko."
         },
         {
           "term": "hatari",
-          "english": "risk"
+          "english": "risk",
+          "example": "Hatari iliyotambuliwa mapema inaweza kupunguzwa kwa kupanga hatua mbadala."
         },
         {
           "term": "kiashiria",
-          "english": "indicator"
+          "english": "indicator",
+          "example": "Kiashiria kizuri cha maendeleo kinapaswa kuwa wazi na kupimika."
         }
       ],
       "grammar": {
@@ -868,7 +993,7 @@
     }
   ],
   "limitations": [
-    "Vocabulary contextual examples and collocations are not yet supplied for every entry.",
+    "Vocabulary now includes contextual examples for all 125 entries; collocations and native-speaker validation remain outstanding.",
     "Grammar practice lacks interactive question and answer content.",
     "Chapter 18 audio is not recorded.",
     "Tutor assessment rubrics, answer keys and integrations are not yet implemented.",
