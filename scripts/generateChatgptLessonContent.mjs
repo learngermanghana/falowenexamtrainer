@@ -203,7 +203,7 @@ for (let day = 1; day <= 28; day += 1) {
   // Its protected mock is retrieved via Exams Room rather than the course exporter.
   const presentation = day === 22 ? null : A2_PRESENTATION_CARDS[day];
   const writingTask = writingRequired && day !== 22 ? getA2GoetheWritingTask(day) : null;
-  if (day !== 22 && (!presentation?.centralQuestion || presentation.branches?.length !== 5 || presentation.branches.some(b=>!b.question))) {
+  if (day !== 22 && (!presentation?.centralQuestion || presentation.branches?.length !== 4 || presentation.branches.some(b=>!b.question))) {
     throw new Error("A2 original speaking card missing for day " + day);
   }
   if (writingRequired && day !== 22 && (!writingTask?.situation || writingTask.points?.length !== 3)) {

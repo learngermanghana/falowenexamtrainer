@@ -81,7 +81,7 @@ const speakingHelp = {
   13: {
     title: "More speaking help: Vorstellungsgespräch",
     instructions: [
-      "Answer the five mind-map branches in order and connect them into one response.",
+      "Answer the four mind-map branches in order and connect them into one response.",
       "Give one concrete example from your education or experience.",
       "Finish with a short polite sentence.",
     ],
@@ -98,7 +98,7 @@ const speakingHelp = {
   14: {
     title: "More speaking help: Beruf und Karriere",
     instructions: [
-      "Answer the five mind-map branches in order and connect them into one career story.",
+      "Answer the four mind-map branches in order and connect them into one career story.",
       "Give one concrete example of a task or experience.",
       "Use um ... zu for your future career goal if possible.",
     ],
