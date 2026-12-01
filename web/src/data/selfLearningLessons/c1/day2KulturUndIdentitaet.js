@@ -117,7 +117,7 @@ const c1Day2KulturUndIdentitaet = makeLesson({
   writingTopic: C1_DAY2_WRITING_TOPIC,
   writingPromptBullets: C1_DAY2_WRITING_POINTS,
   writingBuilder: {
-    wordTarget: "180–220 Wörter",
+    wordTarget: "ca. 230 Wörter",
     thinkingQuestions: ["Welche Chancen und Risiken entstehen durch die weltweite Vernetzung?", ...C1_DAY2_WRITING_POINTS],
     ideaPrompts: [
       "Bedeutung: Zugehörigkeit, Muttersprache, Traditionen und Selbstverständnis.",

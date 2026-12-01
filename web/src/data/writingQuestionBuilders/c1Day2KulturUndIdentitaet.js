@@ -5,7 +5,7 @@ const c1Day2QuestionWritingBuilder = {
   day: 2,
   title: C1_DAY2_WRITING_TITLE,
   taskType: "C1 Stellungnahme",
-  targetWords: 200,
+  targetWords: 230,
   questions: [
     { id: "introduction", section: "Einleitung", question: "Warum ist kulturelle Identität im Zeitalter der Globalisierung ein aktuelles Thema?", help: "Führen Sie in das Thema ein und nennen Sie den gesellschaftlichen Kontext.", starter: "Angesichts der zunehmenden weltweiten Vernetzung ...", minimumWords: 30 },
     { id: "role", section: "Bedeutung kultureller Identität", question: C1_DAY2_WRITING_POINTS[0], help: "Begründen Sie den Wert von Sprache, Traditionen, Zugehörigkeit oder Selbstverständnis.", starter: "Von besonderer Bedeutung ist, dass ...", minimumWords: 40 },

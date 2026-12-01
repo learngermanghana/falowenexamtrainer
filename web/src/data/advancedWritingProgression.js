@@ -24,7 +24,7 @@ export const getGenericGuidedWritingConfig = (level, day) => {
     day: Number(day),
     title: `${normalizedLevel} Day ${Number(day)} guided writing`,
     taskType: `${normalizedLevel} guided writing practice`,
-    targetWords: normalizedLevel === "C1" ? 190 : 150,
+    targetWords: normalizedLevel === "C1" ? 230 : 150,
     questions: [
       {
         id: "introduction",
