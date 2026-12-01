@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link} from "react-router-dom";
-import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
+import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor,cityRouteHint} from "../data/falowenCity";
 import {CHARACTERS,getCharacter,restoreShop} from "../data/falowenSupermarket";
 import CityAvatar,{AvatarArt} from "./CityAvatar";
 import CitySupermarket from "./CitySupermarket";
@@ -33,6 +33,7 @@ function CityGame({storageKey,initialMode}){
  const question=mission?.questions[state.question];
  const atTarget=arrived(state);
  const target=targetFor(state);
+ const route=hint?cityRouteHint(state):[];
  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageFailed(true);}},[state,storageKey]);
  useEffect(()=>{try{localStorage.setItem(storageKey+":character",character);}catch{setStorageFailed(true);}},[storageKey,character]);
  function move(dx,dy){
@@ -54,9 +55,9 @@ function CityGame({storageKey,initialMode}){
   e.preventDefault();move(...dirs[e.key]);
  }
  return <section className="city-games" aria-label="Falowen Games">
-  <header className="city-games-heading"><div><span className="city-eyebrow">FALOWEN SPIELWELT · A1–A2</span><h1>Falowen City</h1><p>Deutsch erleben · Explore the city, follow directions and speak German in everyday situations.</p></div><div className="city-xp"><strong>{state.best*100} XP</strong><small>City best · on this device</small></div></header>
+  <header className="city-games-heading"><div><span className="city-eyebrow">FALOWEN SPIELWELT · A1–A2</span><h1>Falowen Games</h1><p>Deutsch erleben · Familiar games and chapter-based practice.</p></div><div className="city-xp"><strong>{state.best*100} XP</strong><small>City best · on this device</small></div></header>
   <section className="city-character-picker" aria-label="Choose your character"><strong>Wähle deine Spielfigur</strong><div>{CHARACTERS.map(c=><button type="button" key={c.id} className="city-character city-secondary" aria-pressed={character===c.id} onClick={()=>setCharacter(c.id)}><CityAvatar character={c.id}/><span>{c.name}</span></button>)}</div></section>
-  <div className="city-mode-picker" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="chapters"} onClick={()=>setMode("chapters")}>A1 chapter games</button><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-label="Supermarket adventure" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="restaurant"} onClick={()=>setMode("restaurant")}>Restaurant adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="station"} onClick={()=>setMode("station")}>Train station adventure</button></div>
+  <div className="city-mode-picker city-main-modes" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="chapters"} onClick={()=>setMode("chapters")}>A1 chapter games</button><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-label="Supermarket adventure" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="restaurant"} onClick={()=>setMode("restaurant")}>Restaurant adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="station"} onClick={()=>setMode("station")}>Train station adventure</button></div>
   <details className="city-passport"><summary>Missionspass · {stampCount} / {stamps.length} stamps</summary><p>Collect one stamp for each completed mission. Best rewards do not stack on replay.</p><div className="city-stamps">{stamps.map(s=><div key={s.id} className={"city-stamp "+(s.done?"earned":"")}><span aria-hidden="true">{s.icon}</span><strong>{s.name}</strong><small>{s.done?"Gesammelt":"Noch offen"}</small></div>)}</div><p>Gesamt-XP: {stampCount*100} / 600</p></details>
   {mode==="chapters"?<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} onExplore={setMode}/>:mode==="shop"?<CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:mode==="restaurant"||mode==="station"?<CityLocationAdventure key={mode} kind={mode} storageKey={storageKey+":"+mode+":v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:<>
   <div className="city-progress"><span style={{width:(state.mission/MISSIONS.length*100)+"%"}}/></div>
@@ -72,6 +73,7 @@ function CityGame({storageKey,initialMode}){
      <ellipse cx="118" cy="205" rx="26" ry="17" fill="#64b4ce"/><ellipse cx="118" cy="203" rx="19" ry="11" fill="#9cdeea"/><text x="118" y="234" textAnchor="middle" fontSize="11" fill="#284632">Park</text>
      {[[79,80],[157,116],[244,79],[320,116],[80,191],[157,226],[244,226],[320,191]].map(([x,y])=><g key={x+"-"+y}><rect x={x-2} y={y} width="4" height="14" fill="#825b36"/><circle cx={x} cy={y-2} r="10" fill="#43834d"/><circle cx={x-3} cy={y-5} r="6" fill="#73a85b"/></g>)}
      {PLACES.map(p=><g key={p.id} transform={"translate("+(35+p.x*55)+","+(43+p.y*55)+")"}><rect x="-22" y="-21" width="44" height="42" rx="10" fill="white" stroke="#607c65"/><text y="7" textAnchor="middle" fontSize="23">{p.icon}</text><rect x="-32" y="24" width="64" height="16" rx="4" fill="white"/><text y="35" textAnchor="middle" fontSize="10" fontWeight="700" fill="#243f32">{p.name}</text></g>)}
+     {hint&&route.length>0&&<polyline points={[state.position,...route.map(r=>r.position)].map(([x,y])=>(35+x*55)+","+(43+y*55)).join(" ")} fill="none" stroke="#ffca44" strokeWidth="5" strokeDasharray="7 5" strokeLinecap="round" strokeLinejoin="round"/>}
      {hint&&target&&<circle cx={35+target.x*55} cy={43+target.y*55} r="28" fill="none" stroke="#ffbc32" strokeWidth="5"/>}
      <g className="city-walker" style={{transform:"translate("+(35+state.position[0]*55)+"px,"+(43+state.position[1]*55)+"px)"}}><g key={step} className={step?"city-walk-step":""}><AvatarArt character={character} walking={step>0}/></g><rect x="-22" y="-36" width="44" height="14" rx="5" fill="#173f72"/><text y="-26" fontSize="9" fontWeight="700" textAnchor="middle" fill="white">{getCharacter(character).name}</text></g>
     </svg>
@@ -86,7 +88,7 @@ function CityGame({storageKey,initialMode}){
    <div className="city-task">
     {finished?<><span className="city-eyebrow">ABENTEUER ABGESCHLOSSEN</span><h2>Sehr gut gemacht!</h2><p>Du hast alle drei Missionen abgeschlossen.</p><strong>300 XP · All locations completed</strong><button onClick={restart}>Play again</button></>:<>
      <span className="city-eyebrow">MISSION {state.mission+1} / {MISSIONS.length} · {target.name}</span>
-     {!atTarget?<><h2>{mission.directions}</h2><button className="city-secondary" onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Hide hint":"I need a hint"}</button>{hint&&<p>{mission.hint}</p>}</>:<>
+     {!atTarget?<><h2>{mission.directions}</h2><button className="city-secondary" onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Hide hint":"I need a hint"}</button>{hint&&route.length>0&&<div className="city-route-help"><strong>Nächster Schritt: {route[0].label}</strong><p>Follow the highlighted path from your current position. {route.length} steps remaining.</p></div>}</>:<>
       {mission.place==="train"&&<button type="button" className="city-secondary" onClick={()=>setMode("station")}>Enter train station · Ticket adventure</button>}
       {mission.place==="shop"&&<button type="button" className="city-secondary" onClick={()=>setMode("shop")}>Enter supermarket · Shopping adventure</button>}
       <p className="city-caption">Angekommen! · Question {state.question+1} of {mission.questions.length}</p>
