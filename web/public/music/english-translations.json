@@ -7383,84 +7383,6 @@
     },
     {
       "source": "course-draft",
-      "objectKey": "music/a2/day-13/Bewerbungsgespräch.mp3",
-      "level": "A2",
-      "day": 13,
-      "assignmentKey": "A2-5.13",
-      "draftTitle": "Das Gespräch am Montag",
-      "lines": [
-        {
-          "de": "Am Montag habe ich ein Bewerbungsgespräch.",
-          "en": "On Monday, I have a job interview."
-        },
-        {
-          "de": "Ich bin nervös und komme früh.",
-          "en": "I'm nervous and arrive early."
-        },
-        {
-          "de": "Die Chefin begrüßt mich freundlich.",
-          "en": "The boss greets me warmly."
-        },
-        {
-          "de": "Sie fragt nach meiner Erfahrung.",
-          "en": "She asks about my experience."
-        },
-        {
-          "de": "Guten Tag, schön, dass Sie hier sind.",
-          "en": "Hello, it's nice that you're here."
-        },
-        {
-          "de": "Ich höre zu und antworte klar.",
-          "en": "I listen and answer clearly."
-        },
-        {
-          "de": "Ich zeige, was ich gerne mache.",
-          "en": "I show what I enjoy doing."
-        },
-        {
-          "de": "Ich erzähle von meinem letzten Praktikum.",
-          "en": "I talk about my last internship."
-        },
-        {
-          "de": "Dort habe ich im Team gearbeitet.",
-          "en": "There, I worked as part of a team."
-        },
-        {
-          "de": "Dann frage ich nach den Arbeitszeiten.",
-          "en": "Then I ask about the working hours."
-        },
-        {
-          "de": "Die Chefin erklärt mir alles in Ruhe.",
-          "en": "The boss explains everything calmly."
-        },
-        {
-          "de": "Guten Tag, schön, dass Sie hier sind.",
-          "en": "Hello, it's nice that you're here."
-        },
-        {
-          "de": "Ich höre zu und antworte klar.",
-          "en": "I listen and answer clearly."
-        },
-        {
-          "de": "Ich zeige, was ich gerne mache.",
-          "en": "I show what I enjoy doing."
-        },
-        {
-          "de": "Am Freitag bekomme ich eine Nachricht.",
-          "en": "On Friday, I receive a message."
-        },
-        {
-          "de": "Ich darf nächste Woche anfangen.",
-          "en": "I can start next week."
-        },
-        {
-          "de": "Mit Falowen bereite ich mich gut vor.",
-          "en": "With Falowen, I prepare well."
-        }
-      ]
-    },
-    {
-      "source": "course-draft",
       "objectKey": "music/a2/day-19/Die richtige Wahl.mp3",
       "level": "A2",
       "day": 19,
@@ -10276,6 +10198,140 @@
         {
           "de": "die Reise",
           "en": "journey"
+        }
+      ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/a2/day-13/Am Montag fange ich an.mp3",
+      "level": "A2",
+      "day": 13,
+      "assignmentKey": "A2-5.13",
+      "draftTitle": "Am Montag fange ich an",
+      "lines": [
+        {
+          "de": "Letzten Montag kam ein Anruf,",
+          "en": "Last Monday, a call came in,"
+        },
+        {
+          "de": "eine Firma lud mich ein.",
+          "en": "a company invited me."
+        },
+        {
+          "de": "Meine Unterlagen waren fertig,",
+          "en": "My documents were ready,"
+        },
+        {
+          "de": "doch ich konnte kaum ruhig sein.",
+          "en": "but I could hardly stay calm."
+        },
+        {
+          "de": "Ich bin pünktlich, ich bin bereit,",
+          "en": "I am punctual, I am ready,"
+        },
+        {
+          "de": "vielen Dank für Ihre Zeit.",
+          "en": "thank you for your time."
+        },
+        {
+          "de": "Ich bin freundlich, ich bin motiviert,",
+          "en": "I am friendly, I am motivated,"
+        },
+        {
+          "de": "ich bin gespannt, was heute passiert.",
+          "en": "I am eager to see what happens today."
+        },
+        {
+          "de": "Am nächsten Morgen stand ich früh auf,",
+          "en": "The next morning I got up early,"
+        },
+        {
+          "de": "zog mein weißes Hemd an.",
+          "en": "put on my white shirt."
+        },
+        {
+          "de": "Mit dem Bus fuhr ich zur Firma,",
+          "en": "I took the bus to the company,"
+        },
+        {
+          "de": "wo das Gespräch begann.",
+          "en": "where the interview began."
+        },
+        {
+          "de": "Sie fragten nach meinen Stärken,",
+          "en": "They asked about my strengths,"
+        },
+        {
+          "de": "und nach meiner Erfahrung.",
+          "en": "and about my experience."
+        },
+        {
+          "de": "Früher arbeitete ich im Hotel,",
+          "en": "I used to work in a hotel,"
+        },
+        {
+          "de": "dort lernte ich Verantwortung.",
+          "en": "where I learned responsibility."
+        },
+        {
+          "de": "Ich bin pünktlich, ich bin bereit,",
+          "en": "I am punctual, I am ready,"
+        },
+        {
+          "de": "vielen Dank für Ihre Zeit.",
+          "en": "thank you for your time."
+        },
+        {
+          "de": "Ich bin freundlich, ich bin motiviert,",
+          "en": "I am friendly, I am motivated,"
+        },
+        {
+          "de": "ich bin gespannt, was heute passiert.",
+          "en": "I am eager to see what happens today."
+        },
+        {
+          "de": "Oh, ich bin bereit …",
+          "en": "Oh, I am ready …"
+        },
+        {
+          "de": "Ich bin pünktlich, ich bin bereit,",
+          "en": "I am punctual, I am ready,"
+        },
+        {
+          "de": "für die Arbeit jederzeit.",
+          "en": "ready for work at any time."
+        },
+        {
+          "de": "Ich bin freundlich, ich bin motiviert,",
+          "en": "I am friendly, I am motivated,"
+        },
+        {
+          "de": "ich bin gespannt, was morgen passiert.",
+          "en": "I am eager to see what happens tomorrow."
+        },
+        {
+          "de": "Eine Woche später,",
+          "en": "A week later,"
+        },
+        {
+          "de": "kam die gute Nachricht an.",
+          "en": "the good news arrived."
+        },
+        {
+          "de": "Ich habe die Stelle bekommen,",
+          "en": "I got the job,"
+        },
+        {
+          "de": "am Montag fange ich an.",
+          "en": "I start on Monday."
+        },
+        {
+          "de": "Oh, am Montag …",
+          "en": "Oh, on Monday …"
+        },
+        {
+          "de": "Am Montag fange ich an …",
+          "en": "I start on Monday …"
         }
       ]
     }

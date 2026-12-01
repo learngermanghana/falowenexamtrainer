@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "updated": "2026-12-01",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
@@ -645,6 +645,24 @@
       "coursebook": true,
       "slides": true,
       "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
+      "approved": true
+    },
+    {
+      "id": "r2-a2-day-13-b64_QW0gTW9udGFnIGZhbmdlIGljaCBhbi5tcDM",
+      "title": "Am Montag fange ich an",
+      "level": "A2",
+      "day": 13,
+      "assignmentKey": "A2-5.13",
+      "topic": "Vorstellungsgespräch",
+      "type": "Learning story",
+      "genre": "Soulful Amapiano / R&B",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-a2-day-13-b64_QW0gTW9udGFnIGZhbmdlIGljaCBhbi5tcDM",
+      "featured": true,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/a2/day-13/Am Montag fange ich an.mp3",
       "approved": true
     }
   ]

@@ -9,6 +9,7 @@ const catalog = require('../web/public/music/catalog.json');
 const LEVELS = new Set(['A1','A2','B1','B2','C1','C2']);
 // Keep superseded MP3s out of discovery so the lesson uses the current recording.
 const RETIRED_MUSIC_KEYS = new Set([
+  'music/a2/day-13/Bewerbungsgespräch.mp3',
   'music/b1/day-01/Ein Traum geht nicht verloren(1).mp3',
   'music/a2/day-03/Zwei Städte.mp3',
   'music/a1/day-22/Arzttermin.mp3',

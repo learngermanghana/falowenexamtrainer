@@ -376,6 +376,64 @@
         }
       ],
       "courseUrl": "https://www.falowen.app/campus/course/two-case-prepositions-wechselpraepositionen-day-18?view=workbook"
+    },
+    "r2-a2-day-13-b64_QW0gTW9udGFnIGZhbmdlIGljaCBhbi5tcDM": {
+      "assignmentKey": "A2-5.13",
+      "title": "Am Montag fange ich an",
+      "summary": "A job interview and a successful application",
+      "lyrics": "[Verse 1]\nLetzten Montag kam ein Anruf,\neine Firma lud mich ein.\nMeine Unterlagen waren fertig,\ndoch ich konnte kaum ruhig sein.\n\n[Chorus]\nIch bin pünktlich, ich bin bereit,\nvielen Dank für Ihre Zeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was heute passiert.\n\n[Verse 2]\nAm nächsten Morgen stand ich früh auf,\nzog mein weißes Hemd an.\nMit dem Bus fuhr ich zur Firma,\nwo das Gespräch begann.\nSie fragten nach meinen Stärken,\nund nach meiner Erfahrung.\nFrüher arbeitete ich im Hotel,\ndort lernte ich Verantwortung.\n\n[Chorus]\nIch bin pünktlich, ich bin bereit,\nvielen Dank für Ihre Zeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was heute passiert.\nOh, ich bin bereit …\nIch bin pünktlich, ich bin bereit,\nfür die Arbeit jederzeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was morgen passiert.\n\n[Outro]\nEine Woche später,\nkam die gute Nachricht an.\nIch habe die Stelle bekommen,\nam Montag fange ich an.\nOh, am Montag …\nAm Montag fange ich an …",
+      "vocabulary": [
+        {
+          "de": "die Unterlagen",
+          "en": "documents"
+        },
+        {
+          "de": "die Stärke",
+          "en": "strength"
+        },
+        {
+          "de": "die Erfahrung",
+          "en": "experience"
+        },
+        {
+          "de": "die Verantwortung",
+          "en": "responsibility"
+        },
+        {
+          "de": "die Stelle bekommen",
+          "en": "to get the job"
+        }
+      ],
+      "questions": [
+        {
+          "type": "listening",
+          "prompt": "Wie fährt die Person zur Firma?",
+          "answer": "Mit dem Bus.",
+          "options": [
+            "Mit dem Zug.",
+            "Mit dem Bus.",
+            "Mit dem Fahrrad."
+          ],
+          "correctIndex": 1
+        },
+        {
+          "type": "listening",
+          "prompt": "Wann fängt die Person mit der Arbeit an?",
+          "answer": "Am Montag.",
+          "options": [
+            "Am Freitag.",
+            "Am Sonntag.",
+            "Am Montag."
+          ],
+          "correctIndex": 2
+        },
+        {
+          "type": "speaking",
+          "prompt": "Welche Stärken würdest du in einem Vorstellungsgespräch nennen?",
+          "hint": "Ich bin pünktlich und motiviert. Früher habe ich …"
+        }
+      ],
+      "courseUrl": "https://www.falowen.app/campus/course/a2-day-13-vorstellungsgespraech-workbook"
     }
   }
 }
