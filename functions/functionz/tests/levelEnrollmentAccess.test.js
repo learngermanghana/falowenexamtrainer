@@ -16,3 +16,31 @@ test("overdue upgrade does not renew expired lower access; valid lower access re
 test("cancelled, overdue or prematurely suspended earlier levels are not restored",()=>{for(const row of [{...oldPaid,status:"cancelled"},{...oldPaid,paid:2000,balanceDue:1000,paymentDeadline:"2026-08-01"},{...oldPaid,status:"expired",contractEnd:"2027-01-01"}]){const d=enrollmentDecision([row,higherActive],"german",date("2026-11-25"));assert.ok(d.blocked.includes("A1"));assert.ok(!d.granted.includes("A1"));}assert.ok(enrollmentDecision([oldPaid],"german",date("2026-11-25")).blocked.includes("A1"));});
 
  test("payment-driven planned upgrades stay blocked while legacy planned rows do not restrict access",()=>{const row={...a2,status:"planned"};assert.deepEqual(blockedEnrollmentLevels([row],"german",date("2026-12-03")),[]);assert.deepEqual(blockedEnrollmentLevels([{...row,accountingMode:"payment_driven_upgrade_v1"}],"german",date("2026-12-03")),["A2"]);});
+
+test("C1 and C2 course audio honor verified current enrollments and explicit blocks", async () => {
+  const { enrolledCourseMediaAccess } = require("../levelEnrollmentAccess");
+  const access = (level, rows, overrides = {}) => enrolledCourseMediaAccess({
+    level,
+    authedUser: { uid: "learner" },
+    profileMatch: {
+      data: { uid: "learner", status: "active", ...overrides.student },
+      snap: { ref: { collection: () => ({ get: async () => ({ docs: rows.map(row => ({ data: () => row })) }) }) } },
+    },
+    activeStatuses: new Set(["active"]),
+    legacyBlockReason: "contract_ended",
+    now: date("2026-12-01"),
+    ...overrides.options,
+  });
+  const c2 = {
+    program: "german", level: "C2", status: "active",
+    contractStart: "2026-11-01", contractEnd: "2027-02-01",
+    tuitionFee: 100, paid: 100, balanceDue: 0,
+  };
+  assert.equal(await access("C1", [c2]), "");
+  assert.equal(await access("C2", [c2]), "");
+  assert.equal(await access("C2", [{ ...c2, level: "C1" }]), "contract_ended");
+  assert.equal(await access("C1", [c2, { ...c2, level: "C1", status: "cancelled" }]), "level_enrollment_blocked");
+  assert.equal(await access("C2", [c2], { student: { status: "suspended" } }), "student_inactive");
+  assert.equal(await access("C2", [c2], { options: { authedUser: { uid: "other" } } }), "contract_ended");
+  assert.equal(await access("C2", []), "contract_ended");
+});

@@ -819,7 +819,7 @@ app.use(
 );
 
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
-const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels } = require("./levelEnrollmentAccess");
+const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
   if (!req.headers.authorization || (!limitedPracticePath.test(req.path) && req.path !== "/mock/practice/review")) return next();
@@ -1706,7 +1706,14 @@ app.get("/course-media/c2/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getC2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = await enrolledCourseMediaAccess({
+      authedUser,
+      profileMatch,
+      level: "C2",
+      activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
+      hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
+      legacyBlockReason: getC2MediaAccessBlockReason({ authedUser, student }),
+    });
     if (accessBlockReason) {
       return res.status(403).json({
         error: "C2 audio access is not available for this account.",
@@ -1750,7 +1757,14 @@ app.get("/course-media/c1/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getC1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = await enrolledCourseMediaAccess({
+      authedUser,
+      profileMatch,
+      level: "C1",
+      activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
+      hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
+      legacyBlockReason: getC1MediaAccessBlockReason({ authedUser, student }),
+    });
     if (accessBlockReason) {
       return res.status(403).json({
         error: "C1 audio access is not available for this account.",
