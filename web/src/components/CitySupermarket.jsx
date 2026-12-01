@@ -2,7 +2,7 @@ import React,{useEffect,useState} from "react";
 import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,newShop,restoreShop,changeBasket,goCheckout,answerDialogue,getCharacter} from "../data/falowenSupermarket";
 import CityAvatar from "./CityAvatar";
 
-export default function CitySupermarket({storageKey,character,onBack}){
+export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
  const [choice,setChoice]=useState(null);
  const [notice,setNotice]=useState("");
@@ -12,6 +12,7 @@ export default function CitySupermarket({storageKey,character,onBack}){
  const avatar=getCharacter(character);
  const correct=task&&choice===task.correct;
  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageFailed(true);}},[state,storageKey]);
+ useEffect(()=>{if(state.best)onBest?.("shop");},[state.best,onBest]);
  function next(){
   setState(s=>answerDialogue(s,choice));setChoice(null);setNotice("");
  }
