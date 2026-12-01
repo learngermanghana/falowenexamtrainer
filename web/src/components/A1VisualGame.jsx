@@ -30,7 +30,7 @@ function VisualRound({id,game,round,character,onAnswer}){
  return <>
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
-  {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue(old=>({...old,object:item}));setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
+  {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
   {!correct&&<button type="button" onClick={()=>setChecked(true)}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
   {correct&&<button type="button" onClick={()=>onAnswer(value)}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
@@ -88,12 +88,12 @@ function ClothesBoard({character,value,assign,locked}){
  </>;
 }
 const objects=[
- {id:"key",label:"Schlüssel",icon:"🔑",x:48,y:40},
+ {id:"key",label:"Schlüssel",icon:"🔑",x:48,y:39},
  {id:"book",label:"Buch",icon:"📕",x:18,y:56},
- {id:"bag",label:"Tasche",icon:"🎒",x:85,y:82},
- {id:"lamp",label:"Lampe",icon:"💡",x:59,y:24}
+ {id:"bag",label:"Tasche",icon:"🎒",x:38,y:85},
+ {id:"lamp",label:"Lampe",icon:"💡",x:60,y:25}
 ];
-const places=[{id:"table",label:"Tisch",x:48,y:53},{id:"sofa",label:"Sofa",x:18,y:69},{id:"wardrobe",label:"Schrank",x:83,y:60}];
+const places=[{id:"table",label:"Tisch",x:48,y:66,dropY:40},{id:"sofa",label:"Sofa",x:18,y:77,dropY:56},{id:"wardrobe",label:"Schrank",x:83,y:58,dropY:83}];
 function RoomBoard({round,value,choose,place,locked}){
  // All objects are native HTML buttons over a lightweight SVG scene: keyboard and touch accessible.
  return <>
@@ -109,7 +109,7 @@ function RoomBoard({round,value,choose,place,locked}){
    {objects.map(o=>{
     const moved=round!==0&&value.object===o.id&&value.place;
     const target=moved?places.find(p=>p.id===value.place):null;
-    return <button type="button" key={o.id} className="a1-room-object" style={{left:(target?target.x:o.x)+"%",top:(target?target.id==="wardrobe"?83:target.y-12:o.y)+"%"}} aria-label={"Select "+o.label} aria-pressed={value.object===o.id} disabled={locked} onClick={()=>choose(o.id)}>{o.icon}</button>;
+    return <button type="button" key={o.id} className="a1-room-object" style={{left:(target?target.x:o.x)+"%",top:(target?target.dropY:o.y)+"%"}} aria-label={"Select "+o.label} aria-pressed={value.object===o.id} disabled={locked} onClick={()=>choose(o.id)}>{o.icon}</button>;
    })}
    {round!==0&&places.map(p=><button type="button" key={p.id} className="a1-room-target" style={{left:p.x+"%",top:p.y+"%"}} aria-label={"Place at "+p.label} aria-pressed={value.place===p.id} disabled={!value.object||locked} onClick={()=>place(p.id)}>{p.label}</button>)}
   </div>
