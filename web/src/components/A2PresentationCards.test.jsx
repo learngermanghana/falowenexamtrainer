@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within, cleanup } from "@testing-library/react";
+import { render, screen, within, cleanup, fireEvent } from "@testing-library/react";
 import SpeakingMindMap from "./SpeakingMindMap";
 import SmallTalkWorkbook from "./A2Day2SmallTalkWorkbookEnhancedPage";
 import CityWorkbook from "./A2Day10TourismusTraditionelleFesteWorkbookPage";
@@ -20,10 +20,14 @@ test.each(Array.from({ length: 28 }, (_, i) => i + 1))("Day %i displays an indiv
   expect(config.branches.map(b => b.label)).toEqual(card.keywords);
   render(<SpeakingMindMap config={config} />);
   const task = within(screen.getByRole("region", { name: "A2 presentation task" }));
-  expect(task.getByText(card.prompt)).toBeVisible();
+  expect(task.getByRole("heading", {name:card.prompt})).toBeVisible();
   expect(task.getByText(card.instruction)).toBeVisible();
-  for (const keyword of card.keywords) expect(screen.getByRole("region", { name: "A2 presentation task" })).toHaveTextContent(keyword);
+  for (const point of card.branches) expect(task.getByRole("list")).toHaveTextContent(point.question);
+  expect(task.getByRole("button",{name:"Question mode"})).toHaveAttribute("aria-pressed","true");
   expect(screen.getByText(card.branches.map(b => b.modelSentence).join(" "))).toBeInTheDocument();
+  fireEvent.click(task.getByRole("button",{name:"Keyword mode · exam practice"}));
+  for(const keyword of card.keywords) expect(screen.getByRole("region",{name:"A2 presentation task"})).toHaveTextContent(keyword);
+  expect(screen.queryByTestId("mind-map-canvas")).not.toBeInTheDocument();
   expect(card.prompt).not.toMatch(/^Kannst du/);
   config.branches.forEach(b => {
     expect(b.sentenceStarter).not.toMatch(/^Bei .* sage ich/);
