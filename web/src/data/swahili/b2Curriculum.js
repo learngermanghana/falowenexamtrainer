@@ -7,7 +7,7 @@ export const SWAHILI_B2_CURRICULUM = [
     "objective": "Kutathmini mapendekezo ya kupunguza taka katika mtaa.",
     "grammar": "Upatanisho wa ngeli; kwa + kitenzi-jina; ili + hali ya utegemezi",
     "assignment": "Soma makala na andika pendekezo la maneno 100 kwa viongozi.",
-    "status": "workbook"
+    "status": "tutor-review"
   },
   {
     "day": 2,
