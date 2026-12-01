@@ -37,7 +37,12 @@
       "route": "/about-us",
       "purpose": "Meet Learn Language Education Academy, its teachers, classroom and Falowen learning platform",
       "requiresLogin": false,
-      "aliases": ["about the school", "how Falowen works", "visitor guide", "/visitor-guide"]
+      "aliases": [
+        "about the school",
+        "how Falowen works",
+        "visitor guide",
+        "/visitor-guide"
+      ]
     },
     {
       "id": "partnerships",
@@ -113,6 +118,18 @@
         "songs",
         "learn German with music",
         "Falowen Music"
+      ]
+    },
+    {
+      "id": "games",
+      "label": "Games",
+      "route": "/campus/games",
+      "purpose": "Optional German A1–A2 Falowen City adventure for signed-in eligible German course learners; local progress only, not graded",
+      "requiresLogin": true,
+      "aliases": [
+        "Sprachspiele",
+        "Falowen City",
+        "German games"
       ]
     },
     {
