@@ -9,6 +9,7 @@ import WorkbookDayMusic from "./WorkbookDayMusic";
 import CourseInlinePracticePanel from "./CourseInlinePracticePanel";
 import SpeakingPracticeTimerCard from "./SpeakingPracticeTimerCard";
 import SpeakingMindMap from "./SpeakingMindMap";
+import PresentationPreparation from "./PresentationPreparation";
 import { A2B1WorkbookGuidance, WorkbookSubmissionReminder } from "./A2B1WorkbookGuidance";
 import { getA2SpeakingMindMap } from "../data/speakingMindMaps/a2";
 import { styles } from "../styles";
@@ -277,6 +278,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}
 
           {displayedActiveTab === "sprechen" && <div style={card}>
+            <PresentationPreparation level="A2" day={day} />
             <HeroImage type="sprechen" alt="Students speaking together during German class" />
             <h2 style={sectionTitle}>Teil 1 · Sprechen (Group Practice)</h2>
             {mindMapOnlySpeaking ? null : <A2SecondStageSpeakingUpgrade day={day} />}
