@@ -124,7 +124,7 @@
       "id": "games",
       "label": "Games",
       "route": "/campus/games",
-      "purpose": "Optional German A1–A2 Falowen City adventure for signed-in eligible German course learners; local progress only, not graded",
+      "purpose": "Optional German A1 chapter missions (Days 1–22) and A1–A2 Falowen City adventures for signed-in eligible German course learners; device-local progress, not graded",
       "requiresLogin": true,
       "aliases": [
         "Sprachspiele",
