@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link} from "react-router-dom";
-import {START,PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
+import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
 import "./CampusGamesPage.css";
 
 export default function CampusGamesPage(){
