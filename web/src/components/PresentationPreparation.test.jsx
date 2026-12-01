@@ -1,0 +1,53 @@
+import React from "react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import PresentationPreparation from "./PresentationPreparation";
+import { useAuth } from "../context/AuthContext";
+
+jest.mock("../context/AuthContext", () => ({ useAuth: jest.fn() }));
+const task={choice:"default",prompt:"Wer bist du?",points:["Name","Familie","Beruf","Freizeit"]};
+const response=(answer="",updatedAt=null)=>({ok:true,json:async()=>({ok:true,options:[task],task,answer,updatedAt})});
+const originalFetch=global.fetch;
+beforeEach(()=>{
+  useAuth.mockReturnValue({user:{uid:"student",getIdToken:async()=>"test-token"}});
+  global.fetch=jest.fn();
+});
+afterEach(()=>{global.fetch=originalFetch;});
+
+test("loads only on demand and saves, reopens and edits own preparation",async()=>{
+  let stored="";
+  global.fetch.mockImplementation(async(url,options)=>{
+    expect(url).toBe("/api/class-presentation/preparation");
+    expect(options.headers.Authorization).toBe("Bearer test-token");
+    const body=JSON.parse(options.body);
+    expect(body.level).toBe("A2");expect(body.day).toBe(1);
+    expect(body.studentId).toBeUndefined();expect(body.classId).toBeUndefined();
+    if(body.action==="save")stored=body.answer;
+    return response(stored,stored?123:null);
+  });
+  render(<PresentationPreparation level="A2" day={1}/>);
+  expect(global.fetch).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  await screen.findByText(task.prompt);
+  fireEvent.change(screen.getByRole("textbox"),{target:{value:"Ich heiße Anna."}});
+  fireEvent.click(screen.getByRole("button",{name:"Save presentation"}));
+  await screen.findByText("Saved. You can reopen and edit your presentation.");
+  fireEvent.click(screen.getByRole("button",{name:"Close preparation"}));
+  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  await waitFor(()=>expect(screen.getByRole("textbox")).toHaveValue("Ich heiße Anna."));
+  fireEvent.change(screen.getByRole("textbox"),{target:{value:"Ich wohne in Berlin."}});
+  fireEvent.click(screen.getByRole("button",{name:"Save presentation"}));
+  await screen.findByText("Saved. You can reopen and edit your presentation.");
+  expect(stored).toBe("Ich wohne in Berlin.");
+});
+
+test("failed load can retry and an unauthenticated user cannot open an editor",async()=>{
+  global.fetch.mockResolvedValueOnce({ok:false,json:async()=>({error:"Your class assignment needs attention."})}).mockResolvedValueOnce(response());
+  const {rerender}=render(<PresentationPreparation level="B1" day={1}/>);
+  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  await screen.findByRole("alert");
+  fireEvent.click(screen.getByRole("button",{name:"Retry loading"}));
+  await screen.findByText(task.prompt);
+  useAuth.mockReturnValue({user:null});
+  rerender(<PresentationPreparation level="B1" day={1}/>);
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+});

@@ -792,6 +792,12 @@
       ]
     },
     {
+      "src": "/api/class-presentation/preparation",
+      "methods": ["POST"],
+      "dest": "https://us-central1-falowen-examiner-trainer.cloudfunctions.net/api/class-presentation/preparation",
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    {
       "src": "/api/(.*)",
       "dest": "/api/index.js"
     },
