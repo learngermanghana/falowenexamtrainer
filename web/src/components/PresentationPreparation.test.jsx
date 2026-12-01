@@ -51,3 +51,30 @@ test("failed load can retry and an unauthenticated user cannot open an editor",a
   rerender(<PresentationPreparation level="B1" day={1}/>);
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 });
+
+test("four guiding answers survive switching modes, preview, save and reopen",async()=>{
+ const guidedTask={...task,questions:["Wie heißt du?","Wo wohnst du?","Was machst du beruflich?","Was machst du gern?"]};
+ let stored={answer:"",answers:null,updatedAt:null};
+ global.fetch.mockImplementation(async(_,options)=>{
+  const body=JSON.parse(options.body);
+  if(body.action==="save")stored={answer:body.answer,answers:body.answers,updatedAt:123};
+  return {ok:true,json:async()=>({ok:true,options:[guidedTask],task:guidedTask,...stored})};
+ });
+ render(<PresentationPreparation level="A2" day={1}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+ await screen.findByText(guidedTask.prompt);
+ const fields=screen.getAllByRole("textbox");
+ expect(fields).toHaveLength(4);
+ fireEvent.change(fields[0],{target:{value:"Ich heiße Ama."}});
+ fireEvent.change(fields[1],{target:{value:"Ich wohne in Accra."}});
+ fireEvent.click(screen.getByRole("button",{name:"Keyword mode · exam practice"}));
+ expect(screen.getAllByRole("textbox")[0]).toHaveValue("Ich heiße Ama.");
+ fireEvent.click(screen.getByRole("button",{name:"Preview combined presentation"}));
+ expect(screen.getByLabelText("Combined presentation")).toHaveTextContent("Ich heiße Ama. Ich wohne in Accra.");
+ fireEvent.click(screen.getByRole("button",{name:"Save presentation"}));
+ await screen.findByText("Saved. You can reopen and edit your presentation.");
+ expect(stored.answers).toEqual(["Ich heiße Ama.","Ich wohne in Accra.","",""]);
+ fireEvent.click(screen.getByRole("button",{name:"Close preparation"}));
+ fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+ await waitFor(()=>expect(screen.getAllByRole("textbox")[1]).toHaveValue("Ich wohne in Accra."));
+});
