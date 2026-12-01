@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from "react";
 import CityAvatar from "./CityAvatar";
+import A1SpeakingStudio from "./A1SpeakingStudio";
 import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress,advanceChapter,replayChapter,shuffledCards,isCorrect} from "../data/a1ChapterGames";
 
 const groupLabel=m=>"Day "+m.day+" · Kapitel "+m.chapter;
@@ -26,7 +27,7 @@ export default function A1ChapterGames({storageKey,character,onExplore}){
    <div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>
    {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p><p>Speaking activities are self-practice, not assessed recordings.</p>{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={()=>setActive(null)}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:<>
     <p className="city-caption">Challenge {p.next+1} / {mission.steps.length} · {p.best?"Previously completed":"In progress"}</p>
-    <ChapterChallenge key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>
+    {mission.steps[p.next].type==="oral"?<A1SpeakingStudio key={mission.id+":"+p.next} step={mission.steps[p.next]} onNext={next}/>:<ChapterChallenge key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>}
    </>}
   </div>:<>
    {recommended&&<section className="city-list"><span className="city-eyebrow">NEXT GAME TO TRY · GAME PROGRESS ONLY</span><h3>{recommended.icon} {recommended.name}</h3><p>{groupLabel(recommended)} · {recommended.title}</p><button type="button" onClick={()=>setActive(recommended.id)}>Play recommended chapter</button></section>}
@@ -45,15 +46,14 @@ function ChapterChallenge({step,seed,onNext}){
  const [typed,setTyped]=useState("");
  const [answer,setAnswer]=useState(null);
  const [checked,setChecked]=useState(false);
- const [reveal,setReveal]=useState(false);
  const cards=shuffledCards(step.type==="order"?step.answer:step.options||[],seed);
- const value=step.type==="order"?selection.map(i=>step.answer[i]):step.type==="collect"?selection:step.type==="number"?typed:step.type==="oral"?reveal:answer;
+ const value=step.type==="order"?selection.map(i=>step.answer[i]):step.type==="collect"?selection:step.type==="number"?typed:answer;
  const correct=checked&&isCorrect(step,value);
  const disabled=step.type==="order"?selection.length!==step.answer.length:step.type==="collect"?selection.length===0:step.type==="number"?!typed:step.type==="pick"?answer===null:false;
  function change(fn){fn();setChecked(false);}
  function toggleWord(id){change(()=>setSelection(old=>old.includes(id)?old.filter(i=>i!==id):[...old,id]));}
  return <div className="city-dialogue a1-challenge">
-  <span className="city-eyebrow">{{pick:"DIALOG / WORTWAHL",order:"SATZMEISTER",collect:"WORTSAMMLER",number:"ZAHLENJAGD",oral:"SPRECHSTUDIO · SELF-PRACTICE"}[step.type]}</span>
+  <span className="city-eyebrow">{{pick:"DIALOG / WORTWAHL",order:"SATZMEISTER",collect:"WORTSAMMLER",number:"ZAHLENJAGD"}[step.type]}</span>
   <h3>{step.prompt}</h3>
   {step.type==="pick"&&cards.map(c=><button key={c.index} type="button" className={"city-option "+(answer===c.text?"a1-chosen":"")} aria-pressed={answer===c.text} disabled={correct} onClick={()=>change(()=>setAnswer(c.text))}>{c.text}</button>)}
   {step.type==="order"&&<>
@@ -63,14 +63,10 @@ function ChapterChallenge({step,seed,onNext}){
   </>}
   {step.type==="collect"&&<div className="a1-word-bank">{cards.map(c=><button type="button" key={c.index} className="city-secondary" aria-pressed={selection.includes(c.text)} disabled={correct} onClick={()=>toggleWord(c.text)}>{c.text}</button>)}</div>}
   {step.type==="number"&&<><output aria-label="Your number" className="a1-number-display">{typed||"—"}</output><div className="a1-number-pad">{["1","2","3","4","5","6","7","8","9","Clear","0","⌫"].map(d=><button key={d} type="button" className="city-secondary" disabled={correct} aria-label={d==="⌫"?"Delete digit":d} onClick={()=>change(()=>setTyped(v=>d==="Clear"?"":d==="⌫"?v.slice(0,-1):v.length<5?v+d:v))}>{d}</button>)}</div></>}
-  {step.type==="oral"?<>
-   <p>Say your answer aloud first. No microphone, recording or automatic speaking score is used.</p>
-   <button type="button" className="city-secondary" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?"Hide example":"Show example answer"}</button>
-   {reveal&&<><div className="city-npc" lang="de">{step.model}</div><p>{step.feedback}</p><button type="button" onClick={()=>onNext(true)}>I practised · Continue</button></>}
-  </>:<>
+  <>
    {!correct&&<button type="button" disabled={disabled} onClick={()=>setChecked(true)}>Check answer</button>}
    {checked&&<p role="status">{correct?"Richtig! "+step.feedback:"Noch nicht richtig. Versuche es noch einmal."}</p>}
    {correct&&<button type="button" onClick={()=>onNext(value)}>Continue</button>}
-  </>}
+  </>
  </div>;
 }
