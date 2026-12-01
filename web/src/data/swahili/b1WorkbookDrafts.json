@@ -1,0 +1,2399 @@
+{
+  "1": {
+    "day": 1,
+    "status": "tutor-review",
+    "readingTitle": "Malengo ya mwaka mpya",
+    "vocab": [
+      [
+        "matarajio",
+        "expectations"
+      ],
+      [
+        "lengo",
+        "goal"
+      ],
+      [
+        "mpango",
+        "plan"
+      ],
+      [
+        "hatua",
+        "step"
+      ],
+      [
+        "juhudi",
+        "effort"
+      ],
+      [
+        "mafanikio",
+        "success"
+      ],
+      [
+        "changamoto",
+        "challenge"
+      ],
+      [
+        "ratiba",
+        "schedule"
+      ],
+      [
+        "akiba",
+        "savings"
+      ],
+      [
+        "kujitahidi",
+        "make an effort"
+      ],
+      [
+        "kutimiza",
+        "achieve"
+      ],
+      [
+        "kuahirisha",
+        "postpone"
+      ],
+      [
+        "kuendelea",
+        "continue"
+      ],
+      [
+        "kipaumbele",
+        "priority"
+      ],
+      [
+        "uwezo",
+        "ability"
+      ]
+    ],
+    "grammar": {
+      "title": "Wakati ujao -ta-",
+      "explanation": "Kiambishi -ta- huonyesha tendo la baadaye. Nafsi hubaki kabla ya -ta-. Tumia ninapanga + kitenzi-jina kwa mpango uliopo.",
+      "examples": [
+        "Nitasoma kila jioni.",
+        "Tutaanza kozi mwezi ujao.",
+        "Ninapanga kuweka akiba."
+      ],
+      "practice": "Badilisha: Ninasoma kila jioni. (mwezi ujao)",
+      "model": "Nitasoma kila jioni mwezi ujao."
+    },
+    "reading": "Neema amemaliza kozi ya A2 na anataka kuzungumza Kiswahili kwa ujasiri zaidi. Mwaka huu atahudhuria darasa mara mbili kwa wiki. Kwa sababu anafanya kazi, atapanga muda wa kujifunza kabla ya chakula cha jioni. Pia ataweka akiba ili anunue vitabu. Rafiki yake Omari anataka kuanzisha biashara ndogo, lakini hajui gharama zake. Wamekubaliana kukutana kila mwisho wa mwezi na kuzungumzia maendeleo yao. Wakishindwa kufikia lengo moja, hawataacha kabisa; watabadilisha mpango wao. Neema anaamini kwamba hatua ndogo za kila siku zinaweza kumsaidia kufikia malengo makubwa.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Neema amemaliza kozi gani?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Atahudhuria darasa mara ngapi?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Atajifunza wakati gani?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Kwa nini ataweka akiba?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Watafanya nini wakishindwa kufikia lengo?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni mipango gani unayo kwa mwaka ujao?",
+      "ideas": [
+        "Elimu",
+        "Kazi",
+        "Fedha",
+        "Afya",
+        "Familia"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika ujumbe kwa rafiki kuhusu mipango yako ya mwaka ujao. Taja malengo mawili, sababu zake, changamoto moja na hatua utakazochukua.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Neema: Nitajaribu kusoma asubuhi badala ya jioni.",
+        "Omari: Kwa nini umebadili ratiba?",
+        "Neema: Ninafanya kazi hadi saa mbili usiku.",
+        "Omari: Basi tutakutana Jumamosi kujadili maendeleo.",
+        "Neema: Sawa, nitakuandikia kabla ya mkutano."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Neema atabadilisha ratiba vipi?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kwa nini anabadilisha ratiba?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Wataonana lini?"
+        }
+      ]
+    }
+  },
+  "2": {
+    "day": 2,
+    "status": "tutor-review",
+    "readingTitle": "Rafiki wa kweli",
+    "vocab": [
+      [
+        "urafiki",
+        "friendship"
+      ],
+      [
+        "uhusiano",
+        "relationship"
+      ],
+      [
+        "uaminifu",
+        "trustworthiness"
+      ],
+      [
+        "heshima",
+        "respect"
+      ],
+      [
+        "msaada",
+        "support"
+      ],
+      [
+        "maelewano",
+        "mutual understanding"
+      ],
+      [
+        "mgogoro",
+        "conflict"
+      ],
+      [
+        "tabia",
+        "character"
+      ],
+      [
+        "mwaminifu",
+        "trustworthy"
+      ],
+      [
+        "kuaminiana",
+        "trust each other"
+      ],
+      [
+        "kusaidiana",
+        "help one another"
+      ],
+      [
+        "kusamehe",
+        "forgive"
+      ],
+      [
+        "kusikilizana",
+        "listen to one another"
+      ],
+      [
+        "kujali",
+        "care"
+      ],
+      [
+        "kuwasiliana",
+        "communicate"
+      ]
+    ],
+    "grammar": {
+      "title": "Kauli ya kutendeana -an-",
+      "explanation": "Kauli ya kutendeana huonyesha tendo linalofanywa na pande mbili au zaidi. Kiambishi -an- huingia kabla ya irabu ya mwisho.",
+      "examples": [
+        "Wanafunzi wanasaidiana.",
+        "Marafiki wanaheshimiana.",
+        "Tunasikilizana hata tunapotofautiana."
+      ],
+      "practice": "Badilisha: Asha anamsaidia Juma na Juma anamsaidia Asha.",
+      "model": "Asha na Juma wanasaidiana."
+    },
+    "reading": "Asha na Juma walikutana katika darasa la Kiswahili miaka miwili iliyopita. Asha alipohamia mji mwingine, waliendelea kuwasiliana kwa simu. Siku moja Juma aliahidi kumtembelea lakini hakufika wala kutuma ujumbe. Asha alikasirika kwa sababu alikuwa amepanga chakula. Baadaye Juma alieleza kwamba mama yake alikuwa mgonjwa. Aliomba msamaha kwa kutotoa taarifa mapema. Asha alimsikiliza na wakakubaliana kuwa watatoa taarifa iwapo mipango itabadilika. Sasa wanasaidiana na kuheshimiana, hata wanapokuwa na maoni tofauti. Kwao, urafiki mzuri hauhitaji watu kukubaliana kuhusu kila jambo.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Walikutanaje?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Kwa nini Asha alikasirika?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Juma alikuwa na tatizo gani?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Walikubaliana kufanya nini?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Urafiki wao unafundisha nini?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni sifa gani muhimu katika urafiki?",
+      "ideas": [
+        "Uaminifu",
+        "Msaada",
+        "Mawasiliano",
+        "Heshima",
+        "Kutatua migogoro"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe kwa rafiki uliyemkosea. Eleza kilichotokea, omba msamaha, toa sababu na pendekeza mkutano.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Asha: Uliniahidi kupiga simu jana.",
+        "Juma: Samahani, nilikuwa hospitalini na mama.",
+        "Asha: Ningependa unipe taarifa mapema.",
+        "Juma: Uko sahihi. Nitakutumia ujumbe nikichelewa.",
+        "Asha: Asante, sasa tuelewane."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Juma alikuwa wapi?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Asha anaomba nini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Juma anaahidi kufanya nini?"
+        }
+      ]
+    }
+  },
+  "3": {
+    "day": 3,
+    "status": "tutor-review",
+    "readingTitle": "Biashara ya Halima",
+    "vocab": [
+      [
+        "mafanikio",
+        "success"
+      ],
+      [
+        "kikwazo",
+        "obstacle"
+      ],
+      [
+        "hasara",
+        "loss"
+      ],
+      [
+        "faida",
+        "profit"
+      ],
+      [
+        "mtaji",
+        "capital"
+      ],
+      [
+        "mteja",
+        "customer"
+      ],
+      [
+        "bidhaa",
+        "product"
+      ],
+      [
+        "uzoefu",
+        "experience"
+      ],
+      [
+        "subira",
+        "patience"
+      ],
+      [
+        "bidii",
+        "diligence"
+      ],
+      [
+        "kushindwa",
+        "fail"
+      ],
+      [
+        "kujaribu",
+        "try"
+      ],
+      [
+        "kuboresha",
+        "improve"
+      ],
+      [
+        "kujifunza",
+        "learn"
+      ],
+      [
+        "kuanzisha",
+        "start"
+      ]
+    ],
+    "grammar": {
+      "title": "Masimulizi: -li-, -ka-, -me-",
+      "explanation": "Tumia -li- kuanzisha tukio la zamani na -ka- kuonyesha hatua inayofuata katika simulizi. -me- huonyesha tendo lililotimia lenye uhusiano na hali ya sasa.",
+      "examples": [
+        "Halima alianza biashara, akauza matunda, akapata wateja.",
+        "Amejifunza kutunza hesabu.",
+        "Tulipanga safari, tukanunua tiketi."
+      ],
+      "practice": "Unganisha: Halima alinunua matunda. Aliyauza sokoni.",
+      "model": "Halima alinunua matunda, akayauza sokoni."
+    },
+    "reading": "Halima alipoanza kuuza matunda sokoni, alikuwa na mtaji mdogo. Wiki ya kwanza alipata hasara kwa sababu alinunua matunda mengi kuliko alivyoweza kuuza. Badala ya kuacha biashara, alizungumza na wafanyabiashara wenye uzoefu. Akajifunza kuchagua bidhaa kulingana na mahitaji ya wateja. Kisha akaanza kuandika mapato na matumizi kila siku. Baada ya miezi sita, aliweza kuajiri msaidizi mmoja. Hata hivyo, bado ana changamoto wakati bei za matunda zinapopanda. Halima anasema mafanikio yake hayakutokana na bahati pekee, bali na subira, ushauri na kujifunza kutokana na makosa.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Kwa nini Halima alipata hasara?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Aliomba ushauri kwa nani?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Alibadilisha tabia gani?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Baada ya miezi sita alifanya nini?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Ni funzo gani katika simulizi?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni mafanikio gani uliyowahi kupata baada ya changamoto?",
+      "ideas": [
+        "Lengo",
+        "Tatizo",
+        "Msaada",
+        "Hatua",
+        "Funzo"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika simulizi kuhusu changamoto uliyokabiliana nayo. Eleza hali ya awali, kilichotokea, suluhisho na funzo ulilopata.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Halima: Jana nilipata oda kubwa.",
+        "Msaidizi: Ulifanya nini baada ya kupokea oda?",
+        "Halima: Niliwasiliana na mkulima, nikaagiza matunda.",
+        "Msaidizi: Je, oda imefika?",
+        "Halima: Ndiyo, imefika asubuhi hii."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Halima alipata nini jana?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Aliwasiliana na nani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Oda imefika lini?"
+        }
+      ]
+    }
+  },
+  "4": {
+    "day": 4,
+    "status": "tutor-review",
+    "readingTitle": "Nyumba ya kupanga",
+    "vocab": [
+      [
+        "kodi",
+        "rent"
+      ],
+      [
+        "mwenye nyumba",
+        "landlord"
+      ],
+      [
+        "mpangaji",
+        "tenant"
+      ],
+      [
+        "amana",
+        "deposit"
+      ],
+      [
+        "mkataba",
+        "contract"
+      ],
+      [
+        "miadi",
+        "appointment"
+      ],
+      [
+        "chumba",
+        "room"
+      ],
+      [
+        "jirani",
+        "neighbour"
+      ],
+      [
+        "maji",
+        "water"
+      ],
+      [
+        "umeme",
+        "electricity"
+      ],
+      [
+        "gharama",
+        "cost"
+      ],
+      [
+        "makubaliano",
+        "agreement"
+      ],
+      [
+        "kuhamia",
+        "move in"
+      ],
+      [
+        "kukodisha",
+        "rent out"
+      ],
+      [
+        "kukagua",
+        "inspect"
+      ]
+    ],
+    "grammar": {
+      "title": "Maombi ya heshima na maswali yasiyo ya moja kwa moja",
+      "explanation": "Tumia ningependa au naomba kwa ombi la heshima. Baada ya ningependa kujua, tumia kama/ikiwa kwa swali la ndiyo au hapana, au neno la swali linalofaa.",
+      "examples": [
+        "Ningependa kujua kama nyumba bado inapatikana.",
+        "Naomba unieleze kodi ni kiasi gani.",
+        "Je, tunaweza kupanga miadi?"
+      ],
+      "practice": "Badilisha kuwa ombi la heshima: Kodi ni kiasi gani?",
+      "model": "Ningependa kujua kodi ni kiasi gani."
+    },
+    "reading": "Musa amepata kazi mpya mjini na anatafuta nyumba iliyo karibu na ofisi. Aliona tangazo la nyumba yenye vyumba viwili, lakini tangazo halikueleza ikiwa maji na umeme vimejumuishwa katika kodi. Alimpigia mwenye nyumba na kupanga miadi ya Jumamosi saa nne asubuhi. Alipofika, aligundua kwamba nyumba ilikuwa safi, lakini barabara ilikuwa na kelele nyingi. Mwenye nyumba alimwambia kwamba mpangaji atalipa amana ya mwezi mmoja. Musa aliomba nakala ya mkataba ili aisome kabla ya kuamua. Hakutaka kulipa fedha kabla ya kuelewa masharti yote.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Kwa nini Musa anatafuta nyumba?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Ni taarifa gani haikuwa wazi katika tangazo?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Miadi ilikuwa lini?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Ni tatizo gani aliloliona?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Kwa nini aliomba mkataba?"
+      }
+    ],
+    "speaking": {
+      "question": "Ungechagua nyumba ya aina gani?",
+      "ideas": [
+        "Mahali",
+        "Kodi",
+        "Vyumba",
+        "Huduma",
+        "Usalama"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe kwa mwenye nyumba. Uliza kuhusu kodi, amana, huduma na siku inayofaa kukagua nyumba.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Musa: Naomba kupanga miadi ya kukagua nyumba.",
+        "Mwenye nyumba: Je, Jumamosi saa nne inakufaa?",
+        "Musa: Ndiyo. Je, kodi inajumuisha maji?",
+        "Mwenye nyumba: Maji ndiyo, lakini umeme unalipiwa tofauti.",
+        "Musa: Asante, nitaleta maswali kuhusu mkataba."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Miadi itakuwa lini?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kodi inajumuisha nini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Umeme unalipiwaje?"
+        }
+      ]
+    }
+  },
+  "5": {
+    "day": 5,
+    "status": "tutor-review",
+    "readingTitle": "Mji au kijiji?",
+    "vocab": [
+      [
+        "makazi",
+        "housing"
+      ],
+      [
+        "msongamano",
+        "congestion"
+      ],
+      [
+        "gharama za maisha",
+        "cost of living"
+      ],
+      [
+        "utulivu",
+        "calm"
+      ],
+      [
+        "huduma",
+        "services"
+      ],
+      [
+        "usafiri",
+        "transport"
+      ],
+      [
+        "mazingira",
+        "environment"
+      ],
+      [
+        "ajira",
+        "employment"
+      ],
+      [
+        "kilimo",
+        "farming"
+      ],
+      [
+        "soko",
+        "market"
+      ],
+      [
+        "umbali",
+        "distance"
+      ],
+      [
+        "usalama",
+        "safety"
+      ],
+      [
+        "faida",
+        "advantage"
+      ],
+      [
+        "hasara",
+        "disadvantage"
+      ],
+      [
+        "kulinganisha",
+        "compare"
+      ]
+    ],
+    "grammar": {
+      "title": "Ulinganisho na rejeshi",
+      "explanation": "Tumia kuliko au zaidi ya kulinganisha, na sawa na kuonyesha usawa. Rejeshi la amba- hufuata ngeli ya nomino.",
+      "examples": [
+        "Mji una huduma nyingi kuliko kijiji.",
+        "Kijiji hiki ni tulivu zaidi ya mji ule.",
+        "Nyumba ambayo iko karibu na soko ni ghali."
+      ],
+      "practice": "Linganisha: Kijiji kina kelele chache. Mji una kelele nyingi.",
+      "model": "Kijiji kina kelele chache kuliko mji."
+    },
+    "reading": "Rehema alikulia katika kijiji karibu na Morogoro. Alipata kazi mjini na akahamia huko mwaka jana. Anafurahia kuwa karibu na hospitali, maduka na vituo vya usafiri. Hata hivyo, analipa kodi kubwa na hutumia muda mwingi barabarani. Kaka yake anabaki kijijini, ambako ana shamba na majirani wanaomsaidia. Yeye anapenda utulivu, lakini wakati mwingine husafiri mbali kupata huduma za afya. Rehema hafikiri kwamba sehemu moja inafaa kila mtu. Anaona kwamba uchaguzi unategemea kazi, kipato, familia na huduma ambazo mtu anahitaji.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Rehema alikulia wapi?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Anapata faida gani mjini?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Ni changamoto gani mbili anazopata?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Kwa nini kaka yake husafiri mbali?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Uchaguzi wa makazi unategemea nini?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni wapi unapendelea kuishi, mjini au kijijini?",
+      "ideas": [
+        "Ajira",
+        "Huduma",
+        "Gharama",
+        "Mazingira",
+        "Familia"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika makala fupi ukilinganisha maisha mjini na kijijini. Toa faida mbili, hasara mbili na uchaguzi wako wenye sababu.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Rehema: Natumia saa moja kufika kazini.",
+        "Kaka: Hapa kijijini hakuna msongamano mkubwa.",
+        "Rehema: Lakini hospitali yangu iko karibu.",
+        "Kaka: Ni kweli, sisi husafiri mbali kupata huduma.",
+        "Rehema: Kila sehemu ina faida na changamoto."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Rehema hutumia muda gani kufika kazini?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kijijini kuna faida gani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Ni huduma gani iko karibu na Rehema?"
+        }
+      ]
+    }
+  },
+  "6": {
+    "day": 6,
+    "status": "tutor-review",
+    "readingTitle": "Chakula na afya",
+    "vocab": [
+      [
+        "lishe",
+        "nutrition"
+      ],
+      [
+        "mlo",
+        "meal"
+      ],
+      [
+        "mboga",
+        "vegetables"
+      ],
+      [
+        "matunda",
+        "fruit"
+      ],
+      [
+        "maji",
+        "water"
+      ],
+      [
+        "sukari",
+        "sugar"
+      ],
+      [
+        "chumvi",
+        "salt"
+      ],
+      [
+        "mafuta",
+        "fat"
+      ],
+      [
+        "mazoezi",
+        "exercise"
+      ],
+      [
+        "usingizi",
+        "sleep"
+      ],
+      [
+        "tabia",
+        "habit"
+      ],
+      [
+        "afya",
+        "health"
+      ],
+      [
+        "kupunguza",
+        "reduce"
+      ],
+      [
+        "kuandaa",
+        "prepare"
+      ],
+      [
+        "kushauri",
+        "advise"
+      ]
+    ],
+    "grammar": {
+      "title": "Ushauri na hali ya utegemezi",
+      "explanation": "Baada ya ni vizuri au ni muhimu, tumia hali ya utegemezi inapofaa. Kwa vitenzi vingi vya -a, irabu ya mwisho huwa -e.",
+      "examples": [
+        "Ni vizuri tule mboga.",
+        "Ni muhimu upate muda wa kupumzika.",
+        "Inafaa kunywa maji mara kwa mara."
+      ],
+      "practice": "Toa ushauri: Unalala muda mfupi.",
+      "model": "Ni vizuri ulale muda wa kutosha."
+    },
+    "reading": "Baraka hufanya kazi katika duka ambalo hufungwa usiku. Mara nyingi hula chakula cha haraka kwa sababu hana muda wa kupika. Alianza kujisikia mchovu wakati wa mchana. Rafiki yake alimshauri kupanga milo yake mapema na kuchukua chakula kutoka nyumbani. Baraka aliamua kupika mara mbili kwa wiki na kuongeza mboga katika milo yake. Pia anatembea baada ya kazi inapowezekana. Hakubadilisha tabia zake zote mara moja; alianza na mabadiliko madogo. Baada ya wiki kadhaa, aligundua kuwa kupanga milo kunamsaidia pia kupunguza matumizi ya fedha.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Kwa nini Baraka hula chakula cha haraka?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Alijisikiaje?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Rafiki alimshauri nini?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Anapika mara ngapi?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Kupanga milo kuna faida gani nyingine?"
+      }
+    ],
+    "speaking": {
+      "question": "Tunawezaje kuboresha mtindo wetu wa maisha?",
+      "ideas": [
+        "Lishe",
+        "Mazoezi",
+        "Usingizi",
+        "Ratiba",
+        "Gharama"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika ujumbe kwa rafiki anayetaka kuboresha lishe yake. Toa mapendekezo matatu yanayowezekana na sababu zake.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Baraka: Sina muda wa kupika kila siku.",
+        "Rafiki: Ni vizuri upange milo mapema.",
+        "Baraka: Ninaweza kupika Jumapili na Jumatano.",
+        "Rafiki: Ongeza mboga na beba maji.",
+        "Baraka: Nitajaribu kuanza wiki hii."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Baraka ana tatizo gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Atapika siku gani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Rafiki anapendekeza aongeze nini?"
+        }
+      ]
+    }
+  },
+  "7": {
+    "day": 7,
+    "status": "tutor-review",
+    "readingTitle": "Muda wa kazi na mapumziko",
+    "vocab": [
+      [
+        "ratiba",
+        "schedule"
+      ],
+      [
+        "wajibu",
+        "responsibility"
+      ],
+      [
+        "mapumziko",
+        "rest"
+      ],
+      [
+        "msongo",
+        "stress"
+      ],
+      [
+        "zamu",
+        "shift"
+      ],
+      [
+        "mfanyakazi",
+        "employee"
+      ],
+      [
+        "mwajiri",
+        "employer"
+      ],
+      [
+        "muda wa ziada",
+        "overtime"
+      ],
+      [
+        "muda wa familia",
+        "family time"
+      ],
+      [
+        "kipaumbele",
+        "priority"
+      ],
+      [
+        "kuchoka",
+        "get tired"
+      ],
+      [
+        "kupumzika",
+        "rest"
+      ],
+      [
+        "kupanga",
+        "plan"
+      ],
+      [
+        "kuomba",
+        "request"
+      ],
+      [
+        "kukataa",
+        "decline"
+      ]
+    ],
+    "grammar": {
+      "title": "Wajibu na wakati",
+      "explanation": "Lazima na inabidi huonyesha wajibu; kuweza huonyesha uwezo. Tumia kabla ya na baada ya pamoja na nomino au kitenzi-jina.",
+      "examples": [
+        "Lazima nifike kazini mapema.",
+        "Ninaweza kupumzika baada ya kumaliza kazi.",
+        "Kabla ya kuondoka, ninaandika ratiba."
+      ],
+      "practice": "Andika sentensi ya wajibu kwa kutumia lazima na kupumzika.",
+      "model": "Lazima nipumzike."
+    },
+    "reading": "Zawadi anafanya kazi katika hoteli. Wiki iliyopita alifanya kazi kwa muda wa ziada siku tatu kwa sababu mfanyakazi mwenzake alikuwa hayupo. Ingawa alipata malipo zaidi, hakupata muda wa kutosha wa kuwa na familia yake. Alizungumza na msimamizi kuhusu ratiba. Walikubaliana kwamba atafanya zamu za ziada siku mbili tu kwa wiki na atajua ratiba yake mapema. Zawadi pia ameanza kuzima simu ya kazi baada ya zamu, isipokuwa katika hali ya dharura. Anaamini kwamba mapumziko yanamsaidia kufanya kazi vizuri zaidi.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Zawadi anafanya kazi wapi?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Kwa nini alifanya kazi muda wa ziada?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Alikosa muda wa kufanya nini?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Walikubaliana nini kuhusu zamu?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Kwa nini anathamini mapumziko?"
+      }
+    ],
+    "speaking": {
+      "question": "Unawezaje kupata uwiano kati ya kazi na maisha binafsi?",
+      "ideas": [
+        "Ratiba",
+        "Familia",
+        "Wajibu",
+        "Mapumziko",
+        "Mipaka"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika ujumbe rasmi kwa msimamizi ukiomba mabadiliko ya ratiba. Eleza sababu, pendekeza ratiba mbadala na shukuru.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Msimamizi: Unaweza kufanya zamu ya Jumapili?",
+        "Zawadi: Nina shughuli ya familia Jumapili.",
+        "Msimamizi: Je, Jumamosi inafaa?",
+        "Zawadi: Ndiyo, naweza kufanya kazi hadi mchana.",
+        "Msimamizi: Sawa, nitabadilisha ratiba."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Zawadi hawezi kufanya kazi siku gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kwa nini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Atakuwa kazini hadi lini Jumamosi?"
+        }
+      ]
+    }
+  },
+  "8": {
+    "day": 8,
+    "status": "tutor-review",
+    "readingTitle": "Shughuli za pamoja",
+    "vocab": [
+      [
+        "timu",
+        "team"
+      ],
+      [
+        "ushirikiano",
+        "cooperation"
+      ],
+      [
+        "mchezo",
+        "game"
+      ],
+      [
+        "mashindano",
+        "competition"
+      ],
+      [
+        "mazoezi",
+        "practice"
+      ],
+      [
+        "mshiriki",
+        "participant"
+      ],
+      [
+        "nahodha",
+        "captain"
+      ],
+      [
+        "kanuni",
+        "rules"
+      ],
+      [
+        "ushindi",
+        "victory"
+      ],
+      [
+        "kushindwa",
+        "lose"
+      ],
+      [
+        "burudani",
+        "entertainment"
+      ],
+      [
+        "uwanja",
+        "field"
+      ],
+      [
+        "kujitolea",
+        "volunteer"
+      ],
+      [
+        "kupanga",
+        "arrange"
+      ],
+      [
+        "kukubaliana",
+        "agree"
+      ]
+    ],
+    "grammar": {
+      "title": "Kauli ya kutendea -i-/-e-",
+      "explanation": "Kauli ya kutendea huonyesha anayenufaika, mahali au sababu ya tendo. Kitenzi kinaweza kubadilika kulingana na muundo wake.",
+      "examples": [
+        "Ninampikia rafiki chakula.",
+        "Tulimwandikia nahodha ujumbe.",
+        "Watoto wanachezea uwanjani."
+      ],
+      "practice": "Badilisha: Ninaandika ujumbe kwa rafiki yangu.",
+      "model": "Ninamwandikia rafiki yangu ujumbe."
+    },
+    "reading": "Kikundi cha vijana cha mtaa kilipanga mashindano ya mpira Jumamosi. Baadhi walitaka mashindano yaanze asubuhi, lakini wengine walikuwa kazini. Nahodha alipendekeza waanze saa kumi alasiri. Wachezaji wapya hawakujua kanuni, kwa hiyo washiriki wenye uzoefu waliwaeleza kabla ya mchezo. Walikubaliana pia kwamba kila mtu atapata nafasi ya kucheza, hata kama timu yake itashindwa. Mchezo ulipoisha, walikusanya taka na kuwashukuru waliojitolea. Kwao, lengo halikuwa ushindi pekee, bali kuimarisha ushirikiano.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Shughuli ilikuwa nini?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Kwa nini baadhi hawakuweza asubuhi?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Nahodha alipendekeza saa ngapi?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Walifanya nini kwa wachezaji wapya?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Lengo lao lilikuwa nini?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni shughuli gani za burudani zinaimarisha ushirikiano?",
+      "ideas": [
+        "Michezo",
+        "Muziki",
+        "Vikundi",
+        "Kanuni",
+        "Faida"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika mwaliko kwa rafiki kuhusu shughuli ya kikundi. Taja siku, mahali, vifaa na sababu ya kushiriki.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Neema: Tupange mchezo wa mpira Jumamosi.",
+        "Amani: Uwanja uko wazi alasiri.",
+        "Neema: Tutahitaji mpira na maji.",
+        "Amani: Nitawaletea wachezaji maji.",
+        "Neema: Vizuri, nitawatumia ujumbe."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Shughuli itakuwa siku gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Uwanja uko wazi lini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Amani ataleta nini?"
+        }
+      ]
+    }
+  },
+  "9": {
+    "day": 9,
+    "status": "tutor-review",
+    "readingTitle": "Sherehe ya utamaduni",
+    "vocab": [
+      [
+        "utamaduni",
+        "culture"
+      ],
+      [
+        "sherehe",
+        "celebration"
+      ],
+      [
+        "mila",
+        "customs"
+      ],
+      [
+        "urithi",
+        "heritage"
+      ],
+      [
+        "filamu",
+        "film"
+      ],
+      [
+        "mhusika",
+        "character"
+      ],
+      [
+        "hadithi",
+        "story"
+      ],
+      [
+        "hadhira",
+        "audience"
+      ],
+      [
+        "tamasha",
+        "festival"
+      ],
+      [
+        "mavazi",
+        "clothing"
+      ],
+      [
+        "muziki",
+        "music"
+      ],
+      [
+        "maoni",
+        "opinion"
+      ],
+      [
+        "kuigiza",
+        "act"
+      ],
+      [
+        "kuonyesha",
+        "show"
+      ],
+      [
+        "kuhifadhi",
+        "preserve"
+      ]
+    ],
+    "grammar": {
+      "title": "Rejeshi na utofautishaji",
+      "explanation": "Rejeshi la amba- hufuata ngeli. Tumia ingawa kuanzisha hali inayotofautiana na matarajio.",
+      "examples": [
+        "Filamu ambayo tuliiona ilikuwa nzuri.",
+        "Wasanii ambao walitumbuiza walitoka sehemu tofauti.",
+        "Ingawa filamu ilikuwa ndefu, nilifurahia hadithi."
+      ],
+      "practice": "Unganisha: Tuliona filamu. Filamu hiyo ilihusu familia.",
+      "model": "Filamu ambayo tuliiona ilihusu familia."
+    },
+    "reading": "Mariam alihudhuria tamasha la utamaduni mjini Mombasa. Asubuhi aliona maonyesho ya mavazi ya jadi na alasiri akatazama filamu fupi kuhusu familia iliyohamia mji mwingine. Alipenda namna filamu ilivyoonyesha tofauti kati ya vizazi. Hata hivyo, baadhi ya mazungumzo yalikuwa magumu kufuata kwa sababu wahusika walizungumza haraka. Baada ya filamu, mtengenezaji alijibu maswali kutoka kwa hadhira. Mariam alijifunza kwamba mila zinaweza kubadilika bila kupoteza maana yake yote. Anataka kuhudhuria tamasha tena mwaka ujao pamoja na dada yake.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Tamasha lilifanyika wapi?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Mariam aliona nini asubuhi?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Filamu ilihusu nini?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Kwa nini mazungumzo yalikuwa magumu?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Anapanga kufanya nini mwaka ujao?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni tukio gani la kitamaduni ungependa kulielezea?",
+      "ideas": [
+        "Mahali",
+        "Shughuli",
+        "Watu",
+        "Maoni",
+        "Mapendekezo"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika uhakiki wa filamu au tukio la kitamaduni. Eleza yaliyotokea, kilichokufurahisha, changamoto na pendekezo.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Mariam: Filamu ilinifurahisha sana.",
+        "Dada: Ilihusu nini?",
+        "Mariam: Familia iliyohamia mjini.",
+        "Dada: Je, ungependekeza niitazame?",
+        "Mariam: Ndiyo, ingawa mazungumzo mengine ni ya haraka."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Filamu ilihusu nini?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Mariam ana maoni gani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Ni changamoto gani anayotaja?"
+        }
+      ]
+    }
+  },
+  "10": {
+    "day": 10,
+    "status": "tutor-review",
+    "readingTitle": "Mawasiliano ya kidijitali",
+    "vocab": [
+      [
+        "mawasiliano",
+        "communication"
+      ],
+      [
+        "ujumbe",
+        "message"
+      ],
+      [
+        "simu",
+        "phone"
+      ],
+      [
+        "mtandao",
+        "internet"
+      ],
+      [
+        "taarifa",
+        "information"
+      ],
+      [
+        "faragha",
+        "privacy"
+      ],
+      [
+        "akaunti",
+        "account"
+      ],
+      [
+        "nenosiri",
+        "password"
+      ],
+      [
+        "habari",
+        "news"
+      ],
+      [
+        "matumizi",
+        "use"
+      ],
+      [
+        "muda",
+        "time"
+      ],
+      [
+        "kikundi",
+        "group"
+      ],
+      [
+        "kushiriki",
+        "share"
+      ],
+      [
+        "kuthibitisha",
+        "verify"
+      ],
+      [
+        "kupunguza",
+        "reduce"
+      ]
+    ],
+    "grammar": {
+      "title": "Hoja mbili na tofauti",
+      "explanation": "Tumia kwa upande mmoja kuanzisha hoja na kwa upande mwingine kuleta mtazamo mwingine. Lakini na hata hivyo huonyesha tofauti.",
+      "examples": [
+        "Kwa upande mmoja, simu hurahisisha mawasiliano.",
+        "Kwa upande mwingine, inaweza kutupotezea muda.",
+        "Habari ilionekana sahihi; hata hivyo, tuliikagua."
+      ],
+      "practice": "Unganisha: Mtandao ni muhimu. Unaweza kupoteza muda.",
+      "model": "Mtandao ni muhimu, lakini unaweza kupoteza muda."
+    },
+    "reading": "Jabali hutumia simu kuwasiliana na familia yake iliyo mbali. Katika kikundi cha familia, watu hushiriki habari na picha kila siku. Siku moja alipokea ujumbe uliodai kwamba shule zote zingefungwa wiki iliyofuata. Kabla ya kuutuma kwa wengine, aliangalia taarifa rasmi ya shule. Aligundua kwamba habari hiyo haikuwa sahihi. Baada ya tukio hilo, familia ilikubaliana kutosambaza taarifa bila kuzikagua. Jabali pia ameweka muda maalumu wa kutumia simu ili aweze kuzungumza na watu waliopo karibu naye. Anaona teknolojia ni muhimu ikiwa inatumiwa kwa uangalifu.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Jabali hutumia simu kwa nini?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Ujumbe ulidai nini?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Alihakiki habari wapi?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Familia ilikubaliana nini?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Kwa nini ameweka muda maalumu?"
+      }
+    ],
+    "speaking": {
+      "question": "Je, mawasiliano ya kidijitali yana faida na changamoto gani?",
+      "ideas": [
+        "Familia",
+        "Habari",
+        "Faragha",
+        "Muda",
+        "Usalama"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika maoni kuhusu matumizi ya simu. Eleza faida mbili, changamoto mbili na kanuni moja unayopendekeza.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Amina: Umepata ujumbe kuhusu shule?",
+        "Jabali: Ndiyo, lakini haujatoka kwenye chanzo rasmi.",
+        "Amina: Je, tuusambaze?",
+        "Jabali: Tusubiri taarifa ya shule kwanza.",
+        "Amina: Sawa, nitakagua tovuti ya shule."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Ujumbe unahusu nini?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kwa nini Jabali hataki kuusambaza?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Amina atakagua nini?"
+        }
+      ]
+    }
+  },
+  "11": {
+    "day": 11,
+    "status": "tutor-review",
+    "readingTitle": "Njia tofauti za kujifunza",
+    "vocab": [
+      [
+        "elimu",
+        "education"
+      ],
+      [
+        "ujifunzaji",
+        "learning"
+      ],
+      [
+        "maarifa",
+        "knowledge"
+      ],
+      [
+        "ujuzi",
+        "skill"
+      ],
+      [
+        "mbinu",
+        "method"
+      ],
+      [
+        "mazoezi",
+        "practice"
+      ],
+      [
+        "mrejesho",
+        "feedback"
+      ],
+      [
+        "mkufunzi",
+        "tutor"
+      ],
+      [
+        "darasa",
+        "class"
+      ],
+      [
+        "kitabu",
+        "book"
+      ],
+      [
+        "ratiba",
+        "schedule"
+      ],
+      [
+        "lengo",
+        "goal"
+      ],
+      [
+        "kukumbuka",
+        "remember"
+      ],
+      [
+        "kurudia",
+        "revise"
+      ],
+      [
+        "kuelewa",
+        "understand"
+      ]
+    ],
+    "grammar": {
+      "title": "Njia na madhumuni",
+      "explanation": "Kwa + kitenzi-jina hueleza namna ya kufanya tendo. Ili + hali ya utegemezi hueleza lengo.",
+      "examples": [
+        "Ninajifunza kwa kusoma makala.",
+        "Tunafanya mazoezi ili tuzungumze vizuri.",
+        "Narudia maneno ili niyakumbuke."
+      ],
+      "practice": "Unganisha: Ninaandika maneno mapya. Ninataka kuyakumbuka.",
+      "model": "Ninaandika maneno mapya ili niyakumbuke."
+    },
+    "reading": "Katika darasa la lugha, mwalimu aliwauliza wanafunzi jinsi wanavyojifunza. Pendo alisema kwamba anakumbuka maneno kwa kuyaandika katika daftari. Khamis hupendelea kusikiliza mazungumzo na kuyarudia kwa sauti. Wanafunzi wengine hufanya mazoezi pamoja ili wapate nafasi ya kuzungumza. Mwalimu alieleza kwamba hakuna mbinu moja inayofaa kila mtu. Aliwashauri kuchagua lengo dogo kila wiki na kutathmini maendeleo yao. Pendo aliamua kuongeza mazoezi ya kuzungumza, kwa sababu aliweza kusoma vizuri lakini aliona ugumu wa kujibu maswali ya ghafla.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Pendo anakumbukaje maneno?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Khamis anapendelea nini?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Kwa nini wengine hufanya mazoezi pamoja?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Mwalimu aliwashauri nini?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Pendo anataka kuboresha ujuzi gani?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni mbinu gani zinakusaidia kujifunza lugha?",
+      "ideas": [
+        "Kusoma",
+        "Kusikiliza",
+        "Kuzungumza",
+        "Ratiba",
+        "Mrejesho"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika mpango wa kujifunza Kiswahili kwa wiki moja. Taja lengo, shughuli tatu, muda na namna ya kupima maendeleo.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Mwalimu: Unajifunza maneno mapya kwa njia gani?",
+        "Pendo: Ninayaandika kwenye daftari.",
+        "Mwalimu: Je, unayatumia katika mazungumzo?",
+        "Pendo: Si mara nyingi.",
+        "Mwalimu: Jaribu kuzungumza na mwenzako kila siku."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Pendo anaandika maneno wapi?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Anafanya shughuli gani mara chache?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Mwalimu anapendekeza nini?"
+        }
+      ]
+    }
+  },
+  "12": {
+    "day": 12,
+    "status": "tutor-review",
+    "readingTitle": "Kujiandaa kwa mtihani",
+    "vocab": [
+      [
+        "mtihani",
+        "exam"
+      ],
+      [
+        "hofu",
+        "fear"
+      ],
+      [
+        "msongo",
+        "stress"
+      ],
+      [
+        "maandalizi",
+        "preparation"
+      ],
+      [
+        "matokeo",
+        "results"
+      ],
+      [
+        "makosa",
+        "mistakes"
+      ],
+      [
+        "kujiamini",
+        "confidence"
+      ],
+      [
+        "muda",
+        "time"
+      ],
+      [
+        "mapumziko",
+        "break"
+      ],
+      [
+        "mazoezi",
+        "practice"
+      ],
+      [
+        "maelekezo",
+        "instructions"
+      ],
+      [
+        "ratiba",
+        "schedule"
+      ],
+      [
+        "kufaulu",
+        "pass"
+      ],
+      [
+        "kutulia",
+        "calm down"
+      ],
+      [
+        "kuomba msaada",
+        "ask for help"
+      ]
+    ],
+    "grammar": {
+      "title": "Masharti na ushauri",
+      "explanation": "Ikiwa + kishazi au -ki- huonyesha sharti. Tumia hali ya utegemezi katika mapendekezo.",
+      "examples": [
+        "Ukifanya mazoezi, utazoea muundo wa mtihani.",
+        "Ikiwa una swali, muulize mwalimu.",
+        "Ni vizuri upumzike kabla ya mtihani."
+      ],
+      "practice": "Unganisha: Unachoka. Pumzika.",
+      "model": "Ukichoka, pumzika."
+    },
+    "reading": "Salim alikuwa na mtihani wa lugha baada ya wiki mbili. Alikuwa na wasiwasi hasa kuhusu sehemu ya kuzungumza. Mwanzoni alijaribu kusoma kila kitu usiku mmoja, lakini alichoka na hakukumbuka mengi. Mwalimu alimsaidia kutengeneza ratiba yenye muda wa kusoma, kufanya mazoezi na kupumzika. Salim alizungumza na rafiki kwa dakika kumi kila jioni. Pia alifanya mtihani wa mazoezi ili ajifunze kusimamia muda. Baada ya siku kadhaa, bado alikuwa na hofu kidogo, lakini alijua namna ya kujiandaa. Aligundua kwamba kufanya mazoezi kwa utaratibu kulikuwa bora kuliko kukariri kila kitu dakika za mwisho.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Mtihani ulikuwa baada ya muda gani?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Sehemu gani ilimtia wasiwasi?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Kwa nini kusoma usiku mmoja hakukusaidia?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Mwalimu alimsaidiaje?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Alifanya nini ili ajifunze kusimamia muda?"
+      }
+    ],
+    "speaking": {
+      "question": "Unawezaje kujiandaa vizuri kwa mtihani?",
+      "ideas": [
+        "Ratiba",
+        "Mazoezi",
+        "Mapumziko",
+        "Msaada",
+        "Kujiamini"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe kwa rafiki mwenye hofu ya mtihani. Mpe ushauri kuhusu maandalizi, muda, mapumziko na kupata msaada.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Salim: Ninaogopa sehemu ya kuzungumza.",
+        "Rafiki: Tukifanya mazoezi pamoja, tutazoea maswali.",
+        "Salim: Tunaweza kukutana kila jioni?",
+        "Rafiki: Ndiyo, dakika kumi zinatosha kuanza.",
+        "Salim: Asante, nitakuja leo."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Salim anaogopa sehemu gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Watakutana wakati gani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Watatumia dakika ngapi?"
+        }
+      ]
+    }
+  },
+  "13": {
+    "day": 13,
+    "status": "tutor-review",
+    "readingTitle": "Njia ya taaluma",
+    "vocab": [
+      [
+        "taaluma",
+        "profession"
+      ],
+      [
+        "mafunzo",
+        "training"
+      ],
+      [
+        "sifa",
+        "qualifications"
+      ],
+      [
+        "ujuzi",
+        "skills"
+      ],
+      [
+        "uzoefu",
+        "experience"
+      ],
+      [
+        "cheti",
+        "certificate"
+      ],
+      [
+        "mwajiri",
+        "employer"
+      ],
+      [
+        "mwanafunzi wa mafunzo",
+        "trainee"
+      ],
+      [
+        "nafasi",
+        "opportunity"
+      ],
+      [
+        "wajibu",
+        "duty"
+      ],
+      [
+        "malengo",
+        "goals"
+      ],
+      [
+        "kuhitimu",
+        "graduate"
+      ],
+      [
+        "kuendeleza",
+        "develop"
+      ],
+      [
+        "kufundisha",
+        "teach"
+      ],
+      [
+        "kufanya mazoezi",
+        "practise"
+      ]
+    ],
+    "grammar": {
+      "title": "Kauli ya kutendesha",
+      "explanation": "Kauli ya kutendesha huonyesha kufanya mtu au kitu kitende, au kusababisha hali. Maumbo hutegemea kitenzi: soma → somesha, jua → julisha, fanya → fanyisha.",
+      "examples": [
+        "Mwalimu anafundisha wanafunzi.",
+        "Mafunzo yameongeza ujuzi wangu.",
+        "Mratibu atawajulisha washiriki kuhusu ratiba."
+      ],
+      "practice": "Tumia julisha: Mratibu anatoa taarifa kwa washiriki.",
+      "model": "Mratibu anawajulisha washiriki."
+    },
+    "reading": "Nuru anataka kuwa mpishi wa kitaaluma. Tangu akiwa shuleni alipenda kuandaa chakula kwa familia yake. Alipomaliza masomo, alitafuta kituo kinachotoa mafunzo ya upishi. Aligundua kwamba mpishi anahitaji ujuzi wa kupanga muda, kutunza usafi na kufanya kazi na wengine. Kwa sasa anafanya mafunzo ya vitendo katika mgahawa mdogo. Msimamizi wake humfundisha jinsi ya kupanga oda nyingi bila kuchanganyikiwa. Nuru anaweka rekodi ya kazi anazojifunza kila wiki. Baada ya kuhitimu, anataka kupata uzoefu zaidi kabla ya kuanzisha mgahawa wake.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Nuru anataka kuwa nani?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Alipenda kufanya nini shuleni?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Mpishi anahitaji ujuzi gani?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Anafanya mafunzo wapi?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Anapanga nini baada ya kuhitimu?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni taaluma gani unayoitamani na kwa nini?",
+      "ideas": [
+        "Maslahi",
+        "Mafunzo",
+        "Ujuzi",
+        "Uzoefu",
+        "Mipango"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika maelezo kuhusu taaluma unayotaka. Eleza sababu, sifa zinazohitajika, mafunzo na mipango yako.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Nuru: Nimeanza mafunzo katika mgahawa.",
+        "Rafiki: Unajifunza nini?",
+        "Nuru: Namna ya kupanga oda na kutunza usafi.",
+        "Rafiki: Utafanya nini baada ya kuhitimu?",
+        "Nuru: Nitatafuta uzoefu zaidi."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Nuru anafanya mafunzo wapi?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Anajifunza nini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Atatafuta nini baada ya kuhitimu?"
+        }
+      ]
+    }
+  },
+  "14": {
+    "day": 14,
+    "status": "tutor-review",
+    "readingTitle": "Maombi ya kazi",
+    "vocab": [
+      [
+        "usaili",
+        "interview"
+      ],
+      [
+        "ombi",
+        "application"
+      ],
+      [
+        "wasifu",
+        "CV"
+      ],
+      [
+        "tangazo",
+        "advertisement"
+      ],
+      [
+        "nafasi",
+        "vacancy"
+      ],
+      [
+        "sifa",
+        "qualifications"
+      ],
+      [
+        "uzoefu",
+        "experience"
+      ],
+      [
+        "mwombaji",
+        "applicant"
+      ],
+      [
+        "mwajiri",
+        "employer"
+      ],
+      [
+        "mkataba",
+        "contract"
+      ],
+      [
+        "mshahara",
+        "salary"
+      ],
+      [
+        "majukumu",
+        "duties"
+      ],
+      [
+        "kujitambulisha",
+        "introduce oneself"
+      ],
+      [
+        "kuambatisha",
+        "attach"
+      ],
+      [
+        "kuomba",
+        "apply"
+      ]
+    ],
+    "grammar": {
+      "title": "Rejesta rasmi na sababu",
+      "explanation": "Katika barua rasmi tumia salamu na maombi ya heshima. Kwa sababu huleta sababu; kwamba huanzisha taarifa inayoripotiwa.",
+      "examples": [
+        "Ninaomba nafasi hii kwa sababu nina uzoefu.",
+        "Ninaamini kwamba nina sifa zinazohitajika.",
+        "Naomba mnijulishe kuhusu hatua inayofuata."
+      ],
+      "practice": "Unganisha: Ninaomba kazi hii. Nina uzoefu wa huduma kwa wateja.",
+      "model": "Ninaomba kazi hii kwa sababu nina uzoefu wa huduma kwa wateja."
+    },
+    "reading": "Fatuma aliona tangazo la kazi ya mapokezi katika hoteli. Alitayarisha wasifu wake na barua ya maombi, akataja uzoefu wake wa kuwahudumia wateja. Baada ya siku chache alipokea mwaliko wa usaili. Alisoma kuhusu hoteli hiyo, akaandaa mifano ya kazi alizowahi kufanya na maswali kuhusu ratiba. Wakati wa usaili, alieleza kwamba alikuwa tayari kujifunza mfumo mpya wa kuhifadhi nafasi za vyumba. Mwishoni aliuliza kuhusu mafunzo ya wafanyakazi wapya. Hakupata jibu mara moja, lakini alishukuru kwa nafasi ya kuzungumza na kutuma ujumbe mfupi wa shukrani.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Fatuma aliomba kazi gani?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Aliandaa nyaraka gani?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Alijiandaaje kwa usaili?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Alisema yuko tayari kujifunza nini?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Alifanya nini baada ya usaili?"
+      }
+    ],
+    "speaking": {
+      "question": "Unawezaje kujitayarisha kwa usaili wa kazi?",
+      "ideas": [
+        "Wasifu",
+        "Uzoefu",
+        "Sifa",
+        "Maswali",
+        "Tabia"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe rasmi ya kuomba kazi. Taja nafasi, sifa zako, uzoefu na ombi la usaili.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Mwajiri: Kwa nini unaomba nafasi hii?",
+        "Fatuma: Nina uzoefu wa huduma kwa wateja.",
+        "Mwajiri: Unaweza kufanya kazi kwa zamu?",
+        "Fatuma: Ndiyo, ningependa kujua ratiba mapema.",
+        "Mwajiri: Tutakujulisha baada ya usaili."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Fatuma ana uzoefu gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Anaweza kufanya kazi kwa utaratibu gani?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Mwajiri atamjulisha lini?"
+        }
+      ]
+    }
+  },
+  "15": {
+    "day": 15,
+    "status": "tutor-review",
+    "readingTitle": "Ofisi ya huduma za umma",
+    "vocab": [
+      [
+        "huduma",
+        "service"
+      ],
+      [
+        "ofisi",
+        "office"
+      ],
+      [
+        "fomu",
+        "form"
+      ],
+      [
+        "maombi",
+        "application"
+      ],
+      [
+        "kitambulisho",
+        "identity document"
+      ],
+      [
+        "nakala",
+        "copy"
+      ],
+      [
+        "sahihi",
+        "signature"
+      ],
+      [
+        "ada",
+        "fee"
+      ],
+      [
+        "stakabadhi",
+        "receipt"
+      ],
+      [
+        "maelekezo",
+        "instructions"
+      ],
+      [
+        "miadi",
+        "appointment"
+      ],
+      [
+        "mwombaji",
+        "applicant"
+      ],
+      [
+        "kuwasilisha",
+        "submit"
+      ],
+      [
+        "kujaza",
+        "fill in"
+      ],
+      [
+        "kuthibitisha",
+        "confirm"
+      ]
+    ],
+    "grammar": {
+      "title": "Kauli ya kutendwa na maelekezo",
+      "explanation": "Katika kauli ya kutendwa, anayepokea tendo huwa kiima. Maumbo ya -w- hutegemea kitenzi. Tumia tafadhali kuomba kwa heshima.",
+      "examples": [
+        "Fomu inajazwa na mwombaji.",
+        "Ombi linakaguliwa na afisa.",
+        "Tafadhali ambatisha nakala ya kitambulisho."
+      ],
+      "practice": "Badilisha: Afisa anakagua fomu.",
+      "model": "Fomu inakaguliwa na afisa."
+    },
+    "reading": "Daudi alikwenda kwenye ofisi ya huduma za umma kuomba hati mpya. Alipofika alisoma tangazo lililoeleza kwamba maombi yanawasilishwa kwa fomu maalumu. Alikuwa ameleta kitambulisho chake lakini hakuwa na nakala. Afisa alimwelekeza sehemu ya kutengeneza nakala na kumwomba arudi kabla ya saa saba mchana. Daudi alijaza fomu, akalipa ada kwenye kaunta rasmi na kupokea stakabadhi. Aliuliza hati yake itakuwa tayari lini. Afisa alimwambia kwamba atapokea ujumbe baada ya maombi kukaguliwa. Daudi aliweka stakabadhi mahali salama ili aweze kuitumia akiuliza kuhusu maendeleo ya ombi.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Daudi alikwenda ofisini kwa nini?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Nyaraka gani ilikosekana?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Alitakiwa kurudi kabla ya saa ngapi?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Alipokea nini baada ya kulipa?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Atajuaje hali ya ombi?"
+      }
+    ],
+    "speaking": {
+      "question": "Ni mambo gani muhimu unapohitaji huduma katika ofisi ya umma?",
+      "ideas": [
+        "Nyaraka",
+        "Fomu",
+        "Ada",
+        "Maelekezo",
+        "Muda"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe kwa ofisi ya huduma. Eleza huduma unayohitaji, uliza nyaraka, ada na muda wa kupata jibu.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Daudi: Naomba kujua nyaraka zinazohitajika.",
+        "Afisa: Leta kitambulisho na nakala yake.",
+        "Daudi: Ninalipa ada wapi?",
+        "Afisa: Kwenye kaunta rasmi baada ya kujaza fomu.",
+        "Daudi: Asante, nitahifadhi stakabadhi."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Nyaraka gani zinahitajika?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Ada inalipwa wapi?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Daudi atahifadhi nini?"
+        }
+      ]
+    }
+  },
+  "16": {
+    "day": 16,
+    "status": "tutor-review",
+    "readingTitle": "Bidhaa yenye tatizo",
+    "vocab": [
+      [
+        "bidhaa",
+        "product"
+      ],
+      [
+        "bei",
+        "price"
+      ],
+      [
+        "bajeti",
+        "budget"
+      ],
+      [
+        "malipo",
+        "payment"
+      ],
+      [
+        "risiti",
+        "receipt"
+      ],
+      [
+        "dhamana",
+        "warranty"
+      ],
+      [
+        "kasoro",
+        "defect"
+      ],
+      [
+        "malalamiko",
+        "complaint"
+      ],
+      [
+        "muuzaji",
+        "seller"
+      ],
+      [
+        "mnunuzi",
+        "buyer"
+      ],
+      [
+        "marejesho",
+        "refund"
+      ],
+      [
+        "ubora",
+        "quality"
+      ],
+      [
+        "kubadilisha",
+        "exchange"
+      ],
+      [
+        "kurudisha",
+        "return"
+      ],
+      [
+        "kulinganisha",
+        "compare"
+      ]
+    ],
+    "grammar": {
+      "title": "Masharti, sababu na matokeo",
+      "explanation": "Tumia -ki- kuonyesha sharti, kwa sababu kuonyesha sababu na kwa hiyo kuonyesha matokeo.",
+      "examples": [
+        "Bidhaa ikiharibika, wasiliana na muuzaji.",
+        "Ninalalamika kwa sababu kifaa hakifanyi kazi.",
+        "Nimehifadhi risiti; kwa hiyo nina ushahidi wa ununuzi."
+      ],
+      "practice": "Unganisha: Bidhaa ina kasoro. Omba suluhisho.",
+      "model": "Bidhaa ikiwa na kasoro, omba suluhisho."
+    },
+    "reading": "Rashid alinunua birika la umeme dukani. Alilinganisha bei za bidhaa mbili kabla ya kuchagua moja lililokuwa ndani ya bajeti yake. Alipofika nyumbani, aligundua kwamba birika halikufanya kazi. Alihifadhi risiti na akarudi dukani siku iliyofuata. Muuzaji alimwomba aeleze tatizo na kuonyesha bidhaa. Rashid aliomba ama birika jingine linalofanya kazi au kurejeshewa fedha. Baada ya kukagua kifaa, muuzaji alimpa birika jingine. Rashid alijifunza kwamba ni muhimu kuelewa masharti ya duka na kuhifadhi ushahidi wa ununuzi.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Rashid alinunua nini?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Kwa nini alilinganisha bei?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Tatizo lilikuwa nini?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Aliomba suluhisho gani mbili?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Alijifunza nini?"
+      }
+    ],
+    "speaking": {
+      "question": "Unafanya nini unapopokea bidhaa yenye kasoro?",
+      "ideas": [
+        "Risiti",
+        "Tatizo",
+        "Mawasiliano",
+        "Suluhisho",
+        "Bajeti"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika barua pepe ya malalamiko kwa muuzaji. Taja bidhaa na tarehe, eleza kasoro, pendekeza suluhisho na omba jibu.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Rashid: Birika nililonunua halifanyi kazi.",
+        "Muuzaji: Je, una risiti?",
+        "Rashid: Ndiyo. Ningependa kulibadilisha.",
+        "Muuzaji: Tutalikagua kwanza.",
+        "Rashid: Asante, nasubiri majibu."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Bidhaa ina tatizo gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Muuzaji anaomba nini?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Rashid anataka suluhisho gani?"
+        }
+      ]
+    }
+  },
+  "17": {
+    "day": 17,
+    "status": "tutor-review",
+    "readingTitle": "Safari ya kikundi",
+    "vocab": [
+      [
+        "safari",
+        "journey"
+      ],
+      [
+        "utalii",
+        "tourism"
+      ],
+      [
+        "tiketi",
+        "ticket"
+      ],
+      [
+        "ratiba",
+        "timetable"
+      ],
+      [
+        "malazi",
+        "accommodation"
+      ],
+      [
+        "mwongoza watalii",
+        "guide"
+      ],
+      [
+        "gharama",
+        "cost"
+      ],
+      [
+        "nafasi",
+        "reservation"
+      ],
+      [
+        "mizigo",
+        "luggage"
+      ],
+      [
+        "kivutio",
+        "attraction"
+      ],
+      [
+        "ramani",
+        "map"
+      ],
+      [
+        "bajeti",
+        "budget"
+      ],
+      [
+        "kuhifadhi nafasi",
+        "book"
+      ],
+      [
+        "kupanga",
+        "plan"
+      ],
+      [
+        "kukubaliana",
+        "agree"
+      ]
+    ],
+    "grammar": {
+      "title": "Mpangilio, wakati ujao na masharti",
+      "explanation": "Tumia kwanza, kisha, baada ya hapo na hatimaye kuonyesha mpangilio. -ta- huonyesha mpango wa baadaye; -ki- huonyesha sharti.",
+      "examples": [
+        "Kwanza tutachagua mahali, kisha tutanunua tiketi.",
+        "Tukipata malazi ya bei nafuu, tutakaa siku mbili.",
+        "Hatimaye tutarudi Jumapili."
+      ],
+      "practice": "Panga kwa viunganishi: nunua tiketi, andaa mizigo, ondoka.",
+      "model": "Kwanza tutanunua tiketi, kisha tutaandaa mizigo na hatimaye tutaondoka."
+    },
+    "reading": "Marafiki wanne wanapanga safari ya siku mbili kwenda Bagamoyo. Wameamua kutumia basi kwa sababu gharama yake ni ndogo kuliko kukodisha gari. Kwanza wataangalia ratiba ya mabasi, kisha watahifadhi nafasi katika nyumba ya wageni. Mmoja wao anataka kutembelea maeneo ya kihistoria, wakati mwingine anapendelea kutembea ufukweni. Wamekubaliana kufanya shughuli zote mbili ikiwa muda utaruhusu. Pia wameweka kiasi cha fedha kwa chakula na dharura. Kabla ya kuondoka, kila mtu atakagua tiketi yake na kuandaa mizigo. Wanataka kufurahia safari bila kutumia fedha zaidi ya walizopanga.",
+    "readingQuestions": [
+      {
+        "id": "read-1",
+        "prompt": "Marafiki watasafiri wapi?"
+      },
+      {
+        "id": "read-2",
+        "prompt": "Kwa nini wamechagua basi?"
+      },
+      {
+        "id": "read-3",
+        "prompt": "Watafanya nini baada ya kuangalia ratiba?"
+      },
+      {
+        "id": "read-4",
+        "prompt": "Wanataka kufanya shughuli gani mbili?"
+      },
+      {
+        "id": "read-5",
+        "prompt": "Kwa nini wameweka fedha za ziada?"
+      }
+    ],
+    "speaking": {
+      "question": "Ungepanga safari ya siku mbili kwa namna gani?",
+      "ideas": [
+        "Mahali",
+        "Usafiri",
+        "Malazi",
+        "Shughuli",
+        "Bajeti"
+      ],
+      "minutes": 2
+    },
+    "writing": {
+      "prompt": "Andika ujumbe kwa kikundi kuhusu safari unayopanga. Eleza ratiba, usafiri, malazi, gharama na mpango mbadala.",
+      "minWords": 80,
+      "target": "100–120"
+    },
+    "listening": {
+      "status": "not-recorded",
+      "script": [
+        "Neema: Twende Bagamoyo Jumamosi?",
+        "Jabali: Sawa, basi la asubuhi ni nafuu.",
+        "Neema: Nitahifadhi malazi leo.",
+        "Jabali: Tukipata muda, tutatembelea maeneo ya kihistoria.",
+        "Neema: Tukose muda, tutafanya hivyo Jumapili."
+      ],
+      "questions": [
+        {
+          "id": "listen-1",
+          "prompt": "Watasafiri siku gani?"
+        },
+        {
+          "id": "listen-2",
+          "prompt": "Kwa nini wamechagua basi la asubuhi?"
+        },
+        {
+          "id": "listen-3",
+          "prompt": "Neema atafanya nini leo?"
+        }
+      ]
+    }
+  }
+}
