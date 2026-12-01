@@ -389,7 +389,7 @@ const WritingBuilder = ({ lesson, writingTask, builder = {}, progress = {}, onPr
     ? builder.ideaPrompts
     : ["Two strong arguments", "One concrete example", "One counterargument", "One alternative or solution"];
   const usefulLines = builder?.usefulLines || [];
-  const wordTarget = builder?.wordTarget || (lesson.level === "C1" ? "180–220 words" : "150–200 words");
+  const wordTarget = builder?.wordTarget || (lesson.level === "C1" ? "About 230 words" : "150–200 words");
   const finalWordCount = getWordCount(draft.finalEssay);
   const getParagraphDraftKey = (task, index) => `paragraph_${task.id || index}`;
   const paragraphDrafts = paragraphTasks

@@ -15,7 +15,7 @@ describe("B1 native Exams Room navigation and result sync", () => {
 
   it("lists the original three plus eight uploaded B1 Lesen samples and routes to a separate interactive page", () => {
     expect(lesen).toContain("B1_READING_PRACTICE_SAMPLES");
-    expect(lesen).toContain("<B1ReadingPracticeSamples initialSampleId={selected.id} standalone />");
+    expect(lesen).toContain("<B1ReadingPracticeSamples initialSampleId={selected.id} standalone allowExamMistakeReview={allowExamMistakeReview} />");
     expect(lesen).toContain('/exams/lesen/${normalizedLevel.toLowerCase()}/${sample.slug}');
     expect(lesen).not.toContain("Lesen sample PDF.");
     expect(B1_READING_PRACTICE_SAMPLES).toHaveLength(11);
@@ -25,7 +25,7 @@ describe("B1 native Exams Room navigation and result sync", () => {
 
   it("uses the B1 mock audio API for an independent, scored 30-question Hören sample", () => {
     expect(horen).toContain('["A1", "A2", "B1", "B2", "C1"]');
-    expect(horen).toContain('return <ListeningPracticeSamplePage level={normalizedLevel} sampleId={sampleId} />;');
+    expect(horen).toContain('return <ListeningPracticeSamplePage level={normalizedLevel} sampleId={sampleId} allowExamMistakeReview={allowExamMistakeReview} />;');
     expect(listening).toContain("B1_LISTENING");
     expect(listening).toContain("fetchB1MockAudioPlaybackUrl");
     expect(listening).toContain('mockId: "mock-01"');

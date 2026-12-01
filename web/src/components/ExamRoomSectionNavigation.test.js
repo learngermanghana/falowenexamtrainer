@@ -16,8 +16,8 @@ describe("Exams Room section navigation", () => {
   test("adds dedicated sample URLs and exposes Hören in the Exams Room nav", () => {
     expect(appSource).toContain('/exams/:section/:practiceLevel/:sampleId');
     expect(appSource).toContain('{ key: "horen", label: t("appNav.examTabs.horen") }');
-    expect(appSource).toContain('<HorenPage practiceLevel={practiceLevel} sampleId={sampleId} />');
-    expect(appSource).toContain('<LesenPage practiceLevel={practiceLevel} sampleId={sampleId} />');
+    expect(appSource).toContain('<HorenPage practiceLevel={practiceLevel} sampleId={sampleId} allowExamMistakeReview={allowExamMistakeReview} />');
+    expect(appSource).toContain('<LesenPage practiceLevel={practiceLevel} sampleId={sampleId} allowExamMistakeReview={allowExamMistakeReview} />');
   });
 
   test("Lesen uses a vertical sample list and opens A1/A2 samples on their own URLs", () => {

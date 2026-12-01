@@ -15,5 +15,6 @@ test("Day 1 displays the new context and all four points after course alignment"
   expect(aligned.writingTopic).not.toContain("Wie kann man einen realistischen Lernweg planen");
   const config = getStandardWritingConfig(aligned);
   expect(config.writingPromptBullets).toEqual(C1_DAY1_WRITING_POINTS);
+  expect(config.targetWords).toBe(230);
   C1_DAY1_WRITING_POINTS.forEach((point, index) => expect(config.questions[index + 1].question).toBe(point));
 });

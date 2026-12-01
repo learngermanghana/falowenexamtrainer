@@ -63,7 +63,7 @@ const WORD_TARGETS = {
   A2: "50–80 words",
   B1: "80–120 words",
   B2: "120–180 words",
-  C1: "180–220 words",
+  C1: "About 230 words (220–250)",
 };
 
 const WORD_TARGET_RANGES = {
@@ -71,7 +71,7 @@ const WORD_TARGET_RANGES = {
   A2: { min: 50, max: 80 },
   B1: { min: 80, max: 120 },
   B2: { min: 120, max: 180 },
-  C1: { min: 180, max: 220 },
+  C1: { min: 220, max: 250 },
 };
 
 const IDEAS_COACHING_PROMPTS = [
