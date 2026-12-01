@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LiveSpeakPage from "./LiveSpeakPage";
+import PresentationPreparation from "./PresentationPreparation";
 import { SpeakingFeedback } from "./SpeakingPracticeHome";
 import { speakingQuestionDictionary } from "../data/speakingDictionary";
 import { fetchCourseSpeakingMockStatus, startCourseSpeakingMock, submitCourseSpeakingMock } from "../services/courseSpeakingMockService";
@@ -339,6 +340,7 @@ export default function CourseSpeakingMockAssignment({ assignmentKey }) {
     {stage === "status-error" ? <section style={surface} role="alert">
       <p>{message}</p><button type="button" style={button} onClick={() => window.location.reload()}>Retry status check</button>
     </section> : null}
+    {stage === "intro" && !attemptId && config.level !== "A1" && <PresentationPreparation level={config.level} day={config.day} />}
     {stage === "intro" ? <section className="speaking-course-mock__intro">
       <div className="speaking-course-mock__intro-head">
         <span className="speaking-course-mock__eyebrow">BEFORE YOU START</span>
