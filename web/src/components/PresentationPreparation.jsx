@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import GuidedPresentationFields from "./GuidedPresentationFields";
+import { A2_PRESENTATION_CARDS } from "../data/a2PresentationCards";
 import { useAuth } from "../context/AuthContext";
 
 async function request(user, body) {
@@ -24,9 +26,14 @@ function PreparationEditor({ user, level, day }) {
   const [data, setData] = useState(null);
   const [answer, setAnswer] = useState("");
   const [saved, setSaved] = useState("");
+  const [answers,setAnswers] = useState(null);
+  const [savedAnswers,setSavedAnswers] = useState(null);
+  const combined=answers ? answers.map(x=>x.trim()).filter(Boolean).join("\n\n") : answer;
+  const questions=data?.task?.questions;
+  const guided=level==="A2" && questions?.length===4 && answers!==null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const dirty = answer !== saved;
+  const dirty = guided ? JSON.stringify(answers)!==JSON.stringify(savedAnswers) : answer !== saved;
   async function load(choice) {
     if (busy) return;
     if (dirty && !window.confirm("Discard unsaved changes and switch presentation topic?")) return;
@@ -34,15 +41,18 @@ function PreparationEditor({ user, level, day }) {
     try {
       const result = await request(user, { action: "load", level, day, choice });
       setData(result); setAnswer(result.answer || ""); setSaved(result.answer || "");
+      const fields=result.task?.questions?.length===4 && level==="A2" ? (result.answers || (!result.answer ? ["","","",""] : null)) : null;
+      setAnswers(fields);setSavedAnswers(fields);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
   async function save() {
-    if (busy || !data?.task || !answer.trim()) return;
+    if (busy || !data?.task || !combined.trim() || combined.length>3000) return;
     setBusy(true); setError("");
     try {
-      const result = await request(user, { action: "save", level, day, choice: data.task.choice, answer });
+      const result = await request(user, { action: "save", level, day, choice: data.task.choice, answer:combined, ...(guided?{answers}: {}) });
       setData(result); setAnswer(result.answer); setSaved(result.answer);
+      setAnswers(result.answers||null);setSavedAnswers(result.answers||null);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
@@ -58,14 +68,16 @@ function PreparationEditor({ user, level, day }) {
         </select>
       </label>}
       <h3 style={{ margin: 0 }}>{data.task.prompt}</h3>
-      <ul style={{ margin: 0, paddingLeft: 20 }}>{data.task.points.map((point, i) => <li key={i}>{point}</li>)}</ul>
+      {guided ? <GuidedPresentationFields questions={questions} points={data.task.points} answers={answers} onChange={setAnswers} disabled={busy} starters={day===22?[]:A2_PRESENTATION_CARDS[day]?.branches.map(b=>b.starter)}/> : <>
+      <ul style={{ margin: 0, paddingLeft: 20 }}>{(questions||data.task.points).map((point, i) => <li key={i}>{point}</li>)}</ul>
+      {level==="A2"&&questions?.length===4&&answer&&<p>Your earlier saved text is preserved. You can continue editing it here.</p>}
       <label>Meine Präsentation
         <textarea style={{ width: "100%", boxSizing: "border-box", display: "block", minHeight: 160, fontSize: 16, resize: "vertical" }} rows={8} maxLength={3000} value={answer} disabled={busy} onChange={event => setAnswer(event.target.value)} placeholder="Schreibe hier deine Stichpunkte oder Sätze …" />
-      </label>
-      <small>{answer.length}/3000</small>
-      <button type="button" onClick={save} disabled={busy || !answer.trim() || !dirty}>{busy ? "Saving…" : "Save presentation"}</button>
+      </label></>}
+      <small>{combined.length}/3000</small>
+      <button type="button" onClick={save} disabled={busy || !combined.trim() || combined.length>3000 || !dirty}>{busy ? "Saving…" : "Save presentation"}</button>
       <p role="status" style={{ margin: 0 }}>{dirty ? "Unsaved changes" : data.updatedAt ? "Saved. You can reopen and edit your presentation." : "Not saved yet."}</p>
-      <button type="button" disabled={busy} onClick={() => { if (!dirty || window.confirm("Close without saving your changes?")) { setOpen(false); setData(null); setAnswer(""); setSaved(""); setError(""); } }}>Close preparation</button>
+      <button type="button" disabled={busy} onClick={() => { if (!dirty || window.confirm("Close without saving your changes?")) { setOpen(false); setData(null); setAnswer(""); setSaved(""); setAnswers(null);setSavedAnswers(null); setError(""); } }}>Close preparation</button>
     </>}
     {error && <p role="alert" style={{ margin: 0 }}>{error}</p>}
   </section>;
