@@ -90,8 +90,8 @@ function ClothesBoard({character,value,assign,locked}){
 const objects=[
  {id:"key",label:"Schlüssel",icon:"🔑",x:48,y:39},
  {id:"book",label:"Buch",icon:"📕",x:18,y:56},
- {id:"bag",label:"Tasche",icon:"🎒",x:38,y:85},
- {id:"lamp",label:"Lampe",icon:"💡",x:60,y:25}
+ {id:"bag",label:"Tasche",icon:"🎒",x:39,y:92},
+ {id:"lamp",label:"Lampe",icon:"💡",x:62,y:26}
 ];
 const places=[{id:"table",label:"Tisch",x:48,y:66,dropY:40},{id:"sofa",label:"Sofa",x:18,y:77,dropY:56},{id:"wardrobe",label:"Schrank",x:83,y:58,dropY:83}];
 function RoomBoard({round,value,choose,place,locked}){
@@ -106,7 +106,7 @@ function RoomBoard({round,value,choose,place,locked}){
     <rect x="9" y="143" width="120" height="52" rx="6" fill="#6886a8"/><rect x="9" y="119" width="120" height="37" rx="7" fill="#86a9c9"/><rect x="9" y="143" width="15" height="48" rx="5" fill="#567694"/><rect x="114" y="143" width="15" height="48" rx="5" fill="#567694"/>
     <ellipse cx="175" cy="223" rx="80" ry="18" fill="#cde0b6"/><rect x="139" y="112" width="70" height="11" rx="2" fill="#b17b4b"/><path d="M145 123V185 M203 123V185" stroke="#8b5e38" strokeWidth="8"/><path d="M215 66V112M200 112H230" stroke="#9d6b32" strokeWidth="4"/>
    </svg>
-   {objects.map(o=>{
+   {objects.filter(o=>round===0||o.id!=="key").map(o=>{
     const moved=round!==0&&value.object===o.id&&value.place;
     const target=moved?places.find(p=>p.id===value.place):null;
     return <button type="button" key={o.id} className="a1-room-object" style={{left:(target?target.x:o.x)+"%",top:(target?target.dropY:o.y)+"%"}} aria-label={"Select "+o.label} aria-pressed={value.object===o.id} disabled={locked} onClick={()=>choose(o.id)}>{o.icon}</button>;
