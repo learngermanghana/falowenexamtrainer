@@ -29,7 +29,7 @@ test('all translated live course drafts expose matching English without enabling
  const studio=JSON.parse(read('web/public/music/studio-drafts.json')).tracks;
  for(const row of translations.drafts){
   const source=studio.find(x=>x.level===row.level&&x.day===row.day&&x.assignmentKey===row.assignmentKey&&x.title===row.draftTitle);
-  const track={id:'draft-'+row.level+'-'+row.day,objectKey:row.objectKey,level:row.level,day:row.day,title:row.objectKey.split('/').at(-1).slice(0,-4),autoDiscovered:true,coursebook:true,audioUrl:'/api/music?track=draft'};
+  const track={id:'draft-'+row.level+'-'+row.day,objectKey:row.objectKey,level:row.level,day:row.day,title:row.objectKey.split('/').at(-1).slice(0,-4),autoDiscovered:!source.publishUntimedReference,coursebook:true,audioUrl:'/api/music?track=draft'};
   const {w,dom}=await room(track,null,{studio:[source],translations});
   try {
    const d=w.document;
