@@ -230,7 +230,7 @@ export default function B1TutorLessonPage({ canonicalLesson }) {
             </span>
           ) : null}
           <span style={{ ...styles.badge, background: "#dbeafe", color: "#1e3a8a" }}>
-            Tutor marked
+            {day === 17 ? "Selbstübung" : "Tutor marked"}
           </span>
         </div>
         <h1 style={{ margin: 0 }}>
@@ -248,7 +248,7 @@ export default function B1TutorLessonPage({ canonicalLesson }) {
       {![17, 23].includes(day) && <B1TopicCollocationPractice day={day} />}
       <B1TutorResources canonicalLesson={canonicalLesson} />
 
-      {canSubmit ? (
+      {canSubmit && day !== 17 ? (
         <section
           style={{
             ...styles.card,

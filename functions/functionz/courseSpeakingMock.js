@@ -214,8 +214,8 @@ async function upsertMockScoreSheet(row) {
     if (clean(cells[columns.assignment]).toLowerCase() === row.assignment.toLowerCase()) same.push(index + 2);
     else legacy.push(index + 2);
   });
-  // The original score stays in place under a historical assignment identity.
-  for (const rowNumber of legacy) {
+  // B1 Day 23 retains the original historical row and matches the speaking result by title.
+  for (const rowNumber of row.assignmentId === "B1-7.23" ? [] : legacy) {
     const old = [...values[rowNumber - 2]];
     old[columns.assignmentid] = `${row.assignmentId}-LEGACY`;
     await sheets.spreadsheets.values.update({

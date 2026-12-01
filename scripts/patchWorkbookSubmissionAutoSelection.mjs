@@ -114,8 +114,8 @@ replaceOnce(
 // retaining the already-patched structured answer value.
 if (!source.includes("<WordProgress value={submissionAnswerText}")) {
   replaceOnce(
-  `              <WordProgress value={form.submissionText} minimumWords={minimumSubmissionWords} />`,
-  `              <WordProgress value={submissionAnswerText} minimumWords={minimumSubmissionWords} />`,
+  `<WordProgress value={form.submissionText} minimumWords={minimumSubmissionWords} />`,
+  `<WordProgress value={submissionAnswerText} minimumWords={minimumSubmissionWords} />`,
   "structured answer progress",
 );
 }

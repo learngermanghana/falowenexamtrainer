@@ -322,10 +322,21 @@ describe("Original Falowen grammar teaching and remaining workbook gaps", () => 
     expect(JSON.stringify(day1.material)).not.toContain('"answer"');
   });
 
-  test("makes the actual B1 grammar notes readable across all 28 days", () => {
+  test("makes B1 grammar readable and uses the speaking format on Day 23", () => {
     for (let day = 1; day <= 28; day += 1) {
       const grammar = lessonContentResponse("B1", day, "grammar");
+      if (day === 23) {
+        expect(grammar.available).toBe(false);
+        const speaking = lessonContentResponse("B1", 23, "speaking");
+        expect(speaking.material.parts).toHaveLength(3);
+        continue;
+      }
       expect(grammar.available).toBe(true);
+      if (day === 17) {
+        expect(grammar.material.focus).toMatch(/wegen und trotz/);
+        expect(lessonContentResponse("B1", 17, "listening").material.questions).toHaveLength(3);
+        continue;
+      }
       expect(grammar.material.orderedNotes.length).toBeGreaterThan(20);
       expect(grammar.material.sections.length).toBeGreaterThan(0);
     }
@@ -608,8 +619,9 @@ describe("A2 original ordered grammar pages", () => {
 describe("B1 original ordered grammar pages", () => {
   const grammar=day=>lessonContentResponse("B1",day,"grammar").material;
   const notes=day=>grammar(day).orderedNotes;
-  test("all 28 days have original introductions, English support and numbered teaching",()=>{
+  test("original grammar days retain introductions, English support and numbered teaching",()=>{
     for(let day=1;day<=28;day++){
+      if (day === 17 || day === 23) continue;
       const g=grammar(day),b=g.orderedNotes;
       expect(b.length).toBeGreaterThan(20);
       expect(b.map(x=>x.number)).toEqual(b.map((_,i)=>i+1));

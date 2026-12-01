@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { styles } from "../styles";
 import { InfoBox } from "./ui";
 import { useTimedAssignment } from "./SharedTimedAssignment";
@@ -514,6 +514,7 @@ const getCourseScheduleEntriesForSubmitLevel = (level) => {
 
     const day = Number(lesson.day || lesson.dayNumber || 0);
     if (!Number.isFinite(day) || day < 0) return [];
+    if (normalizedLevel === "B1" && day === 23) return [];
 
     const nestedAssignments = [
       ...toLessonArray(lesson.lesen_hören),
@@ -533,7 +534,7 @@ const getCourseScheduleEntriesForSubmitLevel = (level) => {
         assignmentDay: day,
         day,
         chapter,
-        topic,
+        topic: normalizedLevel === "B1" && day === 17 ? "Wie lernt man am besten? (früheres Workbook)" : topic,
         assignment_id: assignmentId,
         assignment: entry.assignment === true || lesson.assignment === true,
         progressionEligible: entry.progressionEligible ?? lesson.progressionEligible,
@@ -2968,7 +2969,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
               />
               {timedWorkbookSubmission ? (
                 <span role="note" style={styles.helperText}>Timed assignment: your available answers can be submitted even if they are shorter than the homework minimum.</span>
-              ) : <WordProgress value={submissionAnswerText} minimumWords={minimumSubmissionWords} />}
+              ) : <WordProgress value={form.submissionText} minimumWords={minimumSubmissionWords} />}
               <span style={{ ...styles.helperText, marginTop: 6 }}>Quick umlaut keys:</span>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
                 {GERMAN_SPECIAL_CHARACTERS.map((character) => (
@@ -3332,8 +3333,18 @@ export const __TESTING__ = {
 };
 
 export default function AssignmentSubmissionAccess(props) {
+  const location = useLocation();
   const { studentProfile } = useAuth();
   const { openLock, lockDialog } = useAccessLock();
   if (studentProfile?.accountType === "exam_only") return <section style={styles.card}><h3>Course assignments are locked</h3><p>Explore the Day 1 lesson. Submitting work requires Full Course access.</p><button type="button" style={styles.secondaryButton} onClick={event=>openLock(courseLockInfo({title:"Course assignment submission",examOnly:true,assignment:true,level:studentProfile.level}),event)}>🔒 Why is submission locked?</button>{lockDialog}</section>;
+  const context = resolveWorkbookSubmissionContext({
+    submissionContext: props.submissionContext,
+    locationState: location?.state,
+    search: location?.search,
+  });
+  if (context.assignmentKey === "B1-7.23" ||
+      (context.level === "B1" && (context.day === 23 || context.chapter === "7.23"))) {
+    return <Navigate to="/campus/course/lesson/B1/23?view=workbook" replace />;
+  }
   return <AssignmentSubmissionPage {...props} />;
 }
