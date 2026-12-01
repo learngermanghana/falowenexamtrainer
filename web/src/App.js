@@ -31,7 +31,6 @@ import BookPdfDownloadInjector from "./components/BookPdfDownloadInjector";
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
-const CampusGamesPage = React.lazy(() => import("./components/CampusGamesPage"));
 import CampusBooksPage from "./components/CampusBooksPage";
 import ExamGuideComingSoon from "./components/ExamGuideComingSoon";
 import AuthGate from "./components/AuthGate";
@@ -260,6 +259,8 @@ import CourseDiscountPage from "./components/CourseDiscountPage";
 import { getPartialPaymentAccessEndMs, hasClearedBalance, normalizePaymentStatus } from "./lib/paymentStatus";
 import { changeInterfaceLanguage, restoreAccountInterfaceLanguage } from "./i18n";
 import { trackAdmissionsEngagement } from "./services/admissionsEngagementService";
+
+const CampusGamesPage = React.lazy(() => import("./components/CampusGamesPage"));
 
 const getTabStructure = (t) => {
   return [
