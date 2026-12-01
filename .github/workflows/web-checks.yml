@@ -267,7 +267,7 @@ jobs:
         working-directory: web
         env:
           CI: true
-        run: npm run test:ci -- --runTestsByPath src/components/SpeakingMindMap.test.js src/components/SpeakingPracticeTimerCard.test.js src/components/PresentationPreparation.test.jsx
+        run: npm run test:ci -- --runTestsByPath src/components/SpeakingMindMap.test.js src/components/SpeakingPracticeTimerCard.test.js src/components/PresentationPreparation.test.jsx src/components/CampusGamesPage.test.jsx src/data/falowenCity.test.js
 
       - name: Test inline course submissions
         working-directory: web
