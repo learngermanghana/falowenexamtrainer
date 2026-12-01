@@ -66,7 +66,7 @@ function Workbook({uid}) {
   const complete = Boolean(essay.trim()) && allObjectiveQuestionsAnswered(readingQuestions,draft.reading) && allObjectiveQuestionsAnswered(listeningQuestions,draft.listening);
   return <main className="swahili-book swahili-book--workbook swahili-b1-study" lang="sw">
     <Link to="/campus/course">← Kitabu cha kozi</Link>
-    <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 26 · 9.26</p><h1>{title}</h1><p>Jifunze kueleza changamoto za safari, kutoa suluhisho na ushauri kwa kutumia viunganishi vya B1.</p></header>
+    <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 18 · 4.3</p><h1>{title}</h1><p>Jifunze kueleza changamoto za safari, kutoa suluhisho na ushauri kwa kutumia viunganishi vya B1.</p></header>
     <section className="swahili-book__tile" aria-label="Video ya AI">
       <h2>Video ya AI · Matatizo ya safari</h2>
       <iframe title="Video ya AI · Matatizo ya safari" loading="lazy" allowFullScreen
@@ -74,7 +74,7 @@ function Workbook({uid}) {
         src="https://www.youtube-nocookie.com/embed/dsNg0Hh9SbI" />
       <a href="https://youtu.be/dsNg0Hh9SbI" target="_blank" rel="noopener noreferrer">Tazama video kwenye YouTube</a>
     </section>
-    <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 26" renderLegacyGrammarPanel={false} />
+    <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 18" renderLegacyGrammarPanel={false} />
     <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab=>tab.key===activeTab).label}>
       {activeTab==="references" && <><WorkbookDayMusic program="swahili" level="B1" day={26} hideLegacyNotes /><section><h3>Maswali kuhusu wimbo</h3>{musicQuestions.map(q => <details key={q.prompt}><summary>{q.prompt}</summary><p>{q.answer}</p></details>)}</section></>}
       {activeTab==="grammar" && <Day26Grammar />}

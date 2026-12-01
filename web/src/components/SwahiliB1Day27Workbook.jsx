@@ -23,8 +23,8 @@ export default function SwahiliB1Day27Workbook({uid}) {
   const complete = Boolean(essay.trim()) && allObjectiveQuestionsAnswered(readingQuestions,draft.reading) && allObjectiveQuestionsAnswered(listeningQuestions,draft.listening);
   return <main className="swahili-book swahili-book--workbook swahili-b1-study" lang="sw">
     <Link to="/campus/course">← Kitabu cha kozi</Link>
-    <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 27 · 10.27</p><h1>{title}</h1><p>Jifunze kueleza tabia za kutunza mazingira, faida zake na kutoa ushauri kwa kutumia viunganishi vya B1.</p></header>
-    <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 27" renderLegacyGrammarPanel={false} />
+    <header className="swahili-book__hero"><p>Kiswahili B1 · Somo la 19 · 4.4</p><h1>{title}</h1><p>Jifunze kueleza tabia za kutunza mazingira, faida zake na kutoa ushauri kwa kutumia viunganishi vya B1.</p></header>
+    <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 19" renderLegacyGrammarPanel={false} />
     <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab=>tab.key===activeTab).label}>
       {activeTab==="grammar" && <Day27Grammar />}
       {activeTab==="sprechen" && <Day27Speaking />}

@@ -21,7 +21,7 @@ const teacherLecture = {
   chapter: "10.28",
   type: "teacher-lecture",
   title: "Kutunza Mazingira katika Maisha ya Kila Siku · Somo la mwalimu",
-  description: "Tazama maelezo ya mwalimu kuhusu mada ya Somo la 28.",
+  description: "Tazama maelezo ya mwalimu kuhusu mada ya Somo la 20.",
   url: "https://youtu.be/6AvbuULcCeg",
 };
 
@@ -123,7 +123,7 @@ function Workbook({ uid }) {
     <main className="swahili-book swahili-book--workbook swahili-b1-study" lang="sw">
       <Link to="/campus/course">← Kitabu cha kozi</Link>
       <header className="swahili-book__hero">
-        <p>Kiswahili B1 · Somo la 28 · 10.28</p>
+        <p>Kiswahili B1 · Somo la 20 · 4.5</p>
         <h1>Kutunza Mazingira katika Maisha ya Kila Siku</h1>
         <p>Mwisho wa siku utaweza kutaja angalau tabia tatu zinazolinda mazingira, kueleza namna na lengo la tendo, na kutoa pendekezo moja linaloweza kutekelezwa katika eneo unaloishi.</p>
       </header>
@@ -137,7 +137,7 @@ function Workbook({ uid }) {
       </section>
       <TeacherLectureSupportingMaterials language="sw" lesson={{ teacherVideo: teacherLecture }} />
       <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs}
-        ariaLabel="Kiswahili B1 Somo la 28" renderLegacyGrammarPanel={false} />
+        ariaLabel="Kiswahili B1 Somo la 20" renderLegacyGrammarPanel={false} />
       <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab => tab.key === activeTab).label}>
         {activeTab === "references" && <>
           <h2>Muziki</h2>

@@ -1014,13 +1014,25 @@ const AppShell = ({
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B2")
               ? <SwahiliB2PilotWorkbook key={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
+          <Route path="/campus/course/swahili/b1/day-18" element={
+            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
+              ? <SwahiliB1Day26Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />
+          } />
           <Route path="/campus/course/swahili/b1/day-26" element={
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
               ? <SwahiliB1Day26Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
+          <Route path="/campus/course/swahili/b1/day-19" element={
+            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
+              ? <SwahiliB1Day27Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />
+          } />
           <Route path="/campus/course/swahili/b1/day-27" element={
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
               ? <SwahiliB1Day27Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />
+          } />
+          <Route path="/campus/course/swahili/b1/day-20" element={
+            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
+              ? <SwahiliB1Day28Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
           <Route path="/campus/course/swahili/b1/day-28" element={
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
