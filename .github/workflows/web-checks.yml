@@ -267,7 +267,7 @@ jobs:
         working-directory: web
         env:
           CI: true
-        run: npm run test:ci -- --runTestsByPath src/components/SpeakingMindMap.test.js src/components/SpeakingPracticeTimerCard.test.js src/components/PresentationPreparation.test.jsx src/components/CampusGamesPage.test.jsx src/data/falowenCity.test.js src/components/CitySupermarket.test.jsx src/data/falowenSupermarket.test.js src/components/CityLocationAdventure.test.jsx src/data/falowenCityAdventures.test.js src/data/a1ChapterGames.test.js src/components/A1ChapterGames.test.jsx src/components/A1SpeakingStudio.test.jsx src/utils/campusProgram.test.js
+        run: npm run test:ci -- --runTestsByPath src/components/SpeakingMindMap.test.js src/components/SpeakingPracticeTimerCard.test.js src/components/PresentationPreparation.test.jsx src/components/CampusGamesPage.test.jsx src/data/falowenCity.test.js src/components/CitySupermarket.test.jsx src/data/falowenSupermarket.test.js src/components/CityLocationAdventure.test.jsx src/data/falowenCityAdventures.test.js src/data/a1ChapterGames.test.js src/components/A1ChapterGames.test.jsx src/components/A1SpeakingStudio.test.jsx src/data/a1VisualGames.test.js src/components/A1VisualGame.test.jsx src/utils/campusProgram.test.js
 
       - name: Test inline course submissions
         working-directory: web
