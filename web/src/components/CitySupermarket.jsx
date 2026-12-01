@@ -28,7 +28,7 @@ export default function CitySupermarket({storageKey,character,onBack}){
    <div><span className="city-eyebrow">A1–A2 · EINKAUFEN</span><h2>Supermarkt-Abenteuer</h2><p>Help {avatar.name} shop for groceries, talk to the shopkeeper and pay at the checkout.</p></div>
    <CityAvatar character={character} size={68}/>
   </header>
-  <div className="city-shop-summary"><div><small>Dein Geld</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
+  <div className="city-shop-summary"><div><small>Restbudget</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
   {task&&<div className="city-dialogue">
    <div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.line}</p></div></div>
    <h3 lang="de">{task.prompt}</h3>
@@ -48,13 +48,13 @@ export default function CitySupermarket({storageKey,character,onBack}){
    {notice&&<p role="alert">{notice}</p>}
   </>}
   {state.stage==="done"&&<div className="city-receipt">
-   <span className="city-eyebrow">MISSION ABGESCHLOSSEN</span><h3>Sehr gut gemacht!</h3><p>Du hast alles richtig gekauft. +100 XP</p>
+   <span className="city-eyebrow">MISSION ABGESCHLOSSEN</span><h3>Sehr gut gemacht!</h3><p>Du hast alles richtig gekauft. 100 XP für diese Mission.</p>
    <h4>Kassenbon</h4>
    {PRODUCTS.map((p,i)=>state.items[i]>0?<div key={p.id}><span>{state.items[i]} × {p.name}</span><strong>{euros(p.price*state.items[i])}</strong></div>:null)}
    <div><span>Gesamt</span><strong>{euros(total)}</strong></div><div><span>Bar bezahlt</span><strong>{euros(BUDGET)}</strong></div><div><span>Wechselgeld</span><strong>{euros(BUDGET-total)}</strong></div>
    <button type="button" onClick={reset}>Play shopping again</button>
   </div>}
   {storageFailed&&<p role="status">Local storage is unavailable. Shopping progress may not survive a reload.</p>}
-  <footer><button type="button" className="city-secondary" onClick={onBack}>← Back to city map</button>{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
+  <footer><button type="button" className="city-secondary" aria-label="Back to city map" onClick={onBack}>← Back to city map</button>{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
  </section>;
 }
