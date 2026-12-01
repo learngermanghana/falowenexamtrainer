@@ -28,6 +28,7 @@ Generated A1–C2 lesson/course map: https://www.falowen.app/falowen-course-map.
 | Exam-style practice | Exams Room | https://www.falowen.app/exams/overview |
 | Study/exam planning | Study Calendar | https://www.falowen.app/exams/study |
 | German learning songs | Music | https://www.falowen.app/campus/music |
+| German educational games | Games | https://www.falowen.app/campus/games |
 | Vocabulary practice | Campus → Vocab (mobile: More → Vocab) | https://www.falowen.app/campus/vocab |
 | Profile and student data | Account → Student Data | https://www.falowen.app/campus/account?tab=studentData |
 | Notification settings | Account → Notifications | https://www.falowen.app/campus/account?tab=notifications |
@@ -47,6 +48,7 @@ For a signed-in learner, use the **current visible navigation labels** when givi
 - **Music** opens the Falowen Music listening room at https://www.falowen.app/campus/music. **Vocab** opens level-based vocabulary browse, flashcards and quizzes at https://www.falowen.app/campus/vocab. On mobile, choose **More → Vocab**. Tap an underlined phrase in a workbook reading and choose **Save phrase**. **Saved reading phrases** in Vocab shows the sentence and lesson for your account on this device.
 - **Music lyrics:** the canonical public site is https://music.falowen.app/; https://www.falowen.app/music is its redirect alias. On supported songs, open **Lyrics & words** and select **Show English** (A1 defaults on where translations match; A2/B1 default off). Only approved, exact-recording lyric packs have verified status. Approximate or Whisper-estimated highlighting and unverified studio drafts are labeled as such. Music in tutor workbooks is optional and ungraded.
 - **ChatGPT Learning Companion:** the authenticated connection can read a student's own course/profile, lessons, assignments, feedback and available next class. It cannot officially submit assignments or change marks. A deployed MCP backend is not proof of public Plugin Directory publication.
+- **Games** opens Falowen City at https://www.falowen.app/campus/games for eligible signed-in German course learners. The first adventure is A1–A2 practice, ungraded, with progress and best XP stored on this browser only. It does not change assignments, grades or attendance.
 - **Books** opens the bookstore inside Campus at https://www.falowen.app/campus/books, with book details and checkout under the Campus navigation. The canonical public storefront remains at https://www.falowen.app/books; https://books.falowen.app/ is its redirect alias once the domain and DNS are active. Secure Paystack payment opens on Paystack.
 - **Results** opens https://www.falowen.app/campus/results.
 - **Account settings** are opened from the profile menu.
