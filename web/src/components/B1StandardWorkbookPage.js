@@ -23,6 +23,7 @@ import B1ProtectedAudioPlayer from "./B1ProtectedAudioPlayer";
 import B1Day26MatchingReading from "./B1Day26MatchingReading";
 import InlineReadingTranslations from "./InlineReadingTranslations";
 import PublishedHoerenPractice from "./PublishedHoerenPractice";
+import PresentationPreparation from "./PresentationPreparation";
 
 const card = {
   ...styles.card,
@@ -345,6 +346,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   </section>
                 )}
           
+                {resolvedActiveTab === "sprechen" && <PresentationPreparation level="B1" day={config.day} />}
                 {renderSections && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
                   React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, prepared, setPreparedFor, listening, lessonProfile })
                 ) : (
