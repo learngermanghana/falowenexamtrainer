@@ -4,7 +4,7 @@ export const PLACES=[
  {id:"shop",name:"Supermarkt",x:0,y:0,icon:"🛒"},
  {id:"train",name:"Bahnhof",x:6,y:0,icon:"🚆"},
  {id:"pharmacy",name:"Apotheke",x:0,y:4,icon:"💊"},
- {id:"cafe",name:"Café",x:6,y:4,icon:"☕"}
+ {id:"cafe",name:"Restaurant",x:6,y:4,icon:"🍽️"}
 ];
 export const MISSIONS=[
  {place:"shop",directions:"Gehe drei Felder nach links und zwei Felder nach oben.",hint:"Go left three spaces, then up two.",questions:[
