@@ -31,6 +31,7 @@ import BookPdfDownloadInjector from "./components/BookPdfDownloadInjector";
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
+const CampusGamesPage = React.lazy(() => import("./components/CampusGamesPage"));
 import CampusBooksPage from "./components/CampusBooksPage";
 import ExamGuideComingSoon from "./components/ExamGuideComingSoon";
 import AuthGate from "./components/AuthGate";
@@ -264,6 +265,7 @@ const getTabStructure = (t) => {
   return [
     { key: "course", label: t("appNav.sections.courseBook"), section: "course" },
     { key: "music", label: "Music", section: "music" },
+    { key: "games", label: "Games", section: "games" },
     { key: "books", label: "Books", section: "books" },
     { key: "attendance", label: t("appNav.sections.attendance"), section: "attendance" },
     { key: "results", label: t("appNav.tabs.results"), section: "results" },
@@ -358,11 +360,13 @@ function App() {
     [t, campusProgram]
   );
 
+  const gamesAllowed = campusProgram === "german" && (isStaff || (isEnrolled && !studentProfile?.levelEnrollmentCheckPending && !studentProfile?.levelEnrollmentCheckError && !studentProfile?.blockedEnrollmentLevels?.includes(levelToken)));
   const allowedSections = useMemo(
     () => getProgramAllowedSections({
       submit: isStaff,
       course: true,
       music: true,
+      games: gamesAllowed,
       books: true,
       vocab: true,
       attendance: (isEnrolled || isStaff) && !isSelfLearningTrack,
@@ -372,7 +376,7 @@ function App() {
       account: true,
       "tutor-marking": isStaff,
     }, studentProfile),
-    [isEnrolled, isSelfLearningTrack, isStaff, campusProgram]
+    [isEnrolled, isSelfLearningTrack, isStaff, campusProgram, gamesAllowed]
   );
 
   const tabStorageKey = user?.uid ? `falowen:last-tab:${user.uid}` : null;
@@ -1731,6 +1735,7 @@ const CampusArea = ({
         </section>
       ) : null}
 
+      {resolvedSection === "games" && allowedSections.games && getCampusProgram(campusStudentProfile) === "german" ? <React.Suspense fallback={<p>Loading games…</p>}><CampusGamesPage /></React.Suspense> : null}
       {resolvedSection === "music" && allowedSections.music ? <CampusMusicPage program={getCampusProgram(campusStudentProfile)} /> : null}
       {getCampusProgram(campusStudentProfile) === "swahili" && resolvedSection !== "music" &&
         SWAHILI_RESOURCE_SECTIONS.includes(resolvedSection) && ["vocab", "discussion"].includes(resolvedSection) ? (
