@@ -21,12 +21,12 @@ test("A1 opens the chapter hub; complete a greeting and sentence game, resume af
  click("Mir geht es gut, danke.");click("Check answer");click("Continue");
  expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
  click("Play chapter again");expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
- click(/All A1 chapters/);
+ click(/All A1 chapters/);click("Browse all chapters");
  expect(screen.getByRole("button",{name:"Day 16 · Kapitel 9: Nein, danke!"})).toBeInTheDocument();
  expect(screen.getByRole("button",{name:"Day 16 · Kapitel 10: Essen bestellen"})).toBeInTheDocument();
 });
 test("number keypad, word collection, and oral self-practice are available",()=>{
- mount();click("Day 4 · Kapitel 2: Zahlenjagd");click("2");click("7");click("Check answer");click("Continue");
+ mount();click("Browse all chapters");click("Day 4 · Kapitel 2: Zahlenjagd");click("2");click("7");click("Check answer");click("Continue");
  expect(screen.getByText("Hausnummer: zweiundvierzig.")).toBeInTheDocument();
  click(/All A1 chapters/);click("Day 10 · Kapitel 6: Farben im Zimmer");
  click("rot");click("blau");click("grün");click("Check answer");click("Continue");
@@ -42,4 +42,16 @@ test("chapter progress is account-scoped and original city remains accessible",(
  useAuth.mockReturnValue({user:{uid:"two"},studentProfile:{level:"A1"}});
  view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
  expect(screen.getByText("0 / 23 chapter missions completed")).toBeInTheDocument();
+});
+
+test("six familiar game families are visible by default, all chapters are one click away",()=>{
+ mount();
+ for(const name of ["Falowen City","Supermarkt & Restaurant","Zimmer-Detektiv","Familienbaum","Kleiderladen","Satzmeister"])expect(screen.getByRole("heading",{name})).toBeInTheDocument();
+ expect(screen.queryByRole("button",{name:"Day 4 · Kapitel 2: Zahlenjagd"})).not.toBeInTheDocument();
+ click("Browse Supermarkt & Restaurant chapters");
+ expect(screen.getByRole("button",{name:"Day 4 · Kapitel 2: Zahlenjagd"})).toBeInTheDocument();
+ expect(screen.queryByRole("button",{name:"Day 18 · Kapitel 12.1: Wo ist mein Schlüssel?"})).not.toBeInTheDocument();
+ click("Show all chapters");
+ expect(screen.getByRole("button",{name:"Day 18 · Kapitel 12.1: Wo ist mein Schlüssel?"})).toBeInTheDocument();
+ click("Hide chapter browser");expect(screen.queryByRole("region",{name:"Chapter browser"})).not.toBeInTheDocument();
 });

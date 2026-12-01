@@ -1,23 +1,26 @@
 import React,{useState} from "react";
 import CityAvatar from "./CityAvatar";
 import {getCharacter} from "../data/falowenSupermarket";
-import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
+import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer,visualRounds} from "../data/a1VisualGames";
 
 export default function A1VisualGame({id,progress,character,onAnswer,onReplay,onBack}){
- const game=VISUAL_GAMES[id];
+ const base=VISUAL_GAMES[id];
+ const game=base?{...base,rounds:visualRounds(id,progress.variant)}:null;
  if(!game)return null;
  return <section className="a1-visual-game city-dialogue" aria-label={game.name}>
   <button type="button" className="city-secondary" onClick={onBack}>Back to chapter</button>
   <h3>{game.icon} {game.name}</h3>
-  <p className="city-caption">Visual game · {progress.best?"Badge earned":progress.next+" / "+game.rounds.length+" rounds"}</p>
+  <p className="city-caption">Visual game · {progress.variant===1?"Replay set · ":""}{progress.best?"Badge earned":progress.next+" / "+game.rounds.length+" rounds"}</p>
   {progress.next===game.rounds.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Alle drei Runden geschafft. Visual game badge earned!</p><button type="button" onClick={onReplay}>Play visual game again</button><button type="button" className="city-secondary" onClick={onBack}>Continue chapter practice</button></div>:
-  <VisualRound key={id+":"+progress.next} id={id} game={game} round={progress.next} character={character} onAnswer={onAnswer}/>}
+  <VisualRound key={id+":"+progress.next+":"+(progress.variant||0)} id={id} game={game} variant={progress.variant} round={progress.next} character={character} onAnswer={onAnswer}/>}
  </section>;
 }
 
-function VisualRound({id,game,round,character,onAnswer}){
+function VisualRound({id,game,round,character,onAnswer,variant}){
  const task=game.rounds[round], [value,setValue]=useState({}),[selected,setSelected]=useState(null),[checked,setChecked]=useState(false);
- const correct=checked&&correctVisualAnswer(id,round,value);
+ const correct=checked&&correctVisualAnswer(id,round,value,variant);
+ const filled=Object.keys(task.answer).filter(k=>value[k]).length;
+ const required=Object.keys(task.answer).length;
  function choose(next){setSelected(next);setChecked(false);}
  function assign(key,item){
   if(correct)return;
@@ -31,7 +34,8 @@ function VisualRound({id,game,round,character,onAnswer}){
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
   {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
-  {!correct&&<button type="button" onClick={()=>setChecked(true)}>Überprüfen</button>}
+  <div className="a1-visual-round-status"><small>{filled} / {required} selections</small><progress aria-label="Selections made" max={required} value={filled}/></div>
+  {!correct&&<div className="a1-visual-round-actions"><button type="button" onClick={()=>setChecked(true)}>Überprüfen</button><button type="button" className="city-secondary" onClick={()=>{setValue({});setSelected(null);setChecked(false);}}>Reset round</button></div>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
   {correct&&<button type="button" onClick={()=>onAnswer(value)}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
  </>;
@@ -90,7 +94,7 @@ function ClothesBoard({character,value,assign,locked}){
 const objects=[
  {id:"key",label:"Schlüssel",icon:"🔑",x:48,y:39},
  {id:"book",label:"Buch",icon:"📕",x:18,y:56},
- {id:"bag",label:"Tasche",icon:"🎒",x:39,y:92},
+ {id:"bag",label:"Tasche",icon:"🎒",x:39,y:85},
  {id:"lamp",label:"Lampe",icon:"💡",x:62,y:26}
 ];
 const places=[{id:"table",label:"Tisch",x:48,y:66,dropY:40},{id:"sofa",label:"Sofa",x:18,y:77,dropY:56},{id:"wardrobe",label:"Schrank",x:83,y:58,dropY:83}];

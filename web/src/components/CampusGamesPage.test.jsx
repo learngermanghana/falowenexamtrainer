@@ -28,5 +28,15 @@ test("progress is isolated between users and unauthenticated users cannot play",
  view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
  expect(screen.getByText("0 XP")).toBeInTheDocument();
  useAuth.mockReturnValue({user:null});view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
- expect(screen.queryByRole("heading",{name:"Falowen City"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("heading",{name:"Falowen Games"})).not.toBeInTheDocument();
+});
+
+test("hint updates after walking away from the original route",()=>{
+ mount();
+ fireEvent.click(screen.getByRole("button",{name:"Rechts"}));
+ fireEvent.click(screen.getByRole("button",{name:"I need a hint"}));
+ expect(screen.getByText("Nächster Schritt: links")).toBeInTheDocument();
+ expect(screen.getByText(/6 steps remaining/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Links"}));
+ expect(screen.getByText(/5 steps remaining/)).toBeInTheDocument();
 });
