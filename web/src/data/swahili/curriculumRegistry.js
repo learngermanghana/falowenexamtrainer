@@ -1,9 +1,10 @@
 import { SWAHILI_A1_CURRICULUM } from "./a1Curriculum";
 import titles from "./a2B1TitleDictionary.json";
+import { SWAHILI_B2_CURRICULUM } from "./b2Curriculum";
 
-export const SWAHILI_LEVELS = ["A1", "A2", "B1"];
+export const SWAHILI_LEVELS = ["A1", "A2", "B1", "B2"];
 export const SWAHILI_CURRICULUM = Object.fromEntries(SWAHILI_LEVELS.map(level => [
-  level, (level === "A1" ? SWAHILI_A1_CURRICULUM : titles[level]).map(lesson => {
+  level, (level === "A1" ? SWAHILI_A1_CURRICULUM : level === "B2" ? SWAHILI_B2_CURRICULUM : titles[level]).map(lesson => {
     const published = level === "A1" ? lesson.status !== "coming-soon" : lesson.status === "workbook";
     const lessonDoc = level === "A1" ? "day-" + lesson.day : level.toLowerCase() + "-day-" + lesson.day;
     return { ...lesson, level, id: "swahili-" + lessonDoc, lessonDoc, published,
