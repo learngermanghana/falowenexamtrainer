@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import SpeakingMindMap from "./SpeakingMindMap";
 import {
@@ -31,7 +31,7 @@ test("selects a branch and shows compact speaking support", async () => {
   expect(
     screen.getByRole("heading", { name: config.branches[1].label }),
   ).toBeInTheDocument();
-  expect(screen.getByText(config.branches[1].guidingQuestion)).toBeInTheDocument();
+  expect(within(screen.getByRole("article",{name:"Selected branch details"})).getByText(config.branches[1].guidingQuestion)).toBeInTheDocument();
   expect(screen.getAllByText(config.branches[1].sentenceStarter)[0]).toBeInTheDocument();
   expect(screen.getByText("Show model sentence")).toBeInTheDocument();
   expect(screen.getAllByText(config.branches[1].modelSentence)[0]).toBeInTheDocument();
