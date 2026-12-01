@@ -39,6 +39,12 @@ export default function A1SpeakingStudio({step,onNext}){
   }catch{setSpeaking(false);setVoiceNotice("Voice playback is unavailable. Read the question instead.");}
  }
  const stopTimer=useCallback(()=>{deadline.current=null;setRunning(false);},[]);
+ useEffect(()=>{
+  const hide=()=>{if(document.visibilityState==="hidden"){clearRecord();stopTimer();stopVoice();}};
+  const leave=()=>{clearRecord();stopTimer();stopVoice();};
+  document.addEventListener("visibilitychange",hide);window.addEventListener("pagehide",leave);
+  return ()=>{document.removeEventListener("visibilitychange",hide);window.removeEventListener("pagehide",leave);};
+ },[clearRecord,stopTimer,stopVoice]);
  const beginTimer=useCallback(()=>{
   deadline.current=Date.now()+config.seconds*1000;setRemaining(config.seconds);setRunning(true);
  },[config.seconds]);
@@ -80,7 +86,7 @@ export default function A1SpeakingStudio({step,onNext}){
   {error&&<p role="status">{error}</p>}
   {!supported&&<p className="city-caption">Recording is not supported here. The speaking timer and model answer still work.</p>}
   {url&&<div className="a1-local-playback"><strong>Your recording</strong><audio controls src={url} preload="metadata"/><button type="button" className="city-secondary" onClick={()=>clearRecord()}>Delete recording</button></div>}
-  <p className="city-caption">Recording is optional, limited to {config.seconds} seconds, kept in this tab only and deleted when you leave the challenge. No audio upload, transcription or pronunciation score.</p>
+  <p className="city-caption">Recording is optional, limited to {config.seconds} seconds, kept in this tab only and deleted when you leave the challenge or hide the tab. No audio upload, transcription or pronunciation score.</p>
   <button type="button" className="city-secondary" aria-expanded={reveal} disabled={busy||running} onClick={()=>setReveal(v=>!v)}>{reveal?"Hide example":"Show example answer"}</button>
   {reveal&&<><div className="city-npc" lang="de">{step.model}</div>{voice&&<button type="button" className="city-secondary" onClick={()=>speaking?stopVoice():play(step.model)}>{speaking?"Stop example audio":"Listen to example"}</button>}<p>{step.feedback}</p><button type="button" onClick={complete}>I practised · Continue</button></>}
   <button type="button" className="city-secondary" onClick={reset}>Try again</button>
