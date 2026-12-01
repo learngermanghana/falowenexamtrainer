@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getC1SpeakingPoints } from "../data/c1SpeakingPoints";
 import { enrichC1SpeakingBranches } from "../data/c1Day11To15SpeakingScaffolds";
 import { styles } from "../styles";
 
@@ -14,9 +15,12 @@ const NoteBox = ({ children, tone = "blue" }) => {
 export const getC1SpeakGrammarData = (lesson, branchesOverride = null) => {
   const grammar = lesson?.grammarLesson || {};
   const speakingBuilder = lesson?.speakingBuilder || {};
-  const rawBranches = Array.isArray(branchesOverride)
-    ? branchesOverride
-    : (Array.isArray(speakingBuilder.branches) ? speakingBuilder.branches : []);
+  const refreshedBranches = lesson?.c1ContentRefresh?.speakingBranches;
+  const rawBranches = Array.isArray(refreshedBranches) && refreshedBranches.length
+    ? refreshedBranches
+    : Array.isArray(branchesOverride)
+      ? branchesOverride
+      : (Array.isArray(speakingBuilder.branches) ? speakingBuilder.branches : []);
   return {
     grammarTitle: grammar.title || lesson?.grammarFocus || "C1-Grammatik",
     grammarFocus: lesson?.grammarFocus || grammar.title || "",
@@ -35,20 +39,21 @@ export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, s
   const guide = getC1SpeakGrammarData(lesson, branchesOverride);
   const [support, setSupport] = useState("full");
 
-  if (pointsOnly) {
-    const points = branchesOverride || guide.branches;
+  if (pointsOnly || showSpeaking) {
+    const points = getC1SpeakingPoints(lesson?.day);
     return <div style={{ display: "grid", gap: 12 }}>
-      <NoteBox tone="amber"><strong>Leitfrage:</strong> {guide.question}</NoteBox>
-      <section style={panelStyle} aria-label="Sprechpunkte mit Beispielen">
+      <NoteBox tone="amber"><strong>Sprechfrage:</strong> {guide.question}</NoteBox>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {[["full", "1. Mit Hilfe"], ["keywords", "2. Weniger Hilfe"], ["exam", "3. Prüfungsmodus"]].map(([value, label]) => <button key={value} type="button" onClick={() => setSupport(value)} style={support === value ? styles.primaryButton : styles.secondaryButton}>{label}</button>)}
+      </div>
+      {support !== "exam" ? <section style={panelStyle} aria-label="Sprechpunkte mit Satzanfängen und Beispielen">
         <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
-        <p style={{ margin: 0 }}>Wähle zwei bis vier Punkte und begründe deine Position mit konkreten Beispielen.</p>
-        <ul style={{ ...listStyle, display: "grid", gap: 8 }}>
-          {points.map((point) => <li key={point.id || point.title}>
-            <strong>{point.title}</strong>
-            <div>{point.example}</div>
-          </li>)}
-        </ul>
-      </section>
+        <p style={{ margin: 0 }}>Wähle passende Punkte und entwickle deine eigene Antwort.</p>
+        {points.map((point) => <article key={point.id || point.title} style={{ border: "1px solid #c7d2fe", borderRadius: 12, padding: 12, background: "#fff" }}>
+          <strong>{point.title}</strong>
+          {support === "full" ? <ul style={{ ...listStyle, marginTop: 6 }}><li>{point.starter}</li><li>{point.example}</li></ul> : null}
+        </article>)}
+      </section> : <NoteBox tone="green">Bereite deine Antwort ohne Sprechpunkte vor.</NoteBox>}
     </div>;
   }
 
