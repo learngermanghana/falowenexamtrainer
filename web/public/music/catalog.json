@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "updated": "2026-12-01",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
@@ -610,6 +610,23 @@
       "coursebook": true,
       "slides": true,
       "objectKey": "music/a1/day-08/Von Land zu Land.mp3",
+      "approved": true
+    },
+    {
+      "id": "r2-b1-day-14-b64_TGVybmVuIGFuIGplZGVtIE9ydC5tcDM",
+      "title": "Lernen an jedem Ort",
+      "level": "B1",
+      "day": 14,
+      "assignmentKey": "B1-5.14",
+      "topic": "Digitales und traditionelles Lernen",
+      "type": "Learning story",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-14-b64_TGVybmVuIGFuIGplZGVtIE9ydC5tcDM",
+      "featured": true,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-14/Lernen an jedem Ort.mp3",
       "approved": true
     }
   ]
