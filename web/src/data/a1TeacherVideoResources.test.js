@@ -285,3 +285,13 @@ test("A1 Day 17 Chapter 11 uses the new teacher lecture without changing AI vide
   expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
   expect(lesson.resources.aiVideo?.url).not.toBe(url);
 });
+
+
+test("A1 Day 8 Chapter 4 exposes only the new canonical teacher lecture", () => {
+  const url = "https://youtu.be/xa3aXfTHR3E";
+  expect(getA1TeacherVideoResources(8, "4").map(video => video.url)).toEqual([url]);
+  const lesson = normalizeLesson({ day: 8, chapter: "4", lesen_hören: { chapter: "4", video: "https://youtu.be/z5ClrkL4O3k", youtube_link: "https://youtu.be/z5ClrkL4O3k" } }, "A1");
+  expect(lesson.resources.teacherVideo?.url).toBe(url);
+  expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
+  expect(lesson.resources.aiVideo?.url).not.toBe(url);
+});

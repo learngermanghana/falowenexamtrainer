@@ -6,7 +6,7 @@ const A1_TEACHER_VIDEO_ENTRIES = [
   [5, "1.3", "Introducing Yourself and Articles", "https://youtu.be/emYqxezL9_U"],
   [6, "2.3", "Family and Hobbies", "https://youtu.be/sHYGyoOZ31Q"],
   [7, "3", "Asking About Prices", "https://youtu.be/8Z4-XfHmXIM"],
-  [8, "4", "Countries and Languages", "https://youtu.be/_RZwWLwEzy4"],
+  [8, "4", "Countries and Languages", "https://youtu.be/xa3aXfTHR3E"],
   [9, "5", "German Cases", "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0"],
   [10, "6", "Objects and Colors", "https://youtu.be/sDL5z3lsITk"],
   [11, "7", "Understanding Time", "https://youtu.be/I_bDa_Vz4JE"],
