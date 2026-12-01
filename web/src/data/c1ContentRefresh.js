@@ -1,3 +1,4 @@
+import { C1_DAY3_WRITING_POINTS, C1_DAY3_WRITING_TOPIC } from "./c1Day3WritingTask.js";
 import { C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TOPIC } from "./c1Day2WritingTask.js";
 import { C1_DAY1_WRITING_POINTS, C1_DAY1_WRITING_TOPIC } from "./c1Day1WritingTask.js";
 import { getC1AcademicDay } from "./c1AcademicCurriculum.js";
@@ -309,8 +310,10 @@ export const alignC1LessonContent = (lesson) => {
     ? { ...makeWritingContent(canonicalLesson, profile), topic: C1_DAY1_WRITING_TOPIC, structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY1_WRITING_POINTS, "Schluss: Fassen Sie Ihre begründete Empfehlung zusammen."] }
     : day === 2
       ? { ...makeWritingContent(canonicalLesson, profile), topic: C1_DAY2_WRITING_TOPIC, structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY2_WRITING_POINTS, "Schluss: Formulieren Sie ein differenziertes Fazit."] }
-      : makeWritingContent(canonicalLesson, profile);
-  const writingPoints = day === 1 ? C1_DAY1_WRITING_POINTS : day === 2 ? C1_DAY2_WRITING_POINTS : profile.points;
+      : day === 3
+        ? { ...makeWritingContent(canonicalLesson, profile), topic: C1_DAY3_WRITING_TOPIC, structure: ["Einleitung: Führen Sie in das Thema ein.", ...C1_DAY3_WRITING_POINTS, "Schluss: Formulieren Sie ein differenziertes Fazit."] }
+        : makeWritingContent(canonicalLesson, profile);
+  const writingPoints = day === 1 ? C1_DAY1_WRITING_POINTS : day === 2 ? C1_DAY2_WRITING_POINTS : day === 3 ? C1_DAY3_WRITING_POINTS : profile.points;
   const originalWritingBuilder = lesson.writingBuilder || {};
   const originalExamples = Array.isArray(originalGrammar.examples) ? originalGrammar.examples : [];
   const originalRules = Array.isArray(originalGrammar.rules) ? originalGrammar.rules : [];
