@@ -275,3 +275,13 @@ test("Day 5 chapter 1.3 exposes only the approved teacher lecture", () => {
   expect(lesson.resources.teacherVideo?.url).toBe("https://youtu.be/emYqxezL9_U");
   expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual(["https://youtu.be/emYqxezL9_U"]);
 });
+
+
+test("A1 Day 17 Chapter 11 uses the new teacher lecture without changing AI video", () => {
+  const url = "https://youtu.be/_7DgGbUXP0A";
+  expect(getA1TeacherVideoResources(17, "11").map(video => video.url)).toEqual([url]);
+  const lesson = normalizeLesson({ day: 17, chapter: "11", lesen_hören: { chapter: "11", video: "https://youtu.be/9wvr4iwGsIc", youtube_link: "https://youtu.be/9wvr4iwGsIc" } }, "A1");
+  expect(lesson.resources.teacherVideo?.url).toBe(url);
+  expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
+  expect(lesson.resources.aiVideo?.url).not.toBe(url);
+});
