@@ -15,7 +15,7 @@ const A1_TEACHER_VIDEO_ENTRIES = [
   [14, "3.6", "Modal Verbs", "https://youtu.be/fTPhyeHwf68"],
   [15, "4.7", "Introduction to Speaking Exams", "https://youtu.be/o9nn_hSDzw8"],
   [16, "9", "Negation", "https://youtu.be/RriTJiLUXUI"],
-  [17, "11", "Instructions and Directions", "https://youtu.be/9wvr4iwGsIc"],
+  [17, "11", "Instructions and Directions", "https://youtu.be/_7DgGbUXP0A"],
   [18, "12.1", "Two-Case Prepositions", "https://youtu.be/WzmgAmmmTJs"],
   [19, "5.9", "Goethe A1 Speaking Confidence Lab", "https://youtu.be/uAAlpkhZ2qs"],
   [20, "12.3", "Introduction to Letter Writing", "https://youtu.be/mgfauvqhoCI"],
