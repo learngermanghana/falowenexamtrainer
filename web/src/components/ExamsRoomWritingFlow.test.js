@@ -10,7 +10,7 @@ describe("Exams Room Schreiben redesign", () => {
   const styles = read("ExamWritingWorkspace.css");
 
   test("both Exams Room routes use the same new writing workspace", () => {
-    expect(app).toContain('<ExamWritingWorkspace />');
+    expect(app).toContain('<ExamWritingWorkspace allowExamStudyPartner={allowExamStudyPartner} />');
     expect(examRoom).toContain('<ExamWritingWorkspace />');
     expect(app).not.toContain('<WritingPage mode="exam"');
     expect(workspace).toContain('data-testid="exam-writing-workspace"');

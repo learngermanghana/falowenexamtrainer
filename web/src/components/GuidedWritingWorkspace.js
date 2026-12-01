@@ -232,12 +232,12 @@ const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
 
 const hasUnfilledPlaceholders = (text = "") => /\[[^\]]+\]/.test(String(text || ""));
 
+const isAdvancedWritingLevel = (level) => ["B2", "C1", "C2"].includes(String(level || "").trim().toUpperCase());
+
 export const usesSingleWritingAndAnalysisBox = (config = {}) => {
-  const normalizedLevel = String(config.level || "").trim().toUpperCase();
   return config.singleDraftMode === true
     || config.oneBoxMode === true
-    || normalizedLevel === "B2"
-    || normalizedLevel === "C1";
+    || isAdvancedWritingLevel(config.level);
 };
 
 export default function GuidedWritingWorkspace({
@@ -245,7 +245,6 @@ export default function GuidedWritingWorkspace({
   storageKey,
   cloudField,
   onStatusChange,
-  showPlanningNotes = true,
 }) {
   const { user, idToken, studentProfile } = useAuth();
   const { showToast } = useToast();
@@ -280,6 +279,8 @@ export default function GuidedWritingWorkspace({
   const formalMode = isFormalWritingTask(config);
   const forcedSingleBoxMode = usesSingleWritingAndAnalysisBox(config);
   const singleBoxMode = formalMode || opinionMode || forcedSingleBoxMode;
+  const showPlanningNotes = !isAdvancedWritingLevel(config.level);
+  const germanTextType = formalMode ? "deinen formellen Text" : opinionMode ? "deine Stellungnahme" : "deinen Text";
   const modeLabel = formalMode ? "Formal letter" : opinionMode ? "Opinion essay" : "Writing";
   const templateText = getTemplateForMode({ formalMode, opinionMode, config });
 
@@ -324,15 +325,6 @@ export default function GuidedWritingWorkspace({
   const motivationMessage = getMotivationMessage({ completeCount, totalQuestions: questions.length, totalMissingWords });
   const lessonDay = inferDay(config, storageKey);
   const promptText = getMainWritingPrompt(config);
-  const b2PlanningBullets = String(config.level || "").trim().toUpperCase() === "B2"
-    && Array.isArray(config.writingPromptBullets)
-    ? config.writingPromptBullets.filter(Boolean)
-    : [];
-  const planningNotesPlaceholder = b2PlanningBullets.length
-    ? `Write one short idea for each of the four task points. English is okay.\n\n${b2PlanningBullets
-        .map((item, index) => `${index + 1}. ${item}\n   → ...`)
-        .join("\n\n")}`
-    : PLANNING_NOTES_PLACEHOLDER;
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
   const update = (updater) => {
@@ -626,7 +618,7 @@ export default function GuidedWritingWorkspace({
             <small style={{ color: "#1e3a8a", fontWeight: 800 }}>
               {showPlanningNotes
                 ? "First write simple points in English or German, then use the template to turn those ideas into one complete German text."
-                : "Schreibe deine Stellungnahme auf Deutsch in das Textfeld unten."}
+                : `Schreibe ${germanTextType} auf Deutsch in das Textfeld unten.`}
             </small>
           </div>
         ) : (
@@ -800,7 +792,7 @@ export default function GuidedWritingWorkspace({
                   planningNotes: event.target.value,
                 }))
               }
-              placeholder={planningNotesPlaceholder}
+              placeholder={PLANNING_NOTES_PLACEHOLDER}
               style={{
                 minHeight: 130,
                 padding: 12,
@@ -816,7 +808,7 @@ export default function GuidedWritingWorkspace({
 
         {singleBoxMode && templateText ? (
           <div style={{ border: "1px solid #fed7aa", borderRadius: 14, padding: 12, background: "#fffbeb", display: "grid", gap: 8 }}>
-            <strong>{showPlanningNotes ? "Step 2 · Turn your points into German" : "Redemittel für deine Stellungnahme"}</strong>
+            <strong>{showPlanningNotes ? "Step 2 · Turn your points into German" : `Redemittel für ${germanTextType}`}</strong>
             <span style={{ color: "#92400e", lineHeight: 1.65 }}>
               The template gives only sentence starters. Replace every <strong>...</strong> with your own content and build the full answer yourself.
             </span>

@@ -27,10 +27,21 @@ test("Day 2 renders the replacement Stellungnahme and aligns the guided builder"
 
 test("Day 2 writing offers one German draft field", () => {
   const config = getStandardWritingConfig(alignC1LessonContent(lesson));
-  render(<GuidedWritingWorkspace config={config} storageKey="test-c1-day2" showPlanningNotes={false} />);
+  render(<GuidedWritingWorkspace config={config} storageKey="test-c1-day2" />);
   expect(screen.getAllByRole("textbox")).toHaveLength(1);
   expect(screen.queryByRole("textbox", { name: "My writing points" })).toBeNull();
   expect(screen.getByText("Schreibe deine Stellungnahme auf Deutsch in das Textfeld unten.")).toBeTruthy();
+});
+
+test.each([
+  ["B2", "Stellungnahme", "Your opinion essay"],
+  ["B2", "Formelle E-Mail", "Your formal letter"],
+  ["C2", "Stellungnahme", "Your opinion essay"],
+])("%s %s uses a single draft field", (level, taskType, fieldName) => {
+  render(<GuidedWritingWorkspace config={{ level, taskType }} storageKey={`test-${level}-${taskType}`} />);
+  expect(screen.getAllByRole("textbox")).toHaveLength(1);
+  expect(screen.getByRole("textbox", { name: fieldName })).toBeTruthy();
+  expect(screen.queryByText("Step 1 · My points first")).toBeNull();
 });
 
 test("Day 2 speaking presents the existing Leitfrage and a list of examples", () => {
