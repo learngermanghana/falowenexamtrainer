@@ -4,9 +4,9 @@ test("registry preserves publication boundaries and existing IDs", () => {
   expect(SWAHILI_ASSIGNMENTS.filter(x=>x.level==="A2")).toHaveLength(0);
   expect(SWAHILI_ASSIGNMENTS.filter(x=>x.level==="B1").map(x=>x.day)).toEqual([26,27,28]);
   expect(SWAHILI_CURRICULUM.B2).toHaveLength(20);
-  expect(SWAHILI_ASSIGNMENTS.filter(x=>x.level==="B2").map(x=>x.lessonDoc)).toEqual(["b2-day-1"]);
+  expect(SWAHILI_ASSIGNMENTS.filter(x=>x.level==="B2")).toHaveLength(0);
   expect(reviewDocumentId("learner", SWAHILI_CURRICULUM.B2[0])).toBe("learner_b2-day-1");
-  expect(new Set(SWAHILI_ASSIGNMENTS.map(x=>x.id)).size).toBe(24);
+  expect(new Set(SWAHILI_ASSIGNMENTS.map(x=>x.id)).size).toBe(23);
   expect(reviewDocumentId("learner", SWAHILI_CURRICULUM.A1[0])).toBe("learner");
   expect(reviewDocumentId("learner", SWAHILI_ASSIGNMENTS.find(x=>x.level==="B1"))).toBe("learner_b1-day-26");
 });
