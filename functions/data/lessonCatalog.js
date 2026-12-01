@@ -330,11 +330,11 @@ const lessonCatalog = Object.freeze([
     "kind": "lesen_hören",
     "grammarPage": "https://www.falowen.app/campus/course/directions-imperative-11",
     "workbookRoute": "https://drive.google.com/file/d/17FNSfHBxyga9sKxzicT_qkP7PA4vB5-A/view?usp=sharing",
-    "video": "https://youtu.be/9wvr4iwGsIc",
+    "video": "https://youtu.be/_7DgGbUXP0A",
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/9wvr4iwGsIc"
+    "teacherVideo": "https://youtu.be/_7DgGbUXP0A"
   },
   {
     "id": "A1-12.1",
