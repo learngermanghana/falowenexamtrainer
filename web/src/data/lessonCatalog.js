@@ -160,7 +160,7 @@ const lessonCatalog = Object.freeze([
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/z5ClrkL4O3k"
+    "teacherVideo": "https://youtu.be/xa3aXfTHR3E"
   },
   {
     "id": "A1-5",
