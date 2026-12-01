@@ -21,7 +21,7 @@ export default function useLocalSpeakingRecorder(){
   const s=session.current;
   if(s.timer!==null)clearTimeout(s.timer);s.timer=null;
   if(s.recorder?.state==="recording"){
-   try{s.recorder.stop();release(s.stream);s.stream=null;setStatus("finishing");}
+   try{setStatus("finishing");s.recorder.stop();release(s.stream);s.stream=null;}
    catch{clear();setError("Could not finish recording. You can still practise without recording.");}
   }else if(!s.recorder){clear();}
  },[clear]);
@@ -49,7 +49,7 @@ export default function useLocalSpeakingRecorder(){
    recorder.onerror=()=>{if(s.generation===token){clear();setError("Recording failed. Practise without recording or try again.");}};
    recorder.start();
    setStatus("recording");
-   s.timer=setTimeout(stop,Math.min(60,Math.max(1,seconds))*1000);
+   s.timer=setTimeout(stop,Math.min(60,Math.max(1,Number(seconds)||30))*1000);
   }catch{
    if(s.generation!==token){release(stream);return;}
    clear();setError("Microphone unavailable or permission declined. You can still practise without recording.");
