@@ -16,6 +16,7 @@ test("B2 and C1 guided routes use exactly five existing questions", () => {
 test("B2 and C1 use one shared writing and analysis box", () => {
   expect(usesSingleWritingAndAnalysisBox({ level: "B2" })).toBe(true);
   expect(usesSingleWritingAndAnalysisBox({ level: "c1" })).toBe(true);
+  expect(usesSingleWritingAndAnalysisBox({ level: "C2" })).toBe(true);
   expect(usesSingleWritingAndAnalysisBox({ level: "B1" })).toBe(false);
 });
 
