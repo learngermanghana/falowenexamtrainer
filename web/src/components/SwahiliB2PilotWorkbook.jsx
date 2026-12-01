@@ -5,7 +5,6 @@ import { db, doc, getDoc } from "../firebase";
 import { SWAHILI_B2_CURRICULUM, SWAHILI_B2_PILOT as lesson } from "../data/swahili/b2Curriculum";
 import { saveSwahiliWorkbook } from "../services/swahiliWorkbookService";
 import { getCurrentSwahiliReview } from "../utils/swahiliWorkbookReview";
-import { normalizeCourseLevel } from "../utils/levelAccess";
 import "./SwahiliCourseBook.css";
 
 const tabs = [["overview","Mada"],["vocabulary","Msamiati"],["grammar","Sarufi"],["reading","Kusoma"],["speaking","Kuzungumza"],["writing","Kuandika"],["review","Marudio"],["submit","Kazi"]];
@@ -13,10 +12,9 @@ const empty = () => ({essay:"",reading:{}});
 const wordCount = value => String(value || "").trim().split(/\s+/).filter(Boolean).length;
 export const isB2PilotComplete = draft => wordCount(draft.essay) >= 80 && lesson.questions.every(([id])=>String(draft.reading[id]||"").trim());
 export default function SwahiliB2PilotWorkbook() {
-  const {user,studentProfile} = useAuth();
+  const {user} = useAuth();
   const location = useLocation();
-  const level = normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className);
-  const canSubmit = Boolean(user?.uid && studentProfile?.program === "swahili" && ["B2","C1","C2"].includes(level) && !["admin","staff","tutor"].includes(String(studentProfile?.role||"").toLowerCase()));
+  // Tutor validation is pending. Preview access never grants official submission rights.\n  const canSubmit = false;
   const uid = user?.uid;
   const key = canSubmit ? "swahili-b2-day-1:"+uid : "";
   const [tab,setTab] = useState(new URLSearchParams(location.search).get("view")==="submit"?"submit":"overview");
@@ -70,7 +68,7 @@ export default function SwahiliB2PilotWorkbook() {
       {tab==="speaking"&&<><h2>Kuzungumza</h2><p>{lesson.speaking.guide}</p><h3>{lesson.speaking.question}</h3><ul>{lesson.speaking.ideas.map(i=><li key={i}>{i}</li>)}</ul><p>Mazoezi haya yanaongozwa na mkufunzi; si alama ya mtihani wa kuzungumza.</p></>}
       {tab==="writing"&&<><h2>Kuandika pendekezo</h2><p>{lesson.writing.prompt}</p><h3>Misemo ya kukusaidia</h3><ul>{lesson.writing.guide.map(g=><li key={g}>{g}</li>)}</ul><label>Jibu lako<textarea rows={10} value={draft.essay} disabled={loading||saving} onChange={e=>update({...draft,essay:e.target.value})}/></label><p>Maneno: {wordCount(draft.essay)} · Lengo: 100–120</p></>}
       {tab==="review"&&<><h2>Marudio</h2><ul>{lesson.review.map(r=><li key={r}>{r}</li>)}</ul><p>Rudia sarufi na uangalie kama majibu yako yana ushahidi wa makala.</p></>}
-      {tab==="submit"&&<><h2>Kagua na wasilisha kazi</h2><p>Majibu matano ya kusoma na pendekezo la maandishi yanahitajika. Kazi itakaguliwa na mkufunzi.</p>{lesson.questions.map(([id,q])=><div key={id}><strong>{q}</strong><p style={{whiteSpace:"pre-wrap"}}>{draft.reading[id]||"—"}</p></div>)}<h3>Pendekezo ({wordCount(draft.essay)} maneno)</h3><p style={{whiteSpace:"pre-wrap"}}>{draft.essay||"—"}</p>{review&&<div role="status"><strong>{review.status==="needs_revision"?"Marekebisho yanahitajika":"Kazi imekaguliwa"} · {review.score}/100</strong><p style={{whiteSpace:"pre-wrap"}}>{review.feedback}</p></div>}{!canSubmit?<p>Ufikiaji huu ni wa kusoma tu. Akaunti yenye ruhusa ya B2 ndiyo inayoweza kuwasilisha kazi.</p>:<><label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Nimekagua kazi yangu.</label><button type="button" className="swahili-book__button" disabled={loading||saving||!confirmed||!isB2PilotComplete(draft)||notice.startsWith("Kazi ya awali")} onClick={submit}>{saving?"Inawasilishwa…":submitted?"Wasilisha tena":"Wasilisha kazi"}</button><p>Angalau maneno 80 yanahitajika ili kuwasilisha; lengo ni 100–120.</p></>}</>}
+      {tab==="submit"&&<><h2>Kagua na wasilisha kazi</h2><p>Majibu matano ya kusoma na pendekezo la maandishi yanahitajika. Kazi itakaguliwa na mkufunzi.</p>{lesson.questions.map(([id,q])=><div key={id}><strong>{q}</strong><p style={{whiteSpace:"pre-wrap"}}>{draft.reading[id]||"—"}</p></div>)}<h3>Pendekezo ({wordCount(draft.essay)} maneno)</h3><p style={{whiteSpace:"pre-wrap"}}>{draft.essay||"—"}</p>{review&&<div role="status"><strong>{review.status==="needs_revision"?"Marekebisho yanahitajika":"Kazi imekaguliwa"} · {review.score}/100</strong><p style={{whiteSpace:"pre-wrap"}}>{review.feedback}</p></div>}{!canSubmit?<p>Hili ni somo la ukaguzi wa mkufunzi. Uwasilishaji utafunguliwa baada ya maudhui kuidhinishwa.</p>:<><label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Nimekagua kazi yangu.</label><button type="button" className="swahili-book__button" disabled={loading||saving||!confirmed||!isB2PilotComplete(draft)||notice.startsWith("Kazi ya awali")} onClick={submit}>{saving?"Inawasilishwa…":submitted?"Wasilisha tena":"Wasilisha kazi"}</button><p>Angalau maneno 80 yanahitajika ili kuwasilisha; lengo ni 100–120.</p></>}</>}
       {storageNotice&&<p role="status">{storageNotice}</p>}{notice&&<p role="status">{notice}</p>}
     </section>
     <div className="swahili-book__grid">{tabs.findIndex(([id])=>id===tab)>0&&<button type="button" onClick={()=>setTab(tabs[tabs.findIndex(([id])=>id===tab)-1][0])}>← Iliyotangulia</button>}{tab!=="submit"&&<button type="button" onClick={()=>setTab(tabs[tabs.findIndex(([id])=>id===tab)+1][0])}>Inayofuata →</button>}</div>
