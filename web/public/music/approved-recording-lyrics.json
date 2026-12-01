@@ -4592,6 +4592,191 @@
       "source": "Teacher selected the new recording and preceding lyric draft on 2026-12-01; exact sung wording pending listening review.",
       "timingStatus": "missing",
       "timingMethod": "See the fingerprint-matched acoustic estimate; listening review is pending."
+    },
+    {
+      "trackId": "r2-a2-day-13-b64_QW0gTW9udGFnIGZhbmdlIGljaCBhbi5tcDM",
+      "objectKey": "music/a2/day-13/Am Montag fange ich an.mp3",
+      "assignmentKey": "A2-5.13",
+      "title": "Am Montag fange ich an",
+      "lyrics": "[Verse 1]\nLetzten Montag kam ein Anruf,\neine Firma lud mich ein.\nMeine Unterlagen waren fertig,\ndoch ich konnte kaum ruhig sein.\n\n[Chorus]\nIch bin pünktlich, ich bin bereit,\nvielen Dank für Ihre Zeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was heute passiert.\nIch bin pünktlich, ich bin bereit,\nvielen Dank für Ihre Zeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was heute passiert.\nich bin gespannt, was heute passiert.\n\n[Verse 2]\nAm nächsten Morgen stand ich früh auf,\nzog mein weißes Hemd an.\nMit dem Bus fuhr ich zur Firma,\nwo das Gespräch begann.\nSie fragten nach meinen Stärken,\nund nach meiner Erfahrung.\nFrüher arbeitete ich im Hotel,\ndort lernte ich Verantwortung.\n\n[Chorus]\nIch bin pünktlich, ich bin bereit,\nvielen Dank für Ihre Zeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was heute passiert.\nIch bin pünktlich, ich bin bereit,\nfür die Arbeit jederzeit.\nIch bin freundlich, ich bin motiviert,\nich bin gespannt, was morgen passiert.\n\n[Outro]\nEine Woche später,\nkam die gute Nachricht an.\nIch habe die Stelle bekommen,\nam Montag fange ich an.\nAm Montag fange ich an …",
+      "recordingSha256": "6ddaa70b021eb5dc28fce42e05844fce62aa5bba57004a56574870b07e580a6d",
+      "duration": 199.224,
+      "cues": [
+        {
+          "text": "Letzten Montag kam ein Anruf,",
+          "start": 16.8,
+          "end": 20.15
+        },
+        {
+          "text": "eine Firma lud mich ein.",
+          "start": 20.94,
+          "end": 22.68
+        },
+        {
+          "text": "Meine Unterlagen waren fertig,",
+          "start": 25.28,
+          "end": 28.32
+        },
+        {
+          "text": "doch ich konnte kaum ruhig sein.",
+          "start": 29.62,
+          "end": 31.68
+        },
+        {
+          "text": "Ich bin pünktlich, ich bin bereit,",
+          "start": 34.5,
+          "end": 36.98
+        },
+        {
+          "text": "vielen Dank für Ihre Zeit.",
+          "start": 36.98,
+          "end": 39.12
+        },
+        {
+          "text": "Ich bin freundlich, ich bin motiviert,",
+          "start": 39.12,
+          "end": 41.36
+        },
+        {
+          "text": "ich bin gespannt, was heute passiert.",
+          "start": 41.36,
+          "end": 43.5
+        },
+        {
+          "text": "Ich bin pünktlich, ich bin bereit,",
+          "start": 43.5,
+          "end": 45.69
+        },
+        {
+          "text": "vielen Dank für Ihre Zeit.",
+          "start": 45.94,
+          "end": 48.12
+        },
+        {
+          "text": "Ich bin freundlich, ich bin motiviert,",
+          "start": 48.12,
+          "end": 50.4
+        },
+        {
+          "text": "ich bin gespannt, was heute passiert.",
+          "start": 50.4,
+          "end": 53.52
+        },
+        {
+          "text": "ich bin gespannt, was heute passiert.",
+          "start": 59.0,
+          "end": 62.26
+        },
+        {
+          "text": "Am nächsten Morgen stand ich früh auf,",
+          "start": 68.38,
+          "end": 72.04
+        },
+        {
+          "text": "zog mein weißes Hemd an.",
+          "start": 73.6,
+          "end": 76.12
+        },
+        {
+          "text": "Mit dem Bus fuhr ich zur Firma,",
+          "start": 78.06,
+          "end": 80.86
+        },
+        {
+          "text": "wo das Gespräch begann.",
+          "start": 82.38,
+          "end": 85.06
+        },
+        {
+          "text": "Sie fragten nach meinen Stärken,",
+          "start": 86.32,
+          "end": 89.52
+        },
+        {
+          "text": "und nach meiner Erfahrung.",
+          "start": 89.52,
+          "end": 94.0
+        },
+        {
+          "text": "Früher arbeitete ich im Hotel,",
+          "start": 95.06,
+          "end": 97.94
+        },
+        {
+          "text": "dort lernte ich Verantwortung.",
+          "start": 99.7,
+          "end": 102.22
+        },
+        {
+          "text": "Ich bin pünktlich, ich bin bereit,",
+          "start": 105.92,
+          "end": 108.06
+        },
+        {
+          "text": "vielen Dank für Ihre Zeit.",
+          "start": 108.62,
+          "end": 110.34
+        },
+        {
+          "text": "Ich bin freundlich, ich bin motiviert,",
+          "start": 110.7,
+          "end": 112.62
+        },
+        {
+          "text": "ich bin gespannt, was heute passiert.",
+          "start": 112.94,
+          "end": 114.78
+        },
+        {
+          "text": "Ich bin pünktlich, ich bin bereit,",
+          "start": 115.22,
+          "end": 117.18
+        },
+        {
+          "text": "für die Arbeit jederzeit.",
+          "start": 117.18,
+          "end": 119.32
+        },
+        {
+          "text": "Ich bin freundlich, ich bin motiviert,",
+          "start": 119.52,
+          "end": 121.68
+        },
+        {
+          "text": "ich bin gespannt, was morgen passiert.",
+          "start": 121.86,
+          "end": 124.72
+        },
+        {
+          "text": "Eine Woche später,",
+          "start": 140.7,
+          "end": 143.02
+        },
+        {
+          "text": "kam die gute Nachricht an.",
+          "start": 144.72,
+          "end": 148.22
+        },
+        {
+          "text": "Ich habe die Stelle bekommen,",
+          "start": 148.76,
+          "end": 151.96
+        },
+        {
+          "text": "am Montag fange ich an.",
+          "start": 153.98,
+          "end": 156.08
+        },
+        {
+          "text": "Am Montag fange ich an …",
+          "start": 156.08,
+          "end": 160.64
+        }
+      ],
+      "strictRecordingLyrics": true,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps matched to the teacher lyrics and recorded repetitions. Listening review pending.",
+      "source": "Teacher-supplied lyric draft and replacement recording, including additional chorus and outro repetitions."
     }
   ]
 }
