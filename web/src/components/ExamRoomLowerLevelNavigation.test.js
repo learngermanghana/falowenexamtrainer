@@ -22,9 +22,9 @@ describe("Exams Room level selector across all sections", () => {
   it("switches mock, skills and overview together without modifying enrollment", () => {
     expect(overview).toContain("const { level } = useExam()");
     expect(app).toContain("<MockExamLibraryPage />");
-    expect(app).toContain("<SpeakingPage />");
-    expect(app).toContain("<HorenPage practiceLevel={practiceLevel} sampleId={sampleId} />");
-    expect(app).toContain("<LesenPage practiceLevel={practiceLevel} sampleId={sampleId} />");
+    expect(app).toContain("<SpeakingPage allowExamStudyPartner={allowExamStudyPartner} />");
+    expect(app).toContain("<HorenPage practiceLevel={practiceLevel} sampleId={sampleId} allowExamMistakeReview={allowExamMistakeReview} />");
+    expect(app).toContain("<LesenPage practiceLevel={practiceLevel} sampleId={sampleId} allowExamMistakeReview={allowExamMistakeReview} />");
     expect(context).toContain("getExamPracticeLevels(profileExamLevel)");
     expect(context).toContain("savePreferredLevel(nextLevel, user?.uid)");
     expect(context).not.toContain("saveStudentProfile({ level:");
