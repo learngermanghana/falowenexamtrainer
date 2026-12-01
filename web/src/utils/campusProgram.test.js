@@ -87,3 +87,11 @@ describe("Falowen programme-aware Campus", () => {
     expect(canSubmitSwahiliWorkbook({ user: null, studentProfile: swahili })).toBe(false);
   });
 });
+
+test("Games is German-only and its direct route cannot enter Kiswahili Campus",()=>{
+ const gameTabs=[...tabs,{section:"games",label:"Games"}];
+ expect(getProgramCampusTabs(gameTabs,german)).toContainEqual({section:"games",label:"Games"});
+ expect(getProgramCampusTabs(gameTabs,swahili).some(tab=>tab.section==="games")).toBe(false);
+ expect(getProgramCourseRedirect({pathname:"/campus/games",studentProfile:swahili})).toBe("/campus/course");
+ expect(getProgramCourseRedirect({pathname:"/campus/games",studentProfile:german})).toBeNull();
+});
