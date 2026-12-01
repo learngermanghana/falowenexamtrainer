@@ -46,7 +46,7 @@ describe("requested lesson media mappings", () => {
         key: "a1-day18-chapter-12-1-teacher-video",
         chapter: "12.1",
         topic: "Two-Case Prepositions",
-        url: "https://youtu.be/WzmgAmmmTJs",
+        url: "https://youtu.be/dCgWeHm0TL0",
       }),
     ]);
     expect(JSON.stringify(day18TeacherVideos)).not.toContain("-vTEvx9a8Ts");
