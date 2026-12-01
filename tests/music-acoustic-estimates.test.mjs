@@ -39,7 +39,7 @@ test('API serves an explicit estimate without pretending the draft words were ap
 
 test('all course timing drafts validate without promoting automatic transcripts to approved lyrics',()=>{
  const approved=require('../web/public/music/approved-recording-lyrics.json');
- assert.equal(estimates.recordings.length,47);
+ assert.equal(estimates.recordings.length,46);
  assert.equal(estimates.recordings.filter(p=>p.transcriptionStatus==='automatic').length,24);
  const keys=new Set();
  for(const row of estimates.recordings){
