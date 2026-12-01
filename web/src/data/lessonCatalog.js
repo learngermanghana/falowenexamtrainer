@@ -348,11 +348,11 @@ const lessonCatalog = Object.freeze([
     "kind": "lesen_hören",
     "grammarPage": "https://www.falowen.app/campus/course/two-case-prepositions-wechselpraepositionen-day-18",
     "workbookRoute": "/campus/course/two-case-prepositions-wechselpraepositionen-day-18?view=workbook",
-    "video": "https://youtu.be/-vTEvx9a8Ts",
+    "video": "https://youtu.be/dCgWeHm0TL0",
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/-vTEvx9a8Ts"
+    "teacherVideo": "https://youtu.be/dCgWeHm0TL0"
   },
   {
     "id": "A1-5.9",

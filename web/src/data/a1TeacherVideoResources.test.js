@@ -295,3 +295,12 @@ test("A1 Day 8 Chapter 4 exposes only the new canonical teacher lecture", () => 
   expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
   expect(lesson.resources.aiVideo?.url).not.toBe(url);
 });
+
+
+test("A1 Day 18 Chapter 12.1 exposes the approved teacher lecture", () => {
+  const url = "https://youtu.be/dCgWeHm0TL0";
+  expect(getA1TeacherVideoResources(18, "12.1").map(video => video.url)).toEqual([url]);
+  const lesson = normalizeLesson({ day: 18, chapter: "12.1", lesen_hören: [{ chapter: "12.1", video: "https://youtu.be/-vTEvx9a8Ts", youtube_link: "https://youtu.be/-vTEvx9a8Ts" }] }, "A1");
+  expect(lesson.resources.teacherVideo?.url).toBe(url);
+  expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
+});
