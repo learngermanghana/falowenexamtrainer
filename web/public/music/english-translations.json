@@ -9952,6 +9952,158 @@
           "en": "I will feel better."
         }
       ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/b1/day-14/Lernen an jedem Ort.mp3",
+      "level": "B1",
+      "day": 14,
+      "assignmentKey": "B1-5.14",
+      "draftTitle": "Lernen an jedem Ort",
+      "lines": [
+        {
+          "de": "Letztes Jahr begann mein Kurs,",
+          "en": "Last year my course began,"
+        },
+        {
+          "de": "jeden Abend nach der Arbeit.",
+          "en": "every evening after work."
+        },
+        {
+          "de": "Mit dem Fahrrad fuhr ich hin,",
+          "en": "I rode there on my bicycle,"
+        },
+        {
+          "de": "meine Bücher stets dabei.",
+          "en": "always with my books."
+        },
+        {
+          "de": "Wir saßen alle in der Klasse,",
+          "en": "We all sat in the classroom,"
+        },
+        {
+          "de": "lernten Wörter, schrieben Texte.",
+          "en": "learned words and wrote texts."
+        },
+        {
+          "de": "Wenn ich etwas nicht verstand,",
+          "en": "When I didn't understand something,"
+        },
+        {
+          "de": "half mir jemand nebenan.",
+          "en": "someone next to me helped me."
+        },
+        {
+          "de": "Heute hier, morgen dort,",
+          "en": "Here today, there tomorrow,"
+        },
+        {
+          "de": "lernen kann ich an jedem Ort.",
+          "en": "I can learn anywhere."
+        },
+        {
+          "de": "Ob allein oder zu zweit,",
+          "en": "Whether alone or with someone,"
+        },
+        {
+          "de": "für mein Ziel nehm ich mir Zeit.",
+          "en": "I make time for my goal."
+        },
+        {
+          "de": "Eines Tages kam ich spät,",
+          "en": "One day I arrived late,"
+        },
+        {
+          "de": "denn ich musste länger arbeiten.",
+          "en": "because I had to work longer."
+        },
+        {
+          "de": "Mein Lehrer gab mir einen Tipp:",
+          "en": "My teacher gave me a tip:"
+        },
+        {
+          "de": "„Du kannst auch online lernen.“",
+          "en": "“You can also learn online.”"
+        },
+        {
+          "de": "Am Anfang fand ich alles leicht,",
+          "en": "At first I found everything easy,"
+        },
+        {
+          "de": "ich konnte überall lernen.",
+          "en": "I could learn anywhere."
+        },
+        {
+          "de": "Doch ohne meine Klassenfreunde",
+          "en": "But without my classmates"
+        },
+        {
+          "de": "fehlte mir die Motivation.",
+          "en": "I lacked motivation."
+        },
+        {
+          "de": "Heute hier, morgen dort,",
+          "en": "Here today, there tomorrow,"
+        },
+        {
+          "de": "lernen kann ich an jedem Ort.",
+          "en": "I can learn anywhere."
+        },
+        {
+          "de": "Ob allein oder zu zweit,",
+          "en": "Whether alone or with someone,"
+        },
+        {
+          "de": "für mein Ziel nehm ich mir Zeit.",
+          "en": "I make time for my goal."
+        },
+        {
+          "de": "Mit dem Bildschirm, mit dem Buch,",
+          "en": "With the screen, with the book,"
+        },
+        {
+          "de": "beides hilft mir beim Versuch.",
+          "en": "both help me in my efforts."
+        },
+        {
+          "de": "Mal zu Hause, mal im Raum,",
+          "en": "Sometimes at home, sometimes in the classroom,"
+        },
+        {
+          "de": "jeden Tag verfolg ich meinen Traum.",
+          "en": "every day I pursue my dream."
+        },
+        {
+          "de": "Ob digital oder traditionell,",
+          "en": "Whether digital or traditional,"
+        },
+        {
+          "de": "ich lerne weiter, langsam oder schnell.",
+          "en": "I keep learning, slowly or quickly."
+        }
+      ],
+      "vocabulary": [
+        {
+          "de": "die Motivation",
+          "en": "motivation"
+        },
+        {
+          "de": "der Unterricht",
+          "en": "class / instruction"
+        },
+        {
+          "de": "die Klassenfreunde",
+          "en": "classmates"
+        },
+        {
+          "de": "das Ziel",
+          "en": "goal"
+        },
+        {
+          "de": "der Bildschirm",
+          "en": "screen"
+        }
+      ]
     }
   ],
   "transcripts": [
