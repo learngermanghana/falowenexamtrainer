@@ -39,6 +39,7 @@ Last reviewed: 15 November 2026. Read the linked official sources for current in
 - Student Exams Room: https://www.falowen.app/exams/overview
 - Study Calendar: https://www.falowen.app/exams/study
 - Music: https://www.falowen.app/campus/music
+- Games (German A1–A2 optional practice, local progress): https://www.falowen.app/campus/games
 - Vocabulary practice (Campus; mobile More → Vocab): https://www.falowen.app/campus/vocab
 - Account: https://www.falowen.app/campus/account
 - Billing: https://www.falowen.app/campus/account?tab=billing
