@@ -6175,84 +6175,6 @@
     },
     {
       "source": "course-draft",
-      "objectKey": "music/a1/day-08/Viele Länder, viele Sprachen.mp3",
-      "level": "A1",
-      "day": 8,
-      "assignmentKey": "A1-4",
-      "draftTitle": "Woher kommst du?",
-      "lines": [
-        {
-          "de": "Im Kurs sitzt mein Freund Sam.",
-          "en": "My friend Sam is sitting in class."
-        },
-        {
-          "de": "Er fragt: Woher kommst du?",
-          "en": "He asks: Where do you come from?"
-        },
-        {
-          "de": "Ich sage: Aus Ghana.",
-          "en": "I say: From Ghana."
-        },
-        {
-          "de": "Und du? Aus Österreich.",
-          "en": "And you? From Austria."
-        },
-        {
-          "de": "Woher kommst du? Welche Sprache sprichst du?",
-          "en": "Where do you come from? What language do you speak?"
-        },
-        {
-          "de": "Ich spreche Deutsch und Englisch.",
-          "en": "I speak German and English."
-        },
-        {
-          "de": "Wir verstehen uns jeden Tag.",
-          "en": "We understand each other every day."
-        },
-        {
-          "de": "Mia kommt aus Italien.",
-          "en": "Mia comes from Italy."
-        },
-        {
-          "de": "Sie spricht Italienisch.",
-          "en": "She speaks Italian."
-        },
-        {
-          "de": "Wir sprechen heute Deutsch.",
-          "en": "We're speaking German today."
-        },
-        {
-          "de": "Und lernen neue Wörter.",
-          "en": "And learning new words."
-        },
-        {
-          "de": "Woher kommst du? Welche Sprache sprichst du?",
-          "en": "Where do you come from? What language do you speak?"
-        },
-        {
-          "de": "Ich spreche Deutsch und Englisch.",
-          "en": "I speak German and English."
-        },
-        {
-          "de": "Wir verstehen uns jeden Tag.",
-          "en": "We understand each other every day."
-        },
-        {
-          "de": "Viele Länder, viele Sprachen.",
-          "en": "Many countries, many languages."
-        },
-        {
-          "de": "Ein Kurs, ein schönes Hallo.",
-          "en": "One class, a lovely hello."
-        },
-        {
-          "de": "Mit Falowen spreche ich über Länder.",
-          "en": "With Falowen, I talk about countries."
-        }
-      ]
-    },
-    {
-      "source": "course-draft",
       "objectKey": "music/a1/day-09/Der kleine Hund.mp3",
       "level": "A1",
       "day": 9,
@@ -10102,6 +10024,194 @@
         {
           "de": "der Bildschirm",
           "en": "screen"
+        }
+      ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/a1/day-08/Von Land zu Land.mp3",
+      "level": "A1",
+      "day": 8,
+      "assignmentKey": "A1-4",
+      "draftTitle": "Von Land zu Land",
+      "lines": [
+        {
+          "de": "Oh na na …",
+          "en": "Oh na na …"
+        },
+        {
+          "de": "(Von Land zu Land …)",
+          "en": "(From country to country …)"
+        },
+        {
+          "de": "Mein Koffer steht bereit,",
+          "en": "My suitcase is ready,"
+        },
+        {
+          "de": "es ist wieder Zeit.",
+          "en": "it's time again."
+        },
+        {
+          "de": "Ich fliege nach Frankreich,",
+          "en": "I fly to France,"
+        },
+        {
+          "de": "dort spricht man Französisch.",
+          "en": "people speak French there."
+        },
+        {
+          "de": "Von Land zu Land,",
+          "en": "From country to country,"
+        },
+        {
+          "de": "(Von Land zu Land …)",
+          "en": "(From country to country …)"
+        },
+        {
+          "de": "die Welt ist so schön.",
+          "en": "the world is so beautiful."
+        },
+        {
+          "de": "(So schön, so schön …)",
+          "en": "(So beautiful, so beautiful …)"
+        },
+        {
+          "de": "Neue Menschen, neue Sprachen,",
+          "en": "New people, new languages,"
+        },
+        {
+          "de": "es gibt so viel zu sehen.",
+          "en": "there is so much to see."
+        },
+        {
+          "de": "Mit dem Zug nach Spanien,",
+          "en": "By train to Spain,"
+        },
+        {
+          "de": "dort spricht man Spanisch.",
+          "en": "people speak Spanish there."
+        },
+        {
+          "de": "Ein paar Tage in Portugal,",
+          "en": "A few days in Portugal,"
+        },
+        {
+          "de": "dort spricht man Portugiesisch.",
+          "en": "people speak Portuguese there."
+        },
+        {
+          "de": "Weiter geht's nach Italien,",
+          "en": "Onward to Italy,"
+        },
+        {
+          "de": "dort spricht man Italienisch.",
+          "en": "people speak Italian there."
+        },
+        {
+          "de": "Dann fahre ich nach Deutschland,",
+          "en": "Then I travel to Germany,"
+        },
+        {
+          "de": "dort spricht man Deutsch.",
+          "en": "people speak German there."
+        },
+        {
+          "de": "Von Land zu Land,",
+          "en": "From country to country,"
+        },
+        {
+          "de": "(Oh na na …)",
+          "en": "(Oh na na …)"
+        },
+        {
+          "de": "die Welt ist so schön.",
+          "en": "the world is so beautiful."
+        },
+        {
+          "de": "(So schön …)",
+          "en": "(So beautiful …)"
+        },
+        {
+          "de": "Neue Menschen, neue Sprachen,",
+          "en": "New people, new languages,"
+        },
+        {
+          "de": "es gibt so viel zu sehen.",
+          "en": "there is so much to see."
+        },
+        {
+          "de": "In Kenia scheint die Sonne,",
+          "en": "The sun shines in Kenya,"
+        },
+        {
+          "de": "dort spricht man Swahili.",
+          "en": "people speak Swahili there."
+        },
+        {
+          "de": "Dann fliege ich nach Ägypten,",
+          "en": "Then I fly to Egypt,"
+        },
+        {
+          "de": "dort spricht man Arabisch.",
+          "en": "people speak Arabic there."
+        },
+        {
+          "de": "In China trinke ich Tee,",
+          "en": "In China I drink tea,"
+        },
+        {
+          "de": "dort spricht man Chinesisch.",
+          "en": "people speak Chinese there."
+        },
+        {
+          "de": "Meine Reise geht nach Japan,",
+          "en": "My journey goes to Japan,"
+        },
+        {
+          "de": "dort spricht man Japanisch.",
+          "en": "people speak Japanese there."
+        },
+        {
+          "de": "Mein Koffer ist jetzt voll,",
+          "en": "My suitcase is now full,"
+        },
+        {
+          "de": "mit Bildern aus der Welt.",
+          "en": "with pictures from around the world."
+        },
+        {
+          "de": "Ich fliege wieder nach Hause,",
+          "en": "I fly back home,"
+        },
+        {
+          "de": "die Reise war so schön.",
+          "en": "the journey was so beautiful."
+        },
+        {
+          "de": "(Oh, so schön …)",
+          "en": "(Oh, so beautiful …)"
+        },
+        {
+          "de": "(Von Land zu Land …)",
+          "en": "(From country to country …)"
+        }
+      ],
+      "vocabulary": [
+        {
+          "de": "das Land",
+          "en": "country"
+        },
+        {
+          "de": "die Sprache",
+          "en": "language"
+        },
+        {
+          "de": "der Koffer",
+          "en": "suitcase"
+        },
+        {
+          "de": "die Reise",
+          "en": "journey"
         }
       ]
     }

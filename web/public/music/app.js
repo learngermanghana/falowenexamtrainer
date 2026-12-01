@@ -37,9 +37,11 @@ let activeEnglishPack = null;
 const normalizedTitle = value => String(value || "").toLocaleLowerCase("de-DE")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 function referenceLyricsFor(track) {
-  if (!track || !track.autoDiscovered) return null;
+  if (!track) return null;
   const candidates = studioDrafts.filter(item => item.level === track.level && item.day === track.day);
   const exactKey = candidates.find(item => item.recordingObjectKey && item.recordingObjectKey === track.objectKey);
+  // Catalogued recordings may use only explicitly published, exact-key references.
+  if (!track.autoDiscovered && !(exactKey && (exactKey.publishUntimedReference === true || exactKey.publishEstimatedReference === true))) return null;
   const eligible = candidates.filter(item => !item.recordingObjectKey || item.recordingObjectKey === track.objectKey);
   const exact = eligible.find(item => normalizedTitle(item.title) === normalizedTitle(track.title));
   const byKey = track.assignmentKey && eligible.find(item => item.assignmentKey === track.assignmentKey);
