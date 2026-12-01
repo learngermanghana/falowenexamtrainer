@@ -31423,6 +31423,190 @@
           "end": 142.44
         }
       ]
+    },
+    {
+      "objectKey": "music/a1/day-18/Wo ist mein Schlüssel_.mp3",
+      "recordingSha256": "042333f3d0481066d7109011e7af7a10e9cf0282180871f506fa2c0d64aa1171",
+      "duration": 137.64,
+      "trackId": "r2-a1-day-18-b64_V28gaXN0IG1laW4gU2NobMO8c3NlbF8ubXAz",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps on the replacement MP3; listening review pending",
+      "lyrics": "[Verse 1]\nEs ist sieben Uhr am Morgen,\nmein Kaffee steht schon auf dem Tisch.\nHeute muss ich früh zur Arbeit,\ndoch mein Schlüssel fehlt.\n\n[Chorus]\nWo ist mein Schlüssel?\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Oh, oh …)\nNeben der Tür?\nWo ist mein Schlüssel?\nEr war doch hier!\n\n[Verse 2]\nMeine Jacke hängt an der Tür,\nmeine Tasche steht am Schrank.\nAuf dem Sofa liegt mein Handy,\nunter dem Tisch liegt ein Buch.\n\nDer Bus kommt in zehn Minuten,\nund ich bin noch nicht bereit.\nDann greife ich in meine Jacke,\nda ist er die ganze Zeit!\n\n[Chorus]\nWo ist mein Schlüssel? (Oh, yeah …)\nWo kann er sein?\nLiegt er auf dem Tisch?\nOder im Schrank?\n\nUnter dem Bett? (Hmm, hmm …)\nNeben der Tür?\nJetzt hab ich meinen Schlüssel,\njetzt ist er hier!\n\n[Outro]\nDie Tasche in der Hand,\nden Schlüssel in der Tasche.\nJetzt kann ich endlich gehen,\nhoffentlich kommt der Bus noch nicht.\n\nOh, oh …\nJetzt kann ich gehen.",
+      "cues": [
+        {
+          "text": "Es ist sieben Uhr am Morgen,",
+          "start": 12.64,
+          "end": 15.22
+        },
+        {
+          "text": "mein Kaffee steht schon auf dem Tisch.",
+          "start": 15.22,
+          "end": 18.52
+        },
+        {
+          "text": "Heute muss ich früh zur Arbeit,",
+          "start": 19.5,
+          "end": 21.98
+        },
+        {
+          "text": "doch mein Schlüssel fehlt.",
+          "start": 22.88,
+          "end": 25.04
+        },
+        {
+          "text": "Wo ist mein Schlüssel?",
+          "start": 27.1,
+          "end": 28.82
+        },
+        {
+          "text": "Wo kann er sein?",
+          "start": 29.38,
+          "end": 30.44
+        },
+        {
+          "text": "Liegt er auf dem Tisch?",
+          "start": 31.0,
+          "end": 32.4
+        },
+        {
+          "text": "Oder im Schrank?",
+          "start": 32.4,
+          "end": 33.88
+        },
+        {
+          "text": "Unter dem Bett? (Oh, oh …)",
+          "start": 34.26,
+          "end": 35.66
+        },
+        {
+          "text": "Neben der Tür?",
+          "start": 35.78,
+          "end": 37.32
+        },
+        {
+          "text": "Wo ist mein Schlüssel?",
+          "start": 37.32,
+          "end": 39.44
+        },
+        {
+          "text": "Er war doch hier!",
+          "start": 41.46,
+          "end": 43.32
+        },
+        {
+          "text": "Meine Jacke hängt an der Tür,",
+          "start": 47.54,
+          "end": 49.8
+        },
+        {
+          "text": "meine Tasche steht am Schrank.",
+          "start": 49.8,
+          "end": 53.28
+        },
+        {
+          "text": "Auf dem Sofa liegt mein Handy,",
+          "start": 54.62,
+          "end": 57.28
+        },
+        {
+          "text": "unter dem Tisch liegt ein Buch.",
+          "start": 58.1,
+          "end": 60.44
+        },
+        {
+          "text": "Der Bus kommt in zehn Minuten,",
+          "start": 61.68,
+          "end": 64.36
+        },
+        {
+          "text": "und ich bin noch nicht bereit.",
+          "start": 64.9,
+          "end": 67.66
+        },
+        {
+          "text": "Dann greife ich in meine Jacke,",
+          "start": 68.74,
+          "end": 71.96
+        },
+        {
+          "text": "da ist er die ganze Zeit!",
+          "start": 72.06,
+          "end": 74.86
+        },
+        {
+          "text": "Wo ist mein Schlüssel? (Oh, yeah …)",
+          "start": 76.5,
+          "end": 78.2
+        },
+        {
+          "text": "Wo kann er sein?",
+          "start": 78.8,
+          "end": 79.9
+        },
+        {
+          "text": "Liegt er auf dem Tisch?",
+          "start": 79.9,
+          "end": 81.8
+        },
+        {
+          "text": "Oder im Schrank?",
+          "start": 81.8,
+          "end": 83.26
+        },
+        {
+          "text": "Unter dem Bett? (Hmm, hmm …)",
+          "start": 83.9,
+          "end": 85.04
+        },
+        {
+          "text": "Neben der Tür?",
+          "start": 85.22,
+          "end": 86.76
+        },
+        {
+          "text": "Jetzt hab ich meinen Schlüssel,",
+          "start": 86.76,
+          "end": 88.84
+        },
+        {
+          "text": "jetzt ist er hier!",
+          "start": 90.68,
+          "end": 92.16
+        },
+        {
+          "text": "Die Tasche in der Hand,",
+          "start": 92.16,
+          "end": 94.24
+        },
+        {
+          "text": "den Schlüssel in der Tasche.",
+          "start": 95.52,
+          "end": 97.92
+        },
+        {
+          "text": "Jetzt kann ich endlich gehen,",
+          "start": 99.08,
+          "end": 101.74
+        },
+        {
+          "text": "hoffentlich kommt der Bus noch nicht.",
+          "start": 101.74,
+          "end": 105.6
+        },
+        {
+          "text": "Oh, oh …",
+          "start": 106.08,
+          "end": 107.28
+        },
+        {
+          "text": "Jetzt kann ich gehen.",
+          "start": 111.82,
+          "end": 113.32
+        }
+      ],
+      "matchCoverage": 0.933,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 34
     }
   ]
 }
