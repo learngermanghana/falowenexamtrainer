@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updated": "2026-11-20",
+  "version": 13,
+  "updated": "2026-12-01",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
     {
@@ -575,6 +575,24 @@
       "objectKey": "music/c1/day-03/Die Quelle mit.mp3",
       "approved": true,
       "autoDiscovered": true
+    },
+    {
+      "id": "r2-b1-day-13-b64_SGFuZCBpbiBIYW5kIGFtIFJoZWluLm1wMw",
+      "title": "Hand in Hand am Rhein",
+      "level": "B1",
+      "day": 13,
+      "assignmentKey": "B1-4.13",
+      "topic": "Filme und Geschichten",
+      "type": "Learning story",
+      "genre": "Ghanaian Highlife / Palm-Wine Funk",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-13-b64_SGFuZCBpbiBIYW5kIGFtIFJoZWluLm1wMw",
+      "featured": true,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-13/Hand in Hand am Rhein.mp3",
+      "approved": true
     }
   ]
 }
