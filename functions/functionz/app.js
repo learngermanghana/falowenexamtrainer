@@ -832,6 +832,9 @@ async function enforceTrialPractice(req, res, next) {
     const profile = match?.data || {};
     if (ownsEnrollmentProfile(match, identity) && !profile.isTutor && !["admin","tutor","staff"].includes(String(profile.role||"").toLowerCase()) && profile.accountType !== "exam_only") {
       const rows = await enrollmentRows(match.snap.ref);
+      if (/^\/course-media\/c[12]\/audio-url$/.test(req.path)) {
+        req.courseMediaEnrollment = { profileId: match.snap.id, rows };
+      }
       if (req.path === "/speaking/analyze" || req.path === "/speaking/interaction-score") { req.levelEnrollmentPractice = { profile, rows }; }
       else if (practiceBlocked(req, profile, rows)) return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
     }
@@ -1709,6 +1712,7 @@ app.get("/course-media/c2/audio-url", async (req, res) => {
     const accessBlockReason = await enrolledCourseMediaAccess({
       authedUser,
       profileMatch,
+      existingEnrollment: req.courseMediaEnrollment,
       level: "C2",
       activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
       hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
@@ -1760,6 +1764,7 @@ app.get("/course-media/c1/audio-url", async (req, res) => {
     const accessBlockReason = await enrolledCourseMediaAccess({
       authedUser,
       profileMatch,
+      existingEnrollment: req.courseMediaEnrollment,
       level: "C1",
       activeStatuses: C2_MEDIA_ACTIVE_STATUSES,
       hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
