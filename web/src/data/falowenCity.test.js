@@ -1,4 +1,4 @@
-import {START,MISSIONS,newGame,moveCity,completeAnswer,restoreCity,arrived} from "./falowenCity";
+import {START,MISSIONS,newGame,moveCity,completeAnswer,restoreCity,arrived,cityRouteHint} from "./falowenCity";
 
 test("all three missions are reachable by their exact German directions and require correct answers",()=>{
  let s=newGame();
@@ -25,4 +25,21 @@ test("all three missions are reachable by their exact German directions and requ
 });
 test("invalid or tampered browser state falls back safely",()=>{
  for(const value of [null,"not json",JSON.stringify({position:[1,1],mission:0,question:0,best:0}),JSON.stringify({position:[3,2],mission:99,question:0,best:99}),JSON.stringify({position:[3,2],mission:0,question:1,best:0})])expect(restoreCity(value)).toEqual(newGame());
+});
+
+test("route hint always leads from current location to the target, including detours",()=>{
+ for(let mission=0;mission<MISSIONS.length;mission++)for(let x=0;x<7;x++)for(let y=0;y<5;y++){
+  const state={position:[x,y],mission,question:0,best:mission};
+  if(!((x%3===0)||(y%2===0)))continue;
+  let s=state;
+  for(const step of cityRouteHint(s)){
+   const [nx,ny]=step.position;
+   const next=moveCity(s,nx-s.position[0],ny-s.position[1]);
+   expect(next).not.toBe(s);
+   expect(next.position).toEqual(step.position);
+   s=next;
+  }
+  expect(arrived(s)).toBe(true);
+ }
+ expect(cityRouteHint({...newGame(),mission:3})).toEqual([]);
 });
