@@ -41,3 +41,21 @@ export function restoreCity(raw){
  return {position:s.position,mission:s.mission,question:s.question,best:s.best};
  }catch{return newGame();}
 }
+
+// A hint always starts from the learner's current square, including after a detour.
+// The board is tiny; breadth-first search guarantees an accessible shortest route.
+export function cityRouteHint(state){
+ const t=targetFor(state);
+ if(!t||arrived(state))return [];
+ const directions=[[-1,0,"links"],[1,0,"rechts"],[0,-1,"oben"],[0,1,"unten"]];
+ const queue=[{position:state.position,path:[]}],seen=new Set([state.position.join(",")]);
+ for(let i=0;i<queue.length;i++){
+  const {position,path}=queue[i];
+  if(position[0]===t.x&&position[1]===t.y)return path;
+  for(const [dx,dy,label] of directions){
+   const next=[position[0]+dx,position[1]+dy],key=next.join(",");
+   if(isRoad(...next)&&!seen.has(key)){seen.add(key);queue.push({position:next,path:[...path,{position:next,label}]});}
+  }
+ }
+ return [];
+}
