@@ -9,18 +9,18 @@ jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"A2"}});});
 const mount=(url="/campus/games")=>render(<MemoryRouter initialEntries={[url]}><CampusGamesPage/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
-test("defaults to enrolled level, shows chapter days and no standalone city modes",()=>{
+test("defaults to enrolled level, shows chapter days and no standalone city modes",async()=>{
  mount();expect(screen.getByRole("button",{name:"A2"})).toHaveAttribute("aria-pressed","true");
  expect(screen.getByText("A2 · Day 13")).toBeVisible();expect(screen.getByText("Chapter 5.13")).toBeVisible();
  expect(screen.queryByText(/Missionspass|Falowen City/)).not.toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Lesson day"),{target:{value:"13"}});
  expect(screen.getAllByRole("article")).toHaveLength(1);click("Play Job Challenge");
- expect(screen.getByRole("heading",{name:"Job Challenge"})).toBeVisible();
+ expect(await screen.findByRole("heading",{name:"Job Challenge"})).toBeVisible();
  click(/All chapter games/);click("A1");
  expect(getChapterCards("A1").filter(c=>c.day===16)).toHaveLength(2);
 });
-test("directions map is attached to A1-11 and preserves account-scoped movement",()=>{
- const url="/campus/games?chapter=A1-11";const view=mount(url);click("Abenteuer starten");
+test("directions map is attached to A1-11 and preserves account-scoped movement",async()=>{
+ const url="/campus/games?chapter=A1-11";const view=mount(url);await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");
  for(let i=0;i<3;i++)click("Links");for(let i=0;i<2;i++)click("Oben");
  click("Ich hätte gern ein Brot.");click("Next question");
  click("Kann ich mit Karte bezahlen?");click("Next mission");
@@ -31,24 +31,27 @@ test("directions map is attached to A1-11 and preserves account-scoped movement"
  resumed.rerender(<MemoryRouter initialEntries={[url]}><CampusGamesPage/></MemoryRouter>);click("Abenteuer starten");
  expect(screen.getByRole("heading",{name:"Gehe drei Felder nach links und zwei Felder nach oben."})).toBeVisible();
 });
-test("job mission changes the dialogue after each relevant document and is identical in the workbook",()=>{
+test("job mission changes the dialogue after each relevant document and is identical in the workbook",async()=>{
  render(<MemoryRouter><ReadingStudentContext.Provider value="one"><LessonGamePanel level="A2" day={13}/></ReadingStudentContext.Provider></MemoryRouter>);
  expect(screen.getByRole("heading",{name:"Job Challenge"})).toBeVisible();
  click(/Kinokarte/);expect(screen.getByRole("status")).toHaveTextContent("Dokument mit Ihrer Ausbildung");
  click(/Lebenslauf/);click("Weiter zum Gespräch");
  expect(screen.getByText(/Warum arbeiten Sie gut im Team/)).toBeVisible();
- click(/Teamprojekt/);click("Weiter zum Gespräch");click(/Deutschkurs/);click("Ergebnis ansehen");
+ click(/Teamprojekt/);click("Weiter zum Gespräch");click(/Deutschkurs/);click("Weiter zum Gespräch");
+ click(/Ich arbeite gern mit Kunden/);click("Weiter zum Gespräch");
+ click(/Ja, am Samstag habe ich Zeit/);click("Weiter zum Gespräch");
+ click(/Wie sieht ein typischer Arbeitstag/);click("Ergebnis ansehen");
  expect(screen.getByRole("status")).toHaveTextContent("Einladung zur nächsten Runde");
  click("Erneut spielen");expect(screen.getByText(/Haben Sie Ihren Lebenslauf dabei/)).toBeVisible();
 });
-test("A1 deep links remain accessible above A1 and no unauthenticated library is rendered",()=>{
+test("A1 deep links remain accessible above A1 and no unauthenticated library is rendered",async()=>{
  useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"B1"}});
- const view=mount("/campus/games?chapter=A1-10");expect(screen.getByRole("heading",{name:"Café Counter"})).toBeVisible();
+ const view=mount("/campus/games?chapter=A1-10");expect(await screen.findByRole("heading",{name:"Café Counter"})).toBeVisible();
  useAuth.mockReturnValue({user:null});view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
  expect(screen.queryByRole("heading",{name:"Café Counter"})).not.toBeInTheDocument();
 });
-test("C1 topic deep link returns to the selected level library",()=>{
+test("C1 topic deep link returns to the selected level library",async()=>{
  mount("/campus/games?level=C1&day=17");
- expect(screen.getByRole("heading",{name:"Scham am Fluss"})).toBeVisible();click(/All chapter games/);
+ expect(await screen.findByRole("heading",{name:"Scham am Fluss"})).toBeVisible();click(/All chapter games/);
  expect(screen.getByRole("button",{name:"C1"})).toHaveAttribute("aria-pressed","true");
 });
