@@ -1,33 +1,18 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
-import A1TutorMarkedOverviewGuidance from "./A1TutorMarkedOverviewGuidance";
+import { render, screen } from "@testing-library/react";
+import A1TutorMarkedOverviewGuidance, { A1_TUTOR_MARKED_OVERVIEW_GUIDANCE } from "./A1TutorMarkedOverviewGuidance";
 
 describe("A1 overview learning guide", () => {
-  it("explains the current navigation and keeps Music and Game ungraded", () => {
-    render(<A1TutorMarkedOverviewGuidance />);
-    const guide = within(screen.getByRole("region", { name: "How to use this lesson" }));
-    ["Music", "Grammar", "Workbook", "Game", "Review & Submit"].forEach(label =>
-      expect(guide.getByText(label, { exact: true })).toBeInTheDocument()
-    );
-    expect(guide.getByText(/Music and Game are optional learning activities/)).toHaveTextContent("do not affect your assignment marks");
-    expect(guide.getByText(/Your answers are saved as drafts/)).toHaveTextContent("press Submit Assignment");
-  });
-
-  it("preserves the first lesson's combined reading and questions instruction", () => {
-    render(<A1TutorMarkedOverviewGuidance firstWorkbook />);
-    expect(screen.getByText(/Open Workbook, then Reading \+ Questions/)).toBeInTheDocument();
-    expect(screen.getByText(/on the same page/)).toBeInTheDocument();
-  });
-
-  it("does not advertise unavailable Grammar or an incorrect Submit tab name", () => {
-    render(<A1TutorMarkedOverviewGuidance hasGrammar={false} submitLabel="Submit" />);
-    expect(screen.queryByText("Grammar", { exact: true })).not.toBeInTheDocument();
-    expect(screen.getByText("Submit", { exact: true })).toBeInTheDocument();
-  });
-
-  it("preserves timed assignment submission guidance", () => {
-    render(<A1TutorMarkedOverviewGuidance groupedAssignment />);
-    expect(screen.getByText(/Follow any timed instructions/)).toBeInTheDocument();
-    expect(screen.getByText(/follow its submission deadline/)).toBeInTheDocument();
+  it("keeps the original heading and single paragraph while explaining Music and Game", () => {
+    const { container } = render(<A1TutorMarkedOverviewGuidance />);
+    const guide = container.querySelector('[data-a1-tutor-marked-grammar-guidance="true"]');
+    expect(screen.getByText("How to complete this assignment")).toBeInTheDocument();
+    expect(guide.querySelectorAll("p")).toHaveLength(1);
+    expect(guide.querySelector("p")).toHaveTextContent(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE);
+    expect(guide).toHaveTextContent("Music and Game are optional and do not affect your assignment marks");
+    expect(guide).toHaveTextContent("Grammar");
+    expect(guide).toHaveTextContent("Workbook");
+    expect(guide).toHaveTextContent("Review & Submit");
+    expect(guide).toHaveTextContent("Your answers are saved as drafts");
   });
 });
