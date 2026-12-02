@@ -90,7 +90,8 @@ const navAlignmentBlock = `${progressAnchor}
   }, [workbookNavigationKey]);
 `;
 
-if (!navSource.includes("const workbookNavigationKey = legacyGrammarContext")) {
+// The current overview already aligns subsection navigation and keeps the overview at the top.
+if (!navSource.includes("const workbookNavigationKey =")) {
   if (!navSource.includes(progressAnchor)) {
     throw new Error("Could not find WorkbookTabNav progress anchor for navigation alignment.");
   }
