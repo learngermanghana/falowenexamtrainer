@@ -1,17 +1,11 @@
 import React,{useEffect,useState} from "react";
-import {DECISION_WORLDS,RIVER_WORLDS} from "../data/decisionWorlds";
-import {RIVER_ROUNDS} from "../data/topicGames";
+import {getDecisionWorld} from "../data/curriculumGameMetadata";
+export {getDecisionWorld} from "../data/curriculumGameMetadata";
 import {saveGameStars} from "../data/gameRewards";
 import "./CurriculumGames.css";
 import GameScene,{sceneKind} from "./GameScene";
 import GameListen from "./GameListen";
 
-export function getDecisionWorld(id){
- if(DECISION_WORLDS[id])return DECISION_WORLDS[id];
- if(!RIVER_WORLDS.includes(id))return null;
- const level=id.split(":")[0];
- return {title:"Scham am Fluss",labels:["Fluss","Vertrauen"],intro:"Nach einem Fest liegt Müll am Fluss. Übernimm Verantwortung und plane die nächsten Maßnahmen.",rounds:RIVER_ROUNDS.map(r=>({title:r.title,prompt:r.situation,choices:r.choices.map(c=>[c.label,[c.river,c.trust],c.result])})),reflection:level==="B1"?"Es ist uns peinlich, dass … Deshalb werden wir …":level==="B2"?"Welche Daten brauchen wir, um Rückgabequote und Restabfall zu vergleichen?":"Formuliere eine Stellungnahme mit Eingeständnis, Wiedergutmachung und überprüfbarem Versprechen."};
-}
 export function decisionTotals(choices,count){
  return choices.reduce((total,c)=>total.map((n,i)=>n+c[1][i]),Array(count).fill(0));
 }
