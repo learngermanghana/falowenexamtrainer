@@ -1,10 +1,11 @@
 import React from "react";
 const themes=[
+ [/b2:[1-4](?!\d)/i,"repair"],[/b2:5(?!\d)/i,"mobility"],[/b2:6(?!\d)/i,"workshop"],[/b2:7(?!\d)/i,"housing"],[/b2:18(?!\d)/i,"office"],
  [/b1:24(?!\d)|zweite chance/i,"repair"],[/b1:25(?!\d)|online-shop-detektiv/i,"onlineShop"],[/b1:26(?!\d)|anschluss verpasst/i,"rail"],[/b1:28(?!\d)|mobilitätswoche/i,"mobility"],
  [/b1:15(?!\d)|homeoffice-zentrale/i,"remote"],[/b1:16(?!\d)|prüfungstag/i,"classroom"],[/b1:17(?!\d)|formular-lotse/i,"forms"],[/b1:18(?!\d)|wunschberuf/i,"workshop"],[/b1:19(?!\d)|vorstellungsgespräch b1/i,"office"],[/b1:20(?!\d)|ausbildungsnavigator/i,"workshop"],[/b1:21(?!\d)|wg-rat/i,"housing"],[/b1:22(?!\d)|gemeinsame entscheidungen/i,"friends"],
  [/b1:(?:8)(?!\d)|gesundheitsdialog/i,"clinic"],[/b1:9(?!\d)|feierabend/i,"office"],[/b1:10(?!\d)|stunde offline/i,"offline"],[/b1:11(?!\d)|brückenbau/i,"team"],[/b1:12(?!\d)|naturabenteuer/i,"nature"],[/b1:13(?!\d)|kinojury/i,"cinema"],[/b1:14(?!\d)|lernlabor/i,"classroom"],
  [/b1:1(?!\d)|traumwerkstatt/i,"travel"],[/b1:2(?!\d)|freundschaft/i,"friends"],[/b1:3(?!\d)|erfolgsgeschichte/i,"studio"],[/b1:5(?!\d)|besichtigung|b1:6(?!\d)|stadt oder land/i,"housing"],[/b1:7(?!\d)|abendessen/i,"restaurant"],
- [/restaurant|café|essen|a2:8/i,"restaurant"],[/bahn|verkehr|a2:11|a1-8/i,"rail"],[/interview|beruf|karriere|a2:13|b2:4/i,"office"],[/wohnung|zimmer|b1:4(?!\d)/i,"housing"],[/fluss|umwelt|b1:27|b2:10|c1:17/i,"river"],[/medien|redaktion|c1:3/i,"media"],[/apothek|a2:17/i,"pharmacy"],[/bank|a2:18/i,"bank"],[/markt|einkauf|a1-3/i,"shop"]
+ [/restaurant|café|essen|a2:8/i,"restaurant"],[/bahn|verkehr|a2:11|a1-8/i,"rail"],[/interview|beruf|karriere|a2:13/i,"office"],[/wohnung|zimmer|b1:4(?!\d)/i,"housing"],[/fluss|umwelt|b1:27|c1:17/i,"river"],[/medien|redaktion|c1:3/i,"media"],[/apothek|a2:17/i,"pharmacy"],[/bank|a2:18/i,"bank"],[/markt|einkauf|a1-3/i,"shop"]
 ];
 export function sceneKind(value){return themes.find(([r])=>r.test(value))?.[1]||"general";}
 function Person({x,y,color="#356b87"}){

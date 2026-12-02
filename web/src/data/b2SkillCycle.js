@@ -20,12 +20,11 @@ export const getB2SkillLabel = (day) => {
 };
 
 export const getB2DayTabs = (day) => {
-  const focus = getB2SkillFocus(day);
-  const skill = focus ? B2_SKILL_LABELS[focus] : null;
   return [
     { key: "music", label: "Music", description: "Optional" },
-    { key: "learn", label: "Grammar", description: "Learn" },
-    ...(focus && skill ? [{ key: focus, ...skill }] : []),
+    { key: "learn", label: "Learn", description: "Input" },
+    { key: "speak", label: "Speak", description: "Practice" },
+    { key: "write", label: "Write", description: "Practice" },
     { key: "review", label: "Review", description: "Wiederholen" },
     { key: "references", label: "Ref", description: "Notes" },
   ];

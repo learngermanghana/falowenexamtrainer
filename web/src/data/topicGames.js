@@ -1,13 +1,18 @@
 import { A2_SCENARIOS, B1_SCENARIOS, B2_SCENARIOS, C1_SCENARIOS } from "./topicGameScenarios";
 
-const scenarios = { A2: A2_SCENARIOS, B1: B1_SCENARIOS, B2: B2_SCENARIOS, C1: C1_SCENARIOS };
+import { getB2CourseBookSection } from "./b2CoreCurriculum";
+import { C2_SCENARIOS } from "./c2TopicGameScenarios";
+
+const scenarios = { A2: A2_SCENARIOS, B1: B1_SCENARIOS, B2: B2_SCENARIOS, C1: C1_SCENARIOS, C2: C2_SCENARIOS };
 export const TOPIC_GAME_LEVELS = Object.keys(scenarios);
 
-const environmentLessons = new Set(["B1:27", "B2:10", "C1:17"]);
+const environmentLessons = new Set(["B1:27", "C1:17"]);
 
 export function getTopicGame(level, day) {
   if (!Object.hasOwn(scenarios, level) || !Number.isInteger(Number(day))) return null;
-  const dayNumber = Number(day);
+  const section = level === "B2" ? getB2CourseBookSection({ day }) : null;
+  if (level === "B2" && !section?.coreDay) return null;
+  const dayNumber = section?.coreDay ?? Number(day);
   const scenario = scenarios[level][dayNumber];
   if (!scenario) return null;
   const [title, situation, suggested, alternative, feedback] = scenario;

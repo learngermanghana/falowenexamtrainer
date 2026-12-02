@@ -6,7 +6,7 @@ import {getChapterCards} from "./CampusGamesPage";
 import {readGameStars} from "../data/gameRewards";
 beforeEach(()=>localStorage.clear());
 test("decision worlds map to existing curriculum days",()=>{
- for(const id of ["B1:1","B1:2","B1:3","B1:4","B1:5","B1:6","B1:7","B1:27","B2:4","B2:10","C1:3","C1:17"]){
+ for(const id of ["B1:1","B1:2","B1:3","B1:4","B1:5","B1:6","B1:7","B1:27","B2:1","B2:3","B2:5","B2:6","B2:18","C1:3","C1:17"]){
   const [level,day]=id.split(":");expect(getTopicGame(level,day)).toBeTruthy();expect(getDecisionWorld(id).rounds).toHaveLength(3);
  }
  expect(getDecisionWorld("A2:1")).toBeNull();
@@ -69,4 +69,14 @@ test("all 27 regular B1 days are interactive and speaking mock remains excluded"
 test("travel disruption choices can be revised and earn a local completion reward",()=>{
  render(<DecisionWorld id="B1:26" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Bus um 14:20/);expect(screen.getByRole("status")).toHaveTextContent("später");click("Andere Entscheidung ausprobieren");click(/Direktzug um 14:30/);click("Weiter");click(/Gilt meine bisherige Fahrkarte/);click("Weiter");click(/voraussichtliche Ankunft/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:26")).toBe(1);expect(readGameStars("two","B1:26")).toBe(0);
+});
+
+test("B2 library uses exactly 20 core chapters with immutable source days",()=>{
+ const cards=getChapterCards("B2");
+ expect(cards.map(c=>c.day)).toEqual([1,3,5,6,8,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27]);
+ expect(cards.map(c=>c.chapter)).toEqual(Array.from({length:20},(_,i)=>i+1));
+ expect(cards.slice(0,4).every(c=>!c.practice)).toBe(true);
+ expect(cards[0].topic).toBe("Müllvermeidung und Recycling");
+ expect(cards[1].title).toBe("Lebensmittelrettung");
+ expect(getDecisionWorld("B2:18").title).toBe("Karriere-Verhandlung");
 });

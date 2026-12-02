@@ -7,6 +7,7 @@ const followUp = {
   A2: "Sag deine Antwort laut. Tausche anschließend einen Ort, eine Zeit oder ein Detail aus.",
   B1: "Erkläre deine Entscheidung mit „weil“ und nenne eine mögliche Alternative.",
   B2: "Formuliere einen Einwand gegen deine Entscheidung. Unter welcher Bedingung wäre die Alternative sinnvoll?",
+  C2: "Formuliere eine differenzierte Gegenposition. Begrenze die Reichweite deiner Aussage und verwende den passenden formellen Registerstil.",
   C1: "Verteidige deine Entscheidung in zwei Sätzen. Benenne einen Zielkonflikt und eine überprüfbare Bedingung.",
 };
 

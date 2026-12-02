@@ -16,6 +16,7 @@ import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
 import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
+import { getTopicGamePath } from "../data/topicGames";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { getB2LessonContentAlignment } from "../data/b2LessonContentAlignment";
 import { applyB2WritingTaskToLesson, getB2WritingTask } from "../data/b2WritingTasks";
@@ -414,10 +415,10 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
   const grammarVideo = getAdditionalLessonVideoResources("B2", day)[0] || null;
   const grammarVideoEmbed = toYoutubeEmbedUrl(grammarVideo?.url);
   const listeningAvailable = hasB2ListeningSource(getB2ListeningPractice(day));
-  const allowedViews = useMemo(() => new Set(getB2DayTabs(day).map(({ key }) => key)), [day]);
+  const allowedViews = useMemo(() => new Set([...getB2DayTabs(day).map(({ key }) => key), ...(getTopicGamePath("B2", day) ? ["game"] : [])]), [day]);
   const requestedView = useMemo(() => {
     const raw = new URLSearchParams(location.search || "").get("view") || "";
-    const value = raw === "finish" ? "review" : raw;
+    const value = raw === "finish" ? "review" : ["lesen","hoeren","grammar"].includes(raw) ? "learn" : raw;
     return allowedViews.has(value) ? value : "learn";
   }, [allowedViews, location.search]);
   const [active, setActive] = useState(requestedView);
@@ -484,11 +485,11 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
       <h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.1rem)" }}>{alignment.title}</h1>
       <p style={{ margin: 0, color: "#dbeafe", lineHeight: 1.7 }}>{alignment.lessonTopic}</p>
       <div style={{ border: "1px solid rgba(255,255,255,.2)", borderRadius: 14, padding: 13, background: "rgba(255,255,255,.08)" }}><strong>Today’s B2 control:</strong> {alignment.grammar_topic}</div>
-      <div style={{ color: "#dbeafe", fontWeight: 700 }}>Today: Grammar/Learn + {skillLabel?.label} + Review. Review is revision only; it does not add another assignment.</div>
+      <div style={{ color: "#dbeafe", fontWeight: 700 }}>Learn, Speak and Write are available in every chapter. Required skill: {skillLabel?.label}. Extra practice and games are optional.</div>
     </header>
 
     <AdvancedSelfLearningTabNav level="B2" day={day} activeTab={active} onChange={changeView} />
-    <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />
+    {active !== "game" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
@@ -527,8 +528,8 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
       </Section>
     </> : null}
 
-    {active === "lesen" ? <ReadingPractice day={day} progress={progress} setProgress={setProgress} /> : null}
-    {active === "hoeren" ? <ListeningPractice day={day} progress={progress} setProgress={setProgress} /> : null}
+    {active === "learn" && skillFocus === "lesen" ? <ReadingPractice day={day} progress={progress} setProgress={setProgress} /> : null}
+    {active === "learn" && skillFocus === "hoeren" ? <ListeningPractice day={day} progress={progress} setProgress={setProgress} /> : null}
     {active === "speak" ? <Section title="Sprechen"><B2SpeakingSupportGuide lesson={lesson} /><EmbeddedSpeechPracticePanel /><LiveSpeakInlinePractice level="B2" topic={alignment.lessonTopic || alignment.title} source="b2-workbook" /><label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700 }}><input type="checkbox" checked={Boolean(progress.speakDone)} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />Ich habe die Sprechaufgabe abgeschlossen.</label></Section> : null}
     {active === "write" ? <Section title="Schreiben"><WritingCheatSheetTabs level="B2" day={day}><WritingTaskPrompt lesson={writingLesson} /><GuidedWritingWorkspace config={writingConfig} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={({ complete, cloudEdited }) => !cloudEdited && setProgress((old) => old.writeDone === Boolean(complete) ? old : ({ ...old, writeDone: Boolean(complete) }))} /></WritingCheatSheetTabs></Section> : null}
     {active === "review" ? <><Review day={day} alignment={alignment} lesson={lesson} skillLabel={skillLabel} ready={ready} progress={progress} /><CoreTeaching day={day} review /></> : null}
