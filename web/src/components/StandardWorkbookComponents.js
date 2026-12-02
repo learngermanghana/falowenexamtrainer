@@ -402,7 +402,9 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
     : normalizedLevel === "B2"
       ? getB2DayTabs(day)
       : B2_C1_WORKBOOK_TABS;
-  const rotatingTabs = gamePath ? [...baseTabs, { key: "game", label: "Game", description: "Optional practice" }] : baseTabs;
+  const unifiedTabs = baseTabs.map(tab => tab.key === "finish" ? { ...tab, label: "Review" } : tab);
+  const reviewIndex = unifiedTabs.findIndex(tab => ["finish","review"].includes(tab.key));
+  const rotatingTabs = gamePath && reviewIndex >= 0 ? [...unifiedTabs.slice(0,reviewIndex), { key: "game", label: "Game", description: "Optional practice" }, ...unifiedTabs.slice(reviewIndex)] : unifiedTabs;
   const rotatingKeys = useMemo(() => new Set(rotatingTabs.map((tab) => tab.key)), [rotatingTabs]);
   const requestedView = useMemo(
     () => normalizeAdvancedSectionView(new URLSearchParams(location.search || "").get("view") || ""),
