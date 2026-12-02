@@ -55,3 +55,12 @@ test("C1 topic deep link returns to the selected level library",async()=>{
  expect(await screen.findByRole("heading",{name:"Scham am Fluss"})).toBeVisible();click(/All chapter games/);
  expect(screen.getByRole("button",{name:"C1"})).toHaveAttribute("aria-pressed","true");
 });
+
+test("C2 appears in Games with all 28 canonical daily quick practices",async()=>{
+ useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"C2"}});mount();
+ expect(screen.getByRole("button",{name:"C2"})).toHaveAttribute("aria-pressed","true");
+ const cards=getChapterCards("C2");expect(cards.map(c=>c.day)).toEqual(Array.from({length:28},(_,i)=>i+1));expect(cards.every(c=>c.practice)).toBe(true);
+ expect(cards[0].topic).toBe("Kreislaufwirtschaft und Wegwerfgesellschaft");
+ fireEvent.change(screen.getByLabelText("Lesson day"),{target:{value:"1"}});click("Play Reparaturpolitik");
+ expect(await screen.findByRole("heading",{name:"Reparaturpolitik"})).toBeVisible();
+});
