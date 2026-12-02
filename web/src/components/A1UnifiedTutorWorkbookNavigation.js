@@ -10,6 +10,7 @@ import { getA1GrammarRoute } from "../data/a1GrammarRoutes";
 import A1WorkbookGrammarNotes, { getA1GrammarNotesComponent } from "./A1WorkbookGrammarNotes";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import A1CourseBookOffer from "./A1CourseBookOffer";
+import A1TutorMarkedOverviewGuidance from "./A1TutorMarkedOverviewGuidance";
 import {
   buildA1WorkbookContentGroups,
   findA1WorkbookTeilSections,
@@ -544,9 +545,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
           }}
         >
           <strong style={{ color: "#0f172a" }}>Assignment overview</strong>
-          <p style={{ color: "#475569", lineHeight: 1.6, margin: 0 }}>
-            Complete each Teil separately, then open Submit to send all final answers for tutor marking.
-          </p>
+          <A1TutorMarkedOverviewGuidance hasGrammar={Boolean(hasInlineGrammar || grammarRoute)} submitLabel="Submit" />
           <div style={{ display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
             {sectionTabs.map((tab) => (
               <button
