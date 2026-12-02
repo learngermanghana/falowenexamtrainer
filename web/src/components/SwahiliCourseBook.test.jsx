@@ -69,8 +69,8 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     expect(setDoc).not.toHaveBeenCalled();
     expect(saveSwahiliWorkbook).not.toHaveBeenCalled();
     screen.getAllByRole("checkbox").forEach(box => fireEvent.click(box));
-    fireEvent.click(screen.getByRole("button", { name: /Submit to tutor/ }));
-    expect(await screen.findByText(/Submitted for tutor review/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Submit workbook/ }));
+    expect(await screen.findByText(/Submitted for marking/)).toBeTruthy();
     expect(saveSwahiliWorkbook).toHaveBeenCalledWith(expect.objectContaining({uid:"day11-learner"}), expect.objectContaining({
       status: "submitted", lessonId: "swahili-day-11", writing: { dialogue: "Nataka mkate." },
       readingAnswers: Object.fromEntries(lesson.reading.questions.map(q => [q.id, q.choices[0]])),

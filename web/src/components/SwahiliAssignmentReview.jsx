@@ -99,17 +99,17 @@ export default function SwahiliAssignmentReview({ assignment }) {
     draft, canSubmit, complete, submission, submitted, feedback, legacyReadingSubmission, submitWork } = assignment;
   return <>
     <h2>Review &amp; Submit · Wasilisha</h2>
-    {legacyReadingSubmission && <p role="status">You previously submitted Day 4 with the older three-question reading task. Your earlier result remains in <Link to="/campus/results">Campus Results</Link>. Complete the new five Lesen and five Hören questions for a new tutor-marked submission.</p>}
+    {legacyReadingSubmission && <p role="status">You previously submitted Day 4 with the older three-question reading task. Your earlier result remains in <Link to="/campus/results">Campus Results</Link>. Complete the new five Lesen and five Hören questions before submitting the new version for marking.</p>}
     <SwahiliReviewDraft writing={{ Kuandika: writing }} questions={readingQuestions}
       reading={reading} listening={listeningAnswers} listeningQuestions={listeningQuestions}
       draft={canSubmit ? draft : null} />
     {canSubmit ? <>
       {!complete && <p>Complete your writing and all questions in the assigned sections before submitting.</p>}
       <SwahiliFinalSubmit requireListening={listeningQuestions.length > 0} disabled={!complete || !db || submission === "sending" || submitted} onSubmit={submitWork}>
-        {submission === "sending" ? "Submitting…" : "Wasilisha kazi · Submit to tutor"}
+        {submission === "sending" ? "Submitting…" : "Wasilisha kazi · Submit workbook"}
       </SwahiliFinalSubmit>
       {feedback && <p><strong>Tutor feedback</strong> {feedback}</p>}
-      {submitted && <p role="status">Submitted for tutor review. <Link to="/campus/results">View results</Link></p>}
+      {submitted && <p role="status">Submitted for marking. <Link to="/campus/results">View results</Link></p>}
       {submission === "error" && <p role="alert">Submission failed. Your answers are still here. Please try again.</p>}
     </> : <p>Open this lesson in your signed-in Kiswahili Campus to submit.</p>}
   </>;

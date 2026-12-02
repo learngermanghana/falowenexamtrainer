@@ -193,7 +193,7 @@ export default function SwahiliDaySixWorkbook({ basePath = "/swahili", preview =
           <textarea id="swahili-six-order" rows={3} value={writing.order} onChange={e => changeWriting("order", e.target.value)} placeholder="Mimi ninapenda kula...\nMimi ninapenda kunywa..." />
         </label>
       </div>
-      <p className="swahili-book__note">The prompts are workbook adaptations of the supplied PDFs. Answers stay in this page until Submit; no automatic grading.</p>
+      <p className="swahili-book__note">The prompts are workbook adaptations of the supplied PDFs. Your workbook is marked after you submit it.</p>
     </section>;
     if (activeTab === "lesen") return <section className="swahili-book__card swahili-book__activity" aria-label="Teil 3">
       <div className="mgahawani-workbook__section-header"><span>03 · READ AND UNDERSTAND</span><h2>Teil 3 · Kusoma (Reading)</h2><p>Soma hadithi ya Amina na ujibu maswali matano. Read Amina's story and answer the five questions.</p></div>
@@ -229,14 +229,14 @@ export default function SwahiliDaySixWorkbook({ basePath = "/swahili", preview =
         <><SwahiliFinalSubmit requireListening disabled={!!missing.length || submitting || !db || submissionResult?.type === "success"} onSubmit={submitWork}>
           {submitting ? "Inahifadhi..." : previouslySubmitted ? "Wasilisha tena" : "Wasilisha kazi"}
         </SwahiliFinalSubmit>
-        {submissionResult?.type === "success" && <p className="swahili-book__feedback" role="status">Kazi ya Somo la 6 imehifadhiwa kwenye akaunti yako. Imetumwa kwa mwalimu kwa ukaguzi.</p>}
+        {submissionResult?.type === "success" && <p className="swahili-book__feedback" role="status">Kazi ya Somo la 6 imehifadhiwa kwenye akaunti yako. Inasubiri kusahihishwa.</p>}
         {submissionResult?.type === "error" && <p className="swahili-book__error" role="alert">{submissionResult.message}</p>}
         {teacherReview && <div className="swahili-book__tile" role="status">
           <strong>Maoni ya mwalimu · Teacher feedback</strong>
           <p>{teacherReview.status === "needs_revision" ? "Needs revision" : "Reviewed"}</p>
           {teacherReview.feedback && <p>{teacherReview.feedback}</p>}
         </div>}
-        <p className="swahili-book__note">Your teacher can review this lesson after submission. There is no automatic grade.</p></>}
+        <p className="swahili-book__note">Check Campus Results for your score and feedback. A tutor reviews work that needs a decision.</p></>}
     </section>;
   }
 

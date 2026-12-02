@@ -48,6 +48,7 @@ function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
         tx.set(ref,{...work.data,studentId:identity.uid,userId:identity.uid,
           studentName:String(profile.name || profile.fullName || "").slice(0,150),
           studentEmail:String(identity.email || "").slice(0,254),
+          autoMarkingContract:"swahili-workbook-v1", markingStatus:"pending",
           submittedAt:admin.firestore.FieldValue.serverTimestamp()});
         return true;
       });
