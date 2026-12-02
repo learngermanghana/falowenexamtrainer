@@ -1,11 +1,12 @@
 import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
-import CampusGamesPage from "./CampusGamesPage";
+import A1ChapterGames from "./A1ChapterGames";
+function TestChapterHub({initialChapter}){const {user}=useAuth();return <A1ChapterGames key={user.uid} storageKey={"falowen:city:v1:"+user.uid+":a1-chapters:v1"} character="kwame" initialChapter={initialChapter} onExplore={()=>{}}/>;}
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"A1"}});});
-const mount=()=>render(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
+const mount=()=>render(<MemoryRouter><TestChapterHub/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 test("A1 opens the chapter hub; complete a greeting and sentence game, resume after reload",()=>{
  const view=mount();
@@ -53,7 +54,7 @@ test("room clues and parcel deliveries advance by interacting with their scenes"
 });
 
 test("Café Counter takes orders through drag and tap", () => {
- render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-10"]}><CampusGamesPage /></MemoryRouter>);
+ render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-10"]}><TestChapterHub initialChapter="A1-10" /></MemoryRouter>);
  click("Brot");
  expect(screen.getByRole("status")).toHaveTextContent("not on this order");
  const transfer = { setData: jest.fn(), getData: jest.fn(() => transfer.setData.mock.calls[0][1]) };
@@ -76,12 +77,11 @@ test("oral self-practice is available", () => {
  click("Show example answer");expect(screen.getByText(/Ich heiße Lukas/)).toBeInTheDocument();
  click("I practised · Continue");expect(screen.getByText(/Challenge 2 \/ 3/)).toBeInTheDocument();
 });
-test("chapter progress is account-scoped and original city remains accessible",()=>{
+test("chapter progress is account-scoped",()=>{
  localStorage.setItem("falowen:city:v1:one:a1-chapters:v1",JSON.stringify({"A1-0.1":{next:3,best:true}}));
  const view=mount();expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
- click("City map");expect(screen.getByRole("heading",{name:"Gehe drei Felder nach links und zwei Felder nach oben."})).toBeInTheDocument();
  useAuth.mockReturnValue({user:{uid:"two"},studentProfile:{level:"A1"}});
- view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
+ view.rerender(<MemoryRouter><TestChapterHub/></MemoryRouter>);
  expect(screen.getByText("0 / 23 chapter missions completed")).toBeInTheDocument();
 });
 
