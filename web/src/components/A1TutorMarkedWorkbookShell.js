@@ -157,13 +157,33 @@ const A1TutorMarkedWorkbookShell = ({
     }
   }
 
+  const firstWorkbookOverview = (
+    <div
+      data-a1-day1-combined-guidance="true"
+      style={{
+        ...styles.card,
+        margin: 0,
+        border: "1px solid #bfdbfe",
+        background: "#eff6ff",
+        display: "grid",
+        gap: 6,
+        lineHeight: 1.65,
+      }}
+    >
+      <strong>How to complete this assignment</strong>
+      <p style={{ margin: 0 }}>
+        Use <strong>Music</strong> to practise pronunciation and vocabulary with the lesson song, when available. Read the notes in <strong>Grammar</strong>, then open <strong>Workbook</strong> and select <strong>Reading + Questions</strong>. Read the text and answer the questions on the same page. Use <strong>Game</strong> for extra practice. Music and Game are optional and do not affect your assignment marks. Your answers are saved as drafts until you open <strong>Review &amp; Submit</strong> and press Submit Assignment.
+      </p>
+    </div>
+  );
+
   const overview = (
     <div style={{ display: "grid", gap: 12 }}>
       <p style={{ ...styles.card, margin: 0 }}>
-        {assignmentIntro || `Complete every required Teil, then review and submit ${assignment.assignmentKey} once.`}
+        {assignmentIntro || `Complete every required Teil, then review and submit ${assignment.assignmentKey} once.`}{groupAssignmentSections ? " Use Music and Game for optional practice; they do not affect your assignment marks. Review Grammar before starting the Workbook and follow the assignment’s submission instructions." : ""}
       </p>
       {assignment.assignmentKey === "A1-13" ? <A1Day21WeatherResources /> : null}
-      <A1TutorMarkedOverviewGuidance firstWorkbook={isFirstA1Workbook} groupedAssignment={groupAssignmentSections} />
+      {isFirstA1Workbook ? firstWorkbookOverview : !groupAssignmentSections && <A1TutorMarkedOverviewGuidance />}
       {overviewNodes}
       {assignment.assignmentKey !== "A1-0.2_1.1" ? <PublishedHoerenPractice assignmentKey={assignment.assignmentKey} /> : null}
     </div>
