@@ -149,7 +149,7 @@
       "id": "vocabulary",
       "label": "Vocab",
       "route": "/campus/vocab",
-      "purpose": "Practise level-based vocabulary in Campus through browsing, flashcards and quizzes; use Campus → Other → Vocab",
+      "purpose": "Practise level-based vocabulary in Campus through browsing, flashcards and quizzes; use Campus → Vocab",
       "requiresLogin": true,
       "aliases": [
         "vocabulary",
@@ -175,7 +175,7 @@
       "id": "attendance",
       "label": "Attendance",
       "route": "/campus/attendance",
-      "purpose": "Open Campus → Other → Attendance to view attendance and generate a record or transcript",
+      "purpose": "Open Campus → Attendance to view attendance and generate a record or transcript",
       "requiresLogin": true,
       "aliases": [
         "attendance record",

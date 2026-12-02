@@ -6,14 +6,11 @@ const nav = read("web/src/components/CampusNavigation.jsx");
 const home = read("web/src/components/GeneralHome.js");
 
 test("desktop and mobile share the primary Campus menu", () => {
-  const primary = nav.slice(nav.indexOf("const primaryItems"), nav.indexOf("const otherItems"));
-  expect(Array.from(primary.matchAll(/label: "([^"]+)"/g), match => match[1]))
-    .toEqual(["Course Book", "Music", "Games", "Results"]);
-  expect(nav).toContain("<span>Other</span>");
+  const items = nav.slice(nav.indexOf("const navigationItems"), nav.indexOf("export default"));
+  expect(Array.from(items.matchAll(/label: "([^"]+)"/g), match => match[1]))
+    .toEqual(["Course Book", "Music", "Games", "Results", "Attendance", "Vocab", "Books", "Account", "Falowen Home"]);
   expect(nav).toContain("allowedSections[section]");
-  const other = nav.slice(nav.indexOf("const otherItems"), nav.indexOf("export default"));
-  expect(Array.from(other.matchAll(/label: "([^"]+)"/g), match => match[1]))
-    .toEqual(["Attendance", "Vocab", "Books", "Account", "Falowen Home"]);
+  expect(nav).not.toContain("<details");
 });
 
 test("Class Members opens from the home learning spaces when the existing route is allowed", () => {

@@ -24,10 +24,10 @@ describe("Campus vocabulary replaces Exam File without removing exam access", ()
     const llms = read("../public/llms.txt");
     expect(nav.navigation.find(item => item.id === "vocabulary").route).toBe("/campus/vocab");
     expect(nav.navigation.find(item => item.id === "exam-file").route).toBe("/exams/file");
-    expect(help).toContain("Other → Vocab");
+    expect(help).toContain("Campus → Vocab");
     expect(help).not.toContain("Existing `/campus/vocab` bookmarks redirect there");
     expect(guide).toContain('href="/campus/vocab"');
-    expect(llms).toContain("Vocabulary practice (Campus → Other → Vocab)");
+    expect(llms).toContain("Vocabulary practice (Campus → Vocab)");
   });
 
   it("keeps Exam File and Date in the Exams Room and redirects old Campus links there", () => {

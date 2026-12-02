@@ -61,8 +61,8 @@ describe("compact student navigation", () => {
   it("keeps Study Buddy and Submit above the mobile navigation", () => {
     expect(studyBuddyCss).toContain("Compact mobile navigation collision guard");
     expect(studyBuddyCss).toContain('content: "Study Buddy"');
-    expect(studyBuddyCss).toContain("bottom: calc(76px + env(safe-area-inset-bottom))");
+    expect(studyBuddyCss).toContain("bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom))");
     expect(appCss).toContain(".course-book-floating-submit");
-    expect(appCss).toContain("bottom: calc(76px + env(safe-area-inset-bottom)) !important");
+    expect(appCss).toContain("bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important");
   });
 });

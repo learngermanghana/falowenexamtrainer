@@ -93,7 +93,7 @@ export const resolveStudyBuddyNavigationReply = (rawMessage, conversationHistory
     return { destination: "music", reply: makeReply("music", "Open Music in your Falowen campus to listen and practise:") };
   }
   if (requiresNavigation(resolvedMessage, /\b(?:vocab|vocabulary|word practice|wortschatz)\b/)) {
-    return { destination: "vocab", reply: makeReply("vocab", "Practise words in Campus under Other → Vocab:") };
+    return { destination: "vocab", reply: makeReply("vocab", "Practise words in Campus → Vocab:") };
   }
   if (requiresNavigation(resolvedMessage, /\b(?:study calendar|study plan|learning calendar|lernkalender)\b/)) {
     return { destination: "calendar", reply: makeReply("calendar", "Open Study Calendar to plan your preparation:") };

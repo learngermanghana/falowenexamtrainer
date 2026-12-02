@@ -40,71 +40,11 @@
   display: none;
 }
 
-.campus-primary-nav .campus-other {
-  position: relative;
-}
-
-.campus-primary-nav .campus-other > summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  list-style: none;
-  box-sizing: border-box;
-}
-
-.campus-primary-nav .campus-other > summary::-webkit-details-marker {
-  display: none;
-}
-
-.campus-primary-nav .campus-other > summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid;
-  border-bottom: 1px solid;
-  transform: rotate(45deg);
-}
-
-.campus-primary-nav .campus-other:is([open], .is-active) > summary {
-  color: #1d4ed8;
-  background: #eff6ff;
-}
-
-.campus-other__panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 20;
-  min-width: 170px;
-  display: grid;
-  gap: 4px;
-  padding: 6px;
-  border: 1px solid #dbe3ee;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 12px 25px rgba(15, 23, 42, .15);
-}
-
-.campus-other__panel button {
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 8px;
-  color: #334155;
-  background: #f8fafc;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  text-align: left;
-  cursor: pointer;
-}
-
-.campus-other__panel button:is(:hover, :focus-visible, .is-active) {
-  color: #1d4ed8;
-  background: #eff6ff;
-}
-
 @media (max-width: 640px) {
+  .app-shell:has(.campus-mobile-bottom-nav--two-rows) {
+    --campus-extra-nav-height: 52px;
+  }
+
   .campus-primary-nav {
     display: none;
   }
@@ -144,9 +84,7 @@
     cursor: pointer;
   }
 
-  .campus-mobile-bottom-nav__item.is-active,
-  .campus-mobile-more.is-active > summary,
-  .campus-mobile-more[open] > summary {
+  .campus-mobile-bottom-nav__item.is-active {
     background: #eff6ff;
     color: #1d4ed8;
   }
@@ -156,51 +94,4 @@
     line-height: 1;
   }
 
-  .campus-mobile-more {
-    position: relative;
-    min-width: 0;
-  }
-
-  .campus-mobile-more > summary {
-    list-style: none;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .campus-mobile-more > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .campus-mobile-more__panel {
-    position: absolute;
-    right: 4px;
-    bottom: calc(100% + 8px);
-    width: min(230px, calc(100vw - 20px));
-    display: grid;
-    gap: 6px;
-    padding: 8px;
-    border: 1px solid #dbe3ee;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
-  }
-
-  .campus-mobile-more__panel button {
-    min-height: 44px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: #f8fafc;
-    color: #334155;
-    padding: 8px 10px;
-    text-align: left;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .campus-mobile-more__panel button.is-active {
-    border-color: #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
 }

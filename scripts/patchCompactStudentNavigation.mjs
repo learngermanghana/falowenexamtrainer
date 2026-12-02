@@ -571,7 +571,7 @@ ${appCssMarker}
 
 @media (max-width: 640px) {
   .app-shell.has-campus-bottom-nav {
-    padding: 10px 10px calc(112px + env(safe-area-inset-bottom)) !important;
+    padding: 10px 10px calc(112px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important;
   }
 
   .app-header.app-header--compact {
@@ -648,7 +648,7 @@ ${appCssMarker}
 
   .course-book-floating-submit {
     right: 12px !important;
-    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important;
     min-height: 44px !important;
     padding: 0 14px !important;
   }
@@ -665,7 +665,7 @@ ${studyBuddyCssMarker}
   .study-buddy-reopen {
     left: 12px;
     right: auto;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
     min-height: 44px;
     padding: 8px 12px;
   }
@@ -676,7 +676,7 @@ ${studyBuddyCssMarker}
   }
 
   .study-buddy-bar {
-    bottom: calc(74px + env(safe-area-inset-bottom));
+    bottom: calc(74px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
   }
 }
 `;
