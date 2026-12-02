@@ -22,5 +22,5 @@ test("all seven authored missions are mapped and quick practice remains separate
   expect(cards.find(c=>c.id===id)).toEqual(expect.objectContaining({practice:false,title:mission.title}));
   for(const round of mission.rounds)expect(round[1][round[2]]).toBeDefined();
  }
- expect(cards.find(c=>c.id==="A2:9").practice).toBe(true);
+ expect(cards.find(c=>c.id==="A2:19").practice).toBe(true);
 });
