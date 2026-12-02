@@ -35,7 +35,7 @@ The eight browser smoke cases should continue to run against an authenticated de
 
 ## A1 Overview guidance
 
-The shared A1 Overview uses `A1TutorMarkedOverviewGuidance` on native tutor workbooks, the canonical bridge and legacy unified navigation. It explains Music, Grammar (where available), Workbook, Game and the current Submit action. Music and Game are optional and ungraded; required sections, draft capture, timed instructions and submission rules remain unchanged. Day 1 retains its combined Reading + Questions instruction.
+The existing A1 Overview card and paragraph layout are unchanged. Its English guidance now describes Music, Grammar (where available), Workbook, Game and the existing Submit action. Music and Game are optional and ungraded; required sections, draft capture, timed instructions and submission rules remain unchanged. Day 1 retains its combined Reading + Questions instruction.
 
 ## A1 Day 2 (2026-11-02) unified release contract
 
