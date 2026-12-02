@@ -89,3 +89,23 @@ test("B2 evidence mission earns only a local participation star",()=>{
  render(<DecisionWorld id="B2:13" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Stichprobe, Auswahlverfahren/);click("Weiter");click(/App-Nutzung steht/);click("Weiter");expect(readGameStars("one","B2:13")).toBe(0);click(/kontrollierte Untersuchung/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B2:13")).toBe(1);expect(readGameStars("two","B2:13")).toBe(0);
 });
+
+test("B2 core chapters 11–15 use the existing source days and three decision rounds",()=>{
+ const cards=getChapterCards("B2").slice(10,15);expect(cards.map(c=>c.day)).toEqual([17,18,19,20,22]);expect(cards.every(c=>!c.practice)).toBe(true);
+ for(const c of cards){const w=getDecisionWorld(c.id);expect(w.rounds).toHaveLength(3);for(const round of w.rounds){expect(round.choices).toHaveLength(3);for(const choice of round.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+ expect(getDecisionWorld("B2:18").reflection).toContain("Gegenangebot");
+});
+test("automation mission supports reconsideration and awards participation only after completion",()=>{
+ render(<DecisionWorld id="B2:22" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Pilotprojekt mit menschlicher Prüfung/);click("Andere Entscheidung ausprobieren");click(/stufenweiser Einsatz/);click("Weiter");click(/stoppen den betroffenen Ablauf/);click("Weiter");expect(readGameStars("one","B2:22")).toBe(0);click(/Befristete Einführung/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B2:22")).toBe(1);expect(readGameStars("two","B2:22")).toBe(0);
+});
+
+test("all 20 B2 core chapters are interactive with three rounds",()=>{
+ const cards=getChapterCards("B2");expect(cards.map(c=>c.chapter)).toEqual(Array.from({length:20},(_,i)=>i+1));expect(cards.every(c=>!c.practice)).toBe(true);
+ expect(cards.slice(15).map(c=>c.day)).toEqual([23,24,25,26,27]);
+ for(const c of cards){const w=getDecisionWorld(c.id);expect(w.rounds).toHaveLength(3);for(const round of w.rounds){expect(round.choices).toHaveLength(3);for(const choice of round.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+});
+test("tourism mission supports reconsideration and rewards completion locally",()=>{
+ render(<DecisionWorld id="B2:25" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/verteilen Veranstaltungen/);click("Andere Entscheidung ausprobieren");click(/öffentlichen Verkehr/);click("Weiter");click(/zeitlich begrenzte Maßnahmen/);click("Weiter");expect(readGameStars("one","B2:25")).toBe(0);click(/Besucherzahlen, lokale Belastungen/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B2:25")).toBe(1);expect(readGameStars("two","B2:25")).toBe(0);
+});
