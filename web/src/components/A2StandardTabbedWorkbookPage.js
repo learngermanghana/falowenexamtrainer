@@ -216,15 +216,12 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
       {({ isTabLocked, attemptState }) => {
         const displayedActiveTab = isTabLocked(visibleActiveTab) ? "grammar" : visibleActiveTab;
         return <div style={{ ...styles.container, display: "grid", gap: 16 }}>
-          <div style={card}>
+          <div style={card} data-a2-b1-redundant-header>
             <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
             <h1 style={{ ...styles.title, marginBottom: 0 }}>A2 · Day {day} Workbook · {title}</h1>
             <p style={{ ...styles.subtitle, margin: 0 }}>{writingRequired
               ? "Open Overview to see today’s activities."
               : (showHoeren ? "Today: Sprechen in class, then Lesen and Hören. Schreiben is not required." : "Today: Sprechen in class, then Lesen. Schreiben is not required.")} Choose a tab to switch sections.</p>
-            {attemptState !== "active" && !["overview", "game", "submit"].includes(displayedActiveTab) && (
-              <StudyPartner level="A2" key={assignmentKey} lesson={{ kind: "assignment", day, chapter: assignmentKey.startsWith("A2-") ? assignmentKey.slice(3) : chapter, title, assignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: "Listening preparation", music: "Music" })[displayedActiveTab] || ""} />
-            )}
             {inlineTeacherLecture ? (
               <details
                 data-a2-day16-teacher-lecture={Number(day) === 16 ? "true" : undefined}
@@ -272,6 +269,9 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
             ariaLabel={`A2 Day ${day} workbook sections`}
             renderLegacyGrammarPanel={false}
           />
+            {attemptState !== "active" && !["overview", "game", "submit"].includes(displayedActiveTab) && (
+              <StudyPartner level="A2" key={assignmentKey} lesson={{ kind: "assignment", day, chapter: assignmentKey.startsWith("A2-") ? assignmentKey.slice(3) : chapter, title, assignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: "Listening preparation", music: "Music" })[displayedActiveTab] || ""} />
+            )}
           {showWorkbookGuidance && displayedActiveTab === "sprechen" ? <A2B1WorkbookGuidance /> : null}
 
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}
