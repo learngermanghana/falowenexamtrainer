@@ -152,7 +152,7 @@ describe("A1 full Course Book consolidation", () => {
   });
 
   test("all A1 workbook pages keep the global PDF download injector", () => {
-    expect(appSource).toContain('import BookPdfDownloadInjector from "./components/BookPdfDownloadInjector"');
+    expect(appSource).toMatch(/import BookPdfDownloadInjector(?:,\s*\{[^}]+\})? from "\.\/components\/BookPdfDownloadInjector"/);
     expect(appSource).toContain("<BookPdfDownloadInjector />");
   });
 
