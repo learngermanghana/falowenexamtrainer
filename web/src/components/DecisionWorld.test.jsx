@@ -80,3 +80,12 @@ test("B2 library uses exactly 20 core chapters with immutable source days",()=>{
  expect(cards[1].title).toBe("Lebensmittelrettung");
  expect(getDecisionWorld("B2:18").title).toBe("Karriere-Verhandlung");
 });
+
+test("B2 core chapters 5–10 use canonical source identities and three rounds",()=>{
+ const cards=getChapterCards("B2").slice(4,10);expect(cards.map(c=>c.day)).toEqual([8,11,12,13,15,16]);expect(cards.every(c=>!c.practice)).toBe(true);
+ for(const c of cards){const w=getDecisionWorld(c.id);expect(w.rounds).toHaveLength(3);for(const round of w.rounds){expect(round.choices).toHaveLength(3);for(const choice of round.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+});
+test("B2 evidence mission earns only a local participation star",()=>{
+ render(<DecisionWorld id="B2:13" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Stichprobe, Auswahlverfahren/);click("Weiter");click(/App-Nutzung steht/);click("Weiter");expect(readGameStars("one","B2:13")).toBe(0);click(/kontrollierte Untersuchung/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B2:13")).toBe(1);expect(readGameStars("two","B2:13")).toBe(0);
+});

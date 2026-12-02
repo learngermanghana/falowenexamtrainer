@@ -1,5 +1,6 @@
 import React from "react";
 const themes=[
+ [/b2:8(?!\d)|bildungsrat/i,"classroom"],[/b2:11(?!\d)|ki im klassenzimmer/i,"classroom"],[/b2:12(?!\d)|bildungsbudget/i,"classroom"],[/b2:13(?!\d)|faktenlabor/i,"studio"],[/b2:15(?!\d)|wohnraumrat/i,"housing"],[/b2:16(?!\d)|regionalplaner/i,"mobility"],
  [/b2:[1-4](?!\d)/i,"repair"],[/b2:5(?!\d)/i,"mobility"],[/b2:6(?!\d)/i,"workshop"],[/b2:7(?!\d)/i,"housing"],[/b2:18(?!\d)/i,"office"],
  [/b1:24(?!\d)|zweite chance/i,"repair"],[/b1:25(?!\d)|online-shop-detektiv/i,"onlineShop"],[/b1:26(?!\d)|anschluss verpasst/i,"rail"],[/b1:28(?!\d)|mobilitätswoche/i,"mobility"],
  [/b1:15(?!\d)|homeoffice-zentrale/i,"remote"],[/b1:16(?!\d)|prüfungstag/i,"classroom"],[/b1:17(?!\d)|formular-lotse/i,"forms"],[/b1:18(?!\d)|wunschberuf/i,"workshop"],[/b1:19(?!\d)|vorstellungsgespräch b1/i,"office"],[/b1:20(?!\d)|ausbildungsnavigator/i,"workshop"],[/b1:21(?!\d)|wg-rat/i,"housing"],[/b1:22(?!\d)|gemeinsame entscheidungen/i,"friends"],
