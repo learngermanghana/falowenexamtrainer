@@ -137,6 +137,8 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Falowen Games
 
+C1 Days 8–14 add seven evidence-based DecisionWorld scenarios aligned to the canonical topics: urban development, consumer advertising, integration, volunteering, culture, multilingualism and innovation. Each contains a fictional evidence dossier, three decision rounds, simulated consequences and grammar-aligned oral counterargument prompts. Advertising click rates are calculated from fictional counts (6% and 10%); no purchase or causal claim is implied. Existing scene library and local participation rewards are reused; no assessment or backend changes.
+
 C1 Days 1–7 introduce evidence dossiers within the existing DecisionWorld engine. Six new scenarios and an expanded Day 3 media simulation follow C1 canonical topics and grammar. Evidence is fictional, visible throughout the scenario and distinguished from conclusions. Three scripted decision rounds and oral counterargument prompts remain ungraded; no recording, AI analysis or additional backend service is introduced.
 
 B1 Days 24, 25, 26 and 28 complete the regular chapter game mapping with consumption/repair, fictional online purchasing and complaint communication, travel disruption planning and sustainable everyday mobility. Day 27 retains its existing river simulation; Day 23 is the speaking mock and is not a game. All 27 regular B1 teaching days use DecisionWorld, with reversible tentative choices and local participation rewards. Prices, timetables and consequence points are fictional; there is no purchase, booking, legal determination or CO₂ calculation. Three original SVG scenes supplement the railway scene. No backend or assessment changes.
