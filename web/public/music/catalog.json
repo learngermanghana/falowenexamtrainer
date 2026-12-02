@@ -664,6 +664,23 @@
       "slides": true,
       "objectKey": "music/a2/day-13/Am Montag fange ich an.mp3",
       "approved": true
+    },
+    {
+      "id": "r2-a1-day-09-b64_TWVpbiBCZXN0ZXIgRnJldW5kLm1wMw",
+      "title": "Mein Bester Freund",
+      "level": "A1",
+      "day": 9,
+      "assignmentKey": "A1-5",
+      "topic": "Nominativ und Akkusativ",
+      "type": "Learning story",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-a1-day-09-b64_TWVpbiBCZXN0ZXIgRnJldW5kLm1wMw",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/a1/day-09/Mein Bester Freund.mp3",
+      "approved": true
     }
   ]
 }

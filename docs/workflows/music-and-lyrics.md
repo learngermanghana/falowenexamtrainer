@@ -353,3 +353,15 @@ recording fingerprint and every displayed line, including repeated choruses.
 ## Animation mouth-cue sidecars
 
 The existing authenticated music timing service can read the `.lipsync.json` alongside an exact public music recording for Music Studio users with permission for that recording's language. It does not generate, write, or publish mouth cues. A missing sidecar returns 404; the Admin browser independently verifies the recording SHA-256 and cue boundaries before use. Mouth timing remains a draft until manually reviewed. The service reads at most 3 MB per request and does not expose private Hören keys.
+
+## A1 Day 9 · Mein Bester Freund
+
+The public recording matches the supplied MP3 by SHA-256. The 28 reference
+lines have estimated playback cues from German word timestamps. The English
+translation still follows those same lines. The reference's empty Outro
+heading remains in place. The MP3 contains additional outro vocals after the
+last reference cue, so the player clears its highlight for that section.
+
+The public Music lyrics tab uses green for nominative complements, blue for
+verbs and orange for accusative objects. The active line animates at the
+recording's cue, with motion disabled when the listener prefers reduced motion.

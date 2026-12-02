@@ -6459,84 +6459,6 @@
     },
     {
       "source": "course-draft",
-      "objectKey": "music/a1/day-09/Der kleine Hund.mp3",
-      "level": "A1",
-      "day": 9,
-      "assignmentKey": "A1-5",
-      "draftTitle": "Ich sehe den Hund",
-      "lines": [
-        {
-          "de": "Im Garten steht ein Hund.",
-          "en": "A dog is standing in the garden."
-        },
-        {
-          "de": "Der Hund ist klein und braun.",
-          "en": "The dog is small and brown."
-        },
-        {
-          "de": "Ich sehe den Hund dort.",
-          "en": "I see the dog over there."
-        },
-        {
-          "de": "Er läuft schnell zu mir.",
-          "en": "He runs quickly towards me."
-        },
-        {
-          "de": "Wer ist da? Der Hund ist da.",
-          "en": "Who's there? The dog is there."
-        },
-        {
-          "de": "Wen sehe ich? Den kleinen Hund.",
-          "en": "Who do I see? The little dog."
-        },
-        {
-          "de": "Er möchte mit mir spielen.",
-          "en": "He wants to play with me."
-        },
-        {
-          "de": "Eine Frau kommt aus dem Haus.",
-          "en": "A woman comes out of the house."
-        },
-        {
-          "de": "Sie hat einen roten Ball.",
-          "en": "She has a red ball."
-        },
-        {
-          "de": "Ich nehme den Ball in die Hand.",
-          "en": "I take the ball in my hand."
-        },
-        {
-          "de": "Ich werfe den Ball ins Gras.",
-          "en": "I throw the ball into the grass."
-        },
-        {
-          "de": "Wer ist da? Der Hund ist da.",
-          "en": "Who's there? The dog is there."
-        },
-        {
-          "de": "Wen sehe ich? Den kleinen Hund.",
-          "en": "Who do I see? The little dog."
-        },
-        {
-          "de": "Er möchte mit mir spielen.",
-          "en": "He wants to play with me."
-        },
-        {
-          "de": "Der Hund läuft glücklich nach Hause.",
-          "en": "The dog runs home happily."
-        },
-        {
-          "de": "Ich winke ihm noch nach.",
-          "en": "I give him another wave."
-        },
-        {
-          "de": "Bei Falowen übe ich neue Sätze.",
-          "en": "At Falowen, I practise new sentences."
-        }
-      ]
-    },
-    {
-      "source": "course-draft",
       "objectKey": "music/a1/day-10/Das gehört mir.mp3",
       "level": "A1",
       "day": 10,
@@ -10474,6 +10396,128 @@
         {
           "de": "Am Montag fange ich an …",
           "en": "I start on Monday …"
+        }
+      ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/a1/day-09/Mein Bester Freund.mp3",
+      "level": "A1",
+      "day": 9,
+      "assignmentKey": "A1-5",
+      "draftTitle": "Mein Bester Freund",
+      "lines": [
+        {
+          "de": "Paul ist mein bester Freund,",
+          "en": "Paul is my best friend,"
+        },
+        {
+          "de": "Er wird ein guter Koch.",
+          "en": "He will become a good cook."
+        },
+        {
+          "de": "Er bleibt mein bester Freund,",
+          "en": "He remains my best friend,"
+        },
+        {
+          "de": "Auch nach vielen Jahren.",
+          "en": "Even after many years."
+        },
+        {
+          "de": "Das ist mein Freund,",
+          "en": "This is my friend,"
+        },
+        {
+          "de": "Ich treffe meinen Freund.",
+          "en": "I meet my friend."
+        },
+        {
+          "de": "Das ist mein Hund,",
+          "en": "This is my dog,"
+        },
+        {
+          "de": "Ich liebe meinen Hund.",
+          "en": "I love my dog."
+        },
+        {
+          "de": "Ich habe einen Hund,",
+          "en": "I have a dog,"
+        },
+        {
+          "de": "Ich brauche einen Tisch.",
+          "en": "I need a table."
+        },
+        {
+          "de": "Ich kaufe einen Stuhl,",
+          "en": "I buy a chair,"
+        },
+        {
+          "de": "Ich suche meinen Schlüssel.",
+          "en": "I look for my key."
+        },
+        {
+          "de": "Ich finde meinen Schlüssel,",
+          "en": "I find my key,"
+        },
+        {
+          "de": "Ich sehe einen Bus.",
+          "en": "I see a bus."
+        },
+        {
+          "de": "Ich besuche meinen Bruder,",
+          "en": "I visit my brother,"
+        },
+        {
+          "de": "Ich mag diesen Tag.",
+          "en": "I like this day."
+        },
+        {
+          "de": "Das ist mein Freund,",
+          "en": "This is my friend,"
+        },
+        {
+          "de": "Ich treffe meinen Freund. (Oh, meinen Freund …)",
+          "en": "I meet my friend. (Oh, my friend …)"
+        },
+        {
+          "de": "Das ist mein Hund,",
+          "en": "This is my dog,"
+        },
+        {
+          "de": "Ich liebe meinen Hund.",
+          "en": "I love my dog."
+        },
+        {
+          "de": "Das ist ein Bus,",
+          "en": "This is a bus,"
+        },
+        {
+          "de": "Ich nehme einen Bus.",
+          "en": "I take a bus."
+        },
+        {
+          "de": "Das ist mein Bruder,",
+          "en": "This is my brother,"
+        },
+        {
+          "de": "Ich besuche meinen Bruder. (Hmm …)",
+          "en": "I visit my brother. (Hmm …)"
+        },
+        {
+          "de": "Ich bin ein guter Freund,",
+          "en": "I am a good friend,"
+        },
+        {
+          "de": "Ich werde ein guter Mann.",
+          "en": "I will become a good man."
+        },
+        {
+          "de": "Ich bleibe dein Freund,",
+          "en": "I remain your friend,"
+        },
+        {
+          "de": "Ich brauche dich! (Oh, ich brauche dich!)",
+          "en": "I need you! (Oh, I need you!)"
         }
       ]
     }

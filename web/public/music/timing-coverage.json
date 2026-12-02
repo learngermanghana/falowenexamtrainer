@@ -34,10 +34,6 @@
       "trackId": "r2-a1-day-08-b64_VmllbGUgTMOkbmRlciwgdmllbGUgU3ByYWNoZW4ubXAz"
     },
     {
-      "objectKey": "music/a1/day-09/Der kleine Hund.mp3",
-      "trackId": "r2-a1-day-09-b64_RGVyIGtsZWluZSBIdW5kLm1wMw"
-    },
-    {
       "objectKey": "music/a1/day-10/Das gehört mir.mp3",
       "trackId": "r2-a1-day-10-b64_RGFzIGdlaMO2cnQgbWlyLm1wMw"
     },
@@ -276,10 +272,15 @@
     {
       "objectKey": "music/b1/day-20/Traumberuf.mp3",
       "trackId": "r2-b1-day-20-b64_VHJhdW1iZXJ1Zi5tcDM"
+    },
+    {
+      "objectKey": "music/a1/day-09/Mein Bester Freund.mp3",
+      "trackId": "r2-a1-day-09-b64_TWVpbiBCZXN0ZXIgRnJldW5kLm1wMw"
     }
   ],
   "classTrackIds": [
     "gemeinsam-schaffen-wir-das",
     "schritt-fuer-schritt"
-  ]
+  ],
+  "pendingRecordings": []
 }

@@ -8,6 +8,7 @@ on:
       - 'api/approved-music.js'
       - 'scripts/publishApprovedMusic.mjs'
       - 'tests/music-learning-room.test.mjs'
+      - 'tests/a1-day9-mein-bester-freund.test.cjs'
       - 'tests/music-follow-ui.test.mjs'
       - 'tests/swahili-b1-day26-music.test.cjs'
       - 'tests/music-timed-lyrics.test.mjs'
@@ -32,6 +33,7 @@ on:
       - 'api/approved-music.js'
       - 'scripts/publishApprovedMusic.mjs'
       - 'tests/music-learning-room.test.mjs'
+      - 'tests/a1-day9-mein-bester-freund.test.cjs'
       - 'tests/music-follow-ui.test.mjs'
       - 'tests/swahili-b1-day26-music.test.cjs'
       - 'tests/music-timed-lyrics.test.mjs'
@@ -71,6 +73,6 @@ jobs:
       - name: Install isolated DOM test dependencies
         run: npm ci --prefix tests/music-ui --ignore-scripts
       - name: Verify published songs, quiz evidence and R2 privacy
-        run: node --test tests/music-full-library-english.test.mjs tests/music-english-translations.test.mjs tests/music-acoustic-estimates.test.mjs tests/a1-day02-day03-recording-lyrics.test.mjs tests/music-learning-room.test.mjs tests/music-timed-lyrics.test.mjs tests/music-follow-ui.test.mjs tests/a2-day10-traveller-music.test.mjs tests/a2-day01-ein-nettes-gespraech.test.mjs tests/a2-day02-maria-lyrics.test.mjs tests/a2-day14-mein-traumberuf-music.test.mjs tests/swahili-b1-day26-music.test.cjs
+        run: node --test tests/a1-day9-mein-bester-freund.test.cjs tests/music-full-library-english.test.mjs tests/music-english-translations.test.mjs tests/music-acoustic-estimates.test.mjs tests/a1-day02-day03-recording-lyrics.test.mjs tests/music-learning-room.test.mjs tests/music-timed-lyrics.test.mjs tests/music-follow-ui.test.mjs tests/a2-day10-traveller-music.test.mjs tests/a2-day01-ein-nettes-gespraech.test.mjs tests/a2-day02-maria-lyrics.test.mjs tests/a2-day14-mein-traumberuf-music.test.mjs tests/swahili-b1-day26-music.test.cjs
       - name: Check AI documentation index and links
         run: node scripts/checkAiDocumentation.mjs

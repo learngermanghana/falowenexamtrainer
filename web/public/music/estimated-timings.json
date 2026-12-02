@@ -9508,107 +9508,6 @@
       "transcriptionStatus": "automatic"
     },
     {
-      "objectKey": "music/a1/day-09/Der kleine Hund.mp3",
-      "recordingSha256": "d2f20ca50366d26a881f50b96fce5ffed09790ac11e59323947792abec3f622e",
-      "duration": 123.2,
-      "trackId": "r2-a1-day-09-b64_RGVyIGtsZWluZSBIdW5kLm1wMw",
-      "timingStatus": "estimated",
-      "timingMethod": "Whisper small German word timestamps; teacher listening review required",
-      "cues": [
-        {
-          "start": 12.86,
-          "end": 15.96,
-          "text": "Im Garten steht ein Hund."
-        },
-        {
-          "start": 16.62,
-          "end": 19.5,
-          "text": "Der Hund ist klein und braun."
-        },
-        {
-          "start": 20.1,
-          "end": 22.78,
-          "text": "Ich sehe den Hund dort."
-        },
-        {
-          "start": 22.96,
-          "end": 25.36,
-          "text": "Er läuft schnell zu mir."
-        },
-        {
-          "start": 26.62,
-          "end": 32.4,
-          "text": "Wer ist da? Der Hund ist da."
-        },
-        {
-          "start": 33.96,
-          "end": 37.12,
-          "text": "Wen sehe ich? Den kleinen Hund."
-        },
-        {
-          "start": 37.3,
-          "end": 40.46,
-          "text": "Er möchte mit mir spielen."
-        },
-        {
-          "start": 51.64,
-          "end": 54.9,
-          "text": "Eine Frau kommt aus dem Haus."
-        },
-        {
-          "start": 55,
-          "end": 57.92,
-          "text": "Sie hat einen roten Ball."
-        },
-        {
-          "start": 58.18,
-          "end": 61.26,
-          "text": "Ich nehme den Ball in die Hand."
-        },
-        {
-          "start": 61.84,
-          "end": 64.5,
-          "text": "Ich werfe den Ball ins Gras."
-        },
-        {
-          "start": 64.5,
-          "end": 70.94,
-          "text": "Wer ist da? Der Hund ist da."
-        },
-        {
-          "start": 71.62,
-          "end": 75.8,
-          "text": "Wen sehe ich? Den kleinen Hund."
-        },
-        {
-          "start": 76.38,
-          "end": 79.22,
-          "text": "Er möchte mit mir spielen."
-        },
-        {
-          "start": 90.68,
-          "end": 95.02,
-          "text": "Der Hund läuft glücklich nach Hause."
-        },
-        {
-          "start": 95.02,
-          "end": 102.22,
-          "text": "Ich winke ihm noch nach."
-        },
-        {
-          "start": 102.22,
-          "end": 108.42,
-          "text": "Bei Falowen übe ich neue Sätze."
-        }
-      ],
-      "matchCoverage": 0.969,
-      "weakestLineCoverage": 0.8,
-      "lyrics": "[Verse 1]\nIm Garten steht ein Hund.\nDer Hund ist klein und braun.\nIch sehe den Hund dort.\nEr läuft schnell zu mir.\n\n[Chorus]\nWer ist da? Der Hund ist da.\nWen sehe ich? Den kleinen Hund.\nEr möchte mit mir spielen.\n\n[Verse 2]\nEine Frau kommt aus dem Haus.\nSie hat einen roten Ball.\nIch nehme den Ball in die Hand.\nIch werfe den Ball ins Gras.\n\n[Chorus]\nWer ist da? Der Hund ist da.\nWen sehe ich? Den kleinen Hund.\nEr möchte mit mir spielen.\n\n[Outro]\nDer Hund läuft glücklich nach Hause.\nIch winke ihm noch nach.\nBei Falowen übe ich neue Sätze.",
-      "referenceOnly": true,
-      "assignmentKey": "A1-5",
-      "draftTitle": "Ich sehe den Hund"
-    },
-    {
       "objectKey": "music/a1/day-10/Das gehört mir.mp3",
       "recordingSha256": "91c236dc372b81e93b4a99c860ed9065d78dad84d5997ee7cc7fc5f11f422788",
       "duration": 136.76,
@@ -31364,7 +31263,7 @@
         },
         {
           "text": "Liegt er auf dem Tisch?",
-          "start": 31.0,
+          "start": 31,
           "end": 32.4
         },
         {

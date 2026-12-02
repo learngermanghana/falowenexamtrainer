@@ -1,3 +1,4 @@
+import { friendSongKey, friendGrammar, friendGrammarParts } from "./friend-grammar.js";
 import { resolveRecordingLesson } from "./lesson-content.js?v=20261030-a1-day02-day03";
 import { coverForTrack } from "./cover-art.js?v=20261120-recording-covers";
 import { songStoryForTrack } from "./song-story.js?v=20261102-bilingual";
@@ -645,12 +646,26 @@ function renderLyrics(lesson) {
       : renderedCues.length ? "Follow the highlighted line, or tap a line to replay it."
       : "The recording has lyrics but no line timestamps yet. Line highlighting is unavailable until matching recording timestamps are published.");
   root.append(note);
+  const showGrammar = selected?.objectKey === friendSongKey;
+  if (showGrammar) {
+    const legend = el("ul", "friend-grammar-legend");
+    for (const [role, {label}] of Object.entries(friendGrammar)) {
+      legend.append(el("li", "friend-grammar-" + role, label));
+    }
+    root.append(legend);
+  }
   let index = 0;
   for (const raw of String(lesson.lyrics || "").replace(/\\n/g, "\n").split(/\r?\n/)) {
     const text = raw.trim();
     if (!text) continue;
     if (/^\[.*\]$/.test(text)) { root.append(el("h4", "lyric-heading", text.slice(1,-1))); continue; }
     const line = el("button", "lyric-line", text);
+    if (showGrammar) {
+      line.classList.add("friend-grammar-line");
+      line.replaceChildren(...friendGrammarParts(text).map(part => part.role
+        ? el("span", "friend-grammar-" + part.role, part.text)
+        : document.createTextNode(part.text)));
+    }
     line.type = "button";
     line.lang = selected?.musicLanguage === "swahili" ? "sw" : "de";
     line.dataset.line = String(index);
