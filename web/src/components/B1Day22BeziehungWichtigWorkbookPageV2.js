@@ -97,7 +97,7 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
-      <div style={card}>
+      <div style={card} data-a2-b1-redundant-header>
         <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
         <span style={{ ...styles.badge, width: "fit-content" }}>B1 · Day 22 · Kapitel 7.22</span>
         <h1 style={{ ...styles.title, marginBottom: 0 }}>B1 Workbook · Was ist dir in einer Beziehung wichtig?</h1>
