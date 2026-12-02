@@ -1,0 +1,13 @@
+.game-feedback-surface{position:relative;min-width:0;width:100%;box-sizing:border-box}
+.game-feedback-controls{display:flex;justify-content:flex-end;margin:0 0 10px}
+.game-feedback-controls .game-sound-toggle{border:1px solid #d7d5df;background:#fff;color:#4e416c;padding:7px 12px;border-radius:999px;min-height:44px;font-size:14px;cursor:pointer}
+.game-feedback-toast{position:sticky;top:8px;z-index:2;max-width:100%;width:fit-content;margin:0 auto 10px;padding:10px 16px;border:1px solid #aed4b8;border-radius:12px;background:#e6f5e9;color:#19532b;font-weight:700;box-shadow:0 4px 12px #0001;animation:game-toast-in .18s ease-out;pointer-events:none}
+.game-feedback-toast.retry{background:#fff4df;border-color:#ead0a1;color:#75450c}
+.game-feedback-toast.complete{background:#f1e9ff;border-color:#d5c3f0;color:#523379}
+@keyframes game-toast-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.game-feedback-toast{animation:none}}
+.city-games.lesson-inline-game{width:100%;max-width:none;margin:0;min-width:0;padding:clamp(10px,2vw,20px);background:#faf9f6;border-color:#e2dfd8}
+.lesson-inline-game .a1-game-hub,.lesson-inline-game .a1-active-mission,.lesson-inline-game .city-dialogue{min-width:0}
+.lesson-inline-game .city-shop-header h2{font-size:clamp(20px,3vw,27px)}
+.lesson-inline-game .topic-game{width:100%;max-width:none;box-sizing:border-box}
+.lesson-inline-game button{overflow-wrap:anywhere}
