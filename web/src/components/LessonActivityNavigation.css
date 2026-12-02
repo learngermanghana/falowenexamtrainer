@@ -96,7 +96,7 @@
 /* Compact A2/B1 workbook experience only; A1 and advanced tabs keep their styles. */
 .a2-b1-course-back { color: #1d4ed8; font-size: .875rem; font-weight: 650; text-decoration: none; width: fit-content; }
 .layout-main:has(> .a2-b1-workbook-experience) [data-a2-b1-redundant-header] { display: none !important; }
-.lesson-activity-navigation--compact { position: sticky; top: 0; z-index: 30; padding: 4px; border-color: #e2e8f0; background: #fff; box-shadow: none; }
+.lesson-activity-navigation--compact { position: static; padding: 4px; border-color: #e2e8f0; background: #fff; box-shadow: none; }
 .lesson-activity-navigation--compact .lesson-activity-row > button { min-height: 40px; padding-block: 5px; font-weight: 650; border-color: transparent; }
 .lesson-activity-navigation--compact .lesson-activity-row > button[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; }
 .a2-b1-overview { display: grid; min-width: 0; gap: 16px; }

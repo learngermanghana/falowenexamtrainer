@@ -479,3 +479,12 @@
   .speaking-mind-map__details,
   .speaking-mind-map__help-panel { break-inside: auto !important; }
 }
+
+/* Calm presentation map for German A2/B1 classroom practice. */
+.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"] { background: #faf9f6; border-color: #e0ddd6; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__canvas { background: #fffefa; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__centre { background: #eee5f6; color: #302b38; border: 1px solid #d9cce8; box-shadow: none; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__branch { box-shadow: none; background: #eee8f7 !important; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__branch:nth-child(4n+2) { background: #eaf0db !important; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__branch:nth-child(4n+3) { background: #faebdf !important; }
+:is(.speaking-mind-map[data-level="A2"], .speaking-mind-map[data-level="B1"]) .speaking-mind-map__branch:nth-child(4n+4) { background: #e7eef9 !important; }
