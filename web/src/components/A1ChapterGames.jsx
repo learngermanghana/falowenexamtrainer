@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from "react";
 import CityAvatar from "./CityAvatar";
+import { PilotMissionLauncher } from "./PilotMission";
 import A1SpeakingStudio from "./A1SpeakingStudio";
 import A1VisualGame from "./A1VisualGame";
 import {VISUAL_GAMES,restoreVisualProgress,visualProgress,advanceVisual,replayVisual} from "../data/a1VisualGames";
@@ -35,6 +36,7 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
   {mission?<div className="a1-active-mission">
    <button type="button" className="city-secondary" onClick={closeChapter}>← All A1 chapters</button>
    <div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>
+   <PilotMissionLauncher key={mission.id} id={mission.id}/>
    {visualActive&&visualGame?<A1VisualGame key={mission.id} id={mission.id} progress={visualState} character={character} onAnswer={value=>setVisual(old=>advanceVisual(old,mission.id,value))} onReplay={()=>setVisual(old=>replayVisual(old,mission.id))} onBack={()=>setVisualActive(false)}/>:<>
     {visualGame&&<div className="a1-visual-feature"><div><strong>{visualGame.icon} {visualGame.name}</strong><p>{visualState.best?"Visual badge earned · play again":visualState.next?"Resume visual game · "+visualState.next+"/3 rounds":"3 interactive visual rounds"}</p></div><button type="button" onClick={()=>setVisualActive(true)}>Play visual game</button></div>}
    {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p><p>Speaking activities are self-practice, not assessed recordings.</p>{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={closeChapter}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:<>
