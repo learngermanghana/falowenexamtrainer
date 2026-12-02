@@ -1,5 +1,6 @@
 import React,{useState,useEffect} from "react";
 import "./CurriculumGames.css";
+import {saveGameStars,starsForErrors} from "../data/gameRewards";
 
 const menu=[
  {id:"soup",name:"Tomatensuppe",price:650,icon:"🍲"},
@@ -19,6 +20,7 @@ export function readRestaurantBest(k){if(!k)return false;try{return localStorage
 export default function RestaurantServiceGame({storageKey}){
  const [table,setTable]=useState(0),[variant,setVariant]=useState(0),[stage,setStage]=useState("order"),[tray,setTray]=useState({}),[bill,setBill]=useState(""),[feedback,setFeedback]=useState(""),[errors,setErrors]=useState(0),[earned,setEarned]=useState(0),[saveError,setSaveError]=useState(false);
  const done=table===orders.length;
+ useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:8",starsForErrors(errors,4));},[done,storageKey,errors]);
  const order=orders[(table+variant)%orders.length];
  const total=menu.reduce((s,m)=>s+m.price*(order.items[m.id]||0),0);
  const match=menu.every(m=>(tray[m.id]||0)===(order.items[m.id]||0));
