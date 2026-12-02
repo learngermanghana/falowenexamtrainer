@@ -348,7 +348,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   <>
                 {resolvedActiveTab === "sprechen" && (
                   <section style={card}>
-                    <h2 style={sectionTitle}>Teil 1 · Sprechen (Group Practice)</h2>
+                    <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
                     <WorkbookTaskCard
                       eyebrow="Question of the Day · Speaking"
                       title={speaking.question || "Speaking task will be added here."}

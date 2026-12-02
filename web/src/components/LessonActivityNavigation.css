@@ -120,3 +120,7 @@
   .a2-b1-activity-link { gap: 6px; }
 }
 @media print { .lesson-activity-navigation--compact { position: static; } }
+
+.lesson-activity-navigation--compact .lesson-activity-row:not(.lesson-activity-primary) { flex-wrap: wrap; overflow: visible; }
+.lesson-activity-navigation--compact .lesson-activity-row:not(.lesson-activity-primary) > button { flex: 1 1 125px; min-height: 58px; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 8px; }
+.lesson-activity-navigation--compact .lesson-activity-row:not(.lesson-activity-primary) > button small { font-size: .75rem; font-weight: 500; }

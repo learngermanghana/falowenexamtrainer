@@ -5,7 +5,7 @@ import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import "./LessonActivityNavigation.css";
 
-function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false }) {
+function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
   const rowRef = useRef(null);
   useEffect(() => {
     const row = rowRef.current;
@@ -36,7 +36,7 @@ function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = fal
             title={locked ? "Locked until timed work starts" : undefined}
             onClick={() => onSelect(key)}
           >
-            {tabLabel}
+            {detailed ? <><span>{tabLabel}</span>{description && <small>{description}</small>}</> : tabLabel}
           </button>
         );
       })}
@@ -75,7 +75,7 @@ export function LessonActivityNavigation({
         }}
       />
       {workbookOpen && (
-        <ActivityRow label={compact ? "Assignment sections" : "Workbook sections"} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
+        <ActivityRow label={compact ? "Assignment sections" : "Workbook sections"} detailed={compact} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
       )}
     </nav>
   );

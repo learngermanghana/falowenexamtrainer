@@ -58,7 +58,7 @@ function PreparationEditor({ user, level, day }) {
   }
   return <section aria-label="Classroom presentation preparation" style={{ border: "1px solid #ccd8e7", borderRadius: 12, padding: 16, display: "grid", gap: 10, minWidth: 0 }}>
     {open && <p style={{ margin: 0 }}>Prepare your points before class. Your teacher can display your saved text in the matching presentation slide. This is classroom practice, not a graded submission.</p>}
-    {!open && <button type="button" onClick={() => { setOpen(true); load(); }}>Prepare your class presentation</button>}
+    {!open && <><h3 style={{ margin: 0 }}>Prepare for your class presentation</h3><p style={{ margin: 0 }}>Your teacher will use your saved points during class.</p><button type="button" style={{ width: "100%", minHeight: 54, padding: "14px 20px", background: "#1d4ed8", color: "#fff", border: 0, borderRadius: 10, fontSize: "1rem", fontWeight: 700, cursor: "pointer" }} onClick={() => { setOpen(true); load(); }}>Prepare my presentation →</button></>}
     {open && !data && <>{busy ? <p role="status">Loading your presentation…</p> : <button type="button" onClick={() => load()}>Retry loading</button>}</>}
     {open && data && <>
       {data.options.length > 1 && <label>Presentation topic
