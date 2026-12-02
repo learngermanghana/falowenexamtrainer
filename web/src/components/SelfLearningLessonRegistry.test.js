@@ -4,6 +4,7 @@ import { getSelfLearningLessonComponent, shouldSkipSelfLearningRadio } from "./S
 import { normalizeLesson } from "../data/lessonModel";
 
 jest.mock("react-router-dom", () => ({
+  Link: ({ to, children }) => <a href={to}>{children}</a>,
   useNavigate: () => jest.fn(),
   useLocation: () => ({
     pathname: "/campus/course/lesson/B2/1",
