@@ -256,7 +256,7 @@ export default function A1SharedAssignmentWorkbookBridge({ assignmentKey }) {
   useEffect(() => {
     mountState.sections.forEach(({ key, element }) => setElementVisible(element, activeTab === key));
     if (mountState.overviewGuidanceHost?.isConnected) {
-      mountState.overviewGuidanceHost.style.display = activeTab === "overview" ? "" : "none";
+      mountState.overviewGuidanceHost.style.display = hasGrammar && activeTab === "overview" ? "" : "none";
     }
     if (mountState.grammarHost?.isConnected) {
       mountState.grammarHost.style.display = activeTab === "grammar" ? "" : "none";
@@ -302,8 +302,8 @@ export default function A1SharedAssignmentWorkbookBridge({ assignmentKey }) {
         </>,
         navHost,
       )}
-      {overviewGuidanceHost ? createPortal(
-        <A1TutorMarkedOverviewGuidance hasGrammar={hasGrammar} />,
+      {overviewGuidanceHost && hasGrammar ? createPortal(
+        <A1TutorMarkedOverviewGuidance />,
         overviewGuidanceHost,
       ) : null}
       {grammarHost && hasGrammar ? createPortal(
