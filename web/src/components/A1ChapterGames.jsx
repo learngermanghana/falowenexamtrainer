@@ -11,10 +11,10 @@ import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress,adva
 const groupLabel=m=>"Day "+m.day+" · Kapitel "+m.chapter;
 const relatedLabels={city:"City navigation",shop:"Supermarket adventure",restaurant:"Restaurant adventure",station:"Train station adventure"};
 
-export default function A1ChapterGames({storageKey,character,onExplore,initialChapter}){
+export default function A1ChapterGames({storageKey,character,onExplore,initialChapter,embedded=false,initialVisual=false}){
  const [progress,setProgress]=useState(()=>{try{return restoreChapterProgress(localStorage.getItem(storageKey));}catch{return {};}});
  const [active,setActive]=useState(initialChapter || null);
- const [visualActive,setVisualActive]=useState(false);
+ const [visualActive,setVisualActive]=useState(initialVisual);
  const [visual,setVisual]=useState(()=>{try{return restoreVisualProgress(localStorage.getItem(storageKey+":visual:v1"));}catch{return {};}});
  useEffect(()=>{try{localStorage.setItem(storageKey+":visual:v1",JSON.stringify(visual));}catch{setSaveError(true);}},[visual,storageKey]);
  function openChapter(id,playVisual=false){setActive(id);setVisualActive(playVisual);}
@@ -33,17 +33,17 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
  function next(value){setProgress(prev=>advanceChapter(prev,mission.id,value));}
  function replay(){setProgress(prev=>replayChapter(prev,mission.id));}
  return <section className="a1-game-hub" aria-label="A1 chapter games">
-  <header className="city-shop-header"><div><span className="city-eyebrow">DEUTSCH A1 · KAPITELSPIELE</span><h2>Deine A1-Spielreise</h2><p>Explore every teaching chapter with visual scenes, dress characters, build sentences and practise German.</p></div><CityAvatar character={character} size={64}/></header>
+  {!embedded&&<><header className="city-shop-header"><div><span className="city-eyebrow">DEUTSCH A1 · KAPITELSPIELE</span><h2>Deine A1-Spielreise</h2><p>Explore every teaching chapter with visual scenes, dress characters, build sentences and practise German.</p></div><CityAvatar character={character} size={64}/></header>
   <div className="a1-game-stats"><strong>{completed} / {A1_GAME_MISSIONS.length} chapter missions completed</strong><span>{completed*100} Chapter XP</span><span>{visualCompleted} / {Object.keys(VISUAL_GAMES).length} visual badges</span></div>
-  <progress value={completed} max={A1_GAME_MISSIONS.length} aria-label="A1 chapter game progress"/>
+  <progress value={completed} max={A1_GAME_MISSIONS.length} aria-label="A1 chapter game progress"/></>}
   {saveError&&<p role="status">Local storage is unavailable. Progress may not survive reload.</p>}
   {mission?<div className="a1-active-mission">
-   <button type="button" className="city-secondary" onClick={closeChapter}>← All A1 chapters</button>
+   {!embedded&&<button type="button" className="city-secondary" onClick={closeChapter}>← All A1 chapters</button>}
    {isKasusPark?<KasusParkGame mission={mission} round={p.next} onNext={next}/>:hasScene&&!visualActive?<A1SceneGame key={mission.id+":"+p.next} mission={mission} round={p.next} character={character} onNext={next}/>:<div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>}
-   <PilotMissionLauncher key={mission.id} id={mission.id}/>
+   {!embedded&&<PilotMissionLauncher key={mission.id} id={mission.id}/>}
    {visualActive&&visualGame?<A1VisualGame key={mission.id} id={mission.id} progress={visualState} character={character} onAnswer={value=>setVisual(old=>advanceVisual(old,mission.id,value))} onReplay={()=>setVisual(old=>replayVisual(old,mission.id))} onBack={()=>setVisualActive(false)}/>:<>
     {visualGame&&<div className="a1-visual-feature"><div><strong>{visualGame.icon} {visualGame.name}</strong><p>{visualState.best?"Visual badge earned · play again":visualState.next?"Resume visual game · "+visualState.next+"/3 rounds":"3 interactive visual rounds"}</p></div><button type="button" onClick={()=>setVisualActive(true)}>Play visual game</button></div>}
-   {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p>{!isKasusPark&&!hasScene&&<p>Speaking activities are self-practice, not assessed recordings.</p>}{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={closeChapter}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:!isKasusPark&&!hasScene&&<>
+   {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p>{!isKasusPark&&!hasScene&&<p>Speaking activities are self-practice, not assessed recordings.</p>}{!embedded&&mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}{!embedded&&<button type="button" onClick={closeChapter}>Choose another chapter</button>}<button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:!isKasusPark&&!hasScene&&<>
     <p className="city-caption">Challenge {p.next+1} / {mission.steps.length} · {p.best?"Previously completed":"In progress"}</p>
     {mission.steps[p.next].type==="oral"?<A1SpeakingStudio key={mission.id+":"+p.next} step={mission.steps[p.next]} onNext={next}/>:<ChapterChallenge key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>}
    </>}
