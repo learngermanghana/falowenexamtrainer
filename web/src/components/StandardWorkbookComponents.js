@@ -263,7 +263,7 @@ export const WorkbookTabNav = ({
             workbookNavigation
             navigationRef={navRef}
             primary={[{ key: "overview", label: "Overview" }, ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label }))]}
-            workbook={workbookTabs}
+            workbook={workbookTabs.map(tab => { const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4, lesen2: 4 }[tab.key]; const skill = { sprechen: "Sprechen", schreiben: "Schreiben", lesen: "Lesen", hoeren: sectionProfile?.part4 === "reading" ? "Lesen" : "Hören", lesen2: "Lesen" }[tab.key]; return number ? { ...tab, label: `Teil ${number} · ${skill}`, description: number === 1 ? "Class Practice" : requiredParts.has(number) ? "Assignment" : "Practice" } : tab; })}
             activeKey={activeTab}
             onSelect={selectTab}
             isLocked={isTabLocked}
@@ -281,7 +281,7 @@ export const WorkbookTabNav = ({
                 <div className="a2-b1-activity-list">
                   {workbookTabs.filter(({ key }) => key !== "submit").map(({ key, label, description }) => {
                     const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4 }[key];
-                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen (Group Practice)" : `${[label, description].filter(Boolean).join(" · ")} (${requiredParts.has(number) ? "Assignment" : "Practice"})`;
+                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen (Class Practice)" : `${[label, description].filter(Boolean).join(" · ")} (${requiredParts.has(number) ? "Assignment" : "Practice"})`;
                     const hint = { grammar: "Review the grammar notes.", sprechen: "Prepare your class presentation.", schreiben: "Complete your writing task.", lesen: "Read and answer the questions.", hoeren: sectionProfile?.part4 === "reading" ? "Read and complete the exercise." : "Listen and complete the exercise." }[key];
                     const status = key === "grammar" ? "Review" : key === "sprechen" ? "In class" : requiredParts.has(number) ? "Required" : "Practice";
                     return (
