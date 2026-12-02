@@ -1,11 +1,13 @@
 import React,{lazy,Suspense} from "react";
 import {CHAPTER_ADVENTURES,WORLDS,getDecisionWorld} from "../data/curriculumGameMetadata";
+import {A2_PLANNING} from "../data/a2PlanningMissions";
 import {A2_VISUAL} from "../data/a2VisualMissions";
 import {VISUAL_GAMES} from "../data/a1VisualGames";
 import {getCharacter} from "../data/falowenSupermarket";
 import "./CampusGamesPage.css";
 import "./CurriculumGames.css";
 
+const A2PlanningMission=lazy(()=>import("./A2PlanningMission"));
 const A2VisualMission=lazy(()=>import("./A2VisualMission"));
 const A1ChapterGames=lazy(()=>import("./A1ChapterGames"));
 const ChapterAdventure=lazy(()=>import("./ChapterAdventure"));
@@ -30,7 +32,8 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  let character="kwame";
  if(storageKey)try{character=getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{}
  let game;
- if(A2_VISUAL[identity])game=<A2VisualMission id={identity} storageKey={storageKey}/>;
+ if(A2_PLANNING[identity])game=<A2PlanningMission id={identity} storageKey={storageKey}/>;
+ else if(A2_VISUAL[identity])game=<A2VisualMission id={identity} storageKey={storageKey}/>;
  else if(identity==="A2:11")game=<RailwayJourney storageKey={storageKey}/>;
  else if(kind&&storageKey)game=<ChapterAdventure kind={kind} storageKey={storageKey} identity={identity}/>;
  else if(WORLDS[identity])game=<WorldMission key={storageKey+":"+identity} id={identity} storageKey={storageKey}/>;
