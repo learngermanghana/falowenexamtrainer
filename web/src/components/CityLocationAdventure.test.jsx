@@ -8,7 +8,7 @@ jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"}});});
 const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8"]}><CampusGamesPage/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
-test("restaurant engine preserves its local completion on replay and reload",()=>{
+test("restaurant engine preserves its local completion on replay and reload",async()=>{
  const restaurant=()=>render(<CityLocationAdventure kind="restaurant" storageKey="falowen:city:v1:one:restaurant:v1" character="kwame" onBest={()=>{}}/>);
  const view=restaurant();
  click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");click("Bestellen");
@@ -21,8 +21,8 @@ test("restaurant engine preserves its local completion on replay and reload",()=
  click("Play mission again");expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
  view.unmount();restaurant();expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
 });
-test("train timetable and ticket mission is embedded in its A1 chapter without modifying map state",()=>{
- mount();click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
+test("train timetable and ticket mission is embedded in its A1 chapter without modifying map state",async()=>{
+ mount();await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
  click(/ICE 704/);click("Fahrkarte auswählen");expect(screen.getByRole("alert")).toBeInTheDocument();
  click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");
  click("Gleis 4");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
@@ -32,7 +32,7 @@ test("train timetable and ticket mission is embedded in its A1 chapter without m
  expect(screen.queryByRole("button",{name:"Back to city map"})).not.toBeInTheDocument();
  expect(localStorage.getItem("falowen:city:v1:one")).toBeNull();
 });
-test("station progress is account scoped",()=>{
+test("station progress is account scoped",async()=>{
  localStorage.setItem("falowen:city:v1:one:station:v1",JSON.stringify({stage:"done",selection:"ic208",best:true}));
  const view=mount();click("Abenteuer starten");
  useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8"]}><CampusGamesPage/></MemoryRouter>);click("Abenteuer starten");
