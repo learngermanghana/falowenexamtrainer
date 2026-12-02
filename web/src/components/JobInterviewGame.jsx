@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useEffect,useState} from "react";
 import "./CurriculumGames.css";
 
 // Original fictional, ungraded A2 interview mission. Selecting a document
@@ -14,10 +14,11 @@ const rounds=[
  {title:"Im Gespräch",speech:"Warum arbeiten Sie gut im Team? Haben Sie ein Beispiel?",answer:"team",good:"Das klingt gut. Sie haben also gemeinsam Aufgaben geplant.",hint:"Die Interviewerin möchte ein konkretes Beispiel für Teamarbeit."},
  {title:"Ihre Weiterbildung",speech:"Was tun Sie, um Ihr Deutsch zu verbessern?",answer:"course",good:"Sehr gut. Sie lernen regelmäßig Deutsch.",hint:"Welches Dokument zeigt, dass Sie Deutsch lernen?"}
 ];
-export default function JobInterviewGame(){
+export default function JobInterviewGame({storageKey}){
  const [round,setRound]=useState(0),[selected,setSelected]=useState(null),[attempts,setAttempts]=useState(0);
  const done=round===rounds.length;
  const current=rounds[round],correct=selected===current?.answer;
+ useEffect(()=>{if(done&&storageKey)try{localStorage.setItem(storageKey+":A2:13:best","true");}catch{}},[done,storageKey]);
  const restart=()=>{setRound(0);setSelected(null);setAttempts(0);};
  return <section className="interview-game" aria-label="Job Challenge">
   <header><small>A2 · Tag 13 · Vorstellungsgespräch</small><h2>Job Challenge</h2><p>Zeige deine Unterlagen und überzeuge die Interviewerin.</p></header>
