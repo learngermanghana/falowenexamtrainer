@@ -1,38 +1,40 @@
 import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
+import CityLocationAdventure from "./CityLocationAdventure";
 import CampusGamesPage from "./CampusGamesPage";
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"}});});
-const mount=()=>render(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
+const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8"]}><CampusGamesPage/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
-test("restaurant menu, ordering and receipt earn a passport stamp, preserved on replay and reload",()=>{
- const view=mount();click("Restaurant adventure");
+test("restaurant engine preserves its local completion on replay and reload",()=>{
+ const restaurant=()=>render(<CityLocationAdventure kind="restaurant" storageKey="falowen:city:v1:one:restaurant:v1" character="kwame" onBest={()=>{}}/>);
+ const view=restaurant();
  click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");click("Bestellen");
  expect(screen.getByRole("alert")).toHaveTextContent("Bestelle ein Hauptgericht");
  click(/Pizza/);click(/Wasser/);click("Bestellen");
  click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");
  click("Ja, sehr gut. Die Rechnung, bitte.");click("Finish mission");
  expect(screen.getByRole("heading",{name:"Rechnung"})).toBeInTheDocument();
- expect(screen.getByText("Missionspass · 1 / 6 stamps")).toBeInTheDocument();
- click("Play mission again");expect(screen.getByText("Missionspass · 1 / 6 stamps")).toBeInTheDocument();
- view.unmount();mount();expect(screen.getByText("Missionspass · 1 / 6 stamps")).toBeInTheDocument();
+ expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
+ click("Play mission again");expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
+ view.unmount();restaurant();expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
 });
-test("train timetable and ticket mission earn a stamp without modifying city state",()=>{
- mount();click("Train station adventure");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
+test("train timetable and ticket mission is embedded in its A1 chapter without modifying map state",()=>{
+ mount();click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
  click(/ICE 704/);click("Fahrkarte auswählen");expect(screen.getByRole("alert")).toBeInTheDocument();
  click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");
  click("Gleis 4");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("Gleis 3");click("Finish mission");
  expect(screen.getByRole("heading",{name:"Fahrkarte"})).toBeInTheDocument();
- expect(screen.getByText("Missionspass · 1 / 6 stamps")).toBeInTheDocument();
- click("Back to city map");expect(screen.getByRole("heading",{name:"Gehe drei Felder nach links und zwei Felder nach oben."})).toBeInTheDocument();
+ expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:station:v1")).best).toBe(true);
+ expect(screen.queryByRole("button",{name:"Back to city map"})).not.toBeInTheDocument();
+ expect(localStorage.getItem("falowen:city:v1:one")).toBeNull();
 });
-test("passport credits previous city and shop progress and is account-isolated",()=>{
- localStorage.setItem("falowen:city:v1:one",JSON.stringify({position:[0,0],mission:1,question:0,best:2}));
- localStorage.setItem("falowen:city:v1:one:shop:v1",JSON.stringify({stage:"done",items:[1,2,1,0,0,0],best:true}));
- const view=mount();expect(screen.getByText("Missionspass · 3 / 6 stamps")).toBeInTheDocument();
- useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
- expect(screen.getByText("Missionspass · 0 / 6 stamps")).toBeInTheDocument();
+test("station progress is account scoped",()=>{
+ localStorage.setItem("falowen:city:v1:one:station:v1",JSON.stringify({stage:"done",selection:"ic208",best:true}));
+ const view=mount();click("Abenteuer starten");
+ useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8"]}><CampusGamesPage/></MemoryRouter>);click("Abenteuer starten");
+ expect(screen.getByRole("button",{name:"Eine Fahrkarte nach Berlin, bitte."})).toBeVisible();
 });
