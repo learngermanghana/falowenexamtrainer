@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import TopicGame from "./TopicGame";
+import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import "./LessonActivityNavigation.css";
 
@@ -79,7 +81,10 @@ export function LessonActivityNavigation({
   );
 }
 
-export function LessonGamePanel({ assignmentKey }) {
+export function LessonGamePanel({ assignmentKey, level, day }) {
+  const game = getTopicGame(level, day);
+  if (game) return <TopicGame game={game} />;
+
   const mission = assignmentKey ? missionById(assignmentKey) : null;
   return (
     <section className="lesson-activity-panel" aria-label="Game">

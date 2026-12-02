@@ -3,11 +3,12 @@ import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
 import { normalizeA2B1SectionView, normalizeAdvancedSectionView, replaceLessonView } from "../utils/lessonSectionDeepLinks";
 import { getC2DayTabs } from "../data/c2SkillCycle";
 import { getB2DayTabs } from "../data/b2SkillCycle";
+import { getTopicGamePath } from "../data/topicGames";
 import { A2B1GrammarNotesTab } from "./A2B1WorkbookGrammarNotes";
 import WorkbookSubmissionCaptureRuntime from "./WorkbookSubmissionCaptureRuntime";
 import WorkbookSectionPdfAction from "./WorkbookSectionPdfAction";
@@ -277,7 +278,7 @@ export const WorkbookTabNav = ({
               <p>Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
             </section>
           )}
-          {activeTab === "game" && <LessonGamePanel />}
+          {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} />}
         </>
       ) : <nav
         ref={navRef}
@@ -370,6 +371,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
   const navigate = useNavigate();
   const normalizedLevel = String(level || "").toUpperCase();
 
+  const gamePath = getTopicGamePath(normalizedLevel, day);
   const rotatingTabs = normalizedLevel === "C2"
     ? getC2DayTabs(day)
     : normalizedLevel === "B2"
@@ -413,6 +415,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
         renderLegacyGrammarPanel={false}
       />
     </div>
+    {gamePath && <Link className="topic-game-launcher" to={gamePath}>Game · Optional practice</Link>}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
     {normalizedLevel === "C1" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>
