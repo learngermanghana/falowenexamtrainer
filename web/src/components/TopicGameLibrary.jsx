@@ -2,6 +2,7 @@ import React from "react";
 import { getLessonsByLevel } from "../data/lessonCatalog";
 import { getTopicGame, TOPIC_GAME_LEVELS } from "../data/topicGames";
 import TopicGame from "./TopicGame";
+import GameSoundFrame from "./GameSoundFrame.jsx";
 
 export default function TopicGameLibrary({ level, day, onSelect }) {
   const lessons = getLessonsByLevel(level).filter((lesson) => getTopicGame(level, lesson.day));
@@ -24,7 +25,7 @@ export default function TopicGameLibrary({ level, day, onSelect }) {
           </select>
         </label>
       </div>
-      <TopicGame game={game} />
+      <GameSoundFrame><TopicGame game={game} /></GameSoundFrame>
     </section>
   );
 }
