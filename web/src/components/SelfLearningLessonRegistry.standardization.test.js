@@ -1,3 +1,7 @@
+import React from "react";
+import { render, screen, within } from "@testing-library/react";
+import C1SpeakGrammarGuide from "./C1SpeakGrammarGuide";
+import { getC1SpeakingPoints } from "../data/c1SpeakingPoints";
 import { getSelfLearningLessonComponent, SELF_LEARNING_LESSONS } from "./SelfLearningLessonRegistry";
 import { LESSON_RADIO_DICTIONARY } from "../data/lessonRadioDictionary";
 
@@ -35,23 +39,19 @@ test("does not replace B1 Day 0 orientation", () => {
   expect(getSelfLearningLessonComponent("B1", 0)).toBeNull();
 });
 
-test("C1 Day 3 keeps five rich C1 speaking branches", () => {
-  const lesson = SELF_LEARNING_LESSONS.C1.find((entry) => entry.day === 3);
-  expect(lesson.speakingBuilder.branches).toHaveLength(5);
-  lesson.speakingBuilder.branches.forEach((branch) => {
-    expect(branch.keywords.length).toBeGreaterThanOrEqual(5);
-    expect(branch.prompt).toBeTruthy();
-    expect(branch.example).toBeTruthy();
-    expect(branch.starter).toBeTruthy();
-  });
-  expect(lesson.speakingBuilder.branches.map((branch) => branch.title)).not.toEqual(expect.arrayContaining(["Einleitung", "Hauptteil 1", "Hauptteil 2", "Schluss"]));
-});
-
-test.each([4, 10, 19, 20, 28])("C1 Day %i keeps a substantial topic-specific speaking map", (day) => {
+test.each([3, 4, 10, 19, 20, 28])("C1 Day %i renders five topic-specific speaking points", (day) => {
   const lesson = SELF_LEARNING_LESSONS.C1.find((entry) => entry.day === day);
-  expect(lesson.speakingBuilder.branches.length).toBeGreaterThanOrEqual(4);
-  lesson.speakingBuilder.branches.forEach((branch) => {
-    expect(branch.title).toBeTruthy();
-    expect(branch.keywords).toHaveLength(5);
+  const expected = getC1SpeakingPoints(day);
+  render(<C1SpeakGrammarGuide lesson={lesson} />);
+
+  const guide = within(screen.getByRole("region", { name: "Sprechpunkte mit Satzanfängen und Beispielen" }));
+  const articles = guide.getAllByRole("article");
+  expect(articles).toHaveLength(5);
+  expect(new Set(expected.map(({ title }) => title)).size).toBe(5);
+  articles.forEach((article, index) => {
+    const point = expected[index];
+    expect(within(article).getByText(point.title)).toBeVisible();
+    expect(within(article).getByText(point.starter)).toBeVisible();
+    expect(within(article).getByText(point.example)).toBeVisible();
   });
 });
