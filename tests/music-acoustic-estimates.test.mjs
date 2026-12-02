@@ -39,7 +39,7 @@ test('API serves an explicit estimate without pretending the draft words were ap
 
 test('all course timing drafts validate without promoting automatic transcripts to approved lyrics',()=>{
  const approved=require('../web/public/music/approved-recording-lyrics.json');
- assert.equal(estimates.recordings.length,46);
+ assert.equal(estimates.recordings.length,45);
  assert.equal(estimates.recordings.filter(p=>p.transcriptionStatus==='automatic').length,24);
  const keys=new Set();
  for(const row of estimates.recordings){
@@ -55,7 +55,7 @@ test('all course timing drafts validate without promoting automatic transcripts 
  }
 });
 
-test('the complete current library has timing coverage: 69 course recordings plus two class songs',()=>{
+test('timing coverage tracks 68 aligned course recordings, the pending Day 9 replacement and two class songs',()=>{
  const manifest=require('../web/public/music/timing-coverage.json');
  const known=[...require('../web/public/music/timings.json').recordings,
   ...require('../web/public/music/approved-recording-lyrics.json').recordings,
@@ -65,7 +65,9 @@ test('the complete current library has timing coverage: 69 course recordings plu
   require('../web/public/music/b1-day-12-detour-timing.json')];
  const drafts=require('../web/public/music/studio-drafts.json').tracks;
  const classes=require('../web/public/music/class-timings.json').recordings;
- assert.equal(manifest.courseRecordings.length,69);
+ assert.equal(manifest.courseRecordings.length,68);
+ assert.ok(manifest.pendingRecordings.some(p=>p.objectKey==='music/a1/day-09/Mein Bester Freund.mp3'));
+ assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/a1/day-09/Der kleine Hund.mp3'));
  for(const track of manifest.courseRecordings){
   const pack=known.find(p=>p.objectKey===track.objectKey && validateCues(p.cues,p.lyrics).length)
     || drafts.find(p=>p.recordingObjectKey===track.objectKey && validateCues(p.cues,p.lyrics).length);
