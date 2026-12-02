@@ -27,7 +27,7 @@ test("all seven canonical days have interactive entries without replacing legacy
  const cards=getChapterCards("A1").filter(c=>c.day<=7);
  expect(cards.map(c=>c.day)).toEqual([1,2,3,4,5,6,7]);
  expect(cards.every(c=>!c.practice)).toBe(true);
- expect(Object.keys(A1_STARTER)).toHaveLength(8);
+ expect(Object.keys(A1_STARTER)).toHaveLength(12);
  for(const id of ["A1-2","A1-2.3","A1-3"])expect(A1_STARTER[id]).toBeUndefined();
 });
 
@@ -45,4 +45,11 @@ test("days 8 through 14 are interactive and existing special engines are unchang
  const cards=getChapterCards("A1").filter(c=>c.day>=8&&c.day<=14);
  expect(cards.map(c=>c.day)).toEqual([8,9,10,11,12,13,14]);expect(cards.every(c=>!c.practice)).toBe(true);
  for(const id of ["A1-5","A1-6","A1-8"])expect(A1_STARTER[id]).toBeUndefined();
+});
+
+test("all 22 teaching days have interactive activities and day 16 retains both chapters",()=>{
+ const cards=getChapterCards("A1");expect([...new Set(cards.map(c=>c.day))]).toEqual(Array.from({length:22},(_,i)=>i+1));expect(cards.every(c=>!c.practice)).toBe(true);expect(cards.filter(c=>c.day===16)).toHaveLength(2);
+});
+test("weather mission gives contextual feedback and saves completion",()=>{
+ render(<A1StarterWorld id="A1-13" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));click("Sonne");expect(screen.getByRole("status")).toHaveTextContent("Try again");click("Regen");click("Next round");click("Regenschirm");click("Next round");click("Schnee");click("Finish mission");expect(readGameStars("one","A1-13")).toBe(2);
 });
