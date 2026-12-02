@@ -29,6 +29,9 @@ async function verifiedCourseTestingOwner({session,student,admin}){
 async function verifiedOwnerPreview({session,student,admin,name,args}){
   return ownerPreviewRequest(name,args) && verifiedCourseTestingOwner({session,student,admin});
 }
+async function verifiedC1CourseAudioPreview({accessBlockReason,...identity}){
+  return accessBlockReason==="c1_not_assigned" && verifiedCourseTestingOwner(identity);
+}
 const previewInfo=()=>({enabled:true,program:"german",levels:[...TEST_LEVELS],readOnly:true,officialSubmission:false,
   guidance:"Developer Testing Access: explicitly request a German level with get_my_falowen_revision_lesson, get_my_falowen_lesson_content or get_my_falowen_practice_guide. This previews learner-facing course content only. Recorded enrolments, grades, exam access, payments and submissions remain unchanged."});
-module.exports={verifiedCourseTestingOwner,verifiedOwnerIdentity,verifiedOwnerPreview,ownerPreviewRequest,previewInfo};
+module.exports={verifiedC1CourseAudioPreview,verifiedCourseTestingOwner,verifiedOwnerIdentity,verifiedOwnerPreview,ownerPreviewRequest,previewInfo};
