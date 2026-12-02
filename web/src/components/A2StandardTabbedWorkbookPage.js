@@ -274,7 +274,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}
 
           {displayedActiveTab === "sprechen" && <div style={card}>
-            <h2 style={sectionTitle}>Teil 1 · Sprechen (Group Practice)</h2>
+            <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
             <p>Use the speaking map as an example of how your speaking exam may look. Prepare all the points before class using the presentation button below. Your teacher will use your saved points during class.</p>
             <PresentationPreparation level="A2" day={day} />
             {mindMapOnlySpeaking ? null : <A2SecondStageSpeakingUpgrade day={day} />}
