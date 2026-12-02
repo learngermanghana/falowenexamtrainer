@@ -1,5 +1,6 @@
 import React,{useState,useEffect} from "react";
 import "./CurriculumGames.css";
+import {saveGameStars,starsForErrors} from "../data/gameRewards";
 
 export const WORLDS={
  "A2:17":{title:"Apotheken-Mission",setting:"Apotheke",icon:"✚",rounds:[
@@ -19,6 +20,7 @@ export default function WorldMission({id,storageKey}){
  const world=WORLDS[id];
  const [step,setStep]=useState(0),[choice,setChoice]=useState(null),[mistakes,setMistakes]=useState(0),[hint,setHint]=useState(false),[saveError,setSaveError]=useState(false);
  const done=step===world.rounds.length,r=world.rounds[step],correct=choice!==null&&choice===r?.answer;
+ useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,id,starsForErrors(mistakes,3));},[done,storageKey,mistakes,id]);
  useEffect(()=>{if(done&&storageKey)try{localStorage.setItem(storageKey+":world:"+id+":best","true");}catch{setSaveError(true);}},[done,storageKey,id]);
  function listen(){try{const voice=window.speechSynthesis.getVoices().find(v=>v.localService&&/^de(-|$)/i.test(v.lang));if(!voice||!r)return;const utterance=new SpeechSynthesisUtterance(r.ask);utterance.voice=voice;utterance.lang=voice.lang;window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);}catch{}}
  useEffect(()=>()=>{try{window.speechSynthesis.cancel();}catch{}},[]);
