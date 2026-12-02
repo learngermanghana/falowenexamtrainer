@@ -77,3 +77,10 @@ test("C1 first seven games contain fictional evidence dossiers and three rounds"
 test("C1 media dossier separates claim from evidence",()=>{
  render(<DecisionWorld id="C1:3" storageKey="one"/>);expect(screen.getByText("Belegakte · fiktive Informationen")).toBeVisible();expect(screen.getByText(/Keine Vergleichsgruppe; alternative Erklärungen/)).toBeVisible();
 });
+
+test("C1 days 8–14 contain evidence dossiers and three decision rounds",()=>{
+ for(let d=8;d<=14;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
+});
+test("advertising evidence distinguishes clicks from purchasing outcomes",()=>{
+ render(<DecisionWorld id="C1:9" storageKey="one"/>);expect(screen.getByText(/Kaufabschlüsse und Zufriedenheit wurden nicht erhoben/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/B weist eine höhere Klickrate/}));expect(screen.getByRole("status")).toHaveTextContent("10 Prozent gegenüber 6 Prozent");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/B weist eine höhere Klickrate/})).toBeEnabled();
+});
