@@ -451,7 +451,7 @@ export default function C2UnifiedGuidedWorkbookPage({lesson}){
  const storageKey=`falowen:c2:day${day}:unified-progress`;
  const requestedView=useMemo(()=>{
   const rawValue=new URLSearchParams(location.search||"").get("view")||"";
-  const value=rawValue==="finish"?"review":rawValue;
+  const value=rawValue==="finish"?"review":["lesen","hoeren","grammar"].includes(rawValue)?"learn":rawValue;
   return allowedViews.has(value)?value:"learn";
  },[location.search,allowedViews]);
  const[active,setActive]=useState(requestedView);
@@ -492,7 +492,7 @@ export default function C2UnifiedGuidedWorkbookPage({lesson}){
    <h1 style={{margin:0,fontSize:"clamp(2rem,5vw,3.1rem)"}}>{standard.title}</h1>
    <p style={{margin:0,color:"#dbeafe",lineHeight:1.7}}>{standard.topic}</p>
    <div style={{border:"1px solid rgba(255,255,255,.2)",borderRadius:14,padding:13,background:"rgba(255,255,255,.08)"}}><strong>Today’s C2 control:</strong> {standard.grammarFocus}</div>
-   <div style={{color:"#dbeafe",fontWeight:700}}>Today: Grammar/Learn + {skillLabel?.label} + Review. Review is revision only; it does not add another assignment.</div>
+   <div style={{color:"#dbeafe",fontWeight:700}}>Learn, Speak and Write are available every day. Required skill: {skillLabel?.label}. Extra practice and games are optional.</div>
    {skillFocus==="write"?<div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}><span style={{color:"#dbeafe",fontWeight:700}}>C2 writing template ready in Write.</span><button type="button" onClick={()=>changeView("write")} style={styles.secondaryButton}>Open writing template</button></div>:null}
   </header>
 
@@ -500,8 +500,8 @@ export default function C2UnifiedGuidedWorkbookPage({lesson}){
   {active!=="game"&&<StudyPartner key={day} level="C2" section={active} lesson={{kind:"practice",day,chapter:mastery.chapter,title:standard.title,grammarFocus:standard.grammarFocus,skillFocus:skillLabel?.label}}/>}
 
   {active==="learn"?<Learn day={day} standard={standard} knowledge={knowledge} mastery={mastery} skillFocus={skillFocus} completed={progress.learnDone} onCompleteChange={learnDone=>setProgress(p=>({...p,learnDone}))}/>:null}
-  {active==="lesen"?<ReadingPractice day={day} completed={progress.lesenDone} onCompleteChange={lesenDone=>setProgress(p=>({...p,lesenDone}))}/>:null}
-  {active==="hoeren"?<ListeningPractice day={day} completed={progress.hoerenDone} onCompleteChange={hoerenDone=>setProgress(p=>({...p,hoerenDone}))}/>:null}
+  {active==="learn"&&skillFocus==="lesen"?<ReadingPractice day={day} completed={progress.lesenDone} onCompleteChange={lesenDone=>setProgress(p=>({...p,lesenDone}))}/>:null}
+  {active==="learn"&&skillFocus==="hoeren"?<ListeningPractice day={day} completed={progress.hoerenDone} onCompleteChange={hoerenDone=>setProgress(p=>({...p,hoerenDone}))}/>:null}
   {active==="speak"?<Speak standard={standard} knowledge={knowledge} day={day} completed={progress.speakDone} onCompleteChange={speakDone=>setProgress(p=>({...p,speakDone}))}/>:null}
   {active==="write"?<OpinionWrite standard={standard} day={day} completed={progress.writeDone} onCompleteChange={writeDone=>setProgress(p=>({...p,writeDone}))}/>:null}
 
