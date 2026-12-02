@@ -54,11 +54,12 @@ describe("A1 Day 17 native standard workbook", () => {
     );
     expect(container.querySelector('[data-a1-shared-workbook="A1-11"]')).toBeInTheDocument();
 
-    const navigation = screen.getByRole("tablist", { name: /A1-11 workbook sections/i });
+    const navigation = screen.getByRole("navigation", { name: "A1 lesson activities" });
     expect(navigation).toBeVisible();
-    expect(screen.getByRole("tab", { name: /Teil 1/i })).toBeVisible();
-    expect(screen.getByRole("tab", { name: /Teil 2/i })).toBeVisible();
-    expect(screen.getByRole("tab", { name: /Teil 3/i })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    expect(screen.getByRole("button", { name: /^Teil 1/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Teil 2/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Teil 3/i })).toBeVisible();
   });
 
   test("shows the speaking request checkpoint and protected Day 17 listening", async () => {
@@ -68,7 +69,7 @@ describe("A1 Day 17 native standard workbook", () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: /Teil 1/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     expect(screen.getByRole("heading", { name: /Sprechen: Bitten und Reagieren/i })).toBeVisible();
     // The learner no longer sees three instructions or three nouns at once.
     expect(screen.getByRole("button", { name: "Karte ziehen" })).toBeVisible();
@@ -78,7 +79,7 @@ describe("A1 Day 17 native standard workbook", () => {
     expect(screen.getByText(/Stellen Sie jetzt eine höfliche Bitte/i)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Karte ziehen" })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Teil 2/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Teil 2/i }));
     expect(screen.getByRole("heading", { name: /Hören: Wegbeschreibung zum Bahnhof/i })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Hören starten" })).not.toBeInTheDocument();
 
@@ -88,7 +89,7 @@ describe("A1 Day 17 native standard workbook", () => {
       idToken: "test-token",
     });
     expect(screen.queryByText("Zusatzaufgabe · nicht benotet")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("tab", { name: /Teil 3/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Teil 3/i }));
     expect(screen.getByRole("heading", { name: /Lesen: Wegbeschreibung/i })).toBeVisible();
     expect(screen.getByText(/Annas Haus steht direkt neben der Bäckerei/)).toBeVisible();
   });

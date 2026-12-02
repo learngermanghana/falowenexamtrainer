@@ -73,12 +73,13 @@ describe("A1 workbook modernization", () => {
       "href", "/books/deutsch-a1-course-workbook"
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: "Grammar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Grammar" }));
     expect(screen.getByText("Grammar notes")).toBeVisible();
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "40");
     expect(screen.queryByRole("button", { name: "Save Grammar as PDF" })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Teil 1 · Reading and Questions" }));
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    fireEvent.click(screen.getByRole("button", { name: "Teil 1 · Reading and Questions" }));
     expect(screen.getByText("Finished this Teil? Continue to the next required Teil before reviewing and submitting the assignment.")).toBeVisible();
     const continueCta = screen.getByRole("button", { name: "Continue to Teil 2 · Hören" });
     expect(continueCta).toBeVisible();
@@ -88,7 +89,7 @@ describe("A1 workbook modernization", () => {
     teil2Panel.scrollIntoView = jest.fn();
     fireEvent.click(continueCta);
 
-    expect(screen.getByRole("tab", { name: "Teil 2 · Hören" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: "Teil 2 · Hören" })).toHaveAttribute("aria-pressed", "true");
     expect(teil2Panel.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
     expect(document.activeElement).toBe(teil2Panel.querySelector("h2"));
     expect(screen.getByText(/This is the final required Teil/)).toBeVisible();
@@ -99,7 +100,7 @@ describe("A1 workbook modernization", () => {
     expect(finalSubmitCta).toBeVisible();
     fireEvent.click(finalSubmitCta);
 
-    expect(screen.getByRole("tab", { name: "Review & Submit" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: "Review & Submit" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("canonical-a1-submit")).toHaveTextContent("Submit A1-0.2");
     expect(submitPanel.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "100");

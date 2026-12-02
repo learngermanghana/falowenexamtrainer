@@ -8,10 +8,10 @@ const local = (file) => readFileSync(path.join(__dirname, file), "utf8");
 const section = [{key:"teil-2",number:2,label:"Reading + Questions"}];
 
 describe("optional A1 tutor Music navigation", () => {
-  test("Day 1 is five tabs with Music immediately after Overview", () => {
+  test("Day 1 defines the optional Music section after Overview", () => {
     const tabs=getA1WorkbookTabDefinitions({sections:section,hasGrammar:true,hasMusic:true});
-    expect(tabs.map(x=>x.label)).toEqual(["Overview","♫ Music","Grammar","Reading + Questions","Review & Submit"]);
-    expect(tabs[1]).toEqual({key:"music",label:"♫ Music",optional:true});
+    expect(tabs.map(x=>x.label)).toEqual(["Overview","Music","Grammar","Reading + Questions","Review & Submit"]);
+    expect(tabs[1]).toEqual({key:"music",label:"Music",optional:true});
     expect(getAllowedWorkbookTabs(section,true,true)).toEqual(["overview","music","grammar","teil-2","submit"]);
   });
 
@@ -28,7 +28,7 @@ describe("optional A1 tutor Music navigation", () => {
     expect(__TESTING__.getRequestedSharedView("?workbookTab=music")).toBe("music");
     expect(__TESTING__.getRequestedSharedView("?workbookTab=submit")).toBe("submit");
     const unified=local("./A1UnifiedTutorWorkbookNavigation.js");
-    expect(unified).toContain('showOrHidePageForMusic(pageRootRef.current, activeView === "music")');
+    expect(unified).toContain('showOrHidePageForMusic(pageRootRef.current, ["music", "grammar", "game"].includes(activeView))');
     expect(unified).toContain('showOrHidePageForMusic(pageRootRef.current, false)');
     expect(unified).toContain('data-a1-unified-tutor-music-panel');
     expect(unified).toContain('hideLegacyNotes');

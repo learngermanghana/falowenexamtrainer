@@ -139,7 +139,7 @@ export default function A2LegacyStandardWorkbookNavigation() {
   const location = useLocation();
   const normalizedPath = normalizePath(location.pathname);
   const config = A2_LEGACY_STANDARD_NAV_BY_PATH[normalizedPath] || null;
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [portalTab, setPortalTab] = useState("");
   const [navRoot, setNavRoot] = useState(null);
   const [panelRoot, setPanelRoot] = useState(null);
@@ -156,7 +156,7 @@ export default function A2LegacyStandardWorkbookNavigation() {
   const assignmentKey = assignment?.assignmentKey || `A2-${chapter}`;
 
   useEffect(() => {
-    setActiveTab("sprechen");
+    setActiveTab("overview");
     setPortalTab("");
   }, [normalizedPath]);
 

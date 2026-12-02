@@ -70,10 +70,10 @@ describe("universal lesson section deep links", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save Teil 1 as PDF" }));
     expect(printSpy).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Teil 2 · Schreiben" }));
+    fireEvent.click(screen.getByRole("button", { name: "Teil 2 · Schreiben" }));
     expect(screen.getByRole("button", { name: "Save Teil 2 as PDF" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Submit · Send work" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit · Send work" }));
     expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
     printSpy.mockRestore();
   });
@@ -104,7 +104,7 @@ describe("universal lesson section deep links", () => {
     );
 
     await waitFor(() => expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("hoeren"));
-    expect(screen.getByRole("tab", { name: "Teil 4 · Hören" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: "Teil 4 · Hören" })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("does not expose a Hören deep link on A2 Day 14", () => {
@@ -114,7 +114,28 @@ describe("universal lesson section deep links", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.queryByRole("tab", { name: "Teil 4 · Hören" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Teil 4 · Hören" })).not.toBeInTheDocument();
+  });
+
+  test("gives B1 Music its own tab and preserves the Radio handoff", () => {
+    render(
+      <MemoryRouter initialEntries={["/campus/course/b1-day-6-workbook?radio=done"]}>
+        <StatefulWorkbookNav ariaLabel="B1 Day 6 workbook sections" initial="overview" />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("region", { name: "Lesson overview" })).toHaveTextContent("Prepare Teil 1");
+    expect(screen.queryByRole("button", { name: /Submit/ })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    expect(screen.getByRole("button", { name: /Submit/ })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("references");
+
+    fireEvent.click(screen.getByRole("button", { name: "Game" }));
+    expect(screen.getByRole("link", { name: "Open Falowen Games" })).toHaveAttribute("href", "/campus/games");
+    expect(screen.getByTestId("location-search")).toHaveTextContent("view=game");
+    expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {

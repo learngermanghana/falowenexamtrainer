@@ -66,8 +66,9 @@ describe("A2 Days 24-28 React-owned cleanup safety", () => {
       expect(() => cleanA2WorkbookPresentation(document, path)).not.toThrow();
       expect(navigation.isConnected).toBe(true);
 
+      fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
       const profile = getA2B1WorkbookSectionProfile("A2", day);
-      const schreibenTab = screen.queryByRole("tab", { name: /^Teil 2 · Schreiben/i });
+      const schreibenTab = screen.queryByRole("button", { name: /^Teil 2 · Schreiben/i });
       expect(Boolean(schreibenTab)).toBe(profile.writing);
       if (schreibenTab) {
         fireEvent.click(schreibenTab);
@@ -76,11 +77,11 @@ describe("A2 Days 24-28 React-owned cleanup safety", () => {
       expect(() => cleanA2WorkbookPresentation(document, path)).not.toThrow();
       expect(navigation.isConnected).toBe(true);
 
-      fireEvent.click(screen.getByRole("tab", { name: /^Teil 3 · Lesen/i }));
+      fireEvent.click(screen.getByRole("button", { name: /^Teil 3 · Lesen/i }));
       expect(screen.getByRole("heading", { name: /Teil 3 · Lesen/i })).toBeVisible();
       expect(() => cleanA2WorkbookPresentation(document, path)).not.toThrow();
 
-      const hoerenTab = screen.queryByRole("tab", { name: /^Teil 4 · Hören/i });
+      const hoerenTab = screen.queryByRole("button", { name: /^Teil 4 · Hören/i });
       expect(Boolean(hoerenTab)).toBe(profile.listening);
       if (hoerenTab) {
         fireEvent.click(hoerenTab);

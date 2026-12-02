@@ -30,3 +30,10 @@ test("progress is isolated between users and unauthenticated users cannot play",
  useAuth.mockReturnValue({user:null});view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
  expect(screen.queryByRole("heading",{name:"Falowen City"})).not.toBeInTheDocument();
 });
+
+test("opens the requested A1 chapter for a learner enrolled above A1", () => {
+  useAuth.mockReturnValue({ user: { uid: "one" }, studentProfile: { level: "B1" } });
+  render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-10"]}><CampusGamesPage /></MemoryRouter>);
+  expect(screen.getByRole("button", { name: /All A1 chapters/ })).toBeVisible();
+  expect(screen.getByText("Day 16 · Kapitel 10")).toBeVisible();
+});

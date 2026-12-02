@@ -50,7 +50,7 @@ const Prepared = ({ checked, onChange }) => (
 );
 
 export default function B1Day6StadtOderLandWorkbookPageV2() {
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [prepared, setPrepared] = useState({ sprechen: false, schreiben: false, lesen: false, hoeren: false });
   const mark = (key) => (event) => setPrepared((old) => ({ ...old, [key]: event.target.checked }));
 
@@ -61,8 +61,8 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
         <span style={{ ...styles.badge, width: "fit-content" }}>B1 · Day 6 · Kapitel 2.6</span>
         <h1 style={{ ...styles.title, margin: 0 }}>Leben in der Stadt oder auf dem Land?</h1>
         <p style={{ ...styles.subtitle, margin: 0 }}>Choose Teil 1–4, Ref or Submit. Each section starts with the exact task.</p>
-        <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab} tabs={STANDARD_WORKBOOK_TABS} ariaLabel="B1 Day 6 workbook sections" />
       </header>
+      <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab} tabs={STANDARD_WORKBOOK_TABS} ariaLabel="B1 Day 6 workbook sections" />
 
       <A2B1WorkbookGuidance level="B1" />
 

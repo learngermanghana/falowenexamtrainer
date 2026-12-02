@@ -161,7 +161,7 @@ describe("BookPdfDownloadInjector helpers", () => {
         <WorkbookTabNav activeTab="sprechen" onChange={() => {}} ariaLabel="A2 Day 14 workbook sections" />
       </MemoryRouter>
     );
-    expect(screen.getByRole("tablist", { name: "A2 Day 14 workbook sections" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "A2 Day 14 workbook sections" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
     a2.unmount();
     render(

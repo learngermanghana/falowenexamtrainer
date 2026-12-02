@@ -308,7 +308,11 @@
     },
     {
       "label": "Workbook",
-      "meaning": "Lesson exercises and practice tasks"
+      "meaning": "Assignment sections and submission controls. In standard A2/B1 lessons, open Workbook for Grammar and assignments."
+    },
+    {
+      "label": "Game",
+      "meaning": "Optional German practice. A1 lessons link to the matching chapter mission when available. Standard A2/B1 lessons link to Falowen Games from the Game tab."
     },
     {
       "label": "Submit",
