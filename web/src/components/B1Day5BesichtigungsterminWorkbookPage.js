@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
@@ -39,13 +39,6 @@ const NoteBox = ({ children, tone = "blue" }) => {
     </div>
   );
 };
-
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 700 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
 
 const speakingSupport = [
   {
@@ -95,10 +88,9 @@ const QuestionList = ({ questions }) => (
   </div>
 );
 
-const B1Day5PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day5PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(5);
   const writing = getB1WritingTask(5);
-  const mark = setPreparedFor;
   return (
     <>
       {activeTab === "sprechen" ? (
@@ -137,7 +129,6 @@ const B1Day5PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </div>
 
           <CourseInlinePracticePanel type="speaking" />
-          <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
         </section>
       ) : null}
 
@@ -174,7 +165,6 @@ const B1Day5PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
 
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
         </section>
       ) : null}
 
@@ -201,7 +191,6 @@ const B1Day5PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <h3 style={sectionTitle}>Questions</h3>
           <QuestionList questions={readingQuestions} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
         </section>
       ) : null}
 
@@ -227,7 +216,6 @@ const B1Day5PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <h3 style={sectionTitle}>Questions</h3>
           <QuestionList questions={listeningQuestions} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
         </section>
       ) : null}
     </>

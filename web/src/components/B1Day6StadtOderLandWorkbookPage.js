@@ -1,5 +1,5 @@
 import InlineReadingTranslations from "./InlineReadingTranslations";
-import React, { useState } from "react";
+import React from "react";
 import B1ProtectedAudioPlayer from "./B1ProtectedAudioPlayer";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
@@ -47,16 +47,9 @@ const TopicCard = ({ title: heading, advantages, disadvantages }) => (
   </article>
 );
 
-const Prepared = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} /> I prepared this part.
-  </label>
-);
-
-const B1Day6PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day6PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(6);
   const writing = getB1WritingTask(6);
-  const mark = setPreparedFor;
   return (
     <>
 {activeTab === "sprechen" && (
@@ -75,7 +68,6 @@ const B1Day6PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
             <ol style={list}><li>Einleitung</li><li>Vorteile und Nachteile der Stadt</li><li>Vorteile und Nachteile des Landes</li><li>Eigene Meinung mit Begründung</li><li>Schluss</li></ol>
           </div>
           <CourseInlinePracticePanel type="speaking" />
-          <Prepared checked={prepared.sprechen} onChange={mark("sprechen")} />
         </section>
       )}
 
@@ -92,7 +84,6 @@ const B1Day6PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <div style={box}><strong>Empfohlene Struktur</strong><ol style={list}><li>Einleitung zum Thema</li><li>Vorteil oder Nachteil der Stadt</li><li>Vorteil oder Nachteil des Landes</li><li>Eigene Meinung mit Begründung</li><li>Kurzer Schluss</li></ol></div>
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.schreiben} onChange={mark("schreiben")} />
         </section>
       )}
 
@@ -106,7 +97,6 @@ const B1Day6PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           {B1_DAY6_READING_PARAGRAPHS.map((paragraph) => <p key={paragraph} style={{ margin: 0, lineHeight: 1.75 }}><InlineReadingTranslations text={paragraph} level="B1" day={6} /></p>)}
           <QuestionList items={B1_DAY6_READING_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.lesen} onChange={mark("lesen")} />
         </section>
       )}
 
@@ -119,7 +109,6 @@ const B1Day6PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <B1ProtectedAudioPlayer day={6} audioKey="b1/day-06/day-06.mp3" title="B1 · Stadt oder Land? · Gespräch" />
           <QuestionList items={B1_DAY6_LISTENING_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.hoeren} onChange={mark("hoeren")} />
         </section>
       )}
     </>

@@ -110,13 +110,6 @@ const hoerenQuestions = [
   },
 ];
 
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
-
 const QuestionList = ({ questions }) => (
   <div style={{ display: "grid", gap: 10 }}>
     {questions.map((question, index) => (
@@ -132,14 +125,7 @@ const QuestionList = ({ questions }) => (
 
 const A2Day15MeinLieblingssportWorkbookPage = () => {
   const [activeTab, setActiveTab] = useState("overview");
-  const [prepared, setPrepared] = useState({
-    sprechen: false,
-    schreiben: false,
-    lesen: false,
-    hoeren: false,
-  });
 
-  const setPreparedFor = (tabKey) => (event) => setPrepared((prev) => ({ ...prev, [tabKey]: event.target.checked }));
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
@@ -175,7 +161,6 @@ const A2Day15MeinLieblingssportWorkbookPage = () => {
           <SpeakingMindMap config={getA2SpeakingMindMap(15)} />
           <SpeakingPracticeTimerCard />
           <CourseInlinePracticePanel type="speaking" />
-          <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
         </div>
       )}
 
@@ -203,7 +188,6 @@ const A2Day15MeinLieblingssportWorkbookPage = () => {
 
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
         </div>
       )}
 
@@ -229,7 +213,6 @@ const A2Day15MeinLieblingssportWorkbookPage = () => {
           <QuestionList questions={lesenQuestions} />
 
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
         </div>
       )}
 
@@ -255,7 +238,6 @@ const A2Day15MeinLieblingssportWorkbookPage = () => {
           <h3 style={sectionTitle}>Fragen und mögliche Antworten</h3>
           <QuestionList questions={hoerenQuestions} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
         </div>
       )}
 

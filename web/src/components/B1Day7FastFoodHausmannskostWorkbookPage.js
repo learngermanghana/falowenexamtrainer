@@ -1,5 +1,5 @@
 import InlineReadingTranslations from "./InlineReadingTranslations";
-import React, { useState } from "react";
+import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
@@ -48,16 +48,9 @@ const TopicCard = ({ title: heading, advantages, disadvantages }) => (
   </article>
 );
 
-const Prepared = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} /> I prepared this part.
-  </label>
-);
-
-const B1Day7PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day7PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(7);
   const writing = getB1WritingTask(7);
-  const mark = setPreparedFor;
   return (
     <>
 {activeTab === "sprechen" && (
@@ -77,7 +70,6 @@ const B1Day7PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </div>
           <div style={box}><strong>Useful phrases</strong><ul style={list}><li>Einerseits ist Fast Food praktisch, andererseits enthält es oft viel Fett.</li><li>Wegen des hohen Zuckeranteils esse ich Fertiggerichte nur selten.</li><li>Trotz des Zeitaufwands koche ich lieber frisch.</li></ul></div>
           <CourseInlinePracticePanel type="speaking" />
-          <Prepared checked={prepared.sprechen} onChange={mark("sprechen")} />
         </section>
       )}
 
@@ -95,7 +87,6 @@ const B1Day7PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <div style={box}><strong>Writing support</strong><ul style={list}><li>Ich stimme Tanja zu, weil ...</li><li>Ein Vorteil von Fertiggerichten ist ..., aber ...</li><li>Meiner Meinung nach sollte man ...</li></ul></div>
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.schreiben} onChange={mark("schreiben")} />
         </section>
       )}
 
@@ -111,7 +102,6 @@ const B1Day7PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <div style={box}><strong>Anzeige-Fragen (A–F)</strong><p style={{ margin: 0 }}>Anzeige A: Sonderangebote im Supermarkt für Fertiggerichte · Anzeige B: Werbung für ein neues Diät-Programm · Anzeige C: Angebot für zuckerfreie Süßigkeiten · Anzeige D: Eröffnung eines neuen Restaurants mit gesunden Gerichten · Anzeige E: Rabatt auf Schokolade im Online-Shop · Anzeige F: Veranstaltung über gesunde Ernährung und Zuckerreduktion</p></div>
           <QuestionList items={B1_DAY7_AD_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.lesen} onChange={mark("lesen")} />
         </section>
       )}
 
@@ -124,7 +114,6 @@ const B1Day7PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <iframe src={`https://drive.google.com/file/d/${AUDIO_FILE_ID}/preview`} title="B1 Day 7 Hören" allow="autoplay" style={{ width: "100%", aspectRatio: "16 / 9", border: 0, borderRadius: 12 }} />
           <QuestionList items={B1_DAY7_LISTENING_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.hoeren} onChange={mark("hoeren")} />
         </section>
       )}
     </>

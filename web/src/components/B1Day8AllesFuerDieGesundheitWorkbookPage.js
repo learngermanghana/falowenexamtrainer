@@ -1,5 +1,5 @@
 import InlineReadingTranslations from "./InlineReadingTranslations";
-import React, { useState } from "react";
+import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
@@ -19,12 +19,9 @@ const list = { margin: 0, paddingLeft: 22, lineHeight: 1.75 };
 const box = { border: "1px solid #e5e7eb", borderRadius: 12, padding: 13, background: "#fff", display: "grid", gap: 7 };
 
 const QuestionList = ({ items }) => <div style={{ display: "grid", gap: 10 }}>{items.map((item) => <div key={item.stem} style={box}><strong>{item.stem}</strong>{item.options.map((option) => <span key={option}>{option}</span>)}</div>)}</div>;
-const Prepared = ({ checked, onChange }) => <label style={{ display: "inline-flex", gap: 8, alignItems: "center", fontWeight: 700 }}><input type="checkbox" checked={checked} onChange={onChange} /> I prepared this part.</label>;
-
-const B1Day8PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day8PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(8);
   const writing = getB1WritingTask(8);
-  const mark = setPreparedFor;
   return (
     <>
       {activeTab === "sprechen" && <section style={card}>
@@ -37,7 +34,6 @@ const B1Day8PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
       <div style={{ ...box, background: "#f0fdf4", borderColor: "#bbf7d0" }}><strong>Suggested speaking structure</strong><ol style={list}><li>Einleitung: Ein gesundes Leben bedeutet für mich ...</li><li>Ernährung und Bewegung: Ich sollte / man sollte ...</li><li>Mentale Gesundheit und Stress: Wenn ich Stress habe, ...</li><li>Gesundheitsvorsorge: Arztbesuche sind wichtig, weil ...</li><li>Schluss: In Zukunft möchte ich ... verbessern.</li></ol></div>
       <div style={box}><strong>Useful phrases</strong><ul style={list}><li>Ich glaube, dass Bewegung eine große Rolle spielt, weil ...</li><li>Meiner Meinung nach ist es wichtig, genug Wasser zu trinken.</li><li>Man sollte darauf achten, dass man weniger Zucker isst.</li><li>Stress ist ein ernstes Problem, weil ...</li><li>Die richtige Ernährung ist entscheidend für die Gesundheit.</li></ul></div>
       <CourseInlinePracticePanel type="speaking" />
-      <Prepared checked={prepared.sprechen} onChange={mark("sprechen")} />
     </section>}
 
     {activeTab === "schreiben" && <section style={card}>
@@ -49,7 +45,6 @@ const B1Day8PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
       <div style={box}><strong>Writing support</strong><ol style={list}><li>Einleitung: Thema nennen.</li><li>Auf Max reagieren: zustimmen oder teilweise widersprechen.</li><li>Sport und Ernährung begründen.</li><li>Eigene Gewohnheiten und Verbesserung nennen.</li><li>Kurzer Schluss.</li></ol></div>
       <CourseInlinePracticePanel type="writing" />
       <WorkbookSubmissionReminder />
-      <Prepared checked={prepared.schreiben} onChange={mark("schreiben")} />
     </section>}
 
     {activeTab === "lesen" && <section style={card}>
@@ -59,7 +54,6 @@ const B1Day8PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
       {B1_DAY8_READING_PARAGRAPHS.map((paragraph) => <p key={paragraph} style={{ margin: 0, lineHeight: 1.75 }}><InlineReadingTranslations text={paragraph} level="B1" day={8} /></p>)}
       <QuestionList items={B1_DAY8_READING_QUESTIONS} />
       <WorkbookSubmissionReminder />
-      <Prepared checked={prepared.lesen} onChange={mark("lesen")} />
     </section>}
 
     {activeTab === "hoeren" && <section style={card}>
@@ -68,7 +62,6 @@ const B1Day8PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
       <iframe src={`https://drive.google.com/file/d/${AUDIO_FILE_ID}/preview`} title="B1 Day 8 Hören" allow="autoplay" style={{ width: "100%", aspectRatio: "16 / 9", border: 0, borderRadius: 12 }} />
       <QuestionList items={B1_DAY8_LISTENING_QUESTIONS} />
       <WorkbookSubmissionReminder />
-      <Prepared checked={prepared.hoeren} onChange={mark("hoeren")} />
     </section>}
     </>
   );
