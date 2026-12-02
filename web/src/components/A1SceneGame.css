@@ -51,7 +51,7 @@
   border-radius: 6px;
   background: linear-gradient(90deg, transparent 46%, #f8f2d9 46% 54%, transparent 54%), linear-gradient(#9bcbd4 60%, #8dbb8a 60%);
 }
-.a1-scene .a1-room-object {
+.a1-scene .a1-detective-object {
   display: grid;
   justify-items: center;
   align-items: end;
@@ -60,8 +60,8 @@
   background: transparent;
   color: #372819;
 }
-.a1-room-object > span:first-child { font-size: clamp(1.5rem, 7vw, 3rem); }
-.a1-scene .a1-room-object[data-object="lamp"] > span:first-child {
+.a1-detective-object > span:first-child { font-size: clamp(1.5rem, 7vw, 3rem); }
+.a1-scene .a1-detective-object[data-object="lamp"] > span:first-child {
   display: grid;
   place-items: end center;
   width: clamp(40px, 9vw, 75px);
@@ -70,19 +70,19 @@
   background: #b33132;
   font-size: clamp(1rem, 5vw, 2rem);
 }
-.a1-scene .a1-room-object[data-object="bag"] > span:first-child {
+.a1-scene .a1-detective-object[data-object="bag"] > span:first-child {
   width: clamp(32px, 8vw, 54px);
   height: clamp(40px, 10vw, 62px);
   border: 3px solid #31517e;
   border-radius: 40% 40% 20% 20%;
   background: linear-gradient(#5796c9 64%, #35649e 64%);
 }
-.a1-scene .a1-room-object > span:last-child {
+.a1-scene .a1-detective-object > span:last-child {
   padding: 2px 6px;
   border-radius: 6px;
   background: #fff9df;
 }
-.a1-scene .a1-room-object[data-found="true"] {
+.a1-scene .a1-detective-object[data-found="true"] {
   background: #fff5b9;
   border-color: #765c24;
   box-shadow: 0 0 24px #fff3a0;
@@ -150,5 +150,5 @@
 .a1-tray-slot { display: grid; place-items: center; min-width: 48px; min-height: 44px; border: 1px dashed #f0c2a0; border-radius: 50%; color: #fff7e5; }
 @keyframes a1-scene-reward { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) {
-  .a1-scene .a1-room-object,.a1-street-door[data-delivered="true"] span:last-child,.a1-scene-tray[data-ready="true"] { animation: none; }
+  .a1-scene .a1-detective-object,.a1-street-door[data-delivered="true"] span:last-child,.a1-scene-tray[data-ready="true"] { animation: none; }
 }

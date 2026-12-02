@@ -68,7 +68,7 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
       </div>
       {scene === "room" && <div className="a1-scene-room">
         {objects.map(({ id, label, icon, color }) => (
-          <button className="a1-room-object" data-object={id} data-found={selected.includes(id)}
+          <button className="a1-detective-object" data-object={id} data-found={selected.includes(id)}
             disabled={solved} key={id} type="button" aria-label={`${label}, ${color}`} onClick={() => tryTarget(id)}>
             <span aria-hidden="true">{icon}</span><span lang="de">{label}</span>
           </button>
