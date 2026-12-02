@@ -46,11 +46,11 @@ const StatefulWorkbookNav = ({ ariaLabel, tabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMA
   );
 };
 
-const StatefulAdvancedNav = ({ day = 16 }) => {
+const StatefulAdvancedNav = ({ day = 16, level = "C1" }) => {
   const [active, setActive] = useState("learn");
   return (
     <>
-      <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />
+      <AdvancedSelfLearningTabNav level={level} day={day} activeTab={active} onChange={setActive} />
       <output data-testid="active-advanced-tab">{active}</output>
       <LocationProbe />
     </>
@@ -138,16 +138,19 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
 
-  test.each([["B2", 10], ["C1", 17]])("links %s Umwelt lessons to the corresponding game", (level, day) => {
-    render(
-      <MemoryRouter>
-        <AdvancedSelfLearningTabNav level={level} day={day} activeTab={null} onChange={() => {}} />
-      </MemoryRouter>,
-    );
-    expect(screen.getByRole("link", { name: "Game · Optional practice" })).toHaveAttribute(
-      "href",
-      `/campus/games?level=${level}&day=${day}`,
-    );
+  test.each([["B2", 4, "Mehrweg-Verhandlung"], ["C1", 17, "Scham am Fluss"], ["C2", 1, "Reparaturpolitik"]])("opens %s daily Game tab within the workbook", async (level, day, title) => {
+    render(<MemoryRouter initialEntries={[`/campus/course/lesson/${level}/${day}?radio=done`]}><StatefulAdvancedNav level={level} day={day}/></MemoryRouter>);
+    fireEvent.click(screen.getByRole("tab", {name:"Game · Optional practice"}));
+    expect(await screen.findByRole("heading",{name:title})).toBeVisible();
+    expect(screen.getByRole("tab",{name:"Game · Optional practice"})).toHaveAttribute("aria-selected","true");
+    expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
+    fireEvent.click(screen.getByRole("tab",{name:level==="C1"?"Learn · Input":"Grammar · Learn"}));
+    expect(screen.queryByRole("heading",{name:title})).not.toBeInTheDocument();
+  });
+  test("opens C1 Game from a bookmarked lesson view",async()=>{
+    render(<MemoryRouter initialEntries={["/campus/course/lesson/C1/3?view=game&radio=done"]}><StatefulAdvancedNav day={3}/></MemoryRouter>);
+    expect(await screen.findByRole("heading",{name:"Die Schlagzeilenredaktion"})).toBeVisible();
+    expect(screen.getByRole("tab",{name:"Game · Optional practice"})).toHaveAttribute("aria-selected","true");
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {
