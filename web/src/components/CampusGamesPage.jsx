@@ -15,6 +15,7 @@ import {readGameStars,summarizeRewards} from "../data/gameRewards";
 import {WORLDS,readWorldBest} from "./WorldMission";
 import {readRestaurantBest} from "./RestaurantServiceGame";
 import {readRailBest} from "./RailwayJourney";
+import {getDecisionWorld} from "./DecisionWorld";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
@@ -25,7 +26,7 @@ export function getChapterCards(level){
  if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:titles[m.id]||m.name,icon:m.icon,mission:m}));
  return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
   const topic=getTopicGame(level,l.day),id=level+":"+l.day;
-  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!interactive.has(id)&&!topic.environment};
+  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:getDecisionWorld(id)?.title||WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!interactive.has(id)&&!getDecisionWorld(id)&&!topic.environment};
  });
 }
 function GameLibrary({level,storageKey,onLevel,onPlay}){
