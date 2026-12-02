@@ -11,7 +11,10 @@ import { getA2SpeakingMindMap, validateSpeakingMindMapConfig } from "../data/spe
 
 afterEach(cleanup);
 
-test.each(Array.from({ length: 28 }, (_, i) => i + 1))("Day %i displays an individual task and all four cues before opening branches", (day) => {
+const mindMapName = (day) => `${getA2SpeakingMindMap(day).title} interactive brain map`;
+const getMindMap = (day) => screen.getByRole("region", { name: mindMapName(day) });
+
+test.each(Array.from({ length: 28 }, (_, i) => i + 1))("Day %i displays its task and lets learners explore all four cues", (day) => {
   const config = getA2SpeakingMindMap(day);
   const card = A2_PRESENTATION_CARDS[day];
   expect(validateSpeakingMindMapConfig(config)).toBe(true);
@@ -19,15 +22,17 @@ test.each(Array.from({ length: 28 }, (_, i) => i + 1))("Day %i displays an indiv
   expect(new Set(card.keywords).size).toBe(4);
   expect(config.branches.map(b => b.label)).toEqual(card.keywords);
   render(<SpeakingMindMap config={config} />);
-  const task = within(screen.getByRole("region", { name: "A2 presentation task" }));
-  expect(task.getByRole("heading", {name:card.prompt})).toBeVisible();
-  expect(task.getByText(card.instruction)).toBeVisible();
-  for (const point of card.branches) expect(task.getByRole("list")).toHaveTextContent(point.question);
-  expect(task.getByRole("button",{name:"Question mode"})).toHaveAttribute("aria-pressed","true");
-  expect(screen.getByText(card.branches.map(b => b.modelSentence).join(" "))).toBeInTheDocument();
-  fireEvent.click(task.getByRole("button",{name:"Keyword mode · exam practice"}));
-  for(const keyword of card.keywords) expect(screen.getByRole("region",{name:"A2 presentation task"})).toHaveTextContent(keyword);
-  expect(screen.queryByTestId("mind-map-canvas")).not.toBeInTheDocument();
+  const map = within(getMindMap(day));
+  expect(map.getByTestId("mind-map-centre")).toHaveTextContent(card.prompt);
+  const details = within(map.getByRole("article", { name: "Selected branch details" }));
+  for (const [index, point] of card.branches.entries()) {
+    const branch = map.getByRole("button", { name: new RegExp(`^${index + 1} `) });
+    expect(branch).toHaveTextContent(card.keywords[index]);
+    fireEvent.click(branch);
+    expect(branch).toHaveAttribute("aria-pressed", "true");
+    expect(details.getByText(point.question)).toBeVisible();
+    expect(details.getByText(point.modelSentence)).toBeInTheDocument();
+  }
   expect(card.prompt).not.toMatch(/^Kannst du/);
   config.branches.forEach(b => {
     expect(b.sentenceStarter).not.toMatch(/^Bei .* sage ich/);
@@ -45,7 +50,7 @@ test("Small Talk has a personal introduction rather than dialogue instructions",
 
 test("the legacy Small Talk route uses the canonical presentation once", () => {
   render(<SmallTalkWorkbook />);
-  expect(screen.getAllByRole("region", { name: "A2 presentation task" })).toHaveLength(1);
+  expect(screen.getAllByRole("region", { name: /interactive brain map$/ })).toHaveLength(1);
   expect(screen.getByTestId("mind-map-centre")).toHaveTextContent("Wer bist du?");
   expect(screen.queryByText(/Kannst du ein kurzes Small-Talk-Gespräch/)).not.toBeInTheDocument();
   expect(screen.queryByText(/Small Talk ist kein langer Vortrag/)).not.toBeInTheDocument();
@@ -53,12 +58,12 @@ test("the legacy Small Talk route uses the canonical presentation once", () => {
 
 test("restaurant practice includes a presentation followed by a separate dialogue activity", () => {
   render(<RestaurantWorkbook />);
-  expect(screen.getByRole("region", { name: "A2 presentation task" })).toHaveTextContent("Was machst du, wenn du ins Restaurant gehst?");
+  expect(within(getMindMap(8)).getByText("Was machst du, wenn du ins Restaurant gehst?")).toBeVisible();
   expect(screen.getByText("Restaurant-Rollenspiel")).toBeInTheDocument();
   expect(screen.getByText(/Eine Person ist Gast/)).toBeInTheDocument();
 });
 
 test("Day 10 presentation page imports and renders without undefined style references", () => {
   render(<CityWorkbook />);
-  expect(screen.getByRole("region", { name: "A2 presentation task" })).toHaveTextContent("Welche Stadt möchtest du kennenlernen?");
+  expect(within(getMindMap(10)).getByText("Welche Stadt möchtest du kennenlernen?")).toBeVisible();
 });

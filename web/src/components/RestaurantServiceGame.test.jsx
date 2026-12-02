@@ -8,9 +8,9 @@ test("serves three exact orders, checks bills and preserves best completion on r
  const add=(name,n=1)=>{for(let i=0;i<n;i++)click(name+" hinzufügen");};
  const pay=value=>{fireEvent.change(screen.getByLabelText("Gesamtbetrag in Euro"),{target:{value}});click("Kassieren");};
  click("Bestellung servieren");
- expect(screen.getByRole("status")).toHaveTextContent("Mengen");
+ expect(screen.getByText(/Prüfe die Gerichte, Getränke und Mengen/)).toHaveAttribute("role","status");
  add("Tomatensuppe");add("Wasser",2);add("Salat");click("Salat entfernen");
- click("Bestellung servieren");pay("10");expect(screen.getByRole("status")).toHaveTextContent("Addiere");
+ click("Bestellung servieren");pay("10");expect(screen.getByText(/Addiere die Preise/)).toHaveAttribute("role","status");
  pay("11,50");click("Nächster Tisch");
  add("Nudeln");add("Apfelsaft");add("Salat");click("Bestellung servieren");pay("20,50");click("Nächster Tisch");
  add("Salat",2);add("Wasser");click("Bestellung servieren");pay("17,50");click("Schicht beenden");
