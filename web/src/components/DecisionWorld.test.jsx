@@ -70,3 +70,26 @@ test("travel disruption choices can be revised and earn a local completion rewar
  render(<DecisionWorld id="B1:26" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Bus um 14:20/);expect(screen.getByRole("status")).toHaveTextContent("später");click("Andere Entscheidung ausprobieren");click(/Direktzug um 14:30/);click("Weiter");click(/Gilt meine bisherige Fahrkarte/);click("Weiter");click(/voraussichtliche Ankunft/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:26")).toBe(1);expect(readGameStars("two","B1:26")).toBe(0);
 });
+
+test("C1 first seven games contain fictional evidence dossiers and three rounds",()=>{
+ for(let d=1;d<=7;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
+});
+test("C1 media dossier separates claim from evidence",()=>{
+ render(<DecisionWorld id="C1:3" storageKey="one"/>);expect(screen.getByText("Belegakte · fiktive Informationen")).toBeVisible();expect(screen.getByText(/Keine Vergleichsgruppe; alternative Erklärungen/)).toBeVisible();
+});
+
+test("C1 days 8–14 contain evidence dossiers and three decision rounds",()=>{
+ for(let d=8;d<=14;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
+});
+test("advertising evidence distinguishes clicks from purchasing outcomes",()=>{
+ render(<DecisionWorld id="C1:9" storageKey="one"/>);expect(screen.getByText(/Kaufabschlüsse und Zufriedenheit wurden nicht erhoben/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/B weist eine höhere Klickrate/}));expect(screen.getByRole("status")).toHaveTextContent("10 Prozent gegenüber 6 Prozent");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/B weist eine höhere Klickrate/})).toBeEnabled();
+});
+
+test("C1 days 1–21 retain all evidence dossiers and three rounds",()=>{
+ for(let d=1;d<=21;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
+ expect(getDecisionWorld("C1:17").title).toBe("Scham am Fluss");
+ expect(getDecisionWorld("B1:27").title).toBe("Scham am Fluss");
+});
+test("C1 lifelong learning game distinguishes completion rate from causes",()=>{
+ render(<DecisionWorld id="C1:15" storageKey="one"/>);expect(screen.getByText(/40 Personen meldeten sich/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/}));expect(screen.getByRole("status")).toHaveTextContent("Ursachenbehauptung");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/})).toBeEnabled();
+});
