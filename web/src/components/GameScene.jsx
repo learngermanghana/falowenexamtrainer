@@ -1,5 +1,6 @@
 import React from "react";
 const themes=[
+ [/c1:15(?!\d)|bildungswege-rat/i,"classroom"],[/c1:16(?!\d)|technik im alltag/i,"offline"],[/c1:17(?!\d)|scham am fluss/i,"river"],[/c1:18(?!\d)|zusammenhaltsforum/i,"team"],[/c1:19(?!\d)|arbeitswelt 2035/i,"workshop"],[/c1:20(?!\d)|digitale gesundheitskommunikation/i,"clinic"],[/c1:21(?!\d)|teilhabe über zeit/i,"forms"],
  [/c1:8(?!\d)|stadtentwicklungsrat/i,"housing"],[/c1:9(?!\d)|werbewirkungs-labor/i,"media"],[/c1:10(?!\d)|teilhabe-kommission/i,"forms"],[/c1:11(?!\d)|ehrenamtswerkstatt/i,"team"],[/c1:12(?!\d)|kulturkuratorium/i,"cinema"],[/c1:13(?!\d)|mehrsprachigkeits-forum/i,"classroom"],[/c1:14(?!\d)|innovationskommission/i,"workshop"],
  [/c1:1(?!\d)|lernstrategie-labor/i,"classroom"],[/c1:2(?!\d)|identitätsmuseum/i,"cinema"],[/c1:4(?!\d)|konfliktprotokoll/i,"team"],[/c1:5(?!\d)|weiterbildungs-verhandlung/i,"office"],[/c1:6(?!\d)|präventionsforum/i,"clinic"],[/c1:7(?!\d)|reise-evidenzrat/i,"travel"],
  [/b1:24(?!\d)|zweite chance/i,"repair"],[/b1:25(?!\d)|online-shop-detektiv/i,"onlineShop"],[/b1:26(?!\d)|anschluss verpasst/i,"rail"],[/b1:28(?!\d)|mobilitätswoche/i,"mobility"],
