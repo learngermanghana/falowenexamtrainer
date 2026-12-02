@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { RIVER_ROUNDS } from "../data/topicGames";
 import "./TopicGame.css";
+import { PilotMissionLauncher } from "./PilotMission";
 
 const followUp = {
   A2: "Sag deine Antwort laut. Tausche anschließend einen Ort, eine Zeit oder ein Detail aus.",
@@ -132,6 +133,7 @@ export default function TopicGame({ game }) {
         <p>Freiwilliges Spiel · ohne Bewertung</p>
       </header>
       <div className="topic-game-body">
+        <PilotMissionLauncher key={`${game.level}:${game.day}`} id={game.level === "A2" && game.day === 8 ? "A2-3.8" : game.level === "B1" && game.day === 4 ? "B1-2.4" : ""} />
         {game.environment
           ? <RiverGame key={`${game.level}:${game.day}`} game={game} />
           : <ScenarioGame key={`${game.level}:${game.day}`} game={game} />}
