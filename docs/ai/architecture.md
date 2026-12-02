@@ -152,3 +152,8 @@ A1 visual games are optional chapter-linked activities inside Games. Familienbau
 ### Optional topic games for A2–C1
 
 The Games hub includes authored scenarios for regular A2, B1, B2 and C1 lesson days. A2 and B1 play the scenario inside the existing Game tab. B2 and C1 link directly to the matching lesson in Topic games. Learners can also browse by level and day. A2 includes a sentence-building round. Higher levels add oral reasoning and argument prompts. The B1, B2 and C1 Umwelt lessons share a three-decision river scenario about admitting harm, cleaning up and preventing it at the next event. River and neighborhood trust scores belong to the current play session. Orientation and dedicated graded mock days have no topic game. Play is optional and stays separate from workbook submissions and course progress.
+
+
+### Interactive curriculum pilot missions
+
+A1 Day 18 (`A1-12.1`), A2 Day 8 (`A2-3.8`) and B1 Day 4 (`B1-2.4`) have optional lost-and-found, restaurant and housing missions respectively. The existing A1 chapter game and A2/B1 TopicGame cards expose a collapsible game launcher on the exact lesson assignment only. The React component `web/src/components/PilotMission.jsx` is vendored byte-identically in the learner and Admin repositories; update both copies together. In-round state and replay variants are transient, with existing browser saves untouched; closing the game resets only this pilot. No marks, assessment task changes, backend requests, new dependencies or services. Teacher mode adds classroom discussion instructions. Validate both frontend builds and real viewport layouts before release.
