@@ -157,33 +157,13 @@ const A1TutorMarkedWorkbookShell = ({
     }
   }
 
-  const firstWorkbookOverview = (
-    <div
-      data-a1-day1-combined-guidance="true"
-      style={{
-        ...styles.card,
-        margin: 0,
-        border: "1px solid #bfdbfe",
-        background: "#eff6ff",
-        display: "grid",
-        gap: 6,
-        lineHeight: 1.65,
-      }}
-    >
-      <strong>How to complete this assignment</strong>
-      <p style={{ margin: 0 }}>
-        Start here in <strong>Overview</strong>. First open <strong>Grammar</strong> and read the lesson. Then open <strong>Reading + Questions</strong>: read the short text and answer the questions on the same page. Your answers are drafts until you open <strong>Review &amp; Submit</strong> and press the final Submit Assignment button.
-      </p>
-    </div>
-  );
-
   const overview = (
     <div style={{ display: "grid", gap: 12 }}>
       <p style={{ ...styles.card, margin: 0 }}>
         {assignmentIntro || `Complete every required Teil, then review and submit ${assignment.assignmentKey} once.`}
       </p>
       {assignment.assignmentKey === "A1-13" ? <A1Day21WeatherResources /> : null}
-      {isFirstA1Workbook ? firstWorkbookOverview : !groupAssignmentSections && <A1TutorMarkedOverviewGuidance />}
+      <A1TutorMarkedOverviewGuidance firstWorkbook={isFirstA1Workbook} groupedAssignment={groupAssignmentSections} />
       {overviewNodes}
       {assignment.assignmentKey !== "A1-0.2_1.1" ? <PublishedHoerenPractice assignmentKey={assignment.assignmentKey} /> : null}
     </div>
