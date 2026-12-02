@@ -81,7 +81,152 @@
       "title": "Mein Bester Freund",
       "lyrics": "[Verse 1]\nPaul ist mein bester Freund,\nEr wird ein guter Koch.\nEr bleibt mein bester Freund,\nAuch nach vielen Jahren.\n\n[Chorus]\nDas ist mein Freund,\nIch treffe meinen Freund.\nDas ist mein Hund,\nIch liebe meinen Hund.\n\n[Verse 2]\nIch habe einen Hund,\nIch brauche einen Tisch.\nIch kaufe einen Stuhl,\nIch suche meinen Schlüssel.\n\nIch finde meinen Schlüssel,\nIch sehe einen Bus.\nIch besuche meinen Bruder,\nIch mag diesen Tag.\n\n[Chorus]\nDas ist mein Freund,\nIch treffe meinen Freund. (Oh, meinen Freund …)\nDas ist mein Hund,\nIch liebe meinen Hund.\n\nDas ist ein Bus,\nIch nehme einen Bus.\nDas ist mein Bruder,\nIch besuche meinen Bruder. (Hmm …)\n\n[Verse 3]\nIch bin ein guter Freund,\nIch werde ein guter Mann.\nIch bleibe dein Freund,\nIch brauche dich! (Oh, ich brauche dich!)\n\n[Outro]",
       "recordingObjectKey": "music/a1/day-09/Mein Bester Freund.mp3",
-      "publishUntimedReference": true
+      "cues": [
+        {
+          "start": 12.36,
+          "end": 14.88,
+          "text": "Paul ist mein bester Freund,"
+        },
+        {
+          "start": 15.12,
+          "end": 18.2,
+          "text": "Er wird ein guter Koch."
+        },
+        {
+          "start": 19.79,
+          "end": 22.06,
+          "text": "Er bleibt mein bester Freund,"
+        },
+        {
+          "start": 22.06,
+          "end": 25.7,
+          "text": "Auch nach vielen Jahren."
+        },
+        {
+          "start": 27.36,
+          "end": 29.3,
+          "text": "Das ist mein Freund,"
+        },
+        {
+          "start": 29.56,
+          "end": 33.02,
+          "text": "Ich treffe meinen Freund."
+        },
+        {
+          "start": 34.5,
+          "end": 37.84,
+          "text": "Das ist mein Hund,"
+        },
+        {
+          "start": 38.42,
+          "end": 40.02,
+          "text": "Ich liebe meinen Hund."
+        },
+        {
+          "start": 41.46,
+          "end": 43.64,
+          "text": "Ich habe einen Hund,"
+        },
+        {
+          "start": 43.94,
+          "end": 45.34,
+          "text": "Ich brauche einen Tisch."
+        },
+        {
+          "start": 45.34,
+          "end": 47.48,
+          "text": "Ich kaufe einen Stuhl,"
+        },
+        {
+          "start": 47.56,
+          "end": 49.0,
+          "text": "Ich suche meinen Schlüssel."
+        },
+        {
+          "start": 49.0,
+          "end": 50.76,
+          "text": "Ich finde meinen Schlüssel,"
+        },
+        {
+          "start": 51.04,
+          "end": 52.38,
+          "text": "Ich sehe einen Bus."
+        },
+        {
+          "start": 52.38,
+          "end": 54.3,
+          "text": "Ich besuche meinen Bruder,"
+        },
+        {
+          "start": 54.4,
+          "end": 56.0,
+          "text": "Ich mag diesen Tag."
+        },
+        {
+          "start": 56.0,
+          "end": 58.06,
+          "text": "Das ist mein Freund,"
+        },
+        {
+          "start": 59.67,
+          "end": 63.06,
+          "text": "Ich treffe meinen Freund. (Oh, meinen Freund …)"
+        },
+        {
+          "start": 63.06,
+          "end": 65.24,
+          "text": "Das ist mein Hund,"
+        },
+        {
+          "start": 66.4,
+          "end": 68.94,
+          "text": "Ich liebe meinen Hund."
+        },
+        {
+          "start": 70.61,
+          "end": 72.04,
+          "text": "Das ist ein Bus,"
+        },
+        {
+          "start": 72.36,
+          "end": 74.0,
+          "text": "Ich nehme einen Bus."
+        },
+        {
+          "start": 74.0,
+          "end": 75.7,
+          "text": "Das ist mein Bruder,"
+        },
+        {
+          "start": 75.72,
+          "end": 77.94,
+          "text": "Ich besuche meinen Bruder. (Hmm …)"
+        },
+        {
+          "start": 80.16,
+          "end": 82.54,
+          "text": "Ich bin ein guter Freund,"
+        },
+        {
+          "start": 82.92,
+          "end": 86.44,
+          "text": "Ich werde ein guter Mann."
+        },
+        {
+          "start": 87.74,
+          "end": 89.94,
+          "text": "Ich bleibe dein Freund,"
+        },
+        {
+          "start": 90.36,
+          "end": 94.44,
+          "text": "Ich brauche dich! (Oh, ich brauche dich!)"
+        }
+      ],
+      "recordingSha256": "9bc933b02aca03bd3975393f9703fd886a462e22b3773bcdec89ecef8aa78795",
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper small German word timestamps aligned to the 28 supplied reference lines. The sung outro is outside the reference sheet.",
+      "publishEstimatedReference": true
     },
     {
       "level": "A1",

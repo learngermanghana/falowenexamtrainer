@@ -275,3 +275,33 @@ body.song-detail-open .hero { display: none; }
  .player-cover{display:grid;width:48px;height:48px}
  .player-details{min-width:0;flex:1 1 120px}
 }
+
+.friend-grammar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+}
+.friend-grammar-nominative { --grammar-color: #9cf0b0; }
+.friend-grammar-verb { --grammar-color: #a8d6ff; }
+.friend-grammar-accusative { --grammar-color: #ffbc80; }
+.friend-grammar-legend li,
+.friend-grammar-line span {
+  color: #122230;
+  background: var(--grammar-color);
+  border-radius: .25em;
+  padding: .08em .25em;
+  box-decoration-break: clone;
+}
+.friend-grammar-line.is-active span {
+  animation: friend-grammar-highlight .3s ease-out;
+}
+@keyframes friend-grammar-highlight {
+  from { opacity: .55; box-shadow: 0 0 0 .28em var(--grammar-color); }
+  to { opacity: 1; box-shadow: 0 0 0 0 var(--grammar-color); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .friend-grammar-line.is-active span { animation: none; }
+}
