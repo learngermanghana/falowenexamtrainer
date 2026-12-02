@@ -26,6 +26,9 @@ test("loads only on demand and saves, reopens and edits own preparation",async()
   });
   render(<PresentationPreparation level="A2" day={1}/>);
   expect(global.fetch).not.toHaveBeenCalled();
+  expect(screen.getAllByRole("button")).toHaveLength(1);
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  expect(screen.queryByText(/Prepare your points before class/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
   await screen.findByText(task.prompt);
   fireEvent.change(screen.getByRole("textbox"),{target:{value:"Ich heiße Anna."}});
