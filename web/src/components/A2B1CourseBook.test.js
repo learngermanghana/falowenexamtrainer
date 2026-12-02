@@ -125,8 +125,8 @@ describe("A2 and B1 course books", () => {
       </ActualMemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
-    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assignment" }));
+    const sections = within(screen.getByRole("group", { name: "Assignment sections" }));
     for (const part of [1, 2, 3, 4]) {
       const button = sections.getByRole("button", { name: new RegExp(`^Teil ${part} ·`) });
       expect(button).toBeEnabled();
@@ -136,7 +136,7 @@ describe("A2 and B1 course books", () => {
     expect(screen.queryByText(/class notes/i)).not.toBeInTheDocument();
   });
 
-  test("displays the canonical Day 1 writing task under Workbook", () => {
+  test("displays the canonical Day 1 writing task under Assignment", () => {
     const ActualMemoryRouter = jest.requireActual("react-router-dom").MemoryRouter;
     const entry = "/campus/course/a2-day-2-small-talk?radio=done";
     render(
@@ -147,9 +147,9 @@ describe("A2 and B1 course books", () => {
       </ActualMemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
-    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
-    fireEvent.click(sections.getByRole("button", { name: "Teil 2 · Schreiben" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assignment" }));
+    const sections = within(screen.getByRole("group", { name: "Assignment sections" }));
+    fireEvent.click(sections.getByRole("button", { name: /^Teil 2 · Schreiben/ }));
     const writing = within(screen.getByRole("region", { name: "Teil 2 · Schreiben" }));
     const task = getA2GoetheWritingTask(1);
     expect(writing.getByRole("heading", { name: task.title })).toBeVisible();
