@@ -7,6 +7,7 @@ import AppBackButton from"./navigation/AppBackButton";
 import StudyPartner from "./A1StudyPartner";
 import LiveSpeakInlinePractice from "./LiveSpeakInlinePractice";
 import{EmbeddedSpeechPracticePanel}from"./selfLearning/EmbeddedPracticePanels";
+import{getTopicGamePath}from"../data/topicGames";
 import{AdvancedSelfLearningTabNav}from"./StandardWorkbookComponents";
 import{styles}from"../styles";
 import{getC2ExamStandard}from"../data/c2ExamStandardContent";
@@ -446,7 +447,7 @@ export default function C2UnifiedGuidedWorkbookPage({lesson}){
  const{byDay:c2CourseProgress}=useC2CourseProgress({enabled:true});
  const cycleStart=day%4===0?day-3:null;
  const cycleDays=cycleStart?Array.from({length:4},(_,index)=>cycleStart+index):[];
- const allowedViews=useMemo(()=>new Set(getC2DayTabs(day).map(({key})=>key)),[day]);
+ const allowedViews=useMemo(()=>new Set([...getC2DayTabs(day).map(({key})=>key),...(getTopicGamePath("C2",day)?["game"]:[])]),[day]);
  const storageKey=`falowen:c2:day${day}:unified-progress`;
  const requestedView=useMemo(()=>{
   const rawValue=new URLSearchParams(location.search||"").get("view")||"";
@@ -496,7 +497,7 @@ export default function C2UnifiedGuidedWorkbookPage({lesson}){
   </header>
 
   <AdvancedSelfLearningTabNav level="C2" day={day} activeTab={active} onChange={changeView}/>
-  <StudyPartner key={day} level="C2" section={active} lesson={{kind:"practice",day,chapter:mastery.chapter,title:standard.title,grammarFocus:standard.grammarFocus,skillFocus:skillLabel?.label}}/>
+  {active!=="game"&&<StudyPartner key={day} level="C2" section={active} lesson={{kind:"practice",day,chapter:mastery.chapter,title:standard.title,grammarFocus:standard.grammarFocus,skillFocus:skillLabel?.label}}/>}
 
   {active==="learn"?<Learn day={day} standard={standard} knowledge={knowledge} mastery={mastery} skillFocus={skillFocus} completed={progress.learnDone} onCompleteChange={learnDone=>setProgress(p=>({...p,learnDone}))}/>:null}
   {active==="lesen"?<ReadingPractice day={day} completed={progress.lesenDone} onCompleteChange={lesenDone=>setProgress(p=>({...p,lesenDone}))}/>:null}
