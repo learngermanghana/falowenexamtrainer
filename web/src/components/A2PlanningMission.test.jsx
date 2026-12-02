@@ -22,7 +22,7 @@ test("hotel plan validates budget and supports undo without double counting",()=
  expect(readGameStars("one","A2:9")).toBe(2);
  expect(readGameStars("two","A2:9")).toBe(0);
 });
-test("all six planning missions map to existing chapter cards with at least one feasible path",()=>{
+test("all fifteen planning missions map to existing chapter cards with at least one feasible path",()=>{
  const cards=getChapterCards("A2");
  for(const [id,m] of Object.entries(A2_PLANNING)){
   expect(cards.find(c=>c.id===id)).toEqual(expect.objectContaining({practice:false,title:m.title}));
@@ -34,6 +34,20 @@ test("all six planning missions map to existing chapter cards with at least one 
    if(time!==null)time-=choice[4];
   }
  }
+ expect(Object.keys(A2_PLANNING)).toHaveLength(15);
+ expect(cards.map(c=>c.day)).toEqual(Array.from({length:28},(_,i)=>i+1).filter(d=>d!==22));
+ expect(cards.every(c=>!c.practice)).toBe(true);
+ expect(A2_PLANNING["A2:22"]).toBeUndefined();
  expect(A2_PLANNING["A2:11"]).toBeUndefined();
  expect(A2_PLANNING["A2:13"]).toBeUndefined();
+});
+
+test("holiday budget accumulates across accommodation, activities and food",()=>{
+ render(<A2PlanningMission id="A2:24" storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Resort am Meer/);click("Zum Plan hinzufügen");expect(screen.getByRole("status")).toHaveTextContent("zu teuer");
+ click(/Pension/);click("Zum Plan hinzufügen");expect(screen.getByText("80 €",{exact:true})).toBeVisible();
+ click(/Geführte Wanderung/);click("Zum Plan hinzufügen");expect(screen.getByText("50 €",{exact:true})).toBeVisible();
+ click(/Picknickpaket/);click("Plan abschließen");expect(screen.getByText("10 €",{exact:true})).toBeVisible();
+ expect(readGameStars("one","A2:24")).toBe(2);expect(readGameStars("two","A2:24")).toBe(0);
 });
