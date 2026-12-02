@@ -320,7 +320,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
         const resolvedActiveTab = isTabLocked(activeTab) ? "grammar" : activeTab;
         return (
               <div style={{ ...styles.container, display: "grid", gap: 16 }}>
-                <div style={card}>
+                <div style={card} data-a2-b1-redundant-header>
                   <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
                   <span style={{ ...styles.badge, width: "fit-content" }}>
                     B1 · Day {config.day} · Kapitel {config.chapter}
@@ -335,9 +335,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                         ? `Today: Sprechen in class, then Teil 3 · Lesen and Teil 4 · ${part4Profile?.label || "Hören"}. Schreiben is not required for submission.`
                         : "Today: Sprechen in class, then Teil 3 · Lesen. Schreiben is not required for submission."))}
                   </p>
-                  {attemptState !== "active" && attemptState !== "loading" && !["overview", "game", "submit"].includes(resolvedActiveTab) && (
-                    <StudyPartner level="B1" key={resolvedAssignmentKey} lesson={{ kind: "assignment", day: config.day, chapter: String(resolvedAssignmentKey || "").startsWith("B1-") ? resolvedAssignmentKey.slice(3) : config.chapter, title: config.title, assignmentKey: resolvedAssignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: part4Profile?.label || "Listening preparation", music: "Music" })[resolvedActiveTab] || ""} />
-                  )}
                   <SectionImage image={config.heroImage} alt={config.heroAlt} />
                 </div>
                 <WorkbookTabNav
@@ -348,6 +345,9 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   ariaLabel={`B1 Day ${config.day} workbook sections`}
                 />
 
+                  {attemptState !== "active" && attemptState !== "loading" && !["overview", "game", "submit"].includes(resolvedActiveTab) && (
+                    <StudyPartner level="B1" key={resolvedAssignmentKey} lesson={{ kind: "assignment", day: config.day, chapter: String(resolvedAssignmentKey || "").startsWith("B1-") ? resolvedAssignmentKey.slice(3) : config.chapter, title: config.title, assignmentKey: resolvedAssignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: part4Profile?.label || "Listening preparation", music: "Music" })[resolvedActiveTab] || ""} />
+                  )}
                 <A2B1WorkbookGuidance level="B1" />
           
                 {resolvedActiveTab === "grammar" && (
