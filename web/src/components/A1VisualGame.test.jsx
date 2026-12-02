@@ -1,11 +1,12 @@
 import React from "react";
 import {fireEvent,render,screen} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
-import CampusGamesPage from "./CampusGamesPage";
+import A1ChapterGames from "./A1ChapterGames";
+function TestChapterHub(){const {user}=useAuth();return <A1ChapterGames key={user.uid} storageKey={"falowen:city:v1:"+user.uid+":a1-chapters:v1"} character="kwame" onExplore={()=>{}}/>;}
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"A1"}});});
-const mount=()=>render(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
+const mount=()=>render(<MemoryRouter><TestChapterHub/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 function place(person,slot){click("Select "+person);click("Place at "+slot);}
 function check(next="Nächste Runde"){click("Überprüfen");click(next);}
@@ -50,6 +51,6 @@ test("visual badges are account scoped, and previous chapter completion remains 
  localStorage.setItem("falowen:city:v1:one:a1-chapters:v1:visual:v1",JSON.stringify({"A1-6":{next:3,best:true}}));
  const view=mount();expect(screen.getByText("1 / 3 visual badges")).toBeInTheDocument();expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
  useAuth.mockReturnValue({user:{uid:"two"},studentProfile:{level:"A1"}});
- view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
+ view.rerender(<MemoryRouter><TestChapterHub/></MemoryRouter>);
  expect(screen.getByText("0 / 3 visual badges")).toBeInTheDocument();
 });
