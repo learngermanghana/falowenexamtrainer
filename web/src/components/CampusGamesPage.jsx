@@ -9,6 +9,7 @@ import CityLocationAdventure from "./CityLocationAdventure";
 import A1ChapterGames from "./A1ChapterGames";
 import TopicGame from "./TopicGame";
 import GameLibrary from "./GameLibrary";
+import GameFeedback, { useGameFeedback } from "./GameFeedback";
 import { getTopicGame, TOPIC_GAME_LEVELS } from "../data/topicGames";
 import {missionById} from "../data/a1ChapterGames";
 import {normalizeCourseLevel} from "../utils/levelAccess";
@@ -18,7 +19,7 @@ import "./CampusGamesPage.css";
 const LEVELS = ["A1", ...TOPIC_GAME_LEVELS, "C2"];
 const ADVENTURES = ["city", "shop", "restaurant", "station"];
 
-function CharacterGame({ storageKey, children }) {
+export function CharacterGame({ storageKey, children }) {
   const [character, setCharacter] = useState(() => {
     try { return getCharacter(localStorage.getItem(storageKey + ":character")).id; }
     catch { return "kwame"; }
@@ -57,7 +58,7 @@ export default function CampusGamesPage() {
   const active = chapter || topic || adventure;
   const activeKey = `${user.uid}:${chapter?.id || (topic ? topic.level + ":" + topic.day : adventure || "")}:${visual}`;
   return (
-    <section className="city-games game-library-shell" aria-label="Falowen Games">
+    <section className="city-games game-library-shell" aria-label="Falowen Games"><GameFeedback key={user.uid}>
       {!active ? <GameLibrary key={user.uid + ":" + level} level={level} levels={LEVELS} storageKey={storageKey}
         onLevel={next => setSearch({ level: next })}
         onChapter={(id, playVisual) => setSearch({ level: "A1", chapter: id, ...(playVisual ? { visual: "1" } : {}) })}
@@ -69,12 +70,13 @@ export default function CampusGamesPage() {
             : <CityGame storageKey={storageKey} initialMode={adventure} character={character} onBack={back} onExplore={openAdventure}/>
         }</CharacterGame>}
       </>}
-    </section>
+    </GameFeedback></section>
   );
 }
 function CityGame({storageKey,initialMode,character,onBack,onExplore}){
  const [state,setState]=useState(()=>{try{return restoreCity(localStorage.getItem(storageKey));}catch{return newGame();}});
  const mode=initialMode||"city";
+ const notify=useGameFeedback();
  const [step,setStep]=useState(0);
  const [best,setBest]=useState(()=>{try{return {shop:restoreShop(localStorage.getItem(storageKey+":shop:v1")).best,restaurant:restoreAdventure("restaurant",localStorage.getItem(storageKey+":restaurant:v1")).best,station:restoreAdventure("station",localStorage.getItem(storageKey+":station:v1")).best};}catch{return {shop:false,restaurant:false,station:false};}});
  const markBest=useCallback(kind=>setBest(old=>old[kind]?old:{...old,[kind]:true}),[]);
@@ -97,6 +99,7 @@ function CityGame({storageKey,initialMode,character,onBack,onExplore}){
  function advance(){
   const next=completeAnswer(state,choice);
   if(next===state)return;
+  if(next.mission===MISSIONS.length)notify("complete");
   setState(next);setChoice(null);setHint(false);setNotice("");
  }
  function restart(){
@@ -144,7 +147,7 @@ function CityGame({storageKey,initialMode,character,onBack,onExplore}){
       {mission.place==="shop"&&<button type="button" className="city-secondary" onClick={()=>onExplore("shop")}>Enter supermarket · Shopping adventure</button>}
       <p className="city-caption">Angekommen! · Question {state.question+1} of {mission.questions.length}</p>
       <h2>{question.prompt}</h2>
-      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>setChoice(i)}>{option}</button>)}
+      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>{setChoice(i);notify(i===question.correct?"correct":"retry");}}>{option}</button>)}
       <div role="status">{choice!==null&&(choice===question.correct?<p>Richtig! {question.feedback}</p>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>)}</div>
       {choice===question.correct&&<button onClick={advance}>{state.question+1===mission.questions.length?(state.mission===MISSIONS.length-1?"Finish game":"Next mission"):"Next question"}</button>}
      </>}
