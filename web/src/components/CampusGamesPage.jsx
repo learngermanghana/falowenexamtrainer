@@ -12,6 +12,7 @@ import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
 import {WORLDS,readWorldBest} from "./WorldMission";
+import {readRestaurantBest} from "./RestaurantServiceGame";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
@@ -31,6 +32,7 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
  const progress=restoreChapterProgress(read(storageKey+":a1-chapters:v1"));
  const visual=restoreVisualProgress(read(storageKey+":a1-chapters:v1:visual:v1"));
  function isComplete(c){
+  if(c.id==="A2:8")return readRestaurantBest(storageKey);
   if(WORLDS[c.id])return readWorldBest(storageKey,c.id);
   if(c.id==="A1-3")return restoreShop(read(storageKey+":shop:v1")).best;
   if(c.id==="A1-8")return restoreAdventure("station",read(storageKey+":station:v1")).best;
