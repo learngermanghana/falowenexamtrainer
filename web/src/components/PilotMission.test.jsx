@@ -38,7 +38,7 @@ test.each(["A","B"])("B1 accepts initial Wohnung %s and reevaluates changed requ
  click("Wohnung "+first+" wählen"); click("Weiter");
  click("Wohnung B wählen"); expect(screen.getByRole("status")).toHaveTextContent("neue Bedingung");
  click("Wohnung A wählen"); click("Weiter");
- click("Ich würde A wählen, weil der Arbeitsweg kürzer ist."); click("Fertig");
+ click("Ich würde A wählen, weil der Weg zum Bahnhof kürzer ist."); click("Fertig");
  expect(screen.getByText(/Erste Wahl: Wohnung/)).toHaveTextContent("Neue Wahl: Wohnung A");
 });
 test("only exact pilot assignment IDs offer a launcher", () => {
