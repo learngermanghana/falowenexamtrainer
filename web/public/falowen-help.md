@@ -99,6 +99,8 @@ A1 mixes foundation lessons, self-practice and teacher-marked assignments. AI as
 
 A1 tutor-marked lessons group activities into **Overview**, **Music**, **Grammar**, **Workbook** and **Game** where available. Workbook contains the assignment sections and **Review & Submit**. Game opens the matching chapter mission when one has been published.
 
+Topic games are available for regular A2–C1 lesson days. On A2/B1, choose **Game** in the lesson. On B2/C1, use **Game · Optional practice** to open the matching scenario in Games. You can also browse by level and day in **Games → Topic games**.
+
 ### A2 and B1
 
 A2 and B1 standard lessons have **Overview**, **Music**, **Workbook**, and **Game** tabs. Start in **Overview** to see what to do that day. **Music** and **Game** are optional practice. Open **Workbook** for Grammar, Teil 1–4 where included, and Submit. **Teil 1 · Sprechen** is group practice in class. Where Falowen Radio is required, it comes before the workbook. The workbook shows how many required parts are ready from saved answers. In **Submit**, use the checklist to review those parts and open any unfinished work. The submission confirmation checkbox is still required.

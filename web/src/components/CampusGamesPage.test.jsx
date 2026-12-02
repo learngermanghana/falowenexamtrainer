@@ -37,3 +37,11 @@ test("opens the requested A1 chapter for a learner enrolled above A1", () => {
   expect(screen.getByRole("button", { name: /All A1 chapters/ })).toBeVisible();
   expect(screen.getByText("Day 16 · Kapitel 10")).toBeVisible();
 });
+
+test("opens a specific topic and can switch level and day", () => {
+  render(<MemoryRouter initialEntries={["/campus/games?level=C1&day=17"]}><CampusGamesPage /></MemoryRouter>);
+  expect(screen.getByRole("heading", { name: "Scham am Fluss" })).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Level"), { target: { value: "A2" } });
+  fireEvent.change(screen.getByLabelText("Lesson"), { target: { value: "8" } });
+  expect(screen.getByRole("heading", { name: "Eine Bestellung retten" })).toBeVisible();
+});

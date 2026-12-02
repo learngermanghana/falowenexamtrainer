@@ -133,9 +133,21 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("references");
 
     fireEvent.click(screen.getByRole("button", { name: "Game" }));
-    expect(screen.getByRole("link", { name: "Open Falowen Games" })).toHaveAttribute("href", "/campus/games");
+    expect(screen.getByRole("heading", { name: "Stadt oder Land?" })).toBeVisible();
     expect(screen.getByTestId("location-search")).toHaveTextContent("view=game");
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
+  });
+
+  test.each([["B2", 10], ["C1", 17]])("links %s Umwelt lessons to the corresponding game", (level, day) => {
+    render(
+      <MemoryRouter>
+        <AdvancedSelfLearningTabNav level={level} day={day} activeTab={null} onChange={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Game · Optional practice" })).toHaveAttribute(
+      "href",
+      `/campus/games?level=${level}&day=${day}`,
+    );
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {
