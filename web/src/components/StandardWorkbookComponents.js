@@ -5,7 +5,7 @@ import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavig
 import { A2B1LearningResources } from "./BookPdfDownloadInjector";
 import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
 import { normalizeA2B1SectionView, normalizeAdvancedSectionView, replaceLessonView } from "../utils/lessonSectionDeepLinks";
 import { getC2DayTabs } from "../data/c2SkillCycle";
@@ -356,7 +356,7 @@ export const WorkbookTabNav = ({
           })}
         </div>
 
-        {workbookTools}
+        {activeTab !== "game" && workbookTools}
       </nav>}
 
       {legacyGrammarContext ? (
@@ -397,11 +397,12 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
   const normalizedLevel = String(level || "").toUpperCase();
 
   const gamePath = getTopicGamePath(normalizedLevel, day);
-  const rotatingTabs = normalizedLevel === "C2"
+  const baseTabs = normalizedLevel === "C2"
     ? getC2DayTabs(day)
     : normalizedLevel === "B2"
       ? getB2DayTabs(day)
       : B2_C1_WORKBOOK_TABS;
+  const rotatingTabs = gamePath ? [...baseTabs, { key: "game", label: "Game", description: "Optional practice" }] : baseTabs;
   const rotatingKeys = useMemo(() => new Set(rotatingTabs.map((tab) => tab.key)), [rotatingTabs]);
   const requestedView = useMemo(
     () => normalizeAdvancedSectionView(new URLSearchParams(location.search || "").get("view") || ""),
@@ -440,9 +441,9 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
         renderLegacyGrammarPanel={false}
       />
     </div>
-    {gamePath && <Link className="topic-game-launcher" to={gamePath}>Game · Optional practice</Link>}
+    {gamePath && activeTab === "game" && <LessonGamePanel level={normalizedLevel} day={day} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
-    {normalizedLevel === "C1" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
+    {normalizedLevel === "C1" && activeTab !== "game" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>
   );
 };
