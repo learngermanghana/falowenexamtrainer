@@ -2,6 +2,8 @@ import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
+import { A2B1LearningResources } from "./BookPdfDownloadInjector";
+import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
@@ -215,7 +217,9 @@ export const WorkbookTabNav = ({
   const canOpenPart = (key) => effectiveKeys.has(key) && !isTabLocked(key);
 
   const navRef = useRef(null);
-  const workbookNavigationKey = legacyGrammarContext
+  const overviewLesson = legacyGrammarContext ? getA2B1LessonProfile(legacyGrammarContext.level, legacyGrammarContext.day) : null;
+  const requiredParts = new Set((overviewLesson?.requiredSubmissionParts || []).map(({ number }) => Number(number)));
+  const workbookNavigationKey = activeTab !== "overview" && legacyGrammarContext
     ? `${legacyGrammarContext.level}-${legacyGrammarContext.day}`
     : "";
 
@@ -255,6 +259,7 @@ export const WorkbookTabNav = ({
         <>
           <LessonActivityNavigation
             label={ariaLabel}
+            compact
             workbookNavigation
             navigationRef={navRef}
             primary={[{ key: "overview", label: "Overview" }, ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label }))]}
@@ -265,18 +270,38 @@ export const WorkbookTabNav = ({
           />
           {workbookTools}
           {activeTab === "overview" && (
-            <section className="lesson-activity-panel" aria-label="Lesson overview">
-              <h2>{legacyGrammarContext.level} · Day {legacyGrammarContext.day}</h2>
-              <ol>
-                {effectiveKeys.has("grammar") && <li>Read the Grammar notes in Workbook.</li>}
-                {effectiveKeys.has("sprechen") && <li>Prepare Teil 1 · Sprechen for group practice.</li>}
-                {workbookTabs.filter(({ key }) => !["grammar", "sprechen", "submit"].includes(key)).map(({ key, label, description }) => (
-                  <li key={key}>Complete {label}{description ? ` · ${description}` : ""} in Workbook.</li>
-                ))}
-                {effectiveKeys.has("submit") && <li>Open Submit in Workbook and send your required answers.</li>}
-              </ol>
-              <p>Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
-            </section>
+            <div className="a2-b1-overview">
+              <section className="lesson-activity-panel a2-b1-learning-plan" aria-label="Lesson overview">
+                <h2>Your learning plan</h2>
+                <p>Review the grammar, prepare for class and complete today's required activities.</p>
+                {workbookTabs.some(({ key }) => key !== "submit" && canOpenPart(key)) && (
+                  <button type="button" className="a2-b1-primary-action" onClick={() => selectTab(workbookTabs.find(({ key }) => key !== "submit" && canOpenPart(key)).key)}>Open workbook →</button>
+                )}
+                <h3>Today's activities</h3>
+                <div className="a2-b1-activity-list">
+                  {workbookTabs.filter(({ key }) => key !== "submit").map(({ key, label, description }) => {
+                    const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4 }[key];
+                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen" : [label, description].filter(Boolean).join(" · ");
+                    const hint = { grammar: "Review the grammar notes.", sprechen: "Prepare your class presentation.", schreiben: "Complete your writing task.", lesen: "Read and answer the questions.", hoeren: sectionProfile?.part4 === "reading" ? "Read and complete the exercise." : "Listen and complete the exercise." }[key];
+                    const status = key === "grammar" ? "Review" : key === "sprechen" ? "In class" : requiredParts.has(number) ? "Required" : "Practice";
+                    return (
+                      <button type="button" key={key} className="a2-b1-activity-link" disabled={!canOpenPart(key)} onClick={() => selectTab(key)}>
+                        <span><strong>{heading}</strong><small>{hint}</small></span>
+                        <span className="a2-b1-activity-status">{status} <span aria-hidden="true">›</span></span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {effectiveKeys.has("submit") && (
+                  <div className="a2-b1-submit-row">
+                    <span>Send your required answers when you're ready.</span>
+                    <button type="button" disabled={!canOpenPart("submit")} onClick={() => selectTab("submit")}>Go to Submit →</button>
+                  </div>
+                )}
+                <p className="a2-b1-optional-note">Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
+              </section>
+              <A2B1LearningResources level={legacyGrammarContext.level} day={legacyGrammarContext.day} />
+            </div>
           )}
           {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} />}
         </>
