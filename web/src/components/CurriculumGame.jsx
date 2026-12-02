@@ -4,6 +4,7 @@ import ChapterAdventure,{CHAPTER_ADVENTURES} from "./ChapterAdventure";
 import TopicGame from "./TopicGame";
 import PilotMission from "./PilotMission";
 import RestaurantServiceGame from "./RestaurantServiceGame";
+import RailwayJourney from "./RailwayJourney";
 import JobInterviewGame from "./JobInterviewGame";
 import WorldMission,{WORLDS} from "./WorldMission";
 import {VISUAL_GAMES} from "../data/a1VisualGames";
@@ -20,7 +21,8 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  let character="kwame";
  if(storageKey)try{character=getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{}
  let game;
- if(kind&&storageKey)game=<ChapterAdventure kind={kind} storageKey={storageKey} identity={identity}/>;
+ if(identity==="A2:11")game=<RailwayJourney storageKey={storageKey}/>;
+ else if(kind&&storageKey)game=<ChapterAdventure kind={kind} storageKey={storageKey} identity={identity}/>;
  else if(WORLDS[identity])game=<WorldMission key={storageKey+":"+identity} id={identity} storageKey={storageKey}/>;
  else if(identity==="A2:13")game=<JobInterviewGame storageKey={storageKey}/>;
  else if(identity==="A2:8")game=<RestaurantServiceGame storageKey={storageKey}/>;
