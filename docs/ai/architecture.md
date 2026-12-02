@@ -137,6 +137,8 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Falowen Games
 
+The library separates Interactive Games from compact Quick Practice cards while retaining chapter filters and deep links. A2 Days 1–7 use A2VisualMission with two authored object/schedule selection rounds per day, including backpack comparisons, person identification, meeting and leisure constraints, furniture placement feedback, and rental comparisons. The missions use existing local best-star rewards and optional local audio. Replay rotates choices, not new scenario content. Unsupported voice controls are hidden with a short text fallback. The remaining short exercises stay explicitly labelled Quick Practice.
+
 CurriculumGame lazy-loads the selected activity with a loading message and reload recovery boundary. The library imports pure curriculumGameMetadata rather than playable React modules. The six-stage A2 interview reconciles the earlier expansion with local audio and best-star rewards; legacy completion flags remain intact. Keep legacy engines until their usage and regression coverage are verified. Bundle size and device performance require release measurement.
 
 GameScene provides original inline SVG environments for library cards and selected restaurant, decision, pharmacy and banking activities. GameListen supplies opt-in prompt audio for those worlds, the interview and the railway: only installed German voices explicitly marked localService are accepted, with text fallback and cancellation on prompt changes, unmount or hidden document. No external art, audio endpoints or autoplay. Scoped responsive controls and reduced-motion styles preserve existing gameplay and academic content.
