@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from "react";
 import "./CurriculumGames.css";
+import {saveGameStars,starsForErrors} from "../data/gameRewards";
 
 // Original fictional, ungraded A2 interview mission. Selecting a document
 // changes the interviewer's response; no personal data is collected.
@@ -17,6 +18,7 @@ const rounds=[
 export default function JobInterviewGame({storageKey}){
  const [round,setRound]=useState(0),[selected,setSelected]=useState(null),[attempts,setAttempts]=useState(0);
  const done=round===rounds.length;
+ useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:13",starsForErrors(attempts,3));},[done,storageKey,attempts]);
  const current=rounds[round],correct=selected===current?.answer;
  useEffect(()=>{if(done&&storageKey)try{localStorage.setItem(storageKey+":A2:13:best","true");}catch{}},[done,storageKey]);
  const restart=()=>{setRound(0);setSelected(null);setAttempts(0);};

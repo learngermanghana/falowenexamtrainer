@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from "react";
 import "./CurriculumGames.css";
+import {saveGameStars,starsForErrors} from "../data/gameRewards";
 
 const journeys=[
  {destination:"Köln",via:"Frankfurt",deadline:"12:00",budget:3500,first:[["RE 21","Frankfurt","09:00","10:00",2,1800],["IC 40","Köln","09:15","11:00",4,4900],["RE 32","Frankfurt","10:00","11:00",1,1800]],second:[["RE 7","Köln","10:25","11:40",5,1400],["RE 8","Köln","09:50","11:05",3,1200],["RE 9","Bonn","10:30","11:45",2,1200]],firstId:"RE 21",secondId:"RE 7",changed:6},
@@ -12,6 +13,7 @@ export function readRailBest(k){if(!k)return false;try{return localStorage.getIt
 export default function RailwayJourney({storageKey}){
  const [variant,setVariant]=useState(0),[step,setStep]=useState(0),[errors,setErrors]=useState(0),[notice,setNotice]=useState(""),[saveError,setSaveError]=useState(false);
  const j=journeys[variant],first=j.first.find(r=>r[0]===j.firstId),second=j.second.find(r=>r[0]===j.secondId),done=step===4;
+ useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:11",starsForErrors(errors,3));},[done,storageKey,errors]);
  useEffect(()=>{if(done&&storageKey)try{localStorage.setItem(key(storageKey),"true");}catch{setSaveError(true);}},[done,storageKey]);
  function choose(ok,good,bad){if(ok){setStep(n=>n+1);setNotice(good);}else{setErrors(n=>n+1);setNotice(bad);}}
  function restart(){setVariant(v=>(v+1)%journeys.length);setStep(0);setErrors(0);setNotice("");}
