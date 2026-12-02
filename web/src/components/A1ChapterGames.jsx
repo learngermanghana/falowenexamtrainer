@@ -3,6 +3,7 @@ import CityAvatar from "./CityAvatar";
 import { PilotMissionLauncher } from "./PilotMission";
 import A1SpeakingStudio from "./A1SpeakingStudio";
 import A1VisualGame from "./A1VisualGame";
+import KasusParkGame from "./KasusParkGame";
 import {VISUAL_GAMES,restoreVisualProgress,visualProgress,advanceVisual,replayVisual} from "../data/a1VisualGames";
 import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress,advanceChapter,replayChapter,shuffledCards,isCorrect} from "../data/a1ChapterGames";
 
@@ -24,6 +25,7 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
  const visualCompleted=Object.keys(VISUAL_GAMES).filter(id=>visualProgress(visual,id).best).length;
  const recommended=A1_GAME_MISSIONS.find(m=>!chapterProgress(progress,m.id).best);
  const mission=missionById(active),p=mission?chapterProgress(progress,mission.id):null;
+ const isKasusPark=mission?.id==="A1-5";
  const visualGame=mission&&VISUAL_GAMES[mission.id];
  const visualState=visualGame?visualProgress(visual,mission.id):null;
  function next(value){setProgress(prev=>advanceChapter(prev,mission.id,value));}
@@ -35,11 +37,11 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
   {saveError&&<p role="status">Local storage is unavailable. Progress may not survive reload.</p>}
   {mission?<div className="a1-active-mission">
    <button type="button" className="city-secondary" onClick={closeChapter}>← All A1 chapters</button>
-   <div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>
+   {isKasusPark?<KasusParkGame mission={mission} round={p.next} onNext={next}/>:<div className="city-list"><span className="city-eyebrow">{groupLabel(mission)}</span><h3>{mission.icon} {mission.name}</h3><p>{mission.title}</p><p>{mission.scene}</p></div>}
    <PilotMissionLauncher key={mission.id} id={mission.id}/>
    {visualActive&&visualGame?<A1VisualGame key={mission.id} id={mission.id} progress={visualState} character={character} onAnswer={value=>setVisual(old=>advanceVisual(old,mission.id,value))} onReplay={()=>setVisual(old=>replayVisual(old,mission.id))} onBack={()=>setVisualActive(false)}/>:<>
     {visualGame&&<div className="a1-visual-feature"><div><strong>{visualGame.icon} {visualGame.name}</strong><p>{visualState.best?"Visual badge earned · play again":visualState.next?"Resume visual game · "+visualState.next+"/3 rounds":"3 interactive visual rounds"}</p></div><button type="button" onClick={()=>setVisualActive(true)}>Play visual game</button></div>}
-   {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p><p>Speaking activities are self-practice, not assessed recordings.</p>{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={closeChapter}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:<>
+   {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p>{!isKasusPark&&<p>Speaking activities are self-practice, not assessed recordings.</p>}{mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}<button type="button" onClick={closeChapter}>Choose another chapter</button><button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:!isKasusPark&&<>
     <p className="city-caption">Challenge {p.next+1} / {mission.steps.length} · {p.best?"Previously completed":"In progress"}</p>
     {mission.steps[p.next].type==="oral"?<A1SpeakingStudio key={mission.id+":"+p.next} step={mission.steps[p.next]} onNext={next}/>:<ChapterChallenge key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>}
    </>}
