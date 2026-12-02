@@ -2,10 +2,11 @@ import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import DecisionWorld,{getDecisionWorld,decisionTotals} from "./DecisionWorld";
 import {getTopicGame} from "../data/topicGames";
+import {getChapterCards} from "./CampusGamesPage";
 import {readGameStars} from "../data/gameRewards";
 beforeEach(()=>localStorage.clear());
 test("decision worlds map to existing curriculum days",()=>{
- for(const id of ["B1:4","B1:27","B2:4","B2:10","C1:3","C1:17"]){
+ for(const id of ["B1:1","B1:2","B1:3","B1:4","B1:5","B1:6","B1:7","B1:27","B2:4","B2:10","C1:3","C1:17"]){
   const [level,day]=id.split(":");expect(getTopicGame(level,day)).toBeTruthy();expect(getDecisionWorld(id).rounds).toHaveLength(3);
  }
  expect(getDecisionWorld("A2:1")).toBeNull();
@@ -19,4 +20,17 @@ test("housing choices produce consequences and participation reward without grad
  click("Weiter");click(/ruhigen Arbeitsplatz/);click("Weiter");click(/Vertrag und die Nebenkosten/);click("Bilanz ansehen");
  expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);expect(readGameStars("two","B1:4")).toBe(0);
  click("Erneut spielen");expect(screen.getByText("Besichtigung")).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);
+});
+
+test("first seven B1 chapters are interactive, with valid consequence dimensions",()=>{
+ const cards=getChapterCards("B1").filter(c=>c.day>=1&&c.day<=7);
+ expect(cards.map(c=>c.day)).toEqual([1,2,3,4,5,6,7]);
+ for(const c of cards){const w=getDecisionWorld(c.id);expect(c.practice).toBe(false);expect(c.title).toBe(w.title);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+});
+test("dream planning records choices and gives a participation reward",()=>{
+ render(<DecisionWorld id="B1:1" storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/zwei Wochen eine Stadt besuchen/);expect(screen.getByRole("status")).toHaveTextContent("Ersparnisse");click("Weiter");
+ expect(screen.getByText("Bisherige Entscheidungen")).toBeVisible();click(/Teilzeit arbeiten/);click("Weiter");click(/Abreise verschieben/);click("Bilanz ansehen");
+ expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
 });
