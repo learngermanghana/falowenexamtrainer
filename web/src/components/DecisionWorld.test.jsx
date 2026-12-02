@@ -48,3 +48,15 @@ test("a tentative choice can be reconsidered without double counting",()=>{
  click(/vertrauten Person/);expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","2");click("Weiter");expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","2");
  expect(readGameStars("one","B1:10")).toBe(0);
 });
+
+test("B1 days 15–22 map to eight interactive decision worlds",()=>{
+ const cards=getChapterCards("B1").filter(c=>c.day>=15&&c.day<=22);
+ expect(cards.map(c=>c.day)).toEqual([15,16,17,18,19,20,21,22]);
+ for(const c of cards){expect(c.practice).toBe(false);const w=getDecisionWorld(c.id);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+});
+test("interview decisions preserve history and earn participation only at completion",()=>{
+ render(<DecisionWorld id="B1:19" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Termine organisiert/);click("Weiter");expect(readGameStars("one","B1:19")).toBe(0);
+ click(/Fehler und wie/);click("Weiter");click(/Einarbeitung/);click("Bilanz ansehen");
+ expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
+});
