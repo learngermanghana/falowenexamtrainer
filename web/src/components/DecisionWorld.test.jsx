@@ -34,3 +34,17 @@ test("dream planning records choices and gives a participation reward",()=>{
  expect(screen.getByText("Bisherige Entscheidungen")).toBeVisible();click(/Teilzeit arbeiten/);click("Weiter");click(/Abreise verschieben/);click("Bilanz ansehen");
  expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
 });
+
+test("B1 days 8–14 map to interactive worlds with three rounds",()=>{
+ const cards=getChapterCards("B1").filter(c=>c.day>=8&&c.day<=14);
+ expect(cards.map(c=>c.day)).toEqual([8,9,10,11,12,13,14]);
+ for(const c of cards){expect(c.practice).toBe(false);const w=getDecisionWorld(c.id);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+});
+test("a tentative choice can be reconsidered without double counting",()=>{
+ render(<DecisionWorld id="B1:10" storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Chats stumm/);expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","3");
+ click("Andere Entscheidung ausprobieren");expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","0");
+ click(/vertrauten Person/);expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","2");click("Weiter");expect(screen.getByRole("meter",{name:"Ruhe"})).toHaveAttribute("value","2");
+ expect(readGameStars("one","B1:10")).toBe(0);
+});
