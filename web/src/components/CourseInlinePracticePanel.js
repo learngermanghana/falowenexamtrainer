@@ -111,6 +111,9 @@ const CourseInlinePracticePanel = ({
       topicLock: true,
     };
   }, [description, speakingContext, title, type]);
+  const hideWorkbookSpeakingChat = type === "speaking" && ["A2", "B1"].includes(
+    String(routeSpeakingContext().level || resolvedSpeakingContext.level || "").toUpperCase(),
+  );
   const resolvedWritingContext = useMemo(() => {
     if (type !== "writing") return {};
     const routeContext = routeWritingContext();
@@ -135,14 +138,21 @@ const CourseInlinePracticePanel = ({
     type === "writing" && (writingLevel === "A2" || writingLevel === "B1");
 
   useEffect(() => {
-    if (type !== "speaking" || typeof window === "undefined") return undefined;
+    if (type !== "speaking" || hideWorkbookSpeakingChat || typeof window === "undefined") return undefined;
     window.__FALOWEN_COURSE_SPEAKING_CONTEXT__ = resolvedSpeakingContext;
     return () => {
       if (window.__FALOWEN_COURSE_SPEAKING_CONTEXT__ === resolvedSpeakingContext) {
         delete window.__FALOWEN_COURSE_SPEAKING_CONTEXT__;
       }
     };
-  }, [resolvedSpeakingContext, type]);
+  }, [resolvedSpeakingContext, type, hideWorkbookSpeakingChat]);
+
+  // A2/B1 learners prepare presentations in the workbook and can practise
+  // independently with Study Buddy or ChatGPT. Do not mount the free-chat UI.
+  // Retain the historical Small Talk mind map, which is independent of chat.
+  if (hideWorkbookSpeakingChat) {
+    return speakingMindMap ? <SpeakingMindMap config={speakingMindMap} /> : null;
+  }
 
   const renderedPractice = config.render(
     type === "speaking" ? resolvedSpeakingContext : resolvedWritingContext,

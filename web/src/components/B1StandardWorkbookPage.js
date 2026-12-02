@@ -356,7 +356,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   </section>
                 )}
           
-                {resolvedActiveTab === "sprechen" && <PresentationPreparation level="B1" day={config.day} />}
                 {renderSections && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
                   React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, prepared, setPreparedFor, listening, lessonProfile })
                 ) : (
@@ -613,6 +612,8 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
           
                   </>
                 )}
+
+                {resolvedActiveTab === "sprechen" && <PresentationPreparation level="B1" day={config.day} />}
 
                 {renderSections && resolvedActiveTab === "lesen" ? (
                   <A2B1ReadingQualityChallenge level="B1" day={config.day} />

@@ -7,7 +7,6 @@ import StudyPartner from "./A1StudyPartner";
 import ContextualAssignmentSubmissionPage from "./ContextualAssignmentSubmissionPage";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import CourseInlinePracticePanel from "./CourseInlinePracticePanel";
-import SpeakingPracticeTimerCard from "./SpeakingPracticeTimerCard";
 import SpeakingMindMap from "./SpeakingMindMap";
 import PresentationPreparation from "./PresentationPreparation";
 import { A2B1WorkbookGuidance, WorkbookSubmissionReminder } from "./A2B1WorkbookGuidance";
@@ -278,14 +277,13 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}
 
           {displayedActiveTab === "sprechen" && <div style={card}>
-            <PresentationPreparation level="A2" day={day} />
             <HeroImage type="sprechen" alt="Students speaking together during German class" />
             <h2 style={sectionTitle}>Teil 1 · Sprechen (Group Practice)</h2>
             {mindMapOnlySpeaking ? null : <A2SecondStageSpeakingUpgrade day={day} />}
             {sprechenContent ? sprechenContent : <><SpeakingMindMap config={getA2SpeakingMindMap(day)} />{!mindMapOnlySpeaking && showSpeakingTaskCard ? <WorkbookTaskCard eyebrow="Speaking practice" title={topicPrompt || title} practiceOnly><p style={{ margin: 0 }}>Prepare a short A2 answer. Use a simple structure: Einleitung → 2–3 details → example → short ending.</p><ul style={listSpacing}><li>Use connectors like <strong>und</strong>, <strong>oder</strong>, <strong>weil</strong>, <strong>deshalb</strong>.</li><li>Speak clearly for 30–60 seconds.</li><li>This part is practice only; submit required final answers in the Submit tab.</li></ul></WorkbookTaskCard> : null}</>}
-            <SpeakingPracticeTimerCard />
             <CourseInlinePracticePanel type="speaking" />
             <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
+            <PresentationPreparation level="A2" day={day} />
           </div>}
 
           {writingRequired && displayedActiveTab === "schreiben" && <div style={card}>

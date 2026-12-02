@@ -57,8 +57,7 @@ function PreparationEditor({ user, level, day }) {
     finally { setBusy(false); }
   }
   return <section aria-label="Classroom presentation preparation" style={{ border: "1px solid #ccd8e7", borderRadius: 12, padding: 16, display: "grid", gap: 10, minWidth: 0 }}>
-    <strong>Prepare your presentation</strong>
-    <p style={{ margin: 0 }}>Prepare your points before class. Your teacher can display your saved text in the matching presentation slide. This is classroom practice, not a graded submission.</p>
+    {open && <p style={{ margin: 0 }}>Prepare your points before class. Your teacher can display your saved text in the matching presentation slide. This is classroom practice, not a graded submission.</p>}
     {!open && <button type="button" onClick={() => { setOpen(true); load(); }}>Prepare your presentation</button>}
     {open && !data && <>{busy ? <p role="status">Loading your presentation…</p> : <button type="button" onClick={() => load()}>Retry loading</button>}</>}
     {open && data && <>

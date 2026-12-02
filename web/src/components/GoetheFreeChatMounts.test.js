@@ -5,10 +5,11 @@ const webRoot = process.cwd();
 const read = (relativePath) => fs.readFileSync(path.join(webRoot, relativePath), "utf8");
 
 describe("course Goethe free chat mounts", () => {
-  test("A2 and B1 workbook speaking uses GoetheFreeChatPage directly", () => {
+  test("A2 and B1 workbook speaking suppresses the shared free chat before mounting", () => {
     const source = read("src/components/CourseInlinePracticePanel.js");
     expect(source).toContain('import GoetheFreeChatPage from "./GoetheFreeChatPage";');
-    expect(source).toContain("<GoetheFreeChatPage");
+    expect(source).toContain("if (hideWorkbookSpeakingChat)");
+    expect(source.indexOf("if (hideWorkbookSpeakingChat)")).toBeLessThan(source.indexOf("const renderedPractice = config.render"));
     expect(source).not.toContain('<SpeakingPage mode="course"');
   });
 

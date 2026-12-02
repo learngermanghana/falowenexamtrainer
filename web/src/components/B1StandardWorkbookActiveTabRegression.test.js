@@ -31,3 +31,12 @@ describe("B1StandardWorkbookPage active-tab runtime safety", () => {
     expect(source).toContain("displayedActiveTab: resolvedActiveTab");
   });
 });
+
+
+test("presentation preparation follows native and custom B1 speaking content", () => {
+  const source = require("fs").readFileSync(require("path").resolve(__dirname, "B1StandardWorkbookPage.js"), "utf8");
+  const preparation = source.indexOf('<PresentationPreparation level="B1" day={config.day} />');
+  expect(preparation).toBeGreaterThan(source.indexOf("React.createElement(renderSections"));
+  expect(preparation).toBeGreaterThan(source.indexOf('<CourseInlinePracticePanel type="speaking" />'));
+  expect(source).not.toContain("SpeakingPracticeTimerCard");
+});
