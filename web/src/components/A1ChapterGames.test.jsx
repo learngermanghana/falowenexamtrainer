@@ -86,7 +86,7 @@ test("chapter progress is account-scoped",()=>{
 });
 
 test("Kasus-Werkstatt advances the dog with drag and tap and resumes the walk", () => {
- const open = () => render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-5"]}><CampusGamesPage /></MemoryRouter>);
+ const open = () => render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-5"]}><TestChapterHub initialChapter="A1-5" /></MemoryRouter>);
  const view = open();
  expect(screen.getByRole("img", { name: "Dog at the Gate" })).toBeInTheDocument();
  click("Den");
