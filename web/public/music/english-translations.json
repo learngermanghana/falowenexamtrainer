@@ -10476,6 +10476,128 @@
           "en": "I start on Monday …"
         }
       ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/a1/day-09/Mein Bester Freund.mp3",
+      "level": "A1",
+      "day": 9,
+      "assignmentKey": "A1-5",
+      "draftTitle": "Mein Bester Freund",
+      "lines": [
+        {
+          "de": "Paul ist mein bester Freund,",
+          "en": "Paul is my best friend,"
+        },
+        {
+          "de": "Er wird ein guter Koch.",
+          "en": "He will become a good cook."
+        },
+        {
+          "de": "Er bleibt mein bester Freund,",
+          "en": "He remains my best friend,"
+        },
+        {
+          "de": "Auch nach vielen Jahren.",
+          "en": "Even after many years."
+        },
+        {
+          "de": "Das ist mein Freund,",
+          "en": "This is my friend,"
+        },
+        {
+          "de": "Ich treffe meinen Freund.",
+          "en": "I meet my friend."
+        },
+        {
+          "de": "Das ist mein Hund,",
+          "en": "This is my dog,"
+        },
+        {
+          "de": "Ich liebe meinen Hund.",
+          "en": "I love my dog."
+        },
+        {
+          "de": "Ich habe einen Hund,",
+          "en": "I have a dog,"
+        },
+        {
+          "de": "Ich brauche einen Tisch.",
+          "en": "I need a table."
+        },
+        {
+          "de": "Ich kaufe einen Stuhl,",
+          "en": "I buy a chair,"
+        },
+        {
+          "de": "Ich suche meinen Schlüssel.",
+          "en": "I look for my key."
+        },
+        {
+          "de": "Ich finde meinen Schlüssel,",
+          "en": "I find my key,"
+        },
+        {
+          "de": "Ich sehe einen Bus.",
+          "en": "I see a bus."
+        },
+        {
+          "de": "Ich besuche meinen Bruder,",
+          "en": "I visit my brother,"
+        },
+        {
+          "de": "Ich mag diesen Tag.",
+          "en": "I like this day."
+        },
+        {
+          "de": "Das ist mein Freund,",
+          "en": "This is my friend,"
+        },
+        {
+          "de": "Ich treffe meinen Freund. (Oh, meinen Freund …)",
+          "en": "I meet my friend. (Oh, my friend …)"
+        },
+        {
+          "de": "Das ist mein Hund,",
+          "en": "This is my dog,"
+        },
+        {
+          "de": "Ich liebe meinen Hund.",
+          "en": "I love my dog."
+        },
+        {
+          "de": "Das ist ein Bus,",
+          "en": "This is a bus,"
+        },
+        {
+          "de": "Ich nehme einen Bus.",
+          "en": "I take a bus."
+        },
+        {
+          "de": "Das ist mein Bruder,",
+          "en": "This is my brother,"
+        },
+        {
+          "de": "Ich besuche meinen Bruder. (Hmm …)",
+          "en": "I visit my brother. (Hmm …)"
+        },
+        {
+          "de": "Ich bin ein guter Freund,",
+          "en": "I am a good friend,"
+        },
+        {
+          "de": "Ich werde ein guter Mann.",
+          "en": "I will become a good man."
+        },
+        {
+          "de": "Ich bleibe dein Freund,",
+          "en": "I remain your friend,"
+        },
+        {
+          "de": "Ich brauche dich! (Oh, ich brauche dich!)",
+          "en": "I need you! (Oh, I need you!)"
+        }
+      ]
     }
   ],
   "transcripts": [
