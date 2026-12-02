@@ -1,5 +1,6 @@
 import React from "react";
 const themes=[
+ [/b2:23(?!\d)|datenschutz-labor/i,"offline"],[/b2:24(?!\d)|medizin der zukunft/i,"clinic"],[/b2:25(?!\d)|tourismusrat/i,"travel"],[/b2:26(?!\d)|integrationsforum/i,"classroom"],[/b2:27(?!\d)|gesellschaftsrat/i,"friends"],
  [/b2:17(?!\d)|familienrat/i,"friends"],[/b2:19(?!\d)|arbeitszeit-konferenz/i,"remote"],[/b2:20(?!\d)|profil unter kontrolle/i,"offline"],[/b2:22(?!\d)|automatisierungsrat/i,"workshop"],
  [/b2:8(?!\d)|bildungsrat/i,"classroom"],[/b2:11(?!\d)|ki im klassenzimmer/i,"classroom"],[/b2:12(?!\d)|bildungsbudget/i,"classroom"],[/b2:13(?!\d)|faktenlabor/i,"studio"],[/b2:15(?!\d)|wohnraumrat/i,"housing"],[/b2:16(?!\d)|regionalplaner/i,"mobility"],
  [/b2:[1-4](?!\d)/i,"repair"],[/b2:5(?!\d)/i,"mobility"],[/b2:6(?!\d)/i,"workshop"],[/b2:7(?!\d)/i,"housing"],[/b2:18(?!\d)/i,"office"],
