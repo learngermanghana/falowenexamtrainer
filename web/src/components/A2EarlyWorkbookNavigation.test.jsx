@@ -36,17 +36,17 @@ test.each(paths)("A2 Day %i keeps native navigation after leaving a Lesen deep l
   window.history.pushState({}, "", entry);
   render(<MemoryRouter initialEntries={[entry]}><A2StandardTabbedWorkbookPage day={day} title="Workbook" /></MemoryRouter>);
   const nav = screen.getByRole("navigation", { name: `A2 Day ${day} workbook sections` });
-  expect(screen.getByRole("tab", { name: /^Teil 3/ })).toHaveAttribute("aria-selected", "true");
-  fireEvent.click(screen.getByRole("tab", { name: /^Teil 1/ }));
+  expect(screen.getByRole("button", { name: /^Teil 3/ })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("button", { name: /^Teil 1/ }));
   // Speaking mounts the real compatibility guidance and its DOM observer.
   act(() => jest.advanceTimersByTime(600));
   expect(nav).toBeVisible();
-  expect(screen.getByRole("tab", { name: /^Teil 1/ })).toBeVisible();
+  expect(screen.getByRole("button", { name: /^Teil 1/ })).toBeVisible();
   expect(document.querySelector('[data-universal-a2-workbook-tabs]')).toBeNull();
   for (const part of ["Teil 3", "Teil 4", "Teil 1", "Teil 3"]) {
-    fireEvent.click(screen.getByRole("tab", { name: new RegExp(`^${part}`) }));
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${part}`) }));
     act(() => jest.advanceTimersByTime(600));
     expect(nav).toBeVisible();
-    expect(screen.getByRole("tab", { name: new RegExp(`^${part}`) })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: new RegExp(`^${part}`) })).toHaveAttribute("aria-pressed", "true");
   }
 });

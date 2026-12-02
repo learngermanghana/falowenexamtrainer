@@ -49,38 +49,30 @@ describe("A1 Day 20 letter-writing workbook", () => {
       </MemoryRouter>,
     );
 
-    const navigation = screen.getByRole("tablist", {
-      name: "A1-12.3 workbook sections",
-    });
-    expect(navigation).toHaveAttribute("data-workbook-navigation", "shared");
-
-    const grammarTab = screen.getByRole("tab", { name: "Grammar" });
-    const overviewTab = screen.getByRole("tab", { name: "Overview" });
-    const teilOneTab = screen.getByRole("tab", { name: /Teil 1 · Informal letter/i });
-    const teilTwoTab = screen.getByRole("tab", { name: /Teil 2 · Formal letter/i });
-    const submitTab = screen.getByRole("tab", { name: "Review & Submit" });
-
-    expect(grammarTab).toHaveAttribute("aria-selected", "true");
-    expect(overviewTab).toHaveAttribute("aria-selected", "false");
-    expect(teilOneTab).toHaveAttribute("aria-selected", "false");
-    expect(teilTwoTab).toHaveAttribute("aria-selected", "false");
-    expect(submitTab).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByRole("navigation", { name: "A1 lesson activities" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Grammar" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "false");
     expect(screen.queryByRole("link", { name: /open grammar notes/i })).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    const teilOneTab = screen.getByRole("button", { name: /^Teil 1 · Informal letter/i });
+    const teilTwoTab = screen.getByRole("button", { name: /^Teil 2 · Formal letter/i });
+    const submitTab = screen.getByRole("button", { name: "Review & Submit" });
+
     fireEvent.click(teilOneTab);
-    expect(teilOneTab).toHaveAttribute("aria-selected", "true");
+    expect(teilOneTab).toHaveAttribute("aria-pressed", "true");
     expect(
       container.querySelector('[data-workbook-section="teil-1"]').parentElement,
     ).not.toHaveAttribute("hidden");
 
     fireEvent.click(teilTwoTab);
-    expect(teilTwoTab).toHaveAttribute("aria-selected", "true");
+    expect(teilTwoTab).toHaveAttribute("aria-pressed", "true");
     expect(
       container.querySelector('[data-workbook-section="teil-2"]').parentElement,
     ).not.toHaveAttribute("hidden");
 
     fireEvent.click(submitTab);
-    expect(submitTab).toHaveAttribute("aria-selected", "true");
+    expect(submitTab).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("canonical-submit")).toHaveTextContent("A1-12.3");
   });
 

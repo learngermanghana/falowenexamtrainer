@@ -15,7 +15,7 @@ jest.mock("./A1TimedMockExam", () => ({
 }));
 jest.mock("./A1FamilyRecording", () => ({ task }) => <div data-testid="speaking-recorder">{task.teil}</div>);
 
-const openGrammar = () => fireEvent.click(screen.getByRole("tab", { name: "Grammar" }));
+const openGrammar = () => fireEvent.click(screen.getByRole("button", { name: "Grammar" }));
 
 const renderPage = () => render(
   <MemoryRouter>
@@ -109,11 +109,11 @@ describe("A1 Day 19 Goethe speaking readiness", () => {
 
   test("shows all three recorders in the Assignment tab and keeps a tutor submission tab", () => {
     renderPage();
-    expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
-    fireEvent.click(screen.getByRole("tab", { name: "Assignment" }));
+    expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     expect(screen.getAllByTestId("speaking-recorder")).toHaveLength(3);
     screen.getAllByTestId("speaking-recorder").forEach((recorder) => expect(recorder).toBeVisible());
-    fireEvent.click(screen.getByRole("tab", { name: "Review & Submit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Review & Submit" }));
     expect(screen.getByText("Tutor review")).toBeVisible();
   });
 });

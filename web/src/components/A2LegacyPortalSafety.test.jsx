@@ -96,19 +96,20 @@ describe("A2 legacy portal safety", () => {
       expect(document.querySelector("[data-a2-standard-legacy-nav-root]")).toBeNull();
       expect(document.querySelector("[data-universal-a2-workbook-tabs]")).toBeNull();
 
+      fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
       const profile = getA2B1WorkbookSectionProfile("A2", day);
-      const schreibenTab = screen.queryByRole("tab", { name: /^Teil 2 · Schreiben/i });
+      const schreibenTab = screen.queryByRole("button", { name: /^Teil 2 · Schreiben/i });
       expect(Boolean(schreibenTab)).toBe(profile.writing);
       if (schreibenTab) {
         fireEvent.click(schreibenTab);
         expect(screen.getByRole("heading", { name: /Teil 2 · Schreiben/i })).toBeVisible();
       }
 
-      fireEvent.click(screen.getByRole("tab", { name: /^Teil 3 · Lesen/i }));
+      fireEvent.click(screen.getByRole("button", { name: /^Teil 3 · Lesen/i }));
       expect(screen.getByRole("heading", { name: /Teil 3 · Lesen/i })).toBeVisible();
-      expect(Boolean(screen.queryByRole("tab", { name: /^Teil 4 · Hören/i }))).toBe(profile.listening);
+      expect(Boolean(screen.queryByRole("button", { name: /^Teil 4 · Hören/i }))).toBe(profile.listening);
 
-      fireEvent.click(screen.getByRole("tab", { name: /^Submit/i }));
+      fireEvent.click(screen.getByRole("button", { name: /^Submit/i }));
       expect(screen.getByText("Submission")).toBeVisible();
     },
   );

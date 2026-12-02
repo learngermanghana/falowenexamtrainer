@@ -16,13 +16,13 @@ describe("A2 Day 14 Beruf und Karriere workbook", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("tab", { name: /^Grammar/ })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /^Teil 1/ })).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: /^Teil 2/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /^Teil 3/ })).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: /^Teil 4/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /^Music/ })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /^Submit/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Grammar/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Teil 1/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Teil 2/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Teil 3/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Teil 4/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Music/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Submit/ })).toBeInTheDocument();
   });
 
   test("shows one focused grammar lesson and no generic grammar stacks", async () => {
@@ -55,7 +55,7 @@ describe("A2 Day 14 Beruf und Karriere workbook", () => {
 
     expect(await screen.findByRole("heading", { name: "um ... zu + Infinitiv" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /^Teil 3/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Teil 3/ }));
 
     expect(await screen.findByRole("heading", { name: "Teil 3 · Lesen (Exercise)" })).toBeInTheDocument();
     await waitFor(() => {
