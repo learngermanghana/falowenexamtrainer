@@ -43,3 +43,31 @@ test("chapter progress is account-scoped and original city remains accessible",(
  view.rerender(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
  expect(screen.getByText("0 / 23 chapter missions completed")).toBeInTheDocument();
 });
+
+test("Kasus-Werkstatt advances the dog with drag and tap and resumes the walk", () => {
+ const open = () => render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-5"]}><CampusGamesPage /></MemoryRouter>);
+ const view = open();
+ expect(screen.getByRole("img", { name: "Dog at the Gate" })).toBeInTheDocument();
+ click("Den");
+ expect(screen.getByRole("status")).toHaveTextContent("The dog is the subject");
+ const transfer = { setData: jest.fn(), getData: jest.fn(() => transfer.setData.mock.calls[0][1]) };
+ fireEvent.dragStart(screen.getByRole("button", { name: "Der" }), { dataTransfer: transfer });
+ fireEvent.drop(view.container.querySelector(".kasus-sentence"), { dataTransfer: transfer });
+ expect(screen.getByRole("img", { name: "Dog at the Pond" })).toBeInTheDocument();
+ click("Next checkpoint");
+ view.unmount();
+ open();
+ expect(screen.getByText("Checkpoint 2")).toBeInTheDocument();
+ click("den");
+ expect(screen.getByRole("img", { name: "Dog at the Woods" })).toBeInTheDocument();
+ click("Next checkpoint");
+ click("Hund.");
+ expect(screen.getByRole("status")).toHaveTextContent("Start with Ich habe");
+ for (const word of ["Ich", "habe", "einen", "Hund."]) click(word);
+ click("Finish the walk");
+ expect(screen.getByRole("img", { name: "Dog at the Finish" })).toBeInTheDocument();
+ expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
+ click("Play chapter again");
+ expect(screen.getByRole("img", { name: "Dog at the Gate" })).toBeInTheDocument();
+ expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
+});
