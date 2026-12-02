@@ -155,7 +155,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
   const part4Profile = lessonProfile?.sections?.part4;
   const showHoeren = Boolean(part4Profile?.visible);
   const writingRequired = Boolean(lessonProfile?.sections?.writing?.visible);
-  const [activeTab, setActiveTab] = useState("references");
+  const [activeTab, setActiveTab] = useState("overview");
   const requestedView = normalizeA2B1SectionView(
     new URLSearchParams(location.search || "").get("view") || "",
   );
@@ -221,17 +221,9 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
             <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
             <h1 style={{ ...styles.title, marginBottom: 0 }}>A2 · Day {day} Workbook · {title}</h1>
             <p style={{ ...styles.subtitle, margin: 0 }}>{writingRequired
-              ? (showHoeren ? "Select Grammar, Teil 1–4, Music or Submit below." : "Select Grammar, Teil 1–3, Music or Submit below.")
+              ? "Open Overview to see today’s activities."
               : (showHoeren ? "Today: Sprechen in class, then Lesen and Hören. Schreiben is not required." : "Today: Sprechen in class, then Lesen. Schreiben is not required.")} Choose a tab to switch sections.</p>
-            <div data-workbook-sticky-wrapper style={{ position: "sticky", top: 0, zIndex: 20, padding: 10, margin: "0 -4px", border: "1px solid #bfdbfe", borderRadius: 14, background: "rgba(255,255,255,0.98)", boxShadow: "0 8px 20px rgba(15, 23, 42, 0.08)" }}><WorkbookTabNav
-                activeTab={displayedActiveTab}
-                onChange={setActiveTab}
-                tabs={visibleTabs}
-                isTabLocked={isTabLocked}
-                ariaLabel={`A2 Day ${day} workbook sections`}
-                renderLegacyGrammarPanel={false}
-              /></div>
-            {attemptState !== "active" && displayedActiveTab !== "submit" && (
+            {attemptState !== "active" && !["overview", "game", "submit"].includes(displayedActiveTab) && (
               <StudyPartner level="A2" key={assignmentKey} lesson={{ kind: "assignment", day, chapter: assignmentKey.startsWith("A2-") ? assignmentKey.slice(3) : chapter, title, assignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: "Listening preparation", music: "Music" })[displayedActiveTab] || ""} />
             )}
             {inlineTeacherLecture ? (
@@ -273,6 +265,14 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
               </details>
             ) : null}
           </div>
+          <WorkbookTabNav
+            activeTab={displayedActiveTab}
+            onChange={setActiveTab}
+            tabs={visibleTabs}
+            isTabLocked={isTabLocked}
+            ariaLabel={`A2 Day ${day} workbook sections`}
+            renderLegacyGrammarPanel={false}
+          />
           {showWorkbookGuidance && displayedActiveTab === "sprechen" ? <A2B1WorkbookGuidance /> : null}
 
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}

@@ -1,0 +1,94 @@
+.lesson-activity-navigation {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  background: #f5f9ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 12%);
+}
+
+.lesson-activity-row {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lesson-activity-row > button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e3a8a;
+  font: inherit;
+  font-size: clamp(0.75rem, 3.4vw, 0.9rem);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.lesson-activity-row > button[aria-pressed="true"] {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.lesson-activity-row > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lesson-activity-row > button:focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: -3px;
+}
+
+.lesson-activity-panel {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+}
+
+.lesson-activity-panel :is(h2, p, ol) {
+  margin: 0;
+}
+
+.lesson-activity-panel a {
+  width: fit-content;
+  font-weight: 750;
+}
+
+@media (max-width: 600px) {
+  .lesson-activity-row > button {
+    padding-inline: 5px;
+  }
+}
+
+[data-a1-unified-tutor-workbook-nav] {
+  display: contents;
+}
+
+[data-a1-canonical-bridge-nav],
+[data-a2-standard-legacy-nav-root] {
+  display: contents;
+}
+
+.lesson-activity-primary > button {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 375px) {
+  .lesson-activity-primary > button {
+    padding-inline: 2px;
+    font-size: 0.6875rem;
+  }
+}

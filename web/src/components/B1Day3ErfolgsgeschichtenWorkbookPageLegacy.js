@@ -62,7 +62,7 @@ const QuestionList = ({ questions }) => (
 );
 
 const B1Day3ErfolgsgeschichtenWorkbookPage = () => {
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [prepared, setPrepared] = useState({ sprechen: false, schreiben: false, lesen: false, hoeren: false });
   const setPreparedFor = (tabKey) => (event) => setPrepared((prev) => ({ ...prev, [tabKey]: event.target.checked }));
 
@@ -76,8 +76,8 @@ const B1Day3ErfolgsgeschichtenWorkbookPage = () => {
           Select Teil 1–4 below. Each section begins with the exact question or assignment you must complete.
         </p>
         <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80" alt="People discussing goals and success stories" loading="lazy" style={tabImageStyle} />
-        <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab} tabs={STANDARD_WORKBOOK_TABS} ariaLabel="B1 Day 3 workbook sections" />
       </div>
+      <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab} tabs={STANDARD_WORKBOOK_TABS} ariaLabel="B1 Day 3 workbook sections" />
 
       <A2B1WorkbookGuidance level="B1" />
 

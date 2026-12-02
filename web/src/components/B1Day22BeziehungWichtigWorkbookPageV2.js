@@ -91,7 +91,7 @@ const QuestionList = ({ questions }) => (
 );
 
 export default function B1Day22BeziehungWichtigWorkbookPageV2() {
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [prepared, setPrepared] = useState({ sprechen: false, schreiben: false, lesen: false, hoeren: false });
   const setPreparedFor = (key) => (event) => setPrepared((value) => ({ ...value, [key]: event.target.checked }));
 
@@ -110,13 +110,13 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
           loading="lazy"
           style={tabImageStyle}
         />
-        <WorkbookTabNav
+      </div>
+      <WorkbookTabNav
           activeTab={activeTab}
           onChange={setActiveTab}
           tabs={STANDARD_WORKBOOK_TABS}
           ariaLabel="B1 Day 22 relationship workbook sections"
         />
-      </div>
 
       <A2B1WorkbookGuidance level="B1" />
 

@@ -9,6 +9,7 @@ import A1CourseBookOffer from "./A1CourseBookOffer";
 import A1StudyPartner from "./A1StudyPartner";
 import A1Day1Dictionary from "./A1Day1Dictionary";
 import "./a1TutorMusicTabs.css";
+import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import { useA1TimedMockExam } from "./A1TimedMockExam";
 
 export const WorkbookSection = ({ sectionKey, children }) => (
@@ -71,7 +72,7 @@ export const getAllowedWorkbookTabs = (sections, hasGrammar = false, hasMusic = 
 export const useA1WorkbookTabState = ({ assignment, sections = assignment.sections, hasGrammar = false, hasMusic = false, groupAssignmentSections = false, hasDictionary = false }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const allowedTabs = useMemo(() => getAllowedWorkbookTabs(sections, hasGrammar, hasMusic, groupAssignmentSections, hasDictionary), [hasGrammar, hasMusic, hasDictionary, sections, groupAssignmentSections]);
+  const allowedTabs = useMemo(() => [...getAllowedWorkbookTabs(sections, hasGrammar, hasMusic, groupAssignmentSections, hasDictionary), "game"], [hasGrammar, hasMusic, hasDictionary, sections, groupAssignmentSections]);
   const fallbackTab = sections.length ? "overview" : "assignment";
   const rawSearch = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const requestedTab = rawSearch.get("workbookTab");
@@ -170,7 +171,7 @@ export const getA1WorkbookTabDefinitions = ({ sections = [], hasGrammar = false,
   sections.length
     ? [
       { key: "overview", label: "Overview" },
-      ...(hasMusic ? [{ key: "music", label: "♫ Music", optional: true }] : []),
+      ...(hasMusic ? [{ key: "music", label: "Music", optional: true }] : []),
       ...(hasGrammar ? [{ key: "grammar", label: "Grammar" }] : []),
       ...(hasDictionary ? [{ key: "dictionary", label: "Dictionary", optional: true }] : []),
       ...(groupAssignmentSections ? [{ key: "assignment", label: "Assignment" }] : sections),
@@ -178,7 +179,7 @@ export const getA1WorkbookTabDefinitions = ({ sections = [], hasGrammar = false,
     ]
     : [
       { key: "assignment", label: "Assignment" },
-      ...(hasMusic ? [{ key: "music", label: "♫ Music", optional: true }] : []),
+      ...(hasMusic ? [{ key: "music", label: "Music", optional: true }] : []),
       ...(hasGrammar ? [{ key: "grammar", label: "Grammar" }] : []),
       ...(hasDictionary ? [{ key: "dictionary", label: "Dictionary", optional: true }] : []),
       { key: "submit", label: "Review & Submit", submit: true },
@@ -230,16 +231,31 @@ export const A1WorkbookSectionAction = ({ sections = [], sectionKey, onSelect })
   );
 };
 
-export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSelect, hasGrammar = false, hasMusic = false, hasDictionary = false, assignmentLocked = false, isTabLocked = null, groupAssignmentSections = false }) => {
+export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSelect, hasGrammar = false, hasMusic = false, hasDictionary = false, assignmentLocked = false, isTabLocked = null, groupAssignmentSections = false, groupActivities = false }) => {
   const tabs = getA1WorkbookTabDefinitions({ sections, hasGrammar, hasMusic, hasDictionary, groupAssignmentSections });
   const requiredTabs = tabs.filter((tab) => !tab.optional);
   const activeIndex = Math.max(0, requiredTabs.findIndex((tab) => tab.key === activeTab));
   const activeTabDefinition = tabs.find((tab) => tab.key === activeTab) || null;
   const progressPercent = requiredTabs.length ? Math.round(((activeIndex + 1) / requiredTabs.length) * 100) : 0;
 
+  const locked = (key) => {
+    if (["overview", "music", "grammar", "dictionary", "game"].includes(key)) return false;
+    return typeof isTabLocked === "function" ? isTabLocked(key) : assignmentLocked && key !== "assignment";
+  };
+  const optionalActivity = ["music", "dictionary", "game"].includes(activeTab);
+
   return (
-    <div data-a1-workbook-navigation-shell="true" style={{ display: "grid", gap: 8 }}>
-      <nav
+    <>
+      {groupActivities ? (
+        <LessonActivityNavigation
+          label="A1 lesson activities"
+          primary={tabs.filter(({ key }) => ["overview", "music", "grammar"].includes(key))}
+          workbook={tabs.filter(({ key }) => !["overview", "music", "grammar"].includes(key))}
+          activeKey={activeTab}
+          onSelect={onSelect}
+          isLocked={locked}
+        />
+      ) : <nav
         data-workbook-navigation="shared"
         data-workbook-navigation-behavior="static"
         role="tablist"
@@ -276,8 +292,9 @@ export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSele
             </button>
           );
         })}
-        <TimedAssignmentPanel studyMode={activeTab === "grammar" || activeTab === "music" || activeTab === "dictionary"} />
-      </nav>
+      </nav>}
+
+      <TimedAssignmentPanel studyMode={activeTab === "grammar" || optionalActivity} />
 
       <A1CourseBookOffer />
 
@@ -286,13 +303,13 @@ export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSele
         style={{ ...styles.card, padding: "10px 12px", display: "grid", gap: 7 }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", color: "#475569", fontSize: 13, fontWeight: 800 }}>
-          <span>{activeTab === "music" ? "♫ Optional listening · ungraded" : activeTab === "dictionary" ? "Dictionary · optional study" : `Section ${activeIndex + 1} of ${requiredTabs.length}`}</span>
+          <span>{optionalActivity ? `${activeTabDefinition?.label || "Game"} · optional practice` : `Section ${activeIndex + 1} of ${requiredTabs.length}`}</span>
           <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <span>{activeTab === "music" || activeTab === "dictionary" ? "No submission required" : `${progressPercent}%`}</span>
+            <span>{optionalActivity ? "No submission required" : `${progressPercent}%`}</span>
 
           </div>
         </div>
-        {activeTab !== "music" && activeTab !== "dictionary" ? <div
+        {!optionalActivity ? <div
           role="progressbar"
           aria-label="A1 workbook section progress"
           aria-valuemin={0}
@@ -303,7 +320,7 @@ export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSele
           <div style={{ width: `${progressPercent}%`, height: "100%", background: "#2563eb", borderRadius: 999, transition: "width 180ms ease" }} />
         </div> : null}
       </div>
-    </div>
+    </>
   );
 };
 
@@ -362,7 +379,7 @@ export default function A1SharedAssignmentWorkbookLayout({
   const { activeTab, openTab } = useA1WorkbookTabState({ assignment, sections: availableSections, hasGrammar, hasMusic, hasDictionary, groupAssignmentSections });
   const { assignmentLocked, isTabLocked, attemptState } = useA1TimedMockExam();
   const overviewTab = availableSections.length ? "overview" : "assignment";
-  const activeTabAllowedWhileLocked = ["overview", "grammar", "music", "dictionary"].includes(activeTab) || (!groupAssignmentSections && activeTab === "assignment");
+  const activeTabAllowedWhileLocked = ["overview", "grammar", "music", "dictionary", "game"].includes(activeTab) || (!groupAssignmentSections && activeTab === "assignment");
   const visibleActiveTab = !activeTabAllowedWhileLocked && isTabLocked(activeTab)
     ? (hasGrammar ? "grammar" : overviewTab)
     : activeTab;
@@ -397,14 +414,16 @@ export default function A1SharedAssignmentWorkbookLayout({
         hasMusic={hasMusic}
         hasDictionary={hasDictionary}
         groupAssignmentSections={groupAssignmentSections}
+        groupActivities
         assignmentLocked={assignmentLocked}
         isTabLocked={isTabLocked}
       />
 
-      {attemptState !== "active" && visibleActiveTab !== "submit" && (
+      {attemptState !== "active" && !["submit", "game"].includes(visibleActiveTab) && (
         <A1StudyPartner key={assignmentKey} lesson={{ ...assignment, kind: "assignment" }} section={availableSections.find(section => section.key === visibleActiveTab)?.label || ({ overview: "Overview", grammar: "Grammar", music: "Music", dictionary: "Vocabulary", assignment: "Assignment preparation" }[visibleActiveTab] || "")} />
       )}
 
+      {visibleActiveTab === "game" && <LessonGamePanel assignmentKey={assignmentKey} />}
       <div data-workbook-content>
         <div data-workbook-panel={overviewTab} hidden={visibleActiveTab !== overviewTab}>{overview}</div>
         {hasGrammar ? (

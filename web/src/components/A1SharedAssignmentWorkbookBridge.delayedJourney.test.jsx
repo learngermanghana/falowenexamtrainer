@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import A1SharedAssignmentWorkbookBridge from "./A1SharedAssignmentWorkbookBridge";
 
@@ -74,16 +74,21 @@ describe("A1 shared navigation after a delayed self-learning journey", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.queryByRole("tab", { name: /Teil 1/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Workbook" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Open self-learning workbook/i }));
 
-    const teil1Tab = await screen.findByRole("tab", { name: /Teil 1/i });
-    const teil2Tab = screen.getByRole("tab", { name: /Teil 2/i });
-    expect(screen.getByRole("tab", { name: "Overview" })).toBeVisible();
-    expect(screen.getByRole("tab", { name: "Review & Submit" })).toBeVisible();
+    const workbook = await screen.findByRole("button", { name: "Workbook" });
+    expect(screen.getByRole("button", { name: "Overview" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Music" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Game" }));
+    expect(screen.getByRole("link", { name: "Play chapter game" })).toHaveAttribute("href", "/campus/games?chapter=A1-10");
 
-    expect(screen.getByRole("tab", { name: "Review & Submit" })).toBeVisible();
+    fireEvent.click(workbook);
+    const workbookSections = within(screen.getByRole("group", { name: "Workbook sections" }));
+    const teil1Tab = workbookSections.getByRole("button", { name: /Teil 1/i });
+    const teil2Tab = workbookSections.getByRole("button", { name: /Teil 2/i });
+    expect(screen.getByRole("button", { name: "Review & Submit" })).toBeVisible();
 
     fireEvent.click(teil1Tab);
     await waitFor(() => expect(screen.getByTestId("teil-1-content")).toBeVisible());

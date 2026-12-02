@@ -272,7 +272,7 @@ const UniversalA2WorkbookTabs = ({ level = "" }) => {
       `${window.location.pathname || ""}${window.location.search || ""}`,
     );
   }, [workbookLevel]);
-  const [activeTab, setActiveTab] = useState("references");
+  const [activeTab, setActiveTab] = useState("overview");
   const [showFallbackTabs, setShowFallbackTabs] = useState(false);
   const [showSubmit, setShowSubmit] = useState(false);
   const submitRef = useRef(null);
@@ -315,6 +315,11 @@ const UniversalA2WorkbookTabs = ({ level = "" }) => {
   if (workbookLevel !== "A2" || !showFallbackTabs) return null;
 
   const handleTabClick = (tabKey) => {
+    if (tabKey === "overview" || tabKey === "game") {
+      setActiveTab(tabKey);
+      setShowSubmit(false);
+      return;
+    }
     const tab = UNIVERSAL_A2_WORKBOOK_TABS.find((item) => item.key === tabKey);
     if (!tab) return;
 
@@ -349,7 +354,7 @@ const UniversalA2WorkbookTabs = ({ level = "" }) => {
       <div style={{ display: "grid", gap: 4 }}>
         <strong>A2 workbook navigation</strong>
         <span style={{ color: "#475569", fontSize: 13 }}>
-          Use the workbook tabs: Grammar, Teil 1–4, optional Music and Submit. Music is not an assignment.
+          Open Overview to see today’s activities. Grammar, exercises and Submit are in Workbook.
         </span>
       </div>
 

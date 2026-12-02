@@ -1,21 +1,34 @@
 import React,{useCallback,useEffect,useState} from "react";
 import {useAuth} from "../context/AuthContext";
-import {Link} from "react-router-dom";
+import {Link,useSearchParams} from "react-router-dom";
 import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
 import {CHARACTERS,getCharacter,restoreShop} from "../data/falowenSupermarket";
 import CityAvatar,{AvatarArt} from "./CityAvatar";
 import CitySupermarket from "./CitySupermarket";
 import CityLocationAdventure from "./CityLocationAdventure";
 import A1ChapterGames from "./A1ChapterGames";
+import {missionById} from "../data/a1ChapterGames";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import {restoreAdventure,passportStamps} from "../data/falowenCityAdventures";
 import "./CampusGamesPage.css";
 
-export default function CampusGamesPage(){
- const {user,studentProfile}=useAuth();
- return user?.uid?<CityGame key={user.uid} storageKey={"falowen:city:v1:"+user.uid} initialMode={normalizeCourseLevel(studentProfile?.level)==="A1"?"chapters":"city"}/>:null;
+export default function CampusGamesPage() {
+  const { user, studentProfile } = useAuth();
+  const [search] = useSearchParams();
+  const chapter = missionById(search.get("chapter"));
+  if (!user?.uid) return null;
+
+  const initialMode = chapter || normalizeCourseLevel(studentProfile?.level) === "A1" ? "chapters" : "city";
+  return (
+    <CityGame
+      key={`${user.uid}:${chapter?.id || ""}`}
+      storageKey={`falowen:city:v1:${user.uid}`}
+      initialMode={initialMode}
+      initialChapter={chapter?.id}
+    />
+  );
 }
-function CityGame({storageKey,initialMode}){
+function CityGame({storageKey,initialMode,initialChapter}){
  const [state,setState]=useState(()=>{try{return restoreCity(localStorage.getItem(storageKey));}catch{return newGame();}});
  const [character,setCharacter]=useState(()=>{try{return getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{return "kwame";}});
  const [mode,setMode]=useState(initialMode||"city");
@@ -58,7 +71,7 @@ function CityGame({storageKey,initialMode}){
   <section className="city-character-picker" aria-label="Choose your character"><strong>Wähle deine Spielfigur</strong><div>{CHARACTERS.map(c=><button type="button" key={c.id} className="city-character city-secondary" aria-pressed={character===c.id} onClick={()=>setCharacter(c.id)}><CityAvatar character={c.id}/><span>{c.name}</span></button>)}</div></section>
   <div className="city-mode-picker" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="chapters"} onClick={()=>setMode("chapters")}>A1 chapter games</button><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-label="Supermarket adventure" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="restaurant"} onClick={()=>setMode("restaurant")}>Restaurant adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="station"} onClick={()=>setMode("station")}>Train station adventure</button></div>
   <details className="city-passport"><summary>Missionspass · {stampCount} / {stamps.length} stamps</summary><p>Collect one stamp for each completed mission. Best rewards do not stack on replay.</p><div className="city-stamps">{stamps.map(s=><div key={s.id} className={"city-stamp "+(s.done?"earned":"")}><span aria-hidden="true">{s.icon}</span><strong>{s.name}</strong><small>{s.done?"Gesammelt":"Noch offen"}</small></div>)}</div><p>Gesamt-XP: {stampCount*100} / 600</p></details>
-  {mode==="chapters"?<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} onExplore={setMode}/>:mode==="shop"?<CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:mode==="restaurant"||mode==="station"?<CityLocationAdventure key={mode} kind={mode} storageKey={storageKey+":"+mode+":v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:<>
+  {mode==="chapters"?<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} onExplore={setMode} initialChapter={initialChapter}/>:mode==="shop"?<CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:mode==="restaurant"||mode==="station"?<CityLocationAdventure key={mode} kind={mode} storageKey={storageKey+":"+mode+":v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:<>
   <div className="city-progress"><span style={{width:(state.mission/MISSIONS.length*100)+"%"}}/></div>
   <p className="city-caption">{state.mission} of {MISSIONS.length} missions completed · Optional practice, not graded.</p>
   <div className="city-layout">

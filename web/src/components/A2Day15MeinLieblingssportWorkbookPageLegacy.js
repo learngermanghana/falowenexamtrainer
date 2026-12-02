@@ -131,7 +131,7 @@ const QuestionList = ({ questions }) => (
 );
 
 const A2Day15MeinLieblingssportWorkbookPage = () => {
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [prepared, setPrepared] = useState({
     sprechen: false,
     schreiben: false,
@@ -151,27 +151,13 @@ const A2Day15MeinLieblingssportWorkbookPage = () => {
           Select Teil 1–4, Ref or Submit below. The tabs stay visible at the top of the workbook.
         </p>
 
-        <div
-          style={{
-            position: "sticky",
-            top: 0,
-            zIndex: 20,
-            padding: 10,
-            margin: "0 -4px",
-            border: "1px solid #bfdbfe",
-            borderRadius: 14,
-            background: "rgba(255,255,255,0.98)",
-            boxShadow: "0 8px 20px rgba(15, 23, 42, 0.08)",
-          }}
-        >
-          <WorkbookTabNav
+      </div>
+      <WorkbookTabNav
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs}
             ariaLabel="A2 Day 15 workbook sections"
           />
-        </div>
-      </div>
 
       {activeTab === "sprechen" && (
         <div style={card}>

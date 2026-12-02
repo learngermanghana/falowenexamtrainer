@@ -6,6 +6,9 @@ import { styles } from "../styles";
 import { getInlineCourseAssignments, normalizeCourseAssignmentKey } from "../utils/courseLessonAssignments";
 import CourseWorkbookSubmissionTabs from "./CourseWorkbookSubmissionTabs";
 import WorkbookDayMusic from "./WorkbookDayMusic";
+import { getA1GrammarRoute } from "../data/a1GrammarRoutes";
+import A1WorkbookGrammarNotes, { getA1GrammarNotesComponent } from "./A1WorkbookGrammarNotes";
+import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import A1CourseBookOffer from "./A1CourseBookOffer";
 import {
   buildA1WorkbookContentGroups,
@@ -229,17 +232,6 @@ export const resolveA1SharedSectionState = ({ pageRoot, assignmentKey = "" } = {
   };
 };
 
-const navButtonStyle = (selected, submit = false) => ({
-  ...styles.secondaryButton,
-  background: selected ? (submit ? "#166534" : "#2563eb") : submit ? "#ecfdf5" : "#ffffff",
-  borderColor: submit ? "#86efac" : selected ? "#2563eb" : "#93c5fd",
-  color: selected ? "#ffffff" : submit ? "#166534" : "#1d4ed8",
-  flex: "1 1 120px",
-  fontWeight: 900,
-  minHeight: 46,
-  padding: "10px 14px",
-});
-
 const rememberLegacyDisplay = (element) => {
   if (!element || element.hasAttribute(LEGACY_NAV_DISPLAY_ATTRIBUTE)) return;
   element.setAttribute(LEGACY_NAV_DISPLAY_ATTRIBUTE, element.style.display || "");
@@ -286,7 +278,7 @@ const findFallbackPageRoot = (main) =>
 
 const getRequestedSharedView = (search = "") => {
   const value = String(new URLSearchParams(search || "").get(SHARED_VIEW_PARAM) || "").trim().toLowerCase();
-  if (value === "submit" || value === "overview" || value === "assignment" || value === "music") return value;
+  if (value === "submit" || value === "overview" || value === "assignment" || value === "music" || value === "grammar" || value === "game") return value;
   return /^teil-\d+$/.test(value) ? value : "";
 };
 
@@ -372,7 +364,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
   );
 
   useEffect(() => {
-    if (requestedView === "submit" || requestedView === "overview" || requestedView === "music" || /^teil-\d+$/.test(requestedView)) {
+    if (requestedView === "submit" || requestedView === "overview" || requestedView === "music" || requestedView === "grammar" || requestedView === "game" || /^teil-\d+$/.test(requestedView)) {
       setActiveView(requestedView);
       return;
     }
@@ -491,7 +483,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
       if (activeView !== "submit" && !nextState.pageManaged) {
         applyA1UnifiedWorkbookView({ groups: nextState.groups, activeView });
       }
-      showOrHidePageForMusic(pageRootRef.current, activeView === "music");
+      showOrHidePageForMusic(pageRootRef.current, ["music", "grammar", "game"].includes(activeView));
       hideA1NativeAssignmentTabs(pageRootRef.current);
       suppressLegacyNavigation(document.querySelector("main.layout-main") || document.querySelector("main"));
       syncLocation(activeView);
@@ -510,52 +502,32 @@ export default function A1UnifiedTutorWorkbookNavigation() {
   if (!match || !navMount) return null;
 
   const hasSections = sectionTabs.length > 0;
-  const navItems = [
-    ...(hasSections
-      ? [{ key: "overview", label: "Overview" }, { key: "music", label: "♫ Music" }, ...sectionTabs.map((tab) => ({ key: tab.key, label: `Teil ${tab.number}` }))]
-      : [{ key: "assignment", label: "Assignment" }, { key: "music", label: "♫ Music" }]),
-    { key: "submit", label: "Submit", submit: true },
-  ];
-
+  const hasInlineGrammar = Boolean(getA1GrammarNotesComponent(assignmentKey));
+  const grammarRoute = getA1GrammarRoute({ day: match.day, chapter: match.resource.chapter });
   const navigation = createPortal(
-    <section
-      aria-label="Unified A1 tutor-marked workbook navigation"
-      style={{
-        ...styles.card,
-        position: "sticky",
-        top: 8,
-        zIndex: 35,
-        border: "2px solid #2563eb",
-        background: "linear-gradient(135deg, #dbeafe 0%, #ffffff 74%)",
-        margin: "0 0 12px",
-        padding: 12,
-      }}
-    >
+    <>
       <style>{`
         [data-a1-teil-navigation="true"],
         [aria-label="A1 Day 21 workbook navigation"],
         [${NATIVE_TABS_HIDDEN_ATTRIBUTE}="true"],
         main:has([data-a1-unified-tutor-workbook-nav="true"]) [data-a1-optional-music="true"] { display: none !important; }
       `}</style>
-      <div
-        role="tablist"
-        aria-label="A1 shared Overview, Teil and Submit navigation"
-        style={{ display: "flex", gap: 8, flexWrap: "wrap" }}
-      >
-        {navItems.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            role="tab"
-            aria-selected={activeView === item.key}
-            style={navButtonStyle(activeView === item.key, item.submit)}
-            onClick={() => selectView(item.key)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
+      <LessonActivityNavigation
+        label="A1 lesson activities"
+        primary={[
+          ...(hasSections ? [{ key: "overview", label: "Overview" }] : []),
+          { key: "music", label: "Music" },
+          ...(hasInlineGrammar || grammarRoute ? [{ key: "grammar", label: "Grammar" }] : []),
+        ]}
+        workbook={[
+          ...(hasSections ? sectionTabs : [{ key: "assignment", label: "Assignment" }]),
+          { key: "submit", label: "Submit" },
+        ]}
+        activeKey={activeView}
+        onSelect={(key) => key === "grammar" && !hasInlineGrammar ? navigate(grammarRoute) : selectView(key)}
+      />
+      {activeView === "game" && <LessonGamePanel assignmentKey={assignmentKey} />}
+      {activeView === "grammar" && hasInlineGrammar && <A1WorkbookGrammarNotes assignmentKey={assignmentKey} />}
       <div style={{ marginTop: 12 }}><A1CourseBookOffer /></div>
 
       {hasSections && activeView === "overview" ? (
@@ -589,7 +561,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
           </div>
         </div>
       ) : null}
-    </section>,
+    </>,
     navMount,
   );
 

@@ -8,9 +8,9 @@ import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress,adva
 const groupLabel=m=>"Day "+m.day+" · Kapitel "+m.chapter;
 const relatedLabels={city:"City navigation",shop:"Supermarket adventure",restaurant:"Restaurant adventure",station:"Train station adventure"};
 
-export default function A1ChapterGames({storageKey,character,onExplore}){
+export default function A1ChapterGames({storageKey,character,onExplore,initialChapter}){
  const [progress,setProgress]=useState(()=>{try{return restoreChapterProgress(localStorage.getItem(storageKey));}catch{return {};}});
- const [active,setActive]=useState(null);
+ const [active,setActive]=useState(initialChapter || null);
  const [visualActive,setVisualActive]=useState(false);
  const [visual,setVisual]=useState(()=>{try{return restoreVisualProgress(localStorage.getItem(storageKey+":visual:v1"));}catch{return {};}});
  useEffect(()=>{try{localStorage.setItem(storageKey+":visual:v1",JSON.stringify(visual));}catch{setSaveError(true);}},[visual,storageKey]);

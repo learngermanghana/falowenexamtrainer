@@ -13,6 +13,8 @@ const COMMON_ALIASES = Object.freeze({
 
 const A2_B1_ALIASES = Object.freeze({
   ...COMMON_ALIASES,
+  overview: "overview",
+  game: "game",
   speak: "sprechen",
   speaking: "sprechen",
   sprechen: "sprechen",

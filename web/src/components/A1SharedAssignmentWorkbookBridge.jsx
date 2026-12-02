@@ -1,3 +1,5 @@
+import { LessonGamePanel } from "./LessonActivityNavigation";
+import WorkbookDayMusic from "./WorkbookDayMusic";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import A1CanonicalSubmissionPanel from "./A1CanonicalSubmissionPanel";
@@ -129,7 +131,7 @@ export default function A1SharedAssignmentWorkbookBridge({ assignmentKey }) {
   );
   const hasGrammar = Boolean(getA1GrammarNotesComponent(assignment.assignmentKey));
   const draftProfile = getA1TutorDraftProfile(assignment.assignmentKey);
-  const { activeTab, openTab } = useA1WorkbookTabState({ assignment, sections: availableSections, hasGrammar });
+  const { activeTab, openTab } = useA1WorkbookTabState({ assignment, sections: availableSections, hasGrammar, hasMusic: true });
   const pendingViewportTabRef = useRef("");
 
   const openTabFromSectionAction = useCallback((key) => {
@@ -285,13 +287,19 @@ export default function A1SharedAssignmentWorkbookBridge({ assignmentKey }) {
   const portals = (
     <>
       {createPortal(
-        <A1SharedWorkbookTabBar
-          assignment={assignment}
-          sections={availableSections}
-          activeTab={activeTab}
-          onSelect={openTab}
-          hasGrammar={hasGrammar}
-        />,
+        <>
+          <A1SharedWorkbookTabBar
+            assignment={assignment}
+            sections={availableSections}
+            activeTab={activeTab}
+            onSelect={openTab}
+            hasGrammar={hasGrammar}
+            hasMusic
+            groupActivities
+          />
+          {activeTab === "music" && <WorkbookDayMusic level="A1" day={assignment.day} learningMode="tutor" hideLegacyNotes />}
+          {activeTab === "game" && <LessonGamePanel assignmentKey={assignment.assignmentKey} />}
+        </>,
         navHost,
       )}
       {overviewGuidanceHost && hasGrammar ? createPortal(

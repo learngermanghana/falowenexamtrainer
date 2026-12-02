@@ -2,7 +2,7 @@ import { normalizeA2B1SectionView } from "./lessonSectionDeepLinks";
 
 const B1_WORKBOOK_VIEWS = new Set([
   "workbook", "radio", "sprechen", "schreiben", "lesen", "hoeren",
-  "references", "submit",
+  "references", "submit", "overview", "game",
 ]);
 
 /**

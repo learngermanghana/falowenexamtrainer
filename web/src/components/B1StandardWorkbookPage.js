@@ -1,4 +1,6 @@
 import React, { useCallback, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { replaceLessonView } from "../utils/lessonSectionDeepLinks";
 import AppBackButton from "./navigation/AppBackButton";
 import SharedTimedAssignment from "./SharedTimedAssignment";
 import StudyPartner from "./A1StudyPartner";
@@ -266,8 +268,16 @@ export const resolveB1WorkbookTabs = (listening = {}) =>
     : A2_B1_WORKBOOK_TABS_WITH_GRAMMAR;
 
 export default function B1StandardWorkbookPage({ config, renderSections = null }) {
-  const [activeTab, setActiveTab] = useState("references");
-  const handleTimedExpiry = useCallback(() => setActiveTab("submit"), []);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("overview");
+  const handleTimedExpiry = useCallback(() => {
+    setActiveTab("submit");
+    navigate(
+      { pathname: location.pathname, search: replaceLessonView(location.search, "submit"), hash: location.hash },
+      { replace: true, state: location.state },
+    );
+  }, [location, navigate]);
   const [prepared, setPrepared] = useState({
     sprechen: false,
     schreiben: false,
@@ -319,25 +329,25 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   <p style={{ ...styles.subtitle, margin: 0 }}>
                     {config.subtitle || (writingRequired
                       ? (hasListeningTab
-                        ? "Select Grammar, Teil 1–4, Music or Submit below. The highlighted card at the top of each section tells you exactly what to answer."
-                        : "Select Grammar, Teil 1–3, Music or Submit below. This lesson intentionally has no Teil 4.")
+                        ? "Open Overview to see today’s activities. The highlighted card at the top of each section tells you exactly what to answer."
+                        : "Open Overview to see today’s activities. This lesson intentionally has no Teil 4.")
                       : (hasListeningTab
                         ? `Today: Sprechen in class, then Teil 3 · Lesen and Teil 4 · ${part4Profile?.label || "Hören"}. Schreiben is not required for submission.`
                         : "Today: Sprechen in class, then Teil 3 · Lesen. Schreiben is not required for submission."))}
                   </p>
-                  {attemptState !== "active" && attemptState !== "loading" && resolvedActiveTab !== "submit" && (
+                  {attemptState !== "active" && attemptState !== "loading" && !["overview", "game", "submit"].includes(resolvedActiveTab) && (
                     <StudyPartner level="B1" key={resolvedAssignmentKey} lesson={{ kind: "assignment", day: config.day, chapter: String(resolvedAssignmentKey || "").startsWith("B1-") ? resolvedAssignmentKey.slice(3) : config.chapter, title: config.title, assignmentKey: resolvedAssignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: part4Profile?.label || "Listening preparation", music: "Music" })[resolvedActiveTab] || ""} />
                   )}
                   <SectionImage image={config.heroImage} alt={config.heroAlt} />
-                  <WorkbookTabNav
-                    activeTab={resolvedActiveTab}
-                    onChange={setActiveTab}
-                    tabs={workbookTabs}
-                    isTabLocked={isTabLocked}
-                    ariaLabel={`B1 Day ${config.day} workbook sections`}
-                  />
                 </div>
-          
+                <WorkbookTabNav
+                  activeTab={resolvedActiveTab}
+                  onChange={setActiveTab}
+                  tabs={workbookTabs}
+                  isTabLocked={isTabLocked}
+                  ariaLabel={`B1 Day ${config.day} workbook sections`}
+                />
+
                 <A2B1WorkbookGuidance level="B1" />
           
                 {resolvedActiveTab === "grammar" && (

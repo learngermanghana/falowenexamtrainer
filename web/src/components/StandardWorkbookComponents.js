@@ -1,6 +1,7 @@
 import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
+import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
@@ -182,7 +183,7 @@ export const WorkbookTabNav = ({
   useEffect(() => {
     if (!legacyGrammarContext || !requestedView) return;
     if (requestedView === "radio" || requestedView === "workbook") return;
-    if (!effectiveKeys.has(requestedView)) return;
+    if (!effectiveKeys.has(requestedView) && !["overview", "game"].includes(requestedView)) return;
     if (isTabLocked(requestedView)) return;
     if (requestedView !== activeTab) onChange?.(requestedView);
   }, [activeTab, effectiveKeys, isTabLocked, legacyGrammarContext, onChange, requestedView]);
@@ -233,9 +234,52 @@ export const WorkbookTabNav = ({
     };
   }, [workbookNavigationKey]);
 
+  const workbookTabs = displayTabs.filter(({ key }) => key !== "references");
+  const hasSectionContent = !["overview", "game"].includes(activeTab);
+  const workbookTools = (
+    <>
+      <TimedAssignmentPanel />
+      {activeTab !== "submit" && (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+          {legacyGrammarContext && effectiveKeys.has("submit") ? <div ref={setProgressHost} /> : null}
+          {sectionPdf && (!legacyGrammarContext || hasSectionContent) ? <WorkbookSectionPdfAction sectionLabel={activeTabDefinition?.label || "section"} /> : null}
+        </div>
+      )}
+    </>
+  );
+
   return (
     <>
-      <nav
+      {legacyGrammarContext ? (
+        <>
+          <LessonActivityNavigation
+            label={ariaLabel}
+            workbookNavigation
+            navigationRef={navRef}
+            primary={[{ key: "overview", label: "Overview" }, ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label }))]}
+            workbook={workbookTabs}
+            activeKey={activeTab}
+            onSelect={selectTab}
+            isLocked={isTabLocked}
+          />
+          {workbookTools}
+          {activeTab === "overview" && (
+            <section className="lesson-activity-panel" aria-label="Lesson overview">
+              <h2>{legacyGrammarContext.level} · Day {legacyGrammarContext.day}</h2>
+              <ol>
+                {effectiveKeys.has("grammar") && <li>Read the Grammar notes in Workbook.</li>}
+                {effectiveKeys.has("sprechen") && <li>Prepare Teil 1 · Sprechen for group practice.</li>}
+                {workbookTabs.filter(({ key }) => !["grammar", "sprechen", "submit"].includes(key)).map(({ key, label, description }) => (
+                  <li key={key}>Complete {label}{description ? ` · ${description}` : ""} in Workbook.</li>
+                ))}
+                {effectiveKeys.has("submit") && <li>Open Submit in Workbook and send your required answers.</li>}
+              </ol>
+              <p>Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
+            </section>
+          )}
+          {activeTab === "game" && <LessonGamePanel />}
+        </>
+      ) : <nav
         ref={navRef}
         aria-label={ariaLabel}
         data-workbook-tab-navigation
@@ -286,15 +330,8 @@ export const WorkbookTabNav = ({
           })}
         </div>
 
-        <TimedAssignmentPanel />
-
-        {activeTab !== "submit" ? (
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-            {legacyGrammarContext && effectiveKeys.has("submit") ? <div ref={setProgressHost} /> : null}
-            {sectionPdf ? <WorkbookSectionPdfAction sectionLabel={activeTabDefinition?.label || "section"} /> : null}
-          </div>
-        ) : null}
-      </nav>
+        {workbookTools}
+      </nav>}
 
       {legacyGrammarContext ? (
         <WorkbookSubmissionCaptureRuntime

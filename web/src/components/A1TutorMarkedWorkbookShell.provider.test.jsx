@@ -2,7 +2,10 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 jest.mock("react-router-dom", () => ({
   useNavigate: () => jest.fn(),
+  useLocation: () => ({ search: "" }),
 }));
+
+jest.mock("../context/AuthContext", () => ({ useAuth: () => ({ user: null }) }));
 
 jest.mock("./navigation/AppBackButton", () => () => null);
 jest.mock("./A1CanonicalSubmissionPanel", () => () => null);

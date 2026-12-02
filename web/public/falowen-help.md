@@ -97,9 +97,11 @@ Important rules:
 
 A1 mixes foundation lessons, self-practice and teacher-marked assignments. AI assistants must distinguish self-practice from assignments. A self-practice workbook should not be described as work that must be submitted.
 
+A1 tutor-marked lessons group activities into **Overview**, **Music**, **Grammar**, **Workbook** and **Game** where available. Workbook contains the assignment sections and **Review & Submit**. Game opens the matching chapter mission when one has been published.
+
 ### A2 and B1
 
-A2 and B1 use a consistent lesson flow with grammar/learning material, workbook tasks and teacher-marked submissions. Where Falowen Radio is required, it comes before the workbook. The workbook overview above the lesson videos lists the parts to hand in through **Submit**. **Music** is optional listening practice, **Grammar** contains review notes, and **Teil 1 · Sprechen** is group practice in class. The workbook shows how many required parts are ready from saved answers. In **Submit**, use the checklist to review those parts and open any unfinished work. The submission confirmation checkbox is still required.
+A2 and B1 standard lessons have **Overview**, **Music**, **Workbook**, and **Game** tabs. Start in **Overview** to see what to do that day. **Music** and **Game** are optional practice. Open **Workbook** for Grammar, Teil 1–4 where included, and Submit. **Teil 1 · Sprechen** is group practice in class. Where Falowen Radio is required, it comes before the workbook. The workbook shows how many required parts are ready from saved answers. In **Submit**, use the checklist to review those parts and open any unfinished work. The submission confirmation checkbox is still required.
 
 ### B2 and C1
 
@@ -120,7 +122,7 @@ Use the learner's intention, not only the name of a page.
 
 - **Continue my lesson:** Open **Course Book**, then continue the current lesson.
 - **Find homework/assignment:** Open **Course Book → current lesson → workbook**. Complete Falowen Radio first when the lesson requires it.
-- **Submit teacher-marked work:** Open the relevant teacher-marked workbook and use its **Submit** tab. There is no separate general student submission page.
+- **Submit teacher-marked work:** Open the relevant lesson, then go to **Workbook → Review & Submit** or **Workbook → Submit**. There is no separate general student submission page.
 - **See a correction, score or feedback:** Open **Results** and select the relevant marked assignment.
 - **Practise for Goethe/an exam without signing in:** Open **Public Exam Practice** at https://www.falowen.app/exam-practice. Current public practice is A1 Lesen at /exam-practice/a1 and A2 Lesen at /exam-practice/a2.
 - **Use full student mocks, Schreiben/Sprechen assessment or saved exam progress:** Open **Exams Room**. This is separate from the normal Course Book workflow.
@@ -138,7 +140,7 @@ The course map tells an assistant the current lesson identity, visible sections,
 Important examples:
 
 - **A1** supports direct lesson links for **Radio, Grammar, Workbook and Submit** where those sections exist. Tutor-marked workbooks translate the public `view=` target into the correct internal workbook tab.
-- **A2/B1** support direct `?view=` links for Grammar, Sprechen, Schreiben, Lesen, Hören, Ref and Submit when those tabs exist.
+- **A2/B1** support direct `?view=` links for Overview, Game, Grammar, Sprechen, Schreiben, Lesen, Hören, Music (including older Ref links) and Submit on standard lesson workbooks.
 - If a lesson requires **Falowen Radio**, a deep link to Grammar, Hören, Schreiben, Submit or another workbook section shows Radio first and then returns the learner to the originally requested section.
 - **A2 Day 14** currently has no Hören section.
 - **B1 Day 21** currently has no Hören section.

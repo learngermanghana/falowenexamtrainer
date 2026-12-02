@@ -195,7 +195,7 @@ const QuestionList = ({ questions }) => (
 );
 
 const B1Day1TraumweltWorkbookPage = () => {
-  const [activeTab, setActiveTab] = useState("sprechen");
+  const [activeTab, setActiveTab] = useState("overview");
   const [writingView, setWritingView] = useState("schreiben");
   const [prepared, setPrepared] = useState({
     sprechen: false,
@@ -224,13 +224,13 @@ const B1Day1TraumweltWorkbookPage = () => {
           style={tabImageStyle}
         />
 
-        <WorkbookTabNav
+      </div>
+      <WorkbookTabNav
           activeTab={activeTab}
           onChange={setActiveTab}
           tabs={STANDARD_WORKBOOK_TABS}
           ariaLabel="B1 Day 1 Traumwelt workbook sections"
         />
-      </div>
 
       <A2B1WorkbookGuidance level="B1" />
 
