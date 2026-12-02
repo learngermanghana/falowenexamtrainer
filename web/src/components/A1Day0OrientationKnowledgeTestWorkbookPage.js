@@ -371,10 +371,10 @@ const A1Day0OrientationKnowledgeTestWorkbookPage = () => {
             Keeps exam-related information and preparation records connected to your learning journey.
           </TabGuide>
           <TabGuide title="Attendance">
-            Review your class attendance and confirm that your check-ins have been recorded.
+            Open Other → Attendance to review your class attendance and confirm that your check-ins have been recorded.
           </TabGuide>
           <TabGuide title="Class Members">
-            See the students in your class and class-related information when this feature is available to your group.
+            Open Class Members on Falowen Home to see the students in your class and class-related information when this feature is available to your group.
           </TabGuide>
           <TabGuide title="Vocab Practice">
             Practise important vocabulary outside the normal lesson and strengthen words you need to remember.

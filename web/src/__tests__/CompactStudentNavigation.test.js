@@ -51,7 +51,7 @@ describe("compact student navigation", () => {
     expect(courseTab).toContain('data-compact-course-hero="true"');
     expect(courseTab).toContain("Completed");
     expect(courseTab).toContain("Next lesson");
-    expect(courseTab).toContain("Latest result");
+    expect(courseTab).toContain("Latest:");
     expect(courseTab).toContain("Continue learning");
     expect(courseTab).toContain("Submit work");
     expect(courseTab).toContain("latestResultScore");

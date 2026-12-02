@@ -420,8 +420,8 @@ const B1Day0OrientationKnowledgeTestWorkbookPage = () => {
         >
           <TabGuide title="Course Book">Your main learning area for normal B1 lessons and workbook work.</TabGuide>
           <TabGuide title="Exam File">Keeps exam-related information and preparation records connected to your learning journey.</TabGuide>
-          <TabGuide title="Attendance">Review class attendance and confirm that your session check-ins were recorded.</TabGuide>
-          <TabGuide title="Class Members">See students in your class and class-related information when available.</TabGuide>
+          <TabGuide title="Attendance">Open Other → Attendance to review class attendance and confirm that your session check-ins were recorded.</TabGuide>
+          <TabGuide title="Class Members">Open Class Members on Falowen Home to see students in your class and class-related information when available.</TabGuide>
           <TabGuide title="Vocab Practice">Strengthen vocabulary outside the normal lesson and review useful B1 words.</TabGuide>
           <TabGuide title="Results">See scores, tutor corrections and the areas you need to improve.</TabGuide>
           <TabGuide title="Account">Manage account information, settings and notifications.</TabGuide>
