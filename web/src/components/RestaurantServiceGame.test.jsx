@@ -1,0 +1,21 @@
+import React from "react";
+import {render,screen,fireEvent} from "@testing-library/react";
+import RestaurantServiceGame,{readRestaurantBest} from "./RestaurantServiceGame";
+beforeEach(()=>localStorage.clear());
+test("serves three exact orders, checks bills and preserves best completion on replay",()=>{
+ render(<RestaurantServiceGame storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ const add=(name,n=1)=>{for(let i=0;i<n;i++)click(name+" hinzufügen");};
+ const pay=value=>{fireEvent.change(screen.getByLabelText("Gesamtbetrag in Euro"),{target:{value}});click("Kassieren");};
+ click("Bestellung servieren");
+ expect(screen.getByRole("status")).toHaveTextContent("Mengen");
+ add("Tomatensuppe");add("Wasser",2);add("Salat");click("Salat entfernen");
+ click("Bestellung servieren");pay("10");expect(screen.getByRole("status")).toHaveTextContent("Addiere");
+ pay("11,50");click("Nächster Tisch");
+ add("Nudeln");add("Apfelsaft");add("Salat");click("Bestellung servieren");pay("20,50");click("Nächster Tisch");
+ add("Salat",2);add("Wasser");click("Bestellung servieren");pay("17,50");click("Schicht beenden");
+ expect(screen.getByText("Mission abgeschlossen!")).toBeVisible();
+ expect(readRestaurantBest("one")).toBe(true);expect(readRestaurantBest("two")).toBe(false);
+ click("Erneut spielen");expect(screen.getByText(/Für mich bitte einmal Nudeln/)).toBeVisible();
+ expect(readRestaurantBest("one")).toBe(true);
+});
