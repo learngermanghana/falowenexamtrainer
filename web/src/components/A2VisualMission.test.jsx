@@ -16,11 +16,11 @@ test("backpack mission requires the right product and saves completion",()=>{
  expect(readGameStars("two","A2:3")).toBe(0);
  click("Erneut spielen");expect(screen.getByText(/mindestens 20 Liter/)).toBeVisible();
 });
-test("all seven authored missions are mapped and quick practice remains separate",()=>{
+test("all seven authored visual missions remain mapped",()=>{
  const cards=getChapterCards("A2");
  for(const [id,mission] of Object.entries(A2_VISUAL)){
   expect(cards.find(c=>c.id===id)).toEqual(expect.objectContaining({practice:false,title:mission.title}));
   for(const round of mission.rounds)expect(round[1][round[2]]).toBeDefined();
  }
- expect(cards.find(c=>c.id==="A2:19").practice).toBe(true);
+ expect(cards.every(c=>!c.practice)).toBe(true);
 });
