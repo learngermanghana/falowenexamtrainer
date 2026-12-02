@@ -37,7 +37,13 @@ test("job mission changes the dialogue after each relevant document and is ident
  click(/Kinokarte/);expect(screen.getByRole("status")).toHaveTextContent("Dokument mit Ihrer Ausbildung");
  click(/Lebenslauf/);click("Weiter zum Gespräch");
  expect(screen.getByText(/Warum arbeiten Sie gut im Team/)).toBeVisible();
- click(/Teamprojekt/);click("Weiter zum Gespräch");click(/Deutschkurs/);click("Ergebnis ansehen");
+ click(/Teamprojekt/);click("Weiter zum Gespräch");click(/Deutschkurs/);click("Weiter zum Gespräch");
+ expect(screen.getByText(/Warum möchten Sie bei uns arbeiten/)).toBeVisible();
+ click(/Ich gehe heute ins Kino/);expect(screen.getByRole("status")).toHaveTextContent("Motivation");
+ click(/Ich arbeite gern mit Kunden/);click("Weiter zum Gespräch");
+ click(/Ja, am Samstag habe ich Zeit/);click("Weiter zum Gespräch");
+ click(/Wie sieht ein typischer Arbeitstag/);click("Ergebnis ansehen");
+ expect(localStorage.getItem("falowen:city:v1:one:A2:13:best")).toBe("true");
  expect(screen.getByRole("status")).toHaveTextContent("Einladung zur nächsten Runde");
  click("Erneut spielen");expect(screen.getByText(/Haben Sie Ihren Lebenslauf dabei/)).toBeVisible();
 });
