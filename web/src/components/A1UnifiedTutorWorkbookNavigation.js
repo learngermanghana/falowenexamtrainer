@@ -10,7 +10,6 @@ import { getA1GrammarRoute } from "../data/a1GrammarRoutes";
 import A1WorkbookGrammarNotes, { getA1GrammarNotesComponent } from "./A1WorkbookGrammarNotes";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import A1CourseBookOffer from "./A1CourseBookOffer";
-import A1TutorMarkedOverviewGuidance from "./A1TutorMarkedOverviewGuidance";
 import {
   buildA1WorkbookContentGroups,
   findA1WorkbookTeilSections,
@@ -545,7 +544,9 @@ export default function A1UnifiedTutorWorkbookNavigation() {
           }}
         >
           <strong style={{ color: "#0f172a" }}>Assignment overview</strong>
-          <A1TutorMarkedOverviewGuidance hasGrammar={Boolean(hasInlineGrammar || grammarRoute)} submitLabel="Submit" />
+          <p style={{ color: "#475569", lineHeight: 1.6, margin: 0 }}>
+            Use Music to practise pronunciation and vocabulary with the lesson song, when available. {hasInlineGrammar || grammarRoute ? "Review the notes in Grammar before starting the Workbook. " : ""}Complete each required Teil in Workbook, then open Submit to send your final answers for tutor marking. Use Game for extra practice. Music and Game are optional and do not affect your assignment marks.
+          </p>
           <div style={{ display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
             {sectionTabs.map((tab) => (
               <button
