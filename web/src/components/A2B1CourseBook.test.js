@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { A2B1WorkbookGuidance } from "./A2B1WorkbookGuidance";
 import A2Day2SmallTalkWorkbookEnhancedPage from "./A2Day2SmallTalkWorkbookEnhancedPage";
+import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
 import Day0StudentWorkflowUpgrade from "./Day0StudentWorkflowUpgrade";
 import RadioFirstWorkbookGate from "./RadioFirstWorkbookGate";
 import { B1_DAY12_ABENTEUER_IN_DER_NATUR_WORKBOOK_CONFIG } from "./B1Day12AbenteuerInDerNaturWorkbookPage";
@@ -124,8 +125,36 @@ describe("A2 and B1 course books", () => {
       </ActualMemoryRouter>
     );
 
-    expect(screen.getAllByRole("tab", { name: /Teil [1-4]/i })).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
+    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
+    for (const part of [1, 2, 3, 4]) {
+      const button = sections.getByRole("button", { name: new RegExp(`^Teil ${part} ·`) });
+      expect(button).toBeEnabled();
+      fireEvent.click(button);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+    }
     expect(screen.queryByText(/class notes/i)).not.toBeInTheDocument();
+  });
+
+  test("displays the canonical Day 1 writing task under Workbook", () => {
+    const ActualMemoryRouter = jest.requireActual("react-router-dom").MemoryRouter;
+    const entry = "/campus/course/a2-day-2-small-talk?radio=done";
+    render(
+      <ActualMemoryRouter initialEntries={[entry]}>
+        <MemoryRouter initialEntries={[entry]}>
+          <A2Day2SmallTalkWorkbookEnhancedPage />
+        </MemoryRouter>
+      </ActualMemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
+    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
+    fireEvent.click(sections.getByRole("button", { name: "Teil 2 · Schreiben" }));
+    const writing = within(screen.getByRole("region", { name: "Teil 2 · Schreiben" }));
+    const task = getA2GoetheWritingTask(1);
+    expect(writing.getByRole("heading", { name: task.title })).toBeVisible();
+    expect(writing.getByText(task.situation)).toBeVisible();
+    for (const point of task.points) expect(writing.getByText(point)).toBeVisible();
   });
 
   test.each(["A2", "B1"])("shows Music first and Submit after Teil 1–4 for %s", (level) => {
