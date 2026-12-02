@@ -138,7 +138,7 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
 
-  test.each([["B2", 4, "Mehrweg-Verhandlung"], ["C1", 17, "Scham am Fluss"], ["C2", 1, "Reparaturpolitik"]])("opens %s daily Game tab within the workbook", async (level, day, title) => {
+  test.each([["B2", 4, "Lebensmittelrettung"], ["C1", 17, "Scham am Fluss"], ["C2", 1, "Reparaturpolitik"]])("opens %s daily Game tab within the workbook", async (level, day, title) => {
     render(<MemoryRouter initialEntries={[`/campus/course/lesson/${level}/${day}?radio=done`]}><StatefulAdvancedNav level={level} day={day}/></MemoryRouter>);
     fireEvent.click(screen.getByRole("tab", {name:"Game · Optional practice"}));
     expect(await screen.findByRole("heading",{name:title})).toBeVisible();
