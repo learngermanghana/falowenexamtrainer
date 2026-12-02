@@ -25,13 +25,54 @@ test("A1 opens the chapter hub; complete a greeting and sentence game, resume af
  expect(screen.getByRole("button",{name:"Day 16 · Kapitel 9: Nein, danke!"})).toBeInTheDocument();
  expect(screen.getByRole("button",{name:"Day 16 · Kapitel 10: Essen bestellen"})).toBeInTheDocument();
 });
-test("number keypad, word collection, and oral self-practice are available",()=>{
- mount();click("Day 4 · Kapitel 2: Zahlenjagd");click("2");click("7");click("Check answer");click("Continue");
- expect(screen.getByText("Hausnummer: zweiundvierzig.")).toBeInTheDocument();
- click(/All A1 chapters/);click("Day 10 · Kapitel 6: Farben im Zimmer");
- click("rot");click("blau");click("grün");click("Check answer");click("Continue");
- expect(screen.getByText("Welche Farbe hat 🍌?")).toBeInTheDocument();
- click(/All A1 chapters/);click("Day 15 · Kapitel 4.7: Sprechstudio");
+test("room clues and parcel deliveries advance by interacting with their scenes", () => {
+ mount();
+ click("Day 4 · Kapitel 2: Zahlenjagd");
+ click("Door 72");
+ expect(screen.getByRole("status")).toHaveTextContent("ones before und");
+ click("Door 27");
+ click("Next round");
+ expect(screen.getByText("Hausnummer zweiundvierzig")).toBeInTheDocument();
+ click("Door 42");
+ click("Next round");
+ click("Door 15");
+ click("Finish game");
+
+ click(/All A1 chapters/);
+ click("Day 10 · Kapitel 6: Farben im Zimmer");
+ click("Buch, grün");
+ expect(screen.getByRole("status")).toHaveTextContent("object and its colour");
+ click("Lampe, rot");
+ expect(screen.getByRole("button", { name: "Lampe, rot" })).toHaveAttribute("data-found", "true");
+ click("Next round");
+ click("Buch, grün");
+ click("Next round");
+ click("Tasche, blau");
+ click("Finish game");
+ expect(screen.getByText("2 / 23 chapter missions completed")).toBeInTheDocument();
+});
+
+test("Café Counter takes orders through drag and tap", () => {
+ render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-10"]}><CampusGamesPage /></MemoryRouter>);
+ click("Brot");
+ expect(screen.getByRole("status")).toHaveTextContent("not on this order");
+ const transfer = { setData: jest.fn(), getData: jest.fn(() => transfer.setData.mock.calls[0][1]) };
+ fireEvent.dragStart(screen.getByRole("button", { name:"Wasser" }), { dataTransfer: transfer });
+ fireEvent.drop(screen.getByLabelText("Order tray"), { dataTransfer: transfer });
+ expect(screen.getByLabelText("Wasser")).toBeInTheDocument();
+ click("Tee");
+ click("Next round");
+ click("Pizza");
+ click("Wasser");
+ click("Next round");
+ click("Rechnung");
+ click("Finish game");
+ expect(screen.getByText("1 / 23 chapter missions completed")).toBeInTheDocument();
+});
+
+test("oral self-practice is available", () => {
+ mount();
+ click("Day 15 · Kapitel 4.7: Sprechstudio");
  click("Show example answer");expect(screen.getByText(/Ich heiße Lukas/)).toBeInTheDocument();
  click("I practised · Continue");expect(screen.getByText(/Challenge 2 \/ 3/)).toBeInTheDocument();
 });

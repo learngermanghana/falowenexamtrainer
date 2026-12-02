@@ -36,6 +36,7 @@ test("opens the requested A1 chapter for a learner enrolled above A1", () => {
   render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-10"]}><CampusGamesPage /></MemoryRouter>);
   expect(screen.getByRole("button", { name: /All A1 chapters/ })).toBeVisible();
   expect(screen.getByText("Day 16 · Kapitel 10")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Café Counter" })).toBeVisible();
 });
 
 test("opens a specific topic and can switch level and day", () => {
