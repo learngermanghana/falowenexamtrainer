@@ -85,8 +85,9 @@ describe("A2/B1 legacy workbook grammar-tab regression", () => {
   it("keeps Personen beschreiben speaking practice separate from the Teil 2 boss letter", () => {
     const source = read("A2Day2PersonenBeschreibenWorkbookPage.js");
 
-    expect(source).toContain('eyebrow="Präsentationsübung"');
-    expect(source).toContain('title="Teil 1 · Sprechen"');
+    expect(source).toContain('<SpeakingMindMap config={getA2Days2To6SpeakingConfig(2)} />');
+    expect(source).toContain('sprechenContent={speakingContent}');
+    expect(source).toContain('schreibenContent={writingContent}');
     expect(source).toContain('title="Brief an Felix: Mein Chef / Meine Chefin"');
     expect(source).toContain("Beschreibe das Aussehen deines Chefs / deiner Chefin.");
     expect(source).not.toContain("invite you to write a brief essay about yourself");
