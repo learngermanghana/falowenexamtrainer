@@ -60,3 +60,13 @@ test("interview decisions preserve history and earn participation only at comple
  click(/Fehler und wie/);click("Weiter");click(/Einarbeitung/);click("Bilanz ansehen");
  expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
 });
+
+test("all 27 regular B1 days are interactive and speaking mock remains excluded",()=>{
+ const cards=getChapterCards("B1");expect(cards.map(c=>c.day)).toEqual(Array.from({length:28},(_,i)=>i+1).filter(d=>d!==23));
+ expect(cards.every(c=>!c.practice)).toBe(true);for(const c of cards){const world=getDecisionWorld(c.id);expect(world).toBeTruthy();expect(world.rounds).toHaveLength(3);for(const round of world.rounds){for(const choice of round.choices)expect(choice[1]).toHaveLength(world.labels.length);}}
+ expect(getDecisionWorld("B1:23")).toBeNull();expect(getDecisionWorld("B1:27").title).toBe("Scham am Fluss");
+});
+test("travel disruption choices can be revised and earn a local completion reward",()=>{
+ render(<DecisionWorld id="B1:26" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click(/Bus um 14:20/);expect(screen.getByRole("status")).toHaveTextContent("später");click("Andere Entscheidung ausprobieren");click(/Direktzug um 14:30/);click("Weiter");click(/Gilt meine bisherige Fahrkarte/);click("Weiter");click(/voraussichtliche Ankunft/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:26")).toBe(1);expect(readGameStars("two","B1:26")).toBe(0);
+});
