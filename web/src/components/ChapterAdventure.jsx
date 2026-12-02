@@ -7,10 +7,7 @@ import ChapterDirectionsGame from "./ChapterDirectionsGame";
 import "./CampusGamesPage.css";
 
 const noOp=()=>{};
-export const CHAPTER_ADVENTURES = Object.freeze({
-  "A1-3":"shop", "A1-8":"station", "A1-11":"directions",
-  "A2:11":"station"
-});
+export {CHAPTER_ADVENTURES} from "../data/curriculumGameMetadata";
 export default function ChapterAdventure({kind,storageKey,identity}){
   const [character,setCharacter]=useState(()=>{
     try{return getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{return "kwame";}

@@ -13,10 +13,7 @@ import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
 import GameScene,{sceneKind} from "./GameScene";
 import {readGameStars,summarizeRewards} from "../data/gameRewards";
-import {WORLDS,readWorldBest} from "./WorldMission";
-import {readRestaurantBest} from "./RestaurantServiceGame";
-import {readRailBest} from "./RailwayJourney";
-import {getDecisionWorld} from "./DecisionWorld";
+import {WORLDS,readWorldBest,readRestaurantBest,readRailBest,getDecisionWorld} from "../data/curriculumGameMetadata";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
