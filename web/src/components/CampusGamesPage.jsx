@@ -11,6 +11,7 @@ import {restoreCity,MISSIONS} from "../data/falowenCity";
 import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
+import GameScene,{sceneKind} from "./GameScene";
 import {readGameStars,summarizeRewards} from "../data/gameRewards";
 import {WORLDS,readWorldBest} from "./WorldMission";
 import {readRestaurantBest} from "./RestaurantServiceGame";
@@ -56,7 +57,7 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
   <div className="curriculum-library-toolbar"><h2>{level} · Chapter games</h2><label>Lesson day <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All days</option>{[...new Set(all.map(c=>c.day))].map(d=><option value={d} key={d}>Day {d}</option>)}</select></label></div>
   {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small><div className="game-reward-stats"><strong>{xp} XP</strong><strong>{stars} best stars</strong></div><small>100 XP per completed chapter. Replays never add duplicate XP. Older games may not have stars.</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
   <div className="curriculum-game-grid">{cards.map((c,i)=><article key={c.id} className="curriculum-game-card">
-   <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><svg viewBox="0 0 240 110" aria-hidden="true"><rect x="15" y="12" width="210" height="85" rx="12" fill="#ffffff" opacity=".45"/><path d="M0 90L65 60 130 90 195 60 240 85V110H0Z" fill="#647b99" opacity=".22"/><rect x="70" y="20" width="100" height="75" rx="10" fill="#fff" opacity=".8"/><text x="120" y="73" textAnchor="middle" fontSize="44">{c.icon}</text></svg></div>
+   <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><GameScene kind={sceneKind(c.id+" "+c.title+" "+c.topic)} compact/></div>
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
    {c.practice?<small>Scenario practice</small>:isComplete(c)?<small>Completed on this device</small>:<small>Optional activity</small>}
    {readGameStars(storageKey,c.id)>0&&<small aria-label={readGameStars(storageKey,c.id)+" best stars"}>{"★".repeat(readGameStars(storageKey,c.id))+"☆".repeat(3-readGameStars(storageKey,c.id))}</small>}
