@@ -119,6 +119,8 @@ const SpeakingMindMap = ({ config }) => {
   const isA2 = level === "A2";
   const [selectedBranchId, setSelectedBranchId] = useState(firstBranchId);
   const [helpOpen, setHelpOpen] = useState(isA2);
+  const [keywordMode, setKeywordMode] = useState(false);
+  const guided = isA2 && safeConfig.presentation?.branches?.length === 4;
   const focusModeEnabled = safeConfig.focusMode !== undefined ? Boolean(safeConfig.focusMode) : ["A2", "B1"].includes(level);
 
   useEffect(() => { setSelectedBranchId(firstBranchId); }, [firstBranchId]);
@@ -147,7 +149,26 @@ const SpeakingMindMap = ({ config }) => {
   return (
     <section aria-label={`${safeConfig.title} interactive brain map`} className="speaking-mind-map" data-speaking-mind-map data-level={safeConfig.level} data-focus-mode={focusModeEnabled ? "true" : "false"} data-help-open={helpOpen ? "true" : "false"}>
       <header className="speaking-mind-map__header"><div><span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span><h3>Präsentationsübung</h3><p>Select a branch to explore useful words and example sentences.</p></div></header>
-      {<><div className="speaking-mind-map__viewport">
+      {safeConfig.presentation ? (
+        <section aria-label="A2 presentation task" style={{ padding: 16, border: "1px solid #bfdbfe", borderRadius: 12, lineHeight: 1.7 }}>
+          <strong>Präsentation · Von sich erzählen · Übung zu Goethe A2 Teil 2</strong>
+          <h4 style={{ margin: "8px 0" }}>{safeConfig.presentation.prompt}</h4>
+          <p>{safeConfig.presentation.instruction}</p>
+          <p lang="en">{safeConfig.presentation.instructionEn}</p>
+          <div role="group" aria-label="Presentation mode">
+            <button type="button" aria-pressed={!keywordMode} onClick={() => setKeywordMode(false)}>Question mode</button>{" "}
+            <button type="button" aria-pressed={keywordMode} onClick={() => setKeywordMode(true)}>Keyword mode · exam practice</button>
+          </div>
+          {keywordMode ? (
+            <p><strong>Stichpunkte:</strong> {safeConfig.presentation.keywords.join(" · ")}</p>
+          ) : (
+            <ol>
+              {safeConfig.presentation.branches.map((point) => <li key={point.id}>{point.question}</li>)}
+            </ol>
+          )}
+        </section>
+      ) : null}
+      {!(guided && keywordMode) && <><div className="speaking-mind-map__viewport">
         <div className="speaking-mind-map__canvas" data-testid="mind-map-canvas" data-mobile-layout="vertical-connected">
           <svg className="speaking-mind-map__connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {positions.map((position, index) => <line key={`${position.x}-${position.y}-${index}`} x1="50" y1="50" x2={position.x} y2={position.y} data-testid="mind-map-connection" />)}
