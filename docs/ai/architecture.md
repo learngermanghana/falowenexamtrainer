@@ -137,6 +137,8 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Falowen Games
 
+C1 Days 1–7 introduce evidence dossiers within the existing DecisionWorld engine. Six new scenarios and an expanded Day 3 media simulation follow C1 canonical topics and grammar. Evidence is fictional, visible throughout the scenario and distinguished from conclusions. Three scripted decision rounds and oral counterargument prompts remain ungraded; no recording, AI analysis or additional backend service is introduced.
+
 B1 Days 24, 25, 26 and 28 complete the regular chapter game mapping with consumption/repair, fictional online purchasing and complaint communication, travel disruption planning and sustainable everyday mobility. Day 27 retains its existing river simulation; Day 23 is the speaking mock and is not a game. All 27 regular B1 teaching days use DecisionWorld, with reversible tentative choices and local participation rewards. Prices, timetables and consequence points are fictional; there is no purchase, booking, legal determination or CO₂ calculation. Three original SVG scenes supplement the railway scene. No backend or assessment changes.
 
 B1 Days 15–22 add eight DecisionWorld scenarios covering homeoffice communication, exam preparation, fictional forms, career orientation, job interviews, vocational pathways, shared housing and relationships. Each has three scripted rounds, reversible tentative choices, illustrative consequence meters and oral reflection. No real personal data is collected in the form scenario. New remote office, form and workshop SVG scenes complement existing art. No new backend or assessment behavior.
