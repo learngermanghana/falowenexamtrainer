@@ -20,8 +20,7 @@ describe("Falowen public help and AI discovery", () => {
   const guide = read(path.join(SRC, "components", "PublicStudentGuidePage.js"));
   const studyBuddy = read(path.join(SRC, "services", "studyBuddyService.js"));
   const backendApp = read(path.join(ROOT, "functions", "functionz", "app.js"));
-  const compactNavigationPatch = read(path.join(ROOT, "scripts", "patchCompactStudentNavigation.mjs"));
-  const compactNavigationRunner = read(path.join(ROOT, "scripts", "runCompactStudentNavigationPatch.mjs"));
+  const campusNavigation = read(path.join(SRC, "components", "CampusNavigation.jsx"));
   const catalogueGenerator = read(path.join(WEB, "scripts", "generate-public-course-catalogue.mjs"));
   const catalogueSource = read(path.join(WEB, "scripts", "public-course-schedule-source.mjs"));
   const scheduleMarkdown = read(path.join(PUBLIC, "falowen-course-schedules.md"));
@@ -127,11 +126,9 @@ describe("Falowen public help and AI discovery", () => {
       expect(source).toContain("Learning Hub");
       expect(source).toContain("My Hub");
     });
-    expect(compactNavigationPatch).toContain('label: "Music"');
-    expect(compactNavigationPatch).toContain('route: "/campus/music"');
-    expect(compactNavigationRunner).toContain(
-      'replaceAll(\'key: "learn", label: "Learn"\', \'key: "learn", label: "Course Book"\')'
-    );
+    expect(campusNavigation).toContain('section: "music", label: "Music"');
+    expect(campusNavigation).toContain('section: "course", label: "Course Book"');
+    expect(campusNavigation).toContain('route || `/campus/${section}`');
   });
 
   test("keeps both Study Buddy prompt layers aligned with Falowen navigation support", () => {

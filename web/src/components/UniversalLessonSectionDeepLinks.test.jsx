@@ -124,8 +124,8 @@ describe("universal lesson section deep links", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("region", { name: "Lesson overview" })).toHaveTextContent("Prepare Teil 1");
-    expect(screen.queryByRole("button", { name: /Submit/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Lesson overview" })).toHaveTextContent("Teil 1 · Sprechen");
+    expect(screen.getByRole("button", { name: "Go to Submit →" })).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     expect(screen.getByRole("button", { name: /Submit/ })).toBeVisible();
