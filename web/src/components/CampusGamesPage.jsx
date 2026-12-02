@@ -2,44 +2,60 @@ import React,{useCallback,useEffect,useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link,useSearchParams} from "react-router-dom";
 import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
-import {CHARACTERS,getCharacter,restoreShop} from "../data/falowenSupermarket";
-import CityAvatar,{AvatarArt} from "./CityAvatar";
+import {getCharacter,restoreShop} from "../data/falowenSupermarket";
+import {AvatarArt} from "./CityAvatar";
+import CharacterGame from "./CharacterGame";
 import CitySupermarket from "./CitySupermarket";
 import CityLocationAdventure from "./CityLocationAdventure";
 import A1ChapterGames from "./A1ChapterGames";
-import TopicGameLibrary from "./TopicGameLibrary";
+import TopicGame from "./TopicGame";
+import GameLibrary from "./GameLibrary";
+import GameFeedback, { useGameFeedback } from "./GameFeedback";
 import { getTopicGame, TOPIC_GAME_LEVELS } from "../data/topicGames";
 import {missionById} from "../data/a1ChapterGames";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import {restoreAdventure,passportStamps} from "../data/falowenCityAdventures";
 import "./CampusGamesPage.css";
 
+const LEVELS = ["A1", ...TOPIC_GAME_LEVELS, "C2"];
+const ADVENTURES = ["city", "shop", "restaurant", "station"];
+
 export default function CampusGamesPage() {
   const { user, studentProfile } = useAuth();
   const [search, setSearch] = useSearchParams();
-  const chapter = missionById(search.get("chapter"));
   if (!user?.uid) return null;
-
   const enrolledLevel = normalizeCourseLevel(studentProfile?.level);
+  const chapter = missionById(search.get("chapter"));
   const topic = getTopicGame(search.get("level"), search.get("day"));
-  const topicLevel = topic?.level || (TOPIC_GAME_LEVELS.includes(enrolledLevel) ? enrolledLevel : "A2");
-  const initialMode = topic ? "topics" : chapter || enrolledLevel === "A1" ? "chapters" : "city";
+  const requestedLevel = search.get("level");
+  const level = chapter ? "A1" : topic?.level || (LEVELS.includes(requestedLevel) ? requestedLevel : LEVELS.includes(enrolledLevel) ? enrolledLevel : "A1");
+  const adventure = ["A1", "A2"].includes(level) && ADVENTURES.includes(search.get("adventure")) ? search.get("adventure") : null;
+  const visual = search.get("visual") === "1";
+  const storageKey = `falowen:city:v1:${user.uid}`;
+  const back = () => setSearch({ level });
+  const openAdventure = kind => setSearch({ level, adventure: kind });
+  const active = chapter || topic || adventure;
+  const activeKey = `${user.uid}:${chapter?.id || (topic ? topic.level + ":" + topic.day : adventure || "")}:${visual}`;
   return (
-    <CityGame
-      key={`${user.uid}:${chapter?.id || ""}:${topic ? "topics" : ""}`}
-      storageKey={`falowen:city:v1:${user.uid}`}
-      initialMode={initialMode}
-      initialChapter={chapter?.id}
-      topicLevel={topicLevel}
-      topicDay={topic?.day}
-      onSelectTopic={(level, day) => setSearch({ level, day: String(day) }, { replace: true })}
-    />
+    <section className="city-games game-library-shell" aria-label="Falowen Games"><GameFeedback key={user.uid}>
+      {!active ? <GameLibrary key={user.uid + ":" + level} level={level} levels={LEVELS} storageKey={storageKey}
+        onLevel={next => setSearch({ level: next })}
+        onChapter={(id, playVisual) => setSearch({ level: "A1", chapter: id, ...(playVisual ? { visual: "1" } : {}) })}
+        onTopic={day => setSearch({ level, day: String(day) })}
+        onAdventure={openAdventure}/> : <>
+        <button type="button" className="city-secondary game-library-back" onClick={back}>← All {level} games</button>
+        {topic ? <TopicGame key={activeKey} game={topic}/> : <CharacterGame key={activeKey} storageKey={storageKey}>{character =>
+          chapter ? <A1ChapterGames storageKey={storageKey + ":a1-chapters:v1"} character={character} onExplore={openAdventure} initialChapter={chapter.id} initialVisual={visual} onBack={back}/>
+            : <CityGame storageKey={storageKey} initialMode={adventure} character={character} onBack={back} onExplore={openAdventure}/>
+        }</CharacterGame>}
+      </>}
+    </GameFeedback></section>
   );
 }
-function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onSelectTopic}){
+function CityGame({storageKey,initialMode,character,onBack,onExplore}){
  const [state,setState]=useState(()=>{try{return restoreCity(localStorage.getItem(storageKey));}catch{return newGame();}});
- const [character,setCharacter]=useState(()=>{try{return getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{return "kwame";}});
- const [mode,setMode]=useState(initialMode||"city");
+ const mode=initialMode||"city";
+ const notify=useGameFeedback();
  const [step,setStep]=useState(0);
  const [best,setBest]=useState(()=>{try{return {shop:restoreShop(localStorage.getItem(storageKey+":shop:v1")).best,restaurant:restoreAdventure("restaurant",localStorage.getItem(storageKey+":restaurant:v1")).best,station:restoreAdventure("station",localStorage.getItem(storageKey+":station:v1")).best};}catch{return {shop:false,restaurant:false,station:false};}});
  const markBest=useCallback(kind=>setBest(old=>old[kind]?old:{...old,[kind]:true}),[]);
@@ -55,7 +71,6 @@ function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onS
  const atTarget=arrived(state);
  const target=targetFor(state);
  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageFailed(true);}},[state,storageKey]);
- useEffect(()=>{try{localStorage.setItem(storageKey+":character",character);}catch{setStorageFailed(true);}},[storageKey,character]);
  function move(dx,dy){
   if(finished||atTarget)return;
   const next=moveCity(state,dx,dy);setNotice(next===state?"Dieser Weg ist gesperrt!":"");if(next!==state)setStep(n=>n+1);setState(next);
@@ -63,6 +78,7 @@ function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onS
  function advance(){
   const next=completeAnswer(state,choice);
   if(next===state)return;
+  if(next.mission===MISSIONS.length)notify("complete");
   setState(next);setChoice(null);setHint(false);setNotice("");
  }
  function restart(){
@@ -74,18 +90,10 @@ function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onS
   if(e.target!==e.currentTarget||!dirs[e.key]||finished||atTarget)return;
   e.preventDefault();move(...dirs[e.key]);
  }
- return <section className="city-games" aria-label="Falowen Games">
-  {mode === "topics" ? (
-    <header className="city-games-heading"><h1>Falowen Topic Games</h1></header>
-  ) : (
-    <>
+ return <div className="city-adventure-play">
+  <details className="city-passport"><summary>Missionspass · {stampCount} / {stamps.length} stamps</summary><p>Collect one stamp for each completed mission. Best rewards do not stack on replay.</p><div className="city-stamps">{stamps.map(s=><div key={s.id} className={"city-stamp "+(s.done?"earned":"")}><span aria-hidden="true">{s.icon}</span><strong>{s.name}</strong><small>{s.done?"Gesammelt":"Noch offen"}</small></div>)}</div><p>Gesamt-XP: {stampCount*100} / 600</p></details>
+  {mode === "shop" ? <CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={onBack} onBest={markBest}/> : mode === "restaurant" || mode === "station" ? <CityLocationAdventure key={mode} kind={mode} storageKey={storageKey+":"+mode+":v1"} character={character} onBack={onBack} onBest={markBest}/> : <>
   <header className="city-games-heading"><div><span className="city-eyebrow">FALOWEN SPIELWELT · A1–A2</span><h1>Falowen City</h1><p>Deutsch erleben · Explore the city, follow directions and speak German in everyday situations.</p></div><div className="city-xp"><strong>{state.best*100} XP</strong><small>City best · on this device</small></div></header>
-  <section className="city-character-picker" aria-label="Choose your character"><strong>Wähle deine Spielfigur</strong><div>{CHARACTERS.map(c=><button type="button" key={c.id} className="city-character city-secondary" aria-pressed={character===c.id} onClick={()=>setCharacter(c.id)}><CityAvatar character={c.id}/><span>{c.name}</span></button>)}</div></section>
-    </>
-  )}
-  <div className="city-mode-picker" role="group" aria-label="Game mode"><button type="button" className="city-secondary" aria-pressed={mode==="topics"} onClick={()=>setMode("topics")}>Topic games</button><button type="button" className="city-secondary" aria-pressed={mode==="chapters"} onClick={()=>setMode("chapters")}>A1 chapter games</button><button type="button" className="city-secondary" aria-pressed={mode==="city"} onClick={()=>setMode("city")}>City map</button><button type="button" className="city-secondary" aria-label="Supermarket adventure" aria-pressed={mode==="shop"} onClick={()=>setMode("shop")}>🛒 Supermarket adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="restaurant"} onClick={()=>setMode("restaurant")}>Restaurant adventure</button><button type="button" className="city-secondary" aria-pressed={mode==="station"} onClick={()=>setMode("station")}>Train station adventure</button></div>
-  {mode !== "topics" && <details className="city-passport"><summary>Missionspass · {stampCount} / {stamps.length} stamps</summary><p>Collect one stamp for each completed mission. Best rewards do not stack on replay.</p><div className="city-stamps">{stamps.map(s=><div key={s.id} className={"city-stamp "+(s.done?"earned":"")}><span aria-hidden="true">{s.icon}</span><strong>{s.name}</strong><small>{s.done?"Gesammelt":"Noch offen"}</small></div>)}</div><p>Gesamt-XP: {stampCount*100} / 600</p></details>}
-  {mode==="topics"?<TopicGameLibrary level={topicLevel} day={topicDay} onSelect={onSelectTopic}/>:mode==="chapters"?<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} onExplore={setMode} initialChapter={initialChapter}/>:mode==="shop"?<CitySupermarket storageKey={storageKey+":shop:v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:mode==="restaurant"||mode==="station"?<CityLocationAdventure key={mode} kind={mode} storageKey={storageKey+":"+mode+":v1"} character={character} onBack={()=>setMode("city")} onBest={markBest}/>:<>
   <div className="city-progress"><span style={{width:(state.mission/MISSIONS.length*100)+"%"}}/></div>
   <p className="city-caption">{state.mission} of {MISSIONS.length} missions completed · Optional practice, not graded.</p>
   <div className="city-layout">
@@ -114,11 +122,11 @@ function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onS
     {finished?<><span className="city-eyebrow">ABENTEUER ABGESCHLOSSEN</span><h2>Sehr gut gemacht!</h2><p>Du hast alle drei Missionen abgeschlossen.</p><strong>300 XP · All locations completed</strong><button onClick={restart}>Play again</button></>:<>
      <span className="city-eyebrow">MISSION {state.mission+1} / {MISSIONS.length} · {target.name}</span>
      {!atTarget?<><h2>{mission.directions}</h2><button className="city-secondary" onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Hide hint":"I need a hint"}</button>{hint&&<p>{mission.hint}</p>}</>:<>
-      {mission.place==="train"&&<button type="button" className="city-secondary" onClick={()=>setMode("station")}>Enter train station · Ticket adventure</button>}
-      {mission.place==="shop"&&<button type="button" className="city-secondary" onClick={()=>setMode("shop")}>Enter supermarket · Shopping adventure</button>}
+      {mission.place==="train"&&<button type="button" className="city-secondary" onClick={()=>onExplore("station")}>Enter train station · Ticket adventure</button>}
+      {mission.place==="shop"&&<button type="button" className="city-secondary" onClick={()=>onExplore("shop")}>Enter supermarket · Shopping adventure</button>}
       <p className="city-caption">Angekommen! · Question {state.question+1} of {mission.questions.length}</p>
       <h2>{question.prompt}</h2>
-      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>setChoice(i)}>{option}</button>)}
+      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>{setChoice(i);notify(i===question.correct?"correct":"retry");}}>{option}</button>)}
       <div role="status">{choice!==null&&(choice===question.correct?<p>Richtig! {question.feedback}</p>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>)}</div>
       {choice===question.correct&&<button onClick={advance}>{state.question+1===mission.questions.length?(state.mission===MISSIONS.length-1?"Finish game":"Next mission"):"Next question"}</button>}
      </>}
@@ -127,5 +135,5 @@ function CityGame({storageKey,initialMode,initialChapter,topicLevel,topicDay,onS
    </div>
   </div>
   <footer><Link to="/campus/course">← Course Book</Link>{!finished&&<button className="city-secondary" onClick={restart}>Restart adventure</button>}<small>Progress stays on this browser and does not count toward course grades.</small></footer></>}
- </section>;
+ </div>;
 }

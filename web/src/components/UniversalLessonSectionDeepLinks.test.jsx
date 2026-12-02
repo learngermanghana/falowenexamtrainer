@@ -138,16 +138,17 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
 
-  test.each([["B2", 10], ["C1", 17]])("links %s Umwelt lessons to the corresponding game", (level, day) => {
+  test.each([["B2", 10], ["C1", 17]])("opens %s Umwelt games inline", (level, day) => {
     render(
       <MemoryRouter>
         <AdvancedSelfLearningTabNav level={level} day={day} activeTab={null} onChange={() => {}} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("link", { name: "Game · Optional practice" })).toHaveAttribute(
-      "href",
-      `/campus/games?level=${level}&day=${day}`,
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Game · Optional practice" }));
+    expect(screen.getByRole("heading", { name: "Scham am Fluss" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Game · Optional practice" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Game · Optional practice" }));
+    expect(screen.queryByRole("heading", { name: "Scham am Fluss" })).not.toBeInTheDocument();
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {

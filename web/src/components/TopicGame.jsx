@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { RIVER_ROUNDS } from "../data/topicGames";
 import "./TopicGame.css";
+import GameFeedback, { useGameFeedback } from "./GameFeedback";
 import { PilotMissionLauncher } from "./PilotMission";
 
 const followUp = {
@@ -17,6 +18,7 @@ const riverFollowUp = {
 };
 
 function RiverGame({ game }) {
+  const notify = useGameFeedback();
   const [decisions, setDecisions] = useState([]);
   const [result, setResult] = useState(null);
   const round = RIVER_ROUNDS[decisions.length];
@@ -37,13 +39,13 @@ function RiverGame({ game }) {
           <p>{round.situation}</p>
           <div className="topic-game-options" role="group" aria-label="Deine Entscheidung">
             {round.choices.map((choice) => (
-              <button key={choice.label} type="button" disabled={Boolean(result)} aria-pressed={result === choice} onClick={() => setResult(choice)}>{choice.label}</button>
+              <button key={choice.label} type="button" disabled={Boolean(result)} aria-pressed={result === choice} onClick={() => { setResult(choice); notify(choice.trust > 0 ? "correct" : "retry", choice.result); }}>{choice.label}</button>
             ))}
           </div>
           {result && (
             <>
               <p role="status" className="topic-game-feedback">{result.result}</p>
-              <button type="button" onClick={() => { setDecisions([...decisions, result]); setResult(null); }}>
+              <button type="button" onClick={() => { if (decisions.length + 1 === RIVER_ROUNDS.length) notify("complete"); setDecisions([...decisions, result]); setResult(null); }}>
                 {decisions.length + 1 === RIVER_ROUNDS.length ? "Bilanz ansehen" : "Weiter"}
               </button>
             </>
@@ -63,6 +65,7 @@ function RiverGame({ game }) {
 }
 
 function SentenceRound({ sentence, onReplay }) {
+  const notify = useGameFeedback();
   const words = sentence.split(" ");
   const chunkSize = Math.ceil(words.length / 3);
   const chunks = Array.from({ length: Math.ceil(words.length / chunkSize) }, (_, index) =>
@@ -81,7 +84,7 @@ function SentenceRound({ sentence, onReplay }) {
       </output>
       <div className="topic-game-options" role="group" aria-label="Satzteile">
         {chunks.map((_, index) => chunks.length - index - 1).map((index) => (
-          <button key={index} type="button" disabled={selected.includes(index)} onClick={() => setSelected([...selected, index])}>
+          <button key={index} type="button" disabled={selected.includes(index)} onClick={() => { const next = [...selected, index]; setSelected(next); if (next.length === chunks.length) notify(next.every((item, position) => item === position) ? "complete" : "retry"); }}>
             {chunks[index]}
           </button>
         ))}
@@ -95,6 +98,7 @@ function SentenceRound({ sentence, onReplay }) {
 }
 
 function ScenarioGame({ game }) {
+  const notify = useGameFeedback();
   const [choice, setChoice] = useState("");
   const [replay, setReplay] = useState(0);
   const options = (game.day + replay) % 2 ? [game.alternative, game.suggested] : [game.suggested, game.alternative];
@@ -104,7 +108,7 @@ function ScenarioGame({ game }) {
     <>
       <p>{game.situation}</p>
       <div className="topic-game-options" role="group" aria-label="Deine Entscheidung">
-        {options.map((option) => <button key={option} type="button" aria-pressed={choice === option} disabled={success} onClick={() => setChoice(option)}>{option}</button>)}
+        {options.map((option) => <button key={option} type="button" aria-pressed={choice === option} disabled={success} onClick={() => { setChoice(option); notify(option === game.suggested ? game.level === "A2" ? "correct" : "complete" : "retry"); }}>{option}</button>)}
       </div>
       {choice && (
         <div className="topic-game-feedback" role="status">
@@ -126,7 +130,7 @@ function ScenarioGame({ game }) {
 
 export default function TopicGame({ game }) {
   return (
-    <section className="topic-game" aria-label="Optionales Lernspiel" lang="de">
+    <GameFeedback><section className="topic-game" aria-label="Optionales Lernspiel" lang="de">
       <header>
         <span>{game.level} · Tag {game.day}</span>
         <h2>{game.environment ? "Scham am Fluss" : game.title}</h2>
@@ -138,6 +142,6 @@ export default function TopicGame({ game }) {
           ? <RiverGame key={`${game.level}:${game.day}`} game={game} />
           : <ScenarioGame key={`${game.level}:${game.day}`} game={game} />}
       </div>
-    </section>
+    </section></GameFeedback>
   );
 }

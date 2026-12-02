@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import React, { lazy, Suspense, useEffect, useRef } from "react";
 import TopicGame from "./TopicGame";
 import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import "./LessonActivityNavigation.css";
+
+const InlineA1ChapterGame = lazy(() => import("./InlineA1ChapterGame"));
 
 function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false }) {
   const rowRef = useRef(null);
@@ -83,16 +84,9 @@ export function LessonActivityNavigation({
 
 export function LessonGamePanel({ assignmentKey, level, day }) {
   const game = getTopicGame(level, day);
-  if (game) return <TopicGame game={game} />;
+  if (game) return <div className="lesson-inline-game"><TopicGame key={level + ":" + day} game={game} /></div>;
 
   const mission = assignmentKey ? missionById(assignmentKey) : null;
-  return (
-    <section className="lesson-activity-panel" aria-label="Game">
-      <h2>{mission ? mission.name : "Falowen Games"}</h2>
-      <p>{mission ? "Practise the German from this chapter." : "Practise German with an adventure in Falowen City."} Game practice is optional.</p>
-      <Link to={mission ? `/campus/games?chapter=${encodeURIComponent(mission.id)}` : "/campus/games"}>
-        {mission ? "Play chapter game" : "Open Falowen Games"}
-      </Link>
-    </section>
-  );
+  if (mission) return <Suspense fallback={<p role="status">Loading chapter game…</p>}><InlineA1ChapterGame key={mission.id} mission={mission}/></Suspense>;
+  return <section className="lesson-activity-panel" aria-label="Game"><h2>Game practice</h2><p>No chapter game is published for this lesson yet.</p></section>;
 }

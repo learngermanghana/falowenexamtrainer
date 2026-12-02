@@ -7,15 +7,16 @@ jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"A1"}});});
 const mount=()=>render(<MemoryRouter><CampusGamesPage/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+const play=name=>{click(name);click("Start game");};
 function place(person,slot){click("Select "+person);click("Place at "+slot);}
 function check(next="Nächste Runde"){click("Überprüfen");click(next);}
 test("family game uses actual placement, and restores completed rounds",()=>{
- const view=mount();click("Play Familienbaum");
+ const view=mount();play("Play Familienbaum");
  expect(screen.getByText("Day 6 · Kapitel 2.3")).toBeInTheDocument();
  place("Paul","Mutter");place("Anna","Vater");click("Überprüfen");
  expect(screen.getByRole("status")).toHaveTextContent("Noch nicht richtig");
  place("Anna","Mutter");place("Paul","Vater");check();
- view.unmount();mount();click("Play Familienbaum");
+ view.unmount();mount();play("Play Familienbaum");
  expect(screen.getByText("RUNDE 2 / 3")).toBeInTheDocument();
  place("Lina","Schwester");place("Ben","Bruder");check();
  click(/Fußball/);click("Place at Lina");click(/Lesen/);click("Place at Ben");check("Finish visual game");
@@ -24,7 +25,7 @@ test("family game uses actual placement, and restores completed rounds",()=>{
  click("Back to chapter");expect(screen.getByText(/Challenge 1 \/ 3/)).toBeInTheDocument();
 });
 test("dress-up game updates the character and requires the requested colors",()=>{
- mount();click("Play Kleiderladen");
+ mount();play("Play Kleiderladen");
  expect(screen.getByText("Day 10 · Kapitel 6")).toBeInTheDocument();
  click("T-Shirt blau");click("Hose blau");click("Schuhe schwarz");click("Überprüfen");
  expect(screen.getByRole("status")).toHaveTextContent("Noch nicht richtig");
@@ -35,7 +36,7 @@ test("dress-up game updates the character and requires the requested colors",()=
  expect(screen.getByText("0 / 23 chapter missions completed")).toBeInTheDocument();
 });
 test("room game finds objects and moves them to real scene destinations",()=>{
- mount();click("Play Zimmer-Detektiv");
+ mount();play("Play Zimmer-Detektiv");
  expect(screen.getByText("Day 18 · Kapitel 12.1")).toBeInTheDocument();
  click("Select Buch");click("Überprüfen");expect(screen.getByRole("status")).toHaveTextContent("Noch nicht richtig");
  click("Select Schlüssel");check();

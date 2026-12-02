@@ -1,5 +1,6 @@
 import React,{useState} from "react";
 import CityAvatar from "./CityAvatar";
+import { useGameFeedback } from "./GameFeedback";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
 
@@ -16,6 +17,7 @@ export default function A1VisualGame({id,progress,character,onAnswer,onReplay,on
 }
 
 function VisualRound({id,game,round,character,onAnswer}){
+ const notify=useGameFeedback();
  const task=game.rounds[round], [value,setValue]=useState({}),[selected,setSelected]=useState(null),[checked,setChecked]=useState(false);
  const correct=checked&&correctVisualAnswer(id,round,value);
  function choose(next){setSelected(next);setChecked(false);}
@@ -31,7 +33,7 @@ function VisualRound({id,game,round,character,onAnswer}){
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
   {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
-  {!correct&&<button type="button" onClick={()=>setChecked(true)}>Überprüfen</button>}
+  {!correct&&<button type="button" onClick={()=>{setChecked(true);notify(correctVisualAnswer(id,round,value)?"correct":"retry");}}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
   {correct&&<button type="button" onClick={()=>onAnswer(value)}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
  </>;
