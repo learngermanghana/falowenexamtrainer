@@ -48,10 +48,10 @@ export default function SwahiliResults({ uid }) {
         {rows?.length === 0 && <p>{t("resultsOverview.swEmpty")}</p>}
       </section>
       {results.length > 0 && <ResultHistory results={results} focusedResultId={hash.slice(1)} />}
-      {pending.map(({ day, title, review, id, route }) => (
+      {pending.map(({ day, title, review, submission, id, route }) => (
         <article id={id} key={id} style={styles.resultCard}>
           <h3>{t("resultsOverview.day", { day })} · {title}</h3>
-          <p>{review?.status === "needs_revision" ? t("resultsOverview.revisionNeeded") : review ? t("resultsOverview.reviewed") : t("resultsOverview.awaitingTutor")}</p>
+          <p>{review?.status === "needs_revision" ? t("resultsOverview.revisionNeeded") : review ? t("resultsOverview.reviewed") : t(["pending", "processing"].includes(submission?.markingStatus) ? "resultsOverview.swMarking" : "resultsOverview.awaitingTutor")}</p>
           {review?.feedback && <p style={{ whiteSpace: "pre-wrap" }}>{review.feedback}</p>}
           {review?.status === "needs_revision" && <Link to={`/campus/course/swahili/${route.slice(1)}?view=submit`}>{t("resultsOverview.revise")}</Link>}
         </article>

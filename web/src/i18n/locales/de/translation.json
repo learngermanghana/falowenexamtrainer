@@ -1951,6 +1951,7 @@
     "day": "Tag {{day}}",
     "revisionNeeded": "Überarbeitung nötig",
     "reviewed": "Bewertet",
+    "swMarking": "Automatische Bewertung läuft",
     "awaitingTutor": "Wartet auf Lehrkraft",
     "revise": "Abgabe überarbeiten"
   },

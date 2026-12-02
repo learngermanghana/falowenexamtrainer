@@ -66,7 +66,7 @@ export function useSwahiliB1Workbook({uid, day, title, writingField = "essay", c
     const current = draftRef.current;
     try {
       await saveSwahiliWorkbook(user,{studentId:uid,userId:uid,studentName:studentProfile?.name || user.displayName || "",studentEmail:user.email || "",program:"swahili",level:"B1",day,lessonId:"swahili-b1-day-"+day,title,status:"submitted",writing:{[writingField]:(current.writing[writingField] || "").trim()},readingAnswers:current.reading,listeningAnswers:current.listening});
-      setSubmitted(true);setFeedback("");setConfirmationVersion(v=>v+1);setNotice("Kazi yako imewasilishwa kwa mwalimu.");
+      setSubmitted(true);setFeedback("");setConfirmationVersion(v=>v+1);setNotice("Kazi yako imewasilishwa kwa ajili ya kusahihishwa.");
     } catch {setNotice("Imeshindikana kuwasilisha kazi. Jaribu tena.");}
     finally {lock.current=false;setSaving(false);}
   }

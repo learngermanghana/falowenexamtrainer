@@ -2066,6 +2066,7 @@
     "day": "Day {{day}}",
     "revisionNeeded": "Revision needed",
     "reviewed": "Reviewed",
+    "swMarking": "Automatic marking in progress",
     "awaitingTutor": "Awaiting tutor review",
     "revise": "Revise submission"
   },

@@ -280,7 +280,7 @@ function DayOneContent({
             {submitting ? "Inahifadhi..." : previouslySubmitted ? "Wasilisha tena" : "Wasilisha kazi"}
           </SwahiliFinalSubmit>
           {submissionResult?.type === "success" ? (
-            <p className="swahili-book__feedback" role="status">Kazi imehifadhiwa kwenye akaunti yako ya Falowen. Imetumwa kwa mwalimu kwa ukaguzi.</p>
+            <p className="swahili-book__feedback" role="status">Kazi imehifadhiwa kwenye akaunti yako ya Falowen. Inasubiri kusahihishwa.</p>
           ) : null}
           {submissionResult?.type === "error" ? <p className="swahili-book__error" role="alert">{submissionResult.message}</p> : null}
           {teacherReview && <div className="swahili-book__tile" role="status">

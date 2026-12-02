@@ -47,3 +47,13 @@ Learners can compare Full Course and Exam Preparation from the payment options p
 ## Kiswahili Exams Room foundation
 
 Kiswahili uses the same active `ExamArea` desktop and mobile navigation: Overview, Mock Exams, Reading, Listening, Writing, Speaking, Exam File and Date. Exam level selection is limited to the assigned Kiswahili level (A1–B1) and eligible lower levels, separately from German preferences and grants. The seven sections display unpublished-material notices until approved question packs, server attempt persistence, protected listening and tutor review are integrated. Legacy German warm-up/question/vocabulary and German sample routes remain unavailable to Kiswahili learners. No new exam scoring service or AI calls are enabled by this navigation change.
+
+## Kiswahili assignment marking
+
+The authenticated workbook submit endpoint queues new supported A1 and B1
+work for automatic marking. Campus Results shows marking in progress until
+the score is ready or the work needs tutor review. Reliable passing results
+use the existing Kiswahili Results and delivery flow. Older submissions stay
+in the manual queue. A2 has no published submission route and B2 remains a
+preview pending approval. Deploy the companion Admin marking worker before
+the learner submit endpoint.

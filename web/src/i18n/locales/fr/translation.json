@@ -1954,6 +1954,7 @@
     "day": "Jour {{day}}",
     "revisionNeeded": "Révision nécessaire",
     "reviewed": "Corrigé",
+    "swMarking": "Correction automatique en cours",
     "awaitingTutor": "En attente de correction",
     "revise": "Réviser le devoir"
   },
