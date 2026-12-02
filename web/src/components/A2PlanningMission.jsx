@@ -13,7 +13,6 @@ export default function A2PlanningMission({id,storageKey}){
  const step=mission.steps[plan.length],done=!step;
  const money=mission.budget==null?null:mission.budget-plan.reduce((n,i)=>n+i[3],0);
  const time=mission.minutes==null?null:mission.minutes-plan.reduce((n,i)=>n+i[4],0);
- const valid=step&&selected&&canAdd(step,selected,money,time);
  useEffect(()=>{if(done&&storageKey&&!saveGameStars(storageKey,id,starsForErrors(errors)))setSaveFailed(true);},[done,storageKey,id,errors]);
  function add(){
   if(!selected)return;
