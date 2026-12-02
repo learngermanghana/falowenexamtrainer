@@ -23,16 +23,16 @@ export default function JobInterviewGame({storageKey}){
  return <section className="interview-game" aria-label="Job Challenge">
   <header><small>A2 · Tag 13 · Vorstellungsgespräch</small><h2>Job Challenge</h2><p>Zeige deine Unterlagen und überzeuge die Interviewerin.</p></header>
   <div className="interview-track" aria-label="Interview progress">{rounds.map((r,i)=><span key={r.title} className={i<round?"done":i===round?"active":""}>{i<round?"✓":i+1} · {r.title}</span>)}</div>
-  <div className="interview-scene">
+  <div className="interview-scene world-scene" data-success={correct||done}>
    <svg viewBox="0 0 340 160" role="img" aria-label="Bewerber und Interviewerin im Büro">
     <rect width="340" height="160" rx="12" fill="#dbe9f4"/><rect x="15" y="15" width="90" height="75" rx="4" fill="#a7c9df" stroke="#fff" strokeWidth="4"/><path d="M60 15V90M15 52H105" stroke="#fff" strokeWidth="3"/>
     <rect x="266" y="17" width="56" height="91" rx="3" fill="#a6b9ca"/><path d="M271 40H317M271 62H317M271 84H317" stroke="#fff" strokeWidth="2"/>
-    <g className="interview-person"><path d="M40 145V112Q40 87 72 87Q104 87 104 112V145" fill="#d49b42"/><circle cx="72" cy="65" r="24" fill="#a66a43"/><path d="M48 65Q39 33 72 33Q105 32 96 64L84 46L48 65" fill="#332a25"/><circle cx="80" cy="64" r="2" fill="#17202c"/></g>
+    <g className="interview-person world-character"><path d="M40 145V112Q40 87 72 87Q104 87 104 112V145" fill="#d49b42"/><circle cx="72" cy="65" r="24" fill="#a66a43"/><path d="M48 65Q39 33 72 33Q105 32 96 64L84 46L48 65" fill="#332a25"/><circle cx="80" cy="64" r="2" fill="#17202c"/></g>
     <g><path d="M236 145V112Q236 87 268 87Q300 87 300 112V145" fill="#304e70"/><circle cx="268" cy="65" r="24" fill="#e0b092"/><path d="M244 64Q234 32 268 32Q301 33 292 64L279 46L244 64" fill="#633e2d"/><circle cx="260" cy="64" r="2" fill="#17202c"/></g>
     <rect x="92" y="106" width="154" height="15" rx="4" fill="#947452"/><path d="M107 120V151M231 120V151" stroke="#795b43" strokeWidth="9"/><rect x="148" y="93" width="39" height="24" rx="2" fill="#fff"/><path d="M152 100H183M152 105H183M152 110H174" stroke="#8ca2b6"/>
    </svg>
   </div>
-  {done?<div className="interview-result" role="status"><h3>Geschafft! Du hast eine Einladung zur nächsten Runde.</h3><p>Du hast drei passende Nachweise gezeigt. Fehlversuche: {attempts}.</p><p>Erzähle jetzt frei von deiner Teamarbeit.</p><button type="button" onClick={restart}>Erneut spielen</button></div>:<>
+  {done?<div className="interview-result" role="status"><h3>Geschafft! Du hast eine Einladung zur nächsten Runde.</h3><p>Du hast drei passende Nachweise gezeigt. Fehlversuche: {attempts}.</p><p>{attempts===0?"★★★":attempts<3?"★★☆":"★☆☆"} · Freiwillige Übung</p><p>Erzähle jetzt frei von deiner Teamarbeit. Warum möchtest du bei dieser Firma arbeiten?</p><button type="button" onClick={restart}>Erneut spielen</button></div>:<>
    <div className="interview-dialogue"><small>Interviewerin</small><p>„{current.speech}“</p></div>
    <h3>Deine Bewerbungsmappe</h3>
    <div className="interview-documents">{documents.map(d=><button type="button" key={d.id} aria-pressed={selected===d.id} disabled={correct} onClick={()=>{setSelected(d.id);if(d.id!==current.answer)setAttempts(n=>n+1);}}><span aria-hidden="true">{d.icon}</span><strong>{d.label}</strong><small>{d.detail}</small></button>)}</div>

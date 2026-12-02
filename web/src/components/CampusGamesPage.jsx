@@ -11,17 +11,18 @@ import {restoreCity,MISSIONS} from "../data/falowenCity";
 import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
+import {WORLDS,readWorldBest} from "./WorldMission";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
 const iconFor=s=>themes.find(([r])=>r.test(s))?.[1]||"🧩";
-const interactive=new Set(["A2:8","A2:11","A2:13","B1:4"]);
+const interactive=new Set(["A2:8","A2:11","A2:13","A2:17","A2:18","B1:4"]);
 const titles={"A1-2.3":"Familienbaum","A1-12.1":"Zimmer-Detektiv","A1-3":"Supermarkt-Abenteuer","A1-8":"Am Bahnhof","A1-11":"Finde den Weg","A2:11":"Am Bahnhof","A2:13":"Job Challenge"};
 export function getChapterCards(level){
  if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:titles[m.id]||m.name,icon:m.icon,mission:m}));
  return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
   const topic=getTopicGame(level,l.day),id=level+":"+l.day;
-  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!interactive.has(id)&&!topic.environment};
+  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!interactive.has(id)&&!topic.environment};
  });
 }
 function GameLibrary({level,storageKey,onLevel,onPlay}){
@@ -30,6 +31,7 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
  const progress=restoreChapterProgress(read(storageKey+":a1-chapters:v1"));
  const visual=restoreVisualProgress(read(storageKey+":a1-chapters:v1:visual:v1"));
  function isComplete(c){
+  if(WORLDS[c.id])return readWorldBest(storageKey,c.id);
   if(c.id==="A1-3")return restoreShop(read(storageKey+":shop:v1")).best;
   if(c.id==="A1-8")return restoreAdventure("station",read(storageKey+":station:v1")).best;
   if(c.id==="A1-11")return restoreCity(read(storageKey)).best===MISSIONS.length;
@@ -39,13 +41,16 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
   return Boolean(c.mission&&chapterProgress(progress,c.id).best);
  }
  const all=getChapterCards(level);
+ const completed=all.filter(isComplete).length;
+ const recommended=all.find(c=>!c.practice&&!isComplete(c));
  const cards=all.filter(c=>!filter||String(c.day)===filter);
  return <section className="curriculum-library" aria-label="Falowen Games">
   <header><small>FALOWEN SPIELWELT</small><h1>Spielen. Lernen. Entdecken.</h1><p>Choose a chapter and practise its German. All activities are optional and ungraded.</p></header>
   <div className="curriculum-levels" role="group" aria-label="Course level">{LEVELS.map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>{setFilter("");onLevel(l);}}>{l}</button>)}</div>
   <div className="curriculum-library-toolbar"><h2>{level} · Chapter games</h2><label>Lesson day <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All days</option>{[...new Set(all.map(c=>c.day))].map(d=><option value={d} key={d}>Day {d}</option>)}</select></label></div>
+  {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
   <div className="curriculum-game-grid">{cards.map((c,i)=><article key={c.id} className="curriculum-game-card">
-   <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><b aria-hidden="true">{c.icon}</b></div>
+   <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><svg viewBox="0 0 240 110" aria-hidden="true"><rect x="15" y="12" width="210" height="85" rx="12" fill="#ffffff" opacity=".45"/><path d="M0 90L65 60 130 90 195 60 240 85V110H0Z" fill="#647b99" opacity=".22"/><rect x="70" y="20" width="100" height="75" rx="10" fill="#fff" opacity=".8"/><text x="120" y="73" textAnchor="middle" fontSize="44">{c.icon}</text></svg></div>
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
    {c.practice?<small>Scenario practice</small>:isComplete(c)?<small>Completed on this device</small>:<small>Optional activity</small>}
    <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>Play <span aria-hidden="true">→</span></button></div>

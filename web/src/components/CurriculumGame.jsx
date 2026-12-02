@@ -4,6 +4,7 @@ import ChapterAdventure,{CHAPTER_ADVENTURES} from "./ChapterAdventure";
 import TopicGame from "./TopicGame";
 import PilotMission from "./PilotMission";
 import JobInterviewGame from "./JobInterviewGame";
+import WorldMission,{WORLDS} from "./WorldMission";
 import {VISUAL_GAMES} from "../data/a1VisualGames";
 import {getCharacter} from "../data/falowenSupermarket";
 import "./CampusGamesPage.css";
@@ -19,10 +20,11 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  if(storageKey)try{character=getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{}
  let game;
  if(kind&&storageKey)game=<ChapterAdventure kind={kind} storageKey={storageKey} identity={identity}/>;
+ else if(WORLDS[identity])game=<WorldMission key={storageKey+":"+identity} id={identity} storageKey={storageKey}/>;
  else if(identity==="A2:13")game=<JobInterviewGame storageKey={storageKey}/>;
  else if(identity==="A2:8"||identity==="B1:4")game=<PilotMission id={identity==="A2:8"?"A2-3.8":"B1-2.4"}/>;
  else if(chapter&&storageKey)game=<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} initialChapter={chapter.id} initialVisual={Boolean(VISUAL_GAMES[chapter.id]&&["A1-2.3","A1-12.1"].includes(chapter.id))} embedded/>;
  else if(topic)game=<TopicGame game={topic}/>;
  else return null;
- return <div className="curriculum-game-player city-games" key={identity}>{game}</div>;
+ return <div className="curriculum-game-player city-games" key={storageKey+":"+identity}>{game}</div>;
 }
