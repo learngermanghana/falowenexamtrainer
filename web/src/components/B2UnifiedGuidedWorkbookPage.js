@@ -16,6 +16,7 @@ import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
 import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
+import { getTopicGamePath } from "../data/topicGames";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { getB2LessonContentAlignment } from "../data/b2LessonContentAlignment";
 import { applyB2WritingTaskToLesson, getB2WritingTask } from "../data/b2WritingTasks";
@@ -414,7 +415,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
   const grammarVideo = getAdditionalLessonVideoResources("B2", day)[0] || null;
   const grammarVideoEmbed = toYoutubeEmbedUrl(grammarVideo?.url);
   const listeningAvailable = hasB2ListeningSource(getB2ListeningPractice(day));
-  const allowedViews = useMemo(() => new Set(getB2DayTabs(day).map(({ key }) => key)), [day]);
+  const allowedViews = useMemo(() => new Set([...getB2DayTabs(day).map(({ key }) => key), ...(getTopicGamePath("B2", day) ? ["game"] : [])]), [day]);
   const requestedView = useMemo(() => {
     const raw = new URLSearchParams(location.search || "").get("view") || "";
     const value = raw === "finish" ? "review" : raw;
@@ -488,7 +489,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     </header>
 
     <AdvancedSelfLearningTabNav level="B2" day={day} activeTab={active} onChange={changeView} />
-    <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />
+    {active !== "game" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
