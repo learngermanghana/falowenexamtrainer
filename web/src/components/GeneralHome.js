@@ -78,13 +78,13 @@ const WelcomeHero = ({ studentProfile, className = "", classId = "", onViewClass
   );
 };
 
-const QuickMainAccess = ({ t, openCampus, openExamsRoom, isSwahili = false, swahiliLevel }) => (
+const QuickMainAccess = ({ t, openCampus, openExamsRoom, openClassMembers, isSwahili = false, swahiliLevel }) => (
   <section className="falowen-home-spaces" aria-label={t("homeAccess.spaces")}>
     <div className="falowen-home-spaces__heading">
       <h2>{t("homeAccess.spaces")}</h2>
       <p>{isSwahili ? "Learn in Campus and prepare in the Kiswahili Exams Room." : t("homeAccess.spacesBoth")}</p>
     </div>
-    <div className={"falowen-home-spaces__grid" + (isSwahili && !openExamsRoom ? " falowen-home-spaces__grid--single" : "")}>
+    <div className={"falowen-home-spaces__grid" + (isSwahili && !openExamsRoom && !openClassMembers ? " falowen-home-spaces__grid--single" : "")}>
       <section className="falowen-home-space-card">
         <div className="falowen-home-space-card__top">
           <span className="falowen-home-space-card__icon falowen-home-space-card__icon--campus">
@@ -133,6 +133,24 @@ const QuickMainAccess = ({ t, openCampus, openExamsRoom, isSwahili = false, swah
           </div>
         </section>
       )}
+      {openClassMembers && (
+        <section className="falowen-home-space-card">
+          <div className="falowen-home-space-card__top">
+            <span className="falowen-home-space-card__icon falowen-home-space-card__icon--campus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <circle cx="9" cy="7" r="3" />
+                <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
+              </svg>
+            </span>
+            <div className="falowen-home-space-card__heading">
+              <h3>{t("appNav.sections.classMembers")}</h3>
+            </div>
+          </div>
+          <div className="falowen-home-space-card__bottom">
+            <button type="button" style={styles.primaryButton} onClick={openClassMembers}>{t("homeAccess.openClassMembers")} <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      )}
     </div>
     {!isSwahili && (
       <section className="falowen-home-companion">
@@ -157,6 +175,7 @@ const GeneralHome = ({
   onEnableNotifications,
   onSaveOnboarding,
   browseOnly = false,
+  canOpenClassMembers = false,
 }) => {
   const { i18n, t } = useTranslation();
   const locale = i18n.language;
@@ -210,6 +229,12 @@ const GeneralHome = ({
     playOpenFeedback();
     navigate("/campus/account?tab=billing");
   }, [navigate, playOpenFeedback]);
+
+  const openClassMembers = useCallback(() => {
+    playOpenFeedback();
+    navigate("/campus/classMembers");
+  }, [navigate, playOpenFeedback]);
+  const classMembersAction = canOpenClassMembers && !browseOnly && !examOnly ? openClassMembers : undefined;
 
   const openExamsRoom = useCallback(() => {
     playOpenFeedback();
@@ -321,7 +346,7 @@ const GeneralHome = ({
             </PrimaryActionBar>
           </section>
         ) : null}
-        <QuickMainAccess t={t} openCampus={openCampus} openExamsRoom={!browseOnly && !examOnly ? openExamsRoom : undefined} isSwahili swahiliLevel={levelKey?.toUpperCase()} />
+        <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={!browseOnly && !examOnly ? openExamsRoom : undefined} isSwahili swahiliLevel={levelKey?.toUpperCase()} />
         <SwahiliHomeProgress level={levelKey || "A1"} />
         <LegalFooter />
       </div>
@@ -367,7 +392,7 @@ const GeneralHome = ({
         </section>
       ) : null}
 
-      <QuickMainAccess t={t} openCampus={openCampus} openExamsRoom={openExamsRoom} />
+      <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={openExamsRoom} />
       {examOnly && <section style={styles.card}><h3>Exam preparation access</h3><p>Explore Campus Day 1 and browse your exam room. Subscribe when you are ready to unlock more practice.</p><button style={styles.secondaryButton} onClick={() => navigate("/mock/payment")}>Payment options</button></section>}
 
       {!examOnly && <div className="falowen-home-section-break falowen-home-section-break--metrics">

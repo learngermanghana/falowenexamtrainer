@@ -5,6 +5,7 @@ const readSource = (relativePath) =>
   fs.readFileSync(path.resolve(__dirname, `../${relativePath}`), "utf8");
 
 const app = readSource("App.js");
+const navigationCss = readSource("components/CampusNavigation.css");
 const appCss = readSource("App.css");
 const healthIndicator = readSource("components/HealthIndicator.js");
 const notificationBell = readSource("components/NotificationBell.js");
@@ -36,47 +37,22 @@ describe("compact student navigation", () => {
     expect(healthIndicator).not.toContain("<span style={{ ...styles.helperText, margin: 0, color: \"#111827\" }}>{label}</span>");
   });
 
-  it("uses one desktop campus row and the requested mobile bottom destinations", () => {
-    expect(app).toContain("const CampusPrimaryNavigation =");
-    expect(app).toContain("const CampusMobileBottomNav =");
-    expect(app).toContain('aria-label="Mobile campus navigation"');
-    ["Course Book", "Music", "Attendance", "Results", "More"].forEach((label) => {
-      expect(app).toContain(label);
-    });
-    expect(app).toContain('label: "Vocab", route: "/campus/vocab"');
-    expect(app).toContain('label: "Music", route: "/campus/music"');
-    expect(app).toContain('{ key: "music", label: "Music", icon: "✦", route: "/campus/music", permission: "music" }');
-    expect(app).toContain('["vocab", "books", "classMembers", "home"].includes(item.key)');
-    expect(app).not.toContain('["music", "books", "classMembers", "home"].includes(item.key)');
-    expect(app).not.toContain('label: "Practice", route: "/campus/vocab"');
-    expect(app).not.toContain('label: "Exam File"');
-    expect(app).toContain('label: "Class Members"');
-    expect(app).toContain('label: "Falowen Home"');
-    expect(appCss).toContain(".campus-primary-nav");
-    expect(appCss).toContain(".campus-mobile-bottom-nav");
-    expect(appCss).toContain("min-height: 52px");
-    expect(appCss).toContain("min-width: 44px");
-  });
-
-  it("keeps vocabulary in Campus on both initial and already-patched builds", () => {
-    expect(compactNavigationPatch).toContain("already-patched worktrees");
-    expect(compactNavigationPatch).toContain(
-      '{ key: "vocab", label: "Vocab", route: "/campus/vocab", enabled: Boolean(allowedSections.vocab) }',
-    );
-    expect(compactNavigationPatch).toContain(
-      '{ key: "music", label: "Music", icon: "✦", route: "/campus/music", permission: "music" }',
-    );
-    expect(compactNavigationPatch).toContain(
-      '["vocab", "books", "classMembers", "home"].includes(item.key)',
-    );
+  it("mounts the shared desktop and mobile Campus navigation outside the build patch", () => {
+    expect(app).toContain('<CampusNavigation allowedSections={allowedSections} />');
+    expect(app).toContain('<CampusNavigation allowedSections={allowedSections} mobile />');
+    expect(compactNavigationPatch).not.toContain('const MOBILE_NAV_ITEMS');
+    expect(navigationCss).toContain(".campus-primary-nav");
+    expect(navigationCss).toContain(".campus-mobile-bottom-nav");
+    expect(navigationCss).toContain("min-height: 52px");
+    expect(navigationCss).toContain("min-width: 44px");
   });
 
   it("keeps the Course Book first screen focused on student data and actions", () => {
     expect(courseTab).toContain('data-compact-course-hero="true"');
     expect(courseTab).toContain("Completed");
     expect(courseTab).toContain("Next lesson");
-    expect(courseTab).toContain("Latest result");
-    expect(courseTab).toContain("Continue learning");
+    expect(courseTab).toContain("Latest:");
+    expect(courseTab).toContain("course-book-continue-button");
     expect(courseTab).toContain("Submit work");
     expect(courseTab).toContain("latestResultScore");
     expect(courseTab).not.toContain("Your badges now use real submissions and marked scores from Falowen");
@@ -85,8 +61,8 @@ describe("compact student navigation", () => {
   it("keeps Study Buddy and Submit above the mobile navigation", () => {
     expect(studyBuddyCss).toContain("Compact mobile navigation collision guard");
     expect(studyBuddyCss).toContain('content: "Study Buddy"');
-    expect(studyBuddyCss).toContain("bottom: calc(76px + env(safe-area-inset-bottom))");
+    expect(studyBuddyCss).toContain("bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom))");
     expect(appCss).toContain(".course-book-floating-submit");
-    expect(appCss).toContain("bottom: calc(76px + env(safe-area-inset-bottom)) !important");
+    expect(appCss).toContain("bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important");
   });
 });

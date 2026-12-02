@@ -2,15 +2,23 @@ import fs from "fs";
 import path from "path";
 const read = file => fs.readFileSync(path.resolve(__dirname,"../../..",file),"utf8");
 const app = read("web/src/App.js");
-const patch = read("scripts/patchCompactStudentNavigation.mjs");
-test("source Campus sections use the current shared order",()=>{
- const source=app.slice(app.indexOf("const getTabStructure ="),app.indexOf("const getMainTabForSection"));
- expect(Array.from(source.matchAll(/section: "([^"]+)"/g),m=>m[1])).toEqual(["course","music","books","attendance","results","vocab","classMembers","account"]);
- expect(app).toContain('onClick={() => navigate("/")}>Falowen Home</button>');
+const nav = read("web/src/components/CampusNavigation.jsx");
+const home = read("web/src/components/GeneralHome.js");
+
+test("desktop and mobile share the primary Campus menu", () => {
+  const items = nav.slice(nav.indexOf("const navigationItems"), nav.indexOf("export default"));
+  expect(Array.from(items.matchAll(/label: "([^"]+)"/g), match => match[1]))
+    .toEqual(["Course Book", "Music", "Games", "Results", "Attendance", "Vocab", "Books", "Account", "Falowen Home"]);
+  expect(nav).toContain("allowedSections[section]");
+  expect(nav).not.toContain("<details");
 });
-test("the deployment patch preserves the exact desktop menu",()=>{
- const source=patch.slice(patch.indexOf("const getCampusNavigationItems ="),patch.indexOf("const isCampusNavigationItemActive ="));
- expect(Array.from(source.matchAll(/label: "([^"]+)"/g),m=>m[1])).toEqual(["Course Book","Music","Books","Attendance","Results","Vocab","Class Members","Account","Falowen Home"]);
+
+test("Class Members opens from the home learning spaces when the existing route is allowed", () => {
+  const accessCards = home.slice(home.indexOf("const QuickMainAccess"), home.indexOf("const GeneralHome"));
+  expect(accessCards.indexOf("onClick={openClassMembers}")).toBeGreaterThan(accessCards.indexOf("onClick={openExamsRoom}"));
+  expect(home).toContain('navigate("/campus/classMembers")');
+  expect(app).toContain("canOpenClassMembers={allowedSections.classMembers}");
+  expect(app).toContain('resolvedSection === "classMembers" && allowedSections.classMembers');
 });
 test("current Exams Room menu stays separate",()=>{
  const exam=app.slice(app.indexOf("const ExamArea ="));

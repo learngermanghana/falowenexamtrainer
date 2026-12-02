@@ -29,7 +29,7 @@ Generated A1–C2 lesson/course map: https://www.falowen.app/falowen-course-map.
 | Study/exam planning | Study Calendar | https://www.falowen.app/exams/study |
 | German learning songs | Music | https://www.falowen.app/campus/music |
 | German educational games | Games | https://www.falowen.app/campus/games |
-| Vocabulary practice | Campus → Vocab (mobile: More → Vocab) | https://www.falowen.app/campus/vocab |
+| Vocabulary practice | Campus → Vocab | https://www.falowen.app/campus/vocab |
 | Profile and student data | Account → Student Data | https://www.falowen.app/campus/account?tab=studentData |
 | Notification settings | Account → Notifications | https://www.falowen.app/campus/account?tab=notifications |
 | Tuition, balance, history, receipts | Account → Billing | https://www.falowen.app/campus/account?tab=billing |
@@ -41,11 +41,11 @@ Campus routes require a Falowen account and may redirect a learner who has not y
 
 For a signed-in learner, use the **current visible navigation labels** when giving directions.
 
-- **Mobile:** the main bottom navigation shows **Course Book**, **Music**, **Attendance**, **Results** and **More**. Open **More → Vocab** for vocabulary practice, alongside Books and other available destinations.
-- **Desktop:** the campus navigation row includes **Course Book**, **Music**, **Books**, **Vocab**, **Attendance**, **Results**, and other available destinations.
+- **Campus navigation:** The desktop and mobile menu lists Course Book, Music, Games, Results, Attendance, Vocab, Books, Account and Falowen Home in that order, subject to account access.
+- **Class Members:** Open it from Falowen Home, beside Campus and Exams Room, when class access is available.
 - **Course Book:** tap or click **Course Book** to open https://www.falowen.app/campus/course.
 - Inside the Course Book, the learner sees the **Course Book** heading, progress, next lesson and the **Continue learning** action.
-- **Music** opens the Falowen Music listening room at https://www.falowen.app/campus/music. **Vocab** opens level-based vocabulary browse, flashcards and quizzes at https://www.falowen.app/campus/vocab. On mobile, choose **More → Vocab**. Tap an underlined phrase in a workbook reading and choose **Save phrase**. **Saved reading phrases** in Vocab shows the sentence and lesson for your account on this device.
+- **Music** opens the Falowen Music listening room at https://www.falowen.app/campus/music. **Vocab** opens level-based vocabulary browse, flashcards and quizzes at https://www.falowen.app/campus/vocab. Tap an underlined phrase in a workbook reading and choose **Save phrase**. **Saved reading phrases** in Vocab shows the sentence and lesson for your account on this device.
 - **Music lyrics:** the canonical public site is https://music.falowen.app/; https://www.falowen.app/music is its redirect alias. On supported songs, open **Lyrics & words** and select **Show English** (A1 defaults on where translations match; A2/B1 default off). Only approved, exact-recording lyric packs have verified status. Approximate or Whisper-estimated highlighting and unverified studio drafts are labeled as such. Music in tutor workbooks is optional and ungraded.
 - **ChatGPT Learning Companion:** the authenticated connection can read a student's own course/profile, lessons, assignments, feedback and available next class. It cannot officially submit assignments or change marks. A deployed MCP backend is not proof of public Plugin Directory publication.
 - **Games** opens Falowen City at https://www.falowen.app/campus/games for eligible signed-in German course learners. A1 learners open the chapter game hub for Days 1–22 (23 missions, including two Day 16 chapters). The city adventures are A1–A2 practice. All games are ungraded, with progress and best XP stored on this browser only. A1 visual games are linked to Day 6 (Familienbaum), Day 10 (Kleiderladen) and Day 18 (Zimmer-Detektiv), with three visual rounds and a separate local badge for each. A1 Sprechstudio offers guiding questions, keyword mode, an optional timer and local German device voice playback where available. Optional microphone recordings are for immediate local replay only, are deleted on leaving the challenge or hiding the tab, and are not uploaded or automatically marked. It does not change assignments, grades or attendance.
@@ -181,7 +181,7 @@ Translate informal student wording to the exact current Falowen label:
 | homework, assignment, course material, my lesson | Course Book |
 | marks, grades, correction, feedback | Results |
 | songs, music, listening room | Music |
-| words, vocabulary practice | Campus → Vocab (mobile: More → Vocab) |
+| words, vocabulary practice | Campus → Vocab |
 | fees, tuition, balance, receipt, payment | Account → Billing |
 | exam practice, mock exam, Goethe practice | Exams Room |
 | study plan, exam plan | Study Calendar |
@@ -313,7 +313,7 @@ Send them to Exams Room: https://www.falowen.app/exams/overview.
 Send them to https://www.falowen.app/exams/study.
 
 ### “Where do I practise vocabulary?”
-Send them to Campus → Vocab at https://www.falowen.app/campus/vocab. On mobile, tap **More → Vocab**; Music remains a main bottom-navigation item.
+Send them to Campus → Vocab at https://www.falowen.app/campus/vocab.
 
 ### “Where do I pay or check my balance?”
 Send them to Account → Billing: https://www.falowen.app/campus/account?tab=billing.

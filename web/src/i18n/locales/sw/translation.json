@@ -193,6 +193,7 @@
     }
   },
   "homeAccess": {
+    "openClassMembers": "Fungua wanafunzi wenzangu",
     "welcomeBack": "Karibu tena, {{name}}.",
     "welcomeLead": "Sehemu yako ya masomo iko tayari. Endelea kujifunza!",
     "account": "Akaunti",

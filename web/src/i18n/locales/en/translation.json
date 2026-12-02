@@ -1871,6 +1871,7 @@
     }
   },
   "homeAccess": {
+    "openClassMembers": "Open Class Members",
     "welcomeBack": "Welcome back, {{name}}.",
     "welcomeLead": "Your campus is ready. Let’s make progress.",
     "account": "Account",
@@ -2006,7 +2007,7 @@
     "participation": "Class Participation",
     "notifications": "Notifications",
     "deleteAccount": "Delete account",
-    "biographyNotice": "Biography editing is available in the Class Members tab.",
+    "biographyNotice": "Biography editing is available in Class Members on Falowen Home.",
     "billingIntro": "Tuition, access and payment in one place.",
     "refresh": "Refresh",
     "refreshing": "Refreshing...",

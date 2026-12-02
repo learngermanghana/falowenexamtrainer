@@ -40,13 +40,13 @@ Last reviewed: 15 November 2026. Read the linked official sources for current in
 - Study Calendar: https://www.falowen.app/exams/study
 - Music: https://www.falowen.app/campus/music
 - Games (German A1–A2 optional practice, local progress): https://www.falowen.app/campus/games
-- Vocabulary practice (Campus; mobile More → Vocab): https://www.falowen.app/campus/vocab
+- Vocabulary practice (Campus → Vocab): https://www.falowen.app/campus/vocab
 - Account: https://www.falowen.app/campus/account
 - Billing: https://www.falowen.app/campus/account?tab=billing
 
 ## Important guidance
 
-- After opening the signed-in Falowen app, the learner should tap/click **Course Book**. On mobile, the main bottom navigation includes Course Book, Music, Attendance, Results and More; vocabulary is under **More → Vocab**. On desktop, Course Book, Music and Vocab appear in the campus navigation row.
+- Campus navigation shows **Course Book**, **Music**, **Games**, **Results**, **Attendance**, **Vocab**, **Books**, **Account** and **Falowen Home** in order on desktop and mobile, subject to account access. Eligible learners can open **Class Members** from Falowen Home beside Campus and Exams Room.
 - Do not invent interface labels. **My Library**, **Learning Hub**, and **My Hub** are not current Falowen navigation labels.
 - New learners without active access must start their one-time 7-day free trial or complete tuition payment before entering the full campus.
 - Progress and scores are retained for 30 days after a free trial ends.

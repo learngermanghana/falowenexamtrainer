@@ -498,7 +498,7 @@
   position: relative;
   column-gap: 28px;
 }
-.falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single)::before {
+.falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single):not(:has(> :nth-child(3)))::before {
   content: "";
   position: absolute;
   width: 1px;
@@ -622,7 +622,7 @@
 .falowen-home-class-schedule__action:hover { color: #d1e5ff; }
 .falowen-home-class-schedule__action span:last-child { font-size: 23px; line-height: 1; }
 @media (max-width: 900px) {
-  .falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single)::before {
+  .falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single):not(:has(> :nth-child(3)))::before {
     display: none;
   }
 }
@@ -632,4 +632,8 @@
   .falowen-home-spaces__grid { row-gap: 15px; }
   .falowen-home-section-break { padding-top: 19px; }
   .falowen-home-class-schedule { padding: 17px; }
+}
+
+@media (min-width: 901px) {
+  .falowen-home-spaces__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

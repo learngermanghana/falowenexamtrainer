@@ -124,218 +124,6 @@ if (!app.includes('className="app-header app-header--compact"')) {
   app = `${app.slice(0, start)}${compactHeader}${app.slice(end)}`;
 }
 
-// Shared campus navigation. Desktop uses one horizontal row; mobile uses a fixed five-destination bar.
-if (!app.includes("const CampusPrimaryNavigation =")) {
-  const quickStart = `const CampusQuickNavigation = ({ allowedSections, availableTabs, tabStructure }) => {`;
-  const campusAreaMarker = `const CampusArea = ({`;
-  const start = app.indexOf(quickStart);
-  const end = app.indexOf(campusAreaMarker, start);
-  if (start === -1 || end === -1) throw new Error("CampusQuickNavigation block not found.");
-
-  const navigationHelpers = `const getCampusNavigationItems = (allowedSections = {}) => [
-  { key: "learn", label: "Course Book", route: "/campus/course", enabled: true },
-  { key: "music", label: "Music", route: "/campus/music", enabled: Boolean(allowedSections.music) },
-  { key: "books", label: "Books", route: "/campus/books", enabled: Boolean(allowedSections.books) },
-  { key: "attendance", label: "Attendance", route: "/campus/attendance", enabled: Boolean(allowedSections.attendance) },
-  { key: "results", label: "Results", route: "/campus/results", enabled: Boolean(allowedSections.results) },
-  { key: "vocab", label: "Vocab", route: "/campus/vocab", enabled: Boolean(allowedSections.vocab) },
-  { key: "classMembers", label: "Class Members", route: "/campus/classMembers", enabled: Boolean(allowedSections.classMembers) },
-  { key: "account", label: "Account", route: "/campus/account", enabled: true },
-  { key: "home", label: "Falowen Home", route: "/", enabled: true },
-].filter((item) => item.enabled);
-
-const isCampusNavigationItemActive = (item, location) => {
-  if (item.key === "learn") return location.pathname.startsWith("/campus/course");
-  if (item.key === "music") return location.pathname.startsWith("/campus/music");
-  if (item.key === "books") return location.pathname.startsWith("/campus/books");
-  if (item.key === "attendance") return location.pathname.startsWith("/campus/attendance");
-  if (item.key === "results") return location.pathname.startsWith("/campus/results");
-  if (item.key === "vocab") return location.pathname.startsWith("/campus/vocab");
-  if (item.key === "classMembers") return location.pathname.startsWith("/campus/classMembers") || new URLSearchParams(location.search || "").get("classMembers") === "1";
-  if (item.key === "account") return location.pathname.startsWith("/campus/account");
-  return location.pathname === "/";
-};
-
-const CampusPrimaryNavigation = ({ allowedSections }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const items = getCampusNavigationItems(allowedSections);
-
-  return (
-    <nav className="campus-primary-nav" aria-label="Campus navigation">
-      {items.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          className={\`campus-primary-nav__item${isCampusNavigationItemActive(item, location) ? " is-active" : ""}\`}
-          onClick={() => navigate(item.route)}
-        >
-          {item.label}
-        </button>
-      ))}
-    </nav>
-  );
-};
-
-const MOBILE_NAV_ITEMS = [
-  { key: "learn", label: "Course Book", icon: "▤", route: "/campus/course", permission: "course" },
-  { key: "music", label: "Music", icon: "✦", route: "/campus/music", permission: "music" },
-  { key: "attendance", label: "Attendance", icon: "✓", route: "/campus/attendance", permission: "attendance" },
-  { key: "results", label: "Results", icon: "◎", route: "/campus/results", permission: "results" },
-];
-
-const CampusMobileBottomNav = ({ allowedSections }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const moreItems = getCampusNavigationItems(allowedSections).filter((item) =>
-    ["vocab", "books", "classMembers", "account", "home"].includes(item.key)
-  );
-  const moreActive = moreItems.some((item) => isCampusNavigationItemActive(item, location));
-
-  const closeMoreAndNavigate = (event, route) => {
-    event.currentTarget.closest("details")?.removeAttribute("open");
-    navigate(route);
-  };
-
-  return (
-    <nav className="campus-mobile-bottom-nav" aria-label="Mobile campus navigation">
-      {MOBILE_NAV_ITEMS.map((item) => {
-        const enabled = item.permission === "course" || Boolean(allowedSections[item.permission]);
-        const active = enabled && isCampusNavigationItemActive(item, location);
-        return (
-          <button
-            key={item.key}
-            type="button"
-            className={\`campus-mobile-bottom-nav__item${active ? " is-active" : ""}\`}
-            onClick={() => enabled && navigate(item.route)}
-            disabled={!enabled}
-            aria-disabled={!enabled}
-          >
-            <span className="campus-mobile-bottom-nav__icon" aria-hidden="true">{item.icon}</span>
-            <span>{item.label}</span>
-          </button>
-        );
-      })}
-
-      <details className={\`campus-mobile-more${moreActive ? " is-active" : ""}\`}>
-        <summary className="campus-mobile-bottom-nav__item">
-          <span className="campus-mobile-bottom-nav__icon" aria-hidden="true">•••</span>
-          <span>More</span>
-        </summary>
-        <div className="campus-mobile-more__panel">
-          {moreItems.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              className={isCampusNavigationItemActive(item, location) ? "is-active" : ""}
-              onClick={(event) => closeMoreAndNavigate(event, item.route)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </details>
-    </nav>
-  );
-};
-
-const CampusQuickNavigation = ({ allowedSections }) => <CampusPrimaryNavigation allowedSections={allowedSections} />;
-
-`;
-  app = `${app.slice(0, start)}${navigationHelpers}${app.slice(end)}`;
-}
-
-// Add Account on both first-run and already-patched Campus navigation. The
-// generator above runs once, but prebuild re-runs this script on patched trees.
-if (!app.includes('{ key: "account", label: "Account", route: "/campus/account", enabled: true }')) {
-  app = app.replace(
-    '{ key: "home", label: "Falowen Home", route: "/", enabled: true },',
-    '{ key: "account", label: "Account", route: "/campus/account", enabled: true },\n  { key: "home", label: "Falowen Home", route: "/", enabled: true },',
-  );
-}
-if (!app.includes('if (item.key === "account") return location.pathname.startsWith("/campus/account");')) {
-  app = app.replace(
-    '  return location.pathname === "/";',
-    '  if (item.key === "account") return location.pathname.startsWith("/campus/account");\n  return location.pathname === "/";',
-  );
-}
-app = app.replaceAll(
-  '["vocab", "books", "classMembers", "home"].includes(item.key)',
-  '["vocab", "books", "classMembers", "account", "home"].includes(item.key)',
-);
-
-// Migrate the old Exam File Campus nav to vocabulary on already-patched worktrees.
-// The complete Exam File remains available under /exams/file.
-app = app
-  .replaceAll(
-    '{ key: "examFile", label: "Exam File", route: "/campus/examFile", enabled: Boolean(allowedSections.examFile) }',
-    '{ key: "vocab", label: "Vocab", route: "/campus/vocab", enabled: Boolean(allowedSections.vocab) }',
-  )
-  .replaceAll(
-    'if (item.key === "examFile") return location.pathname.startsWith("/campus/examFile");',
-    'if (item.key === "vocab") return location.pathname.startsWith("/campus/vocab");',
-  )
-  .replaceAll(
-    '{ key: "vocab", label: "Vocab", icon: "✦", route: "/campus/vocab", permission: "vocab" }',
-    '{ key: "music", label: "Music", icon: "✦", route: "/campus/music", permission: "music" }',
-  )
-  .replaceAll(
-    '["books", "examFile", "classMembers", "home"].includes(item.key)',
-    '["vocab", "books", "classMembers", "account", "home"].includes(item.key)',
-  )
-  .replaceAll(
-    '["music", "books", "classMembers", "home"].includes(item.key)',
-    '["vocab", "books", "classMembers", "account", "home"].includes(item.key)',
-  );
-
-// Earlier Campus builds may still be running the previous mobile More list.
-// Run this after all vocabulary migrations so Account is not dropped.
-app = app.replaceAll(
-  '["vocab", "books", "classMembers", "home"].includes(item.key)',
-  '["vocab", "books", "classMembers", "account", "home"].includes(item.key)',
-);
-
-// Keep the canonical Course Book label on already-patched worktrees too.
-app = app.replaceAll('key: "learn", label: "Learn"', 'key: "learn", label: "Course Book"');
-
-// Keep the generated Music destination correct on already-patched worktrees.
-// prestart/prebuild rerun this patch after CampusPrimaryNavigation already exists,
-// so this replacement must live outside the initialization-only guard above.
-app = app
-  .replaceAll(
-    '{ key: "music", label: "Practice", route: "/campus/music"',
-    '{ key: "music", label: "Music", route: "/campus/music"',
-  )
-  .replaceAll(
-    '{ key: "music", label: "Practice", icon: "✦", route: "/campus/music"',
-    '{ key: "music", label: "Music", icon: "✦", route: "/campus/music"',
-  );
-
-if (!app.includes('<CampusPrimaryNavigation allowedSections={allowedSections} />\n\n      {showCampusHero ? (')) {
-  const campusNavStart = `      <div style={{ marginBottom: 10 }}>`;
-  const campusNavEnd = `      {showCampusHero ? (`;
-  const start = app.indexOf(campusNavStart, app.indexOf("const CampusArea ="));
-  const end = app.indexOf(campusNavEnd, start);
-  if (start === -1 || end === -1) throw new Error("CampusArea legacy navigation block not found.");
-  app = `${app.slice(0, start)}      <CampusPrimaryNavigation allowedSections={allowedSections} />\n\n${app.slice(end)}`;
-}
-
-if (!app.includes("<CampusMobileBottomNav allowedSections={allowedSections} />")) {
-  const studyBuddyMount = app.includes("<AssessmentStudySupport restricted={mockAssessment}>")
-    ? '{!isOnboarding ? <AssessmentStudySupport restricted={mockAssessment}><StudyBuddyBar studentProfile={studentProfile} /></AssessmentStudySupport> : null}'
-    : '{!isOnboarding ? <StudyBuddyBar studentProfile={studentProfile} /> : null}';
-  app = replaceOnce(
-    app,
-    `      </main>\n      ${studyBuddyMount}`,
-    `      </main>
-      {!isOnboarding && location.pathname.startsWith("/campus") ? (
-        <CampusMobileBottomNav allowedSections={allowedSections} />
-      ) : null}
-      ${studyBuddyMount}`,
-    "mobile bottom navigation mount",
-  );
-}
-
 // Health status stays silent when healthy. Auto-mount helpers remain active.
 if (!health.includes('data-connection-problem="true"')) {
   health = replaceOnce(
@@ -769,49 +557,6 @@ ${appCssMarker}
   line-height: 1.35;
 }
 
-.campus-primary-nav {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 2px 0 10px;
-  margin: 0 0 4px;
-  scrollbar-width: thin;
-}
-
-.campus-primary-nav__item {
-  min-height: 44px;
-  flex: 0 0 auto;
-  border: 1px solid #dbe3ee;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #334155;
-  padding: 8px 13px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.campus-primary-nav__item:hover,
-.campus-primary-nav__item:focus-visible {
-  border-color: #93c5fd;
-  background: #eff6ff;
-  outline: none;
-}
-
-.campus-primary-nav__item.is-active {
-  border-color: #2563eb;
-  background: #2563eb;
-  color: #ffffff;
-}
-
-.campus-mobile-bottom-nav {
-  display: none;
-}
-
 .course-book-hero--compact .course-book-continue-button,
 .course-book-hero--compact .course-book-submit-secondary {
   min-height: 44px;
@@ -826,7 +571,7 @@ ${appCssMarker}
 
 @media (max-width: 640px) {
   .app-shell.has-campus-bottom-nav {
-    padding: 10px 10px calc(112px + env(safe-area-inset-bottom)) !important;
+    padding: 10px 10px calc(112px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important;
   }
 
   .app-header.app-header--compact {
@@ -860,111 +605,6 @@ ${appCssMarker}
     border: 1px solid #fcd34d;
     border-radius: 10px;
     background: #fffbeb;
-  }
-
-  .campus-primary-nav {
-    display: none;
-  }
-
-  .campus-mobile-bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 100;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    min-height: calc(64px + env(safe-area-inset-bottom));
-    padding: 4px 4px max(4px, env(safe-area-inset-bottom));
-    border-top: 1px solid #dbe3ee;
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.10);
-    backdrop-filter: blur(14px);
-  }
-
-  .campus-mobile-bottom-nav__item {
-    min-width: 44px;
-    min-height: 52px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: #64748b;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 4px 2px;
-    font: inherit;
-    font-size: 10px;
-    font-weight: 800;
-    line-height: 1.15;
-    cursor: pointer;
-  }
-
-  .campus-mobile-bottom-nav__item.is-active,
-  .campus-mobile-more.is-active > summary,
-  .campus-mobile-more[open] > summary {
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
-
-  .campus-mobile-bottom-nav__item:disabled {
-    cursor: default;
-    opacity: 0.38;
-  }
-
-  .campus-mobile-bottom-nav__icon {
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  .campus-mobile-more {
-    position: relative;
-    min-width: 0;
-  }
-
-  .campus-mobile-more > summary {
-    list-style: none;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .campus-mobile-more > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .campus-mobile-more__panel {
-    position: absolute;
-    right: 4px;
-    bottom: calc(100% + 8px);
-    width: min(230px, calc(100vw - 20px));
-    display: grid;
-    gap: 6px;
-    padding: 8px;
-    border: 1px solid #dbe3ee;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
-  }
-
-  .campus-mobile-more__panel button {
-    min-height: 44px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: #f8fafc;
-    color: #334155;
-    padding: 8px 10px;
-    text-align: left;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .campus-mobile-more__panel button.is-active {
-    border-color: #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
   }
 
   .course-book-hero--compact {
@@ -1008,7 +648,7 @@ ${appCssMarker}
 
   .course-book-floating-submit {
     right: 12px !important;
-    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important;
     min-height: 44px !important;
     padding: 0 14px !important;
   }
@@ -1025,7 +665,7 @@ ${studyBuddyCssMarker}
   .study-buddy-reopen {
     left: 12px;
     right: auto;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
     min-height: 44px;
     padding: 8px 12px;
   }
@@ -1036,7 +676,7 @@ ${studyBuddyCssMarker}
   }
 
   .study-buddy-bar {
-    bottom: calc(74px + env(safe-area-inset-bottom));
+    bottom: calc(74px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
   }
 }
 `;
@@ -1046,10 +686,8 @@ const requiredAppMarkers = [
   'className="app-header app-header--compact"',
   'className="app-brand"',
   'className="profile-menu"',
-  "const CampusPrimaryNavigation =",
-  "const CampusMobileBottomNav =",
-  'aria-label="Mobile campus navigation"',
-  "<CampusMobileBottomNav allowedSections={allowedSections} />",
+  'import CampusNavigation from "./components/CampusNavigation";',
+  "<CampusNavigation allowedSections={allowedSections} mobile />",
 ];
 requiredAppMarkers.forEach((marker) => {
   if (!app.includes(marker)) throw new Error(`App compact navigation marker missing: ${marker}`);

@@ -1756,6 +1756,7 @@
     }
   },
   "homeAccess": {
+    "openClassMembers": "Klassenmitglieder öffnen",
     "welcomeBack": "Willkommen zurück, {{name}}.",
     "welcomeLead": "Dein Campus ist bereit. Lerne weiter!",
     "account": "Konto",
