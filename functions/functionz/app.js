@@ -819,6 +819,7 @@ app.use(
 );
 
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
+const { verifiedCourseTestingOwner } = require("./chatgptOwnerCourseTesting");
 const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
@@ -1770,7 +1771,13 @@ app.get("/course-media/c1/audio-url", async (req, res) => {
       hasStaffAccess: hasCourseMediaStaffAccess({ authedUser, student }),
       legacyBlockReason: getC1MediaAccessBlockReason({ authedUser, student }),
     });
-    if (accessBlockReason) {
+    // Restore the narrow owner course-preview exception without bypassing ledger blocks.
+    const ownerPreview = accessBlockReason === "c1_not_assigned" && await verifiedCourseTestingOwner({
+      session: { uid: authedUser.uid, email: authedUser.email, emailVerified: authedUser.email_verified },
+      student: { id: profileMatch?.snap?.id, data: student },
+      admin,
+    });
+    if (accessBlockReason && !ownerPreview) {
       return res.status(403).json({
         error: "C1 audio access is not available for this account.",
         code: accessBlockReason,
