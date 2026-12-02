@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import "./LessonActivityNavigation.css";
 import { courseSchedules } from "../data/courseSchedule";
-import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import { normalizeA2B1SectionView } from "../utils/lessonSectionDeepLinks";
 import { getLessonVideoResources } from "../data/lessonVideoDictionary";
@@ -223,20 +223,19 @@ const inlineButtonStyle = {
   padding: "10px 16px",
   fontWeight: 800,
   cursor: "pointer",
-  boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
+  
 };
 
 const experienceStyle = {
   width: "min(100% - 32px, 1120px)",
   margin: "14px auto 18px",
   border: "1px solid #bfdbfe",
-  borderRadius: 20,
+  borderRadius: 14,
   padding: 16,
   boxSizing: "border-box",
-  background: "linear-gradient(135deg, #eff6ff 0%, #ffffff 68%)",
-  boxShadow: "0 14px 34px rgba(30, 64, 175, 0.1)",
+  background: "#ffffff",
   display: "grid",
-  gap: 14,
+  gap: 10,
 };
 
 const badgeStyle = {
@@ -270,39 +269,6 @@ const disabledActionStyle = {
   cursor: "not-allowed",
 };
 
-const overviewStyle = {
-  display: "grid",
-  gap: 4,
-  padding: "10px 12px",
-  border: "1px solid #dbeafe",
-  borderRadius: 12,
-  background: "#f8fbff",
-  color: "#334155",
-  fontSize: 14,
-  lineHeight: 1.45,
-};
-
-const WorkbookOverview = ({ level, day }) => {
-  const profile = getA2B1LessonProfile(level, day);
-  const assignment = profile?.submission.requiredLabel;
-
-  return (
-    <section style={overviewStyle} aria-label="How to use this lesson">
-      <h3 style={{ margin: 0, color: "#0f172a", fontSize: 15 }}>How to use this lesson</h3>
-      <p style={{ margin: 0 }}><strong>Music</strong> is optional listening practice.</p>
-      {profile?.sections.grammar.visible ? (
-        <p style={{ margin: 0 }}><strong>Grammar</strong> contains notes and examples for review.</p>
-      ) : null}
-      {profile?.sections.speaking.visible ? (
-        <p style={{ margin: 0 }}><strong>Teil 1 · Sprechen</strong> is group practice we do together in class.</p>
-      ) : null}
-      {assignment ? (
-        <p style={{ margin: 0 }}><strong>Assignment</strong> · Send your final answers for {assignment} through the <strong>Submit</strong> tab.</p>
-      ) : null}
-    </section>
-  );
-};
-
 const WorkbookVideoLink = ({ resource, teacher = false }) => {
   const youtubeId = extractYouTubeId(resource.url);
   return (
@@ -330,8 +296,8 @@ const WorkbookVideoLink = ({ resource, teacher = false }) => {
   );
 };
 
-const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
-  const { level, day, chapter, title, entry } = context;
+export const A2B1LearningResources = ({ level, day }) => {
+  const entry = (courseSchedules?.[level] || []).find((item) => Number(item?.day) === Number(day));
   const resources = getLessonVideoResources(level, day, entry || {});
   // A schedule's generic video can share a URL with a typed AI dictionary entry.
   // Keep the dictionary classification when the generic entry wins deduplication.
@@ -345,6 +311,21 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
   }
   const teacherResources = resources.filter(isTeacherResource);
   const aiResources = [...aiResourcesByUrl.values()];
+  if (!teacherResources.length && !aiResources.length) return null;
+  return (
+    <section className="lesson-activity-panel a2-b1-learning-resources" aria-label="Learning resources">
+      <h2>Learning resources</h2>
+      <p>Watch the lesson or review the grammar when you need extra support.</p>
+      <div className="a2-b1-resource-links">
+        {teacherResources.map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} teacher />)}
+        {aiResources.filter((resource) => !teacherResources.some((teacher) => teacher.url === resource.url)).map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} />)}
+      </div>
+    </section>
+  );
+};
+
+const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
+  const { level, day, chapter, title } = context;
   const courseProgress = Math.max(0, Math.min(100, Math.round((day / MAX_A2_B1_DAY) * 100)));
   const previousDay = day > 1 ? day - 1 : null;
   const nextDay = day < MAX_A2_B1_DAY ? day + 1 : null;
@@ -353,6 +334,7 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
 
   return (
     <section className="book-pdf-download-action a2-b1-workbook-experience" style={experienceStyle} aria-label={`${level} workbook tools`}>
+      <Link className="a2-b1-course-back" to="/campus/course">← Course Book</Link>
       <div style={{ display: "grid", gap: 8 }}>
         <div style={actionRowStyle}>
           <span style={badgeStyle}>{level}</span>
@@ -360,7 +342,7 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
           {chapter ? <span style={badgeStyle}>Chapter {chapter}</span> : null}
         </div>
         <div style={{ display: "grid", gap: 4 }}>
-          <h2 style={{ margin: 0, color: "#0f172a", fontSize: "clamp(1.25rem, 3vw, 1.65rem)" }}>Workbook learning path · {title}</h2>
+          <h1 style={{ margin: 0, color: "#0f172a", fontSize: "clamp(1.4rem, 3vw, 1.85rem)" }}>{title}</h1>
         </div>
       </div>
 
@@ -398,14 +380,7 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
         </button>
       </div>
 
-      <WorkbookOverview level={level} day={day} />
 
-      {teacherResources.length || aiResources.length ? (
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-          {teacherResources.map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} teacher />)}
-          {aiResources.map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} />)}
-        </div>
-      ) : null}
     </section>
   );
 };

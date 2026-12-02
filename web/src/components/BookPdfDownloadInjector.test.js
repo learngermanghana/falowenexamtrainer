@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
 import BookPdfDownloadInjector, {
+  A2B1LearningResources,
   getA2B1WorkbookExperienceContext,
   getA2B1WorkbookNavigationDestination,
   getPrintableBookKind,
@@ -91,17 +92,14 @@ describe("BookPdfDownloadInjector helpers", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
         <BookPdfDownloadInjector />
+        <A2B1LearningResources level="A2" day={14} />
       </MemoryRouter>
     );
 
     expect(screen.getByLabelText("A2 workbook tools")).toBeInTheDocument();
-    const overview = screen.getByRole("region", { name: "How to use this lesson" });
+    expect(screen.queryByRole("region", { name: "How to use this lesson" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "← Course Book" })).toBeInTheDocument();
     const teacherVideo = screen.getByRole("link", { name: /Watch lesson.*Teacher lecture video/i });
-    expect(overview).toHaveTextContent("Music is optional listening practice.");
-    expect(overview).toHaveTextContent("Teil 3 · Lesen through the Submit tab");
-    expect(overview).not.toHaveTextContent(/Teil 2|Teil 4/);
-    expect(overview).toHaveTextContent("Teil 1 · Sprechen is group practice we do together in class.");
-    expect(overview.compareDocumentPosition(teacherVideo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(teacherVideo).toHaveAttribute("href", expect.stringContaining("peuEAMRsFKI"));
     expect(screen.getByRole("link", { name: /Watch grammar explanation.*AI grammar video/i })).toHaveAttribute(
       "href",
@@ -123,7 +121,7 @@ describe("BookPdfDownloadInjector helpers", () => {
       </MemoryRouter>
     );
     expect(screen.getByLabelText("B1 workbook tools")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "How to use this lesson" })).toHaveTextContent("Submit");
+    expect(screen.queryByRole("region", { name: "How to use this lesson" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Download or print workbook PDF" }));
     expect(printSpy).toHaveBeenCalledTimes(1);
     printSpy.mockRestore();
@@ -183,7 +181,7 @@ describe("BookPdfDownloadInjector helpers", () => {
   ])("uses Day 1 Small Talk metadata and AI video on %s", pathname => {
     const search = "?radio=done&view=submit&level=A2&assignmentKey=A2-1.1&assignmentId=A2-1.1";
     expect(getA2B1WorkbookExperienceContext(pathname, search)).toMatchObject({ level: "A2", day: 1 });
-    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /></MemoryRouter>);
+    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /><A2B1LearningResources level="A2" day={1} /></MemoryRouter>);
     expect(document.querySelector('a[href*="HMEs3mEKdrk"]')).not.toBeNull();
     expect(document.querySelector('a[href*="AxSh8t71Jlo"]')).toBeNull();
   });
@@ -192,10 +190,27 @@ it("shows the configured A2 Day 4 AI grammar preview alongside the teacher previ
   render(
     <MemoryRouter initialEntries={["/campus/course/a2-day-4-wo-moechten-wir-uns-treffen-workbook?view=grammar"]}>
       <BookPdfDownloadInjector />
+      <A2B1LearningResources level="A2" day={4} />
     </MemoryRouter>
   );
   const link = screen.getByRole("link", { name: /Watch grammar explanation/i });
   expect(link).toHaveAttribute("href", "https://youtu.be/U14gkjld0ys");
   expect(link.querySelector("img")).toHaveAttribute("src", "https://i.ytimg.com/vi/U14gkjld0ys/mqdefault.jpg");
   expect(screen.getByRole("link", { name: /Watch lesson/i })).toBeInTheDocument();
+});
+
+it("offers direct activity navigation and shows only the applicable required parts", () => {
+  const onChange = jest.fn();
+  render(<MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
+    <WorkbookTabNav activeTab="overview" onChange={onChange} ariaLabel="A2 Day 14 workbook sections" />
+  </MemoryRouter>);
+  const overview = screen.getByRole("region", { name: "Lesson overview" });
+  expect(overview).toHaveTextContent("Teil 1 · Sprechen");
+  expect(overview).toHaveTextContent("Teil 3 · Lesen");
+  expect(overview).not.toHaveTextContent("Teil 2");
+  expect(overview).not.toHaveTextContent("Teil 4");
+  fireEvent.click(screen.getByRole("button", { name: /Teil 3 · Lesen.*Required/ }));
+  expect(onChange).toHaveBeenCalledWith("lesen");
+  fireEvent.click(screen.getByRole("button", { name: "Go to Submit →" }));
+  expect(onChange).toHaveBeenCalledWith("submit");
 });

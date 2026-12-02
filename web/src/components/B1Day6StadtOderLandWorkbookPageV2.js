@@ -56,7 +56,7 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
-      <header style={card}>
+      <header style={card} data-a2-b1-redundant-header>
         <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
         <span style={{ ...styles.badge, width: "fit-content" }}>B1 · Day 6 · Kapitel 2.6</span>
         <h1 style={{ ...styles.title, margin: 0 }}>Leben in der Stadt oder auf dem Land?</h1>

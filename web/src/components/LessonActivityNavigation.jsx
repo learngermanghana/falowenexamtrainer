@@ -46,7 +46,7 @@ function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = fal
 
 export function LessonActivityNavigation({
   label, primary, workbook, activeKey, onSelect, isLocked = () => false,
-  workbookNavigation = false, navigationRef,
+  workbookNavigation = false, navigationRef, compact = false,
 }) {
   const unlocked = workbook.find(({ key }) => !isLocked(key));
   const workbookOpen = workbook.some(({ key }) => key === activeKey);
@@ -59,7 +59,7 @@ export function LessonActivityNavigation({
   return (
     <nav
       ref={navigationRef}
-      className="lesson-activity-navigation"
+      className={compact ? "lesson-activity-navigation lesson-activity-navigation--compact" : "lesson-activity-navigation"}
       aria-label={label}
       data-workbook-tab-navigation={workbookNavigation ? "" : undefined}
     >
