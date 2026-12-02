@@ -28,7 +28,7 @@ const iconFor = value => icons.find(([pattern]) => pattern.test(value))?.[1] || 
 function read(key, restore) {
   try { return restore(localStorage.getItem(key)); } catch { return restore(null); }
 }
-function Card({ level, icon, title, description, meta, status, tone, onPlay, onVisual }) {
+function Card({ level, icon, title, description, meta, status, tone, onPlay, onVisual, visualTitle }) {
   return <article className="game-library-card">
     <div className={"game-library-art tone-" + tone}>
       <span className="game-library-level">{level}</span>
@@ -38,7 +38,7 @@ function Card({ level, icon, title, description, meta, status, tone, onPlay, onV
       <small>{meta}</small><h3>{title}</h3><p>{description}</p>
       {status && <small className="game-library-status">{status}</small>}
       <button type="button" onClick={onPlay} aria-label={"Play " + title}>Let's play <span aria-hidden="true">→</span></button>
-      {onVisual && <button type="button" className="game-library-visual" onClick={onVisual} aria-label={"Play visual game: " + title}>Play visual game <span aria-hidden="true">→</span></button>}
+      {onVisual && <button type="button" className="game-library-visual" onClick={onVisual} aria-label={"Play " + visualTitle}>Play visual game <span aria-hidden="true">→</span></button>}
     </div>
   </article>;
 }
@@ -73,6 +73,7 @@ export default function GameLibrary({ level, levels, storageKey, onLevel, onChap
       </select></label>
     </div>
     <div className="game-library-section-heading"><h2>{level} · Your topic games</h2><small>{filtered.length} {filtered.length === 1 ? "game" : "games"} to explore</small></div>
+    {level === "A1" && <div className="a1-game-stats"><strong>{A1_GAME_MISSIONS.filter(m => chapterProgress(progress, m.id).best).length} / {A1_GAME_MISSIONS.length} chapter missions completed</strong><span>{Object.keys(VISUAL_GAMES).filter(id => visualProgress(visual, id).best).length} / {Object.keys(VISUAL_GAMES).length} visual badges</span></div>}
     {level === "A1" && <div className="game-library-status-filter" role="group" aria-label="Filter chapter games">
       {[["all","All topics"],["unfinished","Not completed"],["completed","Completed"]].map(([id,label]) => <button key={id} type="button" className="city-secondary" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
     </div>}
@@ -84,7 +85,7 @@ export default function GameLibrary({ level, levels, storageKey, onLevel, onChap
         return <Card key={l.id} level={level} icon={l.icon} title={l.name} description={l.title}
           meta={"Day " + l.day + " · " + l.steps.length + " challenges"} tone={i % 4}
           status={saved.best ? "Completed" : saved.next ? "Continue game" : v && visualProgress(visual, l.id).best ? "Visual badge earned" : ""}
-          onPlay={() => onChapter(l.id, false)} onVisual={v ? () => onChapter(l.id, true) : undefined}/>;
+          onPlay={() => onChapter(l.id, false)} visualTitle={v?.name} onVisual={v ? () => onChapter(l.id, true) : undefined}/>;
       }
       const game = getTopicGame(level, l.day);
       return <Card key={l.day} level={level} icon={iconFor(l.title + " " + game.title)} title={game.environment ? "Scham am Fluss" : game.title}
