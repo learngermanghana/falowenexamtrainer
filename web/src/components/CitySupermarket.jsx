@@ -1,8 +1,10 @@
 import React,{useEffect,useState} from "react";
 import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,newShop,restoreShop,changeBasket,goCheckout,answerDialogue,getCharacter} from "../data/falowenSupermarket";
 import CityAvatar from "./CityAvatar";
+import { useGameFeedback } from "./GameFeedback";
 
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
+ const notify=useGameFeedback();
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
  const [choice,setChoice]=useState(null);
  const [notice,setNotice]=useState("");
@@ -14,11 +16,12 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageFailed(true);}},[state,storageKey]);
  useEffect(()=>{if(state.best)onBest?.("shop");},[state.best,onBest]);
  function next(){
+  if(state.stage==="payment")notify("complete");
   setState(s=>answerDialogue(s,choice));setChoice(null);setNotice("");
  }
  function checkout(){
-  if(!basketMatches(state.items)){setNotice("Überprüfe deine Einkaufsliste. Check the items and quantities.");return;}
-  setState(goCheckout(state));setNotice("");
+  if(!basketMatches(state.items)){notify("retry");setNotice("Überprüfe deine Einkaufsliste. Check the items and quantities.");return;}
+  notify("correct");setState(goCheckout(state));setNotice("");
  }
  function reset(){
   if(state.stage!=="done"&&!window.confirm("Restart the shopping mission?"))return;
@@ -33,7 +36,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
   {task&&<div className="city-dialogue">
    <div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.line}</p></div></div>
    <h3 lang="de">{task.prompt}</h3>
-   {task.choices.map((opt,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>setChoice(i)}>{opt}</button>)}
+   {task.choices.map((opt,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{setChoice(i);notify(i===task.correct?"correct":"retry");}}>{opt}</button>)}
    {choice!==null&&<div role="status">{correct?<><p>Richtig! {task.feedback}</p><div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.reply}</p></div></div></>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>}</div>}
    {correct&&<button type="button" onClick={next}>{state.stage==="payment"?"Finish shopping":state.stage==="checkout"?"Bezahlen":"Zum Regal gehen"}</button>}
   </div>}
@@ -56,6 +59,6 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <button type="button" onClick={reset}>Play shopping again</button>
   </div>}
   {storageFailed&&<p role="status">Local storage is unavailable. Shopping progress may not survive a reload.</p>}
-  <footer><button type="button" className="city-secondary" aria-label="Back to city map" onClick={onBack}>← Back to city map</button>{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
+  <footer><button type="button" className="city-secondary" aria-label="Back to games" onClick={onBack}>← Back to games</button>{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
  </section>;
 }
