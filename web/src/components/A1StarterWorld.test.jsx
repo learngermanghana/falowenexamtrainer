@@ -27,6 +27,22 @@ test("all seven canonical days have interactive entries without replacing legacy
  const cards=getChapterCards("A1").filter(c=>c.day<=7);
  expect(cards.map(c=>c.day)).toEqual([1,2,3,4,5,6,7]);
  expect(cards.every(c=>!c.practice)).toBe(true);
- expect(Object.keys(A1_STARTER)).toHaveLength(4);
+ expect(Object.keys(A1_STARTER)).toHaveLength(8);
  for(const id of ["A1-2","A1-2.3","A1-3"])expect(A1_STARTER[id]).toBeUndefined();
+});
+
+test("clock hands respond to hour and quarter-hour controls",()=>{
+ render(<A1StarterWorld id="A1-7" storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ click("Check clock");expect(screen.getByRole("status")).toHaveTextContent("Try again");
+ for(let i=0;i<3;i++)click("Next hour");
+ expect(screen.getByRole("img",{name:"Clock showing 3:00"})).toBeVisible();
+ click("Check clock");expect(screen.getByRole("status")).toHaveTextContent("Es ist drei Uhr.");
+ click("Next round");for(let i=0;i<3;i++)click("Next hour");click("Next quarter hour");click("Next quarter hour");
+ expect(screen.getByRole("img",{name:"Clock showing 3:30"})).toBeVisible();click("Check clock");expect(screen.getByRole("status")).toHaveTextContent("Es ist halb vier.");
+});
+test("days 8 through 14 are interactive and existing special engines are unchanged",()=>{
+ const cards=getChapterCards("A1").filter(c=>c.day>=8&&c.day<=14);
+ expect(cards.map(c=>c.day)).toEqual([8,9,10,11,12,13,14]);expect(cards.every(c=>!c.practice)).toBe(true);
+ for(const id of ["A1-5","A1-6","A1-8"])expect(A1_STARTER[id]).toBeUndefined();
 });
