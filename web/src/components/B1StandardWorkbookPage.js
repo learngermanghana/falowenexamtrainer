@@ -341,6 +341,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   </section>
                 )}
           
+                {resolvedActiveTab === "sprechen" && <section style={card}><h2 style={sectionTitle}>Prepare for your class presentation</h2><p>Use the speaking map as an example of how your speaking exam may look. Prepare your points before class using the presentation button below. Your teacher will use your saved points during class.</p><PresentationPreparation level="B1" day={config.day} /></section>}
                 {renderSections && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
                   React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, listening, lessonProfile })
                 ) : (
@@ -594,7 +595,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   </>
                 )}
 
-                {resolvedActiveTab === "sprechen" && <PresentationPreparation level="B1" day={config.day} />}
 
                 {renderSections && resolvedActiveTab === "lesen" ? (
                   <A2B1ReadingQualityChallenge level="B1" day={config.day} />
