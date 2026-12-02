@@ -3,12 +3,12 @@ import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
 import { normalizeA2B1SectionView, normalizeAdvancedSectionView, replaceLessonView } from "../utils/lessonSectionDeepLinks";
 import { getC2DayTabs } from "../data/c2SkillCycle";
 import { getB2DayTabs } from "../data/b2SkillCycle";
-import { getTopicGamePath } from "../data/topicGames";
+import { getTopicGame } from "../data/topicGames";
 import { A2B1GrammarNotesTab } from "./A2B1WorkbookGrammarNotes";
 import WorkbookSubmissionCaptureRuntime from "./WorkbookSubmissionCaptureRuntime";
 import WorkbookSectionPdfAction from "./WorkbookSectionPdfAction";
@@ -366,12 +366,21 @@ export const WorkbookTabNav = ({
   );
 };
 
+function AdvancedInlineGame({ level, day, activeTab }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [activeTab]);
+  return <section className="lesson-inline-game" aria-label="Optional game practice">
+    <button type="button" className="topic-game-launcher" aria-expanded={open} onClick={() => setOpen(value => !value)}>Game · Optional practice</button>
+    {open && <LessonGamePanel level={level} day={day}/>}
+  </section>;
+}
+
 export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const normalizedLevel = String(level || "").toUpperCase();
 
-  const gamePath = getTopicGamePath(normalizedLevel, day);
+  const game = getTopicGame(normalizedLevel, day);
   const rotatingTabs = normalizedLevel === "C2"
     ? getC2DayTabs(day)
     : normalizedLevel === "B2"
@@ -415,7 +424,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
         renderLegacyGrammarPanel={false}
       />
     </div>
-    {gamePath && <Link className="topic-game-launcher" to={gamePath}>Game · Optional practice</Link>}
+    {game && <AdvancedInlineGame key={normalizedLevel + ":" + day} level={normalizedLevel} day={day} activeTab={activeTab}/>}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
     {normalizedLevel === "C1" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>
