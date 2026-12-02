@@ -11,6 +11,7 @@ import {restoreCity,MISSIONS} from "../data/falowenCity";
 import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
+import {A2_VISUAL} from "../data/a2VisualMissions";
 import GameScene,{sceneKind} from "./GameScene";
 import {readGameStars,summarizeRewards} from "../data/gameRewards";
 import {WORLDS,readWorldBest,readRestaurantBest,readRailBest,getDecisionWorld} from "../data/curriculumGameMetadata";
@@ -21,10 +22,10 @@ const iconFor=s=>themes.find(([r])=>r.test(s))?.[1]||"🧩";
 const interactive=new Set(["A2:8","A2:11","A2:13","A2:17","A2:18","B1:4"]);
 const titles={"A1-2.3":"Familienbaum","A1-12.1":"Zimmer-Detektiv","A1-3":"Supermarkt-Abenteuer","A1-8":"Am Bahnhof","A1-11":"Finde den Weg","A2:11":"Bahnreise","A2:13":"Job Challenge"};
 export function getChapterCards(level){
- if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:titles[m.id]||m.name,icon:m.icon,mission:m}));
+ if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:titles[m.id]||m.name,icon:m.icon,mission:m,practice:!["A1-2","A1-2.3","A1-3","A1-5","A1-6","A1-8","A1-10","A1-11","A1-12.1"].includes(m.id)}));
  return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
   const topic=getTopicGame(level,l.day),id=level+":"+l.day;
-  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:getDecisionWorld(id)?.title||WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!interactive.has(id)&&!getDecisionWorld(id)&&!topic.environment};
+  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:A2_VISUAL[id]?.title||getDecisionWorld(id)?.title||WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!A2_VISUAL[id]&&!interactive.has(id)&&!getDecisionWorld(id)&&!topic.environment};
  });
 }
 function GameLibrary({level,storageKey,onLevel,onPlay}){
@@ -53,13 +54,13 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
   <div className="curriculum-levels" role="group" aria-label="Course level">{LEVELS.map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>{setFilter("");onLevel(l);}}>{l}</button>)}</div>
   <div className="curriculum-library-toolbar"><h2>{level} · Chapter games</h2><label>Lesson day <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All days</option>{[...new Set(all.map(c=>c.day))].map(d=><option value={d} key={d}>Day {d}</option>)}</select></label></div>
   {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small><div className="game-reward-stats"><strong>{xp} XP</strong><strong>{stars} best stars</strong></div><small>100 XP per completed chapter. Replays never add duplicate XP. Older games may not have stars.</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
-  <div className="curriculum-game-grid">{cards.map((c,i)=><article key={c.id} className="curriculum-game-card">
-   <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><GameScene kind={sceneKind(c.id+" "+c.title+" "+c.topic)} compact/></div>
+  {[[false,"Interactive Games"],[true,"Quick Practice"]].map(([practice,label])=>{const group=cards.filter(c=>Boolean(c.practice)===practice);return group.length?<section className="game-library-group" key={label}><h2>{label} <small>{group.length}</small></h2><p>{practice?"Short chapter exercises for grammar and vocabulary.":"Explore objects, solve missions and practise German in context."}</p><div className={practice?"quick-practice-grid":"curriculum-game-grid"}>{group.map((c,i)=><article key={c.id} className="curriculum-game-card">
+   {practice?<div className="quick-practice-day">{level} · Day {c.day}</div>:<div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span>{A2_VISUAL[c.id]?<div className="visual-cover-symbol" aria-hidden="true">{({"A2:1":"👥","A2:2":"🔎","A2:3":"🎒","A2:4":"☕","A2:5":"🧗","A2:6":"🛋️","A2:7":"🏠"})[c.id]}</div>:<GameScene kind={sceneKind(c.id+" "+c.title+" "+c.topic)} compact/>}</div>}
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
    {c.practice?<small>Scenario practice</small>:isComplete(c)?<small>Completed on this device</small>:<small>Optional activity</small>}
    {readGameStars(storageKey,c.id)>0&&<small aria-label={readGameStars(storageKey,c.id)+" best stars"}>{"★".repeat(readGameStars(storageKey,c.id))+"☆".repeat(3-readGameStars(storageKey,c.id))}</small>}
-   <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>{isComplete(c)?"Replay":"Play"} <span aria-hidden="true">→</span></button></div>
-  </article>)}</div>
+   <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>{isComplete(c)?"Replay":practice?"Practise":"Play"} <span aria-hidden="true">→</span></button></div>
+  </article>)}</div></section>:null;})}
   {!cards.length&&<p>No activities for this lesson.</p>}
  </section>;
 }
