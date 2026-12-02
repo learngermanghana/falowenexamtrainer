@@ -273,15 +273,15 @@ export const WorkbookTabNav = ({
             <div className="a2-b1-overview">
               <section className="lesson-activity-panel a2-b1-learning-plan" aria-label="Lesson overview">
                 <h2>Your learning plan</h2>
-                <p>Review the grammar, prepare for class and complete today's required activities.</p>
+                <p>Review the grammar, prepare for class and complete today's assignments.</p>
                 {workbookTabs.some(({ key }) => key !== "submit" && canOpenPart(key)) && (
-                  <button type="button" className="a2-b1-primary-action" onClick={() => selectTab(workbookTabs.find(({ key }) => key !== "submit" && canOpenPart(key)).key)}>Open workbook →</button>
+                  <button type="button" className="a2-b1-primary-action" onClick={() => selectTab(workbookTabs.find(({ key }) => key !== "submit" && canOpenPart(key)).key)}>Open assignment →</button>
                 )}
                 <h3>Today's activities</h3>
                 <div className="a2-b1-activity-list">
                   {workbookTabs.filter(({ key }) => key !== "submit").map(({ key, label, description }) => {
                     const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4 }[key];
-                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen" : [label, description].filter(Boolean).join(" · ");
+                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen (Group Practice)" : `${[label, description].filter(Boolean).join(" · ")} (${requiredParts.has(number) ? "Assignment" : "Practice"})`;
                     const hint = { grammar: "Review the grammar notes.", sprechen: "Prepare your class presentation.", schreiben: "Complete your writing task.", lesen: "Read and answer the questions.", hoeren: sectionProfile?.part4 === "reading" ? "Read and complete the exercise." : "Listen and complete the exercise." }[key];
                     const status = key === "grammar" ? "Review" : key === "sprechen" ? "In class" : requiredParts.has(number) ? "Required" : "Practice";
                     return (
@@ -294,7 +294,7 @@ export const WorkbookTabNav = ({
                 </div>
                 {effectiveKeys.has("submit") && (
                   <div className="a2-b1-submit-row">
-                    <span>Send your required answers when you're ready.</span>
+                    <span>Submit your completed assignments when ready.</span>
                     <button type="button" disabled={!canOpenPart("submit")} onClick={() => selectTab("submit")}>Go to Submit →</button>
                   </div>
                 )}
