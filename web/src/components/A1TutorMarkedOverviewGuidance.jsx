@@ -2,7 +2,7 @@ import React from "react";
 import { styles } from "../styles";
 
 export const A1_TUTOR_MARKED_OVERVIEW_GUIDANCE =
-  "First open the Grammar tab and read the grammar notes carefully. Use the rules and examples from Grammar to complete the assignment. Open Workbook and complete every required Teil in order. For multiple-choice and true/false questions, tap the answer directly beside the question; typed tasks use the answer field shown with the task. Your work saves as a draft. In Review & Submit, check and edit the final answer before pressing Submit Assignment.";
+  "Use Music to practise pronunciation and vocabulary with the lesson song, when available. Read the notes and examples in Grammar, then open Workbook and complete every required Teil. Select your answers or type them in the answer fields. Use Game to practise what you have learned. Music and Game are optional and do not affect your assignment marks. Your answers are saved as drafts. Open Review & Submit, check your answers and press Submit Assignment.";
 
 export default function A1TutorMarkedOverviewGuidance() {
   return (

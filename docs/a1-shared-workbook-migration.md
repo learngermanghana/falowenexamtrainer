@@ -33,6 +33,10 @@ The section inventory was taken from each React workbook's visible headings, not
 
 The eight browser smoke cases should continue to run against an authenticated deployment because radio-first access and cloud submission require Firebase state that is unavailable in isolated unit tests.
 
+## A1 Overview guidance
+
+The existing A1 Overview card and paragraph layout are unchanged. Its English guidance now describes Music, Grammar (where available), Workbook, Game and the existing Submit action. Music and Game are optional and ungraded; required sections, draft capture, timed instructions and submission rules remain unchanged. Day 1 retains its combined Reading + Questions instruction.
+
 ## A1 Day 2 (2026-11-02) unified release contract
 
 - The current Day 2 course card is chapter `0.2` titled *German Alphabet, Personal Pronouns and First Verbs*. The merged lesson has one grammar page and one five-part, 100-mark tutor workbook.

@@ -172,7 +172,7 @@ const A1TutorMarkedWorkbookShell = ({
     >
       <strong>How to complete this assignment</strong>
       <p style={{ margin: 0 }}>
-        Start here in <strong>Overview</strong>. First open <strong>Grammar</strong> and read the lesson. Then open <strong>Reading + Questions</strong>: read the short text and answer the questions on the same page. Your answers are drafts until you open <strong>Review &amp; Submit</strong> and press the final Submit Assignment button.
+        Use <strong>Music</strong> to practise pronunciation and vocabulary with the lesson song, when available. Read the notes in <strong>Grammar</strong>, then open <strong>Workbook</strong> and select <strong>Reading + Questions</strong>. Read the text and answer the questions on the same page. Use <strong>Game</strong> for extra practice. Music and Game are optional and do not affect your assignment marks. Your answers are saved as drafts until you open <strong>Review &amp; Submit</strong> and press Submit Assignment.
       </p>
     </div>
   );
@@ -180,7 +180,7 @@ const A1TutorMarkedWorkbookShell = ({
   const overview = (
     <div style={{ display: "grid", gap: 12 }}>
       <p style={{ ...styles.card, margin: 0 }}>
-        {assignmentIntro || `Complete every required Teil, then review and submit ${assignment.assignmentKey} once.`}
+        {assignmentIntro || `Complete every required Teil, then review and submit ${assignment.assignmentKey} once.`}{groupAssignmentSections ? " Use Music and Game for optional practice; they do not affect your assignment marks. Review Grammar before starting the Workbook and follow the assignment’s submission instructions." : ""}
       </p>
       {assignment.assignmentKey === "A1-13" ? <A1Day21WeatherResources /> : null}
       {isFirstA1Workbook ? firstWorkbookOverview : !groupAssignmentSections && <A1TutorMarkedOverviewGuidance />}
