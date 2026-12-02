@@ -61,34 +61,202 @@ export const B1_SCENARIOS = {
 };
 
 export const B2_SCENARIOS = {
-  1: ["Das Profil in drei Sätzen", "Ein Porträt soll zeigen, wie sich dein Selbstverständnis durch einen Ortswechsel verändert hat. Welche Eröffnung trägt die Geschichte?", "Früher hielt ich Anpassung für das Ziel. Heute sehe ich darin nur einen Teil meiner Identität.", "Ich komme aus zwei Orten, die beide auf der Karte stehen.", "Die erste Eröffnung benennt einen Wandel und bereitet ein Beispiel vor."],
-  2: ["Das Gespräch entschärfen", "Ein Freund deutet deine knappe Nachricht als Vorwurf. Welche Antwort klärt zuerst die Absicht?", "Meine Nachricht war zu knapp. Ich wollte nachfragen, nicht kritisieren. Wie kam sie bei dir an?", "Ich zitiere die Nachricht noch einmal wortwörtlich und warte ab.", "Eine Erklärung und eine Rückfrage gehen über die Wiederholung hinaus."],
-  3: ["Porträt mit Grenzen", "Ein öffentliches Vereinsprofil soll Vertrauen schaffen. Welche Information veröffentlichst du?", "Eine berufliche Kontaktadresse und ein freigegebenes Zitat.", "Die private Handynummer, damit Rückfragen schneller ankommen.", "Ein öffentlicher Kontakt erfüllt den Zweck bei geringerer Preisgabe."],
-  4: ["Zwei Stellenangebote", "Eine Stelle zahlt besser, die andere bietet eine Fortbildung. Dein ausdrücklich genanntes Ziel ist der Wechsel in eine neue Fachrichtung.", "Ich vergleiche, ob die Fortbildung anerkannte Kompetenzen für den Wechsel vermittelt.", "Ich vergleiche zuerst nur die Monatsgehälter und entscheide danach.", "Die Entscheidung braucht ein Kriterium, das den angestrebten Wechsel misst."],
-  5: ["Der Lernversuch", "Ein Kurs erinnert sich an Beispiele, kann sie aber kaum auf neue Fälle übertragen. Was testest du?", "Wir geben neue Fälle und vergleichen Lösungen mit begründeten Beispielen.", "Wir wiederholen denselben Test mit identischen Fällen.", "Neue Fälle zeigen, ob Wissen übertragen werden kann."],
-  6: ["Der Zugang zum Kurs", "Ein Sprachkurs hat freie Plätze. Viele Eltern können abends wegen Betreuungspflichten nicht teilnehmen.", "Wir testen einen Vormittagstermin und fragen nach Betreuungshürden.", "Wir erhöhen die Zahl der Abendtermine bei gleichem Ablauf.", "Die erste Maßnahme setzt an der beobachteten Hürde an."],
-  7: ["Die Stellenausschreibung", "Ein Team will mehr Bewerbungen aus unterschiedlichen Berufswegen. Wie überarbeitest du die Anzeige?", "Wir nennen überprüfbare Fähigkeiten und trennen Muss-Kriterien von Wünschen.", "Wir verlangen denselben Lebenslauf wie beim bisherigen Team.", "Überprüfbare Fähigkeiten machen verschiedene Berufswege vergleichbar."],
-  8: ["Bürgerantrag", "Der Bezirk kann einen gefährlichen Übergang prüfen. Welcher Antrag ist am beschlussfähigsten?", "Wir beantragen eine Verkehrszählung am Übergang vor der Schule zu zwei Stoßzeiten.", "Wir beantragen eine bessere Verkehrspolitik für die ganze Stadt.", "Ort, Maßnahme und Zeitraum ermöglichen eine konkrete Entscheidung."],
-  9: ["Digitalisierung mit Ausweg", "Eine Bibliothek plant digitale Ausweise. Ein Teil der Nutzer besitzt kein Smartphone.", "Wir führen digitale Ausweise ein und behalten auf Wunsch eine gleichwertige Karte.", "Wir geben eine Übergangsfrist und verlangen danach ein Smartphone.", "Eine gleichwertige Option erhält den Zugang auch nach der Einführung."],
-  10: ["Die Mehrwegprobe", "Ein Festival will Abfall senken. Der Caterer bietet leichte Einwegbecher oder ein Pfandsystem mit Spülstation an.", "Wir testen Mehrweg und messen Rückgabequote und Restabfall.", "Wir bestellen leichtere Einwegbecher und zählen nur das Material pro Becher.", "Die Messung sollte das tatsächliche Abfallaufkommen erfassen."],
-  11: ["Das Pausenexperiment", "Ein Team findet Pausen sinnvoll, nimmt sie aber in arbeitsreichen Wochen kaum. Was erprobst du zuerst?", "Wir vereinbaren zwei kurze geschützte Pausen und prüfen, wie oft sie tatsächlich genommen werden.", "Wir verschicken eine Broschüre und messen nur, wie oft sie geöffnet wird.", "Eine Verhaltensmessung zeigt, ob die Maßnahme den Alltag verändert."],
-  12: ["Wer steckt hinter dem Test?", "Ein Influencer bewertet ein Produkt und erhält Provision pro Verkauf. Was sollte ein Beitrag transparent machen?", "Die Provision offenlegen und Bewertungskriterien nachvollziehbar angeben.", "Das Produkt günstiger anbieten, damit die Provision keine Rolle mehr spielt.", "Die Provision schafft ein Interesse, das Leser einordnen können müssen."],
-  13: ["Eine faire Mobilitätsbilanz", "Zug und Flug werden verglichen. Airport-Transfers und Wartezeiten fehlen in einer Tabelle.", "Ich vergleiche die Reisen von Tür zu Tür zu denselben Terminen.", "Ich vergleiche Flugzeit mit der gesamten Zugreise von zu Hause aus.", "Dieselben Grenzen machen den Vergleich belastbarer."],
-  14: ["Ein Hof für alle", "Im Hof wollen Kinder spielen und Nachbarn ihre Ruhe. Welches Pilotprojekt kann beides prüfen?", "Wir vereinbaren Spielzeiten und besprechen nach zwei Wochen die Erfahrungen.", "Wir fragen nur eine Gruppe, ob die bisherige Nutzung gut ist.", "Ein zeitlich begrenzter Versuch liefert Erfahrungen aus beiden Gruppen."],
-  15: ["Kuratiere die Ausstellung", "Zwei Werke zeigen denselben Platz aus unterschiedlichen Zeiten. Wie regst du einen Vergleich an?", "Ich stelle sie nebeneinander und frage, wem der Platz in jeder Darstellung gehört.", "Ich hänge sie in getrennte Räume und zeige nur die Jahreszahlen.", "Eine gemeinsame Frage lenkt den Blick auf den Wandel."],
-  16: ["Was misst die Studie?", "Eine kleine Befragung zeigt, dass Teilnehmende mit Lern-App häufiger üben. Sie haben die App selbst gewählt.", "Die Nutzung steht mit der Übungshäufigkeit in Zusammenhang. Ein Ursache-Wirkungs-Nachweis fehlt.", "Die App erhöht bei allen Menschen die Übungshäufigkeit.", "Die freiwillige Auswahl schränkt Schlussfolgerungen über die Ursache ein."],
-  17: ["Eine Tradition erklären", "Besucher sehen zum ersten Mal eine Zeremonie. Wie beschreibst du ihre Bedeutung vorsichtig?", "Ich erkläre, was die Gastgeber heute damit verbinden, und frage nach anderen Bedeutungen.", "Ich erkläre, dass alle Menschen der Region dieselbe Deutung haben.", "Traditionen können sich verändern und unterschiedlich verstanden werden."],
-  18: ["Das Hobby-Projekt", "Der Verein will neue Mitglieder halten. Wie prüft er, warum Personen nach einem Probetermin nicht zurückkommen?", "Er fragt nach Zeiten, Kosten und Einstiegshürden und testet eine Änderung.", "Er zählt zunächst nur die Klicks auf neue Werbung.", "Die Rückfrage untersucht den Abbruch nach dem ersten Kontakt."],
-  19: ["Der gemeinsame Speiseplan", "Für ein Essen sind Herkunft und Zutaten wichtig. Welche Karte hilft Gästen?", "Wir nennen Zutaten und Herkunft und bieten eine passende Alternative an.", "Wir beschriften die Gerichte nur mit einer Länderflagge.", "Eine Flagge erklärt weder Zutaten noch die konkrete Herkunft."],
-  20: ["Kleidung mit Geschichte", "Ein Label wirbt mit „bewusst“. Was fragst du, bevor du die Aussage weiterempfiehlst?", "Welche Materialien und Produktionsbedingungen sind für genau dieses Kleidungsstück belegt?", "Welche prominente Person trägt das Kleidungsstück?", "Überprüfbare Angaben stützen eine Aussage besser als ein prominenter Name."],
-  21: ["Zwei faire Regeln", "Ein Team verlangt Pünktlichkeit, doch die Busverbindung fällt häufig aus. Welche Regel verbindet Verlässlichkeit und Fairness?", "Wir vereinbaren einen festen Start und eine Meldeoption bei belegbaren Verzögerungen.", "Wir verzichten auf jede Absprache und hoffen, dass alle rechtzeitig kommen.", "Eine Regel kann verlässlich sein und nachvollziehbare Ausnahmen zulassen."],
-  22: ["Der Ton macht die Nachricht", "Du brauchst von einer Behörde eine Rückmeldung. Welche Formulierung ist bestimmt und sachlich?", "Könnten Sie mir bis Freitag mitteilen, ob noch Unterlagen fehlen?", "Sie melden sich ja offensichtlich nie rechtzeitig.", "Die erste Formulierung macht die erwartete Handlung und Frist klar."],
-  23: ["Prototyp vor Versprechen", "Ein neues Leihsystem klingt attraktiv. Niemand weiß, ob die Rückgabe im Alltag funktioniert.", "Wir testen wenige Standorte und messen, wie oft Rückgaben gelingen.", "Wir starten überall und zählen nur die ersten Anmeldungen.", "Ein kleiner Versuch prüft den kritischen Teil des Systems."],
-  24: ["Eine Hürde sichtbar machen", "Eine Beratungsstelle hat steigende Online-Anmeldungen. Ältere Ratsuchende melden sich seltener.", "Wir prüfen, ob die Anmeldung selbst eine Hürde ist, und bieten einen zweiten Zugang an.", "Wir werten steigende Gesamtzahlen als Beleg, dass alle Gruppen besser erreicht werden.", "Gesamtzahlen können ungleiche Entwicklungen verdecken."],
-  25: ["Die Lieferkette", "Ein Betrieb kann Zeit sparen oder bei Lieferproblemen flexibler bleiben. Was prüfst du vor dem Wechsel?", "Ich vergleiche Kosten, Ersatzmöglichkeiten und Risiken bei Lieferausfällen.", "Ich vergleiche ausschließlich die Lieferdauer im besten Fall.", "Eine Lieferkette muss auch bei Störungen funktionieren."],
-  26: ["Die Szene umschreiben", "Eine Figur soll unsicher wirken. Welche Zeile zeigt das, ohne es zu erklären?", "Sie öffnete den Chat, schrieb zwei Wörter und löschte sie wieder.", "Sie war sehr unsicher und zeigte das durch ihre Unsicherheit.", "Eine sichtbare Handlung lässt Leser die Unsicherheit selbst erschließen."],
-  27: ["Der Wiederholungsplan", "Du verstehst Lesetexte gut, verlierst aber bei Beispielen in Hörtexten den Faden. Wie nutzt du zwanzig Minuten?", "Ich höre ein Beispiel zweimal und notiere Hauptgedanke und Signalwörter.", "Ich lese einen weiteren Text, weil Lesen mir am leichtesten fällt.", "Üben lohnt sich dort, wo ein konkretes Muster noch unsicher ist."],
-  28: ["Feedback auf der Bühne", "Ein Vortrag hat gute Beispiele, aber der Schluss bleibt offen. Gib umsetzbares Feedback.", "Das Beispiel trägt die These. Fasse am Ende in einem Satz zusammen, was daraus folgt.", "Der Vortrag war interessant. Mach einfach noch mehr daraus.", "Konkret benanntes Feedback zeigt, was bei der Überarbeitung zu tun ist."],
+  "1": [
+    "Abfalllabor",
+    "Die Kantine möchte Abfall reduzieren.",
+    "Wir messen Restabfall pro Gast und testen eine konkrete Maßnahme.",
+    "Wir zählen nur neue Abfallbehälter.",
+    "Eine vergleichbare Messung erfasst die Wirkung."
+  ],
+  "2": [
+    "Kreislaufwerkstatt",
+    "Gebrauchte Geräte werden angeliefert.",
+    "Reparierbare Geräte werden getrennt und zur Wiederverwendung vorbereitet.",
+    "Alle Geräte werden unabhängig vom Zustand entsorgt.",
+    "Wiederverwendung hält geeignete Produkte länger im Umlauf."
+  ],
+  "3": [
+    "Lebensmittelrettung",
+    "Ein Laden hat regelmäßig überschüssiges Brot.",
+    "Je genauer die Nachfrage erfasst wird, desto besser lässt sich die Bestellung planen.",
+    "Wir bestellen mehr, damit immer Überschüsse entstehen.",
+    "Die Maßnahme setzt bei der Nachfrageplanung an."
+  ],
+  "4": [
+    "Mehrweg-Verhandlung",
+    "Ein Fest plant ein Mehrwegsystem.",
+    "Wir messen Rückgaben und Restabfall pro Gast.",
+    "Wir zählen ausschließlich ausgegebene Becher.",
+    "Die Bilanz berücksichtigt tatsächliche Nutzung."
+  ],
+  "5": [
+    "Mobilitätsrat",
+    "Ein Stadtteil braucht bessere Verbindungen.",
+    "Wir vergleichen Wegezeiten, Zugang und Kosten verschiedener Lösungen.",
+    "Wir vergleichen ausschließlich die Höchstgeschwindigkeit.",
+    "Die Kriterien erfassen Alltagstauglichkeit."
+  ],
+  "6": [
+    "Energieausschuss",
+    "Ein Gemeindezentrum prüft Energiesparmaßnahmen.",
+    "Der Verbrauch sollte bei vergleichbarer Nutzung und Witterung gemessen werden.",
+    "Wir vergleichen beliebige Monate ohne weitere Angaben.",
+    "Die Vergleichsbedingungen sind wichtig."
+  ],
+  "7": [
+    "Grüne Stadtplanung",
+    "Ein Stadtteil braucht Wohnraum und Grünflächen.",
+    "Wir prüfen ein Konzept, bei dem Wohnkosten und Grünflächen gemeinsam berücksichtigt werden.",
+    "Wir bewerten ausschließlich die Zahl neuer Gebäude.",
+    "Mehrere Zielkonflikte werden sichtbar."
+  ],
+  "8": [
+    "Bildungszugang",
+    "Ein Förderangebot erreicht manche Schüler nicht.",
+    "Wir prüfen Zugangshürden, um die Förderung gezielt anzupassen.",
+    "Wir zählen nur bereits angemeldete Schüler.",
+    "Die Prüfung erfasst auch nicht erreichte Gruppen."
+  ],
+  "9": [
+    "Schulrat",
+    "Ein Schüler verpasst wegen Betreuungspflichten Unterricht.",
+    "Die Voraussetzungen sollten geklärt und passende Unterstützung geprüft werden.",
+    "Die Gründe müssen bei jeder Entscheidung ignoriert werden.",
+    "Pflichten und Unterstützung werden zusammen betrachtet."
+  ],
+  "10": [
+    "Betreuungsplan",
+    "Eine Kommune möchte Kinderbetreuung ausbauen.",
+    "Wir prüfen Personal und Öffnungszeiten, damit die Plätze tatsächlich nutzbar sind.",
+    "Wir zählen nur angekündigte Plätze.",
+    "Nutzbare Kapazität hängt von mehreren Faktoren ab."
+  ],
+  "11": [
+    "Digitales Klassenzimmer",
+    "Ein Kurs möchte digitale und traditionelle Lernformen verbinden.",
+    "Wir vergleichen die Anwendung des Wissens in beiden Formaten.",
+    "Wir messen nur die Anzahl der Bildschirmstunden.",
+    "Die Messung bezieht sich auf das Lernziel."
+  ],
+  "12": [
+    "Studienfinanzierung",
+    "Ein Kursangebot ist teuer, bietet aber flexible Teilnahme.",
+    "Zwar erleichtert das Format die Teilnahme, jedoch müssen die Kosten berücksichtigt werden.",
+    "Hohe Kosten beweisen, dass das Angebot für alle geeignet ist.",
+    "Die Abwägung benennt Vorteil und Einschränkung."
+  ],
+  "13": [
+    "Forschung im Alltag",
+    "Eine Studie berichtet über eine Beobachtung ohne Kontrollgruppe.",
+    "Laut der Studie wurde ein Zusammenhang beobachtet; die Ursache bleibt offen.",
+    "Die Beobachtung beweist eine Ursache.",
+    "Quellenbezug und Evidenz werden getrennt."
+  ],
+  "14": [
+    "Quellenprüfung",
+    "Zwei Beiträge geben widersprüchliche Studienergebnisse wieder.",
+    "Wir prüfen die Originalquellen und kennzeichnen unbestätigte Behauptungen.",
+    "Wir übernehmen den Beitrag mit mehr Klicks.",
+    "Reichweite ist kein Beleg für Verlässlichkeit."
+  ],
+  "15": [
+    "Wohnraumrat",
+    "Eine Stadt plant mehr Wohnungen.",
+    "Wir vergleichen Angebote anhand von Wohnkosten, Zugang und möglichen Verdrängungseffekten.",
+    "Wir messen nur die Höhe neuer Gebäude.",
+    "Die Kriterien berücksichtigen soziale Folgen."
+  ],
+  "16": [
+    "Stadt oder Land",
+    "Zwei Wohnorte unterscheiden sich in Kosten und Infrastruktur.",
+    "Während das Dorf günstiger ist, bietet die Stadt häufigere Verbindungen.",
+    "Ein günstiger Wohnort hat automatisch die beste Infrastruktur.",
+    "Der Vergleich verwendet unterschiedliche Kriterien."
+  ],
+  "17": [
+    "Familie und Beruf",
+    "Eine Familie sucht passende Betreuungszeiten.",
+    "Wir vergleichen Öffnungszeiten und Arbeitszeiten, damit die Betreuung nutzbar ist.",
+    "Wir wählen allein nach der Farbe des Gebäudes.",
+    "Die Entscheidung berücksichtigt zeitliche Bedürfnisse."
+  ],
+  "18": [
+    "Karriere-Verhandlung",
+    "Ein Betrieb bietet Weiterbildung oder höheres Einkommen.",
+    "Wir prüfen Entwicklungsmöglichkeiten und vereinbaren überprüfbare Ziele.",
+    "Wir vergleichen ausschließlich die Monatsgehälter.",
+    "Die Bewertung bezieht langfristige Entwicklung ein."
+  ],
+  "19": [
+    "Homeoffice-Regeln",
+    "Ein Team arbeitet flexibel, bekommt aber spät Nachrichten.",
+    "Wir vereinbaren klare Erreichbarkeitszeiten, um Erholung zu ermöglichen.",
+    "Wir verlangen jederzeit sofortige Antworten.",
+    "Eine Regel kann Flexibilität und Grenzen verbinden."
+  ],
+  "20": [
+    "Öffentliches Profil",
+    "Ein Verein veröffentlicht Informationen über Mitarbeitende.",
+    "Wir nutzen freigegebene dienstliche Angaben statt privater Kontaktdaten.",
+    "Wir veröffentlichen alle verfügbaren Privatdaten.",
+    "Erreichbarkeit erfordert keine unnötige Offenlegung."
+  ],
+  "21": [
+    "KI im Unterricht",
+    "Eine Schule testet KI-gestützte Lernhilfe.",
+    "Die Ergebnisse sollten überprüft werden, sofern sie in Lernaufgaben verwendet werden.",
+    "Jede KI-Antwort gilt ohne Prüfung als korrekt.",
+    "Die Bedingung benennt notwendige Kontrolle."
+  ],
+  "22": [
+    "Automatisierung",
+    "Ein Betrieb automatisiert einen Teil seiner Abläufe.",
+    "Betroffene Beschäftigte sollten bei der Umstellung unterstützt und weitergebildet werden.",
+    "Alle Beschäftigten werden unabhängig von ihren Aufgaben ersetzt.",
+    "Die Lösung berücksichtigt die Übergangsphase."
+  ],
+  "23": [
+    "Datenschutz und Werbung",
+    "Eine Plattform personalisiert Werbung.",
+    "Wir prüfen, welche Daten verwendet werden und wie die Nutzung nachvollziehbar gemacht wird.",
+    "Personalisierung setzt automatisch unbegrenzte Datennutzung voraus.",
+    "Die Analyse unterscheidet Funktion und Datenumfang."
+  ],
+  "24": [
+    "Digitale Gesundheit",
+    "Eine fiktive Praxis erprobt digitale Beratung.",
+    "Wir prüfen Verständlichkeit, Datenschutz und geeignete Alternativen.",
+    "Alle Gespräche werden unabhängig vom Anliegen digital geführt.",
+    "Die Maßnahme berücksichtigt unterschiedliche Bedürfnisse."
+  ],
+  "25": [
+    "Tourismusrat",
+    "Ein Ort möchte Tourismus und Lebensqualität verbinden.",
+    "Wir messen Belastungen und Besucherströme, um Maßnahmen anzupassen.",
+    "Wir bewerten Erfolg ausschließlich anhand der Besucherzahl.",
+    "Die Bilanz erfasst auch lokale Folgen."
+  ],
+  "26": [
+    "Integration und Sprache",
+    "Ein Sprachkurs erreicht Personen mit Betreuungspflichten selten.",
+    "Wir prüfen flexible Zeiten und konkrete Zugangshürden.",
+    "Wir wiederholen ausschließlich den bisherigen Abendtermin.",
+    "Die Maßnahme setzt an einer beobachteten Hürde an."
+  ],
+  "27": [
+    "Faire Auswahl",
+    "Ein Team möchte unterschiedliche Berufswege berücksichtigen.",
+    "Wir trennen notwendige Fähigkeiten von bloßen Wünschen und nutzen vergleichbare Kriterien.",
+    "Wir verlangen grundsätzlich denselben Lebenslauf.",
+    "Nachvollziehbare Kriterien ermöglichen fairere Vergleiche."
+  ],
+  "28": [
+    "Argumentationswerkstatt",
+    "Eine Maßnahme verspricht Nutzen, verursacht aber Kosten.",
+    "Wir wägen Nutzen, Kosten und Bedingungen ab und benennen einen überprüfbaren Vorschlag.",
+    "Wir behaupten, jede Maßnahme sei automatisch erfolgreich.",
+    "Eine differenzierte Position verbindet Begründung und Einschränkung."
+  ]
 };
 
 export const C1_SCENARIOS = {
