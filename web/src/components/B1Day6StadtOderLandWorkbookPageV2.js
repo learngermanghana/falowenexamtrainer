@@ -43,16 +43,8 @@ const TopicCard = ({ title: heading, advantages, disadvantages }) => (
   </article>
 );
 
-const Prepared = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} /> I prepared this part.
-  </label>
-);
-
 export default function B1Day6StadtOderLandWorkbookPageV2() {
   const [activeTab, setActiveTab] = useState("overview");
-  const [prepared, setPrepared] = useState({ sprechen: false, schreiben: false, lesen: false, hoeren: false });
-  const mark = (key) => (event) => setPrepared((old) => ({ ...old, [key]: event.target.checked }));
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
@@ -82,7 +74,6 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
             <ol style={list}><li>Einleitung</li><li>Vorteile und Nachteile der Stadt</li><li>Vorteile und Nachteile des Landes</li><li>Eigene Meinung mit Begründung</li><li>Schluss</li></ol>
           </div>
           <CourseInlinePracticePanel type="speaking" />
-          <Prepared checked={prepared.sprechen} onChange={mark("sprechen")} />
         </section>
       )}
 
@@ -99,7 +90,6 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
           <div style={box}><strong>Empfohlene Struktur</strong><ol style={list}><li>Einleitung zum Thema</li><li>Vorteil oder Nachteil der Stadt</li><li>Vorteil oder Nachteil des Landes</li><li>Eigene Meinung mit Begründung</li><li>Kurzer Schluss</li></ol></div>
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.schreiben} onChange={mark("schreiben")} />
         </section>
       )}
 
@@ -113,7 +103,6 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
           {B1_DAY6_READING_PARAGRAPHS.map((paragraph) => <p key={paragraph} style={{ margin: 0, lineHeight: 1.75 }}>{paragraph}</p>)}
           <QuestionList items={B1_DAY6_READING_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.lesen} onChange={mark("lesen")} />
         </section>
       )}
 
@@ -126,7 +115,6 @@ export default function B1Day6StadtOderLandWorkbookPageV2() {
           <B1ProtectedAudioPlayer day={6} audioKey="b1/day-06/day-06.mp3" title="B1 · Stadt oder Land? · Gespräch" />
           <QuestionList items={B1_DAY6_LISTENING_QUESTIONS} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.hoeren} onChange={mark("hoeren")} />
         </section>
       )}
 

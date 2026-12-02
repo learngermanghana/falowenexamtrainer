@@ -72,13 +72,6 @@ const bewerbungQuestions = [
   { stem: "Was passiert, wenn man eine Absage bekommt?", options: ["A) Man muss eine Stellenanzeige schreiben.", "B) Man muss eine neue Ausbildung machen.", "C) Man kann sich bei der nächsten offenen Stelle bewerben.", "D) Man bekommt ein Zeugnis."] },
 ];
 
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
-
 const QuestionList = ({ questions }) => (
   <div style={{ display: "grid", gap: 10 }}>
     {questions.map((question, index) => (
@@ -92,8 +85,6 @@ const QuestionList = ({ questions }) => (
 
 export default function B1Day22BeziehungWichtigWorkbookPageV2() {
   const [activeTab, setActiveTab] = useState("overview");
-  const [prepared, setPrepared] = useState({ sprechen: false, schreiben: false, lesen: false, hoeren: false });
-  const setPreparedFor = (key) => (event) => setPrepared((value) => ({ ...value, [key]: event.target.checked }));
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
@@ -158,7 +149,6 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
           </ol>
 
           <CourseInlinePracticePanel type="speaking" />
-          <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
         </section>
       )}
 
@@ -195,7 +185,6 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
 
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
         </section>
       )}
 
@@ -213,7 +202,6 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
           </article>
           <QuestionList questions={[{"stem":"Wie lernen sich viele junge Erwachsene heute kennen?","options":["a) Sie suchen meistens über klassische Anzeigen in Zeitungen.","b) Sie nutzen dafür häufig Apps auf dem Smartphone.","c) Sie treffen sich hauptsächlich auf Partys im echten Leben."]},{"stem":"Warum ist Online-Dating für schüchterne Menschen hilfreich?","options":["a) Sie müssen vor dem ersten Treffen keine Nachrichten schreiben.","b) Sie können schnell feststellen, ob sie dieselben Interessen haben.","c) Sie müssen sich nie persönlich im echten Leben treffen."]},{"stem":"Welches Problem sehen Psychologen beim Online-Dating?","options":["a) Die Auswahl an möglichen Partnern ist viel zu klein.","b) Erste persönliche Treffen verlaufen immer enttäuschend.","c) Das große Angebot kann dazu führen, dass Beziehungen schneller beendet werden."]}]} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
         </section>
       )}
 
@@ -234,7 +222,6 @@ export default function B1Day22BeziehungWichtigWorkbookPageV2() {
             <article style={contentCard}><strong>Anzeige D: Tanzschule „Rhythmus“:</strong><p style={{ margin: 0 }}>Neue Tanzkurse für Paare jeden Sonntagabend. Lernen Sie Salsa, Walzer und Discofox in gemütlicher Atmosphäre. Jetzt Probestunde buchen!</p></article>
           </div>
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
         </section>
       )}
 

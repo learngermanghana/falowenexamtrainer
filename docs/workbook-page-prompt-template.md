@@ -35,7 +35,6 @@ Create a new in-app workbook page for `[LEVEL]` Day `[N]` `“[TOPIC]”` with t
   - Question stem + A/B/C/D options on separate lines
 
 - Include teacher mode checkbox with optional transcript reveal in Teil 4.
-- Include `I prepared this part.` checkbox in each tab.
 - Include one Unsplash image at top of each tab.
 - Include a speaking self-practice confidence block in Teil 1 with this link:
   - `https://script.google.com/macros/s/AKfycbzMIhHuWKqM2ODaOCgtS7uZCikiZJRBhpqv2p6OyBmK1yAVba8HlmVC1zgTcGWSTfrsHA/exec`

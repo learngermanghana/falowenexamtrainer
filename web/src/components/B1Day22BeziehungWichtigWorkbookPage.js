@@ -1,5 +1,5 @@
 import InlineReadingTranslations from "./InlineReadingTranslations";
-import React, { useState } from "react";
+import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
@@ -78,13 +78,6 @@ const bewerbungQuestions = [
   { stem: "Was passiert, wenn man eine Absage bekommt?", options: ["A) Man muss eine Stellenanzeige schreiben.", "B) Man muss eine neue Ausbildung machen.", "C) Man kann sich bei der nächsten offenen Stelle bewerben.", "D) Man bekommt ein Zeugnis."] },
 ];
 
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
-
 const QuestionList = ({ questions }) => (
   <div style={{ display: "grid", gap: 10 }}>
     {questions.map((question, index) => (
@@ -96,10 +89,9 @@ const QuestionList = ({ questions }) => (
   </div>
 );
 
-const B1Day22PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day22PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(22);
   const writing = getB1WritingTask(22);
-  const mark = setPreparedFor;
   return (
     <>
 {activeTab === "sprechen" && (
@@ -140,7 +132,6 @@ const B1Day22PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </ol>
 
           <CourseInlinePracticePanel type="speaking" />
-          <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
         </section>
       )}
 
@@ -175,7 +166,6 @@ const B1Day22PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
 
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
         </section>
       )}
 
@@ -193,7 +183,6 @@ const B1Day22PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </article>
           <QuestionList questions={[{"stem":"Wie lernen sich viele junge Erwachsene heute kennen?","options":["a) Sie suchen meistens über klassische Anzeigen in Zeitungen.","b) Sie nutzen dafür häufig Apps auf dem Smartphone.","c) Sie treffen sich hauptsächlich auf Partys im echten Leben."]},{"stem":"Warum ist Online-Dating für schüchterne Menschen hilfreich?","options":["a) Sie müssen vor dem ersten Treffen keine Nachrichten schreiben.","b) Sie können schnell feststellen, ob sie dieselben Interessen haben.","c) Sie müssen sich nie persönlich im echten Leben treffen."]},{"stem":"Welches Problem sehen Psychologen beim Online-Dating?","options":["a) Die Auswahl an möglichen Partnern ist viel zu klein.","b) Erste persönliche Treffen verlaufen immer enttäuschend.","c) Das große Angebot kann dazu führen, dass Beziehungen schneller beendet werden."]}]} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
         </section>
       )}
 
@@ -231,7 +220,6 @@ const B1Day22PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
             </ol>
           </div>
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
         </section>
       )}
 

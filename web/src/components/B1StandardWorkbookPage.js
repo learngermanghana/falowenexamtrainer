@@ -96,13 +96,6 @@ const isRemovedB1TeacherVideo = (listening = {}) => {
   return ids.some((id) => REMOVED_B1_TEACHER_VIDEO_IDS.has(id));
 };
 
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
-
 const WritingVideoCard = ({ resource }) => {
   if (!resource) return null;
   return (
@@ -278,15 +271,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
       { replace: true, state: location.state },
     );
   }, [location, navigate]);
-  const [prepared, setPrepared] = useState({
-    sprechen: false,
-    schreiben: false,
-    lesen: false,
-    hoeren: false,
-  });
 
-  const setPreparedFor = (tabKey) => (event) =>
-    setPrepared((previous) => ({ ...previous, [tabKey]: event.target.checked }));
 
   const speaking = config.speaking || {};
   const { writing, reading } = resolveB1CanonicalAssignmentSections(config);
@@ -357,7 +342,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                 )}
           
                 {renderSections && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
-                  React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, prepared, setPreparedFor, listening, lessonProfile })
+                  React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, listening, lessonProfile })
                 ) : (
                   <>
                 {resolvedActiveTab === "sprechen" && (
@@ -423,7 +408,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                     )}
           
                     <CourseInlinePracticePanel type="speaking" />
-                    <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
                   </section>
                 )}
           
@@ -479,7 +463,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                       }}
                     />
                     <WorkbookSubmissionReminder />
-                    <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
                   </section>
                 )}
           
@@ -533,7 +516,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
           
                     <A2B1ReadingQualityChallenge level="B1" day={config.day} />
                     <WorkbookSubmissionReminder />
-                    <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
                   </section>
                 )}
           
@@ -606,7 +588,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                     )}
           
                     <WorkbookSubmissionReminder />
-                    <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
                   </section>
                 )}
           

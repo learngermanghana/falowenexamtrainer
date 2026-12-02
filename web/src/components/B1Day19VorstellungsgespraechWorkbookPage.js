@@ -1,5 +1,5 @@
 import InlineReadingTranslations from "./InlineReadingTranslations";
-import React, { useState } from "react";
+import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
@@ -16,12 +16,6 @@ const title = { margin: 0, fontSize: "1.15rem" };
 const list = { margin: 0, paddingLeft: 22, lineHeight: 1.75 };
 const box = { border: "1px solid #e5e7eb", borderRadius: 12, padding: 13, background: "#fff", display: "grid", gap: 7 };
 const highlight = { ...box, background: "#eff6ff", borderColor: "#bfdbfe" };
-
-const Prepared = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} /> I prepared this part.
-  </label>
-);
 
 const QuestionList = ({ items }) => (
   <div style={{ display: "grid", gap: 10 }}>
@@ -86,10 +80,9 @@ const interviewReadingQuestions = [
 
 
 
-const B1Day19PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
+const B1Day19PreservedSections = ({ activeTab }) => {
   const reading = getB1ReadingTask(19);
   const writing = getB1WritingTask(19);
-  const mark = setPreparedFor;
   return (
     <>
 {activeTab === "sprechen" && (
@@ -109,7 +102,6 @@ const B1Day19PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <div style={box}><strong>Useful phrases</strong><ul style={list}><li>Ich würde mich zuerst über die Firma informieren.</li><li>Meine größte Stärke ist ..., weil ...</li><li>In meinem Heimatland ist es üblich, dass ...</li><li>Ein Vorteil ist ..., ein Nachteil ist jedoch ...</li></ul></div>
           <div style={highlight}><strong>Beispielantwort</strong><p style={{ margin: 0 }}>„Ich heiße Anna Müller, bin 25 Jahre alt und wohne in Berlin. Ich habe eine Ausbildung als Bürokauffrau gemacht und arbeite seit zwei Jahren in einem großen Unternehmen. Meine Stärken sind Organisation und Kommunikation. Ich möchte in Ihrem Unternehmen arbeiten, weil ich gerne mit Menschen zusammenarbeite und neue Herausforderungen suche.“</p></div>
           <CourseInlinePracticePanel type="speaking" />
-          <Prepared checked={prepared.sprechen} onChange={mark("sprechen")} />
         </section>
       )}
 
@@ -125,7 +117,6 @@ const B1Day19PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           <div style={box}><strong>Redemittel</strong><ul style={list}><li>Ich stimme Emma zu, denn ...</li><li>Meiner Meinung nach sind Vorstellungsgespräche schwierig, weil ...</li><li>Man sollte sich gut vorbereiten, indem man ...</li><li>Außerdem würde ich ...</li></ul></div>
           <CourseInlinePracticePanel type="writing" />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.schreiben} onChange={mark("schreiben")} />
         </section>
       )}
 
@@ -147,7 +138,6 @@ const B1Day19PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </article>
           <QuestionList items={interviewReadingQuestions} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.lesen} onChange={mark("lesen")} />
         </section>
       )}
 
@@ -168,7 +158,6 @@ const B1Day19PreservedSections = ({ activeTab, prepared, setPreparedFor }) => {
           </article>
           <QuestionList items={murtenQuestions} />
           <WorkbookSubmissionReminder />
-          <Prepared checked={prepared.hoeren} onChange={mark("hoeren")} />
         </section>
       )}
     </>

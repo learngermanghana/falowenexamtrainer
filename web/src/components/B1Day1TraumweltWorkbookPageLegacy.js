@@ -174,13 +174,6 @@ const hoerenQuestions = [
   },
 ];
 
-const PreparedCheckbox = ({ checked, onChange }) => (
-  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
-    I prepared this part.
-  </label>
-);
-
 const QuestionList = ({ questions }) => (
   <div style={{ display: "grid", gap: 10 }}>
     {questions.map((question, index) => (
@@ -197,15 +190,7 @@ const QuestionList = ({ questions }) => (
 const B1Day1TraumweltWorkbookPage = () => {
   const [activeTab, setActiveTab] = useState("overview");
   const [writingView, setWritingView] = useState("schreiben");
-  const [prepared, setPrepared] = useState({
-    sprechen: false,
-    schreiben: false,
-    lesen: false,
-    hoeren: false,
-  });
 
-  const setPreparedFor = (tabKey) => (event) =>
-    setPrepared((previous) => ({ ...previous, [tabKey]: event.target.checked }));
 
   return (
     <div style={{ ...styles.container, display: "grid", gap: 16 }}>
@@ -288,7 +273,6 @@ const B1Day1TraumweltWorkbookPage = () => {
           </ol>
 
           <CourseInlinePracticePanel type="speaking" />
-          <PreparedCheckbox checked={prepared.sprechen} onChange={setPreparedFor("sprechen")} />
         </section>
       )}
 
@@ -369,7 +353,6 @@ Mit freundlichen Grüßen
           )}
 
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.schreiben} onChange={setPreparedFor("schreiben")} />
         </section>
       )}
 
@@ -413,7 +396,6 @@ Mit freundlichen Grüßen
           <h3 style={sectionTitle}>Questions</h3>
           <QuestionList questions={lesenQuestions} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.lesen} onChange={setPreparedFor("lesen")} />
         </section>
       )}
 
@@ -453,7 +435,6 @@ Mit freundlichen Grüßen
           <h3 style={sectionTitle}>Questions</h3>
           <QuestionList questions={hoerenQuestions} />
           <WorkbookSubmissionReminder />
-          <PreparedCheckbox checked={prepared.hoeren} onChange={setPreparedFor("hoeren")} />
         </section>
       )}
 
