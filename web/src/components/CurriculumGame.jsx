@@ -2,7 +2,7 @@ import React from "react";
 import A1ChapterGames from "./A1ChapterGames";
 import ChapterAdventure,{CHAPTER_ADVENTURES} from "./ChapterAdventure";
 import TopicGame from "./TopicGame";
-import PilotMission from "./PilotMission";
+import DecisionWorld,{getDecisionWorld} from "./DecisionWorld";
 import RestaurantServiceGame from "./RestaurantServiceGame";
 import RailwayJourney from "./RailwayJourney";
 import JobInterviewGame from "./JobInterviewGame";
@@ -26,7 +26,7 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  else if(WORLDS[identity])game=<WorldMission key={storageKey+":"+identity} id={identity} storageKey={storageKey}/>;
  else if(identity==="A2:13")game=<JobInterviewGame storageKey={storageKey}/>;
  else if(identity==="A2:8")game=<RestaurantServiceGame storageKey={storageKey}/>;
- else if(identity==="B1:4")game=<PilotMission id="B1-2.4"/>;
+ else if(getDecisionWorld(identity))game=<DecisionWorld id={identity} storageKey={storageKey}/>;
  else if(chapter&&storageKey)game=<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} initialChapter={chapter.id} initialVisual={Boolean(VISUAL_GAMES[chapter.id]&&["A1-2.3","A1-12.1"].includes(chapter.id))} embedded/>;
  else if(topic)game=<TopicGame game={topic}/>;
  else return null;
