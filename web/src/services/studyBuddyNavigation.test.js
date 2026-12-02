@@ -73,7 +73,7 @@ describe("Study Buddy authoritative navigation routing", () => {
   test("mobile Vocab guidance stays under More and Exam File stays in Exams Room", () => {
     const vocab = resolveStudyBuddyNavigationReply("Where do I open vocabulary practice?");
     const examFile = resolveStudyBuddyNavigationReply("How do I access my exam file?");
-    expect(vocab.reply).toContain("More → Vocab");
+    expect(vocab.reply).toContain("Other → Vocab");
     expect(examFile.reply).toContain("Exams Room");
   });
 

@@ -1,3 +1,4 @@
+import CampusNavigation from "./components/CampusNavigation";
 import { C1StudyMaterialLayout } from "./components/C1StudyPartner";
 import { normalizeCourseLevel } from "./utils/levelAccess";
 import SwahiliB2PilotWorkbook from "./components/SwahiliB2PilotWorkbook";
@@ -271,21 +272,12 @@ const getTabStructure = (t) => {
     { key: "attendance", label: t("appNav.sections.attendance"), section: "attendance" },
     { key: "results", label: t("appNav.tabs.results"), section: "results" },
     { key: "vocab", label: t("appNav.sections.vocab"), section: "vocab" },
-    { key: "classMembers", label: t("appNav.sections.classMembers"), section: "classMembers" },
     { key: "account", label: t("appNav.tabs.account"), section: "account" },
   ];
 };
 
 const getMainTabForSection = (section, tabStructure) =>
   tabStructure.find((tab) => tab.section === section || tab.sections?.some((entry) => entry.key === section));
-
-const isTabAvailable = (tab, allowedSections) => {
-  if (tab.section) {
-    return Boolean(allowedSections[tab.section]);
-  }
-
-  return tab.sections.some((entry) => allowedSections[entry.key]);
-};
 
 const findFirstAllowedSection = (allowedSections, tabStructure) => {
   for (const tab of tabStructure) {
@@ -410,11 +402,6 @@ function App() {
       window.setTimeout(() => document.getElementById("upcoming-classes")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
     }
   }, [location.pathname, location.search]);
-
-  const availableTabs = useMemo(
-    () => tabStructure.filter((tab) => isTabAvailable(tab, allowedSections)),
-    [allowedSections, tabStructure]
-  );
 
   const defaultCampusSection = useMemo(
     () => studentProfile?.program === "swahili" ? "course" : getPreferredSection(allowedSections, savedSection, tabStructure),
@@ -681,7 +668,7 @@ function App() {
     return <MockExamOnlyGate>{(entitledLevels) => <ExamProvider entitledLevels={entitledLevels}><AppShell
       isStaff={isStaff}
       allowedSections={{ course: true, account: true, attendance: false, discussion: false, classMembers: false, submit: false }}
-      availableTabs={tabStructure.filter(tab => isTabAvailable(tab, { course: true, account: true }))} defaultCampusSection="course" enableNotifications={enableNotifications}
+      defaultCampusSection="course" enableNotifications={enableNotifications}
       saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
       studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey} user={user}
     /></ExamProvider>}</MockExamOnlyGate>;
@@ -693,7 +680,7 @@ function App() {
     const examPath = /^\/exams(?:\/|$)/.test(path) || Object.values(MOCK_EXAM_CATALOG).some(mock => mock.route === path);
     if (!examPath && !["/", "/campus", "/campus/course", "/campus/account", "/campus/results"].includes(path)) return <Navigate to="/campus/course" replace />;
     return <ExamProvider><AppShell browseOnly isStaff={false} allowedSections={browseSections}
-      availableTabs={tabStructure.filter(tab => isTabAvailable(tab, browseSections))} defaultCampusSection="course"
+      defaultCampusSection="course"
       enableNotifications={enableNotifications} saveStudentProfile={saveStudentProfile} logout={logout}
       notificationStatus={notificationStatus} studentProfile={studentProfile} tabStructure={tabStructure}
       tabStorageKey={tabStorageKey} user={user} /></ExamProvider>;
@@ -736,7 +723,7 @@ function App() {
       <AppShell
         isStaff={isStaff}
         allowedSections={allowedSections}
-        availableTabs={availableTabs}
+
         defaultCampusSection={defaultCampusSection}
         hasActiveTrial={hasActiveTrial}
         enableNotifications={enableNotifications}
@@ -757,7 +744,7 @@ export default function AccountProtectedApp() { return <AccountDeletionBoundary>
 const AppShell = ({
   isStaff,
   allowedSections,
-  availableTabs,
+
   defaultCampusSection,
   hasActiveTrial = false,
   browseOnly = false,
@@ -942,12 +929,9 @@ const AppShell = ({
         {testingLevel?<p role="status" style={{margin:0}}>Testing {testingLevel}. No enrollment or billing changes. This is live content, not a submission sandbox; avoid submitting test work. <button type="button" onClick={()=>changeTestingLevel("")}>Exit testing</button></p>:<small>Choose a level to inspect its Course Book. Switch language using the existing course menu. Resets when you reload or change language.</small>}
       </section>}
 
-      {location.pathname.startsWith("/campus/course/") ? (
-        <CampusQuickNavigation
-          allowedSections={allowedSections}
-          availableTabs={availableTabs}
-          tabStructure={tabStructure}
-        />
+      {location.pathname.startsWith("/campus/course/") &&
+      location.pathname !== "/campus/course/a1-day-5-introducing-yourself-and-articles-workbook" ? (
+        <CampusNavigation allowedSections={allowedSections} />
       ) : null}
 
       <main className="layout-main" style={{ minWidth: 0 }}>
@@ -970,6 +954,7 @@ const AppShell = ({
             element={
               <GeneralHome
                 browseOnly={browseOnly}
+                canOpenClassMembers={allowedSections.classMembers}
                 onSelectArea={handleAreaSelect}
                 studentProfile={studentProfile}
                 notificationStatus={notificationStatus}
@@ -987,9 +972,8 @@ const AppShell = ({
             element={
               <CampusArea
                 allowedSections={allowedSections}
-                availableTabs={availableTabs}
+
                 defaultSection={defaultCampusSection}
-                onBack={goHome}
                 studentProfile={studentProfile}
                 tabStructure={tabStructure}
                 tabStorageKey={tabStorageKey}
@@ -1004,9 +988,8 @@ const AppShell = ({
             element={
               <CampusArea
                 allowedSections={allowedSections}
-                availableTabs={availableTabs}
+
                 defaultSection={defaultCampusSection}
-                onBack={goHome}
                 studentProfile={studentProfile}
                 tabStructure={tabStructure}
                 tabStorageKey={tabStorageKey}
@@ -1506,6 +1489,9 @@ const AppShell = ({
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>}
       </main>
+      {!isOnboarding && location.pathname.startsWith("/campus") && (
+        <CampusNavigation allowedSections={allowedSections} mobile />
+      )}
       {!isOnboarding ? <AssessmentStudySupport restricted={mockAssessment}><StudyBuddyBar studentProfile={studentProfile} /></AssessmentStudySupport> : null}
     </div>
   );
@@ -1517,81 +1503,10 @@ const LegacyAttendanceRedirect = () => {
 };
 
 
-const CampusQuickNavigation = ({ allowedSections, availableTabs, tabStructure }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const activeMainTabConfig = useMemo(
-    () => getMainTabForSection("course", tabStructure),
-    [tabStructure]
-  );
-
-  const handleMainTabClick = (tab) => {
-    if (tab.route) {
-      navigate(tab.route);
-      return;
-    }
-    if (tab.section) {
-      navigate(`/campus/${tab.section}`);
-      return;
-    }
-
-    const firstAllowed = tab.sections.find((entry) => allowedSections[entry.key]);
-    if (firstAllowed) {
-      navigate(`/campus/${firstAllowed.key}`);
-    }
-  };
-
-  return (
-    <>
-      <div className="nav-row" style={{ ...styles.nav, justifyContent: "flex-start", marginBottom: 8 }}>
-        {availableTabs.map((tab) => {
-          const activeMainTab = activeMainTabConfig?.key;
-          return (
-            <button
-              key={tab.key}
-              style={activeMainTab === tab.key ? styles.navButtonActive : styles.navButton}
-              onClick={() => handleMainTabClick(tab)}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-        <button type="button" style={styles.navButton} onClick={() => navigate("/")}>Falowen Home</button>
-      </div>
-
-      {activeMainTabConfig?.sections ? (
-        <div
-          className="nav-row"
-          style={{ ...styles.nav, justifyContent: "flex-start", marginBottom: 12, marginTop: -4 }}
-        >
-          {activeMainTabConfig.sections
-            .filter((subTab) => allowedSections[subTab.key])
-            .map((subTab) => {
-              const searchParams = new URLSearchParams(location.search || "");
-              const isClassMembersActive = searchParams.get("classMembers") === "1";
-              const isActive = subTab.key === "classMembers" ? isClassMembersActive : subTab.key === "course" && !isClassMembersActive;
-              return (
-                <button
-                  key={subTab.key}
-                  style={isActive ? styles.navButtonActive : styles.navButton}
-                  onClick={() => navigate(subTab.key === "submit" ? "/campus/course?submitWork=1" : subTab.key === "classMembers" ? "/campus/course?classMembers=1" : `/campus/${subTab.key}`)}
-                >
-                  {subTab.label}
-                </button>
-              );
-            })}
-        </div>
-      ) : null}
-    </>
-  );
-};
-
 const CampusArea = ({
   allowedSections,
-  availableTabs,
+
   defaultSection,
-  onBack,
   studentProfile,
   tabStructure,
   tabStorageKey,
@@ -1611,11 +1526,6 @@ const CampusArea = ({
     [allowedSections, defaultSection, section, tabStructure]
   );
 
-  const activeMainTabConfig = useMemo(
-    () => getMainTabForSection(resolvedSection, tabStructure),
-    [resolvedSection, tabStructure]
-  );
-
   useEffect(() => {
     if (section === "submit" && !allowedSections.submit) {
       navigate(`/campus/course?submitWork=1&legacySubmitRedirect=1${location.search ? `&${location.search.slice(1)}` : ""}`, { replace: true });
@@ -1631,34 +1541,6 @@ const CampusArea = ({
     localStorage.setItem(tabStorageKey, resolvedSection);
   }, [resolvedSection, tabStorageKey, tabStructure]);
 
-  const handleMainTabClick = (tab) => {
-    if (tab.route) {
-      navigate(tab.route);
-      return;
-    }
-    if (tab.section) {
-      navigate(`/campus/${tab.section}`);
-      return;
-    }
-
-    const firstAllowed = tab.sections.find((entry) => allowedSections[entry.key]);
-    if (firstAllowed) {
-      navigate(`/campus/${firstAllowed.key}`);
-    }
-  };
-
-  const handleSubTabClick = (sectionKey) => {
-    if (sectionKey === "submit") {
-      navigate("/campus/course?submitWork=1");
-      return;
-    }
-    if (sectionKey === "classMembers") {
-      navigate("/campus/course?classMembers=1");
-      return;
-    }
-    navigate(`/campus/${sectionKey}`);
-  };
-
   const campusHeroSections = new Set(["speech", "account"]);
   const showCampusHero = campusHeroSections.has(resolvedSection);
   const campusHeroTitle =
@@ -1666,50 +1548,7 @@ const CampusArea = ({
 
   return (
     <>
-      <div style={{ marginBottom: 10 }}>
-        <button type="button" style={styles.backTextLink} onClick={onBack}>
-          <span aria-hidden="true">←</span> {t("appNav.backHome")}
-        </button>
-      </div>
-      <div className="nav-row" style={{ ...styles.nav, justifyContent: "flex-start", marginBottom: 8 }}>
-        {availableTabs.map((tab) => {
-          const activeMainTab = activeMainTabConfig?.key;
-          return (
-            <button
-              key={tab.key}
-              style={activeMainTab === tab.key ? styles.navButtonActive : styles.navButton}
-              onClick={() => handleMainTabClick(tab)}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-        <button type="button" style={styles.navButton} onClick={() => navigate("/")}>Falowen Home</button>
-      </div>
-
-      {activeMainTabConfig?.sections ? (
-        <div
-          className="nav-row"
-          style={{ ...styles.nav, justifyContent: "flex-start", marginBottom: 12, marginTop: -4 }}
-        >
-          {activeMainTabConfig.sections
-            .filter((subTab) => allowedSections[subTab.key])
-            .map((subTab) => {
-              const searchParams = new URLSearchParams(location.search || "");
-              const isClassMembersActive = resolvedSection === "course" && searchParams.get("classMembers") === "1";
-              const isActive = subTab.key === "classMembers" ? isClassMembersActive : resolvedSection === subTab.key && !isClassMembersActive;
-              return (
-                <button
-                  key={subTab.key}
-                  style={isActive ? styles.navButtonActive : styles.navButton}
-                  onClick={() => handleSubTabClick(subTab.key)}
-                >
-                  {subTab.label}
-                </button>
-              );
-            })}
-        </div>
-      ) : null}
+      <CampusNavigation allowedSections={allowedSections} />
 
       {showCampusHero ? (
         <section

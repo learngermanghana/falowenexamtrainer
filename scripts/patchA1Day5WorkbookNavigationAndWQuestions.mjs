@@ -100,9 +100,9 @@ fs.writeFileSync(workbookFile, workbook, "utf8");
 let app = fs.readFileSync(appFile, "utf8");
 app = replaceOnce({
   source: app,
-  before: `      {location.pathname.startsWith("/campus/course/") ? (\n        <CampusQuickNavigation`,
-  after: `      {location.pathname.startsWith("/campus/course/") &&\n      location.pathname !== "${day5WorkbookPath}" ? (\n        <CampusQuickNavigation`,
-  label: "top CampusQuickNavigation condition",
+  before: `      {location.pathname.startsWith("/campus/course/") ? (\n        <CampusNavigation`,
+  after: `      {location.pathname.startsWith("/campus/course/") &&\n      location.pathname !== "${day5WorkbookPath}" ? (\n        <CampusNavigation`,
+  label: "top CampusNavigation condition",
   already: `location.pathname !== "${day5WorkbookPath}"`,
 });
 fs.writeFileSync(appFile, app, "utf8");

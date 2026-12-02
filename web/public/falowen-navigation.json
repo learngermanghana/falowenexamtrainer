@@ -149,7 +149,7 @@
       "id": "vocabulary",
       "label": "Vocab",
       "route": "/campus/vocab",
-      "purpose": "Practise level-based vocabulary in Campus through browsing, flashcards and quizzes; on mobile, use More → Vocab (Music stays in the main bottom navigation)",
+      "purpose": "Practise level-based vocabulary in Campus through browsing, flashcards and quizzes; use Campus → Other → Vocab",
       "requiresLogin": true,
       "aliases": [
         "vocabulary",
@@ -175,13 +175,21 @@
       "id": "attendance",
       "label": "Attendance",
       "route": "/campus/attendance",
-      "purpose": "View attendance and generate an attendance record/transcript",
+      "purpose": "Open Campus → Other → Attendance to view attendance and generate a record or transcript",
       "requiresLogin": true,
       "aliases": [
         "attendance record",
         "attendance transcript",
         "presence"
       ]
+    },
+    {
+      "id": "class-members",
+      "label": "Class Members",
+      "route": "/campus/classMembers",
+      "purpose": "Open Class Members from Falowen Home beside Campus and Exams Room when class access is available",
+      "requiresLogin": true,
+      "aliases": ["classmates", "class roster"]
     },
     {
       "id": "exam-file",

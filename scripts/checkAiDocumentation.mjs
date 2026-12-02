@@ -64,8 +64,8 @@ const vocab = nav?.navigation?.find(item => item.id === "vocabulary");
 const examFile = nav?.navigation?.find(item => item.id === "exam-file");
 if (vocab?.route !== "/campus/vocab") errors.push("Vocabulary must point to /campus/vocab");
 if (examFile?.route !== "/exams/file") errors.push("Exam File must point to /exams/file");
-if (!help.includes("https://www.falowen.app/campus/vocab") || !help.includes("More → Vocab")) {
-  errors.push("Public Help missing Campus Vocab destination or mobile More navigation");
+if (!help.includes("https://www.falowen.app/campus/vocab") || !help.includes("Other → Vocab")) {
+  errors.push("Public Help missing Campus Vocab destination or Other menu navigation");
 }
 if (!help.includes("https://www.falowen.app/exams/file") || /vocab.*redirect.*music/i.test(help)) {
   errors.push("Public Help has outdated Exams Room or Campus Vocab guidance");
