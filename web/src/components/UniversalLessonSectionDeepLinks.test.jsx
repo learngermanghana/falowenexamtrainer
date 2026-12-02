@@ -117,7 +117,7 @@ describe("universal lesson section deep links", () => {
     expect(screen.queryByRole("button", { name: "Teil 4 · Hören" })).not.toBeInTheDocument();
   });
 
-  test("gives B1 Music its own tab and preserves the Radio handoff", () => {
+  test("gives B1 Music its own tab and preserves the Radio handoff", async () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/b1-day-6-workbook?radio=done"]}>
         <StatefulWorkbookNav ariaLabel="B1 Day 6 workbook sections" initial="overview" />
@@ -133,7 +133,7 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("references");
 
     fireEvent.click(screen.getByRole("button", { name: "Game" }));
-    expect(screen.getByRole("heading", { name: "Stadt oder Land?" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Stadt oder Land?" })).toBeVisible();
     expect(screen.getByTestId("location-search")).toHaveTextContent("view=game");
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
