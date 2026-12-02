@@ -11,6 +11,7 @@ import {restoreCity,MISSIONS} from "../data/falowenCity";
 import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
+import {readGameStars,summarizeRewards} from "../data/gameRewards";
 import {WORLDS,readWorldBest} from "./WorldMission";
 import {readRestaurantBest} from "./RestaurantServiceGame";
 import {readRailBest} from "./RailwayJourney";
@@ -33,6 +34,7 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
  const progress=restoreChapterProgress(read(storageKey+":a1-chapters:v1"));
  const visual=restoreVisualProgress(read(storageKey+":a1-chapters:v1:visual:v1"));
  function isComplete(c){
+  if(readGameStars(storageKey,c.id))return true;
   if(c.id==="A2:8")return readRestaurantBest(storageKey);
   if(WORLDS[c.id])return readWorldBest(storageKey,c.id);
   if(c.id==="A1-3")return restoreShop(read(storageKey+":shop:v1")).best;
@@ -44,19 +46,20 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
   return Boolean(c.mission&&chapterProgress(progress,c.id).best);
  }
  const all=getChapterCards(level);
- const completed=all.filter(isComplete).length;
+ const {completed,xp,stars}=summarizeRewards(all,storageKey,isComplete);
  const recommended=all.find(c=>!c.practice&&!isComplete(c));
  const cards=all.filter(c=>!filter||String(c.day)===filter);
  return <section className="curriculum-library" aria-label="Falowen Games">
   <header><small>FALOWEN SPIELWELT</small><h1>Spielen. Lernen. Entdecken.</h1><p>Choose a chapter and practise its German. All activities are optional and ungraded.</p></header>
   <div className="curriculum-levels" role="group" aria-label="Course level">{LEVELS.map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>{setFilter("");onLevel(l);}}>{l}</button>)}</div>
   <div className="curriculum-library-toolbar"><h2>{level} · Chapter games</h2><label>Lesson day <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All days</option>{[...new Set(all.map(c=>c.day))].map(d=><option value={d} key={d}>Day {d}</option>)}</select></label></div>
-  {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
+  {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small><div className="game-reward-stats"><strong>{xp} XP</strong><strong>{stars} best stars</strong></div><small>100 XP per completed chapter. Replays never add duplicate XP. Older games may not have stars.</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
   <div className="curriculum-game-grid">{cards.map((c,i)=><article key={c.id} className="curriculum-game-card">
    <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><svg viewBox="0 0 240 110" aria-hidden="true"><rect x="15" y="12" width="210" height="85" rx="12" fill="#ffffff" opacity=".45"/><path d="M0 90L65 60 130 90 195 60 240 85V110H0Z" fill="#647b99" opacity=".22"/><rect x="70" y="20" width="100" height="75" rx="10" fill="#fff" opacity=".8"/><text x="120" y="73" textAnchor="middle" fontSize="44">{c.icon}</text></svg></div>
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
    {c.practice?<small>Scenario practice</small>:isComplete(c)?<small>Completed on this device</small>:<small>Optional activity</small>}
-   <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>Play <span aria-hidden="true">→</span></button></div>
+   {readGameStars(storageKey,c.id)>0&&<small aria-label={readGameStars(storageKey,c.id)+" best stars"}>{"★".repeat(readGameStars(storageKey,c.id))+"☆".repeat(3-readGameStars(storageKey,c.id))}</small>}
+   <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>{isComplete(c)?"Replay":"Play"} <span aria-hidden="true">→</span></button></div>
   </article>)}</div>
   {!cards.length&&<p>No activities for this lesson.</p>}
  </section>;
