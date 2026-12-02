@@ -6,13 +6,17 @@ import {getTopicGame,TOPIC_GAME_LEVELS} from "../data/topicGames";
 import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress} from "../data/a1ChapterGames";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import CurriculumGame from "./CurriculumGame";
+import {restoreVisualProgress,visualProgress} from "../data/a1VisualGames";
+import {restoreCity,MISSIONS} from "../data/falowenCity";
+import {restoreShop} from "../data/falowenSupermarket";
+import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
 const iconFor=s=>themes.find(([r])=>r.test(s))?.[1]||"🧩";
 const interactive=new Set(["A2:8","A2:11","A2:13","B1:4"]);
-const titles={"A1-3":"Supermarkt-Abenteuer","A1-8":"Am Bahnhof","A1-11":"Finde den Weg","A2:11":"Am Bahnhof","A2:13":"Job Challenge"};
+const titles={"A1-2.3":"Familienbaum","A1-12.1":"Zimmer-Detektiv","A1-3":"Supermarkt-Abenteuer","A1-8":"Am Bahnhof","A1-11":"Finde den Weg","A2:11":"Am Bahnhof","A2:13":"Job Challenge"};
 export function getChapterCards(level){
  if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:titles[m.id]||m.name,icon:m.icon,mission:m}));
  return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
@@ -22,7 +26,18 @@ export function getChapterCards(level){
 }
 function GameLibrary({level,storageKey,onLevel,onPlay}){
  const [filter,setFilter]=useState("");
- let progress={};try{progress=restoreChapterProgress(localStorage.getItem(storageKey+":a1-chapters:v1"));}catch{}
+ const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+ const progress=restoreChapterProgress(read(storageKey+":a1-chapters:v1"));
+ const visual=restoreVisualProgress(read(storageKey+":a1-chapters:v1:visual:v1"));
+ function isComplete(c){
+  if(c.id==="A1-3")return restoreShop(read(storageKey+":shop:v1")).best;
+  if(c.id==="A1-8")return restoreAdventure("station",read(storageKey+":station:v1")).best;
+  if(c.id==="A1-11")return restoreCity(read(storageKey)).best===MISSIONS.length;
+  if(c.id==="A2:11")return restoreAdventure("station",read(storageKey+":A2:11:station:v1")).best;
+  if(c.id==="A2:13")return read(storageKey+":A2:13:best")==="true";
+  if(["A1-2.3","A1-12.1"].includes(c.id))return visualProgress(visual,c.id).best;
+  return Boolean(c.mission&&chapterProgress(progress,c.id).best);
+ }
  const all=getChapterCards(level);
  const cards=all.filter(c=>!filter||String(c.day)===filter);
  return <section className="curriculum-library" aria-label="Falowen Games">
@@ -32,7 +47,7 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
   <div className="curriculum-game-grid">{cards.map((c,i)=><article key={c.id} className="curriculum-game-card">
    <div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span><b aria-hidden="true">{c.icon}</b></div>
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
-   {c.practice?<small>Scenario practice</small>:c.mission&&chapterProgress(progress,c.id).best?<small>Chapter practice completed</small>:<small>Optional activity</small>}
+   {c.practice?<small>Scenario practice</small>:isComplete(c)?<small>Completed on this device</small>:<small>Optional activity</small>}
    <button type="button" onClick={()=>onPlay(c)} aria-label={"Play "+c.title}>Play <span aria-hidden="true">→</span></button></div>
   </article>)}</div>
   {!cards.length&&<p>No activities for this lesson.</p>}
