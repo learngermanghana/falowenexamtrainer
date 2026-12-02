@@ -52,7 +52,7 @@ describe("compact student navigation", () => {
     expect(courseTab).toContain("Completed");
     expect(courseTab).toContain("Next lesson");
     expect(courseTab).toContain("Latest:");
-    expect(courseTab).toContain("Continue learning");
+    expect(courseTab).toContain("course-book-continue-button");
     expect(courseTab).toContain("Submit work");
     expect(courseTab).toContain("latestResultScore");
     expect(courseTab).not.toContain("Your badges now use real submissions and marked scores from Falowen");
