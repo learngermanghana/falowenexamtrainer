@@ -29,13 +29,13 @@ test("loads only on demand and saves, reopens and edits own preparation",async()
   expect(screen.getAllByRole("button")).toHaveLength(1);
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   expect(screen.queryByText(/Prepare your points before class/)).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  fireEvent.click(screen.getByRole("button",{name: /Prepare my presentation/}));
   await screen.findByText(task.prompt);
   fireEvent.change(screen.getByRole("textbox"),{target:{value:"Ich heiße Anna."}});
   fireEvent.click(screen.getByRole("button",{name:"Save presentation"}));
   await screen.findByText("Saved. You can reopen and edit your presentation.");
   fireEvent.click(screen.getByRole("button",{name:"Close preparation"}));
-  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  fireEvent.click(screen.getByRole("button",{name: /Prepare my presentation/}));
   await waitFor(()=>expect(screen.getByRole("textbox")).toHaveValue("Ich heiße Anna."));
   fireEvent.change(screen.getByRole("textbox"),{target:{value:"Ich wohne in Berlin."}});
   fireEvent.click(screen.getByRole("button",{name:"Save presentation"}));
@@ -46,7 +46,7 @@ test("loads only on demand and saves, reopens and edits own preparation",async()
 test("failed load can retry and an unauthenticated user cannot open an editor",async()=>{
   global.fetch.mockResolvedValueOnce({ok:false,json:async()=>({error:"Your class assignment needs attention."})}).mockResolvedValueOnce(response());
   const {rerender}=render(<PresentationPreparation level="B1" day={1}/>);
-  fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+  fireEvent.click(screen.getByRole("button",{name: /Prepare my presentation/}));
   await screen.findByRole("alert");
   fireEvent.click(screen.getByRole("button",{name:"Retry loading"}));
   await screen.findByText(task.prompt);
@@ -64,7 +64,7 @@ test("four guiding answers survive switching modes, preview, save and reopen",as
   return {ok:true,json:async()=>({ok:true,options:[guidedTask],task:guidedTask,...stored})};
  });
  render(<PresentationPreparation level="A2" day={1}/>);
- fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+ fireEvent.click(screen.getByRole("button",{name: /Prepare my presentation/}));
  await screen.findByText(guidedTask.prompt);
  const fields=screen.getAllByRole("textbox");
  expect(fields).toHaveLength(4);
@@ -78,6 +78,6 @@ test("four guiding answers survive switching modes, preview, save and reopen",as
  await screen.findByText("Saved. You can reopen and edit your presentation.");
  expect(stored.answers).toEqual(["Ich heiße Ama.","Ich wohne in Accra.","",""]);
  fireEvent.click(screen.getByRole("button",{name:"Close preparation"}));
- fireEvent.click(screen.getByRole("button",{name:"Prepare your presentation"}));
+ fireEvent.click(screen.getByRole("button",{name: /Prepare my presentation/}));
  await waitFor(()=>expect(screen.getAllByRole("textbox")[1]).toHaveValue("Ich wohne in Accra."));
 });
