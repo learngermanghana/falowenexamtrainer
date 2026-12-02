@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import TopicGame from "./TopicGame";
+import React, { useContext, useEffect, useRef } from "react";
+import CurriculumGame from "./CurriculumGame";
+import { ReadingStudentContext } from "../services/savedReadingPhrases";
 import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import "./LessonActivityNavigation.css";
@@ -82,17 +82,10 @@ export function LessonActivityNavigation({
 }
 
 export function LessonGamePanel({ assignmentKey, level, day }) {
+  const uid = useContext(ReadingStudentContext);
   const game = getTopicGame(level, day);
-  if (game) return <TopicGame game={game} />;
-
   const mission = assignmentKey ? missionById(assignmentKey) : null;
-  return (
-    <section className="lesson-activity-panel" aria-label="Game">
-      <h2>{mission ? mission.name : "Falowen Games"}</h2>
-      <p>{mission ? "Practise the German from this chapter." : "Practise German with an adventure in Falowen City."} Game practice is optional.</p>
-      <Link to={mission ? `/campus/games?chapter=${encodeURIComponent(mission.id)}` : "/campus/games"}>
-        {mission ? "Play chapter game" : "Open Falowen Games"}
-      </Link>
-    </section>
-  );
+  const storageKey = uid ? "falowen:city:v1:" + uid : undefined;
+  if (game || (mission && storageKey)) return <CurriculumGame chapter={mission} topic={game} storageKey={storageKey} />;
+  return <section className="lesson-activity-panel" aria-label="Game"><p>{mission ? "Sign in to play this chapter game." : "No game is available for this lesson."}</p></section>;
 }

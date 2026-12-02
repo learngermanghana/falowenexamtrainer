@@ -56,6 +56,6 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <button type="button" onClick={reset}>Play shopping again</button>
   </div>}
   {storageFailed&&<p role="status">Local storage is unavailable. Shopping progress may not survive a reload.</p>}
-  <footer><button type="button" className="city-secondary" aria-label="Back to city map" onClick={onBack}>← Back to city map</button>{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
+  <footer>{onBack&&<button type="button" className="city-secondary" aria-label="Back to city map" onClick={onBack}>← Back to city map</button>}{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>
  </section>;
 }
