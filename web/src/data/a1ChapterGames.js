@@ -20,10 +20,10 @@ const packs={
   pick("Ama sagt: Ich ___ in Accra.","wohne",["wohnst","wohnen"],"Ich wohne; du wohnst; wir wohnen."),
   order("Tell Lukas: You learn German.","Du lernst Deutsch.","Du takes lernst."),
   order("Build: We are students.","Wir sind Schüler.","Sein: wir sind.")]},
- "A1-2":{name:"Zahlenjagd",icon:"🔢",scene:"Read house numbers and a phone note in the city.",steps:[
-  number("Tippe: siebenundzwanzig.",27,"Siebenundzwanzig is 27."),
-  number("Hausnummer: zweiundvierzig.",42,"Zweiundvierzig is 42."),
-  number("Du hast zehn Euro. Du bekommst fünf Euro dazu. Wie viel hast du?",15,"10 + 5 = 15, fünfzehn.")]},
+ "A1-2":{name:"Zahlenjagd",icon:"📦",scene:"Deliver three parcels to the right doors.",steps:[
+  pick("Hausnummer siebenundzwanzig","27",["72","22"],"Siebenundzwanzig is 27."),
+  pick("Hausnummer zweiundvierzig","42",["24","44"],"Zweiundvierzig is 42."),
+  pick("Hausnummer fünfzehn","15",["50","55"],"Fünfzehn is 15. Fünfzig is 50.")]},
  "A1-1.3":{name:"Mein Namensschild",icon:"🪪",scene:"Introduce yourself and label classroom objects.",steps:[
   order("Introduce yourself as Ama.","Ich heiße Ama.","Ich heiße … introduces a name."),
   collect("Sammle die Wörter mit dem Artikel der.",["der Tisch","der Stuhl"],["die Tasche","der Tisch","das Buch","der Stuhl"],"Der Tisch and der Stuhl are masculine nouns."),
@@ -44,10 +44,10 @@ const packs={
   pick("___ Hund ist klein.","Der",["Den","Das"],"Der Hund is the subject, so nominative der."),
   pick("Ich sehe ___ Hund.","den",["der","das"],"Masculine accusative der becomes den."),
   order("Build: I have a dog.","Ich habe einen Hund.","Haben takes an accusative object; einen Hund.")]},
- "A1-6":{name:"Farben im Zimmer",icon:"🎨",scene:"Find objects by their colours.",steps:[
-  collect("Sammle nur Farben.",["rot","blau","grün"],["Tisch","rot","blau","Buch","grün"],"Rot, blau and grün are colours."),
-  pick("Welche Farbe hat 🍌?","gelb",["blau","schwarz"],"A typical ripe banana is gelb."),
-  order("Describe a blue bag.","Die Tasche ist blau.","After sein, the adjective is unchanged.")]},
+ "A1-6":{name:"Farben im Zimmer",icon:"🎨",scene:"Solve three clues by finding objects in the room.",steps:[
+  pick("Finde die rote Lampe.","lamp",["bag","book"],"Die Lampe ist rot."),
+  pick("Finde das grüne Buch.","book",["lamp","bag"],"Das Buch ist grün."),
+  pick("Finde die blaue Tasche.","bag",["book","lamp"],"Die Tasche ist blau.")]},
  "A1-7":{name:"Uhren-Laden",icon:"🕒",scene:"Read clocks to arrange a meeting.",steps:[
   pick("Es ist 3:00 Uhr. Was sagst du?","Es ist drei Uhr.",["Es ist vier Uhr.","Es ist halb drei."],"3:00 is drei Uhr."),
   pick("Es ist 3:30 Uhr. Wie spät ist es?","Es ist halb vier.",["Es ist halb drei.","Es ist vier Uhr."],"Halb vier means half an hour before four."),
@@ -72,10 +72,10 @@ const packs={
   pick("Ich habe ___ Auto.","kein",["nicht","keine"],"Kein negates an indefinite neuter noun: ein Auto → kein Auto."),
   pick("Der Kaffee ist ___ heiß.","nicht",["kein","keine"],"Nicht negates adjectives such as heiß."),
   order("Say: I do not have a dog.","Ich habe keinen Hund.","Masculine accusative: keinen Hund.")]},
- "A1-10":{name:"Essen bestellen",icon:"🍽️",scene:"Choose food and order a meal in German.",related:"restaurant",steps:[
-  collect("Wähle nur Getränke.",["Wasser","Tee"],["Brot","Wasser","Käse","Tee"],"Wasser and Tee are drinks."),
-  order("Order a pizza politely.","Ich hätte gern eine Pizza.","Eine Pizza is the accusative object."),
-  pick("Du bist fertig mit dem Essen. Was sagst du?","Die Rechnung, bitte.",["Wo ist Gleis 2?","Guten Morgen, Herr Müller."],"Ask for the bill: Die Rechnung, bitte.")]},
+ "A1-10":{name:"Essen bestellen",icon:"🍽️",scene:"Fill your customer's tray.",related:"restaurant",steps:[
+  collect("Ich hätte gern Wasser und Tee.",["Wasser","Tee"],["Brot","Wasser","Käse","Tee"],"Danke für das Wasser und den Tee!"),
+  collect("Eine Pizza und ein Glas Wasser, bitte.",["Pizza","Wasser"],["Tee","Pizza","Brot","Wasser"],"Danke, das sieht lecker aus!"),
+  collect("Die Rechnung, bitte.",["Rechnung"],["Rechnung","Käse","Tee"],"Danke! Auf Wiedersehen!")]},
  "A1-11":{name:"Finde den Weg",icon:"🧭",scene:"Guide a visitor around the city using instructions and signs.",related:"city",steps:[
   pick("⬅️ Welche Anweisung passt?","Biegen Sie links ab.",["Biegen Sie rechts ab.","Gehen Sie zurück."],"Links = left; Biegen Sie … ab is the polite imperative."),
   pick("🚭 Was bedeutet das Schild?","Rauchen verboten.",["Rauchen erlaubt.","Eingang rechts."],"Rauchen verboten = no smoking."),
