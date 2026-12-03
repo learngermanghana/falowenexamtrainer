@@ -8,6 +8,8 @@ import GameProgress from "./GameProgress";
 import GameConversation from "./GameConversation";
 import "./CurriculumGames.css";
 
+function Resource({label,value,max,unit}){return <div className="a2-resource"><p>{label}: <strong>{value} {unit}</strong></p><GameProgress label={label} value={value} max={max}/></div>;}
+
 export function canAdd(step,item,money,time){
  return step.valid.includes(item[0])&&(money==null||item[3]<=money)&&(time==null||item[4]<=time);
 }
@@ -34,8 +36,8 @@ export default function A2PlanningMission({id,storageKey}){
  {id==="A2:9"&&done&&<A2Consequence kind="hotel" title="Buchung abgeschlossen (Spiel)" items={[{id:"key",label:"Zimmerschlüssel",icon:"🔑"}]}/>}
  {id==="A2:19"&&plan.length>0&&<A2Consequence kind="basket" title="Deine Auswahl" items={plan.filter(item=>item[0]==="a"||item[0]==="socks").map(item=>({id:item[0],label:item[1],icon:item[5]}))}/>}
  {id==="A2:27"&&plan.length>0&&<div className="a2-chat-history" aria-label="Bisheriger Chat">{plan.map((item,i)=><React.Fragment key={i}><p>{mission.steps[i].prompt}</p><p data-outgoing="true">{mission.steps[i].model}</p></React.Fragment>)}</div>}
- <div className="planning-layout"><aside className="planning-ledger" aria-label="Dein Plan"><h3>Dein Plan</h3>{money!==null&&<p>Restbudget: <strong>{money} €</strong></p>}{time!==null&&<p>Restzeit: <strong>{time} Min.</strong></p>}{plan.length===0?<p>Noch keine Auswahl.</p>:<ol>{plan.map((item,i)=><li key={i} className="a2-planning-entry"><span aria-hidden="true">{item[5]} </span><strong>{item[1]}</strong><small>{item[2]}</small></li>)}</ol>}{plan.length>0&&!done&&<button type="button" onClick={undo}>Letzten Schritt ändern</button>}</aside>
- <div className="planning-main">{done?<div className="interview-result" role="status"><h3>Mission geschafft!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))}</p><h4>Sprich über deinen Plan</h4>{mission.steps.map((s,i)=><p key={i}>{s.model}</p>)}<button type="button" onClick={restart}>Erneut spielen</button></div>:<>
+ <div className="planning-layout"><aside className="planning-ledger" aria-label="Dein Plan"><h3>Dein Plan</h3>{money!==null&&<Resource label="Restbudget" value={money} max={mission.budget} unit="€"/>}{time!==null&&<Resource label="Restzeit" value={time} max={mission.minutes} unit="Min."/>}{plan.length===0?<p>Noch keine Auswahl.</p>:<ol>{plan.map((item,i)=><li key={i} className="a2-planning-entry"><span aria-hidden="true">{item[5]} </span><strong>{item[1]}</strong><small>{item[2]}</small></li>)}</ol>}{plan.length>0&&!done&&<button type="button" onClick={undo}>Letzten Schritt ändern</button>}</aside>
+ <div className="planning-main">{done?<div className="interview-result a2-finale" role="status"><span className="a2-finale-icon" aria-hidden="true">{mission.icon}</span><h3>Mission geschafft!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))}</p><h4>Sprich über deinen Plan</h4>{mission.steps.map((s,i)=><p key={i}>{s.model}</p>)}<button type="button" onClick={restart}>Erneut spielen</button></div>:<>
  <div key={plan.length} className="interview-dialogue game-step-enter"><small>Auftrag {plan.length+1} von {mission.steps.length}</small><GameConversation speaker="Dein Auftrag" text={step.prompt} reaction={feedback?"retry":"neutral"}/></div>
  <div className="visual-mission-grid">{step.items.map((_,i)=>step.items[(i+variant)%step.items.length]).map(item=><button type="button" key={item[0]} className="visual-mission-object a2-mission-choice" data-result={feedback&&selected===item?"retry":undefined} aria-pressed={selected===item} onClick={()=>{setSelected(item);setFeedback("");}}><span className="visual-object-symbol" aria-hidden="true">{item[5]}</span><strong>{item[1]}</strong><small>{item[2]}</small></button>)}</div>
  {selected&&<p>Ausgewählt: {selected[1]}{money!==null?" · "+(money-selected[3])+" € danach":""}{time!==null?" · "+(time-selected[4])+" Min. danach":""}</p>}
