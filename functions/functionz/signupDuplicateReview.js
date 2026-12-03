@@ -1,4 +1,5 @@
 "use strict";
+const { randomUUID } = require("node:crypto");
 const { reviewSignupNetwork, observedSignupIp } = require("./signupNetworkReview");
 
 // Public registration review: compare private student records on the server.
@@ -126,33 +127,43 @@ function allowedRequest(req) {
 function registerSignupDuplicateReviewRoutes(app, { admin }) {
   app.post("/auth/signup-duplicate-check", async (req, res) => {
     res.set("Cache-Control", "no-store");
+    const reference = randomUUID();
+    let stage = "rate_limit";
+    const fail = (status, code, message, reason = code) => {
+      console.warn("signup_diagnostic", JSON.stringify({ reference, stage, status, code, reason }));
+      return res.status(status).json({ code, message, reference });
+    };
     if (!allowedRequest(req)) {
-      return res.status(429).json({ code: "CHECK_UNAVAILABLE", message: "Too many checks. Contact admissions if you need help registering." });
+      return fail(429, "RATE_LIMITED", "Too many checks. Try again later or contact admissions.");
     }
+    stage = "validation";
     if (!validatedApplication(req.body)) {
-      return res.status(422).json({ code: "INVALID_DETAILS", message: "Check your name, email and two different valid contact numbers." });
+      return fail(422, "INVALID_DETAILS", "Check your name, email and two different valid contact numbers.");
     }
     try {
+      stage = "contact_lookup";
       const db = admin.firestore();
       const duplicate = await findProbableDuplicate(db, req.body);
-      if (duplicate) return res.status(409).json({ code: "REVIEW_REQUIRED", message: REVIEW_MESSAGE });
+      if (duplicate) return fail(409, "REVIEW_REQUIRED", REVIEW_MESSAGE, "CONTACT_MATCH");
       // Older clients and institution signup retain contact-only checks until
       // the staged trial-permit enforcement is enabled.
       if (!["german", "swahili"].includes(req.body.program)) {
         return res.status(200).json({ code: "CLEAR" });
       }
+      stage = "network_review_and_permit";
       const network = await reviewSignupNetwork({
         db, application: validatedApplication(req.body), program: req.body.program,
         browserId: req.body.browserId, studentCode: req.body.studentCode,
         emailIdentity: canonicalEmail(req.body.email), phoneIdentity: canonicalPhone(req.body.phone),
         ip: observedSignupIp(req),
       });
-      if (network.hold) return res.status(409).json({ code: "REVIEW_REQUIRED", message: REVIEW_MESSAGE });
+      if (network.hold) return fail(409, "REVIEW_REQUIRED", REVIEW_MESSAGE, "NETWORK_REVIEW_HOLD");
       return res.status(200).json({ code: "CLEAR", permit: network.permit });
     } catch (error) {
       // Do not log applicant PII, database record details, or match reasons.
-      console.error("signup duplicate review unavailable", error?.code || "lookup_failed");
-      return res.status(503).json({ code: "CHECK_UNAVAILABLE", message: "We could not verify your registration right now. Please try again or contact admissions." });
+      const rawCode = error?.code;
+      const reason = typeof rawCode === "number" || (typeof rawCode === "string" && /^(?:[a-z][a-z0-9_-]{0,60}|\d{1,3})$/i.test(rawCode)) ? String(rawCode) : "lookup_failed";
+      return fail(503, "CHECK_UNAVAILABLE", "Registration verification is temporarily unavailable. Please try again shortly or contact admissions.", reason);
     }
   });
 }
