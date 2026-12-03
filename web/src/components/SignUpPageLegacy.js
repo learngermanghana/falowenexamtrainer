@@ -480,7 +480,6 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       }
       const summaryMessage = `${validationMessages[0]} Fix the highlighted fields, then submit again.`;
       setAuthError(summaryMessage);
-      showToast(summaryMessage, "error");
       triggerInteractionFeedback({ sound: "error", vibratePattern: [120] });
       return;
     }
@@ -603,7 +602,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       showToast(universityInvitation ? "Registration received. Instructor verification is pending." : "Your 7-day trial is active. Start learning now.", "success");
       triggerInteractionFeedback({ sound: "success", vibratePattern: [60, 30, 80] });
     } catch (error) {
-      console.error(error);
+      console.error("signup_failed", { code: error?.code || "unknown", reason: error?.signupReason || "unknown" });
       const friendlyError = interpretSignupError(error);
       if (friendlyError.field) {
         setFieldError(friendlyError.field, friendlyError.message);
@@ -611,13 +610,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         window.requestAnimationFrame(() => focusField(friendlyError.field));
       }
 
-      const errorMessage = friendlyError.message;
-      const nextStep = friendlyError.field
-        ? "Review the highlighted field and try again."
-        : "Try again shortly. If it keeps failing, contact info@falowen.app.";
-      const combinedMessage = `${errorMessage} ${nextStep}`;
-      setAuthError(combinedMessage);
-      showToast(combinedMessage, "error");
+      setAuthError(friendlyError.message);
       triggerInteractionFeedback({ sound: "error", vibratePattern: [120] });
     } finally {
       setLoading(false);
@@ -1339,7 +1332,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           </div>
         )}
 
-        {authError && <div style={styles.errorBox}>{authError}</div>}
+        {authError && <div role="alert" style={styles.errorBox}>{authError}</div>}
         {message && (
           <div style={{ ...styles.errorBox, background: "#ecfdf3", color: "#166534", borderColor: "#22c55e", display: "grid", gap: 12 }}>
             <strong style={{ fontSize: 16 }}>{t("uiLanguageFlow.ready")}</strong>
