@@ -63,7 +63,7 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  else return null;
  const level = chapter ? "A1" : topic.level;
  return (
-   <GameSoundFrame className="curriculum-game-player city-games" key={storageKey + ":" + identity}>
+   <GameSoundFrame className="curriculum-game-player city-games" level={topic?.level || (chapter ? "A1" : null)} day={chapter?.day || topic?.day} key={storageKey + ":" + identity}>
      <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
      <GameLoadBoundary>
        <Suspense fallback={<p role="status">Loading game…</p>}>{game}</Suspense>
