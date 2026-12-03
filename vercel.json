@@ -330,6 +330,263 @@
   ],
   "routes": [
     {
+      "src": "/exams-landing\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test/",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.exams.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "music.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a1-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "books.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a1-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test/",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.exams.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "music.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/german-a2-mock-test",
+      "has": [
+        {
+          "type": "host",
+          "value": "books.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/german-a2-mock-test"
+      }
+    },
+    {
+      "src": "/a1-listening-practice\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice/",
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice",
+      "has": [
+        {
+          "type": "host",
+          "value": "falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.exams.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice",
+      "has": [
+        {
+          "type": "host",
+          "value": "music.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/a1-listening-practice",
+      "has": [
+        {
+          "type": "host",
+          "value": "books.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/a1-listening-practice"
+      }
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.exams.falowen.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://exams.falowen.app/"
+      }
+    },
+    {
       "src": "/privacy-policy/?",
       "dest": "/privacy-policy.html",
       "headers": {
