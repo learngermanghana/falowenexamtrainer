@@ -86,3 +86,5 @@
 :is(.a1-cafe-motion-lane,.a1-family-motion-lane,.a1-fitting-motion-lane,.a1-scene-room,.a1-room-scene) .game-motion-actor svg{width:clamp(36px,9vw,52px);height:auto}
 .city-games .a1-room-object[data-moved=true]{transition:left .3s ease,top .3s ease}
 @media(prefers-reduced-motion:reduce){.city-games .a1-room-object[data-moved=true]{transition:none}}
+
+@media(max-width:480px){.a1-market-stock small{font-size:clamp(.48rem,1.8vw,.65rem)}.a1-market-register{right:2%}.a1-station-board{max-width:94%;white-space:normal;text-align:center}.a1-station-ticket-office svg{width:30px;height:30px}.a1-restaurant-table{width:27%}.a1-restaurant-kitchen{right:2%}.a1-station-onboard svg{width:18px;height:18px}}
