@@ -2,6 +2,7 @@ import { playAnswer, playGameSound } from "./gameAudio.js";
 import React,{useEffect,useState,useRef} from "react";
 import {A2_PLANNING} from "../data/a2PlanningMissions";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
+import A2Consequence from "./A2Consequence";
 import A2MissionScene from "./A2MissionScene";
 import GameProgress from "./GameProgress";
 import GameConversation from "./GameConversation";
@@ -30,6 +31,9 @@ export default function A2PlanningMission({id,storageKey}){
  return <section className="world-mission planning-mission" lang="de" aria-label={mission.title}>
  <header><small>A2 · Tag {id.split(":")[1]} · Planungsmission</small><h2>{mission.title}</h2><p>{mission.goal}</p><GameProgress value={plan.length} max={mission.steps.length} label="Missionsfortschritt"/></header>
  <A2MissionScene id={id} title={mission.title} items={plan.map(item=>[item[1],item[5]])} preview={selected?[selected[1],selected[5]]:null} complete={done}/>
+ {id==="A2:9"&&done&&<A2Consequence kind="hotel" title="Buchung abgeschlossen (Spiel)" items={[{id:"key",label:"Zimmerschlüssel",icon:"🔑"}]}/>}
+ {id==="A2:19"&&plan.length>0&&<A2Consequence kind="basket" title="Deine Auswahl" items={plan.filter(item=>item[0]==="a"||item[0]==="socks").map(item=>({id:item[0],label:item[1],icon:item[5]}))}/>}
+ {id==="A2:27"&&plan.length>0&&<div className="a2-chat-history" aria-label="Bisheriger Chat">{plan.map((item,i)=><React.Fragment key={i}><p>{mission.steps[i].prompt}</p><p data-outgoing="true">{mission.steps[i].model}</p></React.Fragment>)}</div>}
  <div className="planning-layout"><aside className="planning-ledger" aria-label="Dein Plan"><h3>Dein Plan</h3>{money!==null&&<p>Restbudget: <strong>{money} €</strong></p>}{time!==null&&<p>Restzeit: <strong>{time} Min.</strong></p>}{plan.length===0?<p>Noch keine Auswahl.</p>:<ol>{plan.map((item,i)=><li key={i} className="a2-planning-entry"><span aria-hidden="true">{item[5]} </span><strong>{item[1]}</strong><small>{item[2]}</small></li>)}</ol>}{plan.length>0&&!done&&<button type="button" onClick={undo}>Letzten Schritt ändern</button>}</aside>
  <div className="planning-main">{done?<div className="interview-result" role="status"><h3>Mission geschafft!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))}</p><h4>Sprich über deinen Plan</h4>{mission.steps.map((s,i)=><p key={i}>{s.model}</p>)}<button type="button" onClick={restart}>Erneut spielen</button></div>:<>
  <div key={plan.length} className="interview-dialogue game-step-enter"><small>Auftrag {plan.length+1} von {mission.steps.length}</small><GameConversation speaker="Dein Auftrag" text={step.prompt} reaction={feedback?"retry":"neutral"}/></div>
