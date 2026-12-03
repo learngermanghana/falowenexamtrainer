@@ -8,7 +8,7 @@ import useLocalSpeakingRecorder from "../hooks/useLocalSpeakingRecorder";
 export function localGermanVoice(voices=[]){
  return voices.find(v=>v.localService===true&&/^de(?:[-_]|$)/i.test(v.lang||""))||null;
 }
-export default function A1SpeakingStudio({step,onNext}){
+export default function A1SpeakingStudio({step,onNext,guest=false}){
  const config=step.speaking;
  const [mode,setMode]=useState("questions"),[reveal,setReveal]=useState(false);
  const [remaining,setRemaining]=useState(config.seconds),[running,setRunning]=useState(false);
@@ -62,7 +62,7 @@ export default function A1SpeakingStudio({step,onNext}){
  // The countdown starts only after permission is granted and capture actually begins.
  useEffect(()=>{if(status==="recording")beginTimer();else if(status==="ready"||status==="finishing")stopTimer();},[status,beginTimer,stopTimer]);
  function practise(){stopVoice();clearRecord();setReveal(false);beginTimer();}
- function startRecording(){stopVoice();stopTimer();setReveal(false);setRemaining(config.seconds);record(config.seconds);}
+ function startRecording(){if(guest)return;stopVoice();stopTimer();setReveal(false);setRemaining(config.seconds);record(config.seconds);}
  function finishAttempt(){if(running){setRemaining(Math.max(0,Math.ceil((deadline.current-Date.now())/1000)));stopTimer();}if(status==="recording"||status==="requesting")stopRecord();}
  function reset(){stopVoice();stopTimer();clearRecord();setRemaining(config.seconds);setReveal(false);}
  function complete(){reset();onNext(true);}
@@ -79,16 +79,17 @@ export default function A1SpeakingStudio({step,onNext}){
   <div className="a1-speaking-clock"><span className="city-eyebrow">SPRECHZEIT</span><strong role="timer" aria-label="Speaking time remaining">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</strong><progress aria-label="Remaining speaking time" max={config.seconds} value={remaining}/><small>{remaining===0?"Zeit ist um. Review or try again.":"Speak naturally; the timer is optional."}</small></div>
   <div className="a1-speaking-actions">
    {!running&&!busy&&<button type="button" onClick={practise}>Start speaking timer</button>}
-   {supported&&!running&&!busy&&<button type="button" className="city-secondary" data-game-silent="" onClick={startRecording}>Record locally</button>}
+   {!guest&&supported&&!running&&!busy&&<button type="button" className="city-secondary" data-game-silent="" onClick={startRecording}>Record locally</button>}
    {(running||status==="recording"||status==="requesting")&&<button type="button" data-game-silent="" onClick={finishAttempt}>{status==="requesting"?"Cancel microphone request":status==="recording"?"Stop recording":"Finish speaking"}</button>}
    {status==="finishing"&&<p role="status">Preparing local playback…</p>}
   </div>
   {status==="requesting"&&<p role="status">Allow microphone access to record, or cancel and practise without it.</p>}
   {status==="recording"&&<p className="a1-recording-indicator" role="status">● Recording locally · microphone active</p>}
   {error&&<p role="status">{error}</p>}
-  {!supported&&<p className="city-caption">Recording is not supported here. The speaking timer and model answer still work.</p>}
+  {guest&&<p className="city-caption">Public practice uses a speaking timer without microphone recording.</p>}
+  {!guest&&!supported&&<p className="city-caption">Recording is not supported here. The speaking timer and model answer still work.</p>}
   {url&&<div className="a1-local-playback"><strong>Your recording</strong><audio controls src={url} preload="metadata"/><button type="button" className="city-secondary" onClick={()=>clearRecord()}>Delete recording</button></div>}
-  <p className="city-caption">Recording is optional, limited to {config.seconds} seconds, kept in this tab only and deleted when you leave the challenge or hide the tab. No audio upload, transcription or pronunciation score.</p>
+  {!guest&&<p className="city-caption">Recording is optional, limited to {config.seconds} seconds, kept in this tab only and deleted when you leave the challenge or hide the tab. No audio upload, transcription or pronunciation score.</p>}
   <button type="button" className="city-secondary" aria-expanded={reveal} disabled={busy||running} onClick={()=>setReveal(v=>!v)}>{reveal?"Hide example":"Show example answer"}</button>
   {reveal&&<><div className="city-npc" lang="de">{step.model}</div>{voice&&<button type="button" className="city-secondary" data-game-silent="" onClick={()=>speaking?stopVoice():play(step.model)}>{speaking?"Stop example audio":"Listen to example"}</button>}<p>{step.feedback}</p><button type="button" onClick={complete}>I practised · Continue</button></>}
   <button type="button" className="city-secondary" onClick={reset}>Try again</button>
