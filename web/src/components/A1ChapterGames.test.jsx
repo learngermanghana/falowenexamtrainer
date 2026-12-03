@@ -34,6 +34,8 @@ test("room clues and parcel deliveries advance by interacting with their scenes"
  expect(screen.getByRole("status")).toHaveTextContent("ones before und");
  click("Door 27");
  expect(screen.getByRole("button",{name:"Door 27"})).toHaveAttribute("data-delivered","true");
+ expect(screen.getByRole("button",{name:"Door 27"}).querySelector(".a1-door-parcel")).toHaveTextContent("📦");
+ expect(screen.getByRole("button",{name:"Door 72"}).querySelector(".a1-door-parcel")).toBeEmptyDOMElement();
  click("Next round");
  expect(screen.getByText("Hausnummer zweiundvierzig")).toBeInTheDocument();
  click("Door 42");
@@ -63,7 +65,9 @@ test("Café Counter takes orders through drag and tap", () => {
  fireEvent.dragStart(screen.getByRole("button", { name:"Wasser" }), { dataTransfer: transfer });
  fireEvent.drop(screen.getByLabelText("Order tray"), { dataTransfer: transfer });
  expect(screen.getByLabelText("Wasser")).toHaveAttribute("data-filled","true");
+ expect(screen.getByLabelText("Order tray").closest("[data-environment]")).toHaveAttribute("data-solved","false");
  click("Tee");
+ expect(screen.getByLabelText("Order tray").closest("[data-environment]")).toHaveAttribute("data-solved","true");
  click("Next round");
  click("Pizza");
  click("Wasser");
