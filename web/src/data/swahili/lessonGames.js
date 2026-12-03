@@ -1,0 +1,7 @@
+export const SWAHILI_LESSON_GAMES={
+ "A1:10":{title:"Sokoni · Nunua matunda na mboga",scene:"shop",intro:"Una shilingi elfu kumi. Nunua matunda na mboga sokoni. Bei hizi ni za mchezo tu.",labels:["Bajeti","Mawasiliano"],evidence:["Chungwa moja: shilingi 500.","Parachichi moja: shilingi 1,000.","Fungu moja la mchicha: shilingi 1,000."],rounds:[
+ {title:"Nunua machungwa",prompt:"Unataka machungwa manne. Muuzaji anauliza: Unataka nini?",choices:[["Naomba machungwa manne, tafadhali.",[2,2],"Muuzaji anaweka machungwa manne. Jumla ni shilingi elfu mbili."],["Naomba machungwa mawili, tafadhali.",[3,1],"Unapata machungwa mawili badala ya manne. Unalipa shilingi elfu moja."]]},
+ {title:"Uliza bei",prompt:"Unataka maparachichi mawili. Unauliza bei ya yote mawili vipi?",choices:[["Jumla ni shilingi ngapi?",[2,2],"Muuzaji anasema: Shilingi elfu mbili."],["Parachichi moja ni shilingi ngapi?",[2,1],"Muuzaji anasema: Shilingi elfu moja. Bado unahitaji kujua jumla."]]},
+ {title:"Omba punguzo",prompt:"Unataka mafungu manne ya mchicha. Bei ni shilingi elfu nne. Unaomba punguzo vipi?",choices:[["Unaweza kupunguza bei kidogo, tafadhali?",[3,2],"Muuzaji anakubali shilingi elfu tatu na mia tano."],["Naomba mafungu manne ya mchicha, tafadhali.",[1,2],"Muuzaji anakupa mafungu manne kwa bei ya awali."]]}],reflection:"Eleza ulichonunua, uliza jumla na omba punguzo kwa heshima. Tumia naomba na tafadhali."}
+};
+export function getSwahiliLessonGame(level,day){return SWAHILI_LESSON_GAMES[level+":"+Number(day)]||null;}
