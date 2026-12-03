@@ -159,6 +159,7 @@ const AuthenticatedAppRoutes = () => (
   </>
 );
 
+const PublicGamesPage = React.lazy(() => import('./components/PublicGamesPage'));
 const OrganisationEnrolmentPage = React.lazy(() => import('./components/OrganisationEnrolmentPage'));
 const PartnershipPage = React.lazy(() => import('./components/PartnershipPage'));
 
@@ -173,6 +174,7 @@ root.render(
       <BrowserRouter>
         <AppMountedSignal />
         <Routes>
+          <Route path="/games/*" element={<PublicFormPage component={PublicGamesPage} />} />
           <Route path="/organisation-enrolment" element={<PublicFormPage component={OrganisationEnrolmentPage} />} />
           <Route path="/partnerships" element={<PublicFormPage component={PartnershipPage} />} />
           <Route path="*" element={<>
