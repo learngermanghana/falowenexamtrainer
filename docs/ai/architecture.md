@@ -215,3 +215,5 @@ German B1 DecisionWorld missions show a local story timeline, tentative conseque
 B1 role-play adds two fictional perspectives tied to existing consequence dimensions. Their speech and animations reflect tentative deltas, and the final outcome profile reflects confirmed totals (including ties). These are optional practice prompts, not new authored branches, real stakeholder opinions or language grades. No AI generation or recordings are used.
 
 B1 branching oral practice selects a repair, negotiation or development follow-up from the preceding confirmed choice's simulated deltas. Follow-ups are optional, unscored and use local authored templates. Their selected replies are included in the final oral recap; the original three scored simulation rounds and participation reward remain unchanged. No speech recording or external service is used.
+
+B1 final polish distinguishes confirmed consequence values from tentative changes with animated solid/striped tracks, retaining accessible native meters. Scene animations respond to confirmed advancement and the finale shows a scene-specific icon. Existing scoring, speech privacy and course navigation are unchanged.
