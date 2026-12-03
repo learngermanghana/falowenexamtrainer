@@ -46,14 +46,14 @@ export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primar
 
 export function LessonActivityNavigation({
   label, primary, workbook, activeKey, onSelect, isLocked = () => false,
-  workbookNavigation = false, navigationRef, compact = false,
+  workbookNavigation = false, navigationRef, compact = false, showGame = true,
 }) {
   const unlocked = workbook.find(({ key }) => !isLocked(key));
   const workbookOpen = workbook.some(({ key }) => key === activeKey);
   const primaryTabs = [
     ...primary,
     { key: "workbook", label: compact ? "Assignment" : "Workbook" },
-    { key: "game", label: "Game" },
+    ...(showGame ? [{ key: "game", label: "Game" }] : []),
   ];
 
   return (
