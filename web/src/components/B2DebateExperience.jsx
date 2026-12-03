@@ -30,9 +30,9 @@ export function evidenceCards(world){
  return source.map((text,i)=>({id:i,text,kind:text.startsWith("Offene Prüffrage:")?"question":"context"}));
 }
 export function B2Evidence({world,chosen,onToggle}){
- return <section className="b2-evidence" aria-label="Prüfakte"><h4>Prüfakte · Argumente vorbereiten</h4>
+ return <section className="b2-evidence" aria-label="Prüfakte"><h4>Prüfakte · Argumente vorbereiten</h4><small>{chosen.length} / {evidenceCards(world).length} ausgewählt</small>
  <p>Wähle die Angaben oder offenen Fragen, die du in deiner Stellungnahme verwenden möchtest.</p>
- <div className="b2-evidence-grid">{evidenceCards(world).map(card=><button type="button" key={card.id} aria-pressed={chosen.includes(card.text)} onClick={()=>onToggle(card.text)}><small>{card.kind==="question"?"Offene Frage":"Fiktive Ausgangslage"}</small><span>{card.text}</span><small>{chosen.includes(card.text)?"✓ Ausgewählt":"Auswählen"}</small></button>)}</div>
+ <div className="b2-evidence-grid">{evidenceCards(world).map(card=><button type="button" key={card.id} data-evidence-kind={card.kind} aria-pressed={chosen.includes(card.text)} onClick={()=>onToggle(card.text)}><small>{card.kind==="question"?"Offene Frage":"Fiktive Ausgangslage"}</small><span>{card.text}</span><small>{chosen.includes(card.text)?"✓ Ausgewählt":"Auswählen"}</small></button>)}</div>
  <small>Eine Auswahl ist noch kein Beweis. Erkläre, was daraus folgt und was offenbleibt.</small></section>;
 }
 export function B2Comparison({world,round,selected}){

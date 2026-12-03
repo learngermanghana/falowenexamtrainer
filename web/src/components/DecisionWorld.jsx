@@ -9,6 +9,7 @@ import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
 import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
+import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome, B2Dashboard } from "./B2Strategy";
 import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
@@ -64,6 +65,11 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const advanced = useRef(null);
   const [history, setHistory] = useState([]);
   const [chosenEvidence,setChosenEvidence]=useState([]);
+  const [strategyAnswer,setStrategyAnswer]=useState(null);
+  const [strategyReplies,setStrategyReplies]=useState([]);
+  const [notes,setNotes]=useState({});
+  const [revision,setRevision]=useState(0);
+  const [strategyVersion,setStrategyVersion]=useState(0);
   function toggleEvidence(item){setChosenEvidence(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);}
   const [selected, setSelected] = useState(null);
   const [branchAnswer,setBranchAnswer]=useState(null);
@@ -75,6 +81,17 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const lastRound = history.length === world.rounds.length - 1;
   const totals = decisionTotals(selected ? [...history, selected] : history, world.labels.length);
 
+  const challenge=advancedDebate?strategyChallenge(world.labels,history,decisionTotals(history,world.labels.length)):null;
+  function revise(){
+    if(!advancedDebate||done||!history.length)return;
+    advanced.current=null;
+    setHistory(old=>old.slice(0,-1));
+    setStrategyReplies(old=>old.slice(0,-1));
+    setStrategyAnswer(null);
+    setSelected(null);
+    setRevision(n=>n+1);
+    setStrategyVersion(n=>n+1);
+  }
   // A completion star records participation independently of the choices made.
   useEffect(() => {
     if (done && storageKey && !saveGameStars(storageKey, id, 1)) setSaveFailed(true);
@@ -85,6 +102,8 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     advanced.current = history.length;
     playAdvance(lastRound);
     setHistory(old => [...old, selected]);
+    if(advancedDebate)setStrategyReplies(old=>[...old,challenge&&strategyAnswer!==null?challenge.responses[strategyAnswer]:null]);
+    setStrategyAnswer(null);
     if(immersive)setBranches(old=>[...old,branch&&branchAnswer!==null?branch.replies[branchAnswer]:null]);
     setBranchAnswer(null);
     setSelected(null);
@@ -94,6 +113,11 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     advanced.current = null;
     setHistory([]);
     setChosenEvidence([]);
+    setStrategyReplies([]);
+    setStrategyAnswer(null);
+    setNotes({});
+    setRevision(0);
+    setStrategyVersion(n=>n+1);
     setBranches([]);
     setBranchAnswer(null);
     setSelected(null);
@@ -109,6 +133,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         {(immersive || advancedDebate) ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
       <GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />
+      {advancedDebate && <B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {advancedDebate && !done && <B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/>}
       {!advancedDebate && world.evidence?.length > 0 && (
@@ -126,8 +151,10 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           </div>
         ))}
       </div>
+      {advancedDebate && <B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={done}/>}
       {done ? <>
         <h3>{copy.summary}</h3>
+        {advancedDebate && <B2StrategyOutcome labels={world.labels} totals={totals} responses={strategyReplies}/>}
         {immersive && <B1Outcome labels={world.labels} totals={totals}/> }
         <p>{copy.compare}</p>
         <ol>{history.map((choice, i) => (
@@ -155,6 +182,9 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         </div>
         {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer}/>}
         {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
+        {advancedDebate && history.length>0 && <button type="button" className="city-secondary" onClick={revise}>Letzte Strategie überarbeiten</button>}
+        {advancedDebate && revision>0 && <small>Überarbeitungen in diesem Spiel: {revision}</small>}
+        {advancedDebate && challenge && <B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}
         {advancedDebate && <B2DebateTable world={world} round={round} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
