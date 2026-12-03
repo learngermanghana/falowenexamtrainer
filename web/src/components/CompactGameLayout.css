@@ -1,0 +1,30 @@
+[data-game-compact].city-games{padding:12px;border-radius:14px}
+[data-game-compact] .game-compact-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+[data-game-compact] .game-compact-toolbar button{padding:6px 10px;font-size:.85rem;min-height:36px}
+[data-game-compact] .game-soundtrack{margin:0;gap:6px}
+[data-game-compact] .game-instructions{padding:7px 10px;margin:0 0 8px;font-size:.88rem}
+[data-game-compact] :is(.world-mission,.interview-game,.planning-main){gap:8px;max-width:100%}
+[data-game-compact] :is(.world-mission,.interview-game)>header h2{font-size:clamp(1.25rem,2vw,1.6rem);margin:3px 0}
+[data-game-compact] :is(.world-mission,.interview-game)>header p{margin:4px 0 7px}
+[data-game-compact] :is(.game-scene-art,.starter-scene svg,.rail-scene,.interview-scene svg,.world-scene svg,.visual-room){max-height:clamp(110px,20vh,175px);object-fit:contain}
+[data-game-compact] .a2-mission-stage .game-scene-art{max-height:clamp(95px,17vh,150px)}
+[data-game-compact] :is(.a2-stage-caption,.starter-scene-caption){padding:5px 9px}
+[data-game-compact] .a2-stage-props:empty{display:none}
+[data-game-compact] :is(.planning-ledger,.interview-dialogue,.interview-result,.game-conversation-bubble,.decision-meters>div){padding:8px}
+[data-game-compact] .planning-layout{gap:10px}
+[data-game-compact] .planning-ledger :is(h3,p){margin:3px 0 5px}
+[data-game-compact] .a2-resource{margin:4px 0}
+[data-game-compact] .game-conversation{grid-template-columns:48px minmax(0,1fr);gap:10px}
+[data-game-compact] .game-conversation-bubble p{margin:3px 0}
+[data-game-compact] .game-listen{margin-top:3px}
+[data-game-compact] :is(.visual-mission-grid,.decision-options,.decision-meters,.restaurant-menu,.restaurant-tables){gap:8px}
+[data-game-compact] .visual-mission-object{padding:8px!important;gap:4px}
+[data-game-compact] .visual-object-symbol{font-size:clamp(28px,4vw,46px)}
+[data-game-compact] .visual-mission-object svg{max-height:72px}
+[data-game-compact] .decision-meters output{font-size:1.1rem}
+[data-game-compact] :is(.b1-story,.b1-roleplay,.b1-branch,.b2-dashboard,.b2-evidence,.b2-debate-table,.b2-strategy,.c1-dashboard,.c1-academic-lab,.c1-expert-panel,.c1-research){padding:8px;gap:8px}
+[data-game-compact] .decision-history{margin:0;padding:6px 9px}
+[data-game-compact][data-game-focus="true"]{position:fixed;inset:8px;width:auto!important;max-width:none!important;max-height:calc(100dvh - 16px);margin:0!important;overflow:auto;overscroll-behavior:contain;z-index:10000;box-shadow:0 0 0 100vmax #182c49aa}
+[data-game-compact][data-game-focus="true"] .game-compact-toolbar{position:sticky;top:0;background:#f8fafc;z-index:5;padding:4px}
+@media(min-width:800px){[data-game-compact] .planning-mission{grid-template-columns:minmax(180px,1fr) minmax(0,2.5fr);align-items:start}[data-game-compact] .planning-mission>header,[data-game-compact] .planning-mission>small{grid-column:1/-1}[data-game-compact] .planning-mission>.a2-mission-stage{grid-column:1;grid-row:2}[data-game-compact] .planning-mission>.planning-layout{grid-column:2;grid-row:2;grid-template-columns:minmax(120px,1fr) minmax(0,2.5fr)}}
+@media(max-width:600px){[data-game-compact] .game-compact-toolbar button{min-height:44px}[data-game-compact] .game-conversation{grid-template-columns:44px minmax(0,1fr)}[data-game-compact] .game-compact-toolbar{justify-content:flex-start}}
