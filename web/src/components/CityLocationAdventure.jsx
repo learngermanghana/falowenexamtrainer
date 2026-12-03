@@ -4,6 +4,7 @@ import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
 import GameMovement from "./GameMovement";
 import GameNpcDialogue from "./GameNpcDialogue";
+import GameSceneLocations from "./GameSceneLocations";
 import {euros,getCharacter} from "../data/falowenSupermarket";
 import {MENU,TRAINS,RESTAURANT_BUDGET,TRAIN_BUDGET,restaurantTotal,newAdventure,restoreAdventure,selectAdventure,confirmAdventure,dialogueFor,answerAdventure} from "../data/falowenCityAdventures";
 
@@ -27,9 +28,10 @@ export default function CityLocationAdventure({kind,storageKey,character,onBack,
   <header className="city-shop-header"><div><span className="city-eyebrow">A1–A2 · {restaurant?"IM RESTAURANT":"AM BAHNHOF"}</span><h2>{restaurant?"Restaurant-Abenteuer":"Bahnhof-Abenteuer"}</h2><p>Help {getCharacter(character).name} {restaurant?"order a meal and ask for the bill.":"choose a train, buy a ticket and find the right platform."}</p></div><CityAvatar character={character} size={68}/></header>
   <div className="city-shop-summary"><div><small>Budget</small><strong>{euros(budget)}</strong></div><div><small>Gesamt</small><strong>{euros(total)}</strong></div><div><small>Restbudget</small><strong>{euros(budget-total)}</strong></div></div>
 
+  <GameSceneLocations kind={restaurant?"restaurant":"station"} stage={state.stage}>
   {restaurant?<GameMovement character={character} {...motion} scene gesture={state.stage==="greeting"?"wave":state.stage==="selection"||state.stage==="order"||state.stage==="bill"?"sit":state.stage==="done"?"stand":undefined} expression={choice!==null?(correct?"happy":"retry"):state.stage==="done"?"happy":"neutral"}>
     <div className="a1-restaurant-world" data-stage={state.stage}>
-      <div className="a1-restaurant-sign">RESTAURANT</div><div className="a1-restaurant-door">Eingang</div>
+      <div className="a1-restaurant-sign">RESTAURANT</div><div className="a1-restaurant-door">{state.stage==="done"?"Ausgang":"Eingang"}</div>
       <div className="a1-restaurant-table"><span className="a1-restaurant-plate">{state.stage==="bill"||state.stage==="done"?MENU.filter(m=>state.selection.includes(m.id)).map(m=><span key={m.id}>{m.icon}</span>):"🍽️"}</span><small>Tisch</small></div>
       <div className="a1-restaurant-kitchen">Küche <span>👨‍🍳</span></div>
       <div className="a1-restaurant-waiter" style={{left:state.stage==="bill"?"51%":state.stage==="order"?"50%":state.stage==="selection"?"50%":state.stage==="done"?"80%":"72%"}}><CityAvatar character="lukas" size={48} gesture={state.stage==="greeting"?"wave":state.stage==="bill"||state.stage==="done"?"deliver":"idle"}/><span>{state.stage==="bill"?"🍽️":state.stage==="done"?"🧾":state.stage==="selection"?"📋":""}</span></div>
@@ -46,6 +48,7 @@ export default function CityLocationAdventure({kind,storageKey,character,onBack,
       </div>
     </div>
   </GameMovement>}
+  </GameSceneLocations>
   {task&&<div className="city-dialogue"><GameNpcDialogue key={state.stage+":prompt"} speaker={task.speaker} line={task.line} character={restaurant?"lukas":"amina"} reaction={choice!==null?(correct?"happy":"retry"):"neutral"} greeting={state.stage==="greeting"&&choice===null}/><h3 lang="de">{task.prompt}</h3>
   {task.choices.map((option,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{playAnswer(i===task.correct);setChoice(i);}}>{option}</button>)}
   {choice!==null&&<p role="status">{correct?"Richtig! "+task.feedback:"Nicht ganz richtig. Versuch es noch einmal!"}</p>}
