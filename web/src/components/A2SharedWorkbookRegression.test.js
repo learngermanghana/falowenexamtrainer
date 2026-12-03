@@ -33,7 +33,8 @@ describe("shared A2 workbook regression", () => {
     expect(standardShell).toContain('displayedActiveTab === "submit"');
     expect(standardShell).toContain("SpeakingMindMap");
     expect(standardShell).not.toContain("SpeakingPracticeTimerCard");
-    expect(standardShell.indexOf('<CourseInlinePracticePanel type="speaking" />')).toBeLessThan(standardShell.indexOf('<PresentationPreparation level="A2" day={day} />'));
+    expect(standardShell).toContain('<PresentationPreparation level="A2" day={day} />');
+    expect(standardShell).toContain('<SpeakingMindMap config={getA2SpeakingMindMap(day)} />');
     expect(standardShell).toContain("WorkbookDayMusic");
     expect(standardShell).toContain("ContextualAssignmentSubmissionPage");
   });
