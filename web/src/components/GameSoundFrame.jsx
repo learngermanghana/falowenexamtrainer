@@ -5,7 +5,7 @@ import GameSoundtrack from "./GameSoundtrack.jsx";
 import "./GameExperience.css";
 import "./CompactGameLayout.css";
 
-export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, ...props }) {
+export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, guest=false, ...props }) {
   const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
@@ -71,7 +71,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
           {swahili ? (muted ? "Washa sauti" : "Zima sauti") : `Spielton ${muted ? "aus" : "an"}`}
         </button>
         <button ref={focusButton} type="button" className="city-secondary" data-game-silent="" aria-pressed={focused} onClick={()=>setFocused(v=>!v)}>{focused?"Ansicht schließen":"Großansicht"}</button>
-        {level && day && <GameSoundtrack level={level} day={day} language={language} />}
+        {!guest && level && day && <GameSoundtrack level={level} day={day} language={language} />}
       </div>
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {children}
