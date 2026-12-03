@@ -1,4 +1,6 @@
 import React, { useRef } from "react";
+import { LessonActivityNavigation } from "./LessonActivityNavigation";
+import {getSwahiliLessonGame} from "../data/swahili/lessonGames";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export const SWAHILI_B1_WORKBOOK_TABS = [
@@ -47,4 +49,11 @@ export function SwahiliWorkbookNavigation({ tabs, activeTab, onChange }) {
       <button type="button" disabled={!next} onClick={() => open(next)}>{next ? next.label + " →" : "Next"}</button>
     </nav>
   );
+}
+
+export function SwahiliLessonTabs({tabs,activeTab,onChange,ariaLabel,level="A1",day,preview=false}){
+ const available=Boolean(getSwahiliLessonGame(level,day));
+ const primary=tabs.filter(t=>["references","grammar"].includes(t.key));
+ const assignment=tabs.filter(t=>!["references","grammar","game"].includes(t.key));
+ return <LessonActivityNavigation label={ariaLabel} primary={primary} workbook={assignment} activeKey={activeTab} onSelect={onChange} compact showGame={available&&!preview}/>;
 }
