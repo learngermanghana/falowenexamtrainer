@@ -1,21 +1,22 @@
+import SwahiliCourseGame from "./SwahiliCourseGame";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { db, doc, getDoc } from "../firebase";
 import { saveSwahiliWorkbook } from "../services/swahiliWorkbookService";
-import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR, WorkbookTabNav } from "./StandardWorkbookComponents";
+import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR } from "./StandardWorkbookComponents";
 import MgahawaniGrammar from "./MgahawaniGrammar";
 import MgahawaniSong from "./MgahawaniSong";
 import { SWAHILI_DAY_SIX } from "../data/swahili/daySix";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import SwahiliTeacherDayOne from "./SwahiliTeacherDayOne";
-import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import SwahiliReviewDraft, { SwahiliFinalSubmit, useSwahiliReviewDraft } from "./SwahiliReviewDraft";
 import { getCurrentSwahiliReview } from "../utils/swahiliWorkbookReview";
 import { canSubmitSwahiliWorkbook } from "../utils/campusProgram";
 import "./SwahiliCourseBook.css";
 
-const TABS = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
+const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
   tab.key === "submit" ? { ...tab, label: "Review & Submit" } : tab);
 const TAB_DESCRIPTIONS = {
   references: "Muziki", grammar: "Sarufi", sprechen: "Kuzungumza",
@@ -64,6 +65,7 @@ export default function SwahiliDaySixWorkbook({ basePath = "/swahili", preview =
   const teacherView = new URLSearchParams(location.search).get("teacher") === "1";
   const lesson = SWAHILI_DAY_SIX;
   const canSubmit = canSubmitSwahiliWorkbook({ user, studentProfile, preview });
+  const TABS = preview ? baseTabs : [...baseTabs,{key:"game",label:"Game"}];
   const [activeTab, setActiveTab] = useSwahiliWorkbookTab(TABS);
   const [writing, setWriting] = useState(INITIAL_WRITING);
   const [readingAnswers, setReadingAnswers] = useState({});
@@ -169,6 +171,7 @@ export default function SwahiliDaySixWorkbook({ basePath = "/swahili", preview =
   }
 
   function section() {
+    if(activeTab==="game")return <SwahiliCourseGame level="A1" day={6} uid={user?.uid}/>;
     if (activeTab === "references") return <MgahawaniSong />;
     if (activeTab === "grammar") return <MgahawaniGrammar />;
     if (activeTab === "sprechen") return <section className="swahili-book__card swahili-book__activity" aria-label="Teil 1">
@@ -267,9 +270,7 @@ export default function SwahiliDaySixWorkbook({ basePath = "/swahili", preview =
       <div><strong>Apply</strong><span>Place a food order and submit your work</span></div>
     </div>
     <div className="swahili-book__workbook-nav">
-      <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab} tabs={TABS}
-        ariaLabel="Kiswahili A1 Lesson 6 workbook sections"
-        renderLegacyGrammarPanel={false} tabDescriptionOverrides={TAB_DESCRIPTIONS}/>
+      <SwahiliLessonTabs activeTab={activeTab} onChange={setActiveTab} tabs={TABS} level="A1" day={6} preview={preview} ariaLabel="Kiswahili Day 6 workbook sections"/>
     </div>
     <div role="tabpanel" tabIndex={-1} aria-label={TABS.find(tab => tab.key === activeTab)?.label}>{section()}</div>
     <p className="swahili-book__muted swahili-book__spaced">Practice material based on Ruth's two restaurant lessons. {preview ? "Public preview of this workbook." : ""}</p>

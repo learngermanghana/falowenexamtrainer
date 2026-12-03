@@ -1,3 +1,4 @@
+import SwahiliCourseGame from "./SwahiliCourseGame";
 import React, { useState } from "react";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
@@ -5,12 +6,12 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { GrammarSelfCheck } from "./MgahawaniGrammarPractice";
 import { SWAHILI_DAY_FIVE as lesson, FAMILY_GRAMMAR, FAMILY_LISTENING, FAMILY_RADIO_GAPS, FAMILY_RADIO_CHOICES, FAMILY_RADIO_WRITING_TOPICS, FAMILY_READING } from "../data/swahili/dayFive";
-import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR, WorkbookTabNav } from "./StandardWorkbookComponents";
-import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR } from "./StandardWorkbookComponents";
+import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import SwahiliAssignmentReview, { useSwahiliAssignment } from "./SwahiliAssignmentReview";
 import "./SwahiliCourseBook.css";
 
-const tabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map(tab => tab.key === "submit" ? { ...tab, label: "Review & Submit" } : tab);
+const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map(tab => tab.key === "submit" ? { ...tab, label: "Review & Submit" } : tab);
 const listeningQuestions = [
   ...FAMILY_RADIO_GAPS.map(q => ({ ...q, id: "radio-" + q.id })),
   ...FAMILY_RADIO_CHOICES.map(q => ({ ...q, id: "radio-" + q.id })),
@@ -19,6 +20,7 @@ const listeningQuestions = [
 
 export default function SwahiliDayFiveWorkbook({ preview = false }) {
   const { user } = useAuth();
+  const tabs = preview ? baseTabs : [...baseTabs,{key:"game",label:"Game"}];
   const [activeTab, setActiveTab] = useSwahiliWorkbookTab(tabs);
   const assignment = useSwahiliAssignment(lesson, preview, activeTab, FAMILY_READING.questions, listeningQuestions);
   const { writing, setWriting, reading, setReading, listeningAnswers, setListeningAnswers } = assignment;
@@ -56,9 +58,9 @@ export default function SwahiliDayFiveWorkbook({ preview = false }) {
         <h1>{lesson.chapter} · {lesson.title}</h1>
         <p>{lesson.objective}</p>
       </header>
-      <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab}
-        tabs={tabs} ariaLabel="Kiswahili Day 5 workbook sections" renderLegacyGrammarPanel={false} />
+      <SwahiliLessonTabs activeTab={activeTab} onChange={setActiveTab} tabs={tabs} level="A1" day={5} preview={preview} ariaLabel="Kiswahili Day 5 workbook sections"/>
       <section className="swahili-book__card swahili-book__activity" role="tabpanel" tabIndex={-1}>
+        {activeTab === "game" && <SwahiliCourseGame level="A1" day={5} uid={user?.uid}/>}
         {activeTab === "references" && <>
           <WorkbookDayMusic level="A1" day={lesson.day} program="swahili" compact />
           <p>Follow the lyrics and spot a family word and a possessive. Say your own family phrase aloud using the same pattern.</p>

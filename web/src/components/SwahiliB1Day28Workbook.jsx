@@ -7,14 +7,14 @@ import { useSwahiliB1Workbook } from "../hooks/useSwahiliB1Workbook";
 
 import SwahiliB1Day28Reading, { readingQuestions } from "./SwahiliB1Day28Reading";
 import { Link } from "react-router-dom";
-import { SWAHILI_B1_WORKBOOK_TABS, useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import { SWAHILI_B1_WORKBOOK_TABS, useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
-import { WorkbookTabNav } from "./StandardWorkbookComponents";
+import SwahiliCourseGame from "./SwahiliCourseGame";
 import SwahiliReviewDraft, { SwahiliFinalSubmit } from "./SwahiliReviewDraft";
 import TeacherLectureSupportingMaterials from "./selfLearning/TeacherLectureSupportingMaterials";
 import "./SwahiliCourseBook.css";
 
-const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS];
+const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS,{key:"game",label:"Game"}];
 
 const teacherLecture = {
   key: "swahili-b1-day28-10.28-teacher-lecture",
@@ -136,9 +136,9 @@ function Workbook({ uid }) {
         <a href="https://youtu.be/kcqRGi5KLMs" target="_blank" rel="noopener noreferrer">Tazama video kwenye YouTube</a>
       </section>
       <TeacherLectureSupportingMaterials language="sw" lesson={{ teacherVideo: teacherLecture }} />
-      <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs}
-        ariaLabel="Kiswahili B1 Somo la 20" renderLegacyGrammarPanel={false} />
+      <SwahiliLessonTabs activeTab={activeTab} onChange={selectTab} tabs={tabs} level="B1" day={20} ariaLabel="Kiswahili B1 Somo la 20"/>
       <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab => tab.key === activeTab).label}>
+      {activeTab==="game" && <SwahiliCourseGame level="B1" day={20} uid={uid}/>}
         {activeTab === "references" && <>
           <h2>Muziki</h2>
           <WorkbookDayMusic program="swahili" level="B1" day={28} hideLegacyNotes />
