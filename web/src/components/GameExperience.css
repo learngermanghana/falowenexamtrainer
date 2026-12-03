@@ -28,3 +28,14 @@
 [data-game-audio] :is(.scene-motion,.rail-train,.game-dog-body,.a1-detective-object,.a1-scene-tray,.restaurant-tray){animation:none!important;transition:none!important}
 [data-game-audio] button{transition:none!important}
 }
+
+/* Keep movement decorative: inputs remain usable while transitions run. */
+.game-step-enter{animation:game-step-enter .22s ease-out}
+@keyframes game-step-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.game-progress{height:10px;background:#dce5ef;border-radius:99px;overflow:hidden;width:100%;display:block}
+.game-progress-fill{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(var(--game-progress,0));transition:transform .3s ease-out;background:#347b68;border-radius:inherit}
+[dir="rtl"] .game-progress-fill{transform-origin:right center}
+[data-game-audio] button{touch-action:manipulation;overflow-wrap:anywhere}
+[data-game-audio] :is(.rail-board,.rail-platforms,.restaurant-quantity,.interview-documents,.topic-game-options) button{min-height:44px}
+[data-game-audio] :is(.interview-dialogue,.topic-game-options,.restaurant-tray){min-width:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.game-step-enter{animation:none}.game-progress-fill{transition:none}}
