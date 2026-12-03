@@ -11,6 +11,7 @@ import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
 import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome, B2Dashboard } from "./B2Strategy";
 import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
+import { C1ResearchDashboard, C1FocusedPresentation } from "./C1ResearchDashboard";
 import C1AcademicDefense from "./C1AcademicDefense";
 import { C1ResearchLab, C1NewFinding, C1ResearchSummary } from "./C1ResearchLab";
 import { C1EvidenceLab, C1ExpertPanel, C1Presentation } from "./C1AcademicLab";
@@ -158,6 +159,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           <ul>{world.evidence.map(item => <li key={item}>{item}</li>)}</ul>
         </details>
       )}
+      {academic && <C1ResearchDashboard world={world} history={history} annotations={annotations} links={researchLinks} claim={researchClaim} response={findingResponse} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {academic && !done && <C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/>}
       {academic && !done && <C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>}
       <div className="decision-meters" aria-label={copy.consequences}>
@@ -185,6 +187,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           {immersive && <><B1SpeakingCoach/><B1AdventureReflection history={history} branches={branches}/></>}
           <small>{copy.recording}</small>
         </div>
+        {academic && <C1FocusedPresentation world={world} history={history} claim={researchClaim} links={researchLinks} response={findingResponse}/>}
         {academic && <C1AcademicDefense id={id} world={world} history={history} claim={researchClaim} links={researchLinks} response={findingResponse}/>}
         <p role="status">{copy.complete}</p>
         <button type="button" onClick={replay}>{copy.replay}</button>
