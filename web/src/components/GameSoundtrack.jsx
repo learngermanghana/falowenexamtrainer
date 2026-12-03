@@ -34,8 +34,9 @@ export default function GameSoundtrack({level, day, language="de"}) {
     document.addEventListener("play",otherAudio,true);
     document.addEventListener("falowen:game-listen",pause);
     document.addEventListener("visibilitychange",hidden);
+    window.addEventListener("pagehide",pause);
     return ()=>{
-      pause();document.removeEventListener("play",otherAudio,true);
+      pause();window.removeEventListener("pagehide",pause);document.removeEventListener("play",otherAudio,true);
       document.removeEventListener("falowen:game-listen",pause);
       document.removeEventListener("visibilitychange",hidden);
     };
@@ -44,7 +45,7 @@ export default function GameSoundtrack({level, day, language="de"}) {
   async function toggle(){
     const el=audio.current;if(!el)return;
     if(!el.paused){el.pause();return;}
-    try{setFailed(false);await el.play();}catch{setFailed(true);}
+    try{if(failed||el.error)el.load();setFailed(false);await el.play();}catch{if(audio.current===el)setFailed(true);}
   }
   return <div className="game-soundtrack">
     <button type="button" data-game-silent="" aria-pressed={playing} onClick={toggle}>
