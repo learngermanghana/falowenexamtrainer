@@ -24,3 +24,7 @@ Events are limited to song start, pause/switch progress and audio completion. Th
 Records may help tutors support learners, but playback events are not assignment marks or proof of attention. The server stores an \`expireAt\` field for a 90-day TTL policy; this requires Firestore TTL to be enabled on the Admin project separately. Details and rollout checks are in the Admin repository's \`docs/music-analytics.md\`.
 
 For the German A1 Day 17 picture-card checkpoint, the learner can see the recognized words after assessment while the page remains open. The recording and transcript are excluded from the saved workbook assessment. When speech recognition flags an unreliable transcript, the learner can replay or replace the recording before a score is issued.
+
+## Public privacy policy
+
+The public, unauthenticated general Falowen privacy policy is `web/public/privacy-policy.html`, served at `/privacy-policy` through the existing learner Vercel configuration. `/privacy` redirects to it. The learner legal footer and the separate Learning Companion policy link to this canonical page. The account deletion section links to the existing web account deletion tab and the existing support mailbox; it does not change retention jobs, permissions, account deletion functionality or provider contracts. Review policy text against actual production data flows and Google Play Data safety declarations before publication. Verify HTTP 200 and visible policy content without authentication after deployment.
