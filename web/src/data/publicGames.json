@@ -1,0 +1,344 @@
+[
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "greetings",
+    "title": "German Greetings Game",
+    "description": "Practise saying hello, asking how someone feels and responding politely in German.",
+    "id": "A1-0.1",
+    "icon": "👋"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "numbers",
+    "title": "German Numbers and Parcel Delivery",
+    "description": "Read German numbers and deliver parcels to the matching house numbers.",
+    "id": "A1-2",
+    "icon": "📦"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "supermarket",
+    "title": "German Supermarket Adventure",
+    "description": "Shop with a budget, select groceries, ask prices and practise paying in German.",
+    "id": "A1-3",
+    "icon": "🛒"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "restaurant",
+    "title": "German Café Counter",
+    "description": "Read a German order, select food and drinks and fill the customer’s tray.",
+    "id": "A1-10",
+    "icon": "🍽️"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "train-station",
+    "title": "German Train Station Game",
+    "description": "Read train times, choose a connection and practise buying a ticket.",
+    "id": "A1-8",
+    "icon": "🚆"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "directions",
+    "title": "German Directions Game",
+    "description": "Follow German directions around a city and practise asking for help.",
+    "id": "A1-11",
+    "icon": "🧭"
+  },
+  {
+    "language": "german",
+    "level": "a1",
+    "slug": "room-detective",
+    "title": "German Room Detective",
+    "description": "Identify everyday objects by their German names and colours.",
+    "id": "A1-6",
+    "icon": "🔎"
+  },
+  {
+    "language": "german",
+    "level": "a2",
+    "slug": "restaurant-service",
+    "title": "German Restaurant Service Game",
+    "description": "Understand customer orders, serve meals and calculate a bill.",
+    "id": 8,
+    "icon": "🍽️"
+  },
+  {
+    "language": "german",
+    "level": "a2",
+    "slug": "railway-journey",
+    "title": "German Railway Journey",
+    "description": "Compare train connections and practise planning a journey in German.",
+    "id": 11,
+    "icon": "🚆"
+  },
+  {
+    "language": "german",
+    "level": "a2",
+    "slug": "job-interview",
+    "title": "German Job Interview Game",
+    "description": "Choose relevant documents and suitable answers during a German job interview.",
+    "id": 13,
+    "icon": "💼"
+  },
+  {
+    "language": "german",
+    "level": "a2",
+    "slug": "pharmacy",
+    "title": "German Pharmacy Game",
+    "description": "Practise asking about a product and understanding instructions at a pharmacy.",
+    "id": 17,
+    "icon": "🏥"
+  },
+  {
+    "language": "german",
+    "level": "a2",
+    "slug": "banking",
+    "title": "German Banking Game",
+    "description": "Practise describing a lost bank card and asking for assistance.",
+    "id": 18,
+    "icon": "💳"
+  },
+  {
+    "language": "german",
+    "level": "b1",
+    "slug": "housing",
+    "title": "German Housing Decision Game",
+    "description": "Compare housing options, discuss priorities and explain your choice in German.",
+    "id": 4,
+    "icon": "🏠"
+  },
+  {
+    "language": "german",
+    "level": "b1",
+    "slug": "travel-disruption",
+    "title": "German Travel Problem-Solving Game",
+    "description": "Respond to a travel disruption, compare alternatives and justify a decision.",
+    "id": 26,
+    "icon": "🚉"
+  },
+  {
+    "language": "german",
+    "level": "b1",
+    "slug": "environment",
+    "title": "German Environmental Decision Game",
+    "description": "Discuss responsibility, waste and community action through a fictional scenario.",
+    "id": 27,
+    "icon": "🌱"
+  },
+  {
+    "language": "german",
+    "level": "b2",
+    "slug": "environment",
+    "title": "German B2 Environmental Debate Game",
+    "description": "Evaluate competing environmental priorities and defend a reasoned position.",
+    "id": 10,
+    "icon": "🌍"
+  },
+  {
+    "language": "german",
+    "level": "c1",
+    "slug": "media-evidence",
+    "title": "German C1 Media and Evidence Game",
+    "description": "Evaluate fictional evidence, distinguish claims from findings and justify conclusions.",
+    "id": 3,
+    "icon": "📰"
+  },
+  {
+    "language": "german",
+    "level": "c1",
+    "slug": "environment",
+    "title": "German C1 Environmental Discussion Game",
+    "description": "Develop a nuanced position about environmental responsibility and evidence.",
+    "id": 17,
+    "icon": "🌱"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "alphabet",
+    "title": "Kiswahili Alphabet Game",
+    "description": "Identify the first letters of familiar Kiswahili words.",
+    "id": 1,
+    "icon": "🔤"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "greetings",
+    "title": "Kiswahili Greetings Game",
+    "description": "Practise greetings, polite responses and introductions.",
+    "id": 2,
+    "icon": "👋"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "cooking",
+    "title": "Kiswahili Cooking Game",
+    "description": "Choose ingredients and follow simple cooking instructions.",
+    "id": 3,
+    "icon": "🍲"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "countries",
+    "title": "Kiswahili Countries and Languages Game",
+    "description": "Practise talking about origin and languages.",
+    "id": 4,
+    "icon": "🌍"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "family",
+    "title": "Kiswahili Family Game",
+    "description": "Identify relatives and describe family members.",
+    "id": 5,
+    "icon": "👪"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "restaurant",
+    "title": "Mgahawani — Kiswahili Restaurant Game",
+    "description": "Order drinks and ask for the bill in Kiswahili.",
+    "id": 6,
+    "icon": "🍽️"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "food-and-drinks",
+    "title": "Kiswahili Food and Drinks Game",
+    "description": "Express food preferences and choose refreshments.",
+    "id": 7,
+    "icon": "🥭"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "numbers",
+    "title": "Kiswahili Numbers Game",
+    "description": "Practise ages and numbers in everyday sentences.",
+    "id": 8,
+    "icon": "🔢"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "friends",
+    "title": "Kiswahili Friends Game",
+    "description": "Describe a friend and suggest meeting or playing together.",
+    "id": 9,
+    "icon": "👥"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "sokoni",
+    "title": "Sokoni — Kiswahili Market Game",
+    "description": "Ask for fruit and vegetables, check prices and request a discount.",
+    "id": 10,
+    "icon": "🧺"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "dukani",
+    "title": "Dukani — Kiswahili Shop Game",
+    "description": "Ask whether goods are available, ask prices and pay politely.",
+    "id": 11,
+    "icon": "🛍️"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "dates",
+    "title": "Kiswahili Days and Dates Game",
+    "description": "Recognize weekdays and ask about the date.",
+    "id": 12,
+    "icon": "📅"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "time",
+    "title": "Kiswahili Time Game",
+    "description": "Tell the time and talk about daily activities.",
+    "id": 13,
+    "icon": "🕒"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "home",
+    "title": "Kiswahili Home Vocabulary Game",
+    "description": "Describe where everyday household objects are located.",
+    "id": 14,
+    "icon": "🏠"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "daily-routine",
+    "title": "Kiswahili Daily Routine Game",
+    "description": "Describe present and habitual activities.",
+    "id": 15,
+    "icon": "☀️"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "clock",
+    "title": "Kiswahili Clock and Days Game",
+    "description": "Practise Kiswahili clock expressions and meeting days.",
+    "id": 16,
+    "icon": "⏰"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "hobbies",
+    "title": "Kiswahili Hobbies Game",
+    "description": "Talk about hobbies, preferences and leisure.",
+    "id": 17,
+    "icon": "🎵"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "directions",
+    "title": "Kiswahili Town and Directions Game",
+    "description": "Ask where places are and give simple directions.",
+    "id": 18,
+    "icon": "🧭"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "transport",
+    "title": "Kiswahili Transport Game",
+    "description": "Talk about travel by bus and journeys between places.",
+    "id": 19,
+    "icon": "🚌"
+  },
+  {
+    "language": "kiswahili",
+    "level": "a1",
+    "slug": "hospital",
+    "title": "Kiswahili Hospital Game",
+    "description": "Practise describing symptoms and asking to see a doctor.",
+    "id": 20,
+    "icon": "🏥"
+  }
+]
