@@ -7,15 +7,15 @@ import { useAuth } from "../context/AuthContext";
 import { db } from "../firebase";
 import { useSwahiliB1Workbook } from "../hooks/useSwahiliB1Workbook";
 import { useSwahiliSignedAudio } from "../hooks/useSwahiliSignedAudio";
-import { WorkbookTabNav } from "./StandardWorkbookComponents";
-import { SWAHILI_B1_WORKBOOK_TABS, useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import SwahiliCourseGame from "./SwahiliCourseGame";
+import { SWAHILI_B1_WORKBOOK_TABS, useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import { title, readingPassage, listeningDialogue, readingQuestions, listeningQuestions } from "../data/swahili/b1Day26";
 import { Day26Grammar, Day26Speaking, Day26Writing } from "./SwahiliB1Day26Learning";
 import SwahiliReviewDraft, { SwahiliFinalSubmit } from "./SwahiliReviewDraft";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import "./SwahiliCourseBook.css";
 
-const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS];
+const tabs = [{ key: "references", label: "Muziki" }, ...SWAHILI_B1_WORKBOOK_TABS,{key:"game",label:"Game"}];
 const musicQuestions = [
   {
     "prompt": "Mhudumu alisema nini kuhusu safari ya basi?",
@@ -74,8 +74,9 @@ function Workbook({uid}) {
         src="https://www.youtube-nocookie.com/embed/dsNg0Hh9SbI" />
       <a href="https://youtu.be/dsNg0Hh9SbI" target="_blank" rel="noopener noreferrer">Tazama video kwenye YouTube</a>
     </section>
-    <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs} ariaLabel="Kiswahili B1 Somo la 18" renderLegacyGrammarPanel={false} />
+    <SwahiliLessonTabs activeTab={activeTab} onChange={selectTab} tabs={tabs} level="B1" day={18} ariaLabel="Kiswahili B1 Somo la 18"/>
     <section className="swahili-book__card swahili-b1-study__panel" role="tabpanel" tabIndex={-1} aria-label={tabs.find(tab=>tab.key===activeTab).label}>
+      {activeTab==="game" && <SwahiliCourseGame level="B1" day={18} uid={uid}/>}
       {activeTab==="references" && <><WorkbookDayMusic program="swahili" level="B1" day={26} hideLegacyNotes /><section><h3>Maswali kuhusu wimbo</h3>{musicQuestions.map(q => <details key={q.prompt}><summary>{q.prompt}</summary><p>{q.answer}</p></details>)}</section></>}
       {activeTab==="grammar" && <Day26Grammar />}
       {activeTab==="sprechen" && <Day26Speaking />}
