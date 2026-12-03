@@ -1,4 +1,5 @@
 import React,{useState} from "react";
+import A1EnvironmentArt from "./A1EnvironmentArt";
 
 export function Clock({step,correct,onChoose}){
  const [hour,setHour]=useState(6),[minute,setMinute]=useState(0);
@@ -15,7 +16,7 @@ export function Clock({step,correct,onChoose}){
 }
 
 export function Room({mission,items,step,correct,onChoose}){
- return <div className="sw-special-stage"><div className="sw-room" aria-label="Chumba"><div className="sw-room-window" aria-hidden="true">☀</div><div className="sw-room-table" aria-hidden="true"/><div className="sw-room-bag" aria-hidden="true">🎒</div>
+ return <div className="sw-special-stage"><div className="sw-room" aria-label="Chumba"><A1EnvironmentArt kind="room" solved={correct} language="sw"/><div className="sw-room-table" aria-hidden="true"/><div className="sw-room-bag" aria-hidden="true">🎒</div>
  {mission.objects.map(o=><button type="button" key={o.id} className={"sw-room-object sw-room-"+o.id} data-found={items.some(it=>it.id===o.id)} disabled={!step||correct} aria-label={o.label} onClick={()=>onChoose(o)}><span aria-hidden="true">{o.icon}</span><small>{o.label}</small></button>)}</div><p>Vitu vilivyopatikana: {items.length} / {mission.steps.length}</p></div>;
 }
 const days=[["mon","Jumatatu"],["tue","Jumanne"],["wed","Jumatano"],["thu","Alhamisi"],["fri","Ijumaa"],["sat","Jumamosi"],["sun","Jumapili"]];
