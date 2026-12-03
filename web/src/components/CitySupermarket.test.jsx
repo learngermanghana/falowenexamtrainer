@@ -15,14 +15,14 @@ test("character selection, shopping basket, checkout and receipt resume without 
  click("Ich habe Kopfschmerzen.");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("Guten Tag! Wo finde ich die Milch, bitte?");click("Zum Regal gehen");
  click("Zur Kasse gehen");expect(screen.getByRole("alert")).toHaveTextContent("Überprüfe deine Einkaufsliste");
- click("Brot hinzufügen");click("Milch hinzufügen");click("Milch hinzufügen");click("Äpfel hinzufügen");
+ click("Brot hinzufügen");expect(document.querySelector(".game-motion-scene .game-motion-actor")).toHaveAttribute("data-action","pickup");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"24%"});click("Milch hinzufügen");click("Milch hinzufügen");click("Äpfel hinzufügen");
  click("Käse hinzufügen");click("Zur Kasse gehen");expect(screen.getByRole("alert")).toBeInTheDocument();
  click("Käse entfernen");
  view.unmount();mount();await screen.findByRole("button",{name:"Ama"});
  expect(screen.getByRole("button",{name:"Ama"})).toHaveAttribute("aria-pressed","true");
  click("Abenteuer starten");
  expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
- click("Zur Kasse gehen");click("Ja, danke. Das ist alles.");click("Bezahlen");
+ click("Zur Kasse gehen");expect(document.querySelector(".a1-market-world")).toHaveAttribute("data-stage","checkout");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"78%"});click("Ja, danke. Das ist alles.");click("Bezahlen");
  click("12,50 Euro");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("11,50 Euro");click("Finish shopping");
  expect(screen.getByRole("heading",{name:"Kassenbon"})).toBeInTheDocument();
