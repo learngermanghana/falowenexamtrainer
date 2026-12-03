@@ -9,6 +9,7 @@ import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
 import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
+import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
 const COPY = {
@@ -59,8 +60,11 @@ export function decisionTotals(choices, count) {
 export default function DecisionWorld({ id, storageKey, world = getDecisionWorld(id), language = "de" }) {
   const copy = COPY[language];
   const immersive = language === "de" && id.startsWith("B1:");
+  const advancedDebate = language === "de" && id.startsWith("B2:");
   const advanced = useRef(null);
   const [history, setHistory] = useState([]);
+  const [chosenEvidence,setChosenEvidence]=useState([]);
+  function toggleEvidence(item){setChosenEvidence(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);}
   const [selected, setSelected] = useState(null);
   const [branchAnswer,setBranchAnswer]=useState(null);
   const [branches,setBranches]=useState([]);
@@ -89,6 +93,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   function replay() {
     advanced.current = null;
     setHistory([]);
+    setChosenEvidence([]);
     setBranches([]);
     setBranchAnswer(null);
     setSelected(null);
@@ -96,16 +101,17 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   }
 
   return (
-    <section className="world-mission decision-world" data-b1={immersive} aria-label={world.title} lang={language}>
+    <section className="world-mission decision-world" data-b1={immersive} data-b2={advancedDebate} aria-label={world.title} lang={language}>
       <header>
         <small>{id.split(":")[0]} · {copy.kind}</small>
         <h2>{world.title}</h2>
         <p>{world.intro}</p>
-        {immersive ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
+        {(immersive || advancedDebate) ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
       <GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
-      {world.evidence?.length > 0 && (
+      {advancedDebate && !done && <B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/>}
+      {!advancedDebate && world.evidence?.length > 0 && (
         <details className="decision-history" open>
           <summary>{copy.dossier}</summary>
           <ul>{world.evidence.map(item => <li key={item}>{item}</li>)}</ul>
@@ -129,7 +135,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         ))}</ol>
         <div className="interview-dialogue">
           <strong>{copy.reflection}</strong>
-          <p>{world.reflection}</p>
+          {advancedDebate ? <B2Argument world={world} history={history} evidence={chosenEvidence}/> : <p>{world.reflection}</p>}
           {immersive && <><B1SpeakingCoach/><B1AdventureReflection history={history} branches={branches}/></>}
           <small>{copy.recording}</small>
         </div>
@@ -149,6 +155,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         </div>
         {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer}/>}
         {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
+        {advancedDebate && <B2DebateTable world={world} round={round} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
             <button type="button" key={choice[0]} aria-pressed={selected === choice} disabled={Boolean(selected)}
@@ -158,6 +165,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         {selected && <>
           <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
           {immersive && <B1SpeakingCoach/>}
+          {advancedDebate && <B2Comparison key={history.length+":"+round.choices.indexOf(selected)} world={world} round={round} selected={selected}/>}
           <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
         </>}
