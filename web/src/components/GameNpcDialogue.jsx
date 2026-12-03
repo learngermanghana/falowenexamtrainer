@@ -13,7 +13,7 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
  useEffect(()=>{
   const synth=window.speechSynthesis;
   if(!synth||typeof window.SpeechSynthesisUtterance!=="function")return;
-  const refresh=()=>{try{setVoice(getLocalGermanVoice(synth.getVoices()));}catch{setVoice(null);}};
+  const refresh=()=>{try{setVoice(getLocalVoice(synth.getVoices(),language));}catch{setVoice(null);}};
   refresh();synth.addEventListener?.("voiceschanged",refresh);
   return()=>synth.removeEventListener?.("voiceschanged",refresh);
  },[language]);
@@ -28,7 +28,7 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
  function play(){
   if(speaking){stop();setSpeaking(false);return;}
   try{
-   const synth=window.speechSynthesis,local=getLocalGermanVoice(synth.getVoices());
+   const synth=window.speechSynthesis,local=getLocalVoice(synth.getVoices(),language);
    if(!local){setVoice(null);return;}
    document.dispatchEvent(new CustomEvent("falowen:npc-speech",{detail:active}));
    stop();synth.cancel();
