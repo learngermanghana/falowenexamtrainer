@@ -62,3 +62,14 @@ test("a full-course trial needs a server-issued permit", async () => {
     await expect(checkSignupDuplicate(applicant)).rejects.toMatchObject({code:"auth/duplicate-check-unavailable"});
   } finally { global.fetch = oldFetch; }
 });
+
+ test.each([[422,"two valid"],[429,"15 minutes"],[503,"temporarily unavailable"]])("explains HTTP %s with a support reference", async (status, expected) => {
+  const oldFetch = global.fetch;
+  const reference = "12345678-1234-1234-1234-123456789abc";
+  try {
+    global.fetch = jest.fn().mockResolvedValue({status,json:async()=>({reference,message:"private backend detail"})});
+    await expect(checkSignupDuplicate({})).rejects.toMatchObject({message:expect.stringContaining(expected),signupReason:"HTTP_"+status});
+    await expect(checkSignupDuplicate({})).rejects.toMatchObject({message:expect.stringContaining(reference)});
+    await expect(checkSignupDuplicate({})).rejects.not.toThrow("private backend detail");
+  } finally { global.fetch = oldFetch; }
+});
