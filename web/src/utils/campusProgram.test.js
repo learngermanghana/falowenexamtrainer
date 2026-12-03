@@ -88,10 +88,10 @@ describe("Falowen programme-aware Campus", () => {
   });
 });
 
-test("Games is German-only and its direct route cannot enter Kiswahili Campus",()=>{
+test("Games is available in both programmes without redirecting the shared route",()=>{
  const gameTabs=[...tabs,{section:"games",label:"Games"}];
  expect(getProgramCampusTabs(gameTabs,german)).toContainEqual({section:"games",label:"Games"});
- expect(getProgramCampusTabs(gameTabs,swahili).some(tab=>tab.section==="games")).toBe(false);
- expect(getProgramCourseRedirect({pathname:"/campus/games",studentProfile:swahili})).toBe("/campus/course");
+ expect(getProgramCampusTabs(gameTabs,swahili)).toContainEqual({section:"games",label:"Games"});
+ expect(getProgramCourseRedirect({pathname:"/campus/games",studentProfile:swahili})).toBeNull();
  expect(getProgramCourseRedirect({pathname:"/campus/games",studentProfile:german})).toBeNull();
 });
