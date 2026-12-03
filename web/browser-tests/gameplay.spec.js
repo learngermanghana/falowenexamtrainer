@@ -134,6 +134,7 @@ test("the room clue moves the avatar to the lamp", async ({ page, context }) => 
 test("the visual room game moves to the selected key", async ({ page, context }) => {
   await openGame(page, context, "A1-12.1");
   const key = page.getByRole("button", { name: "Select Schlüssel" });
+  await page.locator(".a1-room-scene").scrollIntoViewIfNeeded();
   await key.scrollIntoViewIfNeeded();
   await walk(page, ".a1-visual-game .game-motion-position", () => key.click());
 });
