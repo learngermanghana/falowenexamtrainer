@@ -18,7 +18,7 @@ test("housing choices produce consequences and participation reward without grad
  const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Wohnung B:/);expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("690 €");
  click("Weiter");click(/ruhigen Arbeitsplatz/);click("Weiter");click(/Vertrag und die Nebenkosten/);click("Bilanz ansehen");
- expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);expect(readGameStars("two","B1:4")).toBe(0);
+ expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);expect(readGameStars("two","B1:4")).toBe(0);
  click("Erneut spielen");expect(screen.getByText("Besichtigung")).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);
 });
 
@@ -32,7 +32,7 @@ test("dream planning records choices and gives a participation reward",()=>{
  const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/zwei Wochen eine Stadt besuchen/);expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("Ersparnisse");click("Weiter");
  expect(screen.getByText("Bisherige Entscheidungen")).toBeVisible();click(/Teilzeit arbeiten/);click("Weiter");click(/Abreise verschieben/);click("Bilanz ansehen");
- expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
+ expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
 });
 
 test("B1 days 8–14 map to interactive worlds with three rounds",()=>{
@@ -58,7 +58,7 @@ test("interview decisions preserve history and earn participation only at comple
  render(<DecisionWorld id="B1:19" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Termine organisiert/);click("Weiter");expect(readGameStars("one","B1:19")).toBe(0);
  click(/Fehler und wie/);click("Weiter");click(/Einarbeitung/);click("Bilanz ansehen");
- expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
+ expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
 });
 
 test("all 27 regular B1 days are interactive and speaking mock remains excluded",()=>{
@@ -68,7 +68,7 @@ test("all 27 regular B1 days are interactive and speaking mock remains excluded"
 });
 test("travel disruption choices can be revised and earn a local completion reward",()=>{
  render(<DecisionWorld id="B1:26" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
- click(/Bus um 14:20/);expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("später");click("Andere Entscheidung ausprobieren");click(/Direktzug um 14:30/);click("Weiter");click(/Gilt meine bisherige Fahrkarte/);click("Weiter");click(/voraussichtliche Ankunft/);click("Bilanz ansehen");expect(screen.getByText("Deine Bilanz")).toBeVisible();expect(readGameStars("one","B1:26")).toBe(1);expect(readGameStars("two","B1:26")).toBe(0);
+ click(/Bus um 14:20/);expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("später");click("Andere Entscheidung ausprobieren");click(/Direktzug um 14:30/);click("Weiter");click(/Gilt meine bisherige Fahrkarte/);click("Weiter");click(/voraussichtliche Ankunft/);click("Bilanz ansehen");expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(readGameStars("one","B1:26")).toBe(1);expect(readGameStars("two","B1:26")).toBe(0);
 });
 
 test("C1 first seven games contain fictional evidence dossiers and three rounds",()=>{
