@@ -6,6 +6,8 @@ import SwahiliDictionary from "./SwahiliDictionary";
 import SwahiliA1PracticeWorkbook from "./SwahiliA1PracticeWorkbook";
 import { SWAHILI_A1_PRACTICE_UNITS } from "../data/swahili/a1PracticeUnits";
 import SwahiliDaySixWorkbook from "./SwahiliDaySixWorkbook";
+import { readGameStars } from "../data/gameRewards";
+import { SWAHILI_GAME_WORLDS } from "../data/swahili/gameWorlds";
 import { SWAHILI_DAY_ONE } from "../data/swahili/dayOne";
 import { setDoc, getDoc, getDocs } from "../firebase";
 import { saveSwahiliWorkbook } from "../services/swahiliWorkbookService";
@@ -47,9 +49,47 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     expect(screen.getByRole("link", { name: "Fungua Somo la 1" }).getAttribute("href")).toBe("/swahili/day-1");
     expect(screen.getByRole("link", { name: "Fungua Somo la 6" }).getAttribute("href")).toBe("/swahili/day-6");
     expect(screen.getByText(/Personal progress is available in Campus/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Game" })).toBeNull();
     expect(getDoc).not.toHaveBeenCalled();
     fireEvent.change(screen.getByRole("textbox", { name: "Search lessons" }), { target: { value: "Mgahawani" } });
     expect(screen.queryByRole("link", { name: "Fungua Somo la 1" })).toBeNull();
+  });
+
+  it("opens and completes the game for each accessible level from the Course Book", async () => {
+    mockUser = { uid: "swahili-game-learner" };
+    mockStudentProfile = { program: "swahili", level: "B2" };
+    const storageKey = "falowen:swahili-games:v1:" + mockUser.uid;
+    render(<MemoryRouter><SwahiliCourseBook /></MemoryRouter>);
+    const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Game");
+
+    for (const [level, world] of Object.entries(SWAHILI_GAME_WORLDS)) {
+      fireEvent.change(screen.getByRole("combobox", { name: "Level" }), { target: { value: level } });
+      expect(await screen.findByRole("heading", { name: world.title })).toBeVisible();
+      expect(screen.getByRole("progressbar", { name: "Hatua ya mchezo" })).toHaveAttribute("value", "0");
+      expect(readGameStars(storageKey, level + ":swahili")).toBe(0);
+      for (const [index, round] of world.rounds.entries()) {
+        click(round.choices[0][0]);
+        expect(screen.getByText(round.choices[0][2])).toBeVisible();
+        click(index === world.rounds.length - 1 ? "Ona muhtasari" : "Endelea");
+      }
+      expect(screen.getByText(world.reflection)).toBeVisible();
+      expect(readGameStars(storageKey, level + ":swahili")).toBe(1);
+    }
+
+    click("Lessons");
+    expect(screen.getByRole("textbox", { name: "Search lessons" })).toBeVisible();
+    expect(setDoc).not.toHaveBeenCalled();
+    expect(saveSwahiliWorkbook).not.toHaveBeenCalled();
+  });
+
+  it("keeps Kiswahili game access within the selected enrollment", async () => {
+    mockUser = { uid: "swahili-a1-game-learner" };
+    mockStudentProfile = { program: "swahili", level: "A1" };
+    render(<MemoryRouter><SwahiliCourseBook /></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "Game" }));
+    expect(await screen.findByRole("heading", { name: SWAHILI_GAME_WORLDS.A1.title })).toBeVisible();
+    expect(screen.getAllByRole("option").map(option => option.value)).toEqual(["A1"]);
   });
 
   it("submits the Day 11 learner responses only after explicit confirmation", async () => {
@@ -140,13 +180,13 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     const selector = () => screen.getByRole("combobox", { name: "Level" });
     expect(selector().value).toBe("B1");
     expect(within(selector()).getAllByRole("option").map(option => option.value)).toEqual(["A1", "A2", "B1"]);
-    expect(screen.getByText("Ulimwengu wa ndoto (Zoezi)")).toBeTruthy();
+    expect(screen.getByText("Malengo, ndoto na mipango ya maisha")).toBeTruthy();
     expect(screen.queryByRole("link", { name: /Fungua Somo la/ })).toBeNull();
     expect(getDoc).not.toHaveBeenCalled();
 
     fireEvent.change(selector(), { target: { value: "A2" } });
     expect(screen.getByText("Mazungumzo mafupi (Zoezi)")).toBeTruthy();
-    expect(screen.queryByText("Ulimwengu wa ndoto (Zoezi)")).toBeNull();
+    expect(screen.queryByText("Malengo, ndoto na mipango ya maisha")).toBeNull();
     fireEvent.change(screen.getByRole("textbox", { name: "Search lessons" }), { target: { value: "mazungumzo" } });
     expect(screen.getByText("Mazungumzo mafupi (Zoezi)")).toBeTruthy();
     expect(screen.queryByText("Kuelezea watu (Zoezi)")).toBeNull();
@@ -156,7 +196,7 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     expect(await screen.findByText(/0 of 20 required assignments submitted/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Fungua Somo la 5" }).getAttribute("href")).toBe("/campus/course/swahili/day-5");
     fireEvent.change(selector(), { target: { value: "B1" } });
-    expect(screen.getByText("Ulimwengu wa ndoto (Zoezi)")).toBeTruthy();
+    expect(screen.getByText("Malengo, ndoto na mipango ya maisha")).toBeTruthy();
     expect(await screen.findByText(/0 of 3 required assignments submitted/)).toBeTruthy();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
     expect(screen.getAllByRole("link", { name: "Open workbook" })).toHaveLength(3);

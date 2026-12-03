@@ -1,14 +1,21 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import { useSwahiliProgress } from "../hooks/useSwahiliProgress";
 import { Link } from "react-router-dom";
 import { SWAHILI_LEVELS, summarizeSwahiliLevel } from "../data/swahili/curriculumRegistry";
 import { getAccessibleLevels, normalizeCourseLevel } from "../utils/levelAccess";
+import { ActivityRow } from "./LessonActivityNavigation";
 import CourseBookLevelSelector from "./CourseBookLevelSelector";
 import { styles } from "../styles";
 import { courseBookStyles as book } from "./courseBookStyles";
 import "./CourseTabResponsive.css";
 
 const primaryLink = { ...styles.primaryButton, ...styles.primaryButtonLink, minHeight: 44 };
+
+const SwahiliCourseGame = lazy(() => import("./SwahiliCourseGame"));
+const COURSE_TABS = [
+  { key: "lessons", label: "Lessons" },
+  { key: "game", label: "Game" },
+];
 
 const FILTERS = [
   { key: "all", label: "All lessons" },
@@ -31,6 +38,8 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const { lessons: LESSONS, published: PUBLISHED, required: ASSIGNMENTS, completed, reviewed, known: submissionKnown, next, percent, allSubmitted } = summarizeSwahiliLevel(level, records);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
+  const [activeTab, setActiveTab] = useState("lessons");
+  const gameOpen = personal && activeTab === "game";
 
   function selectLevel(nextLevel) {
     setLevelChoice({ uid, enrollment, level: nextLevel });
@@ -99,6 +108,18 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
           </p>
         </div>
       </section>
+
+      {personal && (
+        <nav className="lesson-activity-navigation" aria-label="Course Book activities">
+          <ActivityRow label="Kiswahili course activities" tabs={COURSE_TABS} activeKey={activeTab}
+            onSelect={setActiveTab} isLocked={() => false} primary />
+        </nav>
+      )}
+      {gameOpen ? (
+        <Suspense fallback={<p role="status">Inapakia mchezo…</p>}>
+          <SwahiliCourseGame key={`${uid}:${level}`} uid={uid} level={level} />
+        </Suspense>
+      ) : <>
 
       <section className="course-book-toolbar" style={book.toolbar}>
         <p style={{ ...styles.helperText, margin: 0 }}>{ASSIGNMENTS.length} published tutor-marked workbooks. Unpublished lessons are curriculum previews.</p>
@@ -169,8 +190,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
           </article>
         );
       })}
-
-
+      </>}
     </div>
   );
 }

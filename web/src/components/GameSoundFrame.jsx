@@ -1,7 +1,8 @@
 import React, { useRef, useSyncExternalStore } from "react";
 import { getMuted, getSoundRevision, playGameSound, setMuted, subscribeToMute } from "./gameAudio.js";
 
-export default function GameSoundFrame({ as: Element = "div", children, ...props }) {
+export default function GameSoundFrame({ as: Element = "div", children, language = "de", ...props }) {
+  const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
 
@@ -29,12 +30,12 @@ export default function GameSoundFrame({ as: Element = "div", children, ...props
           type="button"
           className="city-secondary"
           data-game-silent=""
-          lang="de"
-          aria-label="Spielton"
+          lang={language}
+          aria-label={swahili ? "Sauti ya mchezo" : "Spielton"}
           aria-pressed={!muted}
           onClick={() => { setMuted(!muted); if (muted) playGameSound("click"); }}
         >
-          Spielton {muted ? "aus" : "an"}
+          {swahili ? (muted ? "Washa sauti" : "Zima sauti") : `Spielton ${muted ? "aus" : "an"}`}
         </button>
       </div>
       {children}
