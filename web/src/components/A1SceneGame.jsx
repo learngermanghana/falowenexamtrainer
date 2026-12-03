@@ -1,6 +1,7 @@
 import { playAnswer, playGameSound } from "./gameAudio.js";
 import React, { useEffect, useRef, useState } from "react";
 import CityAvatar from "./CityAvatar";
+import GameMovement from "./GameMovement";
 import A1EnvironmentArt from "./A1EnvironmentArt";
 import { localGermanVoice } from "./A1SpeakingStudio";
 import { isCorrect, shuffledCards } from "../data/a1ChapterGames";
@@ -78,6 +79,7 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
         </div>
         {scene !== "room" && <ReadClue text={step.prompt} />}
       </div>
+      {scene !== "street" && <GameMovement character={character} position={scene==="room"?(solved?20+30*Math.max(0,objects.findIndex(o=>o.id===selected[0])):15):(solved?85:20+selected.length*15)} action={solved?(isCafe?"deliver":"pickup"):selected.length?"pickup":"idle"} item={isCafe?menu[selected[selected.length-1]]:objects.find(o=>o.id===selected[0])?.icon} revision={selected.length}/>}
       {scene === "room" && <div className="a1-scene-room" data-environment="room" data-solved={solved}>
         <A1EnvironmentArt kind="room" solved={solved} />
         {objects.map(({ id, label, icon, color }) => (
