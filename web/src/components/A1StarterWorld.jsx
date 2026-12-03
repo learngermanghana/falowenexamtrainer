@@ -5,6 +5,7 @@ import {saveGameStars,starsForErrors} from "../data/gameRewards";
 import GameProgress from "./GameProgress";
 import GameListen from "./GameListen";
 import "./CurriculumGames.css";
+import "./A1AdventurePolish.css";
 
 const icons={study:"📖",sleep:"🛏️",play:"⚽",home:"🏠",badge:"🪪",book:"📕",table:"🪑",bag:"🎒",coins:"🪙",work:"💼",pen:"🖊️",sun:"☀️",rain:"🌧️",snow:"❄️",swim:"🩳",umbrella:"☂️",suncream:"🧴",arm:"💪",head:"🙂",leg:"🦵",calendar:"📅","flag-de":"🇩🇪","flag-gh":"🇬🇭","flag-fr":"🇫🇷"};
 function School({time,person,say,solved}){
@@ -25,11 +26,15 @@ function ObjectArt({kind}){
 function ClockWorkshop({target,solved,onCheck}){
  const [hour,setHour]=useState(12),[minute,setMinute]=useState(0);
  const angle=(hour%12+minute/60)*30;
+ const [hourTurn,setHourTurn]=useState(0),[minuteTurn,setMinuteTurn]=useState(0);
+ function shiftHour(delta){setHour(n=>(n-1+delta+12)%12+1);setHourTurn(n=>n+delta*30);}
+ function shiftMinute(delta){setMinute(n=>(n+delta*15+60)%60);setMinuteTurn(n=>n+delta*90);setHourTurn(n=>n+delta*7.5);}
+
  const point=(degrees,length)=>[60+Math.sin(degrees*Math.PI/180)*length,60-Math.cos(degrees*Math.PI/180)*length];
- const h=point(angle,27),m=point(minute*6,40);
+
  return <div className="starter-clock-workshop" data-solved={solved}>
- <svg viewBox="0 0 120 120" role="img" aria-label={`Clock showing ${hour}:${String(minute).padStart(2,"0")}`}><circle cx="60" cy="60" r="56" fill="#fffdf3" stroke="#365875" strokeWidth="3"/>{Array.from({length:12},(_,i)=>i+1).map(n=>{const p=point(n*30,46);return <text key={n} x={p[0]} y={p[1]} textAnchor="middle" dominantBaseline="central" fontSize="9" fill="#23394d">{n}</text>;})}<path d={`M60 60L${h[0]} ${h[1]}`} stroke="#23394d" strokeWidth="5" strokeLinecap="round"/><path d={`M60 60L${m[0]} ${m[1]}`} stroke="#b55743" strokeWidth="3" strokeLinecap="round"/><circle cx="60" cy="60" r="3" fill="#23394d"/></svg>
- <div className="starter-clock-controls"><div><label>Stunde / hour <output>{hour}</output></label><button type="button" disabled={solved} aria-label="Previous hour" onClick={()=>setHour(n=>n===1?12:n-1)}>−</button><button type="button" disabled={solved} aria-label="Next hour" onClick={()=>setHour(n=>n===12?1:n+1)}>+</button></div><div><label>Minute <output>{String(minute).padStart(2,"0")}</output></label><button type="button" disabled={solved} aria-label="Previous quarter hour" onClick={()=>setMinute(n=>(n+45)%60)}>−</button><button type="button" disabled={solved} aria-label="Next quarter hour" onClick={()=>setMinute(n=>(n+15)%60)}>+</button></div></div>
+ <svg viewBox="0 0 120 120" role="img" aria-label={`Clock showing ${hour}:${String(minute).padStart(2,"0")}`}><circle cx="60" cy="60" r="56" fill="#fffdf3" stroke="#365875" strokeWidth="3"/>{Array.from({length:12},(_,i)=>i+1).map(n=>{const p=point(n*30,46);return <text key={n} x={p[0]} y={p[1]} textAnchor="middle" dominantBaseline="central" fontSize="9" fill="#23394d">{n}</text>;})}<path className="a1-clock-hand" d="M60 60V33" style={{transform:`rotate(${hourTurn+(angle-hourTurn)%30}deg)`}} stroke="#23394d" strokeWidth="5" strokeLinecap="round"/><path className="a1-clock-hand" d="M60 60V20" style={{transform:`rotate(${minuteTurn}deg)`}} stroke="#b55743" strokeWidth="3" strokeLinecap="round"/><circle cx="60" cy="60" r="3" fill="#23394d"/></svg>
+ <div className="starter-clock-controls"><div><label>Stunde / hour <output>{hour}</output></label><button type="button" disabled={solved} aria-label="Previous hour" onClick={()=>shiftHour(-1)}>−</button><button type="button" disabled={solved} aria-label="Next hour" onClick={()=>shiftHour(1)}>+</button></div><div><label>Minute <output>{String(minute).padStart(2,"0")}</output></label><button type="button" disabled={solved} aria-label="Previous quarter hour" onClick={()=>shiftMinute(-1)}>−</button><button type="button" disabled={solved} aria-label="Next quarter hour" onClick={()=>shiftMinute(1)}>+</button></div></div>
  {!solved&&<button type="button" onClick={()=>onCheck(hour===target[0]&&minute===target[1])}>Check clock</button>}</div>;
 }
 export default function A1StarterWorld({id,storageKey}){
