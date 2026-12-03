@@ -1,9 +1,10 @@
 import React,{useCallback,useEffect,useRef,useState} from "react";
 import CityAvatar from "./CityAvatar";
-import {getLocalGermanVoice} from "./GameListen";
+import {getLocalVoice} from "./GameListen";
 import "./GameNpcDialogue.css";
 
-export default function GameNpcDialogue({speaker,line,character="amina",reaction="neutral",reply=false,greeting=false}){
+export default function GameNpcDialogue({speaker,line,character="amina",reaction="neutral",reply=false,greeting=false,language="de"}){
+ const sw=language==="sw";
  const [voice,setVoice]=useState(null),[speaking,setSpeaking]=useState(false),[failed,setFailed]=useState(false);
  const active=useRef(null);
  const stop=useCallback(()=>{
@@ -15,7 +16,7 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
   const refresh=()=>{try{setVoice(getLocalGermanVoice(synth.getVoices()));}catch{setVoice(null);}};
   refresh();synth.addEventListener?.("voiceschanged",refresh);
   return()=>synth.removeEventListener?.("voiceschanged",refresh);
- },[]);
+ },[language]);
  useEffect(()=>{
   setSpeaking(false);setFailed(false);
   const hide=()=>{if(document.hidden){stop();setSpeaking(false);}};
@@ -23,7 +24,7 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
   const otherSpeech=e=>{if(e.detail!==active){stop();setSpeaking(false);}};
   document.addEventListener("visibilitychange",hide);window.addEventListener("pagehide",pagehide);document.addEventListener("falowen:npc-speech",otherSpeech);
   return()=>{stop();document.removeEventListener("visibilitychange",hide);window.removeEventListener("pagehide",pagehide);document.removeEventListener("falowen:npc-speech",otherSpeech);};
- },[line,stop]);
+ },[line,language,stop]);
  function play(){
   if(speaking){stop();setSpeaking(false);return;}
   try{
@@ -42,10 +43,10 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
  }
  return <div className="city-npc game-npc-dialogue" data-reaction={reaction} data-speaking={speaking} data-reply={reply}>
   <CityAvatar character={character} size={60} gesture={speaking?"talk":greeting?"wave":"idle"} expression={reaction}/>
-  <div className="game-npc-bubble"><strong>{speaker}</strong><p lang="de">{line}</p>
-   {voice&&<button type="button" className="city-secondary" data-game-silent="" onClick={play}>{speaking?"Audio stoppen":"Anhören"}</button>}
-   {!voice&&<small>Lokales Audio nicht verfügbar.</small>}
-   {failed&&<small>Audio nicht verfügbar. Lies den Text.</small>}
+  <div className="game-npc-bubble"><strong>{speaker}</strong><p lang={language}>{line}</p>
+   {voice&&<button type="button" className="city-secondary" data-game-silent="" onClick={play}>{speaking?(sw?"Simamisha sauti":"Audio stoppen"):(sw?"Sikiliza":"Anhören")}</button>}
+   {!voice&&<small>{sw?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}
+   {failed&&<small>{sw?"Sauti haipatikani. Soma maandishi.":"Audio nicht verfügbar. Lies den Text."}</small>}
   </div>
  </div>;
 }
