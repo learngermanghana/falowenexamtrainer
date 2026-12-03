@@ -24,3 +24,13 @@ export const isLikelyPhoneNumber = (value) => {
   const digitsOnly = cleaned.replace(/\D/g, "");
   return digitsOnly.length >= 7 && digitsOnly.length <= 15;
 };
+
+// Inspect the raw entry before normalization can silently remove punctuation.
+// Keep international letters, combining marks, spaces, apostrophes and hyphens.
+export const signupNameIssue = (value) => {
+  const raw = String(value || "");
+  if (/[^\p{L}\p{M}\s'’\-]/u.test(raw)) {
+    return "Enter your full official name without initials, full stops, numbers or other symbols. Hyphens and apostrophes are allowed.";
+  }
+  return "";
+};
