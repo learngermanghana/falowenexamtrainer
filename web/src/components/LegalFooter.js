@@ -4,7 +4,7 @@ const LEGAL_BASE = "https://legal.falowen.app";
 
 const links = [
   { label: "Enrollment Agreement", href: `${LEGAL_BASE}/#payment-agreement` },
-  { label: "Privacy", href: `${LEGAL_BASE}/#privacy-policy` },
+  { label: "Privacy", href: "https://www.falowen.app/privacy-policy" },
   { label: "Terms", href: `${LEGAL_BASE}/#terms-of-service` },
 ];
 

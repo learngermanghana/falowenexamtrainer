@@ -330,6 +330,21 @@
   ],
   "routes": [
     {
+      "src": "/privacy-policy/?",
+      "dest": "/privacy-policy.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "src": "/privacy/?",
+      "status": 308,
+      "headers": {
+        "Location": "/privacy-policy"
+      }
+    },
+    {
       "src": "/",
       "has": [
         {
