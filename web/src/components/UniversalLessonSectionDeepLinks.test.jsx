@@ -70,7 +70,7 @@ describe("universal lesson section deep links", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save Teil 1 as PDF" }));
     expect(printSpy).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "Teil 2 · Schreiben" }));
+    fireEvent.click(screen.getByRole("button", { name: "Teil 2 · Schreiben · Assignment" }));
     expect(screen.getByRole("button", { name: "Save Teil 2 as PDF" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Submit · Send work" }));
@@ -104,7 +104,7 @@ describe("universal lesson section deep links", () => {
     );
 
     await waitFor(() => expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("hoeren"));
-    expect(screen.getByRole("button", { name: "Teil 4 · Hören" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Teil 4 · Hören · Assignment" })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("does not expose a Hören deep link on A2 Day 14", () => {
@@ -114,7 +114,7 @@ describe("universal lesson section deep links", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.queryByRole("button", { name: "Teil 4 · Hören" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Teil 4 · Hören/ })).not.toBeInTheDocument();
   });
 
   test("gives B1 Music its own tab and preserves the Radio handoff", async () => {
@@ -127,7 +127,7 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByRole("region", { name: "Lesson overview" })).toHaveTextContent("Teil 1 · Sprechen");
     expect(screen.getByRole("button", { name: "Go to Submit →" })).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assignment" }));
     expect(screen.getByRole("button", { name: /Submit/ })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Music" }));
     expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("references");
