@@ -81,7 +81,7 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
       </div>
       {scene === "room" && <div className="a1-scene-room" data-environment="room" data-solved={solved}>
         <A1EnvironmentArt kind="room" solved={solved} />
-        <MovementActor character={character} position={solved?({lamp:25,book:50,bag:77}[selected[0]]??50):12} action={solved?"pickup":"idle"} item={objects.find(o=>o.id===selected[0])?.icon} revision={selected.length}/>
+        <MovementActor character={character} position={solved?({lamp:25,book:50,bag:77}[selected[0]]??50):12} action={solved?"pickup":"idle"} expression={solved?"happy":wrong?"retry":"neutral"} item={objects.find(o=>o.id===selected[0])?.icon} revision={selected.length}/>
         {objects.map(({ id, label, icon, color }) => (
           <button className="a1-detective-object" data-object={id} data-found={selected.includes(id)} data-missed={wrong && attempted===id}
             disabled={solved} key={id} type="button" aria-label={`${label}, ${color}`} onClick={() => tryTarget(id)}>
@@ -107,7 +107,7 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
       {isCafe && <div className="a1-scene-counter" data-environment="cafe" data-solved={solved}>
         <A1EnvironmentArt kind="cafe" solved={solved} />
         <div className="a1-cafe-customer" aria-hidden="true"><CityAvatar character="lukas" size={56}/><span>{solved?"✓":"…"}</span></div>
-        <div className="a1-cafe-motion-lane"><MovementActor character={character} position={solved?85:selected.length?20+60*(step.options.indexOf(selected[selected.length-1])+0.5)/step.options.length:12} action={solved?"deliver":selected.length?"pickup":"idle"} item={menu[selected[selected.length-1]]} revision={selected.length}/></div>
+        <div className="a1-cafe-motion-lane"><MovementActor character={character} position={solved?85:selected.length?20+60*(step.options.indexOf(selected[selected.length-1])+0.5)/step.options.length:12} action={solved?"deliver":selected.length?"pickup":"idle"} expression={solved?"happy":wrong?"retry":"neutral"} item={menu[selected[selected.length-1]]} revision={selected.length}/></div>
         <div className="a1-scene-menu" aria-label="Menu">
           {step.options.map(item => (
             <button key={item} type="button" data-missed={wrong && attempted===item} disabled={solved || selected.includes(item)} draggable={!solved && !selected.includes(item)}
