@@ -30,8 +30,10 @@ test("room clues and parcel deliveries advance by interacting with their scenes"
  mount();
  click("Day 4 · Kapitel 2: Zahlenjagd");
  click("Door 72");
+ expect(screen.getByRole("button",{name:"Door 72"})).toHaveAttribute("data-missed","true");
  expect(screen.getByRole("status")).toHaveTextContent("ones before und");
  click("Door 27");
+ expect(screen.getByRole("button",{name:"Door 27"})).toHaveAttribute("data-delivered","true");
  click("Next round");
  expect(screen.getByText("Hausnummer zweiundvierzig")).toBeInTheDocument();
  click("Door 42");
@@ -60,7 +62,7 @@ test("Café Counter takes orders through drag and tap", () => {
  const transfer = { setData: jest.fn(), getData: jest.fn(() => transfer.setData.mock.calls[0][1]) };
  fireEvent.dragStart(screen.getByRole("button", { name:"Wasser" }), { dataTransfer: transfer });
  fireEvent.drop(screen.getByLabelText("Order tray"), { dataTransfer: transfer });
- expect(screen.getByLabelText("Wasser")).toBeInTheDocument();
+ expect(screen.getByLabelText("Wasser")).toHaveAttribute("data-filled","true");
  click("Tee");
  click("Next round");
  click("Pizza");
