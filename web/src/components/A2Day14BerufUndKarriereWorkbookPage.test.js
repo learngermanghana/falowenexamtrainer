@@ -57,7 +57,7 @@ describe("A2 Day 14 Beruf und Karriere workbook", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /^Teil 3/ }));
 
-    expect(await screen.findByRole("heading", { name: "Teil 3 · Lesen (Exercise)" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Teil 3 · Lesen (Assignment)" })).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.queryByRole("heading", { name: "um ... zu + Infinitiv" })).not.toBeInTheDocument();
     });
