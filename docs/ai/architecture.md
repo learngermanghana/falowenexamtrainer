@@ -211,3 +211,5 @@ A1 Day 18 (`A1-12.1`), A2 Day 8 (`A2-3.8`) and B1 Day 4 (`B1-2.4`) have optional
 ### B1 optional decision games
 
 German B1 DecisionWorld missions show a local story timeline, tentative consequence deltas and optional speaking scaffolds for justification and negotiation. Only confirmed choices enter the timeline; reconsideration removes the preview. The authored scenario sequence and simulated points remain unchanged, and the completion star records participation, not proficiency. No recordings, AI requests or database writes are added. B2/C1 and Kiswahili retain their existing presentation.
+
+B1 role-play adds two fictional perspectives tied to existing consequence dimensions. Their speech and animations reflect tentative deltas, and the final outcome profile reflects confirmed totals (including ties). These are optional practice prompts, not new authored branches, real stakeholder opinions or language grades. No AI generation or recordings are used.
