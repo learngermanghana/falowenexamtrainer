@@ -125,8 +125,8 @@ describe("A2 and B1 course books", () => {
       </ActualMemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
-    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assignment", exact: true }));
+    const sections = within(screen.getByRole("group", { name: "Assignment sections" }));
     for (const part of [1, 2, 3, 4]) {
       const button = sections.getByRole("button", { name: new RegExp(`^Teil ${part} ·`) });
       expect(button).toBeEnabled();
@@ -136,7 +136,7 @@ describe("A2 and B1 course books", () => {
     expect(screen.queryByText(/class notes/i)).not.toBeInTheDocument();
   });
 
-  test("displays the canonical Day 1 writing task under Workbook", () => {
+  test("displays the canonical Day 1 writing task under Assignment", () => {
     const ActualMemoryRouter = jest.requireActual("react-router-dom").MemoryRouter;
     const entry = "/campus/course/a2-day-2-small-talk?radio=done";
     render(
@@ -147,9 +147,9 @@ describe("A2 and B1 course books", () => {
       </ActualMemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
-    const sections = within(screen.getByRole("group", { name: "Workbook sections" }));
-    fireEvent.click(sections.getByRole("button", { name: "Teil 2 · Schreiben" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assignment", exact: true }));
+    const sections = within(screen.getByRole("group", { name: "Assignment sections" }));
+    fireEvent.click(sections.getByRole("button", { name: "Teil 2 · Schreiben · Assignment" }));
     const writing = within(screen.getByRole("region", { name: "Teil 2 · Schreiben" }));
     const task = getA2GoetheWritingTask(1);
     expect(writing.getByRole("heading", { name: task.title })).toBeVisible();
@@ -254,13 +254,17 @@ describe("A2 and B1 course books", () => {
   });
 
   test("shows Falowen Radio before opening a B1 workbook", () => {
-    const firstView = render(
-      <MemoryRouter initialEntries={["/campus/course/b1-day-1"]}>
-        <RadioFirstWorkbookGate level="B1" day={1}>
-          <div>B1 Day 1 workbook interface</div>
-        </RadioFirstWorkbookGate>
-      </MemoryRouter>
+    const ActualMemoryRouter = jest.requireActual("react-router-dom").MemoryRouter;
+    const renderWorkbook = (url) => render(
+      <ActualMemoryRouter initialEntries={[url]}>
+        <MemoryRouter initialEntries={[url]}>
+          <RadioFirstWorkbookGate level="B1" day={1}>
+            <div>B1 Day 1 workbook interface</div>
+          </RadioFirstWorkbookGate>
+        </MemoryRouter>
+      </ActualMemoryRouter>
     );
+    const firstView = renderWorkbook("/campus/course/b1-day-1");
 
     expect(
       screen.getByRole("heading", { name: /^🎙️ Falowen Radio$/i }),
@@ -268,13 +272,7 @@ describe("A2 and B1 course books", () => {
     expect(screen.queryByText("B1 Day 1 workbook interface")).not.toBeInTheDocument();
     firstView.unmount();
 
-    render(
-      <MemoryRouter initialEntries={["/campus/course/b1-day-1?radio=done"]}>
-        <RadioFirstWorkbookGate level="B1" day={1}>
-          <div>B1 Day 1 workbook interface</div>
-        </RadioFirstWorkbookGate>
-      </MemoryRouter>
-    );
+    renderWorkbook("/campus/course/b1-day-1?radio=done");
 
     expect(screen.getByText("B1 Day 1 workbook interface")).toBeInTheDocument();
     expect(
