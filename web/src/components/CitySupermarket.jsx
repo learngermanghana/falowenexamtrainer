@@ -3,10 +3,13 @@ import React,{useEffect,useState} from "react";
 import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,newShop,restoreShop,changeBasket,goCheckout,answerDialogue,getCharacter} from "../data/falowenSupermarket";
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
+import GameMovement from "./GameMovement";
 
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
  const [choice,setChoice]=useState(null);
+ const [motion,setMotion]=useState({position:15,action:"idle",revision:0});
+ function move(position,action,item=""){setMotion(old=>({position,action,item,revision:old.revision+1}));}
  const [notice,setNotice]=useState("");
  const [storageFailed,setStorageFailed]=useState(false);
  const total=basketTotal(state.items);
@@ -18,15 +21,15 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
  function next(){
   if(!correct)return;
   playAdvance(state.stage==="payment");
-  setState(s=>answerDialogue(s,choice));setChoice(null);setNotice("");
+  move(state.stage==="payment"?90:state.stage==="checkout"?85:30,"walk");setState(s=>answerDialogue(s,choice));setChoice(null);setNotice("");
  }
  function checkout(){
   if(!basketMatches(state.items)){playAnswer(false);setNotice("Überprüfe deine Einkaufsliste. Check the items and quantities.");return;}
-  playAnswer(true);setState(goCheckout(state));setNotice("");
+  playAnswer(true);move(85,"walk");setState(goCheckout(state));setNotice("");
  }
  function reset(){
   if(state.stage!=="done"&&!window.confirm("Restart the shopping mission?"))return;
-  setStorageFailed(false);setState(newShop(state.best));setChoice(null);setNotice("");
+  move(15,"idle");setStorageFailed(false);setState(newShop(state.best));setChoice(null);setNotice("");
  }
  return <section className="city-shop" aria-label="Supermarket mission">
   <header className="city-shop-header">
@@ -34,6 +37,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <CityAvatar character={character} size={68}/>
   </header>
   <div className="city-shop-summary"><div><small>Restbudget</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
+  <GameMovement character={character} {...motion}/>
   {task&&<div className="city-dialogue">
    <div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.line}</p></div></div>
    <h3 lang="de">{task.prompt}</h3>
@@ -46,7 +50,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <div className="a1-shop-aisle"><div className="a1-shop-sign" aria-hidden="true">SUPERMARKT</div><div className="city-shelves a1-shop-shelves" aria-label="Supermarket shelves">
     {PRODUCTS.map((p,i)=><article key={p.id} className="city-product" data-in-basket={state.items[i]>0}>
      <span aria-hidden="true" className="city-product-icon">{p.icon}</span><strong>{p.name}</strong><small>{p.unit} · {euros(p.price)}</small>
-     <div className="city-quantity"><button type="button" className="city-secondary" aria-label={p.name+" entfernen"} disabled={state.items[i]===0} onClick={()=>{setState(s=>changeBasket(s,i,-1));setNotice("");}}>−</button><span aria-label={p.name+" Menge"}>{state.items[i]}</span><button type="button" className="city-secondary" aria-label={p.name+" hinzufügen"} disabled={total+p.price>BUDGET} onClick={()=>{setState(s=>changeBasket(s,i,1));setNotice("");}}>+</button></div>
+     <div className="city-quantity"><button type="button" className="city-secondary" aria-label={p.name+" entfernen"} disabled={state.items[i]===0} onClick={()=>{setState(s=>changeBasket(s,i,-1));setNotice("");}}>−</button><span aria-label={p.name+" Menge"}>{state.items[i]}</span><button type="button" className="city-secondary" aria-label={p.name+" hinzufügen"} disabled={total+p.price>BUDGET} onClick={()=>{move(20+60*i/Math.max(1,PRODUCTS.length-1),"pickup",p.icon);setState(s=>changeBasket(s,i,1));setNotice("");}}>+</button></div>
     </article>)}
    </div></div>
    <div className="a1-shopping-basket" aria-label="Shopping basket"><span aria-hidden="true">🛒</span><div><strong>Warenkorb</strong><div className="a1-basket-items">{PRODUCTS.map((p,i)=>state.items[i]>0?<span key={p.id+":"+state.items[i]} className="a1-basket-item" aria-label={state.items[i]+" × "+p.name}><span aria-hidden="true">{p.icon} × {state.items[i]}</span></span>:null)}{!state.items.some(n=>n>0)&&<small>Leer</small>}</div></div></div>
