@@ -1,3 +1,4 @@
+import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
 import React,{lazy,Suspense} from "react";
 import {CHAPTER_ADVENTURES,WORLDS,getDecisionWorld} from "../data/curriculumGameMetadata";
@@ -20,6 +21,19 @@ const RestaurantServiceGame=lazy(()=>import("./RestaurantServiceGame"));
 const RailwayJourney=lazy(()=>import("./RailwayJourney"));
 const JobInterviewGame=lazy(()=>import("./JobInterviewGame"));
 const WorldMission=lazy(()=>import("./WorldMission"));
+
+const instructionsByGame = new Map([
+  [A1StarterWorld, "Follow the prompt in each round. Tap a picture, put the words in order, or set the clock as shown. Use the feedback to try again, then select Next round."],
+  [A2PlanningMission, "Read each request and choose an item that fits the plan. Check the remaining time or budget if shown. Select Zum Plan hinzufügen to add your choice."],
+  [A2VisualMission, "Read what you are looking for, then tap the picture that matches. Compare the visible details if you need to try again, and continue once you find the match."],
+  [RailwayJourney, "Check the destination, time and budget. Select a train from the timetable and follow the prompts to complete the journey."],
+  [ChapterAdventure, "Pick a character, then select Abenteuer starten. Follow the mission prompts to choose items, locations or directions in the scene."],
+  [WorldMission, "Read the task and choose an answer. Select Hinweis for a hint if needed. After a correct answer, select Weiter to move on."],
+  [JobInterviewGame, "Read the interviewer's request and choose the document or response that fits. Use the feedback to try again, then continue to the next part of the interview."],
+  [RestaurantServiceGame, "Read each table’s order and use the plus and minus buttons to fill your tray. Serve the order, enter the total when asked and move on to the next table."],
+  [A1ChapterGames, "Follow the prompt to select an answer, arrange words, collect items or enter a number. When Check answer appears, use it to check your work. Continue when ready."],
+  [TopicGame, "Read the situation and choose a response. If you see a word bank, tap the words in order to build a sentence. Follow the feedback to finish the activity."],
+]);
 
 class GameLoadBoundary extends React.Component {
  constructor(props){super(props);this.state={failed:false};}
@@ -47,5 +61,13 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  else if(chapter&&storageKey)game=<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} initialChapter={chapter.id} initialVisual={Boolean(VISUAL_GAMES[chapter.id]&&["A1-2.3","A1-12.1"].includes(chapter.id))} embedded/>;
  else if(topic)game=<TopicGame game={topic}/>;
  else return null;
- return <GameSoundFrame className="curriculum-game-player city-games" key={storageKey+":"+identity}><GameLoadBoundary><Suspense fallback={<p role="status">Loading game…</p>}>{game}</Suspense></GameLoadBoundary></GameSoundFrame>;
+ const level = chapter ? "A1" : topic.level;
+ return (
+   <GameSoundFrame className="curriculum-game-player city-games" key={storageKey + ":" + identity}>
+     <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
+     <GameLoadBoundary>
+       <Suspense fallback={<p role="status">Loading game…</p>}>{game}</Suspense>
+     </GameLoadBoundary>
+   </GameSoundFrame>
+ );
 }

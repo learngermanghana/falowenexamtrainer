@@ -66,6 +66,13 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     for (const [level, world] of Object.entries(SWAHILI_GAME_WORLDS)) {
       fireEvent.change(screen.getByRole("combobox", { name: "Level" }), { target: { value: level } });
       expect(await screen.findByRole("heading", { name: world.title })).toBeVisible();
+      const summary = screen.getByText("How to play · English");
+      const help = summary.closest("details");
+      expect(help.open).toBe(level === "A1" || level === "A2");
+      if (!help.open) fireEvent.click(summary);
+      expect(help).toHaveAttribute("open");
+      expect(within(help).getByText("Jaribu chaguo jingine")).toHaveAttribute("lang", "sw");
+      fireEvent.click(summary);
       expect(screen.getByRole("progressbar", { name: "Hatua ya mchezo" })).toHaveAttribute("value", "0");
       expect(readGameStars(storageKey, level + ":swahili")).toBe(0);
       for (const [index, round] of world.rounds.entries()) {
