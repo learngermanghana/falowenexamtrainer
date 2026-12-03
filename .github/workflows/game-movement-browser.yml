@@ -32,7 +32,7 @@ jobs:
       - run: npm test
         working-directory: web/browser-tests
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
           name: game-movement-browser-results
           path: web/browser-tests/test-results/
