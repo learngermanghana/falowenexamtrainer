@@ -1,11 +1,13 @@
 import { playAdvance } from "./gameAudio.js";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { getDecisionWorld } from "../data/curriculumGameMetadata";
 export { getDecisionWorld } from "../data/curriculumGameMetadata";
 import { saveGameStars } from "../data/gameRewards";
 import "./CurriculumGames.css";
 import GameScene, { sceneKind } from "./GameScene";
 import GameListen from "./GameListen";
+import GameProgress from "./GameProgress";
+import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
 const COPY = {
   de: {
@@ -54,6 +56,8 @@ export function decisionTotals(choices, count) {
 
 export default function DecisionWorld({ id, storageKey, world = getDecisionWorld(id), language = "de" }) {
   const copy = COPY[language];
+  const immersive = language === "de" && id.startsWith("B1:");
+  const advanced = useRef(null);
   const [history, setHistory] = useState([]);
   const [selected, setSelected] = useState(null);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -68,26 +72,30 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   }, [done, storageKey, id]);
 
   function advance() {
+    if (!selected || done || advanced.current === history.length) return;
+    advanced.current = history.length;
     playAdvance(lastRound);
     setHistory(old => [...old, selected]);
     setSelected(null);
   }
 
   function replay() {
+    advanced.current = null;
     setHistory([]);
     setSelected(null);
     setSaveFailed(false);
   }
 
   return (
-    <section className="world-mission decision-world" aria-label={world.title} lang={language}>
+    <section className="world-mission decision-world" data-b1={immersive} aria-label={world.title} lang={language}>
       <header>
         <small>{id.split(":")[0]} · {copy.kind}</small>
         <h2>{world.title}</h2>
         <p>{world.intro}</p>
-        <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />
+        {immersive ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
       <GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />
+      {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {world.evidence?.length > 0 && (
         <details className="decision-history" open>
           <summary>{copy.dossier}</summary>
@@ -112,6 +120,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <div className="interview-dialogue">
           <strong>{copy.reflection}</strong>
           <p>{world.reflection}</p>
+          {immersive && <B1SpeakingCoach/>}
           <small>{copy.recording}</small>
         </div>
         <p role="status">{copy.complete}</p>
@@ -135,7 +144,8 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           ))}
         </div>
         {selected && <>
-          <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong><p>{selected[2]}</p></div>
+          <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
+          {immersive && <B1SpeakingCoach/>}
           <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
         </>}
