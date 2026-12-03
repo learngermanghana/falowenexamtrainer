@@ -9,12 +9,15 @@ export default function GameSoundFrame({ as: Element = "div", children, language
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
   const frame = useRef(null);
+  const interaction = useRef(false);
   const [reaction, setReaction] = useState(null);
   useEffect(() => subscribeToGameReaction((kind, revision) => {
-    if (frame.current?.contains(document.activeElement)) setReaction({kind, revision});
+    if (interaction.current || frame.current?.contains(document.activeElement)) setReaction(previous => ({kind, revision, streak: kind === "success" ? (previous?.streak || 0) + 1 : 0}));
   }), []);
 
   function captureClick(event) {
+    interaction.current = true;
+    queueMicrotask(() => { interaction.current = false; });
     clickRevision.current = null;
     const button = event.target.closest?.("button, summary");
     if (!button || button.matches(":disabled, [aria-disabled=true], [data-game-silent]")) return;
@@ -30,7 +33,10 @@ export default function GameSoundFrame({ as: Element = "div", children, language
     <Element
       {...props}
       ref={frame}
+      onDropCapture={() => { interaction.current = true; queueMicrotask(() => { interaction.current = false; }); }}
       data-game-audio=""
+      data-game-reaction={reaction?.kind}
+      data-game-reaction-cycle={reaction ? reaction.revision % 2 : undefined}
       onClickCapture={captureClick}
       onClick={handleClick}
     >
@@ -48,7 +54,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
         </button>
       </div>
       {level && day && <GameSoundtrack level={level} day={day} language={language} />}
-      {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : "✦"}</span>}
+      {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {children}
     </Element>
   );
