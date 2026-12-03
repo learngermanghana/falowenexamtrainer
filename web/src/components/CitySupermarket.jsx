@@ -4,6 +4,7 @@ import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
 import GameMovement from "./GameMovement";
+import GameNpcDialogue from "./GameNpcDialogue";
 
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
@@ -47,10 +48,10 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    </div>
   </GameMovement>
   {task&&<div className="city-dialogue">
-   <div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.line}</p></div></div>
+   <GameNpcDialogue key={state.stage+":prompt"} speaker={task.speaker} line={task.line} character={state.stage==="greeting"?"amina":"lukas"} reaction={choice!==null?(correct?"happy":"retry"):"neutral"} greeting={state.stage==="greeting"&&choice===null}/>
    <h3 lang="de">{task.prompt}</h3>
    {task.choices.map((opt,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{playAnswer(i===task.correct);setChoice(i);}}>{opt}</button>)}
-   {choice!==null&&<div role="status">{correct?<><p>Richtig! {task.feedback}</p><div className="city-npc"><span aria-hidden="true">👤</span><div><strong>{task.speaker}</strong><p lang="de">{task.reply}</p></div></div></>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>}</div>}
+   {choice!==null&&<div role="status">{correct?<><p>Richtig! {task.feedback}</p><GameNpcDialogue key={state.stage+":reply"} speaker={task.speaker} line={task.reply} character={state.stage==="greeting"?"amina":"lukas"} reaction="happy" reply/></>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>}</div>}
    {correct&&<button type="button" onClick={next}>{state.stage==="payment"?"Finish shopping":state.stage==="checkout"?"Bezahlen":"Zum Regal gehen"}</button>}
   </div>}
   {state.stage==="basket"&&<>
