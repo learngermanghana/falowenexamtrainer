@@ -229,3 +229,5 @@ B2 final visual polish adds a dashboard separating confirmed totals from tentati
 ### C1 optional academic lab
 
 German C1 DecisionWorld missions retain their existing authored evidence dossiers and simulation rounds. The academic lab adds ungraded learner annotations, fictional expert questions responsive to simulated tradeoffs, and a structured oral presentation using confirmed choices and annotations. Annotations exist only in mounted state and reset on replay. No external evidence retrieval, academic scoring, speech recording or additional backend services are introduced.
+
+C1 research phase adds a learner-authored provisional claim, evidence-to-claim relationships, source review criteria and chapter-specific hypothetical follow-up findings. The selected response is included in the final research summary. These annotations and notes are local mounted state and reset on replay; they do not modify authored round scores or verify real sources. No backend, recording or AI requests are added.
