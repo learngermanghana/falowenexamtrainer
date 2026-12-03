@@ -1,10 +1,12 @@
 import { getBackendUrl } from "../services/backendUrl";
 
 const REVIEW_MESSAGE = "Registration requires verification. It appears you may already have a Falowen account. Free trial access is limited to one trial per learner per language. Please sign in to your existing account or contact info@falowen.app for assistance.";
-const UNAVAILABLE_MESSAGE = "We could not verify your details right now. Your account has not been created. Please try again or contact info@falowen.app.";
+const UNAVAILABLE_MESSAGE = "Registration verification is temporarily unavailable. Please try again shortly or contact info@falowen.app.";
+const referenceSuffix = result => /^[a-f0-9-]{36}$/i.test(result?.reference || "") ? ` Support reference: ${result.reference}.` : "";
 
-const registrationError = (code, message) => {
-  const error = new Error(message);
+const registrationError = (code, message, result, reason) => {
+  const error = new Error(message + referenceSuffix(result));
+  error.signupReason = reason;
   error.code = code;
   return error;
 };
@@ -24,21 +26,23 @@ export async function checkSignupDuplicate({ name, email, phone, emergencyContac
       cache: "no-store",
     });
   } catch {
-    throw registrationError("auth/duplicate-check-unavailable", UNAVAILABLE_MESSAGE);
+    throw registrationError("auth/duplicate-check-unavailable", "Could not reach the registration verification service. Check your connection and try again. If the problem continues, contact info@falowen.app.", null, "REQUEST_FAILED");
   }
 
+  const result = await Promise.resolve().then(() => response.json()).catch(() => null);
   if (response.status === 409) {
-    throw registrationError("auth/duplicate-review-required", REVIEW_MESSAGE);
+    throw registrationError("auth/duplicate-review-required", REVIEW_MESSAGE, result, "REVIEW_REQUIRED");
   }
   if (response.status !== 200) {
     const message = response.status === 422
       ? "Please check your full name, email, and provide two valid, different contact numbers."
-      : UNAVAILABLE_MESSAGE;
-    throw registrationError("auth/duplicate-check-unavailable", message);
+      : response.status === 429
+        ? "Too many registration attempts. Please wait 15 minutes before trying again or contact info@falowen.app."
+        : UNAVAILABLE_MESSAGE;
+    throw registrationError("auth/duplicate-check-unavailable", message, result, `HTTP_${response.status}`);
   }
-  const result = await response.json().catch(() => null);
   if (result?.code !== "CLEAR") {
-    throw registrationError("auth/duplicate-check-unavailable", UNAVAILABLE_MESSAGE);
+    throw registrationError("auth/duplicate-check-unavailable", "The registration service returned an incomplete response. Please contact info@falowen.app if retrying does not help.", result, "INVALID_RESPONSE");
   }
   if (program) {
     if (!/^[a-f0-9]{48}$/.test(result.permit || "")) {

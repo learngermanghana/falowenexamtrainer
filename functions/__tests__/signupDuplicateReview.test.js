@@ -128,3 +128,14 @@ test("public review endpoint returns only a generic response without student det
   assert.equal(response.headers["Cache-Control"], "no-store");
   assert.doesNotMatch(JSON.stringify(response.body), /secret-student-code|private@example.com|Private Person/);
 });
+
+ test("verification failure returns a safe support reference without exposing backend details", async () => {
+  let handler;
+  registerSignupDuplicateReviewRoutes({post(path,fn){handler=fn;}}, {admin:{firestore(){throw Object.assign(new Error("private database detail"),{code:14});}}});
+  const response={set(){},status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
+  await handler({headers:{"x-forwarded-for":"203.0.113.42"},body:applicant},response);
+  assert.equal(response.statusCode,503);
+  assert.equal(response.body.code,"CHECK_UNAVAILABLE");
+  assert.match(response.body.reference,/^[a-f0-9-]{36}$/);
+  assert.doesNotMatch(JSON.stringify(response.body),/private database detail|ama.new@example.com/);
+});
