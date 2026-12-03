@@ -2,6 +2,7 @@ import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useState,useEffect,useRef} from "react";
 import "./CurriculumGames.css";
 import GameScene from "./GameScene";
+import {useGameCheckpoint,useSaveGameCheckpoint,boundedInteger} from "./useGameCheckpoint";
 import GameProgress from "./GameProgress";
 import GameListen from "./GameListen";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
@@ -22,7 +23,10 @@ const euro=n=>(n/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const keyFor=k=>k+":A2:8:restaurant:v2";
 export function readRestaurantBest(k){if(!k)return false;try{return localStorage.getItem(keyFor(k))==="true";}catch{return false;}}
 export default function RestaurantServiceGame({storageKey}){
- const [table,setTable]=useState(0),[variant,setVariant]=useState(0),[stage,setStage]=useState("order"),[tray,setTray]=useState({}),[bill,setBill]=useState(""),[feedback,setFeedback]=useState(""),[errors,setErrors]=useState(0),[earned,setEarned]=useState(0),[saveError,setSaveError]=useState(false);
+ const checkpointKey=storageKey?keyFor(storageKey)+":checkpoint":null;
+ const saved=useGameCheckpoint(checkpointKey,s=>s&&boundedInteger(s.table,orders.length)&&boundedInteger(s.variant,orders.length-1)&&["order","bill","paid"].includes(s.stage)&&s.tray&&typeof s.tray==="object"&&!Array.isArray(s.tray)&&Object.entries(s.tray).every(([id,n])=>menu.some(m=>m.id===id)&&boundedInteger(n,5))&&typeof s.bill==="string"&&s.bill.length<=32&&boundedInteger(s.errors,100000)&&boundedInteger(s.earned,100000));
+ const [table,setTable]=useState(saved?.table??0),[variant,setVariant]=useState(saved?.variant??0),[stage,setStage]=useState(saved?.stage??"order"),[tray,setTray]=useState(saved?.tray??{}),[bill,setBill]=useState(saved?.bill??""),[feedback,setFeedback]=useState(""),[errors,setErrors]=useState(saved?.errors??0),[earned,setEarned]=useState(saved?.earned??0),[saveError,setSaveError]=useState(false);
+ useSaveGameCheckpoint(checkpointKey,{table,variant,stage,tray,bill,errors,earned});
  const accepted=useRef(null);
  const done=table===orders.length;
  useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:8",starsForErrors(errors,4));},[done,storageKey,errors]);
