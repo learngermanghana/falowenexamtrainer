@@ -137,7 +137,7 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Falowen Games
 
-The reusable `GameMovement` SVG/CSS track provides decorative, event-driven character movement for the supermarket, Room Detective and Café Counter. It uses existing avatar art, finite animations and reduced-motion CSS. Existing controls, scoring and local progress remain authoritative; no network requests, new dependencies or server jobs are introduced. Parcel Delivery and train scenes retain their existing movement. Other games can adopt this component separately.
+The reusable `GameMovement` SVG/CSS track provides decorative, event-driven character movement for the supermarket, Room Detective and Café Counter. It uses existing avatar art, finite animations and reduced-motion CSS. Existing controls, scoring and local progress remain authoritative; no network requests, new dependencies or server jobs are introduced. Parcel Delivery and train scenes retain their existing movement. The supermarket now uses the same actor within a locally illustrated shop with product shelf positions, entrance, trolley and cashier; the original accessible product controls and game state drive its motion. Restored stages initialize the actor at the corresponding location. Other games can adopt this scene mode separately.
 
 German curriculum games and Kiswahili Course Book games provide a short
 English **How to play** panel for controls and round flow. It opens by default
