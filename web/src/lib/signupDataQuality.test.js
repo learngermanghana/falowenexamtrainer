@@ -1,5 +1,6 @@
 import {
   isFullName,
+  signupNameIssue,
   isLikelyPhoneNumber,
   normalizeEmail,
   normalizePersonName,
@@ -25,4 +26,11 @@ describe("signupDataQuality", () => {
     expect(isLikelyPhoneNumber(" +233 55 123 4567 ")).toBe(true);
     expect(isLikelyPhoneNumber("1234")).toBe(false);
   });
+});
+
+ test.each(["Ama.", "A. Mensah", "Ama2", "Ama@"] )("flags invalid raw name %s", name => {
+  expect(signupNameIssue(name)).not.toBe("");
+});
+ test.each(["Ama", "Anne-Marie", "O’Connor", "Núñez", "A\u0301ma", ""])("allows legitimate name entry %s", name => {
+  expect(signupNameIssue(name)).toBe("");
 });
