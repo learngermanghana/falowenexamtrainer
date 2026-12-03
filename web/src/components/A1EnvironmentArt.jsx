@@ -1,7 +1,7 @@
 import React from "react";
 
 // Decorative art never intercepts input or supplies answers.
-export default function A1EnvironmentArt({kind,solved=false}){
+export default function A1EnvironmentArt({kind,solved=false,language="de"}){
  return <svg className="a1-environment-art" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
  {kind==="room"?<>
  <rect width="600" height="260" fill="#f2dfbc"/><rect y="185" width="600" height="75" fill="#b88a62"/>
@@ -23,7 +23,7 @@ export default function A1EnvironmentArt({kind,solved=false}){
  <path d="M0 211H600" stroke="#e3d7bf" strokeWidth="17"/>
  </>:<>
  <rect width="600" height="260" fill="#f3dfc7"/><rect y="0" width="600" height="45" fill="#75463e"/>
- <path d="M0 45H600" stroke="#ccaa79" strokeWidth="5"/><text x="300" y="30" fill="#fff6df" textAnchor="middle" fontSize="20" fontWeight="bold" letterSpacing="4">CAFÉ</text>
+ <path d="M0 45H600" stroke="#ccaa79" strokeWidth="5"/><text x="300" y="30" fill="#fff6df" textAnchor="middle" fontSize="20" fontWeight="bold" letterSpacing="4">{language==="sw"?"MGAHAWA":"CAFÉ"}</text>
  <rect x="30" y="65" width="124" height="95" rx="6" fill="#a5cad8" stroke="#fff8e9" strokeWidth="7"/><path d="M92 65V160M30 111H154" stroke="#fff8e9" strokeWidth="5"/>
  <rect x="410" y="62" width="156" height="110" rx="5" fill="#a17a59"/>
  <path d="M410 95H566M410 132H566" stroke="#704e3b" strokeWidth="7"/>
