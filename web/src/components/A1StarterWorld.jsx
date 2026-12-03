@@ -1,7 +1,8 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
-import React,{useEffect,useState} from "react";
+import React,{useEffect,useState,useRef} from "react";
 import {A1_STARTER} from "../data/a1StarterWorlds";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
+import GameProgress from "./GameProgress";
 import GameListen from "./GameListen";
 import "./CurriculumGames.css";
 
@@ -26,7 +27,7 @@ function ClockWorkshop({target,solved,onCheck}){
  const angle=(hour%12+minute/60)*30;
  const point=(degrees,length)=>[60+Math.sin(degrees*Math.PI/180)*length,60-Math.cos(degrees*Math.PI/180)*length];
  const h=point(angle,27),m=point(minute*6,40);
- return <div className="starter-clock-workshop">
+ return <div className="starter-clock-workshop" data-solved={solved}>
  <svg viewBox="0 0 120 120" role="img" aria-label={`Clock showing ${hour}:${String(minute).padStart(2,"0")}`}><circle cx="60" cy="60" r="56" fill="#fffdf3" stroke="#365875" strokeWidth="3"/>{Array.from({length:12},(_,i)=>i+1).map(n=>{const p=point(n*30,46);return <text key={n} x={p[0]} y={p[1]} textAnchor="middle" dominantBaseline="central" fontSize="9" fill="#23394d">{n}</text>;})}<path d={`M60 60L${h[0]} ${h[1]}`} stroke="#23394d" strokeWidth="5" strokeLinecap="round"/><path d={`M60 60L${m[0]} ${m[1]}`} stroke="#b55743" strokeWidth="3" strokeLinecap="round"/><circle cx="60" cy="60" r="3" fill="#23394d"/></svg>
  <div className="starter-clock-controls"><div><label>Stunde / hour <output>{hour}</output></label><button type="button" disabled={solved} aria-label="Previous hour" onClick={()=>setHour(n=>n===1?12:n-1)}>−</button><button type="button" disabled={solved} aria-label="Next hour" onClick={()=>setHour(n=>n===12?1:n+1)}>+</button></div><div><label>Minute <output>{String(minute).padStart(2,"0")}</output></label><button type="button" disabled={solved} aria-label="Previous quarter hour" onClick={()=>setMinute(n=>(n+45)%60)}>−</button><button type="button" disabled={solved} aria-label="Next quarter hour" onClick={()=>setMinute(n=>(n+15)%60)}>+</button></div></div>
  {!solved&&<button type="button" onClick={()=>onCheck(hour===target[0]&&minute===target[1])}>Check clock</button>}</div>;
@@ -34,23 +35,24 @@ function ClockWorkshop({target,solved,onCheck}){
 export default function A1StarterWorld({id,storageKey}){
  const world=A1_STARTER[id];
  const [round,setRound]=useState(0),[chosen,setChosen]=useState(null),[tiles,setTiles]=useState([]),[errors,setErrors]=useState(0),[wrong,setWrong]=useState(false),[solved,setSolved]=useState(false),[replay,setReplay]=useState(0),[saveFailed,setSaveFailed]=useState(false);
+ const advanced=useRef(null);
  const current=world.rounds[round],done=!current;
  useEffect(()=>{if(done&&storageKey&&!saveGameStars(storageKey,id,starsForErrors(errors)))setSaveFailed(true);},[done,storageKey,id,errors]);
  function pick(i){if(solved)return;setChosen(i);const ok=i===current.answer;playAnswer(ok);setSolved(ok);setWrong(!ok);if(!ok)setErrors(n=>n+1);}
  function checkClock(ok){playAnswer(ok);setSolved(ok);setWrong(!ok);if(!ok)setErrors(n=>n+1);}
  function check(){const ok=tiles.length===current.target.length&&tiles.every((i,j)=>current.tiles[i]===current.target[j]);playAnswer(ok);setSolved(ok);setWrong(!ok);if(!ok)setErrors(n=>n+1);}
  function clear(){setChosen(null);setTiles([]);setWrong(false);setSolved(false);}
- function next(){playAdvance(round===world.rounds.length-1);clear();setRound(n=>n+1);}
- function restart(){clear();setRound(0);setErrors(0);setReplay(n=>n+1);setSaveFailed(false);}
+ function next(){if(!solved||advanced.current===round)return;advanced.current=round;playAdvance(round===world.rounds.length-1);clear();setRound(n=>n+1);}
+ function restart(){advanced.current=null;clear();setRound(0);setErrors(0);setReplay(n=>n+1);setSaveFailed(false);}
  const ordered=items=>items.map((_,i)=>(i+replay)%items.length);
- return <section className="world-mission a1-starter-world" lang="de" aria-label={world.name}>
- <header><small>A1 · {world.icon} · Visual mission</small><h2>{world.name}</h2><progress value={round} max={world.rounds.length} aria-label="Mission progress"/></header>
+ return <section className="world-mission a1-starter-world" data-world-kind={world.kind} data-solved={solved} lang="de" aria-label={world.name}>
+ <header><small>A1 · {world.icon} · Visual mission</small><h2>{world.name}</h2><GameProgress value={round} max={world.rounds.length} label="Mission progress"/></header>
  {done?<div role="status" className="interview-result"><h3>Sehr gut gemacht!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))} · Mission complete</p><button type="button" onClick={restart}>Play again</button></div>:<>
  {world.kind==="letter"&&<div className="starter-letter"><small>AN: Frau Müller</small>{world.rounds.slice(0,round+(solved?1:0)).map((r,i)=><p key={i}>{r.reply}</p>)}<span aria-hidden="true">✉</span></div>}
  {world.kind==="negation"&&round===0&&<div className="starter-shelf" aria-label="Shelf with a book, an empty space and a bag"><span>📕</span><span className="starter-empty">?</span><span>🎒</span></div>}
  {world.kind==="greetings"&&<School time={current.time} person={current.person} say={solved?current.reply:current.say} solved={solved}/>}
- <div className="interview-dialogue"><small>Round {round+1} / {world.rounds.length}</small><p>{current.prompt}</p><small lang="en">{current.hint}</small><GameListen text={current.prompt}/></div>
- {current.clock?<ClockWorkshop key={round+":"+replay} target={current.clock} solved={solved} onCheck={checkClock}/>:current.tiles?<><div className="starter-tile-tray" aria-label="Your answer">{tiles.length?tiles.map(i=><button type="button" key={i} disabled={solved} aria-label={"Remove "+current.tiles[i]} onClick={()=>{setTiles(old=>old.filter(j=>j!==i));setWrong(false);}}>{current.tiles[i]}</button>):<span>Tap the tiles below.</span>}</div><div className="starter-tile-bank">{ordered(current.tiles).map(i=><button key={i} type="button" disabled={solved||tiles.includes(i)||tiles.length>=current.target.length} onClick={()=>{setTiles(old=>[...old,i]);setWrong(false);}}>{current.tiles[i]}</button>)}</div>{!solved&&<button type="button" disabled={tiles.length!==current.target.length} onClick={check}>Check</button>}</>:current.objects?<div className="visual-mission-grid">{ordered(current.objects).map(i=><button type="button" className="visual-mission-object" key={i} aria-pressed={chosen===i} disabled={solved} onClick={()=>pick(i)}><ObjectArt kind={current.objects[i][0]}/><strong>{current.objects[i][1]}</strong></button>)}</div>:<div className="decision-options">{ordered(current.options).map(i=><button type="button" key={i} aria-pressed={chosen===i} disabled={solved} onClick={()=>pick(i)}>{current.options[i]}</button>)}</div>}
+ <div key={round} className="interview-dialogue game-step-enter"><small>Round {round+1} / {world.rounds.length}</small><p>{current.prompt}</p><small lang="en">{current.hint}</small><GameListen text={current.prompt}/></div>
+ {current.clock?<ClockWorkshop key={round+":"+replay} target={current.clock} solved={solved} onCheck={checkClock}/>:current.tiles?<><div className="starter-tile-tray" aria-label="Your answer">{tiles.length?tiles.map(i=><button type="button" key={i} disabled={solved} aria-label={"Remove "+current.tiles[i]} onClick={()=>{setTiles(old=>old.filter(j=>j!==i));setWrong(false);}}>{current.tiles[i]}</button>):<span>Tap the tiles below.</span>}</div><div className="starter-tile-bank">{ordered(current.tiles).map(i=><button key={i} type="button" disabled={solved||tiles.includes(i)||tiles.length>=current.target.length} onClick={()=>{setTiles(old=>[...old,i]);setWrong(false);}}>{current.tiles[i]}</button>)}</div>{!solved&&<button type="button" disabled={tiles.length!==current.target.length} onClick={check}>Check</button>}</>:current.objects?<div className="visual-mission-grid">{ordered(current.objects).map(i=><button type="button" className="visual-mission-object" data-object-kind={current.objects[i][0]} data-correct={solved&&chosen===i} key={i} aria-pressed={chosen===i} disabled={solved} onClick={()=>pick(i)}><ObjectArt kind={current.objects[i][0]}/><strong>{current.objects[i][1]}</strong></button>)}</div>:<div className="decision-options">{ordered(current.options).map(i=><button type="button" key={i} aria-pressed={chosen===i} disabled={solved} onClick={()=>pick(i)}>{current.options[i]}</button>)}</div>}
  {wrong&&<p role="status">Try again. {current.hint}</p>}
  {solved&&<div className="interview-result"><p role="status">Richtig! {current.reply}</p><button type="button" onClick={next}>{round===world.rounds.length-1?"Finish mission":"Next round"}</button></div>}
  </>}{saveFailed&&<p>Progress could not be saved on this device.</p>}<small lang="en">Optional practice · no grades · saved on this device</small></section>;
