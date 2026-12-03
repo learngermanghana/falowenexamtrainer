@@ -2,15 +2,17 @@ import React from "react";
 import { useSwahiliSignedAudio } from "../hooks/useSwahiliSignedAudio";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR, WorkbookTabNav } from "./StandardWorkbookComponents";
+import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR } from "./StandardWorkbookComponents";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import { GrammarSelfCheck } from "./MgahawaniGrammarPractice";
-import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import SwahiliAssignmentReview, { useSwahiliAssignment } from "./SwahiliAssignmentReview";
+import {getSwahiliLessonGame} from "../data/swahili/lessonGames";
+import SwahiliCourseGame from "./SwahiliCourseGame";
 import "./SwahiliCourseBook.css";
 
-const tabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
+const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
   tab.key === "submit" ? { ...tab, label: "Review & Submit", description: "Review and submit your work" } : tab);
 
 export default function SwahiliA1PracticeWorkbook({ lesson, preview = false }) {
@@ -21,6 +23,7 @@ export default function SwahiliA1PracticeWorkbook({ lesson, preview = false }) {
 
 function PracticeWorkbook({ lesson, preview }) {
   const { user } = useAuth();
+  const tabs = !preview && getSwahiliLessonGame("A1",lesson.day) ? [...baseTabs,{key:"game",label:"Game"}] : baseTabs;
   const [activeTab, selectTab] = useSwahiliWorkbookTab(tabs);
   const assignment = useSwahiliAssignment(lesson, preview, activeTab, lesson.reading.questions, lesson.listening?.questions);
   const { writing, setWriting, reading, setReading, listeningAnswers, setListeningAnswers } = assignment;
@@ -47,7 +50,7 @@ function PracticeWorkbook({ lesson, preview }) {
             onClick={() => selectTab("references")}>Angalia Kalenda · Maneno ya wimbo na maswali</button>
         )}
       </header>
-      {aiLecture && aiLecture.placement !== "grammar" && (
+      {activeTab !== "game" && aiLecture && aiLecture.placement !== "grammar" && (
         <section className="swahili-book__tile" aria-labelledby={lectureHeadingId}>
           <h2 id={lectureHeadingId}>{aiLecture.title}</h2>
           <iframe title={aiLecture.title} loading="lazy" allowFullScreen
@@ -56,9 +59,9 @@ function PracticeWorkbook({ lesson, preview }) {
           <a href={`https://youtu.be/${aiLecture.youtubeId}`} target="_blank" rel="noreferrer">Tazama kwenye YouTube</a>
         </section>
       )}
-      <WorkbookTabNav activeTab={activeTab} onChange={selectTab} tabs={tabs}
-        ariaLabel={lesson.chapter + " workbook sections"} renderLegacyGrammarPanel={false} />
+      <SwahiliLessonTabs activeTab={activeTab} onChange={selectTab} tabs={tabs} level="A1" day={lesson.day} preview={preview} ariaLabel={lesson.chapter + " workbook sections"} />
       <section className="swahili-book__card swahili-book__activity" role="tabpanel" tabIndex={-1}>
+        {activeTab === "game" && <SwahiliCourseGame level="A1" day={lesson.day} uid={user?.uid}/>}
         {activeTab === "references" && <>
           <h2>Music · Muziki</h2>
           {hasLessonSong && <WorkbookDayMusic level="A1" day={lesson.day} program="swahili" hideLegacyNotes compact />}
