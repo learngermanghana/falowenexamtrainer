@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from "react";
+import React,{useCallback,useEffect,useRef,useState} from "react";
 import CityAvatar from "./CityAvatar";
 import {getLocalGermanVoice} from "./GameListen";
 import "./GameNpcDialogue.css";
@@ -6,9 +6,9 @@ import "./GameNpcDialogue.css";
 export default function GameNpcDialogue({speaker,line,character="amina",reaction="neutral",reply=false,greeting=false}){
  const [voice,setVoice]=useState(null),[speaking,setSpeaking]=useState(false),[failed,setFailed]=useState(false);
  const active=useRef(null);
- function stop(){
+ const stop=useCallback(()=>{
   if(active.current){const u=active.current;active.current=null;u.onend=null;u.onerror=null;try{window.speechSynthesis?.cancel();}catch{}}
- }
+ },[]);
  useEffect(()=>{
   const synth=window.speechSynthesis;
   if(!synth||typeof window.SpeechSynthesisUtterance!=="function")return;
@@ -20,20 +20,23 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
   setSpeaking(false);setFailed(false);
   const hide=()=>{if(document.hidden){stop();setSpeaking(false);}};
   const pagehide=()=>{stop();setSpeaking(false);};
-  document.addEventListener("visibilitychange",hide);window.addEventListener("pagehide",pagehide);
-  return()=>{stop();document.removeEventListener("visibilitychange",hide);window.removeEventListener("pagehide",pagehide);};
- },[line]);
+  const otherSpeech=e=>{if(e.detail!==active){stop();setSpeaking(false);}};
+  document.addEventListener("visibilitychange",hide);window.addEventListener("pagehide",pagehide);document.addEventListener("falowen:npc-speech",otherSpeech);
+  return()=>{stop();document.removeEventListener("visibilitychange",hide);window.removeEventListener("pagehide",pagehide);document.removeEventListener("falowen:npc-speech",otherSpeech);};
+ },[line,stop]);
  function play(){
   if(speaking){stop();setSpeaking(false);return;}
   try{
    const synth=window.speechSynthesis,local=getLocalGermanVoice(synth.getVoices());
    if(!local){setVoice(null);return;}
+   document.dispatchEvent(new CustomEvent("falowen:npc-speech",{detail:active}));
    stop();synth.cancel();
    const u=new window.SpeechSynthesisUtterance(line);u.voice=local;u.lang=local.lang;u.rate=.9;
    active.current=u;
    u.onend=()=>{if(active.current===u){active.current=null;setSpeaking(false);}};
    u.onerror=()=>{if(active.current===u){active.current=null;setSpeaking(false);setFailed(true);}};
    document.dispatchEvent(new Event("falowen:game-listen"));
+   u.onstart=()=>{if(active.current===u)setSpeaking(true);};
    setFailed(false);setSpeaking(true);synth.speak(u);
   }catch{stop();setSpeaking(false);setFailed(true);}
  }
