@@ -3,6 +3,7 @@ import React,{useEffect,useState} from "react";
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
 import GameMovement from "./GameMovement";
+import GameNpcDialogue from "./GameNpcDialogue";
 import {euros,getCharacter} from "../data/falowenSupermarket";
 import {MENU,TRAINS,RESTAURANT_BUDGET,TRAIN_BUDGET,restaurantTotal,newAdventure,restoreAdventure,selectAdventure,confirmAdventure,dialogueFor,answerAdventure} from "../data/falowenCityAdventures";
 
@@ -45,9 +46,10 @@ export default function CityLocationAdventure({kind,storageKey,character,onBack,
       </div>
     </div>
   </GameMovement>}
-  {task&&<div className="city-dialogue"><div className="city-npc"><span aria-hidden="true">{restaurant?"👨‍🍳":"🚉"}</span><div><strong>{task.speaker}</strong><p lang="de">{task.line}</p></div></div><h3 lang="de">{task.prompt}</h3>
+  {task&&<div className="city-dialogue"><GameNpcDialogue key={state.stage+":prompt"} speaker={task.speaker} line={task.line} character={restaurant?"lukas":"amina"} reaction={choice!==null?(correct?"happy":"retry"):"neutral"} greeting={state.stage==="greeting"&&choice===null}/><h3 lang="de">{task.prompt}</h3>
   {task.choices.map((option,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{playAnswer(i===task.correct);setChoice(i);}}>{option}</button>)}
   {choice!==null&&<p role="status">{correct?"Richtig! "+task.feedback:"Nicht ganz richtig. Versuch es noch einmal!"}</p>}
+  {correct&&<GameNpcDialogue key={state.stage+":reply"} speaker={task.speaker} character={restaurant?"lukas":"amina"} reaction="happy" reply line={restaurant?({greeting:"Hier ist die Speisekarte, bitte.",order:"Sehr gern. Guten Appetit!",bill:"Hier ist Ihre Rechnung. Auf Wiedersehen!"}[state.stage]):({greeting:"Hier ist der Fahrplan.",ticket:"Hier ist Ihre Fahrkarte.",platform:"Gute Reise!"}[state.stage])}/> }
   {correct&&<button type="button" onClick={advance}>{state.stage==="greeting"?(restaurant?"Speisekarte öffnen":"Fahrplan öffnen"):state.stage==="order"?"Weiter zur Rechnung":state.stage==="ticket"?"Zum Gleis":"Finish mission"}</button>}</div>}
   {state.stage==="selection"&&<>
    <div className="city-list"><strong>{restaurant?"Deine Bestellung":"Deine Reise"}</strong><p lang="de">{restaurant?"Bestelle ein Hauptgericht und ein Getränk. Du hast 15 Euro.":"Fahre nach Berlin. Du möchtest ab 10 Uhr fahren und bis 14 Uhr ankommen. Du hast 35 Euro für eine einfache Fahrt."}</p></div>
