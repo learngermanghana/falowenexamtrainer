@@ -5,7 +5,7 @@ import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import "./LessonActivityNavigation.css";
 
-function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
+export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
   const rowRef = useRef(null);
   useEffect(() => {
     const row = rowRef.current;
