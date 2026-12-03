@@ -74,3 +74,15 @@
 .a1-station-onboard{position:absolute;right:24%;top:12%;line-height:0}
 .a1-station-world[data-stage=done]~.game-motion-position{opacity:0;transition:left .65s ease-in-out,opacity .1s .65s}
 @media(prefers-reduced-motion:reduce){.a1-station-vehicle,.a1-station-world[data-stage=done]~.game-motion-position{transition:none}}
+
+.a1-scene-room,.a1-room-scene{position:relative}
+.a1-scene-room>.game-motion-position,.a1-room-scene>.game-motion-position{bottom:3%;z-index:1;pointer-events:none}
+.a1-cafe-motion-lane,.a1-family-motion-lane,.a1-fitting-motion-lane{position:relative;min-height:64px;overflow:hidden;isolation:isolate}
+.a1-cafe-motion-lane{grid-column:1/-1;background:linear-gradient(transparent 80%,#b89670 80%);border-radius:6px}
+.a1-family-motion-lane{background:linear-gradient(transparent 82%,#c7bba5 82%);border-radius:6px}
+.a1-fitting-motion-lane{width:100%;background:linear-gradient(#e8dfd3 0 72%,#bc9b81 72%);border-radius:8px;text-align:center;padding-top:3px}
+.a1-fitting-motion-lane>span{font-size:1.1rem}
+:is(.a1-cafe-motion-lane,.a1-family-motion-lane,.a1-fitting-motion-lane,.a1-scene-room,.a1-room-scene) .game-motion-position{pointer-events:none}
+:is(.a1-cafe-motion-lane,.a1-family-motion-lane,.a1-fitting-motion-lane,.a1-scene-room,.a1-room-scene) .game-motion-actor svg{width:clamp(36px,9vw,52px);height:auto}
+.city-games .a1-room-object[data-moved=true]{transition:left .3s ease,top .3s ease}
+@media(prefers-reduced-motion:reduce){.city-games .a1-room-object[data-moved=true]{transition:none}}
