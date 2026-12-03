@@ -6,6 +6,8 @@ import GameProgress from "./GameProgress";
 import GameScene from "./GameScene";
 import GameListen from "./GameListen";
 import SwahiliMarketGame from "./SwahiliMarketGame";
+import {Clock,Room,Week,Town} from "./SwahiliMissionControls";
+const specialModes=["calendar","clock","room","week","map"];
 import "./SwahiliA1Immersive.css";
 
 export default function SwahiliA1Immersive({day,uid}){
@@ -33,13 +35,14 @@ function Stage({mission,items}){
 function VisualMission({mission,day,uid}){
  const [index,setIndex]=useState(0),[items,setItems]=useState([]),[feedback,setFeedback]=useState(""),[errors,setErrors]=useState(0),[saveFailed,setSaveFailed]=useState(false);
  const accepted=useRef(null);
+ const [attempt,setAttempt]=useState(0);
  const errorCount=useRef(0);
  const step=mission.steps[index],done=!step,correct=items.length>index;
  function choose(option){
   if(done||accepted.current===index)return;
   if(option.id!==step.expected){errorCount.current+=1;setErrors(errorCount.current);setFeedback("Jaribu tena. Soma au sikiliza maelekezo.");playAnswer(false);return;}
   accepted.current=index;
-  setItems(old=>[...old,option]);setFeedback(step.result);playAnswer(true);
+  setItems(old=>[...old,{...option,label:specialModes.includes(mission.mode)&&mission.mode!=="room"?step.result:option.label}]);setFeedback(step.result);playAnswer(true);
  }
  function advance(){
   if(!correct||done||accepted.current!==index)return;
@@ -48,13 +51,13 @@ function VisualMission({mission,day,uid}){
   if(last&&uid&&!saveGameStars("falowen:swahili-games:v1:"+uid,"A1:swahili:"+day,starsForErrors(errorCount.current)))setSaveFailed(true);
   playAdvance(last);setIndex(i=>i+1);setFeedback("");
  }
- function restart(){accepted.current=null;errorCount.current=0;setIndex(0);setItems([]);setFeedback("");setErrors(0);setSaveFailed(false);}
+ function restart(){setAttempt(a=>a+1);accepted.current=null;errorCount.current=0;setIndex(0);setItems([]);setFeedback("");setErrors(0);setSaveFailed(false);}
  return <section className="world-mission sw-immersive" lang="sw" aria-label={mission.title}>
  <header><small>A1 · Somo la {day} · Mchezo</small><h2>{mission.title}</h2><p>{mission.intro}</p><GameProgress label="Hatua za mchezo" value={items.length} max={mission.steps.length}/></header>
- <div className="sw-immersive-layout">{mission.mode==="calendar"?<Calendar items={items} step={step} correct={correct} onChoose={choose}/>:<Stage mission={mission} items={items}/>}
+ <div className="sw-immersive-layout">{mission.mode==="calendar"?<Calendar items={items} step={step} correct={correct} onChoose={choose}/>:mission.mode==="clock"?<Clock key={attempt} step={step} correct={correct} onChoose={choose}/>:mission.mode==="room"?<Room mission={mission} items={items} step={step} correct={correct} onChoose={choose}/>:mission.mode==="week"?<Week items={items} step={step} correct={correct} onChoose={choose}/>:mission.mode==="map"?<Town items={items} step={step} correct={correct} onChoose={choose}/>:<Stage mission={mission} items={items}/>}
  <div className="sw-immersive-task">{done?<div role="status"><h3>Hongera! Umemaliza mchezo.</h3><p aria-label={"Nyota "+starsForErrors(errors)}>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))}</p><p>{mission.reflection}</p><button type="button" onClick={restart}>Cheza tena</button></div>:<>
  <small>Hatua {index+1} / {mission.steps.length}</small><h3>{step.prompt}</h3><GameListen text={step.listen||step.prompt} language="sw"/>
- {mission.mode!=="calendar"&&<div className="visual-mission-grid sw-immersive-options">{step.options.map(option=><button type="button" className="visual-mission-object" key={option.id} disabled={correct} aria-pressed={correct&&option.id===step.expected} onClick={()=>choose(option)}><span className="visual-object-symbol" aria-hidden="true">{option.icon||option.label}</span>{option.icon&&<strong>{option.label}</strong>}{!option.icon&&<span className="sw-visually-hidden">{option.label}</span>}</button>)}</div>}
+ {!specialModes.includes(mission.mode)&&<div className="visual-mission-grid sw-immersive-options">{step.options.map(option=><button type="button" className="visual-mission-object" key={option.id} disabled={correct} aria-pressed={correct&&option.id===step.expected} onClick={()=>choose(option)}><span className="visual-object-symbol" aria-hidden="true">{option.icon||option.label}</span>{option.icon&&<strong>{option.label}</strong>}{!option.icon&&<span className="sw-visually-hidden">{option.label}</span>}</button>)}</div>}
  {feedback&&<p role="status" className="sw-immersive-feedback" data-correct={correct}>{feedback}</p>}
  <button type="button" disabled={!correct} onClick={advance}>{index===mission.steps.length-1?"Maliza":"Endelea"}</button></>}
  {saveFailed&&<small role="status">Nyota haikuweza kuhifadhiwa kwenye kifaa hiki.</small>}</div></div>
