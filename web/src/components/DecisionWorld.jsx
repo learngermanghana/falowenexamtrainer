@@ -7,6 +7,7 @@ import "./CurriculumGames.css";
 import GameScene, { sceneKind } from "./GameScene";
 import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
+import { B1Roleplay, B1Outcome } from "./B1Roleplay";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
 const COPY = {
@@ -113,6 +114,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       </div>
       {done ? <>
         <h3>{copy.summary}</h3>
+        {immersive && <B1Outcome labels={world.labels} totals={totals}/> }
         <p>{copy.compare}</p>
         <ol>{history.map((choice, i) => (
           <li key={i}><strong>{world.rounds[i].title}</strong><p>{choice[0]}</p><p>{choice[2]}</p></li>
@@ -137,6 +139,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           )}
           <GameListen text={round.prompt} language={language} />
         </div>
+        {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
             <button type="button" key={choice[0]} aria-pressed={selected === choice} disabled={Boolean(selected)}
