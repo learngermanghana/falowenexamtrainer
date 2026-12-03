@@ -52,7 +52,7 @@ export function LessonActivityNavigation({
   const workbookOpen = workbook.some(({ key }) => key === activeKey);
   const primaryTabs = [
     ...primary,
-    { key: "workbook", label: compact ? "Assignment" : "Workbook" },
+    { key: "workbook", label: "Assignment" },
     { key: "game", label: "Game" },
   ];
 
@@ -75,7 +75,7 @@ export function LessonActivityNavigation({
         }}
       />
       {workbookOpen && (
-        <ActivityRow label={compact ? "Assignment sections" : "Workbook sections"} detailed={compact} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
+        <ActivityRow label="Assignment sections" detailed={compact} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
       )}
     </nav>
   );
