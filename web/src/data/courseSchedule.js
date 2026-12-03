@@ -1186,8 +1186,8 @@ const RAW_COURSE_SCHEDULES = {
         "Required assignment A1-5.9: record and save the three Goethe A1 speaking parts for tutor review. The 15-minute timer sends your saved work at expiry.",
       grammar_topic: "Goethe A1 Speaking Practice",
       schreiben_sprechen: {
-        video: "https://youtu.be/nbLeeQ2_Xes",
-        youtube_link: "https://youtu.be/nbLeeQ2_Xes",
+        video: "https://youtu.be/ceLJmmtpQOM",
+        youtube_link: "https://youtu.be/ceLJmmtpQOM",
         assignment: true,
         workbook_link: "https://www.falowen.app/campus/course/verboten-erlaubt-5-9",
       },
