@@ -215,3 +215,7 @@ German B1 DecisionWorld missions show a local story timeline, tentative conseque
 B1 role-play adds two fictional perspectives tied to existing consequence dimensions. Their speech and animations reflect tentative deltas, and the final outcome profile reflects confirmed totals (including ties). These are optional practice prompts, not new authored branches, real stakeholder opinions or language grades. No AI generation or recordings are used.
 
 B1 branching oral practice selects a repair, negotiation or development follow-up from the preceding confirmed choice's simulated deltas. Follow-ups are optional, unscored and use local authored templates. Their selected replies are included in the final oral recap; the original three scored simulation rounds and participation reward remain unchanged. No speech recording or external service is used.
+
+### B2 optional debate simulations
+
+The first 20 German B2 day IDs now resolve to three-round DecisionWorld simulations: 18 chapter-specific debate worlds reuse the existing topic scenarios with counterarguments and evidence checks, while career negotiation and the river mission retain their original rounds. Debate partners use local speech synthesis and the final argument scaffold uses confirmed choices. Simulated values are not proficiency scores; the existing participation reward, assessment content and curriculum navigation remain unchanged. Legacy catalog entries beyond day 20 are not removed by this feature.
