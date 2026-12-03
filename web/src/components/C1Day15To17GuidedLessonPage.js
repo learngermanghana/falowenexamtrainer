@@ -20,7 +20,7 @@ import { styles } from "../styles";
 
 const card = { ...styles.card, display: "grid", gap: 14, border: "1px solid #e2e8f0", borderRadius: 18 };
 const NoteBox = ({ children }) => <div style={{ border: "1px solid #bfdbfe", borderRadius: 14, padding: 12, background: "#eff6ff", lineHeight: 1.65 }}>{children}</div>;
-const Section = ({ title, children }) => <section style={card}><h2 style={{ margin: 0 }}>{title}</h2>{children}</section>;
+const Section = ({ title, children }) => <section className="advanced-workbook-section"><h2 style={{ margin: 0 }}>{title}</h2>{children}</section>;
 
 export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = null }) {
   const { showToast } = useToast();
@@ -41,7 +41,7 @@ export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = 
   const complete = () => { setProgress((old) => ({ ...old, completed: true, completedAt: new Date().toISOString() })); showToast(`C1 Day ${day} completed.`, "success"); };
   const quizCompleted = day <= 16 ? progress.quizDone : progress.learnDone;
 
-  return <div style={{ ...styles.container, display: "grid", gap: 18 }}>
+  return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
     <header style={{ ...card, background: "#0f172a", color: "white" }}><span style={styles.badge}>C1 · Day {day}</span><h1 style={{ margin: 0 }}>{lesson.title}</h1><p style={{ margin: 0 }}>{lesson.topic}</p></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />

@@ -16,10 +16,9 @@ import { useToast } from "../context/ToastContext";
 import { getStandardLessonStorageKey, getStandardWritingCloudField, getStandardWritingConfig } from "../data/standardLessonJourney";
 import { styles } from "../styles";
 
-const card = { ...styles.card, display: "grid", gap: 14, border: "1px solid #e2e8f0", borderRadius: 18, boxShadow: "0 10px 26px rgba(15,23,42,.06)" };
 const listStyle = { margin: 0, paddingLeft: 22, lineHeight: 1.75 };
 const NoteBox = ({ children, tone = "blue" }) => { const tones = { blue: ["#bfdbfe", "#eff6ff", "#1e3a8a"], green: ["#bbf7d0", "#f0fdf4", "#14532d"], amber: ["#fde68a", "#fffbeb", "#92400e"] }; const [border, background, color] = tones[tone] || tones.blue; return <div style={{ border: `1px solid ${border}`, borderRadius: 14, padding: 12, background, color, lineHeight: 1.65 }}>{children}</div>; };
-const Section = ({ title, children }) => <section style={card}><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
+const Section = ({ title, children }) => <section className="advanced-workbook-section"><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
 
 const summaries = {
   24: { title: "Mobilität und Infrastruktur: Stadt fair und nachhaltig planen", intro: "Dieses C1-Kapitel behandelt Verkehr, öffentlichen Raum und Infrastruktur. Es geht darum, Mobilität nicht nur technisch, sondern auch sozial und ökologisch zu bewerten.", points: ["Vergleiche Verkehrsmittel nach Platz, Kosten, Zugang und Emissionen.", "Nutze Passiv und Nominalstil, um Infrastrukturmaßnahmen sachlich zu beschreiben.", "Eine starke C1-Antwort verbindet Mobilität mit Teilhabe und Lebensqualität."], vocabulary: ["die Infrastruktur", "öffentlicher Verkehr", "der Ausbau", "städtischer Raum", "soziale Teilhabe"] },
@@ -85,7 +84,7 @@ export default function C1Day24To26GuidedLessonPage({ lesson, canonicalLesson = 
   const branches = Array.isArray(speaking.branches) ? speaking.branches : [];
   const finish = () => { const completedAt = new Date().toISOString(); setProgress((old) => ({ ...old, completed: true, completedAt })); showToast(`C1 Day ${day} completed. Your progress was saved.`, "success"); };
 
-  return <div style={{ ...styles.container, display: "grid", gap: 18 }}>
+  return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
     <header style={{ borderRadius: 22, overflow: "hidden", color: "#fff", backgroundImage: `linear-gradient(135deg,rgba(2,6,23,.94),rgba(30,64,175,.72)),url(${effectiveLesson.heroImage || ""})`, backgroundSize: "cover", backgroundPosition: "center", padding: "clamp(22px,4vw,42px)", display: "grid", gap: 16, minHeight: 240, alignContent: "space-between" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>C1</span><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>Day {day}</span><span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>Chapter {effectiveLesson.chapter}</span></div><div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.4rem)" }}>{effectiveLesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{effectiveLesson.topic}</p></div></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />

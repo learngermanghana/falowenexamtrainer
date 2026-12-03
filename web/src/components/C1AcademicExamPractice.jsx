@@ -9,7 +9,7 @@ export function C1AcademicGrammarPractice({ day }) {
   const lesson = getC1Phase2Lesson(day);
   if (!lesson) return null;
   return <section style={panel} data-c1-academic-grammar={day}>
-    <h2 style={{ margin: 0 }}>C1-Grammatik im Kontext</h2>
+    <h2 className="workbook-rule-heading" style={{ margin: 0 }}>C1-Grammatik im Kontext</h2>
     <strong>{lesson.grammar}</strong><p style={{ margin: 0 }}>{lesson.rule}</p>
     {lesson.grammarChecks.map(([prompt, answer, reason]) => <details key={prompt}><summary>{prompt}</summary><p><strong>Lösung:</strong> {answer}<br />{reason}</p></details>)}
     <details><summary>Wortschatz · {lesson.vocabulary.length} Ausdrücke</summary><dl>{lesson.vocabulary.map(([term, meaning]) => <React.Fragment key={term}><dt><strong>{term}</strong></dt><dd>{meaning}</dd></React.Fragment>)}</dl></details>
@@ -68,7 +68,7 @@ function ExamExercise({ lesson }) {
   const reset = () => { if (audio && window.speechSynthesis) window.speechSynthesis.cancel(); setSpeaking(false); setPlayed(0); setChecked(false); setAnswers({}); setNotice(""); };
   const score = lesson.questions?.filter((q,i) => answers[i] === q[2]).length;
   return <section style={panel} data-c1-academic-practice={lesson.day}>
-    <h2 style={{ margin: 0 }}>{lesson.audioKey ? "Hören · Kursübung" : `${lesson.skill} · Teil ${lesson.part} · Prüfungstraining`}</h2>
+    <h2 className="workbook-rule-heading" style={{ margin: 0 }}>{lesson.audioKey ? "Hören · Kursübung" : `${lesson.skill} · Teil ${lesson.part} · Prüfungstraining`}</h2>
     <strong>{lesson.audioTitle || lesson.title}</strong><p style={{ margin: 0 }}>{lesson.instruction}</p>
     {lesson.audioKey ? <RecordedListening key={`${lesson.day}-${checked}`} lesson={lesson} /> : audio ? <><p style={{ margin: 0 }}>Übung mit lokaler Browserstimme oder Lehrkraft, keine offizielle Prüfungsaufnahme. Lesen Sie zuerst die Aufgaben.</p><button type="button" onClick={play} disabled={speaking || played >= maxPlays || checked} style={styles.primaryButton}>{speaking ? "Wiedergabe läuft" : played >= maxPlays ? "Wiedergabe abgeschlossen" : `Hören (${played + 1}/${maxPlays})`}</button>{notice && <p role="status">{notice}</p>}</> : lesson.text && <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{lesson.text}</p>}
     {lesson.questions ? <>
@@ -78,10 +78,10 @@ function ExamExercise({ lesson }) {
       </fieldset>)}
       {checked ? <><p role="status"><strong>{score} / {lesson.questions.length} richtig</strong></p>{audio && lesson.text && <details><summary>Transkript und Belege</summary><p>{lesson.text}</p></details>}<button type="button" style={styles.linkButton} onClick={reset}>Erneut üben</button></> : <><button type="button" style={styles.primaryButton} disabled={speaking || Object.keys(answers).length !== lesson.questions.length} onClick={() => setChecked(true)}>Antworten überprüfen</button>{audio && lesson.text && <details><summary>Alternative: Transkript als Lesetraining</summary><p>{lesson.text}</p></details>}</>}
     </> : <>
-      <ol>{lesson.prompts.map(p => <li key={p}>{p}</li>)}</ol>
-      {lesson.followups && <><strong>Nachfragen</strong><ul>{lesson.followups.map(p => <li key={p}>{p}</li>)}</ul></>}
+      <ol className="workbook-prompt-list">{lesson.prompts.map(p => <li key={p}>{p}</li>)}</ol>
+      {lesson.followups && <div className="workbook-followups"><h3>Nachfragen</h3><ol className="workbook-prompt-list">{lesson.followups.map(p => <li key={p}>{p}</li>)}</ol></div>}
       <p>Bearbeite die Aufgabe zunächst selbst im bestehenden Falowen {lesson.skill === "Sprechen" ? "Sprechen" : "Schreiben"}-Übungsbereich oder im Unterricht. Diese Zusatzaufgabe wird nicht automatisch bewertet.</p>
-      <button type="button" style={styles.linkButton} onClick={() => setShowModel(v => !v)}>{showModel ? "Muster ausblenden" : "Muster und Selbstcheck anzeigen"}</button>
+      <button type="button" style={styles.linkButton} aria-expanded={showModel} onClick={() => setShowModel(v => !v)}>{showModel ? "Muster ausblenden" : "Muster und Selbstcheck anzeigen"}</button>
       {showModel && <><p style={{ whiteSpace: "pre-wrap" }}><strong>{lesson.skill === "Sprechen" ? "Modellausschnitt" : "Musterantwort"}</strong>{"\n"}{lesson.model}</p><ul>{lesson.rubric.map(p => <li key={p}>{p}</li>)}</ul></>}
     </>}
   </section>;
