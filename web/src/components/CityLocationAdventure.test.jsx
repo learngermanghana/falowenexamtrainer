@@ -26,8 +26,14 @@ test("train timetable and ticket mission is embedded in its A1 chapter without m
  mount();await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
  click(/ICE 704/);click("Fahrkarte auswählen");expect(screen.getByRole("alert")).toBeInTheDocument();
  click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");
+ expect(document.querySelector(".a1-station-world")).toHaveAttribute("data-stage","platform");
+ expect(document.querySelector(".a1-station-vehicle")).toHaveAttribute("data-arrived","true");
+ expect(document.querySelector(".a1-station-vehicle-door")).toHaveAttribute("data-open","true");
+ expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"68%"});
  click("Gleis 4");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("Gleis 3");click("Finish mission");
+ expect(document.querySelector(".a1-station-vehicle")).toHaveAttribute("data-departed","true");
+ expect(document.querySelector(".a1-station-onboard")).toBeInTheDocument();
  expect(screen.getByRole("heading",{name:"Fahrkarte"})).toBeInTheDocument();
  expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:station:v1")).best).toBe(true);
  expect(screen.queryByRole("button",{name:"Back to city map"})).not.toBeInTheDocument();
