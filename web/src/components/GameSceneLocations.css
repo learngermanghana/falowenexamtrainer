@@ -5,3 +5,5 @@
 .game-location-shell[data-world=restaurant][data-location=exit] .a1-restaurant-door{left:auto;right:4%}
 .game-location-shell[data-world=station][data-location=platform] .a1-station-ticket-office,.game-location-shell[data-world=station][data-location=journey] .a1-station-ticket-office,.game-location-shell[data-world=station][data-location=entrance] .a1-station-platform,.game-location-shell[data-world=station][data-location=tickets] .a1-station-platform{visibility:hidden}
 .game-location-shell[data-world=station]:is([data-location=entrance],[data-location=tickets]) .a1-station-world{background:linear-gradient(#e5edf2 0 62%,#c5c9ce 62%)}.game-location-shell[data-world=station]:is([data-location=entrance],[data-location=tickets]) .a1-station-rails{visibility:hidden}
+
+@media(max-width:480px){.game-location-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.game-location-progress li{min-width:0;line-height:1.35}.game-location-caption{flex-wrap:wrap;gap:4px 8px}}
