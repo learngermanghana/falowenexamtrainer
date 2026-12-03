@@ -66,7 +66,7 @@ describe("A2 Days 24-28 React-owned cleanup safety", () => {
       expect(() => cleanA2WorkbookPresentation(document, path)).not.toThrow();
       expect(navigation.isConnected).toBe(true);
 
-      fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: "Assignment", exact: true }));
       const profile = getA2B1WorkbookSectionProfile("A2", day);
       const schreibenTab = screen.queryByRole("button", { name: /^Teil 2 · Schreiben/i });
       expect(Boolean(schreibenTab)).toBe(profile.writing);
