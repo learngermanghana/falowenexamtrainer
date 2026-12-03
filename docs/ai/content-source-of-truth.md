@@ -176,6 +176,10 @@ The verified owner can select Developer testing access in Campus → Course Book
 
 The supplied four-level DOCX replaces the Kiswahili question bank with 40 multiple-choice items (10 per level). Keep the existing 20-minute timer and per-attempt shuffling; German remains 30 questions. Version `a1-b2-v2` is bound to the start ticket; the new browser storage key prevents mixing old and new answers. Older open clients retain the original server key. Scores remain preliminary: A1/A2 require 8/10 and B1/B2 require 7/10 to recommend the corresponding higher level, with the preceding thresholds satisfied. The B2 threshold is provisional pending teacher confirmation. The four supplied writing prompts are displayed after the scored portion for teacher-guided follow-up, not automatically graded or uploaded. B2 recommendations link to admissions rather than assuming B2 classes are open. Keep the 40-entry private answer key in `SWAHILI_PLACEMENT_ANSWER_KEY_V2`; the original answer key is unchanged. Verify the new key and marking criteria with the teacher before publishing.
 
+### B2 and C1 workbook navigation
+
+B2 and C1 guided workbooks share the tab and section styles in `web/src/components/AdvancedWorkbookLayout.css`. The B2 speaking guide places the existing plan beside the task when space allows and stacks it below on narrow screens. Writing support and the C1 exam prompts reuse the same section dividers.
+
 ### C1 speaking support and Day 3 writing
 
 C1 Days 1–28 use `web/src/data/c1SpeakingPoints.js` for five topic-specific speaking points with sentence starters and examples. The shared C1 speaking guide displays these beneath the main speaking question and retains reduced-support and practice modes. Day 3 writing uses the teacher-provided task in `web/src/data/c1Day3WritingTask.js`; `alignC1LessonContent` supplies the same prompt and four points to the writing workspace.

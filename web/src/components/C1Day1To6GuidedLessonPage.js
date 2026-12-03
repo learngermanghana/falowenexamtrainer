@@ -24,18 +24,10 @@ import {
 import { getAdvancedWritingPhase } from "../data/advancedWritingProgression";
 import { styles } from "../styles";
 
-const card = {
-  ...styles.card,
-  display: "grid",
-  gap: 14,
-  border: "1px solid #e2e8f0",
-  borderRadius: 18,
-  boxShadow: "0 10px 26px rgba(15,23,42,.06)",
-};
 const fieldLabel = { display: "flex", gap: 9, alignItems: "center", fontWeight: 800 };
 
 const Section = ({ title, children }) => (
-  <section style={card}>
+  <section className="advanced-workbook-section">
     <h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>
     {children}
   </section>
@@ -69,10 +61,10 @@ const SpeakingBuilder = ({ lesson }) => {
   const day = Number(lesson.day);
   if (day === 3) return <div style={{ display: "grid", gap: 12 }}>
     <NoteBox tone="amber"><strong>Sprechfrage:</strong> {lesson.speakingBuilder?.question || lesson.speakingTopic}</NoteBox>
-    <section aria-label="Sprechpunkte mit Satzanfängen und Beispielen" style={{ display: "grid", gap: 12 }}>
+    <section aria-label="Sprechpunkte mit Satzanfängen und Beispielen" className="workbook-task-points">
       <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
       <p style={{ margin: 0 }}>Wähle passende Punkte und entwickle deine eigene Antwort.</p>
-      {C1_DAY3_SPEAKING_POINTS.map((point) => <article key={point.title} style={{ border: "1px solid #c7d2fe", borderRadius: 14, padding: 14, background: "#eef2ff" }}>
+      {C1_DAY3_SPEAKING_POINTS.map((point) => <article key={point.title}>
         <strong>{point.title}</strong>
         <ul style={{ marginBottom: 0, lineHeight: 1.7 }}><li>{point.starter}</li><li>{point.example}</li></ul>
       </article>)}
@@ -138,7 +130,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
   };
 
   return (
-    <div style={{ ...styles.container, display: "grid", gap: 18 }}>
+    <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
       <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
       <header style={{ borderRadius: 22, overflow: "hidden", color: "#fff", backgroundImage: `linear-gradient(135deg,rgba(2,6,23,.94),rgba(30,64,175,.72)),url(${lesson.heroImage || ""})`, backgroundSize: "cover", backgroundPosition: "center", padding: "clamp(22px,4vw,42px)", display: "grid", gap: 16, minHeight: 280, alignContent: "space-between" }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

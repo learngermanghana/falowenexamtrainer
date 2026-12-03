@@ -1,3 +1,4 @@
+import "./AdvancedWorkbookLayout.css";
 import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
@@ -89,7 +90,7 @@ export const getWorkbookTabsForLevel = (level) => {
   return A2_B1_WORKBOOK_TABS;
 };
 
-const TabButton = ({ active, onClick, label, description, disabled = false, locked = false }) => (
+const TabButton = ({ active, onClick, label, description, disabled = false, locked = false, compact = false }) => (
   <button
     type="button"
     role="tab"
@@ -97,7 +98,7 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
     aria-selected={active}
     disabled={disabled}
     onClick={onClick}
-    style={{
+    style={compact ? undefined : {
       ...styles.secondaryButton,
       position: "relative",
       display: "grid",
@@ -142,7 +143,7 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
         {description}
       </span>
     ) : null}
-    {active ? (
+    {active && !compact ? (
       <span
         aria-hidden="true"
         style={{
@@ -166,6 +167,7 @@ export const WorkbookTabNav = ({
   ariaLabel = "Workbook sections",
   renderLegacyGrammarPanel = true,
   tabDescriptionOverrides = null,
+  compact = false,
   isTabLocked = () => false,
 }) => {
   const location = useLocation();
@@ -309,7 +311,8 @@ export const WorkbookTabNav = ({
         ref={navRef}
         aria-label={ariaLabel}
         data-workbook-tab-navigation
-        style={{
+        className={compact ? "advanced-workbook-tabs" : undefined}
+        style={compact ? undefined : {
           position: "relative",
           boxSizing: "border-box",
           minWidth: 0,
@@ -330,7 +333,7 @@ export const WorkbookTabNav = ({
         <div
           role="tablist"
           aria-label={ariaLabel}
-          style={{
+          style={compact ? undefined : {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))",
             gap: 10,
@@ -351,6 +354,7 @@ export const WorkbookTabNav = ({
                 description={tab.description}
                 disabled={locked}
                 locked={locked}
+                compact={compact}
               />
             );
           })}
@@ -436,6 +440,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
         activeTab={activeTab}
         onChange={selectAdvancedTab}
         tabs={rotatingTabs}
+        compact={normalizedLevel === "B2" || normalizedLevel === "C1"}
         ariaLabel={`${normalizedLevel} Day ${day} self-learning sections`}
         renderLegacyGrammarPanel={false}
       />

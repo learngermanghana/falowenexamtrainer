@@ -26,7 +26,7 @@ export default function WritingTaskPrompt({ lesson }) {
   const taskNote = String(lesson?.writingTaskNote || "").trim();
 
   return (
-    <div style={{ border: "1px solid #bfdbfe", borderRadius: 14, padding: 14, background: "#eff6ff", color: "#1e3a8a", display: "grid", gap: 10, lineHeight: 1.65 }}>
+    <div className="workbook-writing-prompt" style={{ border: "1px solid #bfdbfe", borderRadius: 14, padding: 14, background: "#eff6ff", color: "#1e3a8a", display: "grid", gap: 10, lineHeight: 1.65 }}>
       <div style={{ display: "grid", gap: 4 }}>
         <strong style={{ fontSize: "0.82rem", letterSpacing: ".04em", textTransform: "uppercase" }}>Schreibaufgabe</strong>
         <strong style={{ fontSize: "1.05rem" }}>{title}</strong>

@@ -15,7 +15,6 @@ import { useToast } from "../context/ToastContext";
 import { getStandardLessonStorageKey, getStandardWritingCloudField, getStandardWritingConfig } from "../data/standardLessonJourney";
 import { styles } from "../styles";
 
-const card = { ...styles.card, display: "grid", gap: 14, border: "1px solid #e2e8f0", borderRadius: 18, boxShadow: "0 10px 26px rgba(15,23,42,.06)" };
 const listStyle = { margin: 0, paddingLeft: 22, lineHeight: 1.75 };
 
 export const C1_DAY9_FALOWEN_RADIO = null;
@@ -26,7 +25,7 @@ const NoteBox = ({ children, tone = "blue" }) => {
   const [border, background, color] = tones[tone] || tones.blue;
   return <div style={{ border: `1px solid ${border}`, borderRadius: 14, padding: 12, background, color, lineHeight: 1.65 }}>{children}</div>;
 };
-const Section = ({ title, children }) => <section style={card}><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
+const Section = ({ title, children }) => <section className="advanced-workbook-section"><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
 
 const summaries = {
   1: { title: "Ziele und Lernweg: C1 bewusst planen", intro: "C1 Day 1 hilft Lernenden, ihren Lernweg bewusst zu strukturieren. Es geht darum, Ziele realistisch zu begründen und Fortschritt messbar zu machen.", points: ["Formuliere konkrete Ziele statt allgemeiner Wünsche.", "Nutze Relativsätze mit Präpositionen, um Ziele, Methoden und Kriterien präzise zu verbinden.", "Eine starke C1-Antwort erklärt Ziel, Grund, Methode und Wirkung."], vocabulary: ["die Zielsetzung", "der Lernweg", "die Reflexion", "messbarer Fortschritt", "Eigenverantwortung"] },
@@ -57,7 +56,7 @@ export default function C1Day8To10GuidedLessonPage({ lesson, canonicalLesson = n
   const workbookUrl = canonicalLesson?.resources?.workbook?.url || lesson.resources?.workbook?.url || "";
   const finish = () => { const completedAt = new Date().toISOString(); setProgress((old) => ({ ...old, completed: true, completedAt })); showToast(`C1 Day ${day} completed. Your progress was saved.`, "success"); };
 
-  return <div style={{ ...styles.container, display: "grid", gap: 18 }}>
+  return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
     <header style={{ borderRadius: 22, overflow: "hidden", color: "#fff", backgroundImage: `linear-gradient(135deg,rgba(2,6,23,.94),rgba(30,64,175,.72)),url(${lesson.heroImage || ""})`, backgroundSize: "cover", backgroundPosition: "center", padding: "clamp(22px,4vw,42px)", display: "grid", gap: 16, minHeight: 240, alignContent: "space-between" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>C1</span><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>Day {day}</span><span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>Chapter {lesson.chapter}</span></div><div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.4rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />

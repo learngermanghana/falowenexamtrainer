@@ -43,13 +43,13 @@ export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, s
     const points = getC1SpeakingPoints(lesson?.day);
     return <div style={{ display: "grid", gap: 12 }}>
       <NoteBox tone="amber"><strong>Sprechfrage:</strong> {guide.question}</NoteBox>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {[["full", "1. Mit Hilfe"], ["keywords", "2. Weniger Hilfe"], ["exam", "3. Prüfungsmodus"]].map(([value, label]) => <button key={value} type="button" onClick={() => setSupport(value)} style={support === value ? styles.primaryButton : styles.secondaryButton}>{label}</button>)}
+      <div className="workbook-support-tabs" role="group" aria-label="Sprechhilfe">
+        {[["full", "1. Mit Hilfe"], ["keywords", "2. Weniger Hilfe"], ["exam", "3. Prüfungsmodus"]].map(([value, label]) => <button key={value} type="button" onClick={() => setSupport(value)} aria-pressed={support === value}>{label}</button>)}
       </div>
-      {support !== "exam" ? <section style={panelStyle} aria-label="Sprechpunkte mit Satzanfängen und Beispielen">
+      {support !== "exam" ? <section className="workbook-task-points" aria-label="Sprechpunkte mit Satzanfängen und Beispielen">
         <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
         <p style={{ margin: 0 }}>Wähle passende Punkte und entwickle deine eigene Antwort.</p>
-        {points.map((point) => <article key={point.id || point.title} style={{ border: "1px solid #c7d2fe", borderRadius: 12, padding: 12, background: "#fff" }}>
+        {points.map((point) => <article key={point.id || point.title}>
           <strong>{point.title}</strong>
           {support === "full" ? <ul style={{ ...listStyle, marginTop: 6 }}><li>{point.starter}</li><li>{point.example}</li></ul> : null}
         </article>)}
@@ -60,7 +60,7 @@ export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, s
 
   return <div style={{ display: "grid", gap: 12 }}>
     {showGrammar ? <section style={{ ...styles.card, display: "grid", gap: 12, border: "1px solid #bfdbfe", borderRadius: 16 }}>
-      <div style={{ display: "grid", gap: 5 }}><span style={{ ...styles.badge, width: "fit-content", background: "#dbeafe", color: "#1e3a8a" }}>Grammar lesson</span><h3 style={{ margin: 0 }}>{guide.grammarTitle}</h3>{guide.grammarFocus ? <p style={{ margin: 0, color: "#475569", lineHeight: 1.65 }}><strong>Fokus:</strong> {guide.grammarFocus}</p> : null}</div>
+      <div style={{ display: "grid", gap: 5 }}><span style={{ ...styles.badge, width: "fit-content", background: "#dbeafe", color: "#1e3a8a" }}>Grammar lesson</span><h3 className="workbook-rule-heading" style={{ margin: 0 }}>{guide.grammarTitle}</h3>{guide.grammarFocus ? <p style={{ margin: 0, color: "#475569", lineHeight: 1.65 }}><strong>Fokus:</strong> {guide.grammarFocus}</p> : null}</div>
       {guide.explanations.map((text) => <p key={text} style={{ margin: 0, lineHeight: 1.7 }}>{text}</p>)}
       {guide.rules.length ? <div><strong>Kernregeln</strong><ul style={{ ...listStyle, marginTop: 8 }}>{guide.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul></div> : null}
       {guide.examples.length ? <div><strong>Beispiele</strong><ul style={{ ...listStyle, marginTop: 8 }}>{guide.examples.map((example) => <li key={example}>{example}</li>)}</ul></div> : null}

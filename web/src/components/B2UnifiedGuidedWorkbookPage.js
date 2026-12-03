@@ -40,7 +40,7 @@ import { useB2CloudDraftField } from "../utils/b2CloudDraftSync";
 
 const card = { ...styles.card, display: "grid", gap: 14, border: "1px solid #e2e8f0", borderRadius: 18, boxShadow: "0 10px 26px rgba(15,23,42,.06)" };
 const sub = { border: "1px solid #e2e8f0", borderRadius: 14, padding: 14, background: "#fff", display: "grid", gap: 8 };
-const Section = ({ title, children }) => <section style={card}><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
+const Section = ({ title, children }) => <section className="advanced-workbook-section"><h2 style={{ margin: 0, fontSize: "1.2rem" }}>{title}</h2>{children}</section>;
 
 const toYoutubeEmbedUrl = (url = "") => {
   try {
@@ -80,7 +80,7 @@ const GrammarLessonContent = ({ day }) => {
 
   return <div data-b2-grammar-content={day} style={{ display: "grid", gap: 14 }}>
     <div style={{ ...sub, background: "#eff6ff", borderColor: "#bfdbfe" }}>
-      <strong>{grammar.title}</strong>
+      <h3 className="workbook-rule-heading" style={{ margin: 0 }}>{grammar.title}</h3>
       <span><strong>Heute im Kontext:</strong> {grammar.context}</span>
       <span><strong>Lernziel:</strong> {grammar.goal}</span>
       <span data-b2-grammar-relevance="true"><strong>Warum diese Grammatik?</strong> {grammar.whyThisGrammar}</span>
@@ -89,7 +89,7 @@ const GrammarLessonContent = ({ day }) => {
     <div style={{ display: "grid", gap: 12 }}>
       {grammar.focuses.map((item) => <article key={item.title} style={sub}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "baseline" }}>
-          <strong style={{ fontSize: "1.03rem" }}>{item.title}</strong>
+          <h4 style={{ margin: 0, fontSize: "1.03rem" }}>{item.title}</h4>
           <span style={{ color: "#64748b", fontSize: 13 }}>{item.english}</span>
         </div>
         <p style={{ margin: 0, lineHeight: 1.7 }}>{item.explanation}</p>
@@ -472,7 +472,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
 
   if (!day || !alignment || !skillFocus) return null;
 
-  return <main style={{ ...styles.container, display: "grid", gap: 18 }} data-b2-unified-day={day} data-b2-skill-focus={skillFocus}>
+  return <main className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }} data-b2-unified-day={day} data-b2-skill-focus={skillFocus}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
     <header style={{ ...card, padding: "clamp(20px,4vw,34px)", background: "linear-gradient(135deg,#0f172a,#1e3a8a 58%,#2563eb)", color: "#fff" }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
