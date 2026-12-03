@@ -3,12 +3,14 @@ import {AvatarArt} from "./CityAvatar";
 import "./GameMovement.css";
 
 // Decorative only: game state, scoring and controls never wait for animation.
-export default function GameMovement({character, position=50, action="idle", item="", revision=0}) {
+export default function GameMovement({character, position=50, action="idle", item="", revision=0, scene=false, trolley=false, children}) {
   const x = Math.max(10, Math.min(90, Number.isFinite(position) ? position : 50));
-  return <div className="game-motion-track" aria-hidden="true">
+  return <div className={scene?"game-motion-track game-motion-scene":"game-motion-track"} aria-hidden="true">
+    {children}
     <div className="game-motion-position" style={{left:x+"%"}}>
       <div key={revision+":"+action} className="game-motion-actor" data-action={action}>
         <svg width="64" height="64" viewBox="-20 -20 40 40"><AvatarArt character={character} walking /></svg>
+        {trolley && <span className="game-motion-trolley">🛒</span>}
         {item && <span className="game-motion-item">{item}</span>}
       </div>
     </div>
