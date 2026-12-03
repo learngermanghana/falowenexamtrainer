@@ -22,6 +22,7 @@ import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { resolveUniversityInvitation } from "../lib/universityInvitations";
 import {
   isFullName,
+  signupNameIssue,
   normalizeEmail,
   normalizePersonName,
   normalizeWhitespace,
@@ -158,6 +159,16 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [showConsentDetails, setShowConsentDetails] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const fieldRefs = useRef({});
+  const [blurred, setBlurred] = useState({});
+  const markBlurred = field => setBlurred(prev => ({ ...prev, [field]: true }));
+  const nameIssues = { firstName: signupNameIssue(firstName), middleName: signupNameIssue(middleName), lastName: signupNameIssue(lastName) };
+  const emailIssue = blurred.email && email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? "Enter a valid email address." : "";
+  const passwordMatchIssue = confirmPassword && password !== confirmPassword ? "Passwords do not match." : "";
+  const phoneIssue = phone.trim() && ( /[^+\d\s().-]/.test(phone) || (blurred.phone && countryCode && !phoneToE164(phone, countryCode))) ? t("signupDetails.phoneCountryInvalid") : "";
+  const emergencyIssue = duplicateContactNumber ? t("signupDetails.emergencyMustDiffer") : emergencyContactPhone.trim() && (/[^+\d\s().-]/.test(emergencyContactPhone) || (blurred.emergencyContactPhone && countryCode && !phoneToE164(emergencyContactPhone, countryCode))) ? "Enter a valid emergency contact number." : "";
+  const displayIssue = (field, live) => live || fieldErrors[field] || "";
+  const fieldFeedback = (field, live) => { const issue = displayIssue(field, live); return issue ? <p id={`signup-${field}-issue`} aria-live="polite" style={styles.fieldError}>{issue}</p> : null; };
+  const issueProps = (field, live) => ({ "aria-invalid": Boolean(displayIssue(field, live)), "aria-describedby": displayIssue(field, live) ? `signup-${field}-issue` : undefined });
 
   const consentHighlights = t("signupPage.consent.highlights", { returnObjects: true });
 
@@ -299,7 +310,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     }
   };
 
-  const stepForField = (field) => ["name", "firstName", "lastName", "nameConfirmed", "email", "password", "confirmPassword"].includes(field)
+  const stepForField = (field) => ["name", "firstName", "middleName", "lastName", "nameConfirmed", "email", "password", "confirmPassword"].includes(field)
     ? 1 : ["selectedLevel", "courseType", "selectedClass", "initialPaymentAmount"].includes(field) ? 2 : 3;
 
   const showStepError = (issues) => {
@@ -317,6 +328,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     if (normalizePersonName(firstName).length < 2) issues.firstName = t("signupDetails.firstNameRequired");
     if (normalizePersonName(lastName).length < 2) issues.lastName = t("signupDetails.lastNameRequired");
     if (!isFullName(name) && !issues.firstName && !issues.lastName) issues.firstName = t("signupDetails.legalNameRequired");
+    for (const [field, issue] of Object.entries(nameIssues)) if (issue) issues[field] = issue;
     if (!nameConfirmed) issues.nameConfirmed = t("signupDetails.confirmNameRequired");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) issues.email = "Enter a valid email address.";
     if (password.length < 8 || !/[a-z]/i.test(password) || !/[0-9]/.test(password)) issues.password = "Use at least 8 characters, including a letter and a number.";
@@ -427,7 +439,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     }
 
     if (!isFullName(name)) {
-      validationIssues.firstName = t("signupDetails.legalNameRequired");
+      validationIssues.firstName ||= t("signupDetails.legalNameRequired");
     }
 
     if (!examPreparation && !isSwahili && !selectedClass) {
@@ -696,21 +708,23 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           <label htmlFor="signup-firstName" style={styles.label}>{t("signupDetails.firstName")}</label>
           <input type="text" required autoComplete="given-name" id="signup-firstName" name="firstName"
             ref={(element) => { fieldRefs.current.firstName = element; }}
-            value={firstName} onChange={(event) => { setFirstName(event.target.value); setNameConfirmed(false); clearFieldError("firstName"); clearFieldError("nameConfirmed"); setAuthError(""); }}
+            value={firstName} {...issueProps("firstName", nameIssues.firstName)} onChange={(event) => { setFirstName(event.target.value); setNameConfirmed(false); clearFieldError("firstName"); clearFieldError("nameConfirmed"); setAuthError(""); }}
             style={inputStyle} placeholder="Abigail" />
-          {fieldErrors.firstName ? <p style={styles.fieldError}>{fieldErrors.firstName}</p> : null}
+          {fieldFeedback("firstName", nameIssues.firstName)}
 
           <label htmlFor="signup-middleName" style={styles.label}>{t("signupDetails.middleName")}</label>
           <input type="text" autoComplete="additional-name" id="signup-middleName" name="middleName"
-            value={middleName} onChange={(event) => { setMiddleName(event.target.value); setNameConfirmed(false); clearFieldError("nameConfirmed"); }}
+            ref={(element) => { fieldRefs.current.middleName = element; }}
+            value={middleName} {...issueProps("middleName", nameIssues.middleName)} onChange={(event) => { setMiddleName(event.target.value); setNameConfirmed(false); clearFieldError("middleName"); clearFieldError("nameConfirmed"); setAuthError(""); }}
             style={inputStyle} placeholder={t("signupDetails.middleNameOptional")} />
+          {fieldFeedback("middleName", nameIssues.middleName)}
 
           <label htmlFor="signup-lastName" style={styles.label}>{t("signupDetails.lastName")}</label>
           <input type="text" required autoComplete="family-name" id="signup-lastName" name="lastName"
             ref={(element) => { fieldRefs.current.lastName = element; }}
-            value={lastName} onChange={(event) => { setLastName(event.target.value); setNameConfirmed(false); clearFieldError("lastName"); clearFieldError("nameConfirmed"); setAuthError(""); }}
+            value={lastName} {...issueProps("lastName", nameIssues.lastName)} onChange={(event) => { setLastName(event.target.value); setNameConfirmed(false); clearFieldError("lastName"); clearFieldError("nameConfirmed"); setAuthError(""); }}
             style={inputStyle} placeholder="Mensah" />
-          {fieldErrors.lastName ? <p style={styles.fieldError}>{fieldErrors.lastName}</p> : null}
+          {fieldFeedback("lastName", nameIssues.lastName)}
 
           <div style={{ background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: 12, padding: 12, display: "grid", gap: 7 }}>
             <span style={{ fontSize: 13, color: "#475569" }}>{t("signupDetails.certificatePreview")}</span>
@@ -734,7 +748,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               fieldRefs.current.email = element;
             }}
             value={email}
-            onBlur={() => setEmail(current => normalizeEmail(current))}
+            {...issueProps("email", emailIssue)}
+            onBlur={() => { markBlurred("email"); setEmail(current => normalizeEmail(current)); }}
             onChange={(e) => {
               setEmail(e.target.value);
               clearFieldError("email");
@@ -743,7 +758,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             style={inputStyle}
             placeholder="you@example.com"
           />
-          {fieldErrors.email ? <p style={styles.fieldError}>{fieldErrors.email}</p> : null}
+          {fieldFeedback("email", emailIssue)}
           {suggestedEmail ? (
             <p style={{ ...styles.helperText, marginTop: -4 }}>
               {t("signupDetails.emailDidYouMean")} <strong>{suggestedEmail}</strong>{" "}
@@ -769,6 +784,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             onChange={(e) => {
               setPassword(e.target.value);
               clearFieldError("password");
+              clearFieldError("confirmPassword");
               setAuthError("");
             }}
             style={{ ...inputStyle, width: "100%", paddingRight: 72 }}
@@ -799,6 +815,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               fieldRefs.current.confirmPassword = element;
             }}
             value={confirmPassword}
+            {...issueProps("confirmPassword", passwordMatchIssue)}
             onChange={(e) => {
               setConfirmPassword(e.target.value);
               clearFieldError("confirmPassword");
@@ -816,7 +833,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {showPasswords ? "Hide" : "Show"}
           </button>
           </div>
-          {fieldErrors.confirmPassword ? <p style={styles.fieldError}>{fieldErrors.confirmPassword}</p> : null}
+          {fieldFeedback("confirmPassword", passwordMatchIssue)}
 
           </fieldset>
           <fieldset aria-label={t("uiLanguageFlow.steps", { returnObjects: true })[1]} disabled={step !== 2 || loading} hidden={step !== 2} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, display: step === 2 ? "grid" : "none", gap: 12 }}>
@@ -1080,7 +1097,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           <CountryCombobox
             id="signup-country" label={t("signupDetails.countryOfResidence")}
             value={countryCode} locale={locale}
-            onChange={(value) => { setCountryCode(value); clearFieldError("countryCode"); setAuthError(""); }}
+            onChange={(value) => { setCountryCode(value); clearFieldError("countryCode"); clearFieldError("phone"); clearFieldError("emergencyContactPhone"); setAuthError(""); }}
             inputRef={(element) => { fieldRefs.current.countryCode = element; }}
             inputStyle={inputStyle} error={fieldErrors.countryCode || ""}
             placeholder={t("signupDetails.searchCountry")}
@@ -1096,13 +1113,14 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <input type="tel" required autoComplete="tel" id="signup-phone"
               ref={(element) => { fieldRefs.current.phone = element; }}
               value={phone}
-              onChange={(event) => { setPhone(event.target.value); clearFieldError("phone"); setAuthError(""); }}
-              onBlur={() => setPhone(current => formatNationalPhone(current, countryCode))}
+              {...issueProps("phone", phoneIssue)}
+              onChange={(event) => { setPhone(event.target.value); clearFieldError("phone"); clearFieldError("emergencyContactPhone"); setAuthError(""); }}
+              onBlur={() => { markBlurred("phone"); setPhone(current => /[^+\d\s().-]/.test(current) ? current : formatNationalPhone(current, countryCode)); }}
               style={{ ...inputStyle, flex: 1, minWidth: 0 }}
               placeholder={getNationalPhonePlaceholder(countryCode)}
             />
           </div>
-          {fieldErrors.phone ? <p style={styles.fieldError}>{fieldErrors.phone}</p> : null}
+          {fieldFeedback("phone", phoneIssue)}
           <p style={{ ...styles.helperText, marginTop: -4 }}>{t("signupDetails.phoneCountryHint")}</p>
           <p style={{ ...styles.helperText, marginTop: -4 }}>{t("signupDetails.phonePrivacy")}</p>
 
@@ -1154,7 +1172,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               fieldRefs.current.emergencyContactPhone = element;
             }}
             value={emergencyContactPhone}
-            onBlur={() => setEmergencyContactPhone(current => formatNationalPhone(current, countryCode))}
+            {...issueProps("emergencyContactPhone", emergencyIssue)}
+            onBlur={() => { markBlurred("emergencyContactPhone"); setEmergencyContactPhone(current => /[^+\d\s().-]/.test(current) ? current : formatNationalPhone(current, countryCode)); }}
             onChange={(e) => {
               setEmergencyContactPhone(e.target.value);
               clearFieldError("emergencyContactPhone");
@@ -1163,11 +1182,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             style={inputStyle}
             placeholder={getNationalPhonePlaceholder(countryCode)}
           />
-          {fieldErrors.emergencyContactPhone ? (
-            <p role="alert" style={styles.fieldError}>{fieldErrors.emergencyContactPhone}</p>
-          ) : duplicateContactNumber ? (
-            <p role="alert" style={styles.fieldError}>{t("signupDetails.emergencyMustDiffer")}</p>
-          ) : null}
+          {fieldFeedback("emergencyContactPhone", emergencyIssue)}
           <p style={{ ...styles.helperText, marginTop: -4 }}>
             {t("signupDetails.duplicateProtectionNote")}
           </p>
