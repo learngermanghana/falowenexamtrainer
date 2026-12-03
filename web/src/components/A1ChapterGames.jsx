@@ -1,6 +1,7 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState} from "react";
 import CityAvatar from "./CityAvatar";
+import GameMovement from "./GameMovement";
 import { PilotMissionLauncher } from "./PilotMission";
 import A1SpeakingStudio from "./A1SpeakingStudio";
 import A1VisualGame from "./A1VisualGame";
@@ -46,7 +47,7 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
     {visualGame&&<div className="a1-visual-feature"><div><strong>{visualGame.icon} {visualGame.name}</strong><p>{visualState.best?"Visual badge earned · play again":visualState.next?"Resume visual game · "+visualState.next+"/3 rounds":"3 interactive visual rounds"}</p></div><button type="button" onClick={()=>setVisualActive(true)}>Play visual game</button></div>}
    {p.next===mission.steps.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Kapitel abgeschlossen · 100 Chapter XP</p>{!isKasusPark&&!hasScene&&<p>Speaking activities are self-practice, not assessed recordings.</p>}{!embedded&&mission.related&&<button type="button" onClick={()=>onExplore(mission.related)}>Explore {relatedLabels[mission.related]}</button>}{!embedded&&<button type="button" onClick={closeChapter}>Choose another chapter</button>}<button type="button" className="city-secondary" onClick={replay}>Play chapter again</button></div>:!isKasusPark&&!hasScene&&<>
     <p className="city-caption">Challenge {p.next+1} / {mission.steps.length} · {p.best?"Previously completed":"In progress"}</p>
-    {mission.steps[p.next].type==="oral"?<A1SpeakingStudio key={mission.id+":"+p.next} step={mission.steps[p.next]} onNext={next}/>:<ChapterChallenge key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>}
+    {mission.steps[p.next].type==="oral"?<A1SpeakingStudio key={mission.id+":"+p.next} step={mission.steps[p.next]} onNext={next}/>:<ChapterChallenge character={character} key={mission.id+":"+p.next} step={mission.steps[p.next]} seed={mission.day*101+p.next*17+mission.chapter.length} onNext={next}/>}
    </>}
    </>}
   </div>:<>
@@ -61,7 +62,7 @@ export default function A1ChapterGames({storageKey,character,onExplore,initialCh
  </section>;
 }
 
-function ChapterChallenge({step,seed,onNext}){
+function ChapterChallenge({step,seed,onNext,character}){
  const [selection,setSelection]=useState([]);
  const [typed,setTyped]=useState("");
  const [answer,setAnswer]=useState(null);
@@ -75,6 +76,7 @@ function ChapterChallenge({step,seed,onNext}){
  return <div className="city-dialogue a1-challenge">
   <span className="city-eyebrow">{{pick:"DIALOG / WORTWAHL",order:"SATZMEISTER",collect:"WORTSAMMLER",number:"ZAHLENJAGD"}[step.type]}</span>
   <h3>{step.prompt}</h3>
+  <GameMovement character={character} position={correct?85:25} action={correct?"walk":"idle"} item={correct?"✓":""}/>
   {step.type==="pick"&&cards.map(c=><button key={c.index} type="button" className={"city-option "+(answer===c.text?"a1-chosen":"")} aria-pressed={answer===c.text} disabled={correct} onClick={()=>change(()=>setAnswer(c.text))}>{c.text}</button>)}
   {step.type==="order"&&<>
    <div className="a1-sentence-tray" aria-label="Your sentence">{selection.length?selection.map(i=><button type="button" key={i} className="city-secondary" aria-label={"Remove "+step.answer[i]} disabled={correct} onClick={()=>toggleWord(i)}>{step.answer[i]}</button>):<span>Tap the words in the correct order.</span>}</div>
