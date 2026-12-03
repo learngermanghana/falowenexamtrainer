@@ -136,7 +136,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const additionalProgrammeInterest = requestBothPrograms && !universityInvitation && !courseDiscount
     ? (isSwahili ? "german" : "swahili") : "";
   const [germanLevel, setSelectedLevel] = useState(
-    requestedSignup.level || "A1"
+    requestedSignup.level || (ALLOWED_LEVELS.includes(initialDraft?.level) ? initialDraft.level : "A1")
   );
   const [phone, setPhone] = useState(initialDraft?.phone || "");
   const [location, setLocation] = useState(initialDraft?.location || "");
@@ -148,13 +148,15 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const examPreparation = courseType === "exam_preparation";
   const [emergencyContactPhone, setEmergencyContactPhone] = useState(initialDraft?.emergencyContactPhone || "");
   const duplicateContactNumber = areSameContactNumber(phone, emergencyContactPhone, countryCode);
-  const [germanPayment, setPaymentOption] = useState("trial");
-  const [germanClass, setSelectedClass] = useState(loadPreferredClass() || "");
+  const [germanPayment, setPaymentOption] = useState(["trial", "full", "part"].includes(initialDraft?.paymentOption) ? initialDraft.paymentOption : "trial");
+  const [germanClass, setSelectedClass] = useState(initialDraft?.className || loadPreferredClass() || "");
   const selectedLevel = universityInvitation?.level || courseDiscount?.level || (isSwahili ? "A1" : germanLevel);
   const selectedClass = isSwahili ? "" : germanClass;
   const paymentOption = isSwahili || courseDiscount ? "trial" : germanPayment;
   const [publicClasses, setPublicClasses] = useState([]);
   const [publicClassesLoaded, setPublicClassesLoaded] = useState(false);
+  const [classReload, setClassReload] = useState(0);
+  const requestedClassApplied = useRef(false);
   const [hasConsented, setHasConsented] = useState(false);
   const [showConsentDetails, setShowConsentDetails] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -174,6 +176,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
   useEffect(() => {
     let active = true;
+    setPublicClassesLoaded(false);
     loadPublicClasses()
       .then((rows) => {
         if (!active) return;
@@ -186,7 +189,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     return () => {
       active = false;
     };
-  }, []);
+  }, [classReload]);
 
   const classOptions = useMemo(() => {
     const liveOptions = publicClasses.map((course) => ({
@@ -240,46 +243,21 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
   const recommendedClass = filteredClassOptions.length === 1 ? filteredClassOptions[0].value : "";
 
+  const classSelectionValid = filteredClassOptions.some(option => option.value === selectedClass);
   useEffect(() => {
-    if (!publicClassesLoaded || !selectedClass) return;
-    const availableValues = new Set(filteredClassOptions.map((option) => option.value));
-    if (!availableValues.has(selectedClass)) {
-      setSelectedClass("");
-    }
-  }, [filteredClassOptions, publicClassesLoaded, selectedClass]);
-
-  useEffect(() => {
-    if (isSwahili || !publicClassesLoaded || selectedClass || typeof window === "undefined") return;
-    const requested = new URLSearchParams(window.location.search).get("class");
+    if (isSwahili || examPreparation || !publicClassesLoaded) return;
+    const requested = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("class") : "";
     const requestedName = requested ? findPublicClassName(publicClasses, requested) : "";
-    if (requestedName) setSelectedClass(requestedName);
-  }, [isSwahili, publicClasses, publicClassesLoaded, selectedClass]);
-
-  useEffect(() => {
-    if (isSwahili || !requestedSignup.enquiry || !requestedSignup.level) return;
-    if (selectedLevel !== requestedSignup.level) {
-      setSelectedLevel(requestedSignup.level);
-      return;
-    }
-
-    const selectedStillAvailable = filteredClassOptions.some(
-      (option) => option.value === selectedClass
-    );
-    if (selectedStillAvailable) return;
-
-    const preferred =
-      filteredClassOptions.find((option) => option.source === "firestore") ||
-      filteredClassOptions.find((option) => option.source === "static") ||
-      filteredClassOptions.find((option) => option.source === "enquiry");
-
-    if (preferred?.value) setSelectedClass(preferred.value);
-  }, [
-    filteredClassOptions,
-    isSwahili,
-    requestedSignup,
-    selectedClass,
-    selectedLevel,
-  ]);
+    const linked = !requestedClassApplied.current && filteredClassOptions.find(option => option.value === requestedName);
+    requestedClassApplied.current = true;
+    const next = linked?.value || (classSelectionValid ? selectedClass : recommendedClass);
+    if (next !== selectedClass) setSelectedClass(next || "");
+    if (next) setFieldErrors(prev => {
+      if (!prev.selectedClass) return prev;
+      const { selectedClass: ignored, ...remaining } = prev;
+      return remaining;
+    });
+  }, [isSwahili, examPreparation, publicClassesLoaded, publicClasses, filteredClassOptions, classSelectionValid, selectedClass, recommendedClass]);
 
   const tuitionFeeForLevel = useMemo(
     () => computeTuitionStatus({ level: selectedLevel, paidAmount: 0 }).tuitionFee,
@@ -339,7 +317,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const continueStep = () => {
     const issues = step === 1 ? accountIssues() : {
       ...(!["full_course", "exam_preparation"].includes(courseType) ? { courseType: "Choose a course type." } : {}),
-      ...(!examPreparation && !isSwahili && !selectedClass ? { selectedClass: "Choose a class that fits your schedule." } : {}),
+      ...(!examPreparation && !isSwahili && !classSelectionValid ? { selectedClass: "Choose a class that fits your schedule." } : {}),
     };
     if (showStepError(issues)) return;
     setAuthError("");
@@ -404,6 +382,14 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     paidAmount: 0,
   });
 
+  const registrationChecks = [
+    ["Official name and account details", Object.keys(accountIssues()).length === 0],
+    ["Course and class", ["full_course", "exam_preparation"].includes(courseType) && (examPreparation || isSwahili || (publicClassesLoaded && classSelectionValid))],
+    ...(!examPreparation ? [["Contact and address details", Boolean(isValidCountryCode(countryCode.toUpperCase()) && phoneToE164(phone, countryCode) && phoneToE164(emergencyContactPhone, countryCode) && !duplicateContactNumber && normalizeWhitespace(location) && normalizeWhitespace(address))]] : []),
+    ["Terms and privacy consent", hasConsented],
+  ];
+  const registrationReady = registrationChecks.every(([, complete]) => complete);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (step < 3) { continueStep(); return; }
@@ -442,7 +428,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       validationIssues.firstName ||= t("signupDetails.legalNameRequired");
     }
 
-    if (!examPreparation && !isSwahili && !selectedClass) {
+    if (!examPreparation && !isSwahili && !classSelectionValid) {
       validationIssues.selectedClass = "Pick a class to reserve your seat. If unsure, choose the closest option for now.";
     }
 
@@ -916,7 +902,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             </a>
           </div>
 
-          <label style={styles.label}>{t("signupPage.fields.classSelection")}</label>
+          <label htmlFor="class-selection" style={styles.label}>{t("signupPage.fields.classSelection")}</label>
           <select
             id="class-selection"
             value={selectedClass}
@@ -928,9 +914,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               clearFieldError("selectedClass");
               setAuthError("");
             }}
-            style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
-            tabIndex={-1}
-            aria-hidden="true"
+            style={styles.select}
+            disabled={!publicClassesLoaded || !filteredClassOptions.length}
+            aria-invalid={Boolean(fieldErrors.selectedClass)}
           >
             <option value="">{t("signupPage.options.chooseClass")}</option>
             {filteredClassOptions.map((classOption) => (
@@ -940,8 +926,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             ))}
           </select>
 
-          <div role="group" aria-label={t("signupDetails.chooseClass")} tabIndex={-1} ref={(element) => { if (element) fieldRefs.current.selectedClass = element; }} style={{ display: "grid", gap: 10 }}>
-            {filteredClassOptions.map((classOption) => {
+          <div role="group" aria-label={t("signupDetails.chooseClass")} style={{ display: "grid", gap: 10 }}>
+            {filteredClassOptions.filter(option => option.value === selectedClass).map((classOption) => {
               const selected = selectedClass === classOption.value;
               const scheduleText = (classOption.schedule || [])
                 .map(({ day, startTime, endTime }) =>
@@ -979,7 +965,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-                    <strong style={{ color: "#0f172a" }}>{classOption.value}</strong>
+                    <strong style={{ color: "#0f172a" }}>✓ {classOption.value}</strong>
                     {recommendedClass === classOption.value ? (
                       <span style={{ fontSize: 12, fontWeight: 700, color: "#1d4ed8" }}>{t("signupDetails.recommended")}</span>
                     ) : null}
@@ -1000,7 +986,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               </div>
             ) : null}
           </div>
-          {fieldErrors.selectedClass ? <p style={styles.fieldError}>{fieldErrors.selectedClass}</p> : null}
+          {publicClassesLoaded && classSelectionValid ? <p role="status" style={{ color: "#166534", margin: 0 }}>Class selected: {selectedClass}</p> : null}
+          {publicClassesLoaded && !filteredClassOptions.length ? <div style={{ display: "grid", gap: 8 }}><button type="button" style={styles.secondaryButton} onClick={() => setClassReload(value => value + 1)}>Refresh available classes</button><a href="mailto:info@falowen.app">Contact admissions for the next class</a></div> : null}
+          {fieldErrors.selectedClass && !classSelectionValid ? <p style={styles.fieldError}>{fieldErrors.selectedClass}</p> : null}
           <p style={{ ...styles.helperText, marginTop: -2 }}>
             {t("signupDetails.chooseClassHelp", { level: selectedLevel })}
             {!publicClassesLoaded ? ` ${t("signupDetails.loadingClasses")}` : ""}
@@ -1261,10 +1249,18 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           </fieldset>
           <div style={{ display: "flex", gap: 12, justifyContent: "space-between", flexWrap: "wrap" }}>
             {step > 1 ? <button type="button" style={styles.secondaryButton} disabled={loading} onClick={() => { setAuthError(""); setStep((current) => current - 1); }}>{t("uiLanguageFlow.back")}</button> : null}
-            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading}>{step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact")} →</button> : null}
+            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading || (step === 2 && !examPreparation && !isSwahili && !publicClassesLoaded)}>{step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact")} →</button> : null}
           </div>
           {step === 3 ? <>
-          <button style={styles.primaryButton} type="submit" disabled={loading}>
+          <section aria-label="Registration review" style={{ border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, display: "grid", gap: 8 }}>
+            <strong>Review your registration</strong>
+            <span>{name} · {isSwahili ? "Kiswahili" : "German"} · {examPreparation ? examLevel : selectedLevel}</span>
+            {!examPreparation && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
+            {!examPreparation && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
+            {registrationChecks.map(([label, complete]) => <span key={label} style={{ color: complete ? "#166534" : "#475569" }}>{complete ? "✓" : "○"} {label}</span>)}
+            {!registrationReady && <small>Complete the remaining requirements before creating your account.</small>}
+          </section>
+          <button style={{ ...styles.primaryButton, opacity: registrationReady ? 1 : 0.65 }} type="submit" disabled={loading || !registrationReady}>
             {loading ? t("signupPage.actions.creating") : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
           </button>
           <p style={{ ...styles.helperText, margin: "-4px 0 0", textAlign: "center" }}>

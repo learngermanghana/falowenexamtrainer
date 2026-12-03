@@ -657,7 +657,15 @@ export const AuthProvider = ({ children }) => {
         signOutExisting: () => signOut(auth),
       });
 
-      const token = await credential.user.getIdToken();
+      let token;
+      try {
+        token = await credential.user.getIdToken();
+      } catch {
+        await signOut(auth).catch(() => {});
+        const incomplete = new Error("Your sign-in may already exist. Retry with the same email and password to resume registration safely.");
+        incomplete.code = "auth/profile-creation-incomplete";
+        throw incomplete;
+      }
       setIdToken(token);
 
       if (profile.courseType === "exam_preparation") {
@@ -789,14 +797,19 @@ export const AuthProvider = ({ children }) => {
       }
       setStudentProfile({ id: studentsRef.id, ...payload });
       setNotificationStatus("idle");
-      await logLoginSession({
-        uid: credential.user.uid,
-        email: normalizedEmail,
-        studentId: studentsRef.id,
-        studentCode: studentId,
-        provider: "password",
-        meta: { isSignup: true },
-      });
+      try {
+        await logLoginSession({
+          uid: credential.user.uid,
+          email: normalizedEmail,
+          studentId: studentsRef.id,
+          studentCode: studentId,
+          provider: "password",
+          meta: { isSignup: true },
+        });
+      } catch (error) {
+        // The account is already committed. Analytics must not report signup as failed.
+        console.warn("signup_session_log_failed", error?.code || "unknown");
+      }
       // Send verification after the student profile has been saved. Email
       // delivery must never turn a successfully enrolled student into a failed signup.
       // Learners can resend from Account → Documents if delivery is throttled.

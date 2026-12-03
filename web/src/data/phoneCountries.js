@@ -18,13 +18,17 @@ const VALID_NATIONAL_LENGTHS = {
 const SIGNIFICANT_ZERO = new Set(["IT", "VA", "SM"]);
 export const phoneToE164 = (value, country = "") => {
   const raw = String(value || "").trim();
-  if (!raw || !/^[+\d\s().-]+$/.test(raw)) return "";
+  if (!raw || !/^\+?[\d\s().-]+$/.test(raw)) return "";
   const digits = raw.replace(/\D/g, "");
   if (!digits) return "";
   const explicitInternational = raw.startsWith("+") || raw.startsWith("00");
   if (explicitInternational) {
     const whole = raw.startsWith("00") ? digits.slice(2) : digits;
-    return whole.length >= 7 && whole.length <= 15 ? "+" + whole : "";
+    if (whole.length < 7 || whole.length > 15 || whole.startsWith("0")) return "";
+    // Apply known numbering-plan lengths even for explicit international input.
+    const matching = Object.entries(VALID_NATIONAL_LENGTHS).filter(([iso]) => whole.startsWith(getCountryDialCode(iso)));
+    if (matching.length && !matching.some(([iso, range]) => { const n = whole.slice(getCountryDialCode(iso).length); return n.length >= range[0] && n.length <= range[1] && (SIGNIFICANT_ZERO.has(iso) || !n.startsWith("0")); })) return "";
+    return "+" + whole;
   }
   const calling = getCountryDialCode(country);
   if (!calling) return "";

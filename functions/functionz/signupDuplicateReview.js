@@ -129,8 +129,22 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
     res.set("Cache-Control", "no-store");
     const reference = randomUUID();
     let stage = "rate_limit";
-    const fail = (status, code, message, reason = code) => {
-      console.warn("signup_diagnostic", JSON.stringify({ reference, stage, status, code, reason }));
+    const fail = async (status, code, message, reason = code) => {
+      const diagnostic = { reference, stage, status, code, reason };
+      console.warn("signup_diagnostic", JSON.stringify(diagnostic));
+      // Do not allow unlimited writes from rate-limited traffic. Logging is
+      // still available for these requests. Store no applicant contact data.
+      if (status !== 429) {
+        try {
+          await admin.firestore().collection("signupDiagnostics").doc(reference).set({
+            ...diagnostic,
+            program: ["german", "swahili"].includes(req.body?.program) ? req.body.program : "unspecified",
+            createdAt: new Date(),
+          });
+        } catch {
+          console.warn("signup_diagnostic_store_failed", reference);
+        }
+      }
       return res.status(status).json({ code, message, reference });
     };
     if (!allowedRequest(req)) {

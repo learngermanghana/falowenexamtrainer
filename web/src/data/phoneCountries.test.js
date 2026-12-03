@@ -78,3 +78,11 @@ describe("offline international signup phone formatting", () => {
     expect(getNationalPhonePlaceholder("NG")).toMatch(/0803/);
   });
 });
+
+ test("rejects malformed international numbers and invalid Ghana lengths", () => {
+  expect(phoneToE164("+23324123456", "GH")).toBe("");
+  expect(phoneToE164("+2330241234567", "GH")).toBe("");
+  expect(phoneToE164("024+1234567", "GH")).toBe("");
+  expect(phoneToE164("++233241234567", "GH")).toBe("");
+  expect(phoneToE164("+233241234567", "DE")).toBe("+233241234567");
+});
