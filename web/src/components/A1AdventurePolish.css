@@ -29,3 +29,17 @@
 .a1-mission-finale{border-color:#86ac94;background:#edf6e9;text-align:center}.a1-finale-icon{display:inline-block;font-size:2.6rem;animation:a1-basket-arrive .5s ease-out}.a1-starter-world,.a1-visual-game,.a1-scene,.kasus-park{min-width:0;overflow-wrap:anywhere}.a1-starter-world button,.a1-visual-game button,.kasus-park button{min-height:44px;touch-action:manipulation}.a1-starter-world .visual-mission-object svg{width:100%;max-width:150px;height:auto}.a1-mission-finale[data-finale="clocks"] .a1-finale-icon{animation:a1-clock-finale .55s ease-out}@keyframes a1-clock-finale{50%{transform:rotate(12deg) scale(1.12)}}
 @media(max-width:480px){.a1-family-album,.a1-fitting-room,.a1-shop-aisle{padding:6px}.a1-shopping-basket{gap:6px}.a1-starter-world .visual-mission-object{min-width:0;padding:5px}}
 @media(prefers-reduced-motion:reduce){.a1-mission-finale .a1-finale-icon{animation:none!important}}
+
+.a1-market-world{position:absolute;inset:0;overflow:hidden;border-radius:12px;border:1px solid #acb9ad;background:linear-gradient(#dce9df 0 56%,#e6d7ba 56% 100%);color:#234739}
+.a1-market-wall{position:absolute;top:4%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;font-size:clamp(.62rem,2vw,.85rem);font-weight:800;letter-spacing:.08em}
+.a1-market-wall span:first-child{background:#376a56;color:#fff;border-radius:4px;padding:4px 8px}
+.a1-market-shelf{position:absolute;top:25%;left:0;right:0;height:32%;background:linear-gradient(to right,transparent 20%,#ad835a 20% 70%,transparent 70%) bottom/100% 7px no-repeat}
+.a1-market-stock{position:absolute;bottom:7px;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;white-space:nowrap}
+.a1-market-stock>span{font-size:clamp(1.15rem,4.4vw,2rem);line-height:1}
+.a1-market-stock small{font-size:clamp(.48rem,1.7vw,.72rem);font-weight:700;background:#fff8e9;padding:1px 2px;border-radius:2px}
+.a1-market-stock[data-picked=true] small{background:#d5efda}
+.a1-market-entrance{position:absolute;left:3%;bottom:43%;font-size:clamp(.5rem,1.8vw,.8rem);background:#eef9f2;border:2px solid #7a9b8b;border-radius:4px 4px 0 0;padding:15px 3px 3px}
+.a1-market-register{position:absolute;right:4%;bottom:43%;display:grid;justify-items:center;gap:2px;font-size:clamp(.6rem,2vw,.8rem);z-index:1}
+.a1-market-register>span:first-child{font-size:clamp(1.4rem,4vw,2.2rem);line-height:1}
+.a1-market-counter{background:#755c45;color:white;padding:2px 12px;border-radius:4px;font-size:1rem}
+.a1-market-floor{position:absolute;inset:57% 0 0;background:repeating-linear-gradient(90deg,transparent 0 19%,#b7a88d55 19% 19.5%,transparent 19.5% 20%);border-top:2px solid #b5a584;z-index:-1}
