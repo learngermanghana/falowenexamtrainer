@@ -10,6 +10,8 @@ export default function GameSoundFrame({ as: Element = "div", children, language
   const clickRevision = useRef(null);
   const frame = useRef(null);
   const interaction = useRef(false);
+  const [hidden,setHidden]=useState(false);
+  useEffect(()=>{const sync=()=>setHidden(document.hidden);sync();document.addEventListener("visibilitychange",sync);return ()=>document.removeEventListener("visibilitychange",sync);},[]);
   const [reaction, setReaction] = useState(null);
   useEffect(() => subscribeToGameReaction((kind, revision) => {
     if (interaction.current || frame.current?.contains(document.activeElement)) setReaction(previous => ({kind, revision, streak: kind === "success" ? (previous?.streak || 0) + 1 : 0}));
@@ -35,6 +37,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
       ref={frame}
       onDropCapture={() => { interaction.current = true; queueMicrotask(() => { interaction.current = false; }); }}
       data-game-audio=""
+      data-game-hidden={hidden}
       data-game-reaction={reaction?.kind}
       data-game-reaction-cycle={reaction ? reaction.revision % 2 : undefined}
       onClickCapture={captureClick}
