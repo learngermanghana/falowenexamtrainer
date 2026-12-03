@@ -9,6 +9,7 @@ test.beforeEach(async ({ context, page }) => {
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 
 async function trackWalk(actors, action, { requireViewport = true, reducedMotion = false } = {}) {
+  const label = await action.innerText();
   await action.scrollIntoViewIfNeeded();
   await actors.evaluateAll(nodes => {
     const positions = nodes.map(svg => svg.closest(".game-motion-position"));
@@ -65,7 +66,7 @@ async function trackWalk(actors, action, { requireViewport = true, reducedMotion
       const seen = requireViewport ? traveling.filter(frame => frame.visible) : traveling;
       expect(new Set(seen.map(frame => Math.round(frame.x))).size).toBeGreaterThan(3);
       const angles = seen.filter(({ stride }) => stride[0] * stride[1] < 0).map(({ stride }) => stride[0]);
-      expect(Math.max(...angles) - Math.min(...angles), "opposing legs must change angle while traveling").toBeGreaterThan(0.25);
+      expect(Math.max(...angles) - Math.min(...angles), `${label}: opposing legs must change angle while traveling (${JSON.stringify(seen.map(frame=>frame.stride))})`).toBeGreaterThan(0.25);
     }
     expect(last.stride).toEqual([]);
   }
