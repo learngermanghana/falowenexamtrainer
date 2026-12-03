@@ -10,7 +10,7 @@ export const getCampusProgram = (studentProfile) =>
   String(studentProfile?.program || "").trim().toLowerCase() === "swahili" ? "swahili" : "german";
 
 export const SWAHILI_RESOURCE_SECTIONS = ["music", "books", "vocab", "attendance", "discussion", "classMembers"];
-const SWAHILI_CAMPUS_SECTIONS = new Set(["course", "results", "account", ...SWAHILI_RESOURCE_SECTIONS]);
+const SWAHILI_CAMPUS_SECTIONS = new Set(["course", "games", "results", "account", ...SWAHILI_RESOURCE_SECTIONS]);
 
 export const getProgramCampusTabs = (tabs, studentProfile) =>
   getCampusProgram(studentProfile) === "swahili"
