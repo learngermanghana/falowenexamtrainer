@@ -181,7 +181,11 @@
 
 /* Adventure environments: decorative SVG below accessible native controls. */
 .a1-scene [data-environment]{position:relative;isolation:isolate;overflow:hidden}
-.a1-environment-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.a1-scene [data-environment] > .a1-environment-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.a1-scene [data-environment] > :not(.a1-environment-art):not(.game-motion-position){position:relative;z-index:1}
+.a1-scene-room > .game-motion-position{position:absolute;z-index:2;pointer-events:none}
+.a1-scene-counter > .a1-cafe-motion-lane{width:100%;min-height:64px;position:relative}
+.a1-scene-room > .a1-detective-object{grid-row:1}
 .a1-scene-room{min-height:clamp(220px,38vw,320px);padding-bottom:clamp(24px,6vw,48px)}
 .a1-scene-room::before{display:none}
 .a1-scene .a1-detective-object{min-height:80px;filter:drop-shadow(0 3px 2px #52381933)}

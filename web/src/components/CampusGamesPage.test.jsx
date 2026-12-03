@@ -17,6 +17,8 @@ test("defaults to enrolled level, shows chapter days and no standalone city mode
  expect(screen.getAllByRole("article")).toHaveLength(1);click("Play Job Challenge");
  expect(await screen.findByRole("heading",{name:"Job Challenge"})).toBeVisible();
  const help = screen.getByText("How to play · English").closest("details");
+ expect(help).not.toHaveAttribute("open");
+ fireEvent.click(within(help).getByText("How to play · English"));
  expect(help).toHaveAttribute("open");
  expect(within(help).getByText(/choose the document or response/)).toBeVisible();
  click(/All chapter games/);click("A1");

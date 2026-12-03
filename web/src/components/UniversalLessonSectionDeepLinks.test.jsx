@@ -46,11 +46,11 @@ const StatefulWorkbookNav = ({ ariaLabel, tabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMA
   );
 };
 
-const StatefulAdvancedNav = ({ day = 16 }) => {
+const StatefulAdvancedNav = ({ day = 16, level = "C1" }) => {
   const [active, setActive] = useState("learn");
   return (
     <>
-      <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />
+      <AdvancedSelfLearningTabNav level={level} day={day} activeTab={active} onChange={setActive} />
       <output data-testid="active-advanced-tab">{active}</output>
       <LocationProbe />
     </>
@@ -138,16 +138,16 @@ describe("universal lesson section deep links", () => {
     expect(screen.getByTestId("location-search")).toHaveTextContent("radio=done");
   });
 
-  test.each([["B2", 10], ["C1", 17]])("links %s Umwelt lessons to the corresponding game", (level, day) => {
+  test.each([["B2", 10], ["C1", 17]])("opens %s Umwelt games inside the workbook", async (level, day) => {
     render(
       <MemoryRouter>
-        <AdvancedSelfLearningTabNav level={level} day={day} activeTab={null} onChange={() => {}} />
+        <StatefulAdvancedNav level={level} day={day} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("link", { name: "Game · Optional practice" })).toHaveAttribute(
-      "href",
-      `/campus/games?level=${level}&day=${day}`,
-    );
+    fireEvent.click(screen.getByRole("tab", { name: "Game · Optional" }));
+    expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("game");
+    expect(await screen.findByRole("heading", { name: "Scham am Fluss" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Game · Optional" })).toHaveAttribute("aria-selected", "true");
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {
