@@ -1,4 +1,4 @@
-import games from "./publicGames.json" with {type:"json"};
+import games from "./publicGames.json";
 export const SITE="https://www.falowen.app";
 export const languageName=language=>language==="german"?"German":"Kiswahili (Swahili)";
 export const gamePath=g=>"/games/"+g.language+"/"+g.level+"/"+g.slug;
