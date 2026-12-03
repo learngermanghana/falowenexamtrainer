@@ -7,6 +7,7 @@ import "./CurriculumGames.css";
 import GameScene, { sceneKind } from "./GameScene";
 import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
+import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
@@ -61,6 +62,9 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const advanced = useRef(null);
   const [history, setHistory] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [branchAnswer,setBranchAnswer]=useState(null);
+  const [branches,setBranches]=useState([]);
+  const branch=immersive?branchFor(world.labels,history[history.length-1]):null;
   const [saveFailed, setSaveFailed] = useState(false);
   const done = history.length === world.rounds.length;
   const round = world.rounds[history.length];
@@ -77,12 +81,16 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     advanced.current = history.length;
     playAdvance(lastRound);
     setHistory(old => [...old, selected]);
+    if(immersive)setBranches(old=>[...old,branch&&branchAnswer!==null?branch.replies[branchAnswer]:null]);
+    setBranchAnswer(null);
     setSelected(null);
   }
 
   function replay() {
     advanced.current = null;
     setHistory([]);
+    setBranches([]);
+    setBranchAnswer(null);
     setSelected(null);
     setSaveFailed(false);
   }
@@ -122,7 +130,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <div className="interview-dialogue">
           <strong>{copy.reflection}</strong>
           <p>{world.reflection}</p>
-          {immersive && <B1SpeakingCoach/>}
+          {immersive && <><B1SpeakingCoach/><B1AdventureReflection history={history} branches={branches}/></>}
           <small>{copy.recording}</small>
         </div>
         <p role="status">{copy.complete}</p>
@@ -139,6 +147,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           )}
           <GameListen text={round.prompt} language={language} />
         </div>
+        {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer}/>}
         {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
