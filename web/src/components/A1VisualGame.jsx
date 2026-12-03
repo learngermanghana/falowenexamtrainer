@@ -1,5 +1,6 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
-import React,{useState} from "react";
+import React,{useState,useRef} from "react";
+import "./A1SceneGame.css";
 import CityAvatar from "./CityAvatar";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
@@ -18,6 +19,7 @@ export default function A1VisualGame({id,progress,character,onAnswer,onReplay,on
 
 function VisualRound({id,game,round,character,onAnswer}){
  const task=game.rounds[round], [value,setValue]=useState({}),[selected,setSelected]=useState(null),[checked,setChecked]=useState(false);
+ const advanced=useRef(false);
  const correct=checked&&correctVisualAnswer(id,round,value);
  function choose(next){setSelected(next);setChecked(false);}
  function assign(key,item){
@@ -34,7 +36,7 @@ function VisualRound({id,game,round,character,onAnswer}){
   {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
   {!correct&&<button type="button" onClick={()=>{playAnswer(correctVisualAnswer(id,round,value));setChecked(true);}}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
-  {correct&&<button type="button" onClick={()=>{playAdvance(round+1===game.rounds.length);onAnswer(value);}}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
+  {correct&&<button type="button" onClick={()=>{if(advanced.current)return;advanced.current=true;playAdvance(round+1===game.rounds.length);onAnswer(value);}}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
  </>;
 }
 
@@ -68,7 +70,7 @@ function ClothesBoard({character,value,assign,locked}){
  const c=getCharacter(character);
  const color=part=>COLORS[value[part]]?.hex||"#b8c5d0";
  return <>
-  <div className="a1-clothes-preview">
+  <div className="a1-clothes-preview" data-dressed={Object.keys(value).length>0} data-solved={locked}>
    <svg viewBox="0 0 200 230" role="img" aria-label="Character wearing selected clothes">
     <rect width="200" height="230" rx="14" fill="#edf3f8"/>
     <ellipse cx="100" cy="210" rx="59" ry="9" fill="#d0dce5"/>
@@ -110,7 +112,7 @@ function RoomBoard({round,value,choose,place,locked}){
    {objects.filter(o=>round===0||o.id!=="key").map(o=>{
     const moved=round!==0&&value.object===o.id&&value.place;
     const target=moved?places.find(p=>p.id===value.place):null;
-    return <button type="button" key={o.id} className="a1-room-object" style={{left:(target?target.x:o.x)+"%",top:(target?target.dropY:o.y)+"%"}} aria-label={"Select "+o.label} aria-pressed={value.object===o.id} disabled={locked} onClick={()=>choose(o.id)}>{o.icon}</button>;
+    return <button type="button" key={o.id} className="a1-room-object" data-moved={Boolean(moved)} style={{left:(target?target.x:o.x)+"%",top:(target?target.dropY:o.y)+"%"}} aria-label={"Select "+o.label} aria-pressed={value.object===o.id} disabled={locked} onClick={()=>choose(o.id)}>{o.icon}</button>;
    })}
    {round!==0&&places.map(p=><button type="button" key={p.id} className="a1-room-target" style={{left:p.x+"%",top:p.y+"%"}} aria-label={"Place at "+p.label} aria-pressed={value.place===p.id} disabled={!value.object||locked} onClick={()=>place(p.id)}>{p.label}</button>)}
   </div>
