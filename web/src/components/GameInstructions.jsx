@@ -9,7 +9,7 @@ const decisionControls = {
 export default function GameInstructions({ level, language = "de", children }) {
   const [retry, next, finish] = decisionControls[language];
   return (
-    <details className="game-instructions" lang="en" open={level === "A1" || level === "A2"}>
+    <details className="game-instructions" lang="en">
       <summary data-game-silent="">How to play · English</summary>
       <p>{children ?? <>
         Choose a response and read what happens. Select <strong lang={language}>{retry}</strong> to try

@@ -3,11 +3,23 @@ import { getMuted, subscribeToGameReaction, getSoundRevision, playGameSound, set
 
 import GameSoundtrack from "./GameSoundtrack.jsx";
 import "./GameExperience.css";
+import "./CompactGameLayout.css";
 
 export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, ...props }) {
   const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
+  const clickSound = useRef("click");
+  const [focused,setFocused]=useState(false);
+  const focusButton=useRef(null);
+  useEffect(()=>{
+    if(!focused)return undefined;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    const onKey=e=>{if(e.key==="Escape"){setFocused(false);focusButton.current?.focus();return;}if(e.key!=="Tab")return;const nodes=Array.from(frame.current?.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, a[href], [tabindex=\"0\"]")||[]).filter(node=>node.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||!frame.current.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!frame.current.contains(document.activeElement))){e.preventDefault();first.focus();}};
+    document.addEventListener("keydown",onKey);
+    return ()=>{document.body.style.overflow=previous;document.removeEventListener("keydown",onKey);};
+  },[focused]);
   const frame = useRef(null);
   const interaction = useRef(false);
   const [reaction, setReaction] = useState(null);
@@ -19,14 +31,15 @@ export default function GameSoundFrame({ as: Element = "div", children, language
     interaction.current = true;
     queueMicrotask(() => { interaction.current = false; });
     clickRevision.current = null;
-    const button = event.target.closest?.("button, summary");
+    const button = event.target.closest?.("button, summary, input[type=checkbox], input[type=radio]");
     if (!button || button.matches(":disabled, [aria-disabled=true], [data-game-silent]")) return;
     if (button.closest("[data-game-audio]") !== event.currentTarget) return;
+    clickSound.current = button.closest(".c1-evidence-card,.b2-evidence-grid,.c1-research-map") ? "evidence" : button.closest(".decision-options,.visual-mission-grid,.b1-roleplay,.b2-strategy") ? "select" : "click";
     clickRevision.current = getSoundRevision();
   }
 
   function handleClick() {
-    if (clickRevision.current === getSoundRevision()) playGameSound("click");
+    if (clickRevision.current === getSoundRevision()) playGameSound(clickSound.current);
   }
 
   return (
@@ -35,12 +48,17 @@ export default function GameSoundFrame({ as: Element = "div", children, language
       ref={frame}
       onDropCapture={() => { interaction.current = true; queueMicrotask(() => { interaction.current = false; }); }}
       data-game-audio=""
+      data-game-compact=""
+      data-game-focus={focused ? "true" : undefined}
+      role={focused ? "dialog" : props.role}
+      aria-modal={focused ? true : undefined}
+      aria-label={focused ? (swahili?"Mchezo":"Spielansicht") : props["aria-label"]}
       data-game-reaction={reaction?.kind}
       data-game-reaction-cycle={reaction ? reaction.revision % 2 : undefined}
       onClickCapture={captureClick}
       onClick={handleClick}
     >
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBlockEnd: 8 }}>
+      <div className="game-compact-toolbar">
         <button
           type="button"
           className="city-secondary"
@@ -52,8 +70,9 @@ export default function GameSoundFrame({ as: Element = "div", children, language
         >
           {swahili ? (muted ? "Washa sauti" : "Zima sauti") : `Spielton ${muted ? "aus" : "an"}`}
         </button>
+        <button ref={focusButton} type="button" className="city-secondary" data-game-silent="" aria-pressed={focused} onClick={()=>setFocused(v=>!v)}>{focused?"Ansicht schließen":"Großansicht"}</button>
+        {level && day && <GameSoundtrack level={level} day={day} language={language} />}
       </div>
-      {level && day && <GameSoundtrack level={level} day={day} language={language} />}
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {children}
     </Element>
