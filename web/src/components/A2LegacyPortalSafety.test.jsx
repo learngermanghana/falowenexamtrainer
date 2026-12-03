@@ -96,7 +96,7 @@ describe("A2 legacy portal safety", () => {
       expect(document.querySelector("[data-a2-standard-legacy-nav-root]")).toBeNull();
       expect(document.querySelector("[data-universal-a2-workbook-tabs]")).toBeNull();
 
-      fireEvent.click(screen.getByRole("button", { name: "Workbook", exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: "Assignment", exact: true }));
       const profile = getA2B1WorkbookSectionProfile("A2", day);
       const schreibenTab = screen.queryByRole("button", { name: /^Teil 2 · Schreiben/i });
       expect(Boolean(schreibenTab)).toBe(profile.writing);
