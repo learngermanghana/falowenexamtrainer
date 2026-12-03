@@ -4,7 +4,7 @@ import {A2_PLANNING} from "../data/a2PlanningMissions";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
 import A2MissionScene from "./A2MissionScene";
 import GameProgress from "./GameProgress";
-import GameListen from "./GameListen";
+import GameConversation from "./GameConversation";
 import "./CurriculumGames.css";
 
 export function canAdd(step,item,money,time){
@@ -32,7 +32,7 @@ export default function A2PlanningMission({id,storageKey}){
  <A2MissionScene id={id} title={mission.title} items={plan.map(item=>[item[1],item[5]])} preview={selected?[selected[1],selected[5]]:null} complete={done}/>
  <div className="planning-layout"><aside className="planning-ledger" aria-label="Dein Plan"><h3>Dein Plan</h3>{money!==null&&<p>Restbudget: <strong>{money} €</strong></p>}{time!==null&&<p>Restzeit: <strong>{time} Min.</strong></p>}{plan.length===0?<p>Noch keine Auswahl.</p>:<ol>{plan.map((item,i)=><li key={i} className="a2-planning-entry"><span aria-hidden="true">{item[5]} </span><strong>{item[1]}</strong><small>{item[2]}</small></li>)}</ol>}{plan.length>0&&!done&&<button type="button" onClick={undo}>Letzten Schritt ändern</button>}</aside>
  <div className="planning-main">{done?<div className="interview-result" role="status"><h3>Mission geschafft!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))}</p><h4>Sprich über deinen Plan</h4>{mission.steps.map((s,i)=><p key={i}>{s.model}</p>)}<button type="button" onClick={restart}>Erneut spielen</button></div>:<>
- <div key={plan.length} className="interview-dialogue game-step-enter"><small>Auftrag {plan.length+1} von {mission.steps.length}</small><p>{step.prompt}</p><GameListen text={step.prompt}/></div>
+ <div key={plan.length} className="interview-dialogue game-step-enter"><small>Auftrag {plan.length+1} von {mission.steps.length}</small><GameConversation speaker="Dein Auftrag" text={step.prompt} reaction={feedback?"retry":"neutral"}/></div>
  <div className="visual-mission-grid">{step.items.map((_,i)=>step.items[(i+variant)%step.items.length]).map(item=><button type="button" key={item[0]} className="visual-mission-object a2-mission-choice" data-result={feedback&&selected===item?"retry":undefined} aria-pressed={selected===item} onClick={()=>{setSelected(item);setFeedback("");}}><span className="visual-object-symbol" aria-hidden="true">{item[5]}</span><strong>{item[1]}</strong><small>{item[2]}</small></button>)}</div>
  {selected&&<p>Ausgewählt: {selected[1]}{money!==null?" · "+(money-selected[3])+" € danach":""}{time!==null?" · "+(time-selected[4])+" Min. danach":""}</p>}
  <button type="button" disabled={!selected} onClick={add}>{plan.length===mission.steps.length-1?"Plan abschließen":"Zum Plan hinzufügen"}</button>

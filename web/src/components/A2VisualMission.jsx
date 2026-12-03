@@ -4,7 +4,7 @@ import {A2_VISUAL} from "../data/a2VisualMissions";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
 import A2MissionScene from "./A2MissionScene";
 import GameProgress from "./GameProgress";
-import GameListen from "./GameListen";
+import GameConversation from "./GameConversation";
 import "./CurriculumGames.css";
 
 const colors=["#658d78","#507ca9","#bb8650"];
@@ -24,7 +24,7 @@ export default function A2VisualMission({id,storageKey}){
  <header><small>A2 · Tag {id.split(":")[1]} · Interaktive Mission</small><h2>{mission.title}</h2><GameProgress label="Missionsfortschritt" value={round} max={mission.rounds.length}/></header>
  {mission.kind!=="room"&&<A2MissionScene id={id} kind={({people:"friends",bags:"shop",calendar:"general",housing:"housing"})[mission.kind]} title={mission.title} items={correct&&current?[[current[1][selected][0],current[1][selected][2]]]:[]} complete={done||correct}/>}
  {done?<div role="status"><h3>Mission geschafft!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))} · Freiwillige Übung</p><button type="button" onClick={restart}>Erneut spielen</button></div>:<>
- <div key={round} className="interview-dialogue game-step-enter"><strong>Dein Auftrag</strong><p>{current[0]}</p><GameListen text={current[0]}/></div>
+ <div key={round} className="interview-dialogue game-step-enter"><GameConversation speaker="Dein Auftrag" text={current[0]} reaction={correct?"positive":selected!==null?"retry":"neutral"}/></div>
  {mission.kind==="room"&&<Room round={round} chosen={correct}/>}
  <div className="visual-mission-grid">{current[1].map((_,i)=>(i+replay)%current[1].length).map(i=>{const item=current[1][i];return <button key={i} type="button" className="visual-mission-object a2-mission-choice" data-result={selected===i?(correct?"correct":"retry"):undefined} aria-pressed={selected===i} disabled={correct} onClick={()=>choose(i)}>{mission.kind==="bags"?<Bag index={i}/>:mission.kind==="people"&&(round===0||id==="A2:2")?<Person index={i} label={item[0]}/>:<span className="visual-object-symbol" aria-hidden="true">{item[2]}</span>}<strong>{item[0]}</strong><small>{item[1]}</small></button>;})}</div>
  {selected!==null&&<div role="status" className="interview-result"><strong>{correct?"Auftrag erfüllt!":"Noch nicht ganz."}</strong><p>{correct?current[3]:"Vergleiche die sichtbaren Merkmale mit deinem Auftrag."}</p>{correct&&<button type="button" onClick={()=>{if(advanced.current===round)return;advanced.current=round;playAdvance(round===mission.rounds.length-1);setSelected(null);setRound(n=>n+1);}}>{round===mission.rounds.length-1?"Mission beenden":"Weiter"}</button>}</div>}</>}

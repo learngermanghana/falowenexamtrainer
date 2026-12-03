@@ -3,7 +3,7 @@ import React,{useState,useEffect,useRef} from "react";
 import "./CurriculumGames.css";
 import GameScene from "./GameScene";
 import GameProgress from "./GameProgress";
-import GameListen from "./GameListen";
+import GameConversation from "./GameConversation";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
 
 const menu=[
@@ -41,7 +41,7 @@ export default function RestaurantServiceGame({storageKey}){
  <GameScene kind="restaurant" active={stage==="paid"||done}/>
  <div className="restaurant-tables" aria-label="Restauranttische">{orders.map((o,i)=><div key={o.name} className={i<table?"served":i===table?"active":""}><span aria-hidden="true"> {i<table?"✓":i===table?"🍽️":"🪑"}</span><strong>Tisch {i+1}</strong><small>{i<table?"Bezahlt":i===table?"In Bedienung":"Wartet"}</small></div>)}</div>
  {done?<div role="status"><h3>Mission abgeschlossen!</h3><p>Drei Tische bedient · Umsatz: {euro(earned)} · {errors===0?"★★★":errors<4?"★★☆":"★☆☆"}</p><p>Sag laut: Was darf es sein? Guten Appetit! Möchten Sie zusammen oder getrennt bezahlen?</p><button type="button" onClick={replay}>Erneut spielen</button></div>:<>
- <div key={table+":"+stage} className="interview-dialogue game-step-enter"><strong>{order.name} · Tisch {table+1}</strong><p>{stage==="order"?order.speech:stage==="bill"?"Die Rechnung, bitte.": "Auf Wiedersehen!"}</p><GameListen text={stage==="order"?order.speech:stage==="bill"?"Die Rechnung, bitte.":"Auf Wiedersehen!"}/></div>
+ <div key={table+":"+stage} className="interview-dialogue game-step-enter"><GameConversation speaker={order.name+" · Tisch "+(table+1)} text={stage==="order"?order.speech:stage==="bill"?"Die Rechnung, bitte.":"Auf Wiedersehen!"} variant="customer" reaction={feedback?(feedback.startsWith("Vielen Dank")?"positive":"retry"):stage==="paid"?"positive":"neutral"}/></div>
  {stage==="order"?<><h3>Speisekarte & Tablett</h3><div className="restaurant-menu">{menu.map(m=><div key={m.id}><span aria-hidden="true">{m.icon}</span><strong>{m.name}</strong><small>{euro(m.price)}</small><div className="restaurant-quantity"><button type="button" disabled={!tray[m.id]} aria-label={m.name+" entfernen"} onClick={()=>adjust(m.id,-1)}>−</button><output aria-label={m.name+" Menge"}>{tray[m.id]||0}</output><button type="button" disabled={(tray[m.id]||0)>=5} aria-label={m.name+" hinzufügen"} onClick={()=>adjust(m.id,1)}>+</button></div></div>)}</div>
  <div className="restaurant-tray"><strong>Dein Tablett</strong><p>{menu.filter(m=>tray[m.id]>0).map(m=>tray[m.id]+" × "+m.name).join(" · ")||"Noch leer"}</p></div><button type="button" onClick={serve}>Bestellung servieren</button></>:<>
  <div className="restaurant-tray"><h3>Rechnung</h3>{menu.filter(m=>order.items[m.id]).map(m=><p key={m.id}>{order.items[m.id]} × {m.name} · je {euro(m.price)}</p>)}
