@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useRef,useState} from "react";
 import CityAvatar from "./CityAvatar";
+import GameMovement from "./GameMovement";
 import {getCharacter} from "../data/falowenSupermarket";
 import useLocalSpeakingRecorder from "../hooks/useLocalSpeakingRecorder";
 
@@ -68,6 +69,7 @@ export default function A1SpeakingStudio({step,onNext}){
  const promptText=config.intro+(mode==="questions"?" "+config.questions.join(" "):"");
  return <section className="city-dialogue a1-speaking-studio" aria-label="A1 speaking studio">
   <span className="city-eyebrow">SPRECHSTUDIO · OPTIONAL SELF-PRACTICE</span>
+  <GameMovement character={config.partner} position={speaking?65:35} action={speaking?"walk":"idle"}/>
   <div className={"a1-speaking-partner "+(speaking?"is-speaking":"")}><CityAvatar character={config.partner} size={84}/><div><strong>{getCharacter(config.partner).name} · {config.role}</strong><p lang="de">{config.intro}</p><small>{speaking?"Partner spricht …":"Gesprächspartner · scripted dialogue"}</small></div></div>
   <h3>{step.prompt}</h3>
   <div className="city-mode-picker" role="group" aria-label="Speaking practice mode"><button type="button" className="city-secondary" aria-pressed={mode==="questions"} onClick={()=>{stopVoice();setMode("questions");}} disabled={busy||running}>Guiding questions</button><button type="button" className="city-secondary" aria-pressed={mode==="keywords"} onClick={()=>{stopVoice();setMode("keywords");}} disabled={busy||running}>Keyword mode</button></div>
