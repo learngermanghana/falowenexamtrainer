@@ -1,0 +1,17 @@
+.a2-mission-stage{position:relative;overflow:hidden;border:1px solid #b8cbd5;border-radius:16px;background:#e8f1f3;min-width:0}
+.a2-mission-stage .game-scene-art{display:block;width:100%;max-height:220px}
+.a2-stage-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#284b60;color:#fff}
+.a2-stage-props{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:12px}
+.a2-stage-prop{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #a7c9b7;border-radius:8px;padding:6px 9px;animation:a2-prop-arrive .32s ease-out}
+.a2-stage-prop small{font-size:.8rem;overflow-wrap:anywhere}
+.a2-stage-preview{border-style:dashed;background:#f6f4e6}
+.a2-mission-stage[data-complete="true"] .a2-stage-caption{background:#286345}
+.a2-resource-track{height:7px;border-radius:10px;background:#dce5e9;overflow:hidden}
+.a2-resource-fill{height:100%;background:#40846b;transform-origin:left;transition:transform .3s ease}
+.a2-planning-entry{animation:a2-prop-arrive .32s ease-out}
+.a2-mission-choice[data-result="correct"]{outline:2px solid #378362;outline-offset:1px}
+.a2-mission-choice[data-result="retry"]{outline:2px solid #a66b38;outline-offset:1px}
+.a2-mission-choice[data-result="correct"] :is(svg,.visual-object-symbol){animation:a2-prop-arrive .4s ease-out}
+.a2-mission-choice{min-width:0;overflow-wrap:anywhere;touch-action:manipulation}
+@keyframes a2-prop-arrive{from{opacity:.55;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.a2-stage-prop,.a2-planning-entry,.a2-mission-choice[data-result="correct"] :is(svg,.visual-object-symbol){animation:none}.a2-resource-fill{transition:none}}
