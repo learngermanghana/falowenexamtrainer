@@ -5,6 +5,7 @@ import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
 import GameMovement from "./GameMovement";
 import GameNpcDialogue from "./GameNpcDialogue";
+import GameSceneLocations from "./GameSceneLocations";
 
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
@@ -38,15 +39,17 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <CityAvatar character={character} size={68}/>
   </header>
   <div className="city-shop-summary"><div><small>Restbudget</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
+  <GameSceneLocations kind="shop" stage={state.stage}>
   <GameMovement character={character} {...motion} scene gesture={state.stage==="greeting"?"wave":undefined} expression={choice!==null?(correct?"happy":"retry"):state.stage==="done"?"happy":undefined} trolley={state.stage!=="greeting"&&state.stage!=="done"}>
    <div className="a1-market-world" data-stage={state.stage}>
     <div className="a1-market-wall"><span>SUPERMARKT</span><span>🕒</span></div>
     <div className="a1-market-shelf">{PRODUCTS.map((p,i)=><div key={p.id} className="a1-market-stock" data-picked={state.items[i]>0} style={{left:(24+i*8.4)+"%"}}><span>{p.icon}</span><small>{p.name}</small></div>)}</div>
-    <div className="a1-market-entrance">Eingang</div>
+    <div className="a1-market-entrance">{state.stage==="done"?"Ausgang":"Eingang"}</div>
     <div className="a1-market-register"><span>🧑‍💼</span><span className="a1-market-counter">▣</span><small>Kasse</small></div>
     <div className="a1-market-floor"/>
    </div>
   </GameMovement>
+  </GameSceneLocations>
   {task&&<div className="city-dialogue">
    <GameNpcDialogue key={state.stage+":prompt"} speaker={task.speaker} line={task.line} character={state.stage==="greeting"?"amina":"lukas"} reaction={choice!==null?(correct?"happy":"retry"):"neutral"} greeting={state.stage==="greeting"&&choice===null}/>
    <h3 lang="de">{task.prompt}</h3>
