@@ -35,3 +35,13 @@ export function B2StrategyOutcome({labels,totals,responses}){
  {responses.some(Boolean)&&<ul>{responses.filter(Boolean).map((reply,i)=><li key={i}>{reply}</li>)}</ul>}
  <small>Spielsimulation, keine Sprachbewertung und kein Nachweis eines realen Erfolgs.</small></section>;
 }
+
+const icons={travel:"🧳",friends:"🤝",media:"📰",office:"💼",classroom:"📚",mobility:"🚲",forms:"📋",river:"🌿",rail:"🚆",housing:"🏠",cinema:"🎬",team:"🤝",restaurant:"🍽️",onlineShop:"🛍️"};
+export function B2Dashboard({labels,confirmed,preview,history,rounds,kind,done}){
+ return <section className="b2-dashboard" aria-label="Strategieübersicht" data-done={done}>
+ <div className="b2-dashboard-heading"><span aria-hidden="true">{icons[kind]||"🧭"}</span><strong>{done?"Strategische Mission abgeschlossen":"Dein Strategieverlauf"}</strong><small>{history.length}/{rounds.length}</small></div>
+ <div className="b2-dashboard-rounds">{rounds.map((round,i)=><span key={i} data-state={i<history.length?"confirmed":i===history.length?"current":"pending"}>{i<history.length?"✓ ":""}{round.title}</span>)}</div>
+ {labels.map((label,i)=>{const min=Math.min(0,...rounds.map(r=>Math.min(...r.choices.map(c=>c[1][i]))))*rounds.length,max=Math.max(1,...rounds.map(r=>Math.max(...r.choices.map(c=>c[1][i]))))*rounds.length;const scale=n=>Math.max(0,Math.min(100,(n-min)/(max-min)*100));const zero=scale(0),a=scale(confirmed[i]),b=scale(preview[i]);return <div className="b2-dashboard-row" key={label}><strong>{label}</strong><small>{confirmed[i]} bestätigt{preview[i]!==confirmed[i]?" · "+preview[i]+" Vorschau":""}</small><div className="b2-dashboard-track" aria-hidden="true"><i style={{left:zero+"%"}}/><span className="b2-dashboard-confirmed" style={{left:Math.min(zero,a)+"%",width:Math.abs(a-zero)+"%"}}/><span className="b2-dashboard-preview" style={{left:Math.min(a,b)+"%",width:Math.abs(b-a)+"%"}}/></div></div>;})}
+ <small>Durchgehend: bestätigt · gestreift: Vorschau · keine Note</small>
+ </section>;
+}
