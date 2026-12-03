@@ -101,6 +101,7 @@ test("Kasus-Werkstatt advances the dog with drag and tap and resumes the walk", 
  fireEvent.dragStart(screen.getByRole("button", { name: "Der" }), { dataTransfer: transfer });
  fireEvent.drop(view.container.querySelector(".kasus-sentence"), { dataTransfer: transfer });
  expect(screen.getByRole("img", { name: "Dog at the Pond" })).toBeInTheDocument();
+ expect(screen.getByRole("img", { name: "Dog at the Pond" }).querySelectorAll("[data-visited=true]")).toHaveLength(2);
  click("Next checkpoint");
  view.unmount();
  open();

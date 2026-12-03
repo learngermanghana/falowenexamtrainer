@@ -1,6 +1,7 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useState,useRef} from "react";
 import "./A1SceneGame.css";
+import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
@@ -52,11 +53,11 @@ function FamilyBoard({round,value,selected,choose,assign,locked}){
   const active=activeSlots.includes(id);
   const item=value[id]||known;
   return <div className="a1-family-slot" key={id}><small>{labels[id]}</small>{active?
-   <button type="button" aria-label={"Place at "+labels[id]} className="city-secondary a1-family-target" disabled={locked||!selected} onClick={()=>assign(id,selected)}>{item?(round===2?<span className="a1-family-hobby">{hobbies.find(h=>h.id===item)?.icon}</span>:<Person id={item}/>):<span>＋</span>}</button>:item?<div className="a1-family-known"><Person id={item}/></div>:<span className="a1-family-empty">—</span>}</div>;
+   <button type="button" aria-label={"Place at "+labels[id]} className="city-secondary a1-family-target" data-filled={Boolean(item)} disabled={locked||!selected} onClick={()=>assign(id,selected)}>{item?(round===2?<span className="a1-family-hobby">{hobbies.find(h=>h.id===item)?.icon}</span>:<Person id={item}/>):<span>＋</span>}</button>:item?<div className="a1-family-known"><Person id={item}/></div>:<span className="a1-family-empty">—</span>}</div>;
  }
  return <>
   <p className="city-caption">Wähle eine Karte aus und tippe auf den passenden Platz.</p>
-  <div className="a1-family-board">
+  <div className="a1-family-board a1-family-album" data-connected={activeSlots.every(id=>Boolean(value[id]))} data-complete={locked}>
    <div className="a1-family-row">{slot("mother",round>0?"anna":null)}<span className="a1-family-join"/>{slot("father",round>0?"paul":null)}</div>
    <div className="a1-family-branch"/>
    <div className="a1-family-row children">{round===2?slot("lina"):slot("sister",null)}<div className="a1-family-self"><CityAvatar character="ama" size={54}/><strong>Ama</strong><small>Ich</small></div>{round===2?slot("ben"):slot("brother",null)}</div>
@@ -70,9 +71,9 @@ function ClothesBoard({character,value,assign,locked}){
  const c=getCharacter(character);
  const color=part=>COLORS[value[part]]?.hex||"#b8c5d0";
  return <>
-  <div className="a1-clothes-preview" data-dressed={Object.keys(value).length>0} data-solved={locked}>
+  <div className="a1-clothes-preview a1-fitting-room" data-dressed={Object.keys(value).length>0} data-solved={locked}>
    <svg viewBox="0 0 200 230" role="img" aria-label="Character wearing selected clothes">
-    <rect width="200" height="230" rx="14" fill="#edf3f8"/>
+    <rect width="200" height="230" rx="14" fill="#e7d7bd"/><rect x="31" y="5" width="138" height="219" rx="65" fill="#e7f0f4" stroke="#9b7857" strokeWidth="5"/><path d="M6 0H27V230H6Q19 110 6 0M173 0H194Q181 110 194 230H173Z" fill="#a76565"/>
     <ellipse cx="100" cy="210" rx="59" ry="9" fill="#d0dce5"/>
     <path d="M78 122H122L124 191H103L100 150L97 191H76Z" fill={color("pants")} stroke="#596575" strokeWidth="2"/>
     <path d="M76 189H97V201Q96 207 63 207Q58 203 66 198Z M103 189H124L134 198Q142 203 137 207Q104 207 103 201Z" fill={color("shoes")} stroke="#596575" strokeWidth="2"/>
@@ -87,7 +88,7 @@ function ClothesBoard({character,value,assign,locked}){
    </svg>
    <strong>{c.name}</strong>
   </div>
-  {Object.entries(CLOTHES).map(([part,item])=><fieldset className="a1-clothes-rack" key={part}><legend>{item.article} {item.label}</legend><div className="a1-visual-palette">{item.colors.map(id=><button type="button" key={id} className="city-secondary a1-color-choice" aria-label={item.label+" "+COLORS[id].name} aria-pressed={value[part]===id} disabled={locked} onClick={()=>assign(part,id)}><svg viewBox="0 0 56 48" aria-hidden="true"><g fill={COLORS[id].hex} stroke="#596575" strokeWidth="1.5">{part==="shirt"?<path d="M19 7L8 12L2 25L12 29L18 20V42H38V20L44 29L54 25L48 12L37 7Q28 15 19 7Z"/>:part==="pants"?<path d="M13 5H43L45 44H31L28 24L25 44H11Z"/>:<path d="M7 17H20L29 29L45 32Q55 35 51 42H5Q1 39 3 31Z"/>}</g></svg><span>{COLORS[id].name}</span></button>)}</div></fieldset>)}
+  {Object.entries(CLOTHES).map(([part,item])=><fieldset className="a1-clothes-rack a1-wardrobe-rack" data-selected={Boolean(value[part])} key={part}><legend>{item.article} {item.label}</legend><div className="a1-visual-palette">{item.colors.map(id=><button type="button" key={id} className="city-secondary a1-color-choice" aria-label={item.label+" "+COLORS[id].name} aria-pressed={value[part]===id} disabled={locked} onClick={()=>assign(part,id)}><svg viewBox="0 0 56 48" aria-hidden="true"><g fill={COLORS[id].hex} stroke="#596575" strokeWidth="1.5">{part==="shirt"?<path d="M19 7L8 12L2 25L12 29L18 20V42H38V20L44 29L54 25L48 12L37 7Q28 15 19 7Z"/>:part==="pants"?<path d="M13 5H43L45 44H31L28 24L25 44H11Z"/>:<path d="M7 17H20L29 29L45 32Q55 35 51 42H5Q1 39 3 31Z"/>}</g></svg><span>{COLORS[id].name}</span></button>)}</div></fieldset>)}
  </>;
 }
 const objects=[
