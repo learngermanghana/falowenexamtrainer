@@ -9,7 +9,7 @@ import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
 import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
-import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome } from "./B2Strategy";
+import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome, B2Dashboard } from "./B2Strategy";
 import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
@@ -133,6 +133,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         {(immersive || advancedDebate) ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
       <GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />
+      {advancedDebate && <B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {advancedDebate && !done && <B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/>}
       {!advancedDebate && world.evidence?.length > 0 && (
