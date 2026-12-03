@@ -1,23 +1,24 @@
+import SwahiliCourseGame from "./SwahiliCourseGame";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { db, doc, getDoc } from "../firebase";
 import { saveSwahiliWorkbook } from "../services/swahiliWorkbookService";
-import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR, WorkbookTabNav } from "./StandardWorkbookComponents";
+import { A2_B1_WORKBOOK_TABS_WITH_GRAMMAR } from "./StandardWorkbookComponents";
 import { SWAHILI_DAY_ONE } from "../data/swahili/dayOne";
 import { GrammarSelfCheck } from "./MgahawaniGrammarPractice";
 import SwahiliDictionary from "./SwahiliDictionary";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
 import SwahiliTeacherDayOne from "./SwahiliTeacherDayOne";
 import SwahiliCourseOverview from "./SwahiliCourseOverview";
-import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation } from "./SwahiliWorkbookNavigation";
+import { useSwahiliWorkbookTab, SwahiliWorkbookNavigation, SwahiliLessonTabs } from "./SwahiliWorkbookNavigation";
 import SwahiliReviewDraft, { SwahiliFinalSubmit, useSwahiliReviewDraft } from "./SwahiliReviewDraft";
 import { getCurrentSwahiliReview } from "../utils/swahiliWorkbookReview";
 import { normalizeCourseLevel } from "../utils/levelAccess";
 import { canSubmitSwahiliWorkbook } from "../utils/campusProgram";
 import "./SwahiliCourseBook.css";
 
-const TABS = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
+const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
   tab.key === "submit" ? { ...tab, label: "Review & Submit" } : tab);
 const TAB_DESCRIPTIONS = {
   references: "Hiari",
@@ -301,6 +302,7 @@ export default function SwahiliCourseBook({ day = null, basePath = "/swahili", p
   const role = String(studentProfile?.role || "").toLowerCase();
   const isTeacher = ["admin", "staff", "tutor"].includes(role) || studentProfile?.isTutor === true;
   const teacherView = day === 1 && new URLSearchParams(location.search).get("teacher") === "1";
+  const TABS = preview ? baseTabs : [...baseTabs,{key:"game",label:"Game"}];
   const [activeTab, setActiveTab] = useSwahiliWorkbookTab(TABS);
   const [writing, setWriting] = useState(EMPTY_WRITING);
   const [readingAnswers, setReadingAnswers] = useState({});
@@ -408,17 +410,15 @@ export default function SwahiliCourseBook({ day = null, basePath = "/swahili", p
       </header>
       {isTeacher && <p className="swahili-book__spaced"><Link className="swahili-book__button swahili-book__button--soft" to={basePath + "/day-1?teacher=1"}>Teacher slides & marking</Link></p>}
       <div className="swahili-book__workbook-nav">
-        <WorkbookTabNav activeTab={activeTab} onChange={setActiveTab}
-          tabs={TABS} ariaLabel="Kiswahili Day 1 workbook sections"
-          renderLegacyGrammarPanel={false} tabDescriptionOverrides={TAB_DESCRIPTIONS} />
+        <SwahiliLessonTabs activeTab={activeTab} onChange={setActiveTab} tabs={TABS} level="A1" day={1} preview={preview} ariaLabel="Kiswahili Day 1 workbook sections"/>
       </div>
       <div role="tabpanel" tabIndex={-1} aria-label={TABS.find((tab) => tab.key === activeTab)?.label}>
-        <DayOneContent
+        {activeTab === "game" ? <SwahiliCourseGame level="A1" day={1} uid={user?.uid}/> : <DayOneContent
           activeTab={activeTab} writing={writing} setWriting={(updater) => { setWriting(updater); setSubmissionResult(null); }}
           readingAnswers={readingAnswers} setReadingAnswers={(updater) => { setReadingAnswers(updater); setSubmissionResult(null); }}
           listeningAnswers={listeningAnswers} setListeningAnswers={(updater) => { setListeningAnswers(updater); setSubmissionResult(null); }}
           user={user} canSubmit={canSubmit} submitting={submitting} submissionResult={submissionResult}
-          submitWork={submitWork} draft={draft} previouslySubmitted={previouslySubmitted} teacherReview={teacherReview} />
+          submitWork={submitWork} draft={draft} previouslySubmitted={previouslySubmitted} teacherReview={teacherReview} />}
       </div>
       <p className="swahili-book__muted swahili-book__spaced">Mazoezi haya ni ya kiwango cha mwanzo. {preview ? "Huu ni mfano wa kitabu cha kozi." : ""}</p>
       {canSubmit && ["schreiben", "lesen", "hoeren"].includes(activeTab) && (
