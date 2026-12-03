@@ -246,7 +246,7 @@ export const WorkbookTabNav = ({
   const workbookTools = (
     <>
       <TimedAssignmentPanel />
-      {activeTab !== "submit" && (
+      {activeTab !== "submit" && activeTab !== "game" && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           {legacyGrammarContext && effectiveKeys.has("submit") ? <div ref={setProgressHost} /> : null}
           {sectionPdf && (!legacyGrammarContext || hasSectionContent) ? <WorkbookSectionPdfAction sectionLabel={activeTabDefinition?.label || "section"} /> : null}
