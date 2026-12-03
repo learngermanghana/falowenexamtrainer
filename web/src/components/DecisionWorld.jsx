@@ -11,6 +11,7 @@ import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
 import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome, B2Dashboard } from "./B2Strategy";
 import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
+import C1AcademicDefense from "./C1AcademicDefense";
 import { C1ResearchLab, C1NewFinding, C1ResearchSummary } from "./C1ResearchLab";
 import { C1EvidenceLab, C1ExpertPanel, C1Presentation } from "./C1AcademicLab";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
@@ -184,6 +185,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           {immersive && <><B1SpeakingCoach/><B1AdventureReflection history={history} branches={branches}/></>}
           <small>{copy.recording}</small>
         </div>
+        {academic && <C1AcademicDefense id={id} world={world} history={history} claim={researchClaim} links={researchLinks} response={findingResponse}/>}
         <p role="status">{copy.complete}</p>
         <button type="button" onClick={replay}>{copy.replay}</button>
       </> : <>
