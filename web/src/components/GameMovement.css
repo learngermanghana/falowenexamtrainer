@@ -9,3 +9,10 @@
 @keyframes game-motion-leg{to{transform:rotate(22deg)}}
 @keyframes game-motion-item{0%,55%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.game-motion-position{transition:none}.game-motion-actor,.game-motion-actor *{animation:none!important}}
+
+.game-motion-scene{height:auto;aspect-ratio:2.2;min-height:180px;background:none;isolation:isolate}
+.game-motion-scene .game-motion-position{bottom:18%;z-index:2}
+.game-motion-scene .game-motion-actor svg{width:clamp(42px,10vw,64px);height:auto}
+.game-motion-trolley{position:absolute;left:70%;bottom:0;font-size:1.65rem;line-height:1}
+.game-motion-scene .game-motion-item{right:auto;left:90%;bottom:26px;z-index:3}
+@media(max-width:480px){.game-motion-scene .game-motion-trolley{font-size:1.3rem}}
