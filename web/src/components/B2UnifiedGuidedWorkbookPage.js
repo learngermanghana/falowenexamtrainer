@@ -26,6 +26,7 @@ import { getB2ListeningPractice, hasB2ListeningSource } from "../data/b2Listenin
 import { getB2ReadingPractice } from "../data/b2ReadingPractice";
 import InlineReadingTranslations from "./InlineReadingTranslations";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
+import { getTopicGame } from "../data/topicGames";
 import { getB2DayTabs, getB2SkillFocus, getB2SkillLabel } from "../data/b2SkillCycle";
 import {
   getStandardLessonStorageKey,
@@ -414,10 +415,10 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
   const grammarVideo = getAdditionalLessonVideoResources("B2", day)[0] || null;
   const grammarVideoEmbed = toYoutubeEmbedUrl(grammarVideo?.url);
   const listeningAvailable = hasB2ListeningSource(getB2ListeningPractice(day));
-  const allowedViews = useMemo(() => new Set(getB2DayTabs(day).map(({ key }) => key)), [day]);
+  const allowedViews = useMemo(() => new Set(getB2DayTabs(day).map(({ key }) => key === "references" && getTopicGame("B2",day) ? "game" : key)), [day]);
   const requestedView = useMemo(() => {
     const raw = new URLSearchParams(location.search || "").get("view") || "";
-    const value = raw === "finish" ? "review" : raw;
+    const value = raw === "finish" ? "review" : ["ref","references","reference","notes"].includes(raw) && allowedViews.has("game") ? "game" : raw;
     return allowedViews.has(value) ? value : "learn";
   }, [allowedViews, location.search]);
   const [active, setActive] = useState(requestedView);
@@ -488,7 +489,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     </header>
 
     <AdvancedSelfLearningTabNav level="B2" day={day} activeTab={active} onChange={changeView} />
-    <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />
+    {active !== "game" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
