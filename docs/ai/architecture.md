@@ -225,3 +225,7 @@ B2 debate phase 2 adds selectable fictional context and open-question cards, cou
 B2 strategic challenges derive additional fictional negotiation conditions from confirmed totals. Learners can undo the latest confirmed round before completion, which removes its simulated values and associated reply. The optional argument board keeps bounded text notes in mounted component state only; replay clears notes, evidence and challenge replies. Strategic summaries describe confirmed simulation totals rather than language proficiency. No new persistence, AI calls or recording.
 
 B2 final visual polish adds a dashboard separating confirmed totals from tentative previews, chapter-themed completion icons, evidence selection counts and responsive layouts. Existing native meters and reduced-motion support remain available.
+
+### C1 optional academic lab
+
+German C1 DecisionWorld missions retain their existing authored evidence dossiers and simulation rounds. The academic lab adds ungraded learner annotations, fictional expert questions responsive to simulated tradeoffs, and a structured oral presentation using confirmed choices and annotations. Annotations exist only in mounted state and reset on replay. No external evidence retrieval, academic scoring, speech recording or additional backend services are introduced.
