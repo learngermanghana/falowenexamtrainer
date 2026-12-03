@@ -3,6 +3,7 @@ import React,{useState,useRef} from "react";
 import "./A1SceneGame.css";
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
+import GameMovement from "./GameMovement";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
 
@@ -34,6 +35,7 @@ function VisualRound({id,game,round,character,onAnswer}){
  return <>
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
+  <GameMovement character={character} position={correct?85:Math.min(65,20+Object.keys(value).length*15)} action={correct?"deliver":Object.keys(value).length?"pickup":"idle"} item={correct?"✓":game.kind==="clothes"&&Object.keys(value).length?"👕":""} revision={Object.keys(value).length}/>
   {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
   {!correct&&<button type="button" onClick={()=>{playAnswer(correctVisualAnswer(id,round,value));setChecked(true);}}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
