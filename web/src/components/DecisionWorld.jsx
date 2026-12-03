@@ -9,7 +9,7 @@ import GameListen from "./GameListen";
 import GameProgress from "./GameProgress";
 import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
-import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
+import { B1Story, B1Impact, B1SpeakingCoach, B1ConsequenceMeter, B1SceneCaption } from "./B1DecisionExperience";
 
 const COPY = {
   de: {
@@ -71,6 +71,8 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const lastRound = history.length === world.rounds.length - 1;
   const totals = decisionTotals(selected ? [...history, selected] : history, world.labels.length);
 
+  const confirmedTotals = decisionTotals(history, world.labels.length);
+  const kind = world.scene || sceneKind(id + " " + world.title);
   // A completion star records participation independently of the choices made.
   useEffect(() => {
     if (done && storageKey && !saveGameStars(storageKey, id, 1)) setSaveFailed(true);
@@ -103,7 +105,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <p>{world.intro}</p>
         {immersive ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
-      <GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />
+      {immersive ? <div className="b1-stage" data-kind={kind} data-motion={history.length>0}><GameScene key={history.length} kind={kind} active={history.length>0}/><B1SceneCaption kind={kind} title={world.title} round={round} history={history} done={done}/></div> : <GameScene kind={kind} active={Boolean(selected)||done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {world.evidence?.length > 0 && (
         <details className="decision-history" open>
@@ -116,10 +118,12 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           <div key={label}>
             <strong>{label}</strong>
             <output>{totals[i] > 0 ? "+" : ""}{totals[i]}</output>
+            {immersive && <B1ConsequenceMeter value={confirmedTotals[i]} preview={totals[i]} min={-3} max={world.rounds.length*3}/>}
             <meter min={-3} max={world.rounds.length * 3} value={totals[i]} aria-label={label} />
           </div>
         ))}
       </div>
+      {immersive && <small>Durchgehend: bestätigt · gestreift: Vorschau · Spielwerte, keine Note</small>}
       {done ? <>
         <h3>{copy.summary}</h3>
         {immersive && <B1Outcome labels={world.labels} totals={totals}/> }
