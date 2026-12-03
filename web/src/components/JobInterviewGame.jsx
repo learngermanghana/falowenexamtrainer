@@ -1,6 +1,7 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState,useRef} from "react";
 import "./CurriculumGames.css";
+import "./A2MissionScene.css";
 import A2Consequence from "./A2Consequence";
 import GameProgress from "./GameProgress";
 import GameConversation from "./GameConversation";
@@ -47,7 +48,7 @@ export default function JobInterviewGame({storageKey}){
    </svg>
   </div>
   <A2Consequence kind="desk" title="Vorgelegte Unterlagen" items={rounds.slice(0,Math.min(round+Number(correct),rounds.length)).map(r=>documents.find(d=>d.id===r.answer)).map(d=>({id:d.id,label:d.label,icon:d.icon}))}/>
-  {done?<div className="interview-result" role="status"><h3>Geschafft! Du hast eine Einladung zur nächsten Runde.</h3><p>Du hast passende Nachweise gezeigt und das Gespräch geführt. Fehlversuche: {attempts}.</p><p>{attempts===0?"★★★":attempts<3?"★★☆":"★☆☆"} · Freiwillige Übung</p><p>Erzähle jetzt frei von deiner Teamarbeit. Warum möchtest du bei dieser Firma arbeiten?</p><button type="button" onClick={restart}>Erneut spielen</button></div>:<>
+  {done?<div className="interview-result a2-finale" role="status"><span className="a2-finale-icon" aria-hidden="true">💼</span><h3>Geschafft! Du hast eine Einladung zur nächsten Runde.</h3><p>Du hast passende Nachweise gezeigt und das Gespräch geführt. Fehlversuche: {attempts}.</p><p>{attempts===0?"★★★":attempts<3?"★★☆":"★☆☆"} · Freiwillige Übung</p><p>Erzähle jetzt frei von deiner Teamarbeit. Warum möchtest du bei dieser Firma arbeiten?</p><button type="button" onClick={restart}>Erneut spielen</button></div>:<>
    <div key={round} className="interview-dialogue game-step-enter"><GameConversation speaker="Interviewerin" text={current.speech} reaction={correct?"positive":selected?"retry":"neutral"}/></div>
    <h3>{current.options?"Deine Antwort":"Deine Bewerbungsmappe"}</h3>
    <div className="interview-documents">{options.map(d=><button type="button" key={d.id} aria-pressed={selected===d.id} disabled={correct} onClick={()=>{playAnswer(d.id===current.answer);setSelected(d.id);if(d.id!==current.answer)setAttempts(n=>n+1);}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<strong>{d.label}</strong>{d.detail&&<small>{d.detail}</small>}</button>)}</div>
