@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
 import { useAuth } from "../context/AuthContext";
 import { courseSchedules, getCourseScheduleDictionaryEntry } from "../data/courseSchedule";
+import { B2_SELF_LEARNING_COURSE_SCHEDULE } from "../data/selfLearningLessons/b2/b2SelfLearningCourseSchedule";
 import { getCurriculumEntriesForLevel } from "../data/curriculumManifest";
 import { courseSchedulesByName } from "../data/courseSchedules";
 import { classCatalog } from "../data/classCatalog";
@@ -27,7 +28,7 @@ import { useB2CourseProgress } from "../hooks/useB2CourseProgress";
 import { getB2CompletionSectionState } from "../data/courseCompletionJourney";
 import { getC2SkillLabel } from "../data/c2SkillCycle";
 import { getB2SkillLabel } from "../data/b2SkillCycle";
-import { B2_COURSE_BOOK_SECTIONS, B2_CORE_CHAPTERS, getB2CourseBookSection } from "../data/b2CoreCurriculum";
+import { B2_COURSE_BOOK_SECTIONS, B2_CORE_CHAPTERS, B2_EXAM_TRAINING_PLAN, getB2CourseBookSection } from "../data/b2CoreCurriculum";
 import { getTimedAssignmentConfig, getTimedAssignmentPhase } from "../data/timedAssignmentConfig";
 import { getA2B1WorkbookIncludedSectionLabels } from "./a2B1WorkbookSectionProfile";
 import { courseBookStyles } from "./courseBookStyles";
@@ -204,7 +205,11 @@ const getCourseBookSchedule = (level) => {
     return getCurriculumEntriesForLevel("A1");
   }
 
-  return mergedCourseSchedules[normalizedLevel] || [];
+  const entries = mergedCourseSchedules[normalizedLevel] || [];
+  if (normalizedLevel === "B2") {
+    return [...B2_SELF_LEARNING_COURSE_SCHEDULE, ...entries.filter((entry) => Number(entry.day) === 29)];
+  }
+  return entries;
 };
 
 export const getEntryAssignmentKey = (entry, level, occurrence = 1) =>
@@ -806,7 +811,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
     if (isB2CourseBook && !isFrenchProgram) {
       const groups = {};
       B2_COURSE_BOOK_SECTIONS.forEach((section) => {
-        const entries = visibleLessons.filter((entry) => getB2CourseBookSection(entry)?.key === section.key);
+        const entries = section.sourceDays.flatMap((day) => visibleLessons.filter((entry) => Number(entry.day) === day));
         if (entries.length) groups[section.key] = entries;
       });
       const otherEntries = visibleLessons.filter((entry) => !getB2CourseBookSection(entry));
@@ -1157,8 +1162,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             <div style={courseBookStyles.toolbarTop}>
               <div>
                 <h3 style={{ margin: 0, fontSize: 18 }}>{isB2CourseBook && !isFrenchProgram ? `${B2_CORE_CHAPTERS.length} core chapters` : "Lessons"}</h3>
-                {isB2CourseBook && !isFrenchProgram ? <p style={{ ...styles.helperText, margin: "4px 0 0" }}>Complete the 20 core chapters. Seven supporting lessons and the existing exam practice remain optional. Original lesson numbers are preserved.</p> : null}
-                <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visibleLessons.length} shown from {decoratedSchedule.length}</p>
+                {isB2CourseBook && !isFrenchProgram ? <p style={{ ...styles.helperText, margin: "4px 0 0" }}>Follow the 28-day plan. Days 1–20 cover the core chapters. Days 21–28 outline exam training.</p> : null}
+                {(!isB2CourseBook || isFrenchProgram) && <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visibleLessons.length} shown from {decoratedSchedule.length}</p>}
               </div>
               <div className="course-book-filter-row" data-a1-coursebook-tabs="true" role="group" aria-label="Course Book lesson filters" style={courseBookStyles.filterRow}>
                 {COURSE_BOOK_FILTERS.map((filter) => (
@@ -1185,11 +1190,19 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   <summary className={`course-book-week-summary${section ? " course-book-section-summary" : ""}`} style={courseBookStyles.weekHeader}>
                     <h3 style={courseBookStyles.weekTitle}>{section?.title || weekLabel}</h3>
                     <div style={courseBookStyles.weekLine} />
-                    {section ? <span className="course-book-section-days">{section.days}</span> : null}
+                    {section ? <span className="course-book-section-days">{isB2CourseBook && section.number ? `Day ${section.number}` : section.days}</span> : null}
                     {usesSharedA2B1Design && lessons.every((entry) => isCourseBookEntryComplete(entry, practiceProgress)) ? (
                       <span className="course-book-week-complete">Completed · tap to review</span>
                     ) : null}
                   </summary>
+                  {section?.key === "b2-exam-preparation" && (
+                    <div className="course-book-section-intro">
+                      <h4>Exam training plan</h4>
+                      <ol start={21}>
+                        {B2_EXAM_TRAINING_PLAN.map(({ session, title }) => <li key={session}>{title}</li>)}
+                      </ol>
+                    </div>
+                  )}
                   {section?.key === "a1-2" && lessons.some((entry) => Number(getCourseBookDisplayDay(entry)) === 13) ? (
                     <div className="course-book-section-intro">
                       <h4>Welcome to A1.2</h4>
@@ -1229,7 +1242,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                       <article className="course-book-lesson-card" style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
                         <div style={courseBookStyles.lessonTop}>
                           <div style={courseBookStyles.lessonMain}>
-                            <div style={courseBookStyles.dayBubble}>{getCourseBookDayLabel(entry, dayTaskCounts)}</div>
+                            <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
                             <div style={{ minWidth: 0 }}>
                               <h3 style={courseBookStyles.lessonTitle}>{getCourseBookEntryTitle(entry)}</h3>
                               <div style={courseBookStyles.lessonMeta}>

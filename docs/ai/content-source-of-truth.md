@@ -39,6 +39,10 @@ If contradictory, inspect source and release state; revise outdated docs in the 
 ## Documentation checks
 Run `node scripts/checkAiDocumentation.mjs`. It validates required sources, internal links in the AI foundation, and agreement of the public AI navigation review stamp. It is not an E2E route/auth test and cannot replace release checks.
 
+## German B2 Course Book
+
+The B2 Course Book uses the aligned self-learning schedule in `web/src/data/selfLearningLessons/b2/b2SelfLearningCourseSchedule.js`. The chapter order and exam training plan come from `web/src/data/b2CoreCurriculum.js`. Days 1–20 are the core chapter sequence. Days 21–28 outline exam training. Optional supporting lessons and exam practice use their original source-day links. The separately published final mock retains its dedicated route.
+
 ## Kiswahili Course Book layout
 
 Published Kiswahili Radio episodes use the same Radio-first screen and Continue
