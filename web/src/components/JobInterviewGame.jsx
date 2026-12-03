@@ -1,6 +1,7 @@
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState,useRef} from "react";
 import "./CurriculumGames.css";
+import {useGameCheckpoint,useSaveGameCheckpoint,boundedInteger} from "./useGameCheckpoint";
 import GameProgress from "./GameProgress";
 import GameListen from "./GameListen";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
@@ -25,7 +26,10 @@ const dialogueRounds=[
 ];
 const stages=[...rounds,...dialogueRounds];
 export default function JobInterviewGame({storageKey}){
- const [round,setRound]=useState(0),[selected,setSelected]=useState(null),[attempts,setAttempts]=useState(0);
+ const checkpointKey=storageKey?storageKey+":A2:13:checkpoint":null;
+ const saved=useGameCheckpoint(checkpointKey,s=>s&&boundedInteger(s.round,stages.length)&&boundedInteger(s.attempts,100000)&&(s.selected===null||(stages[s.round]?.options||documents).some(d=>d.id===s.selected)));
+ const [round,setRound]=useState(saved?.round??0),[selected,setSelected]=useState(saved?.selected??null),[attempts,setAttempts]=useState(saved?.attempts??0);
+ useSaveGameCheckpoint(checkpointKey,{round,selected,attempts});
  const advanced=useRef(null);
  const done=round===stages.length;
  useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:13",starsForErrors(attempts,3));},[done,storageKey,attempts]);
