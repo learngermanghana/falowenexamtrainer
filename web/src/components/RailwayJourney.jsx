@@ -1,6 +1,7 @@
 import { playGameSound } from "./gameAudio.js";
 import React,{useEffect,useState,useRef} from "react";
 import "./CurriculumGames.css";
+import {useGameCheckpoint,useSaveGameCheckpoint,boundedInteger} from "./useGameCheckpoint";
 import GameProgress from "./GameProgress";
 import GameListen from "./GameListen";
 import {saveGameStars,starsForErrors} from "../data/gameRewards";
@@ -14,7 +15,10 @@ const euro=n=>(n/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const key=k=>k+":A2:11:rail:v2";
 export function readRailBest(k){if(!k)return false;try{return localStorage.getItem(key(k))==="true";}catch{return false;}}
 export default function RailwayJourney({storageKey}){
- const [variant,setVariant]=useState(0),[step,setStep]=useState(0),[errors,setErrors]=useState(0),[notice,setNotice]=useState(""),[saveError,setSaveError]=useState(false);
+ const checkpointKey=storageKey?key(storageKey)+":checkpoint":null;
+ const saved=useGameCheckpoint(checkpointKey,s=>s&&boundedInteger(s.variant,journeys.length-1)&&boundedInteger(s.step,4)&&boundedInteger(s.errors,100000));
+ const [variant,setVariant]=useState(saved?.variant??0),[step,setStep]=useState(saved?.step??0),[errors,setErrors]=useState(saved?.errors??0),[notice,setNotice]=useState(""),[saveError,setSaveError]=useState(false);
+ useSaveGameCheckpoint(checkpointKey,{variant,step,errors});
  const accepted=useRef(null);
  const j=journeys[variant],first=j.first.find(r=>r[0]===j.firstId),second=j.second.find(r=>r[0]===j.secondId),done=step===4;
  useEffect(()=>{if(done&&storageKey)saveGameStars(storageKey,"A2:11",starsForErrors(errors,3));},[done,storageKey,errors]);
