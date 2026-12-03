@@ -56,3 +56,21 @@
 .a1-restaurant-waiter svg{width:clamp(34px,8vw,48px);height:auto}
 .a1-restaurant-waiter>span{position:absolute;left:74%;bottom:12%;font-size:1.1rem}
 @media(prefers-reduced-motion:reduce){.a1-restaurant-waiter{transition:none}}
+
+.a1-station-world{position:absolute;inset:0;overflow:hidden;border:1px solid #9aadb9;border-radius:12px;background:linear-gradient(#e0ebf2 0 60%,#c9cbd0 60% 83%,#9a9fa7 83%);color:#263e4b}
+.a1-station-board{position:absolute;top:5%;left:50%;transform:translateX(-50%);padding:5px 10px;background:#263e4b;color:#fff;border-radius:4px;font-size:clamp(.6rem,2vw,.85rem);white-space:nowrap}
+.a1-station-ticket-office{position:absolute;left:13%;bottom:40%;width:25%;height:38%;background:#f0f5f7;border:3px solid #728a99;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.a1-station-ticket-office small,.a1-station-platform small{font-size:.68rem;font-weight:700}
+.a1-station-platform{position:absolute;left:60%;bottom:43%;padding:3px 8px;background:#365774;color:white;border-radius:3px}
+.a1-station-rails{position:absolute;inset:83% 0 0;background:repeating-linear-gradient(90deg,#646c74 0 5px,transparent 5px 25px);border-top:3px solid #4a525a;border-bottom:3px solid #4a525a}
+.a1-station-vehicle{position:absolute;left:42%;bottom:19%;width:55%;height:32%;border:2px solid #718895;border-radius:8px 22px 5px 5px;background:linear-gradient(#f7fafb 0 68%,#b34b44 68% 79%,#e6eef1 79%);transform:translateX(120%);transition:transform .85s ease-in-out;z-index:3}
+.a1-station-vehicle[data-arrived=true]{transform:translateX(0)}
+.a1-station-vehicle[data-departed=true]{transform:translateX(125%);transition-delay:.7s}
+.a1-station-vehicle-windows{display:flex;gap:4%;padding:7% 33% 0 7%}
+.a1-station-vehicle-windows i{flex:1;height:clamp(10px,3vw,20px);background:#6f9cb5;border-radius:3px}
+.a1-station-vehicle-door{position:absolute;right:22%;top:10%;bottom:4%;width:15%;border:2px solid #708894;background:#b9cbd4;border-radius:3px}
+.a1-station-vehicle-door[data-open=true]{background:#354b59}
+.a1-station-vehicle>span{position:absolute;left:8%;bottom:4%;font-size:.55rem;font-weight:700}
+.a1-station-onboard{position:absolute;right:24%;top:12%;line-height:0}
+.a1-station-world[data-stage=done]~.game-motion-position{opacity:0;transition:left .65s ease-in-out,opacity .1s .65s}
+@media(prefers-reduced-motion:reduce){.a1-station-vehicle,.a1-station-world[data-stage=done]~.game-motion-position{transition:none}}
