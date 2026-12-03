@@ -5,13 +5,13 @@ import { getLessonVideoResources } from "../data/lessonVideoDictionary";
 test("A1 Day 19 chapter 5.9 replaces the teacher lecture without adding a duplicate", () => {
   const videos = getA1TeacherVideoResources(19, "5.9");
   expect(videos).toHaveLength(1);
-  expect(videos[0].url).toBe("https://youtu.be/uAAlpkhZ2qs");
+  expect(videos[0].url).toBe("https://youtu.be/ceLJmmtpQOM");
 
   const lessonVideos = getLessonVideoResources("A1", 19, { day: 19, chapter: "5.9" });
   const teachers = lessonVideos.filter((video) =>
     video.chapter === "5.9" && /teacher|tutor lecture/i.test([video.key, video.title].join(" "))
   );
-  expect(teachers.map((video) => video.url)).toEqual(["https://youtu.be/uAAlpkhZ2qs"]);
+  expect(teachers.map((video) => video.url)).toEqual(["https://youtu.be/ceLJmmtpQOM"]);
   expect(JSON.stringify(lessonVideos)).not.toContain("ZfXw4fRQ0Tg");
 });
 

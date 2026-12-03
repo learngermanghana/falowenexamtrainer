@@ -365,11 +365,11 @@ const lessonCatalog = Object.freeze([
     "assignmentType": "Sprechen",
     "kind": "schreiben_sprechen",
     "workbookRoute": "https://www.falowen.app/campus/course/verboten-erlaubt-5-9",
-    "video": "https://youtu.be/ZfXw4fRQ0Tg",
+    "video": "https://youtu.be/ceLJmmtpQOM",
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/ZfXw4fRQ0Tg"
+    "teacherVideo": "https://youtu.be/ceLJmmtpQOM"
   },
   {
     "id": "A1-12.3",

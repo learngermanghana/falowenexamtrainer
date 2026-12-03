@@ -7,6 +7,21 @@ import {
 import { normalizeLesson } from "./lessonModel";
 
 describe("standardized A1 teacher videos", () => {
+
+  test("Day 19 Chapter 5.9 exposes the requested teacher lecture", () => {
+    const lectures = getA1TeacherVideoResources(19, "5.9");
+    expect(lectures).toHaveLength(1);
+    expect(lectures[0]).toMatchObject({ url: "https://youtu.be/ceLJmmtpQOM" });
+    const lesson = normalizeLesson({
+      day: 19,
+      chapter: "5.9",
+      schreiben_sprechen: { chapter: "5.9", workbook_link: "/campus/course/verboten-erlaubt-5-9" },
+    }, "A1");
+    expect(lesson.resources.videos).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: "a1-day19-chapter-5-9-teacher-video", url: "https://youtu.be/ceLJmmtpQOM" }),
+    ]));
+  });
+
   test("all configured teacher resources have a day, chapter and YouTube URL", () => {
     expect(hasTeacherVideoForEveryConfiguredA1Chapter()).toBe(true);
     expect(A1_TEACHER_VIDEO_RESOURCES.length).toBeGreaterThan(20);
