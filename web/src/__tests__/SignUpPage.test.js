@@ -123,7 +123,8 @@ describe("three-step signup", () => {
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
-    expect(await screen.findByText(/Select your country of residence/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Create account & start 7-day trial" })).toBeDisabled();
+    expect(screen.getByText(/Complete the remaining requirements/)).toBeVisible();
     expect(mockSignup).not.toHaveBeenCalled();
     await userEvent.type(picker, "Ghana");
     await userEvent.click(screen.getByRole("option", { name: "Ghana" }));
@@ -200,7 +201,8 @@ describe("three-step signup", () => {
     await fillAccount(); await advanceLearning(); await fillContact();
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
-    expect(await screen.findByText(/Add a valid emergency contact phone number/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Create account & start 7-day trial" })).toBeDisabled();
+    expect(screen.getByText(/Complete the remaining requirements/)).toBeVisible();
     expect(mockSignup).not.toHaveBeenCalled();
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
