@@ -21,6 +21,12 @@ const anchor = `const getA2CourseBookSection = (entry) => {
   return A2_COURSE_BOOK_SECTIONS.find(({ firstDay, lastDay }) => day >= firstDay && day <= lastDay);
 };`;
 
+const a2Sections = `const A2_COURSE_BOOK_SECTIONS = [
+  { key: "a2-1", title: "A2.1 – Building Independence", days: "Days 1–14", firstDay: 1, lastDay: 14 },
+  { key: "a2-2", title: "A2.2 – Independent Communication", days: "Days 15–28", firstDay: 15, lastDay: 28, introTitle: "Welcome to A2.2", intro: "Build on A2.1 and practise communicating independently in everyday situations." },
+  { key: "a2-exam", title: "A2 Mock Preview", days: "Day 29", firstDay: 29, lastDay: 29 },
+];`;
+
 const extra = `${anchor}
 
 const B1_COURSE_BOOK_SECTIONS = [
@@ -237,8 +243,13 @@ const getCourseBookWeekDayRange = (entries = []) => {
 };`;
 
 if (!source.includes("COURSE_BOOK_PRESENTATION_SECTIONS")) {
-  if (!source.includes(anchor)) throw new Error("Missing A2 section anchor");
-  source = source.replace(anchor, extra);
+  if (source.includes(anchor)) {
+    source = source.replace(anchor, extra);
+  } else {
+    const levelAnchor = "const SELF_LEARNING_ONLY_LEVELS =";
+    if (!source.includes(levelAnchor)) throw new Error("Missing Course Book level anchor");
+    source = source.replace(levelAnchor, a2Sections + "\n\n" + extra + "\n\n" + levelAnchor);
+  }
 }
 
 if (!source.includes('key: "b1-exam"')) {
@@ -269,7 +280,7 @@ const grouping = `  const presentationSections = COURSE_BOOK_PRESENTATION_SECTIO
     if (normalizedSelectedCourseLevel === "B2" && !isFrenchProgram) {
       const groups = {};
       B2_COURSE_BOOK_SECTIONS.forEach((section) => {
-        const entries = visibleLessons.filter((entry) => getB2CourseBookSection(entry)?.key === section.key);
+        const entries = section.sourceDays.flatMap((day) => visibleLessons.filter((entry) => Number(entry.day) === day));
         if (entries.length) groups[section.key] = entries;
       });
       const otherEntries = visibleLessons.filter((entry) => !getB2CourseBookSection(entry));

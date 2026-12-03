@@ -84,3 +84,22 @@ test("later course levels retain their weekly layout", () => {
   expect(screen.queryByRole("heading", { name: "A1.1 – Foundations" })).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Welcome to A1.2" })).not.toBeInTheDocument();
 });
+
+test("shows the revised B2 course plan and opens the original source lessons", () => {
+  render(<CourseTab defaultLevel="B2" />);
+
+  const first = sectionByTitle("Kapitel 1 – Müllvermeidung und Recycling");
+  expect(within(first).getByText("Day 1")).toBeInTheDocument();
+  expect(within(first).getByRole("heading", { name: "Umweltschutz im Alltag – Müll vermeiden" })).toBeInTheDocument();
+  expect(within(first).getByRole("heading", { name: "Mülltrennung, Recycling und Kreislaufwirtschaft" })).toBeInTheDocument();
+  expect(within(first).getAllByRole("link", { name: "Open Lesson" }).map((link) => link.getAttribute("href"))).toEqual([
+    "/campus/course/lesson/B2/1?chapter=1.1",
+    "/campus/course/lesson/B2/2?chapter=1.2",
+  ]);
+
+  const exam = sectionByTitle("Prüfungsvorbereitung");
+  expect(within(exam).getAllByRole("listitem")).toHaveLength(8);
+  expect(within(exam).getByRole("list")).toHaveAttribute("start", "21");
+  expect(screen.queryByRole("heading", { name: "Persönliche Identität und Selbstverständnis" })).not.toBeInTheDocument();
+  expect(document.querySelector('a[href="/campus/course/b2-final-mock-exam"]')).toBeInTheDocument();
+});
