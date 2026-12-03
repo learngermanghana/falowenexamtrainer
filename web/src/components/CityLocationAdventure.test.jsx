@@ -11,12 +11,13 @@ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 test("restaurant engine preserves its local completion on replay and reload",async()=>{
  const restaurant=()=>render(<CityLocationAdventure kind="restaurant" storageKey="falowen:city:v1:one:restaurant:v1" character="kwame" onBest={()=>{}}/>);
  const view=restaurant();
- click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");click("Bestellen");
+ expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","greeting");
+ click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"40%"});click("Bestellen");
  expect(screen.getByRole("alert")).toHaveTextContent("Bestelle ein Hauptgericht");
  click(/Pizza/);click(/Wasser/);click("Bestellen");
- click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");
+ click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","bill");expect(document.querySelector(".a1-restaurant-plate")).toHaveTextContent("🍕");
  click("Ja, sehr gut. Die Rechnung, bitte.");click("Finish mission");
- expect(screen.getByRole("heading",{name:"Rechnung"})).toBeInTheDocument();
+ expect(screen.getByRole("heading",{name:"Rechnung"})).toBeInTheDocument();expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"90%"});
  expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
  click("Play mission again");expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
  view.unmount();restaurant();expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
