@@ -11,12 +11,13 @@ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 test("restaurant engine preserves its local completion on replay and reload",async()=>{
  const restaurant=()=>render(<CityLocationAdventure kind="restaurant" storageKey="falowen:city:v1:one:restaurant:v1" character="kwame" onBest={()=>{}}/>);
  const view=restaurant();
- click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");click("Bestellen");
+ expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","greeting");
+ click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","dining");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"40%"});click("Bestellen");
  expect(screen.getByRole("alert")).toHaveTextContent("Bestelle ein Hauptgericht");
  click(/Pizza/);click(/Wasser/);click("Bestellen");
- click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");
+ click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","bill");expect(document.querySelector(".a1-restaurant-plate")).toHaveTextContent("🍕");
  click("Ja, sehr gut. Die Rechnung, bitte.");click("Finish mission");
- expect(screen.getByRole("heading",{name:"Rechnung"})).toBeInTheDocument();
+ expect(screen.getByRole("heading",{name:"Rechnung"})).toBeInTheDocument();expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"90%"});
  expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
  click("Play mission again");expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
  view.unmount();restaurant();expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:restaurant:v1")).best).toBe(true);
@@ -24,9 +25,15 @@ test("restaurant engine preserves its local completion on replay and reload",asy
 test("train timetable and ticket mission is embedded in its A1 chapter without modifying map state",async()=>{
  mount();await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
  click(/ICE 704/);click("Fahrkarte auswählen");expect(screen.getByRole("alert")).toBeInTheDocument();
- click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");
+ click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","platform");
+ expect(document.querySelector(".a1-station-world")).toHaveAttribute("data-stage","platform");
+ expect(document.querySelector(".a1-station-vehicle")).toHaveAttribute("data-arrived","true");
+ expect(document.querySelector(".a1-station-vehicle-door")).toHaveAttribute("data-open","true");
+ expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"68%"});
  click("Gleis 4");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("Gleis 3");click("Finish mission");
+ expect(document.querySelector(".a1-station-vehicle")).toHaveAttribute("data-departed","true");
+ expect(document.querySelector(".a1-station-onboard")).toBeInTheDocument();
  expect(screen.getByRole("heading",{name:"Fahrkarte"})).toBeInTheDocument();
  expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:station:v1")).best).toBe(true);
  expect(screen.queryByRole("button",{name:"Back to city map"})).not.toBeInTheDocument();

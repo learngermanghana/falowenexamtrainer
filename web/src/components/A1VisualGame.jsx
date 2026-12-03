@@ -3,7 +3,7 @@ import React,{useState,useRef} from "react";
 import "./A1SceneGame.css";
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
-import GameMovement from "./GameMovement";
+import { MovementActor } from "./GameMovement";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
 
@@ -35,8 +35,7 @@ function VisualRound({id,game,round,character,onAnswer}){
  return <>
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
-  <GameMovement character={character} position={correct?85:Math.min(65,20+Object.keys(value).length*15)} action={correct?"deliver":Object.keys(value).length?"pickup":"idle"} item={correct?"✓":game.kind==="clothes"&&Object.keys(value).length?"👕":""} revision={Object.keys(value).length}/>
-  {game.kind==="family"?<FamilyBoard round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
+  {game.kind==="family"?<FamilyBoard character={character} round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard character={character} round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
   {!correct&&<button type="button" onClick={()=>{playAnswer(correctVisualAnswer(id,round,value));setChecked(true);}}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
   {correct&&<button type="button" onClick={()=>{if(advanced.current)return;advanced.current=true;playAdvance(round+1===game.rounds.length);onAnswer(value);}}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
@@ -47,7 +46,7 @@ function Person({id}){
  const person=FAMILY_PEOPLE.find(p=>p.id===id);
  return person?<><CityAvatar character={person.character} size={48}/><strong>{person.name}</strong></>:null;
 }
-function FamilyBoard({round,value,selected,choose,assign,locked}){
+function FamilyBoard({character,round,value,selected,choose,assign,locked}){
  const hobbies=[{id:"football",label:"Fußball",icon:"⚽"},{id:"book",label:"Lesen",icon:"📚"},{id:"music",label:"Musik",icon:"🎵"}];
  const activeSlots=round===0?["mother","father"]:round===1?["sister","brother"]:["lina","ben"];
  const labels={mother:"Mutter",father:"Vater",sister:"Schwester",brother:"Bruder",lina:"Lina",ben:"Ben"};
@@ -60,6 +59,7 @@ function FamilyBoard({round,value,selected,choose,assign,locked}){
  return <>
   <p className="city-caption">Wähle eine Karte aus und tippe auf den passenden Platz.</p>
   <div className="a1-family-board a1-family-album" data-connected={activeSlots.every(id=>Boolean(value[id]))} data-complete={locked}>
+   <div className="a1-family-motion-lane"><MovementActor character={character} position={locked?85:Object.keys(value).length?Object.keys(value).slice(-1)[0]===activeSlots[0]?25:75:50} action={locked?"deliver":Object.keys(value).length?"walk":"idle"} revision={Object.entries(value).flat().join(":")}/></div>
    <div className="a1-family-row">{slot("mother",round>0?"anna":null)}<span className="a1-family-join"/>{slot("father",round>0?"paul":null)}</div>
    <div className="a1-family-branch"/>
    <div className="a1-family-row children">{round===2?slot("lina"):slot("sister",null)}<div className="a1-family-self"><CityAvatar character="ama" size={54}/><strong>Ama</strong><small>Ich</small></div>{round===2?slot("ben"):slot("brother",null)}</div>
@@ -89,6 +89,7 @@ function ClothesBoard({character,value,assign,locked}){
     <circle cx="91" cy="36" r="2.5" fill="#252525"/><circle cx="109" cy="36" r="2.5" fill="#252525"/><path d="M94 47Q100 52 106 47" stroke="#633b30" strokeWidth="2" fill="none"/>
    </svg>
    <strong>{c.name}</strong>
+   <div className="a1-fitting-motion-lane"><span aria-hidden="true">👕　👖　👟</span><MovementActor character={character} position={locked?85:({shirt:20,pants:50,shoes:80}[Object.keys(value).slice(-1)[0]]??12)} action={locked?"deliver":Object.keys(value).length?"pickup":"idle"} item={locked?"✓":({shirt:"👕",pants:"👖",shoes:"👟"}[Object.keys(value).slice(-1)[0]]||"")} revision={Object.entries(value).flat().join(":")}/></div>
   </div>
   {Object.entries(CLOTHES).map(([part,item])=><fieldset className="a1-clothes-rack a1-wardrobe-rack" data-selected={Boolean(value[part])} key={part}><legend>{item.article} {item.label}</legend><div className="a1-visual-palette">{item.colors.map(id=><button type="button" key={id} className="city-secondary a1-color-choice" aria-label={item.label+" "+COLORS[id].name} aria-pressed={value[part]===id} disabled={locked} onClick={()=>assign(part,id)}><svg viewBox="0 0 56 48" aria-hidden="true"><g fill={COLORS[id].hex} stroke="#596575" strokeWidth="1.5">{part==="shirt"?<path d="M19 7L8 12L2 25L12 29L18 20V42H38V20L44 29L54 25L48 12L37 7Q28 15 19 7Z"/>:part==="pants"?<path d="M13 5H43L45 44H31L28 24L25 44H11Z"/>:<path d="M7 17H20L29 29L45 32Q55 35 51 42H5Q1 39 3 31Z"/>}</g></svg><span>{COLORS[id].name}</span></button>)}</div></fieldset>)}
  </>;
@@ -100,7 +101,7 @@ const objects=[
  {id:"lamp",label:"Lampe",icon:"💡",x:62,y:26}
 ];
 const places=[{id:"table",label:"Tisch",x:48,y:66,dropY:40},{id:"sofa",label:"Sofa",x:18,y:77,dropY:56},{id:"wardrobe",label:"Schrank",x:83,y:58,dropY:83}];
-function RoomBoard({round,value,choose,place,locked}){
+function RoomBoard({character,round,value,choose,place,locked}){
  // All objects are native HTML buttons over a lightweight SVG scene: keyboard and touch accessible.
  return <>
   <p className="city-caption">{round===0?"Tippe auf den richtigen Gegenstand.":"Wähle den Gegenstand und tippe dann auf den Zielort im Zimmer."}</p>
@@ -112,6 +113,7 @@ function RoomBoard({round,value,choose,place,locked}){
     <rect x="9" y="143" width="120" height="52" rx="6" fill="#6886a8"/><rect x="9" y="119" width="120" height="37" rx="7" fill="#86a9c9"/><rect x="9" y="143" width="15" height="48" rx="5" fill="#567694"/><rect x="114" y="143" width="15" height="48" rx="5" fill="#567694"/>
     <ellipse cx="175" cy="223" rx="80" ry="18" fill="#cde0b6"/><rect x="139" y="112" width="70" height="11" rx="2" fill="#b17b4b"/><path d="M145 123V185 M203 123V185" stroke="#8b5e38" strokeWidth="8"/><path d="M215 66V112M200 112H230" stroke="#9d6b32" strokeWidth="4"/>
    </svg>
+   <MovementActor character={character} position={places.find(p=>p.id===value.place)?.x??objects.find(o=>o.id===value.object)?.x??12} action={value.place?"deliver":value.object?"pickup":"idle"} item={objects.find(o=>o.id===value.object)?.icon} revision={Object.entries(value).flat().join(":")}/>
    {objects.filter(o=>round===0||o.id!=="key").map(o=>{
     const moved=round!==0&&value.object===o.id&&value.place;
     const target=moved?places.find(p=>p.id===value.place):null;
