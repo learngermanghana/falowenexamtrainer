@@ -401,6 +401,11 @@ service cloud.firestore {
       );
     }
 
+    match /signupDiagnostics/{reference} {
+      allow read: if signupReviewAdmin();
+      allow write: if false;
+    }
+
     match /signupRegistrationReviews/{reviewId} {
       allow read: if signupReviewAdmin();
       allow update: if signupReviewAdmin() &&
