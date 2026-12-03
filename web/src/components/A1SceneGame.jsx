@@ -1,6 +1,7 @@
 import { playAnswer, playGameSound } from "./gameAudio.js";
 import React, { useEffect, useRef, useState } from "react";
 import CityAvatar from "./CityAvatar";
+import A1EnvironmentArt from "./A1EnvironmentArt";
 import { localGermanVoice } from "./A1SpeakingStudio";
 import { isCorrect, shuffledCards } from "../data/a1ChapterGames";
 import "./A1SceneGame.css";
@@ -77,7 +78,8 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
         </div>
         {scene !== "room" && <ReadClue text={step.prompt} />}
       </div>
-      {scene === "room" && <div className="a1-scene-room">
+      {scene === "room" && <div className="a1-scene-room" data-environment="room" data-solved={solved}>
+        <A1EnvironmentArt kind="room" solved={solved} />
         {objects.map(({ id, label, icon, color }) => (
           <button className="a1-detective-object" data-object={id} data-found={selected.includes(id)} data-missed={wrong && attempted===id}
             disabled={solved} key={id} type="button" aria-label={`${label}, ${color}`} onClick={() => tryTarget(id)}>
@@ -85,26 +87,29 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
           </button>
         ))}
       </div>}
-      {scene === "street" && <div className="a1-scene-street">
+      {scene === "street" && <div className="a1-scene-street" data-environment="street" data-solved={solved}>
+        <A1EnvironmentArt kind="street" solved={solved} />
         <div className="a1-scene-doors">
           {shuffledCards(step.options, 60 + round).map(({ text }) => (
             <button className="a1-street-door" key={text} type="button" disabled={solved}
               data-delivered={selected.includes(text)} data-missed={wrong && attempted===text} aria-label={`Door ${text}`} onClick={() => tryTarget(text)}
               onDragOver={event => { if (event.dataTransfer.types.includes(dragType)) event.preventDefault(); }}
               onDrop={event => { event.preventDefault(); if (event.dataTransfer.getData(dragType) === "parcel") tryTarget(text); }}>
-              <span>{text}</span><span className="a1-door-handle" aria-hidden="true">{selected.includes(text) ? "📦" : "●"}</span>
+              <span className="a1-house-number">{text}</span><span className="a1-door-recess" aria-hidden="true"><span className="a1-door-panel"><i /></span><span className="a1-door-parcel">{selected.includes(text) ? "📦" : ""}</span></span>
             </button>
           ))}
         </div>
-        <div className="a1-scene-road"><span draggable={!solved} aria-label="Parcel" role="img"
+        <div className="a1-scene-road"><div className="a1-delivery-character" aria-hidden="true" style={{"--delivery-position":solved ? `${(shuffledCards(step.options,60+round).findIndex(card=>card.text===selected[0])+.5)/step.options.length*100}%` : "50%"}}><CityAvatar character={character} size={52}/></div><span draggable={!solved} aria-label="Parcel" role="img"
           onDragStart={event => event.dataTransfer.setData(dragType, "parcel")}>{solved ? "✓" : "📦"}</span></div>
       </div>}
-      {isCafe && <div className="a1-scene-counter">
+      {isCafe && <div className="a1-scene-counter" data-environment="cafe" data-solved={solved}>
+        <A1EnvironmentArt kind="cafe" solved={solved} />
+        <div className="a1-cafe-customer" aria-hidden="true"><CityAvatar character={character} size={56}/><span>{solved?"✓":"…"}</span></div>
         <div className="a1-scene-menu" aria-label="Menu">
           {step.options.map(item => (
             <button key={item} type="button" data-missed={wrong && attempted===item} disabled={solved || selected.includes(item)} draggable={!solved && !selected.includes(item)}
               onDragStart={event => event.dataTransfer.setData(dragType, item)} onClick={() => addItem(item)}>
-              <span aria-hidden="true">{menu[item]}</span><span lang="de">{item}</span>
+              <span className="a1-cafe-product" aria-hidden="true">{menu[item]}</span><span lang="de">{item}</span>
             </button>
           ))}
         </div>
