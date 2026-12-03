@@ -25,3 +25,7 @@
 @keyframes a1-basket-arrive{from{opacity:.55;transform:translateY(-9px) scale(.93)}to{opacity:1;transform:none}}
 @keyframes a1-park-walk{25%,75%{transform:translateY(-4px) rotate(-4deg)}50%{transform:translateY(0) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.a1-basket-item,.kasus-dog[data-solved="true"] .game-dog-body,.a1-family-target[data-filled="true"] svg,.a1-family-album[data-complete="true"] .a1-family-self svg{animation:none!important}.a1-clock-hand,.a1-station-scene[data-departed="true"] .a1-station-train{transition:none!important}}
+
+.a1-mission-finale{border-color:#86ac94;background:#edf6e9;text-align:center}.a1-finale-icon{display:inline-block;font-size:2.6rem;animation:a1-basket-arrive .5s ease-out}.a1-starter-world,.a1-visual-game,.a1-scene,.kasus-park{min-width:0;overflow-wrap:anywhere}.a1-starter-world button,.a1-visual-game button,.kasus-park button{min-height:44px;touch-action:manipulation}.a1-starter-world .visual-mission-object svg{width:100%;max-width:150px;height:auto}.a1-mission-finale[data-finale="clocks"] .a1-finale-icon{animation:a1-clock-finale .55s ease-out}@keyframes a1-clock-finale{50%{transform:rotate(12deg) scale(1.12)}}
+@media(max-width:480px){.a1-family-album,.a1-fitting-room,.a1-shop-aisle{padding:6px}.a1-shopping-basket{gap:6px}.a1-starter-world .visual-mission-object{min-width:0;padding:5px}}
+@media(prefers-reduced-motion:reduce){.a1-mission-finale .a1-finale-icon{animation:none!important}}
