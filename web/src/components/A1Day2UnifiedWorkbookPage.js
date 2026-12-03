@@ -1,5 +1,6 @@
 import React from "react";
 import A1TutorMarkedWorkbookShell from "./A1TutorMarkedWorkbookShell";
+import { useA1TutorWorkbookDraft } from "./A1TutorWorkbookDraftContext";
 import { styles } from "../styles";
 
 const block = { ...styles.card, display: "grid", gap: 12 };
@@ -32,6 +33,17 @@ const verbs = [
   "4. Wir ___ aus Ghana. (kommen)",
   "5. Sie ___ Lehrerin. (sein; sie = she)",
 ];
+
+function InlineVerbAnswers(){
+  const context=useA1TutorWorkbookDraft();
+  const answers=context?.draft?.sections?.["teil-4"]?.answers || {};
+  const count=verbs.filter((_,i)=>String(answers[i+1]||"").trim()).length;
+  return <div style={{display:"grid",gap:8}}>
+    {verbs.map((item,i)=><label key={item} style={{...question,padding:10}}><strong>{item}</strong><input type="text" aria-label={`Question ${i+1}: ${item.replace(/^\d+\.\s*/,"")}`} style={{...styles.input,minHeight:44,fontSize:16}} value={answers[i+1]||""} disabled={!context} placeholder="Write the correct verb form" onChange={e=>context?.updateAnswer("teil-4",i+1,e.target.value)}/></label>)}
+    <div aria-live="polite" style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",fontSize:13,color:"#475569",fontWeight:700}}><span>{count} of 5 answered</span><span>{context?.saveState==="saving"?"Saving draft…":context?.saveState==="saved"?"Draft saved on this device.":"Assignment draft · Not submitted"}</span></div>
+    <small>Your tutor receives your work only after you use Review &amp; Submit.</small>
+  </div>;
+}
 
 const MultipleChoice = ({ items }) => (
   <div style={{ display: "grid", gap: 10 }}>
@@ -73,7 +85,7 @@ export default function A1Day2UnifiedWorkbookPage() {
       <section style={block}>
         <h2 style={{ margin: 0 }}>Teil 4 · Verbkonjugation — 20 Punkte</h2>
         <p style={{ margin: 0 }}>Write the correct present-tense form of the verb in brackets. Do not write the full sentence.</p>
-        {verbs.map(item => <div key={item} style={question}><strong>{item}</strong></div>)}
+        <InlineVerbAnswers />
       </section>
       <section style={block}>
         <h2 style={{ margin: 0 }}>Teil 5 · Erste Sätze — 20 Punkte</h2>
