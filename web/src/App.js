@@ -261,6 +261,7 @@ import { getPartialPaymentAccessEndMs, hasClearedBalance, normalizePaymentStatus
 import { changeInterfaceLanguage, restoreAccountInterfaceLanguage } from "./i18n";
 import { trackAdmissionsEngagement } from "./services/admissionsEngagementService";
 
+const SwahiliGamesPage = React.lazy(() => import("./components/SwahiliGamesPage"));
 const CampusGamesPage = React.lazy(() => import("./components/CampusGamesPage"));
 
 const getTabStructure = (t) => {
@@ -353,7 +354,7 @@ function App() {
     [t, campusProgram]
   );
 
-  const gamesAllowed = campusProgram === "german" && (isStaff || (isEnrolled && !studentProfile?.levelEnrollmentCheckPending && !studentProfile?.levelEnrollmentCheckError && !studentProfile?.blockedEnrollmentLevels?.includes(levelToken)));
+  const gamesAllowed = (isStaff || (isEnrolled && !studentProfile?.levelEnrollmentCheckPending && !studentProfile?.levelEnrollmentCheckError && !studentProfile?.blockedEnrollmentLevels?.includes(levelToken)));
   const allowedSections = useMemo(
     () => getProgramAllowedSections({
       submit: isStaff,
@@ -1575,7 +1576,7 @@ const CampusArea = ({
         </section>
       ) : null}
 
-      {resolvedSection === "games" && allowedSections.games && getCampusProgram(campusStudentProfile) === "german" ? <React.Suspense fallback={<p>Loading games…</p>}><CampusGamesPage /></React.Suspense> : null}
+      {resolvedSection === "games" && allowedSections.games ? <React.Suspense fallback={<p>Loading games…</p>}>{getCampusProgram(campusStudentProfile) === "swahili" ? <SwahiliGamesPage testingLevel={testingLevel}/> : <CampusGamesPage />}</React.Suspense> : null}
       {resolvedSection === "music" && allowedSections.music ? <CampusMusicPage program={getCampusProgram(campusStudentProfile)} /> : null}
       {getCampusProgram(campusStudentProfile) === "swahili" && resolvedSection !== "music" &&
         SWAHILI_RESOURCE_SECTIONS.includes(resolvedSection) && ["vocab", "discussion"].includes(resolvedSection) ? (
