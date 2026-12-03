@@ -93,3 +93,12 @@ test("C1 days 1–21 retain all evidence dossiers and three rounds",()=>{
 test("C1 lifelong learning game distinguishes completion rate from causes",()=>{
  render(<DecisionWorld id="C1:15" storageKey="one"/>);expect(screen.getByText(/40 Personen meldeten sich/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/}));expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("Ursachenbehauptung");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/})).toBeEnabled();
 });
+
+ test("B1 story commits only confirmed choices and clears on replay",()=>{
+ const {container}=render(<DecisionWorld id="B1:10" storageKey="one"/>);
+ const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+ const count=()=>container.querySelectorAll('.b1-story [data-state="confirmed"]').length;
+ click(/Chats stumm/);expect(count()).toBe(0);expect(screen.getByLabelText("Auswirkungen dieser Wahl")).toBeInTheDocument();
+ click("Andere Entscheidung ausprobieren");expect(count()).toBe(0);expect(screen.queryByLabelText("Auswirkungen dieser Wahl")).not.toBeInTheDocument();
+ click(/vertrauten Person/);click("Weiter");expect(count()).toBe(1);
+ });
