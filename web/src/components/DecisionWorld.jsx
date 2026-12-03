@@ -1,3 +1,4 @@
+import GameNpcDialogue from "./GameNpcDialogue";
 import AdvancedGameScene from "./AdvancedGameScene";
 import { playAdvance } from "./gameAudio.js";
 import React, { useEffect, useState, useRef } from "react";
@@ -149,7 +150,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <p>{world.intro}</p>
         {(immersive || advancedDebate || academic) ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
-      {language==="de"&&["A2","B1","B2","C1"].includes(id.split(":")[0])?<AdvancedGameScene kind={world.scene || sceneKind(id+" "+world.title)} level={id.split(":")[0]} step={history.length} total={world.rounds.length} phase={done?"done":selected?"selected":"ready"} location={done?copy.summary:round.title}/>:<GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />}
+      {(language==="sw"||language==="de"&&["A2","B1","B2","C1"].includes(id.split(":")[0]))?<AdvancedGameScene kind={world.scene || sceneKind(id+" "+world.title)} level={id.split(":")[0]} language={language} step={history.length} total={world.rounds.length} phase={done?"done":selected?"selected":"ready"} location={done?copy.summary:round.title}/>:<GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />}
       {advancedDebate && <B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {advancedDebate && !done && <B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/>}
@@ -192,14 +193,14 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       </> : <>
         <div className="interview-dialogue">
           <h3>{round.title}</h3>
-          <p>{round.prompt}</p>
+          {language==="sw"?<GameNpcDialogue language="sw" speaker="Mhusika" line={round.prompt} greeting={history.length===0&&!selected}/>:<p>{round.prompt}</p>}
           {history.length > 0 && (
             <details className="decision-history">
               <summary>{copy.history}</summary>
               <ol>{history.map((choice, i) => <li key={i}>{choice[0]}</li>)}</ol>
             </details>
           )}
-          <GameListen text={round.prompt} language={language} />
+          {language!=="sw"&&<GameListen text={round.prompt} language={language} />}
         </div>
         {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer}/>}
         {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
@@ -216,7 +217,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           ))}
         </div>
         {selected && <>
-          <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
+          <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong>{language==="sw"?<GameNpcDialogue language="sw" speaker="Matokeo" line={selected[2]} reply/>:<p>{selected[2]}</p>}{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
           {immersive && <B1SpeakingCoach/>}
           {advancedDebate && <B2Comparison key={history.length+":"+round.choices.indexOf(selected)} world={world} round={round} selected={selected}/>}
           <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
