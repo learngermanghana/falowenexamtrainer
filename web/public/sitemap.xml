@@ -239,4 +239,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://www.falowen.app/games</loc></url>
+  <url><loc>https://www.falowen.app/games/german</loc></url>
+  <url><loc>https://www.falowen.app/games/kiswahili</loc></url>
 </urlset>

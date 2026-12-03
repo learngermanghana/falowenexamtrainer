@@ -370,6 +370,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
             <a href="/books">{copy.navBooks}</a>
+            <a href="/games">Games</a>
             <a href="/partnerships">{copy.navPartnerships}</a>
             <a href="/about-us">{copy.navHelp}</a>
           </div>
@@ -405,6 +406,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
         <footer className="falowen-home-footer">
           <div className="falowen-home-footer-links">
+            <a href="/games">Free language games</a>
             {FOOTER_LINKS.map((item) => <a href={item.href} key={item.href}>{item.labelKey === "teach" ? teach.action : copy[item.labelKey]}</a>)}
           </div>
           <div className="falowen-home-level-directory">
