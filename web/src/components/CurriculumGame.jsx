@@ -43,7 +43,7 @@ class GameLoadBoundary extends React.Component {
 export function getGameIdentity(chapter,topic){
  return chapter?.id || (topic ? topic.level+":"+topic.day : "");
 }
-export default function CurriculumGame({chapter,topic,storageKey}){
+export default function CurriculumGame({chapter,topic,storageKey,guest=false}){
  const identity=getGameIdentity(chapter,topic);
  const kind=CHAPTER_ADVENTURES[identity];
  let character="kwame";
@@ -58,12 +58,12 @@ export default function CurriculumGame({chapter,topic,storageKey}){
  else if(identity==="A2:13")game=<JobInterviewGame storageKey={storageKey}/>;
  else if(identity==="A2:8")game=<RestaurantServiceGame storageKey={storageKey}/>;
  else if(getDecisionWorld(identity))game=<DecisionWorld id={identity} storageKey={storageKey}/>;
- else if(chapter&&storageKey)game=<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} initialChapter={chapter.id} initialVisual={Boolean(VISUAL_GAMES[chapter.id]&&["A1-2.3","A1-12.1"].includes(chapter.id))} embedded/>;
+ else if(chapter&&storageKey)game=<A1ChapterGames storageKey={storageKey+":a1-chapters:v1"} character={character} initialChapter={chapter.id} initialVisual={Boolean(VISUAL_GAMES[chapter.id]&&["A1-2.3","A1-12.1"].includes(chapter.id))} embedded guest={guest}/>;
  else if(topic)game=<TopicGame game={topic}/>;
  else return null;
  const level = chapter ? "A1" : topic.level;
  return (
-   <GameSoundFrame className="curriculum-game-player city-games" level={topic?.level || (chapter ? "A1" : null)} day={chapter?.day || topic?.day} key={storageKey + ":" + identity}>
+   <GameSoundFrame guest={guest} className="curriculum-game-player city-games" level={topic?.level || (chapter ? "A1" : null)} day={chapter?.day || topic?.day} key={storageKey + ":" + identity}>
      <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
      <GameLoadBoundary>
        <Suspense fallback={<p role="status">Loading game…</p>}>{game}</Suspense>
