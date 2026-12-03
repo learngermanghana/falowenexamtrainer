@@ -39,3 +39,6 @@
 [data-game-audio] :is(.rail-board,.rail-platforms,.restaurant-quantity,.interview-documents,.topic-game-options) button{min-height:44px}
 [data-game-audio] :is(.interview-dialogue,.topic-game-options,.restaurant-tray){min-width:0;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.game-step-enter{animation:none}.game-progress-fill{transition:none}}
+
+/* Avoid running decorative animations while the document is hidden. */
+[data-game-audio][data-game-hidden="true"] *{animation-play-state:paused!important}
