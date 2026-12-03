@@ -10,7 +10,7 @@ const song = catalog.tracks.find(track => track.objectKey === "music/c1/day-01/L
 const mockJson = data => ({ ok: true, json: async () => data });
 afterEach(() => jest.restoreAllMocks());
 
-test.each(["B2", "C1", "C2"])("%s offers optional lesson music and retains reference notes", async level => {
+test.each(["B2", "C1", "C2"])("%s offers optional lesson music and the available game tab", async level => {
   global.fetch = jest.fn(url => Promise.resolve(mockJson(
     String(url).includes("catalog.json") ? { tracks: [song] } :
     String(url).includes("music-library") ? { ok: true, tracks: [] } :
@@ -19,7 +19,12 @@ test.each(["B2", "C1", "C2"])("%s offers optional lesson music and retains refer
   const onChange = jest.fn();
   render(<MemoryRouter><AdvancedSelfLearningTabNav level={level} day={1} activeTab="music" onChange={onChange} /></MemoryRouter>);
   expect(screen.getByRole("tab", { name: /Music · Optional/ })).toBeTruthy();
-  expect(screen.getByRole("tab", { name: /Ref · Notes/ })).toBeTruthy();
+  if (level === "C2") expect(screen.getByRole("tab", { name: /Ref · Notes/ })).toBeTruthy();
+  else {
+    expect(screen.queryByRole("tab", { name: /Ref · Notes/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Game · Optional/ }));
+    expect(onChange).toHaveBeenCalledWith("game");
+  }
   expect(screen.getByText(/NOT AN ASSIGNMENT/)).toBeTruthy();
   fireEvent.click(screen.getByRole("tab", { name: /Music · Optional/ }));
   expect(onChange).toHaveBeenCalledWith("music");
@@ -29,5 +34,6 @@ test.each(["B2", "C1", "C2"])("%s offers optional lesson music and retains refer
 
 test("advanced music deep links open the music tab", () => {
   expect(normalizeAdvancedSectionView("music")).toBe("music");
+  expect(normalizeAdvancedSectionView("game")).toBe("game");
   expect(normalizeAdvancedSectionView("ref")).toBe("references");
 });
