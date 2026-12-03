@@ -17,3 +17,21 @@ export function B1SpeakingCoach(){
  <p>Ich würde …, weil …</p><p>Ich verstehe deinen Vorschlag, aber …</p><p>Wir könnten uns darauf einigen, dass …</p><p>Wenn wir …, dann …</p>
  <small>Sprich frei. Deine Antwort wird nicht aufgenommen oder bewertet.</small></details>;
 }
+
+export function B1ConsequenceMeter({value,preview,min,max}){
+ const scale=n=>Math.max(0,Math.min(100,(n-min)/(max-min)*100));
+ const zero=scale(0),confirmed=scale(value),tentative=scale(preview);
+ return <div className="b1-consequence-track" aria-hidden="true">
+ <i className="b1-zero" style={{left:zero+"%"}}/>
+ <span className="b1-confirmed-fill" style={{left:Math.min(zero,confirmed)+"%",width:Math.abs(confirmed-zero)+"%"}}/>
+ <span className="b1-preview-fill" style={{left:Math.min(confirmed,tentative)+"%",width:Math.abs(tentative-confirmed)+"%"}}/>
+ </div>;
+}
+const sceneIcons={rail:"🚆",housing:"🏠",friends:"🤝",river:"🌿",office:"💼",travel:"🧳",classroom:"📚",workshop:"🛠️",restaurant:"🍽️",cinema:"🎬",nature:"🌳",studio:"🎙️",repair:"🧵",onlineShop:"🛒",mobility:"🚲",remote:"💻",forms:"📋",clinic:"💬",offline:"📱",team:"🤝"};
+export function B1SceneCaption({kind,title,round,history,done}){
+ return <div className="b1-scene-caption" data-scene={kind} data-done={done}>
+ <span className="b1-scene-icon" aria-hidden="true">{sceneIcons[kind]||"🧭"}</span>
+ <div><strong>{title}</strong><small>{done?"Abenteuer abgeschlossen":round?.title}</small></div>
+ <span aria-hidden="true">{history.length>0?"✓":"◆"}</span>
+ </div>;
+}
