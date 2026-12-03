@@ -137,6 +137,12 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Falowen Games
 
+German curriculum games and Kiswahili Course Book games provide a short
+English **How to play** panel for controls and round flow. It opens by default
+at A1 and A2 and can be expanded at higher levels. The panels use the
+instructions appropriate to each game format. Scenario content, answers and
+feedback are presented in the game's language.
+
 The signed-in Kiswahili Course Book offers a Game tab for the selected level.
 A1 practises greetings and introductions, A2 plans a weekend outing, B1
 handles a bus delay, and B2 evaluates a neighbourhood waste programme.

@@ -16,6 +16,9 @@ test("defaults to enrolled level, shows chapter days and no standalone city mode
  fireEvent.change(screen.getByLabelText("Lesson day"),{target:{value:"13"}});
  expect(screen.getAllByRole("article")).toHaveLength(1);click("Play Job Challenge");
  expect(await screen.findByRole("heading",{name:"Job Challenge"})).toBeVisible();
+ const help = screen.getByText("How to play · English").closest("details");
+ expect(help).toHaveAttribute("open");
+ expect(within(help).getByText(/choose the document or response/)).toBeVisible();
  click(/All chapter games/);click("A1");
  expect(getChapterCards("A1").filter(c=>c.day===16)).toHaveLength(2);
 });
@@ -52,6 +55,13 @@ test("A1 deep links remain accessible above A1 and no unauthenticated library is
 });
 test("C1 topic deep link returns to the selected level library",async()=>{
  mount("/campus/games?level=C1&day=17");
- expect(await screen.findByRole("heading",{name:"Scham am Fluss"})).toBeVisible();click(/All chapter games/);
+ expect(await screen.findByRole("heading",{name:"Scham am Fluss"})).toBeVisible();
+ const summary = screen.getByText("How to play · English");
+ const help = summary.closest("details");
+ expect(help).not.toHaveAttribute("open");
+ fireEvent.click(summary);
+ expect(help).toHaveAttribute("open");
+ expect(within(help).getByText("Bilanz ansehen")).toHaveAttribute("lang", "de");
+ click(/All chapter games/);
  expect(screen.getByRole("button",{name:"C1"})).toHaveAttribute("aria-pressed","true");
 });
