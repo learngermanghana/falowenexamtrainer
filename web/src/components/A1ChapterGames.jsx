@@ -76,7 +76,7 @@ function ChapterChallenge({step,seed,onNext,character}){
  return <div className="city-dialogue a1-challenge">
   <span className="city-eyebrow">{{pick:"DIALOG / WORTWAHL",order:"SATZMEISTER",collect:"WORTSAMMLER",number:"ZAHLENJAGD"}[step.type]}</span>
   <h3>{step.prompt}</h3>
-  <GameMovement character={character} position={correct?85:25} action={correct?"walk":"idle"} item={correct?"✓":""}/>
+  <GameMovement character={character} position={correct?85:25} action={correct?"walk":checked?"retry":"idle"} expression={correct?"happy":checked?"retry":"neutral"} item={correct?"✓":""}/>
   {step.type==="pick"&&cards.map(c=><button key={c.index} type="button" className={"city-option "+(answer===c.text?"a1-chosen":"")} aria-pressed={answer===c.text} disabled={correct} onClick={()=>change(()=>setAnswer(c.text))}>{c.text}</button>)}
   {step.type==="order"&&<>
    <div className="a1-sentence-tray" aria-label="Your sentence">{selection.length?selection.map(i=><button type="button" key={i} className="city-secondary" aria-label={"Remove "+step.answer[i]} disabled={correct} onClick={()=>toggleWord(i)}>{step.answer[i]}</button>):<span>Tap the words in the correct order.</span>}</div>
