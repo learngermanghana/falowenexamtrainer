@@ -1,0 +1,39 @@
+name: Game movement browser tests
+on:
+  pull_request:
+    paths:
+      - 'web/src/components/**'
+      - 'web/src/data/**'
+      - 'web/browser-tests/**'
+      - 'web/package*.json'
+      - 'web/vite.config.js'
+      - '.github/workflows/game-movement-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  movement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            web/browser-tests/package-lock.json
+      - run: npm ci --prefix web
+      - run: npm ci
+        working-directory: web/browser-tests
+      - run: npx playwright install --with-deps chromium
+        working-directory: web/browser-tests
+      - run: npm test
+        working-directory: web/browser-tests
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: game-movement-browser-results
+          path: web/browser-tests/test-results/
+          if-no-files-found: ignore

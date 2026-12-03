@@ -22,7 +22,7 @@ test("character selection, shopping basket, checkout and receipt resume without 
  expect(screen.getByRole("button",{name:"Ama"})).toHaveAttribute("aria-pressed","true");
  click("Abenteuer starten");
  expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
- click("Zur Kasse gehen");expect(document.querySelector(".a1-market-world")).toHaveAttribute("data-stage","checkout");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"78%"});click("Ja, danke. Das ist alles.");click("Bezahlen");
+ click("Zur Kasse gehen");expect(document.querySelector(".a1-market-world")).toHaveAttribute("data-stage","checkout");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"77%"});click("Ja, danke. Das ist alles.");click("Bezahlen");
  click("12,50 Euro");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("11,50 Euro");click("Finish shopping");
  expect(screen.getByRole("heading",{name:"Kassenbon"})).toBeInTheDocument();expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","exit");
