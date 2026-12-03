@@ -684,7 +684,28 @@
       "dest": "/api/music-share.js?track=$1"
     },
     {
+      "src": "/game/?",
+      "status": 308,
+      "headers": {
+        "Location": "/games"
+      }
+    },
+    {
+      "src": "/games/?",
+      "dest": "/__games/index.html"
+    },
+    {
+      "src": "/games/((?:german|kiswahili)(?:/[a-z0-9-]+){0,2})/?",
+      "dest": "/__games/$1.html",
+      "check": true
+    },
+    {
       "handle": "filesystem"
+    },
+    {
+      "src": "/games/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     },
     {
       "src": "/assets/(.*)",
@@ -808,9 +829,13 @@
     },
     {
       "src": "/api/class-presentation/preparation",
-      "methods": ["POST"],
+      "methods": [
+        "POST"
+      ],
       "dest": "https://us-central1-falowen-examiner-trainer.cloudfunctions.net/api/class-presentation/preparation",
-      "headers": { "Cache-Control": "private, no-store" }
+      "headers": {
+        "Cache-Control": "private, no-store"
+      }
     },
     {
       "src": "/api/(.*)",
