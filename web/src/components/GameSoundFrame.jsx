@@ -1,10 +1,18 @@
-import React, { useRef, useSyncExternalStore } from "react";
-import { getMuted, getSoundRevision, playGameSound, setMuted, subscribeToMute } from "./gameAudio.js";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { getMuted, subscribeToGameReaction, getSoundRevision, playGameSound, setMuted, subscribeToMute } from "./gameAudio.js";
 
-export default function GameSoundFrame({ as: Element = "div", children, language = "de", ...props }) {
+import GameSoundtrack from "./GameSoundtrack.jsx";
+import "./GameExperience.css";
+
+export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, ...props }) {
   const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
+  const frame = useRef(null);
+  const [reaction, setReaction] = useState(null);
+  useEffect(() => subscribeToGameReaction((kind, revision) => {
+    if (frame.current?.contains(document.activeElement)) setReaction({kind, revision});
+  }), []);
 
   function captureClick(event) {
     clickRevision.current = null;
@@ -21,6 +29,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
   return (
     <Element
       {...props}
+      ref={frame}
       data-game-audio=""
       onClickCapture={captureClick}
       onClick={handleClick}
@@ -38,6 +47,8 @@ export default function GameSoundFrame({ as: Element = "div", children, language
           {swahili ? (muted ? "Washa sauti" : "Zima sauti") : `Spielton ${muted ? "aus" : "an"}`}
         </button>
       </div>
+      {level && day && <GameSoundtrack level={level} day={day} language={language} />}
+      {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : "✦"}</span>}
       {children}
     </Element>
   );

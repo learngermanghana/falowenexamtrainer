@@ -29,7 +29,7 @@ export default function GameListen({text, language="de"}){
    if(!voice){setAvailable(false);return;}
    const utterance=new window.SpeechSynthesisUtterance(text);
    utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=0.9;
-   synth.cancel();synth.speak(utterance);setMessage("");
+   document.dispatchEvent(new Event("falowen:game-listen"));synth.cancel();synth.speak(utterance);setMessage("");
   }catch{setMessage(swahili?"Sauti haipatikani. Soma maandishi.":"Audio nicht verfügbar. Lies den Text.");}
  }
  return <div className="game-listen" lang={language}>{available&&text&&<button type="button" data-game-silent="" onClick={play}>{swahili?"🔊 Sikiliza":"🔊 Anhören (lokale Stimme)"}</button>}{!available&&<small>{swahili?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}{message&&<small>{message}</small>}</div>;

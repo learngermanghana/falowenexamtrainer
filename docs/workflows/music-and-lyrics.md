@@ -18,6 +18,7 @@ GitHub Actions can run a bounded CPU-only scan for candidate reports. Do not cop
 Swahili recordings use the same exact-line English registry. Their bilingual stories and learning prompts live in `song-stories.json`; the lyrics API includes the matching Swahili story for the teaching slides.
 
 ## Student experience
+- Curriculum games can optionally play a matching public catalog lesson song at low volume, separately from game sound effects. Playback starts only on request, pauses for other media or game listening, and stops on leaving the game. Game soundtrack playback is not workbook listening credit or assessment.
 - A1 English toggle defaults on when a matching published translation exists; A2/B1 defaults off. German remains primary.
 - Translation does not invoke a paid model during playback.
 - Music is optional/ungraded in workbooks. Lyric display must not affect timers, answers, marks or Submit.
