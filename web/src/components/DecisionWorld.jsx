@@ -11,6 +11,7 @@ import { branchFor, B1Branch, B1AdventureReflection } from "./B1Branch";
 import { B1Roleplay, B1Outcome } from "./B1Roleplay";
 import { strategyChallenge, B2StrategyChallenge, B2ArgumentBoard, B2StrategyOutcome, B2Dashboard } from "./B2Strategy";
 import { B2DebateTable, B2Argument, B2Evidence, B2Comparison } from "./B2DebateExperience";
+import { C1ResearchLab, C1NewFinding, C1ResearchSummary } from "./C1ResearchLab";
 import { C1EvidenceLab, C1ExpertPanel, C1Presentation } from "./C1AcademicLab";
 import { B1Story, B1Impact, B1SpeakingCoach } from "./B1DecisionExperience";
 
@@ -65,6 +66,11 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const advancedDebate = language === "de" && id.startsWith("B2:");
   const academic = language === "de" && id.startsWith("C1:");
   const [annotations,setAnnotations]=useState({});
+  const [researchClaim,setResearchClaim]=useState("");
+  const [researchLinks,setResearchLinks]=useState({});
+  const [researchChecks,setResearchChecks]=useState({});
+  const [findingResponse,setFindingResponse]=useState(null);
+  function toggleResearchCheck(i,key){setResearchChecks(old=>{const list=old[i]||[];return {...old,[i]:list.includes(key)?list.filter(x=>x!==key):[...list,key]};});}
   function annotate(index,value){setAnnotations(old=>({...old,[index]:value}));}
   const advanced = useRef(null);
   const [history, setHistory] = useState([]);
@@ -117,6 +123,10 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     advanced.current = null;
     setHistory([]);
     setAnnotations({});
+    setResearchClaim("");
+    setResearchLinks({});
+    setResearchChecks({});
+    setFindingResponse(null);
     setChosenEvidence([]);
     setStrategyReplies([]);
     setStrategyAnswer(null);
@@ -148,6 +158,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         </details>
       )}
       {academic && !done && <C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/>}
+      {academic && !done && <C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>}
       <div className="decision-meters" aria-label={copy.consequences}>
         {world.labels.map((label, i) => (
           <div key={label}>
@@ -160,6 +171,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       {advancedDebate && <B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={done}/>}
       {done ? <>
         <h3>{copy.summary}</h3>
+        {academic && <C1ResearchSummary world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} response={findingResponse}/>}
         {advancedDebate && <B2StrategyOutcome labels={world.labels} totals={totals} responses={strategyReplies}/>}
         {immersive && <B1Outcome labels={world.labels} totals={totals}/> }
         <p>{copy.compare}</p>
@@ -192,6 +204,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         {advancedDebate && revision>0 && <small>Überarbeitungen in diesem Spiel: {revision}</small>}
         {advancedDebate && challenge && <B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}
         {advancedDebate && <B2DebateTable world={world} round={round} selected={selected}/>}
+        {academic && history.length>=1 && <C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse}/>}
         {academic && <C1ExpertPanel world={world} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
