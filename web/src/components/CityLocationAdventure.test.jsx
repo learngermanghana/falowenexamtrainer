@@ -12,7 +12,7 @@ test("restaurant engine preserves its local completion on replay and reload",asy
  const restaurant=()=>render(<CityLocationAdventure kind="restaurant" storageKey="falowen:city:v1:one:restaurant:v1" character="kwame" onBest={()=>{}}/>);
  const view=restaurant();
  expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","greeting");
- click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"40%"});click("Bestellen");
+ click("Ja, die Speisekarte, bitte.");click("Speisekarte öffnen");expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","dining");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"40%"});click("Bestellen");
  expect(screen.getByRole("alert")).toHaveTextContent("Bestelle ein Hauptgericht");
  click(/Pizza/);click(/Wasser/);click("Bestellen");
  click("Ich hätte gern eine Pizza und ein Wasser.");click("Weiter zur Rechnung");expect(document.querySelector(".a1-restaurant-world")).toHaveAttribute("data-stage","bill");expect(document.querySelector(".a1-restaurant-plate")).toHaveTextContent("🍕");
@@ -25,7 +25,7 @@ test("restaurant engine preserves its local completion on replay and reload",asy
 test("train timetable and ticket mission is embedded in its A1 chapter without modifying map state",async()=>{
  mount();await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");click("Eine Fahrkarte nach Berlin, bitte.");click("Fahrplan öffnen");
  click(/ICE 704/);click("Fahrkarte auswählen");expect(screen.getByRole("alert")).toBeInTheDocument();
- click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");
+ click(/IC 208/);click("Fahrkarte auswählen");click("Eine einfache Fahrt, bitte.");click("Zum Gleis");expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","platform");
  expect(document.querySelector(".a1-station-world")).toHaveAttribute("data-stage","platform");
  expect(document.querySelector(".a1-station-vehicle")).toHaveAttribute("data-arrived","true");
  expect(document.querySelector(".a1-station-vehicle-door")).toHaveAttribute("data-open","true");
