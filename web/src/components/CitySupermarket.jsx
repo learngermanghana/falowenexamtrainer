@@ -37,7 +37,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <CityAvatar character={character} size={68}/>
   </header>
   <div className="city-shop-summary"><div><small>Restbudget</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
-  <GameMovement character={character} {...motion} scene trolley={state.stage!=="greeting"&&state.stage!=="done"}>
+  <GameMovement character={character} {...motion} scene gesture={state.stage==="greeting"?"wave":undefined} expression={choice!==null?(correct?"happy":"retry"):state.stage==="done"?"happy":undefined} trolley={state.stage!=="greeting"&&state.stage!=="done"}>
    <div className="a1-market-world" data-stage={state.stage}>
     <div className="a1-market-wall"><span>SUPERMARKT</span><span>🕒</span></div>
     <div className="a1-market-shelf">{PRODUCTS.map((p,i)=><div key={p.id} className="a1-market-stock" data-picked={state.items[i]>0} style={{left:(24+i*8.4)+"%"}}><span>{p.icon}</span><small>{p.name}</small></div>)}</div>
