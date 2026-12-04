@@ -1,22 +1,7 @@
-const SOUND_FREQUENCIES = {
-  success: [880, 1175],
-  info: [740, 880],
-  open: [660],
-  error: [320, 220],
-};
+import { playSound } from "./feedbackAudio.js";
 
 const LOCAL_EVENT_KEY = "falowen_local_notification_events_v1";
 const MAX_LOCAL_EVENTS = 30;
-
-let sharedAudioContext = null;
-
-const getAudioContext = () => {
-  if (typeof window === "undefined") return null;
-  const ContextCtor = window.AudioContext || window.webkitAudioContext;
-  if (!ContextCtor) return null;
-  if (!sharedAudioContext) sharedAudioContext = new ContextCtor();
-  return sharedAudioContext;
-};
 
 const readLocalEvents = () => {
   try {
@@ -75,33 +60,8 @@ export const createLocalNotificationEvent = ({ title, body = "", type = "", rout
   return event;
 };
 
-export const playFeedbackSound = async (kind = "info") => {
-  const context = getAudioContext();
-  if (!context) return false;
-  const frequencies = SOUND_FREQUENCIES[kind] || SOUND_FREQUENCIES.info;
-  if (context.state === "suspended") {
-    try {
-      await context.resume();
-    } catch (error) {
-      return false;
-    }
-  }
-  const startAt = context.currentTime;
-  frequencies.forEach((frequency, index) => {
-    const oscillator = context.createOscillator();
-    const gainNode = context.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    gainNode.gain.setValueAtTime(0.0001, startAt + index * 0.11);
-    gainNode.gain.exponentialRampToValueAtTime(0.14, startAt + index * 0.11 + 0.02);
-    gainNode.gain.exponentialRampToValueAtTime(0.0001, startAt + index * 0.11 + 0.12);
-    oscillator.connect(gainNode);
-    gainNode.connect(context.destination);
-    oscillator.start(startAt + index * 0.11);
-    oscillator.stop(startAt + index * 0.11 + 0.12);
-  });
-  return true;
-};
+export const playFeedbackSound = async (kind = "info") =>
+  playSound(kind === "error" ? "retry" : kind);
 
 // Exams Room only: lightweight success feedback, not a push notification.
 // The mounted ToastProvider renders the toast and plays its existing success chime.

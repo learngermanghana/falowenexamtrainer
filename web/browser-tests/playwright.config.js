@@ -6,13 +6,16 @@ export default defineConfig({
   testMatch: /.*\.spec\.js/,
   use: {
     baseURL: "http://127.0.0.1:4185",
-    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE },
     video: "retain-on-failure",
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } } },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } } },
+    ...(process.env.FALOWEN_TEST_WEBKIT ? [
+      { name: "webkit-desktop", testMatch: "sound.spec.js", use: { ...devices["Desktop Safari"] } },
+      { name: "webkit-iphone", testMatch: "sound.spec.js", use: { ...devices["iPhone 15"] } },
+    ] : []),
   ],
   webServer: {
     reuseExistingServer: !process.env.CI,

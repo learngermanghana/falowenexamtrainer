@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { playSound } from "../services/feedbackAudio";
 
 export const A1_DAY13_REVISION_WORKBOOK_PATH =
   "/campus/course/a1-day-13-revision-numbers-time-and-prices-workbook";
@@ -285,6 +286,7 @@ export const addA1Day13AnswerChecks = (root = document) => {
           (acceptedAnswer) => normalizeA1Day13Answer(acceptedAnswer, sectionConfig) === learnerAnswer,
         );
 
+        playSound(isCorrect ? "success" : "retry");
         setFeedback(
           feedback,
           input,

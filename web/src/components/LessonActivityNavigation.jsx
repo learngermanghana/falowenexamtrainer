@@ -1,8 +1,9 @@
-import React, { useContext, useEffect, useRef } from "react";
+import React, { useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import CurriculumGame from "./CurriculumGame";
 import { ReadingStudentContext } from "../services/savedReadingPhrases";
 import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
+import { getMuted, playSound, setMuted, subscribeToMute } from "../services/feedbackAudio";
 import "./LessonActivityNavigation.css";
 
 export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
@@ -48,6 +49,7 @@ export function LessonActivityNavigation({
   label, primary, workbook, activeKey, onSelect, isLocked = () => false,
   workbookNavigation = false, navigationRef, compact = false, showGame = true,
 }) {
+  const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const unlocked = workbook.find(({ key }) => !isLocked(key));
   const workbookOpen = workbook.some(({ key }) => key === activeKey);
   const primaryTabs = [
@@ -76,6 +78,21 @@ export function LessonActivityNavigation({
       />
       {workbookOpen && (
         <ActivityRow label={compact ? "Assignment sections" : "Workbook sections"} detailed={compact} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
+      )}
+      {activeKey !== "game" && (
+        <button
+          type="button"
+          className="lesson-feedback-toggle"
+          aria-label="Feedback sounds"
+          aria-pressed={!muted}
+          data-feedback-silent=""
+          onClick={() => {
+            setMuted(!muted);
+            if (muted) playSound("click");
+          }}
+        >
+          {muted ? "Feedback sounds off" : "Feedback sounds on"}
+        </button>
       )}
     </nav>
   );

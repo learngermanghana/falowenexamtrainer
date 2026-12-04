@@ -242,3 +242,5 @@ Shared learner game polish uses a compact responsive layout, collapsed instructi
 
 The platform animation audit uses the registered learner game dispatcher and Admin classroom components in local browser fixtures. Desktop and mobile smoke coverage records each registered game and its first control, with additional rendered-motion assertions for representative engines. The advanced-scene actor keeps its preview between consecutive stops, uses context-sensitive speaking and pickup gestures, and stays in view during longer decision screens. The restaurant and classroom markets use separate stops for the current item and payment. Fixtures have no authenticated student state and block external requests.
 See the [per-game animation coverage](../game-animation-audit.md) for the registry, fixes and browser results.
+
+Games, workbooks and confirmation toasts use the shared browser feedback synthesizer. The existing game mute setting also controls workbook typing and confirmation cues. Trusted activation and page lifecycle recovery are described in the [sound and confirmation feedback audit](../sound-feedback-audit.md).

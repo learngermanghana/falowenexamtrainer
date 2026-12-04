@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { playFeedbackSound } from "../services/interactionFeedback";
+import { installFeedbackAudio } from "../services/feedbackAudio";
+import "./ToastFeedback.css";
 
 const ToastContext = createContext(null);
 
@@ -35,9 +37,20 @@ const resolveToastSound = (variant = "info", options = {}) => {
 export const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
   const counterRef = useRef(0);
+  const timers = useRef(new Map());
+  useEffect(installFeedbackAudio, []);
+  useEffect(() => {
+    const scheduled = timers.current;
+    return () => {
+      scheduled.forEach(clearTimeout);
+      scheduled.clear();
+    };
+  }, []);
   const lastExamToastRef = useRef({ message: "", at: 0 });
 
   const dismissToast = useCallback((id) => {
+    clearTimeout(timers.current.get(id));
+    timers.current.delete(id);
     setToasts((current) => current.filter((toast) => toast.id !== id));
   }, []);
 
@@ -48,7 +61,7 @@ export const ToastProvider = ({ children }) => {
     const durationMs = Number.isFinite(options?.durationMs)
       ? Math.max(1500, Math.min(8000, options.durationMs))
       : 5200;
-    setTimeout(() => dismissToast(id), durationMs);
+    timers.current.set(id, setTimeout(() => dismissToast(id), durationMs));
 
     const sound = resolveToastSound(variant, options);
     if (sound) {
@@ -75,20 +88,24 @@ export const ToastProvider = ({ children }) => {
     <ToastContext.Provider value={value}>
       {children}
       {createPortal(
-        <div className="toast-container" role="status" aria-live="polite">
+        <div className="toast-container" role="status" aria-live="polite" aria-relevant="additions">
           {toasts.map((toast) => {
             const variantStyles = TOAST_VARIANTS[toast.variant] || TOAST_VARIANTS.info;
             return (
               <div
                 key={toast.id}
-                className="toast"
+                className="toast feedback-appearance"
+                data-variant={toast.variant}
                 style={{
                   background: variantStyles.background,
                   color: variantStyles.color,
                   borderColor: variantStyles.border,
                 }}
               >
-                <div className="toast-message">{toast.message}</div>
+                <div className="toast-message">
+                  {toast.variant === "success" && <span aria-hidden="true" className="toast-confirmation">✓</span>}
+                  {toast.message}
+                </div>
                 <button
                   className="toast-close"
                   aria-label="Dismiss notification"
