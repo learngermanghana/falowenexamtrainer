@@ -407,7 +407,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
     : normalizedLevel === "B2"
       ? getB2DayTabs(day)
       : B2_C1_WORKBOOK_TABS;
-  const lessonTabs = normalizedLevel === "C1" ? baseTabs.flatMap(tab => tab.key === "finish" ? [{ key: "revision", label: "Revision", description: "My mistakes" }, tab] : [tab]) : baseTabs;
+  const lessonTabs = normalizedLevel === "C1" ? baseTabs.flatMap(tab => tab.key === "finish" ? [{ key: "revision", label: "Revision", description: "Key points" }, tab] : [tab]) : baseTabs;
   const rotatingTabs = gamePath ? lessonTabs.map(tab => tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab) : lessonTabs;
   const rotatingKeys = useMemo(() => new Set(rotatingTabs.map((tab) => tab.key)), [rotatingTabs]);
   const requestedView = useMemo(
