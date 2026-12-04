@@ -178,7 +178,7 @@ test("A1 Day 17 starts counting immediately while the cloud write is pending", a
   expect(screen.getByText(/Timed practice · 25 minutes/)).toBeInTheDocument();
   expect(screen.getByText("Teil 1 Sprechen, Teil 2 Hören and Teil 3 Lesen")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("checkbox"));
-  act(() => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Start/ })); await Promise.resolve(); });
   expect(screen.getByLabelText("1500 seconds remaining")).toBeInTheDocument();
   expect(screen.getByTestId("lock")).toHaveTextContent("false");
 
@@ -219,7 +219,7 @@ test("failed cloud acknowledgement rolls back the optimistic countdown without u
   const log = jest.spyOn(console, "error").mockImplementation(() => {});
   render(<Harness level="A1" assignmentKey="A1-11" />);
   fireEvent.click(screen.getByRole("checkbox"));
-  act(() => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Start/ })); await Promise.resolve(); });
   expect(screen.getByLabelText("1500 seconds remaining")).toBeInTheDocument();
   await act(async () => {});
   await act(async () => rejectStart(new Error("permission-denied")));
