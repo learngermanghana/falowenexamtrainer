@@ -1,3 +1,5 @@
+import SaveReferenceBankButton from "../SaveReferenceBankButton";
+import { referenceRequest } from "../../lib/referenceBank";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SpeakingPage from "../SpeakingPage";
@@ -52,10 +54,11 @@ const secondaryButton = {
   cursor: "pointer",
 };
 
-function GuidedDraftAnalysisPanel({ text, level }) {
+function GuidedDraftAnalysisPanel({ text, level, day, writingPrompt }) {
   const { user, idToken, studentProfile } = useAuth();
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [referenceResult, setReferenceResult] = useState(null);
   const [error, setError] = useState("");
   const wordCount = countWords(text);
 
@@ -68,6 +71,7 @@ function GuidedDraftAnalysisPanel({ text, level }) {
 
     setLoading(true);
     setFeedback(null);
+    setReferenceResult(null);
     setError("");
 
     try {
@@ -79,6 +83,7 @@ function GuidedDraftAnalysisPanel({ text, level }) {
         program: studentProfile?.program,
         submissionContext: "course-guided-writing-analysis",
         promptType: "argument",
+        referenceBank: referenceRequest({ user, level, day, program: studentProfile?.program, writingPrompt }),
       });
       const normalized = normalizeWritingFeedback(data?.structuredFeedback || data?.feedback);
       if (normalized.parseError) {
@@ -86,6 +91,7 @@ function GuidedDraftAnalysisPanel({ text, level }) {
         return;
       }
       setFeedback(normalized);
+      if (data.referenceMaterials) setReferenceResult({ uid: user?.uid, entry: data.referenceMaterials, draft });
     } catch (analysisError) {
       setError(
         analysisError?.response?.data?.error ||
@@ -133,13 +139,14 @@ function GuidedDraftAnalysisPanel({ text, level }) {
         <div style={{ border: "1px solid #bbf7d0", borderRadius: 14, padding: 14, background: "#f0fdf4", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>
           <strong style={{ display: "block", marginBottom: 6 }}>Your level-based analysis</strong>
           <WritingFeedbackCard level={level} structuredFeedback={feedback} />
+          {referenceResult?.draft === String(text || "").trim() && <SaveReferenceBankButton result={referenceResult} day={day} />}
         </div>
       ) : null}
     </div>
   );
 }
 
-function GuidedQuestionWritingBuilder({ config, storageKey, cloudField }) {
+function GuidedQuestionWritingBuilder({ config, storageKey, cloudField, day, writingPrompt }) {
   const { user, studentProfile } = useAuth();
   const userId = user?.uid || "";
   const studentCode = studentProfile?.studentCode || studentProfile?.studentcode || userId;
@@ -395,7 +402,7 @@ function GuidedQuestionWritingBuilder({ config, storageKey, cloudField }) {
             <button type="button" style={primaryButton} onClick={copyDraft} disabled={!state.finalEssay}>Copy combined draft</button>
           </div>
           {copyMessage ? <small style={{ color: "#475569", fontWeight: 700 }}>{copyMessage}</small> : null}
-          <GuidedDraftAnalysisPanel text={state.finalEssay} level={config.level} />
+          <GuidedDraftAnalysisPanel text={state.finalEssay} level={config.level} day={day} writingPrompt={writingPrompt} />
         </div>
       )}
     </section>
@@ -410,11 +417,13 @@ export function EmbeddedSpeechPracticePanel() {
   );
 }
 
-export function EmbeddedWritingPracticePanel() {
+export function EmbeddedWritingPracticePanel({ lesson } = {}) {
   const hostRef = useRef(null);
   const [portalTarget, setPortalTarget] = useState(null);
-  const routeMeta = getCourseLessonRouteMeta();
+  const routeMeta = lesson?.level === "C1" && lesson?.day ? { level: lesson.level, day: Number(lesson.day) } : getCourseLessonRouteMeta();
   const writingPhase = getAdvancedWritingPhase(routeMeta.level, routeMeta.day);
+  const referenceDay = routeMeta.level === "C1" ? routeMeta.day : 0;
+  const writingPrompt = lesson?.writingTopic || lesson?.writingPrompt || "";
   const isGuidedPhase = writingPhase === "guided";
   const isFullEssayPhase = writingPhase === "full-essay";
   const guidedConfig = useMemo(() => {
@@ -491,7 +500,7 @@ export function EmbeddedWritingPracticePanel() {
   return (
     <>
       {portalTarget ? createPortal(
-        <GuidedQuestionWritingBuilder config={guidedConfig} storageKey={storageKey} cloudField={cloudField} />,
+        <GuidedQuestionWritingBuilder config={guidedConfig} storageKey={storageKey} cloudField={cloudField} day={referenceDay} writingPrompt={writingPrompt} />,
         portalTarget,
       ) : null}
       <div ref={hostRef} className="embedded-writing-compact" style={{ border: "1px solid #e5e7eb", borderRadius: 16, overflow: "hidden", background: "#fff" }}>
@@ -518,7 +527,7 @@ export function EmbeddedWritingPracticePanel() {
                 display: none;
               }
             `}</style>
-            <WritingPage mode="course" initialTab="mark" />
+            <WritingPage mode="course" initialTab="mark" referenceDay={referenceDay} referenceWritingPrompt={writingPrompt} />
           </>
         ) : null}
       </div>

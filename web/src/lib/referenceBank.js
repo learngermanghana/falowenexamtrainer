@@ -1,0 +1,71 @@
+import { getLessonsByLevel } from "../data/lessonCatalog";
+
+export const REFERENCE_SCOPE = { language: "german", level: "C1" };
+export const REVIEW_INTERVALS = [1, 3, 7, 14];
+const DAY_MS = 86400000;
+const assignments = new Map(getLessonsByLevel("C1").map(lesson => [lesson.day, lesson.assignmentId]));
+
+export function referenceRequest({ user, level, day, program, writingPrompt }) {
+  if (!user?.uid || level !== "C1" || !Number.isInteger(day) || day < 1 || day > 28) return undefined;
+  if (!["", "german", "de", "deutsch"].includes(String(program || "").trim().toLowerCase())) return undefined;
+  return { day, writingPrompt };
+}
+
+const validList = (items, max, keys) => Array.isArray(items) && items.length <= max &&
+  items.every(item => keys ? keys.every(key => typeof item?.[key] === "string") : typeof item === "string");
+
+export function isReferenceEntry(entry) {
+  const { day, language, level, version, assignmentKey, topic, materials } = entry || {};
+  const argumentKeys = ["claim", "reason", "example"];
+  return version === 1 && language === REFERENCE_SCOPE.language && level === REFERENCE_SCOPE.level &&
+    day >= 1 && day <= 28 && assignments.get(day) === assignmentKey && typeof topic === "string" &&
+    validList(materials?.original, 5, argumentKeys) && validList(materials?.suggested, 5, argumentKeys) &&
+    validList(materials?.vocabulary, 5, ["term", "meaning"]) && validList(materials?.phrases, 4) &&
+    validList(materials?.mistakes, 5, ["wrong", "correct", "reason"]) &&
+    materials.original.length + materials.suggested.length >= 3 &&
+    materials.original.length + materials.suggested.length <= 5 &&
+    materials.vocabulary.length > 0 && materials.phrases.length > 0;
+}
+
+export const referenceEntryId = (uid, entry) => `${uid}__${entry.language}__${entry.level}__${entry.assignmentKey}`;
+
+export function initialRevision(now = Date.now()) {
+  return { step: 0, dueAt: now + REVIEW_INTERVALS[0] * DAY_MS };
+}
+
+export function nextRevision(current, recalled, now = Date.now()) {
+  if (!recalled) return initialRevision(now);
+  if (current.step >= REVIEW_INTERVALS.length || current.dueAt > now) return current;
+  const step = current.step + 1;
+  return { step, dueAt: step === REVIEW_INTERVALS.length ? null : now + REVIEW_INTERVALS[step] * DAY_MS };
+}
+
+export function revisionStatus(revision, now = Date.now()) {
+  if (revision.step >= REVIEW_INTERVALS.length) return "Mastered";
+  return revision.dueAt <= now ? "Due for revision" : "Learning";
+}
+
+export function referenceSections(materials) {
+  const argumentsAsText = items => items.map(({ claim, reason, example }) => [
+    claim, `Begründung: ${reason}`, `Beispiel: ${example}`,
+  ].join("\n"));
+  return [
+    ["Kernargumente aus deinem Text", argumentsAsText(materials.original)],
+    ["Ergänzende Argumente der KI", argumentsAsText(materials.suggested)],
+    ["Wortschatz", materials.vocabulary.map(({ term, meaning }) => `${term} — ${meaning}`)],
+    ["Redemittel", materials.phrases],
+    ["Typische Fehler", materials.mistakes.map(({ wrong, correct, reason }) =>
+      `${wrong} → ${correct}${reason ? ` — ${reason}` : ""}`)],
+  ];
+}
+
+export const TRANSFER_PROMPTS = [
+  ["Bibliotheken", "Sollten öffentliche Bibliotheken auch als Lern- und Arbeitsräume dienen?"],
+  ["Vier-Tage-Woche", "Sollte die Vier-Tage-Woche bei gleichem Gehalt staatlich gefördert werden?"],
+  ["Stadtbegrünung", "Sollten Städte mehr Parkplätze in Grünflächen umwandeln?"],
+  ["Übersetzungs-Apps", "Welche Rolle sollten automatische Übersetzungs-Apps im Sprachunterricht spielen?"],
+  ["Reparaturen", "Sollten Unternehmen verpflichtet werden, Ersatzteile länger anzubieten?"],
+  ["Wissenschaftskommunikation", "Sollten Forschungseinrichtungen ihre Ergebnisse allgemeinverständlich veröffentlichen müssen?"],
+  ["Bürgerhaushalt", "Sollten Einwohnerinnen und Einwohner direkt über einen Teil des kommunalen Haushalts entscheiden?"],
+  ["Gesundheitsdaten", "Unter welchen Bedingungen sollten anonymisierte Gesundheitsdaten für die Forschung genutzt werden?"],
+];

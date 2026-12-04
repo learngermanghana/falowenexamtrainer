@@ -319,7 +319,7 @@ export default function StandardFourStageLessonPage({ lesson, canonicalLesson = 
       {active === "write" ? <Section title="Guided writing builder">
         <NoteBox><strong>Task:</strong> {lesson.writingTopic || `Schreibe einen Text zum Thema „${lesson.title}“.`}</NoteBox>
         <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
-        {fullEssay ? <EmbeddedWritingPracticePanel /> : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+        {fullEssay ? <EmbeddedWritingPracticePanel lesson={lesson} /> : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
       </Section> : null}
 
       {active === "finish" ? <Section title={`Finish ${lesson.level} Day ${lesson.day}`}>

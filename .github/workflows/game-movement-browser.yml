@@ -5,6 +5,8 @@ on:
       - 'web/src/components/**'
       - 'web/src/data/**'
       - 'web/src/services/**'
+      - 'web/src/lib/referenceBank*.js'
+      - 'web/src/assets/reference-bank/**'
       - 'web/src/context/**'
       - 'web/browser-tests/**'
       - 'web/package*.json'

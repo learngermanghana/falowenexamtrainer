@@ -278,6 +278,46 @@ service cloud.firestore {
       allow delete: if ownsStudentResource() || isStaff();
     }
 
+    function validReferenceBankEntry(data, entryId) {
+      return data.keys().hasOnly(['uid', 'language', 'level', 'day', 'assignmentKey', 'topic',
+                                  'materials', 'version', 'revision', 'updatedAt']) &&
+        data.uid == request.auth.uid && data.language == 'german' && data.level == 'C1' &&
+        data.version == 1 && data.day is int && data.day >= 1 && data.day <= 28 &&
+        data.assignmentKey == (
+          data.day <= 5 ? 'C1-1.' + string(data.day) :
+          data.day <= 10 ? 'C1-2.' + string(data.day - 5) :
+          data.day <= 15 ? 'C1-3.' + string(data.day - 10) :
+          data.day <= 20 ? 'C1-4.' + string(data.day - 15) :
+          data.day <= 25 ? 'C1-5.' + string(data.day - 20) :
+          'C1-6.' + string(data.day - 25)
+        ) &&
+        entryId == data.uid + '__' + data.language + '__' + data.level + '__' + data.assignmentKey &&
+        data.topic is string && data.topic.size() <= 180 && data.updatedAt is timestamp &&
+        data.materials is map &&
+        data.materials.keys().hasOnly(['original', 'suggested', 'vocabulary', 'phrases', 'mistakes']) &&
+        data.materials.original is list && data.materials.suggested is list &&
+        data.materials.original.size() + data.materials.suggested.size() >= 3 &&
+        data.materials.original.size() + data.materials.suggested.size() <= 5 &&
+        data.materials.vocabulary is list && data.materials.vocabulary.size() >= 1 && data.materials.vocabulary.size() <= 5 &&
+        data.materials.phrases is list && data.materials.phrases.size() >= 1 && data.materials.phrases.size() <= 4 &&
+        data.materials.mistakes is list && data.materials.mistakes.size() <= 5 &&
+        data.revision.keys().hasOnly(['step', 'dueAt']) &&
+        data.revision.step is int && data.revision.step >= 0 && data.revision.step <= 4 &&
+        (data.revision.step == 4 ? data.revision.dueAt == null : data.revision.dueAt is int);
+    }
+
+    match /learnerReferenceBank/{entryId} {
+      allow get: if courseUser() &&
+        (resource == null ? entryId.matches('^' + request.auth.uid + '__german__C1__C1-[1-6][.][1-5]$') :
+          resource.data.uid == request.auth.uid);
+      allow list: if courseUser() && resource.data.uid == request.auth.uid &&
+        resource.data.language == 'german' && resource.data.level == 'C1' && request.query.limit <= 28;
+      allow create: if canWriteCourseWork(request.resource.data, false) &&
+        validReferenceBankEntry(request.resource.data, entryId);
+      allow update: if canWriteCourseWork(request.resource.data, false) &&
+        resource.data.uid == request.auth.uid && validReferenceBankEntry(request.resource.data, entryId);
+    }
+
     match /writingReferences/{docId} {
       allow create: if ownsIncoming();
       allow read: if ownsResource() || isStaff();

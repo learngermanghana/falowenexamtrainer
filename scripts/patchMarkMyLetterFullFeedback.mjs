@@ -13,8 +13,8 @@ const replaceInFile = (relativePath, before, after) => {
 
 replaceInFile(
   "functions/functionz/app.js",
-  "const feedback = await createChatCompletion(messages, { temperature: 0.1, max_tokens: 1200 });",
-  "const feedback = await createChatCompletion(messages, { temperature: 0.1, max_tokens: 2000 });",
+  "const WRITING_MARK_TOKEN_BUDGET = 1200;",
+  "const WRITING_MARK_TOKEN_BUDGET = 2000;",
 );
 
 replaceInFile(

@@ -1,0 +1,42 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { isReferenceEntry } from "../lib/referenceBank";
+import { saveReferenceEntry } from "../services/referenceBank";
+import { styles } from "../styles";
+
+function SaveReferenceBankAction({ entry, user }) {
+  const [state, setState] = useState({ busy: false, saved: false, message: "" });
+
+  const save = async () => {
+    setState({ busy: true, saved: false, message: "" });
+    try {
+      const result = await saveReferenceEntry(user, entry);
+      setState({ busy: false, saved: true, message: `Reference Bank entry ${result}.` });
+    } catch (error) {
+      const message = error.code === "permission-denied"
+        ? "Active German C1 course access is required to save this entry."
+        : error.code === "unavailable"
+          ? "Reconnect to save this entry."
+          : error.message || "Could not save this entry. Try again.";
+      setState({ busy: false, saved: false, message });
+    }
+  };
+
+  return (
+    <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
+      {state.saved
+        ? <Link to="/campus/course?referenceBank=1">Open Reference Bank</Link>
+        : <button type="button" style={styles.secondaryButton} onClick={save} disabled={state.busy}>
+            {state.busy ? "Saving…" : "Save to Reference Bank"}
+          </button>}
+      <span role="status">{state.message}</span>
+    </div>
+  );
+}
+
+export default function SaveReferenceBankButton({ result, day }) {
+  const { user } = useAuth();
+  if (!user?.uid || user.uid !== result?.uid || result.entry?.day !== day || !isReferenceEntry(result.entry)) return null;
+  return <SaveReferenceBankAction key={result.key} entry={result.entry} user={user} />;
+}

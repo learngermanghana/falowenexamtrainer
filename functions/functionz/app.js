@@ -19,6 +19,10 @@ const os = require("os");
 const fsPromises = require("fs/promises");
 const bcrypt = require("bcryptjs");
 
+const {
+  EXTRA_TOKENS: REFERENCE_EXTRA_TOKENS,
+  referenceContext, referenceInstruction, splitReferenceAppendix, normalizeReferenceAppendix,
+} = require("./referenceBank");
 const { grammarPrompt, getWritingIdeasPrompt, markPrompt } = require("./prompts");
 const { createChatCompletion, getOpenAIClient } = require("./openaiClient");
 const { resolvePracticeTask, assessmentTaskPrompt, mockTaskPrompt, requireMockTaskVersion } = require("./assessmentTaskContext");
@@ -3994,6 +3998,8 @@ const buildFallbackWritingInsights = ({ feedback = "", estimatedScore = null, pr
   });
 };
 
+const WRITING_MARK_TOKEN_BUDGET = 1200;
+
 const deriveWritingInsights = async ({ feedback, promptType = "unknown" }) => {
   const fallback = buildFallbackWritingInsights({ feedback, promptType });
   try {
@@ -4111,20 +4117,31 @@ app.post("/writing/mark", async (req, res) => {
         : trimmedText;
 
     const selectedTask = resolvePracticeTask("writing", req.body?.taskId, level, req.body?.taskContext);
+    const revisionContext = referenceContext({
+      level, program, uid: authedUser.uid, isGuest: authedUser.isGuest, request: req.body?.referenceBank,
+    });
     const systemPrompt = markPrompt({ schreibenLevel: level, studentName, program, submissionContext }) +
       (selectedTask ? "\n" + assessmentTaskPrompt(selectedTask) : "\nNo catalog task supplied: assess language only; do not invent task requirements or claim full task completion.");
     const messages = [
-      { role: "system", content: systemPrompt },
+      { role: "system", content: systemPrompt + (revisionContext ? referenceInstruction(revisionContext) : "") },
       { role: "user", content: userContent },
     ];
 
-    const feedback = await createChatCompletion(messages, { temperature: 0.1, max_tokens: 1200 });
+    const reply = await createChatCompletion(messages, {
+      temperature: 0.1,
+      max_tokens: WRITING_MARK_TOKEN_BUDGET + (revisionContext ? REFERENCE_EXTRA_TOKENS : 0),
+    });
+    const { feedback, appendix } = revisionContext ? splitReferenceAppendix(reply) : { feedback: reply };
     const writingInsights = await deriveWritingInsights({
       feedback,
       draftText: trimmedText,
       level,
       firstDraft: submissionContext === "campus-improved" ? latestDraftText : "",
       promptType,
+    });
+
+    const referenceMaterials = normalizeReferenceAppendix({
+      appendix, context: revisionContext, draft: trimmedText, corrections: writingInsights?.corrections,
     });
 
     let submissionSaved = false;
@@ -4218,6 +4235,7 @@ app.post("/writing/mark", async (req, res) => {
       structuredFeedback: writingInsights || null,
       simplifiedFeedback: writingInsights?.simplifiedFeedback || null,
       trend: writingInsights?.trend || null,
+      ...(referenceMaterials ? { referenceMaterials } : {}),
       submissionSaved,
       submissionId,
     });

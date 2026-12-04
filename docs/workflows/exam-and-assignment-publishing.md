@@ -57,3 +57,13 @@ use the existing Kiswahili Results and delivery flow. Older submissions stay
 in the manual queue. A2 has no published submission route and B2 remains a
 preview pending approval. Deploy the companion Admin marking worker before
 the learner submit endpoint.
+
+## German C1 Reference Bank
+
+From the C1 Course Book, open **Reference Bank** to revisit writing from Days 1–28. After marking in a C1 lesson, choose **Save to Reference Bank** when Falowen returns usable revision material. The marking request still returns the usual score, corrections and rubric. A missing or malformed revision appendix leaves that feedback available. A saved entry is supplementary study material and carries no assignment or progression credit.
+
+The bank distinguishes arguments grounded in the learner’s draft from suggested missing perspectives. It pairs claims with reasons and examples and collects C1 vocabulary, English meanings, reusable sentence stems and personal corrections. **Test my memory** keeps the arguments concealed until the learner attempts recall or indicates that they could not recall one. Due reviews follow 1, 3, 7 and 14 days. A successful fourth scheduled review marks the entry mastered. An unsuccessful due review restarts at one day. Practice on a new topic lets learners adapt their reasoning without advancing the schedule. Learners can download a Falowen PDF with a linked contents page for a day, selected topics or the complete bank.
+
+Firestore stores one versioned private record for the learner, language, level and canonical assignment. Re-marking alone does not change the bank. Saving changed material replaces that entry and starts a new review cycle. Saving identical material preserves the schedule. An authenticated owner query loads up to 28 records on opening the bank. Writes reuse the existing German course submission grant and transact against one document. Account deletion includes these records. The AI revision appendix is requested in the existing completion only for opted-in authenticated C1 lesson marks. It allows up to 1,050 additional output tokens plus the appendix instructions and lesson context as input. There is no additional completion, listener or scheduled function. A save or due review typically incurs one document read and at most one entry write, plus rule-dependent access reads and the existing grant refresh when its cached grant expires. PDF and transfer practice run in the browser.
+
+Release the learner frontend, marking function, and composed Firestore rules together. Verify with an enrolled German C1 test account and a separate account after deployment.

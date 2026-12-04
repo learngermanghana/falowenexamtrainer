@@ -1,3 +1,5 @@
+import SaveReferenceBankButton from "./SaveReferenceBankButton";
+import { referenceRequest } from "../lib/referenceBank";
 import React, {
   useCallback,
   useEffect,
@@ -459,6 +461,8 @@ const WritingPage = ({
   draftLabel,
   draftPlaceholder,
   writingContext = {},
+  referenceDay = 0,
+  referenceWritingPrompt = "",
   simplifiedExamFlow = false,
 }) => {
   const {
@@ -526,6 +530,7 @@ const WritingPage = ({
   const [markCorrections, setMarkCorrections] = useState([]);
   const [markSimpleFeedback, setMarkSimpleFeedback] = useState(null);
   const [markStructuredFeedback, setMarkStructuredFeedback] = useState(null);
+  const [referenceResult, setReferenceResult] = useState(null);
   const [feedbackTrend, setFeedbackTrend] = useState(null);
   const [firstDraftSnapshot, setFirstDraftSnapshot] = useState("");
   const [reflectionText, setReflectionText] = useState("");
@@ -667,6 +672,7 @@ const WritingPage = ({
     setMarkCorrections([]);
     setMarkSimpleFeedback(null);
     setMarkStructuredFeedback(null);
+    setReferenceResult(null);
     setFeedbackTrend(null);
     setFirstDraftSnapshot("");
     setReflectionText("");
@@ -1452,6 +1458,7 @@ const WritingPage = ({
     setMarkCorrections([]);
     setMarkSimpleFeedback(null);
     setMarkStructuredFeedback(null);
+    setReferenceResult(null);
     setFeedbackTrend(null);
 
     try {
@@ -1465,6 +1472,10 @@ const WritingPage = ({
         idToken,
         program: studentProfile?.program,
         submissionContext: isExamMode ? "exam-room" : "course",
+        referenceBank: isCourseMode ? referenceRequest({
+          user, level, day: referenceDay, program: studentProfile?.program,
+          writingPrompt: referenceWritingPrompt || selectedLetter?.situation,
+        }) : undefined,
         promptType: derivePromptMeta(selectedLetter || {}).type || "letter",
       });
       const breakdown = data?.rubric
@@ -1518,6 +1529,7 @@ const WritingPage = ({
       );
       setMarkSimpleFeedback(data?.simplifiedFeedback || null);
       setMarkStructuredFeedback(data?.structuredFeedback || data || null);
+      if (data.referenceMaterials) setReferenceResult({ uid: userId, entry: data.referenceMaterials, draft: trimmed });
       setFeedbackTrend(data?.trend || null);
       setDraftHistory((prev) => [
         ...prev,
@@ -1587,6 +1599,7 @@ const WritingPage = ({
     setMarkCorrections([]);
     setMarkSimpleFeedback(null);
     setMarkStructuredFeedback(null);
+    setReferenceResult(null);
     setFeedbackTrend(null);
     setImprovedFeedback("");
     setError("");
@@ -1897,6 +1910,7 @@ const WritingPage = ({
     setMarkCorrections([]);
     setMarkSimpleFeedback(null);
     setMarkStructuredFeedback(null);
+    setReferenceResult(null);
     setFeedbackTrend(null);
     setIdeaSuccess(
       "Your workspace draft is now pasted into the “Mark my letter” tab.",
@@ -2487,6 +2501,7 @@ const WritingPage = ({
                     Array.isArray(entry.corrections) ? entry.corrections : [],
                   );
                   setMarkStructuredFeedback(entry.structuredFeedback || null);
+                  setReferenceResult(null);
                 }}
               />
             ) : null}
@@ -2503,6 +2518,8 @@ const WritingPage = ({
                   structuredFeedback={markStructuredFeedback}
                   trend={feedbackTrend}
                 />
+                {referenceResult?.draft === typedAnswer.trim() &&
+                  <SaveReferenceBankButton result={referenceResult} day={referenceDay} />}
               </div>
             ) : null}
 
@@ -3012,6 +3029,7 @@ const WritingPage = ({
               Array.isArray(entry.corrections) ? entry.corrections : [],
             );
             setMarkStructuredFeedback(entry.structuredFeedback || null);
+            setReferenceResult(null);
             setActiveTab("mark");
           }}
           referenceProps={{
