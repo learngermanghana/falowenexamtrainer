@@ -17,17 +17,16 @@ export async function instrumentAudio(context) {
         const connect = gain.connect.bind(gain);
         gain.connect = (destination, ...ports) => {
           if (destination !== this.destination) return connect(destination, ...ports);
-          const analyser = this.createAnalyser();
-          analyser.fftSize = 256;
-          connect(analyser);
-          analyser.connect(destination);
-          const samples = new Float32Array(analyser.fftSize);
-          const sample = () => {
-            analyser.getFloatTimeDomainData(samples);
-            for (const value of samples) evidence.peak = Math.max(evidence.peak, Math.abs(value));
-            requestAnimationFrame(sample);
+          // Observe every native audio buffer, including short ticks between paint frames.
+          const monitor = this.createScriptProcessor(256, 1, 1);
+          monitor.onaudioprocess = ({ inputBuffer }) => {
+            for (const value of inputBuffer.getChannelData(0)) {
+              evidence.peak = Math.max(evidence.peak, Math.abs(value));
+            }
           };
-          requestAnimationFrame(sample);
+          connect(destination, ...ports);
+          connect(monitor);
+          monitor.connect(destination);
           return destination;
         };
         return gain;

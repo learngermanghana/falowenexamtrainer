@@ -125,3 +125,16 @@ test("a later trusted gesture can retire one context whose resume never settled"
     remove();
   }
 });
+
+
+test("typing repeats at a bounded rate", () => {
+  const clock = jest.spyOn(Date, "now").mockReturnValue(1000);
+  const { starts } = mockAudio();
+  const { playSound } = require("./feedbackAudio");
+  expect(playSound("typing")).toBe(true);
+  clock.mockReturnValue(1040);
+  expect(playSound("typing")).toBe(false);
+  clock.mockReturnValue(1110);
+  expect(playSound("typing")).toBe(true);
+  expect(starts).toHaveBeenCalledTimes(2);
+});

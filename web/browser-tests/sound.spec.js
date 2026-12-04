@@ -13,10 +13,10 @@ test("trusted typing and delayed workbook confirmation produce native audio samp
   const editor = page.getByRole("textbox", { name: "Example answer" });
   if (info.project.use.hasTouch) await editor.tap();
   else await editor.click();
-  await page.keyboard.type("abc");
-  await expect(editor).toHaveValue("abc");
+  await editor.pressSequentially("audio", { delay: 110 });
+  await expect(editor).toHaveValue("audio");
+  await expect.poll(async () => (await signal(page)).starts).toBeGreaterThan(0);
   await expect.poll(async () => (await signal(page)).peak).toBeGreaterThan(.006);
-  expect((await signal(page)).starts).toBeLessThan(4);
   await playAndMeasure(page, info, "Save workbook", 2);
   await expect(page.locator(".toast[data-variant=success]")).toContainText("Workbook saved");
   expect((await signal(page)).contexts).toBe(1);
