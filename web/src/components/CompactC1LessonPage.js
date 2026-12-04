@@ -1,4 +1,3 @@
-import LessonRevisionPanel from "./LessonRevisionPanel";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -117,7 +116,6 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
   return (
     <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
       <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
-      <LessonRevisionPanel lesson={lesson} />
       <header style={{ borderRadius: 22, color: "#fff", backgroundImage: `linear-gradient(135deg,rgba(2,6,23,.94),rgba(30,64,175,.72)),url(${lesson.heroImage || ""})`, backgroundSize: "cover", backgroundPosition: "center", padding: "clamp(22px,4vw,42px)", display: "grid", gap: 16, minHeight: 280, alignContent: "space-between" }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>{lesson.level}</span>
