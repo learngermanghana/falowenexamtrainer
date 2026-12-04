@@ -41,10 +41,17 @@ async function setup(page, { omitAppendix = false, failFirstSave = false } = {})
       export const saveReferenceEntry = async (user, entry) => {
         if (failNextSave) { failNextSave = false; throw Object.assign(new Error("Offline"), { code: "unavailable" }); }
         const exists = entries.has(entry.assignmentKey);
-        entries.set(entry.assignmentKey, { ...entry, revision: { step: 0, dueAt: Date.now() - 1000 } });
+        entries.set(entry.assignmentKey, { ...entry, uid: user.uid, revision: { step: 0, dueAt: Date.now() - 1000 } });
         return exists ? "updated" : "saved";
       };
-      export const loadReferenceBank = async () => [...entries.values()];
+      export const loadReferenceBank = async (uid) => [...entries.values()].filter(entry => entry.uid === uid);
+      export const savePersonalNotes = async (user, entry, notes) => {
+        const current = entries.get(entry.assignmentKey);
+        if (!current || current.uid !== user.uid) throw new Error("Saved entry not found.");
+        const personalNotes = notes.trim();
+        entries.set(entry.assignmentKey, { ...current, personalNotes });
+        return personalNotes;
+      };
       export const reviewReferenceEntry = async (user, entry) => {
         const revision = { step: 1, dueAt: Date.now() + 3 * 86400000 };
         entries.set(entry.assignmentKey, { ...entry, revision });
@@ -83,6 +90,11 @@ test("Day 3 marking, replacement, recall, transfer and PDF", async ({ page }, te
   await page.getByRole("link", { name: "Open Reference Bank" }).click();
   await expect(page.getByRole("navigation", { name: "C1 Course Book sections" }).getByRole("button", { name: "Reference Bank" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: result.topic })).toHaveCount(1);
+  await page.getByRole("button", { name: "Edit personal notes" }).click();
+  await page.getByRole("textbox", { name: "Personal notes" }).fill("Quellen kritisch prüfen.");
+  await page.getByRole("button", { name: "Save notes" }).click();
+  await expect(page.getByText("Personal notes saved.")).toBeVisible();
+  await expect(page.getByText("Quellen kritisch prüfen.", { exact: true })).toBeVisible();
   await expect(page.getByRole("article").getByText(/Due for revision/)).toBeVisible();
   await page.getByRole("button", { name: "Test my memory" }).click();
   await expect(page.getByText("Informationsquellen prüfen", { exact: false })).toHaveCount(0);
