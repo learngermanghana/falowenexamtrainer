@@ -1,3 +1,5 @@
+import { C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
+import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
 import { referenceRequest } from "../lib/referenceBank";
 import React, {
@@ -2404,6 +2406,9 @@ const WritingPage = ({
                 ? "Your combined section"
                 : isSimplifiedExamFlow ? "Your answer" : "Your complete letter or essay")}
             </label>
+            {referenceDay > 0 && <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+              {[["Insert opinion essay template",C1_APPROVED_OPINION_ESSAY_TEMPLATE],...C1_FORMAL_LETTER_OPTIONS.map(option=>[option.label,option.text])].map(([label,template]) => <button key={label} type="button" style={styles.secondaryButton} onClick={()=>{if (!typedAnswer.trim() || window.confirm("Replace your current draft with this template?")) setTypedAnswer(template);}}>{label}</button>)}
+            </div>}
             <textarea
               ref={markDraftRef}
               value={typedAnswer}

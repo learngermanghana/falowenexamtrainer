@@ -19,7 +19,10 @@ const getLeadInstruction = (value = "", title = "") => {
 export default function WritingTaskPrompt({ lesson }) {
   const rawTopic = lesson?.writingTopic || `Schreibe einen Text zum Thema „${lesson?.title || "das Lektionsthema"}“.`;
   const title = cleanWritingTitle(rawTopic);
-  const lead = getLeadInstruction(rawTopic, title);
+  const isC1 = String(lesson?.level || "").toUpperCase() === "C1";
+  const rawLead = getLeadInstruction(rawTopic, title);
+  const lead = isC1 ? rawLead.replace(/Verfassen Sie[^.!?]*[.!?]\s*/gi, "").replace(/Bearbeiten Sie[^.!?]*[.!?]\s*/gi, "").trim() : rawLead;
+  const wordRange = isC1 ? rawLead.match(/\d+\s*[–-]\s*\d+\s*Wörtern|(?:etwa|ca\.)\s*\d+\s*Wörtern/i)?.[0] : null;
   const bullets = Array.isArray(lesson?.writingPromptBullets)
     ? lesson.writingPromptBullets.filter(Boolean)
     : [];
@@ -31,10 +34,11 @@ export default function WritingTaskPrompt({ lesson }) {
         <strong style={{ fontSize: "0.82rem", letterSpacing: ".04em", textTransform: "uppercase" }}>Schreibaufgabe</strong>
         <strong style={{ fontSize: "1.05rem" }}>{title}</strong>
       </div>
+      {wordRange ? <span>Wortumfang: {wordRange.replace(/Wörtern/i, 'Wörter')}</span> : null}
       {lead ? <p style={{ margin: 0 }}>{lead}</p> : null}
       {bullets.length ? (
         <div style={{ display: "grid", gap: 6 }}>
-          <strong>Bearbeiten Sie diese Punkte:</strong>
+          <strong>{isC1 ? 'Inhaltspunkte:' : 'Bearbeiten Sie diese Punkte:'}</strong>
           <ul style={listStyle}>
             {bullets.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
           </ul>
