@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { isReferenceEntry } from "../lib/referenceBank";
@@ -23,6 +23,7 @@ function SaveReferenceBankAction({ entry, user }) {
     }
   };
 
+  useEffect(() => { save(); }, [entry, user.uid]); // Retry remains available if automatic saving fails.
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
       {state.saved
