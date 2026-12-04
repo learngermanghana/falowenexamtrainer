@@ -14,7 +14,7 @@ Typing cues cover trusted text entry and backspace in course workbooks and game 
 
 ## Platform comparison and verification
 
-The installed app uses the website manifest and JavaScript bundle. The missing typing path is visible in source across browsers. A blocked or interrupted audio context is a second plausible cause of missing effects after reopening on iPhone. The previous code did not recover the context on foreground events. This is a source diagnosis, not a verified reproduction of the reported iPhone.
+Production build 980133c serves a standalone manifest and the same website JavaScript bundle. The missing typing path is visible in source across browsers. A blocked or interrupted audio context is a second plausible cause of missing effects after reopening on iPhone. The previous code did not recover the context on foreground events. A later trusted interaction can replace one context whose resume promise remains stalled. The [WebKit Home Screen audio issue](https://bugs.webkit.org/show_bug.cgi?id=291892) also describes silence after resume in some installed apps. Falowen’s specific device failure remains unverified.
 
 | Target | Verification |
 | --- | --- |

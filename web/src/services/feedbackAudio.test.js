@@ -9,6 +9,7 @@ function mockAudio(initialState = "running") {
       this.state = initialState;
       this.currentTime = 0;
       this.destination = {};
+      this.close = jest.fn(() => { this.state = "closed"; return Promise.resolve(); });
       this.resume = jest.fn(() => new Promise(resolve => {
         this.finishResume = () => { this.state = "running"; resolve(); };
       }));
@@ -99,4 +100,28 @@ test("a stale pending cue does not play when a later gesture unlocks audio", asy
   contexts[0].finishResume();
   await Promise.resolve();
   expect(starts).not.toHaveBeenCalled();
+});
+
+
+test("a later trusted gesture can retire one context whose resume never settled", async () => {
+  const { contexts, starts } = mockAudio("interrupted");
+  const clock = jest.spyOn(Date, "now").mockReturnValue(1000);
+  const registrations = jest.spyOn(document, "addEventListener");
+  const { installFeedbackAudio, playSound } = require("./feedbackAudio");
+  const remove = installFeedbackAudio();
+  try {
+    const trustedClick = registrations.mock.calls.find(([type, , capture]) => type === "click" && capture === true)[1];
+    playSound("success");
+    clock.mockReturnValue(1800);
+    trustedClick({ type: "click", isTrusted: true });
+    expect(contexts).toHaveLength(2);
+    expect(contexts[0].close).toHaveBeenCalledTimes(1);
+    contexts[1].finishResume();
+    await Promise.resolve();
+    expect(starts).not.toHaveBeenCalled();
+    playSound("click");
+    expect(starts).toHaveBeenCalledTimes(1);
+  } finally {
+    remove();
+  }
 });
