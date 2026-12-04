@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { playSound } from "../services/feedbackAudio";
 import { MGAHAWANI_RESTAURANT_CHALLENGE } from "../data/swahili/mgahawaniGrammarPractice";
 
 // All answers are browser-local practice. This component never makes Firestore
@@ -25,7 +26,7 @@ export function GrammarSelfCheck({ item, questionId }) {
     </div>
     <div className="swahili-book__row">
       <button type="button" className="swahili-book__button"
-        disabled={answer === null} onClick={() => setChecked(true)}>Check answer</button>
+        disabled={answer === null} onClick={() => { setChecked(true); playSound(correct ? "success" : "retry"); }}>Check answer</button>
       {checked && <button type="button" className="swahili-book__button swahili-book__button--soft"
         onClick={() => { setAnswer(null); setChecked(false); }}>Try again</button>}
     </div>
@@ -74,7 +75,7 @@ export default function MgahawaniRestaurantChallenge() {
     </div>
     <div className="swahili-book__row">
       <button type="button" className="swahili-book__button"
-        disabled={!complete} onClick={() => setChecked(true)}>Check restaurant challenge</button>
+        disabled={!complete} onClick={() => { setChecked(true); playSound(score === steps.length ? "complete" : "retry"); }}>Check restaurant challenge</button>
       <button type="button" className="swahili-book__button swahili-book__button--soft"
         onClick={() => { setAnswers({}); setChecked(false); }}>Reset challenge</button>
     </div>

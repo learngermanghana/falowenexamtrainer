@@ -4,6 +4,8 @@ on:
     paths:
       - 'web/src/components/**'
       - 'web/src/data/**'
+      - 'web/src/services/**'
+      - 'web/src/context/**'
       - 'web/browser-tests/**'
       - 'web/package*.json'
       - 'web/vite.config.js'
@@ -27,10 +29,12 @@ jobs:
       - run: npm ci --prefix web
       - run: npm ci
         working-directory: web/browser-tests
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
         working-directory: web/browser-tests
       - run: npm test
         working-directory: web/browser-tests
+        env:
+          FALOWEN_TEST_WEBKIT: 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
