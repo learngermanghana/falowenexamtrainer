@@ -299,3 +299,24 @@ test("A1 Day 16 never starts the timer when server authorization is rejected", a
   expect(localStorage.getItem(buildTimedAssignmentStorageKey("A1-9", "A1"))).toBeNull();
   log.mockRestore();
 });
+
+test("A1 Day 16 can retry cloud verification without consuming a timed attempt", () => {
+  let fail;
+  onSnapshot.mockImplementation((_ref, next, onError) => {
+    snapshot = next;
+    fail = onError;
+    next({ exists: () => false });
+    return unsubscribe;
+  });
+  const log = jest.spyOn(console, "error").mockImplementation(() => {});
+  render(<Harness level="A1" assignmentKey="A1-9" />);
+  act(() => fail({ code: "unavailable" }));
+  expect(screen.getByRole("button", { name: "Retry checking timed attempt" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /^Start/ })).toBeDisabled();
+  act(() => fireEvent.click(screen.getByRole("button", { name: "Retry checking timed attempt" })));
+  expect(onSnapshot).toHaveBeenCalledTimes(2);
+  expect(screen.queryByRole("button", { name: "Retry checking timed attempt" })).not.toBeInTheDocument();
+  expect(setDoc).not.toHaveBeenCalled();
+  expect(localStorage.getItem(buildTimedAssignmentStorageKey("A1-9", "A1"))).toBeNull();
+  log.mockRestore();
+});
