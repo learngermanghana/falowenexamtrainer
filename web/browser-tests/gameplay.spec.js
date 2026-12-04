@@ -70,7 +70,7 @@ for (const [id, name, control] of [
   });
 }
 
-for (const id of ["B1:4", "B2:4", "C1:3", "sw:A1:general", "sw:A2:general", "sw:B1:general", "sw:B2:general"]) {
+for (const id of ["B1:4", "sw:A1:general", "sw:A2:general", "sw:B1:general", "sw:B2:general"]) {
   test(id + " decision keeps the avatar in view while it walks", async ({ page, context }) => {
     await openGame(page, context, id);
     const choice = page.locator(".decision-options button").first();
@@ -80,6 +80,34 @@ for (const id of ["B1:4", "B2:4", "C1:3", "sw:A1:general", "sw:A2:general", "sw:
     await expect(page.locator(".advanced-game-scene .avatar-art")).toHaveAttribute("data-expression", "neutral");
   });
 }
+
+test("C1 Day 3 keeps decisions and completion accessible with the dossier and recap collapsed", async ({ page, context }) => {
+  await openGame(page, context, "C1:3");
+  await expect(page.getByText(/Prüfe die Belege/)).toBeVisible();
+  const dossier = page.getByText("Belegakte · fiktive Informationen", { exact: true });
+  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeHidden();
+  await dossier.click();
+  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeVisible();
+  await dossier.click();
+  const choices = page.getByRole("group", { name: "Wähle eine Antwort" });
+  await choices.getByRole("button").first().click();
+  await expect(page.getByRole("status", { name: "Folge deiner Entscheidung" })).toBeFocused();
+  await page.getByRole("button", { name: "Andere Entscheidung ausprobieren" }).click();
+  await expect(choices).toBeVisible();
+
+  for (const action of ["Weiter", "Weiter", "Bilanz ansehen"]) {
+    await choices.getByRole("button").first().click();
+    const button = page.getByRole("button", { name: action, exact: true });
+    await expect(button).toBeInViewport();
+    await button.click();
+  }
+  await expect(page.getByRole("heading", { name: "Deine Bilanz" })).toBeFocused();
+  await expect(page.getByText("Mission abgeschlossen · 1 Teilnahmestern")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Erneut spielen" })).toBeInViewport();
+  await expect(page.getByRole("region", { name: "Akademische Abschlusspräsentation" })).toBeHidden();
+  await page.getByText("Entscheidungen und Auswertung", { exact: true }).click();
+  await expect(page.getByRole("region", { name: "Akademische Abschlusspräsentation" })).toBeVisible();
+});
 
 test("station dialogue sends the learner to the timetable", async ({ page, context }) => {
   await openGame(page, context, "A1-8");

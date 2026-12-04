@@ -71,6 +71,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const focused = language === "de" && /^(B2|C1|C2):/.test(id);
   const taskRef = useRef(null);
   const [focusStep,setFocusStep]=useState(false);
+  const feedbackRef = useRef(null);
   const [annotations,setAnnotations]=useState({});
   const [researchClaim,setResearchClaim]=useState("");
   const [researchLinks,setResearchLinks]=useState({});
@@ -113,7 +114,10 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     if (done && storageKey && !saveGameStars(storageKey, id, 1)) setSaveFailed(true);
   }, [done, storageKey, id]);
 
-  useEffect(() => { if (focused && focusStep) taskRef.current?.focus(); }, [focused, focusStep, history.length]);
+  useEffect(() => {
+    if (!focused || !focusStep) return;
+    (selected ? feedbackRef : taskRef).current?.focus();
+  }, [focused, focusStep, history.length, selected]);
 
   function advance() {
     if (!selected || done || advanced.current === history.length) return;
@@ -149,30 +153,40 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     setSaveFailed(false);
   }
 
-  if(focused && !done) return (
+  if (focused && !done) return (
     <section className="world-mission decision-world focused-decision" data-b2={advancedDebate} data-c1={academic} aria-label={world.title} lang={language}>
       <header><small>{id.split(":")[0]} · Runde {history.length+1} von {world.rounds.length}</small><h2>{world.title}</h2><GameProgress label={copy.round} value={history.length} max={world.rounds.length}/></header>
       <div className="interview-dialogue" ref={taskRef} tabIndex={-1}>
         <small>{selected?"Schritt 2 · Lies die Rückmeldung":"Schritt 1 · Wähle eine Antwort"}</small>
         <h3>{round.title}</h3><p>{round.prompt}</p>
-        {!selected && <p>{world.intro}</p>}
+        {!selected && history.length === 0 && <>
+          {world.objective && <p><strong>Ziel:</strong> {world.objective}</p>}
+          <p>{world.intro}</p>
+        </>}
       </div>
-      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} onClick={()=>setSelected(choice)}>{choice[0]}</button>)}</div> : <>
-        <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p></div>
+      {academic && !selected && world.evidence?.length > 0 && (
+        <details className="decision-history" key={history.length}>
+          <summary>{copy.dossier}</summary>
+          <C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/>
+        </details>
+      )}
+      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} onClick={() => { setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
+        <div ref={feedbackRef} tabIndex={-1} role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p></div>
         <button type="button" onClick={advance}>{lastRound?copy.finish:copy.next}</button>
         <button type="button" className="city-secondary" onClick={()=>setSelected(null)}>{copy.retry}</button>
       </>}
       <details className="decision-history" key={"materials:"+history.length}><summary>Materialien und freiwillige Vertiefung</summary>
         <AdvancedGameScene kind={world.scene||sceneKind(id+" "+world.title)} level={id.split(":")[0]} step={history.length} total={world.rounds.length} phase={selected?"selected":"ready"} location={round.title}/>
         <GameListen text={round.prompt} language={language}/>
-        {world.evidence?.length>0 && <ul>{world.evidence.map(item=><li key={item}>{item}</li>)}</ul>}
+        {!academic && world.evidence?.length>0 && <ul>{world.evidence.map(item=><li key={item}>{item}</li>)}</ul>}
         {advancedDebate && <><B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={false}/><B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/><B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={false}/>{history.length>0&&<button type="button" onClick={revise}>Letzte Strategie überarbeiten</button>}{challenge&&<B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}<B2DebateTable world={world} round={round} selected={selected}/>{selected&&<B2Comparison world={world} round={round} selected={selected}/>}</>}
-        {academic&&<><C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/><C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>{history.length>=1&&<C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse}/>}<C1ExpertPanel world={world} selected={selected}/></>}
+        {academic&&<><C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>{history.length>=1&&<C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse}/>}<C1ExpertPanel world={world} selected={selected}/></>}
       </details>
       <small>{copy.optional}</small>
     </section>
   );
 
+  const CompletionDetails = focused ? "details" : React.Fragment;
   return (
     <section className="world-mission decision-world" data-b1={immersive} data-b2={advancedDebate} data-c1={academic} aria-label={world.title} lang={language}>
       <header>
@@ -181,6 +195,13 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <p>{world.intro}</p>
         {(immersive || advancedDebate || academic) ? <GameProgress label={copy.round} value={history.length} max={world.rounds.length}/> : <progress aria-label={copy.round} value={history.length} max={world.rounds.length} />}
       </header>
+      {focused && done && <div className="interview-dialogue">
+        <h3 ref={taskRef} tabIndex={-1}>{copy.summary}</h3>
+        <p role="status">{saveFailed ? copy.saveError : copy.complete}</p>
+        <button type="button" onClick={replay}>{copy.replay}</button>
+      </div>}
+      <CompletionDetails {...(focused ? { className: "decision-history" } : {})}>
+        {focused && <summary>Entscheidungen und Auswertung</summary>}
       {(language==="sw"||language==="de"&&["A2","B1","B2","C1"].includes(id.split(":")[0]))?<AdvancedGameScene kind={world.scene || sceneKind(id+" "+world.title)} level={id.split(":")[0]} language={language} step={history.length} total={world.rounds.length} phase={done?"done":selected?"selected":"ready"} location={done?undefined:round.title}/>:<GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />}
       {advancedDebate && <B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
@@ -204,7 +225,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       </div>
       {advancedDebate && <B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={done}/>}
       {done ? <>
-        <h3>{copy.summary}</h3>
+        {!focused && <h3>{copy.summary}</h3>}
         {academic && <C1ResearchSummary world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} response={findingResponse}/>}
         {advancedDebate && <B2StrategyOutcome labels={world.labels} totals={totals} responses={strategyReplies}/>}
         {immersive && <B1Outcome labels={world.labels} totals={totals}/> }
@@ -219,8 +240,10 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           <small>{copy.recording}</small>
         </div>
         {academic && <C1AcademicDefense id={id} world={world} history={history} claim={researchClaim} links={researchLinks} response={findingResponse}/>}
-        <p role="status">{copy.complete}</p>
-        <button type="button" onClick={replay}>{copy.replay}</button>
+        {!focused && <>
+          <p role="status">{copy.complete}</p>
+          <button type="button" onClick={replay}>{copy.replay}</button>
+        </>}
       </> : <>
         <div className="interview-dialogue">
           <h3>{round.title}</h3>
@@ -255,8 +278,9 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
         </>}
       </>}
-      {saveFailed && <p>{copy.saveError}</p>}
+      {!focused && saveFailed && <p>{copy.saveError}</p>}
       <small>{copy.optional}</small>
+      </CompletionDetails>
     </section>
   );
 }
