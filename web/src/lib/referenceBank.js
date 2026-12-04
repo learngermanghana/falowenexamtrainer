@@ -69,3 +69,27 @@ export const TRANSFER_PROMPTS = [
   ["Bürgerhaushalt", "Sollten Einwohnerinnen und Einwohner direkt über einen Teil des kommunalen Haushalts entscheiden?"],
   ["Gesundheitsdaten", "Unter welchen Bedingungen sollten anonymisierte Gesundheitsdaten für die Forschung genutzt werden?"],
 ];
+
+export function quickReferenceSections(materials) {
+  const sections = [
+    ["Kernargumente aus deinem Text", materials.original.map(x => x.claim)],
+    ["Ergänzende Argumente der KI", materials.suggested.map(x => x.claim)],
+    ["Wortschatz", materials.vocabulary.map(x => `${x.term} — ${x.meaning}`)],
+    ["Redemittel", materials.phrases.slice(0, 3)],
+    ["Typische Fehler", materials.mistakes.slice(0, 2).map(x => `„${x.wrong}“ → „${x.correct}“`)],
+  ];
+  const count = value => value.trim().split(/\s+/).filter(Boolean).length;
+  let remaining = 100 - sections.reduce((sum, [heading]) => sum + count(heading), 0);
+  const result = sections.map(([heading]) => [heading, []]);
+  // Round-robin keeps all categories represented; omit whole lines rather than truncate.
+  for (let i = 0; i < 5; i++) {
+    sections.forEach(([, lines], index) => {
+      const line = lines[i];
+      if (line && count(line) <= remaining) {
+        result[index][1].push(line);
+        remaining -= count(line);
+      }
+    });
+  }
+  return result.filter(([, lines]) => lines.length);
+}
