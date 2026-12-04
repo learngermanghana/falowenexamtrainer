@@ -1,4 +1,4 @@
-import { C1_FORMAL_EMAIL_TEMPLATE } from "../data/c1FormalEmailTemplate";
+import { C1_FORMAL_EMAIL_TEMPLATE, C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
 import { referenceRequest } from "../lib/referenceBank";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
@@ -825,10 +825,10 @@ export default function GuidedWritingWorkspace({
               The template gives only sentence starters. Replace every <strong>...</strong> with your own content and build the full answer yourself.
             </span>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button type="button" onClick={() => insertTemplate(templateText)} style={styles.secondaryButton}>
+              <button type="button" hidden={formalMode && String(config.level).toUpperCase() === "C1"} onClick={() => insertTemplate(templateText)} style={styles.secondaryButton}>
                 Insert {formalMode ? "formal letter" : opinionMode ? "opinion essay" : "writing"} template
               </button>
-              {String(config.level).toUpperCase() === "C1" && !formalMode && <button type="button" style={styles.secondaryButton} onClick={() => insertTemplate(C1_FORMAL_EMAIL_TEMPLATE.map(item => item.meaning).join("\n\n"))}>Insert formal letter template</button>}
+              {String(config.level).toUpperCase() === "C1" && C1_FORMAL_LETTER_OPTIONS.map(option => <button key={option.label} type="button" style={styles.secondaryButton} onClick={() => insertTemplate(option.text)}>{option.label}</button>)}
             </div>
           </div>
         ) : null}
