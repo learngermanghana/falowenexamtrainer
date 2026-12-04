@@ -16,9 +16,16 @@ const expectRequestedAiVideo = (day, expected) => {
   );
 };
 
-test("A1 Day 2 has no teacher or AI video until the new unified lecture is provided", () => {
+test("A1 Day 2 exposes only the unified AI video", () => {
   const lesson = normalizeLesson(getA1Lesson(2), "A1");
-  expect(lesson.resources.videos).toEqual([]);
+  expect(lesson.resources.videos).toEqual([expect.objectContaining({
+    chapter: "0.2",
+    url: "https://youtu.be/mjI8Zvc6cFs",
+  })]);
+  expect(lesson.resources.aiVideo).toEqual(expect.objectContaining({
+    url: "https://youtu.be/mjI8Zvc6cFs",
+  }));
+  expect(lesson.resources.teacherVideo).toBeNull();
 });
 
 test("A1 Day 8 uses the canonical Countries and Languages teacher video", () => {
