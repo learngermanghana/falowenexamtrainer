@@ -1,4 +1,4 @@
-import { initialRevision, nextRevision, referenceRequest, revisionStatus } from "./referenceBank";
+import { quickReferenceSections, initialRevision, nextRevision, referenceRequest, revisionStatus } from "./referenceBank";
 
 const DAY = 86400000;
 
@@ -25,4 +25,20 @@ test("four due recalls follow 1, 3, 7 and 14 days and then mark the entry master
   expect(revision).toEqual({ step: 4, dueAt: null });
   expect(revisionStatus(revision, now)).toBe("Mastered");
   expect(nextRevision(revision, false, now)).toEqual(initialRevision(now));
+});
+
+test("quick revision caps complete lines at 100 words including headings", () => {
+  const claim = "Medienkompetenz durch gezielte Bildungsangebote nachhaltig stärken";
+  const materials = {
+    original: [{ claim, reason: "Not in quick view", example: "Not in quick view" }],
+    suggested: Array.from({ length: 4 }, () => ({ claim })),
+    vocabulary: Array.from({ length: 5 }, () => ({ term: "Glaubwürdigkeit", meaning: "credibility of information" })),
+    phrases: Array(4).fill("Zusammenfassend lässt sich feststellen dass"),
+    mistakes: Array.from({ length: 5 }, () => ({ wrong: "zu unterscheiden", correct: "unterscheiden" })),
+  };
+  const sections = quickReferenceSections(materials);
+  expect(sections.flat(2).join(" ").split(/\s+/).length).toBeLessThanOrEqual(100);
+  expect(sections.flat(2)).toContain(claim);
+  expect(sections.flat(2).join(" ")).not.toContain("Not in quick view");
+  expect(sections.find(([heading]) => heading === "Typische Fehler")[1].length).toBeLessThanOrEqual(2);
 });
