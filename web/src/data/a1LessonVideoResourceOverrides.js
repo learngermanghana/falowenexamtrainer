@@ -143,8 +143,7 @@ const standardizeA1TeacherVideos = (a1 = {}) => {
 export const applyA1LessonVideoResourceOverrides = (dictionary = {}) => {
   const a1 = dictionary.A1 || (dictionary.A1 = {});
 
-  // Day 2 has no published videos while the unified replacement is being produced.
-  a1[2] = { videoResources: [] };
+  // Day 2 uses the unified AI lecture from the lesson video dictionary.
 
   a1[3] = {
     videoResources: [
