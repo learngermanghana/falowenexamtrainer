@@ -1,3 +1,4 @@
+import { C1_FORMAL_EMAIL_TEMPLATE } from "../data/c1FormalEmailTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
 import { referenceRequest } from "../lib/referenceBank";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
@@ -222,6 +223,7 @@ const getMainWritingPrompt = (config = {}) =>
   `Write your complete ${config.level || "German"} text for this task.`;
 
 const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
+  if (formalMode && String(config?.level || '').toUpperCase() === 'C1') return C1_FORMAL_EMAIL_TEMPLATE.map(item => item.meaning).join('\n\n');
   if (config?.starterTemplate) return config.starterTemplate;
   if (formalMode) return config?.formalTemplate || FORMAL_LETTER_TEMPLATE;
   if (opinionMode) {
@@ -826,6 +828,7 @@ export default function GuidedWritingWorkspace({
               <button type="button" onClick={() => insertTemplate(templateText)} style={styles.secondaryButton}>
                 Insert {formalMode ? "formal letter" : opinionMode ? "opinion essay" : "writing"} template
               </button>
+              {String(config.level).toUpperCase() === "C1" && !formalMode && <button type="button" style={styles.secondaryButton} onClick={() => insertTemplate(C1_FORMAL_EMAIL_TEMPLATE.map(item => item.meaning).join("\n\n"))}>Insert formal letter template</button>}
             </div>
           </div>
         ) : null}
