@@ -87,6 +87,8 @@ export default function ReferenceBank({ user }) {
   const [retry, setRetry] = useState(0);
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
+  const [day, setDay] = useState("");
+  const [dueOnly, setDueOnly] = useState(false);
   const [selected, setSelected] = useState([]);
   const [includeDetails, setIncludeDetails] = useState(false);
   const [recalling, setRecalling] = useState(null);
@@ -117,6 +119,8 @@ export default function ReferenceBank({ user }) {
   const topics = [...new Set(entries.map(entry => entry.topic))];
   const searchTerms = searchKey(search).split(/\s+/).filter(Boolean);
   const visible = entries.filter(entry => {
+    if (day && Number(day) !== entry.day) return false;
+    if (dueOnly && revisionStatus(entry.revision, now) !== "Due for revision") return false;
     if (topic && topic !== entry.topic) return false;
     if (!searchTerms.length) return true;
     const text = searchKey(`Day ${entry.day} Tag ${entry.day} ${entry.topic} ${referenceSections(entry.materials).flat(2).join(" ")}`);
@@ -156,6 +160,8 @@ export default function ReferenceBank({ user }) {
       {entries.length > 0 && <>
         <div className="reference-filters">
           <label>Search<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Day, topic or word" /></label>
+          <label>Day<select value={day} onChange={event => setDay(event.target.value)}><option value="">All days</option>{Array.from({ length: 28 }, (_, i) => i + 1).map(value => <option key={value} value={value}>Day {value}{entries.some(entry => entry.day === value) ? "" : " (not saved)"}</option>)}</select></label>
+          <label className="reference-check"><input type="checkbox" checked={dueOnly} onChange={event => setDueOnly(event.target.checked)} /> Due for revision</label>
           <label>Topic<select value={topic} onChange={event => setTopic(event.target.value)}>
             <option value="">All topics</option>
             {topics.map(value => <option key={value}>{value}</option>)}
