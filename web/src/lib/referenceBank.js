@@ -76,7 +76,6 @@ export function quickReferenceSections(materials) {
     ["Ergänzende Argumente der KI", materials.suggested.map(x => x.claim)],
     ["Wortschatz", materials.vocabulary.map(x => `${x.term} — ${x.meaning}`)],
     ["Redemittel", materials.phrases.slice(0, 3)],
-    ["Typische Fehler", materials.mistakes.slice(0, 2).map(x => `„${x.wrong}“ → „${x.correct}“`)],
   ];
   const count = value => value.trim().split(/\s+/).filter(Boolean).length;
   let remaining = 100 - sections.reduce((sum, [heading]) => sum + count(heading), 0);
