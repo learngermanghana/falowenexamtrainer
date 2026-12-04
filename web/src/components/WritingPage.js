@@ -1548,7 +1548,7 @@ const WritingPage = ({
         userId,
         studentCode,
         level,
-        day: writingContext?.day || null,
+        day: referenceDay || writingContext?.day || null,
         lessonId:
           writingContext?.lessonId ||
           selectedLetter?.lessonId ||
