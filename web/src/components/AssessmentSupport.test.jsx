@@ -27,7 +27,10 @@ test.each(["A1-12.3", "A2-8.21", "B1-6.18"])("%s hides StudyBuddy before and dur
   expect(start).toBeDisabled();
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(start);
-  expect(document.querySelector("[data-timed-assignment-state]")).toHaveAttribute("data-timed-assignment-state", "active");
+  // A signed-out fixture cannot begin a one-use server-backed attempt.
+  // Study tools must nevertheless remain hidden on the protected assessment.
+  expect(document.querySelector("[data-timed-assignment-state]")).toHaveAttribute("data-timed-assignment-state", "none");
+  expect(screen.getByText(/Sign in again and reconnect/)).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Open StudyBuddy" })).not.toBeInTheDocument();
 });
 test("leaving the assessment restores study tools under StrictMode", () => {
