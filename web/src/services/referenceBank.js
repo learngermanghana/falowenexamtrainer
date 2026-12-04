@@ -18,16 +18,18 @@ export async function loadReferenceBank(uid) {
     .sort((a, b) => a.day - b.day);
 }
 
-export async function saveReferenceEntry(user, entry) {
+export async function saveReferenceEntry(user, entry, { onlyIfMissing = false } = {}) {
   if (!user?.uid || !isReferenceEntry(entry)) throw new Error("There is no usable revision summary for this assignment.");
   await ensureCourseSubmissionAccess(user);
   const ref = doc(db, COLLECTION, referenceEntryId(user.uid, entry));
   return runTransaction(db, async transaction => {
     const previous = (await transaction.get(ref)).data();
+    if (previous && onlyIfMissing) return "already saved";
     if (previous && materialsFingerprint(previous) === materialsFingerprint(entry)) return "already saved";
     const { day, assignmentKey, topic, materials, version, language, level } = entry;
     transaction.set(ref, {
       uid: user.uid, day, assignmentKey, topic, materials, version, language, level,
+      ...(entry.recovered === true ? { recovered: true } : {}),
       revision: initialRevision(),
       ...(typeof previous?.personalNotes === 'string' ? { personalNotes: previous.personalNotes } : {}),
       updatedAt: serverTimestamp(),
