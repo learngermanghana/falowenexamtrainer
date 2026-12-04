@@ -15,6 +15,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
+    reuseExistingServer: !process.env.CI,
     command: "npx vite --host 127.0.0.1 --port 4185 --strictPort",
     cwd: new URL("../", import.meta.url).pathname,
     url: "http://127.0.0.1:4185/browser-tests/movement.html",

@@ -1,10 +1,16 @@
 import React from "react";
 import {render,screen} from "@testing-library/react";
 import AdvancedGameScene,{sceneMotion} from "./AdvancedGameScene";
-test("A2 selection carries an item while advanced choices remain neutral",()=>{
- expect(sceneMotion({level:"A2",phase:"selected"}).action).toBe("pickup");
- for(const level of ["B1","B2","C1"]){
-  expect(sceneMotion({level,phase:"selected"})).toMatchObject({expression:"neutral",gesture:"deliver"});
+test("selection gestures match the scenario and preserve neutral decision feedback",()=>{
+ expect(sceneMotion({kind:"shop",phase:"selected"})).toMatchObject({action:"pickup",gesture:"pickup"});
+ expect(sceneMotion({kind:"media",phase:"selected"})).toMatchObject({expression:"neutral",gesture:"talk"});
+});
+test("a preview stays between consecutive stops even in long missions",()=>{
+ for(let step=0;step<12;step++){
+  const ready=sceneMotion({step,total:12}).position;
+  const preview=sceneMotion({step,total:12,phase:"selected"}).position;
+  expect(preview).toBeGreaterThan(ready);
+  expect(preview).toBeLessThan(sceneMotion({step:step+1,total:12}).position);
  }
 });
 test("scene progress updates without replacing the shared actor position container",()=>{
