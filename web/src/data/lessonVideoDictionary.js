@@ -284,7 +284,7 @@ export const LESSON_VIDEO_DICTIONARY = {
   },
   B1: {
     1: {
-      ai_grammar_video: "https://youtu.be/_mmAtSzWbNo",
+      ai_grammar_video: "https://youtu.be/vStrXxfGBEs",
     },
     4: {
       ai_grammar_video: "https://youtu.be/ACEq0gpykN0",
