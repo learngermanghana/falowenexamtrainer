@@ -21,7 +21,6 @@ import {
   getStandardWritingCloudField,
   getStandardWritingConfig,
 } from "../data/standardLessonJourney";
-import { getAdvancedWritingPhase } from "../data/advancedWritingProgression";
 import { styles } from "../styles";
 
 const fieldLabel = { display: "flex", gap: 9, alignItems: "center", fontWeight: 800 };
@@ -98,7 +97,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
   const assignmentId = canonicalLesson?.submission?.assignmentId;
   const canSubmit = Boolean(canonicalLesson?.submission?.enabled && assignmentId);
   const isDay2 = Number(lesson.day) === 2;
-  const fullEssay = getAdvancedWritingPhase(lesson.level, lesson.day) === "full-essay";
+  const fullEssay = false;
   const effectiveWritingComplete = fullEssay ? progress.aiWritingDone : writing.complete;
   const finishRequirements = [
     { key: "learn", label: "answer all Learn knowledge questions correctly", complete: progress.learnDone },
@@ -163,7 +162,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
       </Section> : null}
 
       {active === "write" ? <Section title="Guided writing builder">
-        <C1AcademicExamPractice day={lesson.day} tab="write" />
+
         <WritingCheatSheetTabs level="C1" day={lesson.day}>
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
