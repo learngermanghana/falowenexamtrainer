@@ -92,3 +92,20 @@ export function quickReferenceSections(materials) {
   }
   return result.filter(([, lines]) => lines.length);
 }
+
+export const REVISION_THEMES = [
+  ["Gesellschaft", /gesellschaft|demokratie|politik|gleichberechtigung|kultur|integration|medienkompetenz/i],
+  ["Bildung", /bildung|schule|lernen|unterricht|kompetenz|universit/i],
+  ["Technologie", /technolog|digital|algorithm|medien|internet|künstlich|automatis/i],
+  ["Umwelt", /umwelt|klima|energie|nachhaltig|verkehr|ressourcen/i],
+  ["Wirtschaft", /wirtschaft|arbeit|beruf|unternehmen|konsum|geld/i],
+  ["Gesundheit", /gesund|medizin|krank|sport|ernährung|pflege/i],
+];
+export function revisionThemes(entry) {
+  const source = [entry.topic, ...entry.materials.original.map(item => item.claim), ...entry.materials.suggested.map(item => item.claim)].join(" ");
+  return REVISION_THEMES.filter(([, pattern]) => pattern.test(source)).map(([name]) => name);
+}
+export function dailyRevisionEntries(entries, now = Date.now()) {
+  return [...entries].filter(entry => revisionStatus(entry.revision, now) === "Due for revision")
+    .sort((a,b) => a.revision.dueAt - b.revision.dueAt || a.day - b.day).slice(0,3);
+}
