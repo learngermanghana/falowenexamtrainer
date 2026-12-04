@@ -1,32 +1,31 @@
-// C1 formal email teaching scaffold shared by Course Book and Exams Room.
-// Optional writing help: adapt to the actual German four-point task and approx. 120 words.
+// Shared C1 formal email scaffold. Insert only paragraph text, not teaching labels.
 export const C1_FORMAL_EMAIL_TEMPLATE = [
   {
     "phrase": "Betreff",
-    "meaning": "Betreff: [Thema / Anliegen, z. B. Dringendes Anliegen bezüglich der aktuellen Raumsituation / der neuen Arbeitsregelung]"
+    "meaning": "Betreff: [Thema / Anliegen]"
   },
   {
     "phrase": "Anrede",
-    "meaning": "Sehr geehrte Frau [Nachname],\noder: Sehr geehrter Herr [Nachname],\noder: Sehr geehrte Damen und Herren,"
+    "meaning": "Sehr geehrte Damen und Herren,"
   },
   {
-    "phrase": "1. Polite introduction and understanding",
-    "meaning": "mit diesem Schreiben möchte ich mich bezüglich [Thema / Ereignis] an Sie wenden. Mir ist bewusst, dass [organisatorische Umstellungen / betriebliche Sachzwänge] mit erheblichem Koordinationsaufwand verbunden sind und Flexibilität erfordern. Dennoch möchte ich Sie auf eine Herausforderung aufmerksam machen, die im Arbeitsalltag entstanden ist."
+    "phrase": "Einleitung",
+    "meaning": "Eingangs möchte ich betonen, dass ich volles Verständnis für [Sachzwang / Situation im Akkusativ] habe. Dennoch sehe ich mich veranlasst, Ihnen meine Besorgnis hinsichtlich [Hauptproblem im Genitiv] mitzuteilen."
   },
   {
-    "phrase": "2. Describe the problem and its effects",
-    "meaning": "Seit [Zeitpunkt / Vorfall] sehe ich mich mit der Situation konfrontiert, dass [konkretes Problem beschreiben]. Dies beeinträchtigt meine täglichen Arbeitsabläufe insofern, als [konkrete Tätigkeiten nennen, z. B. vertrauliche Telefonate nicht ungestört geführt werden können]. Auf Dauer führt dieser Zustand dazu, dass [Konsequenz für Qualität / Effizienz nennen]."
+    "phrase": "Problem",
+    "meaning": "Durch [Problem / Ursache] werden meine alltäglichen [Tätigkeiten / Aufgaben] erheblich beeinträchtigt. Insbesondere [Tätigkeit 1] sowie [Tätigkeit 2] gestalten sich aufgrund [Grund im Genitiv] als äußerst schwierig."
   },
   {
-    "phrase": "3. State acceptable conditions",
-    "meaning": "Für ein konzentriertes und effizientes Arbeiten wäre es für mich essenziell, dass [Bedingungen beschreiben, z. B. Sicherheitsstandards eingehalten werden / ruhige Zeitfenster zur Verfügung stehen]. Nur unter diesen Voraussetzungen lässt sich gewährleisten, dass [Arbeitsziel / Vertraulichkeit] dauerhaft gesichert bleibt."
+    "phrase": "Rahmenbedingungen",
+    "meaning": "Damit ich [Ziel] aufrechterhalten kann, wären für mich Arbeitsbedingungen erforderlich, die [Bedingung im Akkusativ] gewährleisten. Aus meiner Sicht ist dafür [Voraussetzung] unverzichtbar."
   },
   {
-    "phrase": "4. Suggest a compromise (Konjunktiv II)",
-    "meaning": "Um eine für beide Seiten tragfähige Lösung zu finden, möchte ich Ihnen folgenden Kompromiss vorschlagen: Möglicherweise ließe sich die Situation dadurch entschärfen, dass [Vorschlag, z. B. eine mobile Trennwand errichtet wird / feste Ausweichzeiten vereinbart werden]. Eine weitere denkbare Maßnahme wäre, vorübergehend [zweiter Vorschlag]."
+    "phrase": "Kompromiss",
+    "meaning": "Als tragfähigen Kompromiss schlage ich daher vor, [Lösung]. Dadurch ließe sich eine für beide Seiten zufriedenstellende Lösung erzielen."
   },
   {
-    "phrase": "5. Polite closing",
-    "meaning": "Ich bedanke mich im Voraus für Ihr Verständnis und Ihre Unterstützung in dieser Angelegenheit. Über eine baldige Rückmeldung sowie ein persönliches Gespräch würde ich mich sehr freuen.\n\nMit freundlichen Grüßen\n[Ihr Vor- und Nachname]"
+    "phrase": "Schluss",
+    "meaning": "Ich wäre Ihnen sehr dankbar, wenn Sie mein Anliegen prüfen und wir diese Angelegenheit kurzfristig erörtern könnten.\n\nMit freundlichen Grüßen\n\n[Vorname Nachname]"
   }
 ];
