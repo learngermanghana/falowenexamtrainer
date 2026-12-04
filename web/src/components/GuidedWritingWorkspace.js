@@ -283,7 +283,7 @@ export default function GuidedWritingWorkspace({
   const opinionMode = isOpinionWritingTask(config);
   const formalMode = isFormalWritingTask(config);
   const forcedSingleBoxMode = usesSingleWritingAndAnalysisBox(config);
-  const singleBoxMode = formalMode || opinionMode || forcedSingleBoxMode;
+  const singleBoxMode = formalMode || opinionMode || forcedSingleBoxMode || String(config.level).toUpperCase() === 'C1';
   const showPlanningNotes = !isAdvancedWritingLevel(config.level);
   const germanTextType = formalMode ? "deinen formellen Text" : opinionMode ? "deine Stellungnahme" : "deinen Text";
   const modeLabel = formalMode ? "Formal letter" : opinionMode ? "Opinion essay" : "Writing";
@@ -623,7 +623,7 @@ export default function GuidedWritingWorkspace({
         <h3 style={{ margin: 0 }}>
           {singleBoxMode ? `Write one complete ${formalMode ? "formal text" : opinionMode ? "opinion essay" : "text"}` : "Answer five questions and build your text"}
         </h3>
-        {singleBoxMode ? (
+        {singleBoxMode && String(config.level).toUpperCase() === "C1" ? null : singleBoxMode ? (
           <div style={{ border: "1px solid #bfdbfe", borderRadius: 16, padding: 12, background: "#eff6ff", display: "grid", gap: 8 }}>
             <strong>Main writing task</strong>
             <span style={{ color: "#475569", lineHeight: 1.65 }}>{promptText}</span>
