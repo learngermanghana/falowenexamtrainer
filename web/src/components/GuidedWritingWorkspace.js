@@ -825,10 +825,10 @@ export default function GuidedWritingWorkspace({
               The template gives only sentence starters. Replace every <strong>...</strong> with your own content and build the full answer yourself.
             </span>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button type="button" hidden={formalMode && String(config.level).toUpperCase() === "C1"} onClick={() => insertTemplate(templateText)} style={styles.secondaryButton}>
+              <button type="button" onClick={() => insertTemplate(templateText)} style={styles.secondaryButton}>
                 Insert {formalMode ? "formal letter" : opinionMode ? "opinion essay" : "writing"} template
               </button>
-              {String(config.level).toUpperCase() === "C1" && C1_FORMAL_LETTER_OPTIONS.map(option => <button key={option.label} type="button" style={styles.secondaryButton} onClick={() => insertTemplate(option.text)}>{option.label}</button>)}
+              {String(config.level).toUpperCase() === "C1" && !formalMode && C1_FORMAL_LETTER_OPTIONS.map(option => <button key={option.label} type="button" style={styles.secondaryButton} onClick={() => insertTemplate(option.text)}>{option.label}</button>)}
             </div>
           </div>
         ) : null}
