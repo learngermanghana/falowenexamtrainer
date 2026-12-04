@@ -10,7 +10,7 @@ const dateLabel = time => new Date(time).toLocaleDateString(undefined, { day: "n
 const searchKey = value => value.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ß", "ss");
 
 function Materials({ entry, argumentsOnly = false, quick = false }) {
-  const sections = quick ? quickReferenceSections(entry.materials) : referenceSections(entry.materials);
+  const sections = (quick ? quickReferenceSections(entry.materials) : referenceSections(entry.materials)).filter(([heading]) => heading !== "Typische Fehler");
   return (argumentsOnly ? sections.slice(0, 2) : sections).map(([heading, lines]) => (
     <div key={heading}>
       <h4>{heading}</h4>
@@ -88,7 +88,6 @@ export default function ReferenceBank({ user }) {
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
   const [day, setDay] = useState("");
-  const [mistakesOnly, setMistakesOnly] = useState(false);
   const [dueOnly, setDueOnly] = useState(false);
   const [selected, setSelected] = useState([]);
   const [includeDetails, setIncludeDetails] = useState(false);
@@ -120,12 +119,11 @@ export default function ReferenceBank({ user }) {
   const topics = [...new Set(entries.map(entry => entry.topic))];
   const searchTerms = searchKey(search).split(/\s+/).filter(Boolean);
   const visible = entries.filter(entry => {
-    if (mistakesOnly && !entry.materials.mistakes.length) return false;
     if (day && Number(day) !== entry.day) return false;
     if (dueOnly && revisionStatus(entry.revision, now) !== "Due for revision") return false;
     if (topic && topic !== entry.topic) return false;
     if (!searchTerms.length) return true;
-    const text = searchKey(`Day ${entry.day} Tag ${entry.day} ${entry.topic} ${referenceSections(entry.materials).flat(2).join(" ")}`);
+    const text = searchKey(`Day ${entry.day} Tag ${entry.day} ${entry.topic} ${referenceSections(entry.materials).filter(([heading]) => heading !== "Typische Fehler").flat(2).join(" ")}`);
     return searchTerms.every(term => text.includes(term));
   });
 
@@ -150,7 +148,7 @@ export default function ReferenceBank({ user }) {
     <section className="reference-bank" aria-labelledby="reference-bank-title">
       <div>
         <h2 id="reference-bank-title">Reference Bank</h2>
-        <p>Build arguments you can adapt to new exam topics. Save revision material after marking a German C1 writing assignment.</p>
+        <p>Revise short key arguments from your own writing, useful vocabulary and expressions. AI suggestions are shown separately. Find your corrections on the Write page.</p>
       </div>
       {status === "loading" && <p role="status">Loading your Reference Bank…</p>}
       {status === "error" && <div><p role="alert">Could not load your Reference Bank. Check your connection and try again.</p>
@@ -160,7 +158,6 @@ export default function ReferenceBank({ user }) {
         }}>Try again</button></div>}
       {status === "ready" && !entries.length && <p>Nothing saved yet. Open a Day 1–28 writing lesson, mark your draft and save the revision material.</p>}
       {entries.length > 0 && <>
-        <div className="reference-actions"><button type="button" style={styles.secondaryButton} aria-pressed={!mistakesOnly} onClick={() => setMistakesOnly(false)}>All revision materials</button><button type="button" style={styles.secondaryButton} aria-pressed={mistakesOnly} onClick={() => { setMistakesOnly(true); setRecalling(null); }}>My mistakes</button></div>
         <div className="reference-filters">
           <label>Search<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Day, topic or word" /></label>
           <label>Day<select value={day} onChange={event => setDay(event.target.value)}><option value="">All days</option>{Array.from({ length: 28 }, (_, i) => i + 1).map(value => <option key={value} value={value}>Day {value}{entries.some(entry => entry.day === value) ? "" : " (not saved)"}</option>)}</select></label>
@@ -187,7 +184,7 @@ export default function ReferenceBank({ user }) {
                 <h3 lang="de">{entry.topic}</h3>
               </header>
               <div className="reference-actions">
-                {!mistakesOnly && !reviewing && <button type="button" style={styles.primaryButton} onClick={() => { setNow(Date.now()); setRecalling(entry.assignmentKey); }}>Test my memory</button>}
+                {!reviewing && <button type="button" style={styles.primaryButton} onClick={() => { setNow(Date.now()); setRecalling(entry.assignmentKey); }}>Test my memory</button>}
                 <button type="button" style={styles.secondaryButton} onClick={() => download([entry])}>Export Day {entry.day}</button>
                 <label className="reference-check">
                   <input type="checkbox" checked={selected.includes(entry.assignmentKey)} onChange={event =>
@@ -196,7 +193,7 @@ export default function ReferenceBank({ user }) {
                 </label>
                 <Link to={`/campus/course/lesson/C1/${entry.day}?view=write`}>Open writing lesson</Link>
               </div>
-              {mistakesOnly ? <div lang="de"><h4>My mistakes and corrections</h4><ul>{entry.materials.mistakes.map((item, index) => <li key={index}>{item.wrong} → {item.correct} — {item.reason}</li>)}</ul></div> : reviewing
+              {reviewing
                 ? <Recall entry={entry} onReview={review} onClose={() => setRecalling(null)} />
                 : <><div lang="de" className="reference-materials"><h4>Quick Revision</h4><Materials entry={entry} quick /></div><details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details></>}
             </article>
