@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { buildReferenceBankPdf } from "../lib/referenceBankPdf";
-import { referenceSections, revisionStatus, TRANSFER_PROMPTS } from "../lib/referenceBank";
+import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS } from "../lib/referenceBank";
 import { loadReferenceBank, reviewReferenceEntry } from "../services/referenceBank";
 import { styles } from "../styles";
 import "./ReferenceBank.css";
@@ -9,8 +9,8 @@ import "./ReferenceBank.css";
 const dateLabel = time => new Date(time).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 const searchKey = value => value.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ß", "ss");
 
-function Materials({ entry, argumentsOnly = false }) {
-  const sections = referenceSections(entry.materials);
+function Materials({ entry, argumentsOnly = false, quick = false }) {
+  const sections = quick ? quickReferenceSections(entry.materials) : referenceSections(entry.materials);
   return (argumentsOnly ? sections.slice(0, 2) : sections).map(([heading, lines]) => (
     <div key={heading}>
       <h4>{heading}</h4>
@@ -88,6 +88,7 @@ export default function ReferenceBank({ user }) {
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
   const [selected, setSelected] = useState([]);
+  const [includeDetails, setIncludeDetails] = useState(false);
   const [recalling, setRecalling] = useState(null);
   const [message, setMessage] = useState("");
   const [now, setNow] = useState(Date.now);
@@ -125,7 +126,7 @@ export default function ReferenceBank({ user }) {
   const download = chosen => {
     setMessage("");
     try {
-      buildReferenceBankPdf(chosen).save("Falowen-C1-Reference-Bank.pdf");
+      buildReferenceBankPdf(chosen, { detailed: includeDetails }).save("Falowen-C1-Reference-Bank.pdf");
       setMessage("Revision book prepared.");
     } catch {
       setMessage("Could not create the PDF. Try again.");
@@ -161,6 +162,7 @@ export default function ReferenceBank({ user }) {
           </select></label>
         </div>
         <div className="reference-actions">
+          <label className="reference-check"><input type="checkbox" checked={includeDetails} onChange={event => setIncludeDetails(event.target.checked)} /> Include detailed explanations in PDF</label>
           <button type="button" style={styles.secondaryButton} disabled={!selected.length}
             onClick={() => download(entries.filter(entry => selected.includes(entry.assignmentKey)))}>Export selected topics ({selected.length})</button>
           <button type="button" style={styles.secondaryButton} onClick={() => download(entries)}>Export complete bank</button>
@@ -187,7 +189,7 @@ export default function ReferenceBank({ user }) {
               </div>
               {reviewing
                 ? <Recall entry={entry} onReview={review} onClose={() => setRecalling(null)} />
-                : <details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details>}
+                : <><div lang="de" className="reference-materials"><h4>Quick Revision</h4><Materials entry={entry} quick /></div><details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details></>}
             </article>
           );
         })}
