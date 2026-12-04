@@ -1,3 +1,4 @@
+import WritingTaskPrompt from "./WritingTaskPrompt";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -16,7 +17,6 @@ import {
   getStandardWritingCloudField,
   getStandardWritingConfig,
 } from "../data/standardLessonJourney";
-import { getAdvancedWritingPhase } from "../data/advancedWritingProgression";
 import { styles } from "../styles";
 
 const listStyle = { margin: 0, paddingLeft: 22, lineHeight: 1.75 };
@@ -29,16 +29,7 @@ const Section = ({ title, children }) => (
   </section>
 );
 
-const WritingTaskPrompt = ({ lesson }) => (
-  <NoteBox>
-    <strong>Task:</strong> {lesson.writingTopic}
-    {Array.isArray(lesson.writingPromptBullets) && lesson.writingPromptBullets.length ? (
-      <ul style={{ ...listStyle, marginTop: 8 }}>
-        {lesson.writingPromptBullets.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    ) : null}
-  </NoteBox>
-);
+
 
 const NoteBox = ({ children, tone = "blue" }) => {
   const tones = {
@@ -82,7 +73,7 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
   const workbookUrl = canonicalLesson?.resources?.workbook?.url || lesson.resources?.workbook?.url || "";
   const assignmentId = canonicalLesson?.submission?.assignmentId;
   const canSubmit = Boolean(canonicalLesson?.submission?.enabled && assignmentId);
-  const fullEssay = getAdvancedWritingPhase(lesson.level, lesson.day) === "full-essay";
+  const fullEssay = false;
   const isC1Day7Grammar = String(lesson.level || "").toUpperCase() === "C1" && Number(lesson.day) === 7;
   const effectiveWritingComplete = fullEssay ? progress.aiWritingDone : writing.complete;
   const finishRequirements = [
