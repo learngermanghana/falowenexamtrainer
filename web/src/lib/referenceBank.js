@@ -55,7 +55,7 @@ export function referenceSections(materials) {
     ["Wortschatz", materials.vocabulary.map(({ term, meaning }) => `${term} — ${meaning}`)],
     ["Redemittel", materials.phrases],
     ["Typische Fehler", materials.mistakes.map(({ wrong, correct, reason }) =>
-      `${wrong} → ${correct}${reason ? ` — ${reason}` : ""}`)],
+      `Fehler „${wrong}“ · Korrektur „${correct}“${reason ? ` — ${reason}` : ""}`)],
   ];
 }
 
