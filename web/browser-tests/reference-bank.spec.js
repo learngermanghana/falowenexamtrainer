@@ -130,3 +130,13 @@ test("missing materials leave C1 assessment and rubric visible", async ({ page }
   await expect(page.getByRole("button", { name: "Save to Reference Bank" })).toHaveCount(0);
   expect(requests).toHaveLength(1);
 });
+
+
+test("a lower-level Course Book does not expose the German C1 Reference Bank", async ({ page }) => {
+  const requests = await setup(page);
+  await page.goto("/browser-tests/reference-bank.html?course=1&level=B2");
+  await expect(page.getByRole("heading", { name: "Course Book", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Reference Bank", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Reference Bank", exact: true })).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+});

@@ -488,7 +488,8 @@ const WritingPage = ({
   const isCourseMode = mode === "course";
   const enrolledLevel = ALLOWED_LEVELS.find((option) =>
     String(studentProfile?.level || "").trim().toUpperCase().startsWith(option)) || "";
-  const level = isCourseMode && enrolledLevel ? enrolledLevel : examPracticeLevel;
+  const courseWritingLevel = referenceDay ? "C1" : enrolledLevel;
+  const level = isCourseMode && courseWritingLevel ? courseWritingLevel : examPracticeLevel;
   const isSimplifiedExamFlow = isExamMode && simplifiedExamFlow;
   const tutorReviewCloudEnabled = isTutorReviewCloudEnabled();
 

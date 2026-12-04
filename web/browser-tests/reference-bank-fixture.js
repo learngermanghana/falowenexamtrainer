@@ -8,10 +8,11 @@ import { getStandardWritingConfig } from "../src/data/standardLessonJourney";
 import { C1_DAY3_WRITING_TITLE } from "../src/data/c1Day3WritingTask";
 
 const h = React.createElement;
-const level = new URLSearchParams(location.search).get("level") || "C1";
+const params = new URLSearchParams(location.search);
+const level = params.get("level") || "C1";
 const lessonPath = `/campus/course/lesson/${level}/3`;
 const config = getStandardWritingConfig({ level, day: 3, title: C1_DAY3_WRITING_TITLE });
-createRoot(document.querySelector("#root")).render(h(MemoryRouter, { initialEntries: [lessonPath] },
+createRoot(document.querySelector("#root")).render(h(MemoryRouter, { initialEntries: [params.has("course") ? "/campus/course?referenceBank=1" : lessonPath] },
   h(ToastProvider, null,
     h(Routes, null,
       h(Route, { path: lessonPath, element: h(GuidedWritingWorkspace, { config, storageKey: "reference-bank-browser-test" }) }),
