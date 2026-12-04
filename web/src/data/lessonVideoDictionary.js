@@ -42,7 +42,13 @@ export const LESSON_VIDEO_DICTIONARY = {
     1: {
       ai_grammar_video: "https://youtu.be/jZUBwUUtzJw",
     },
-    2: { videoResources: [] },
+    2: { videoResources: [{
+      key: "a1-day2-foundations-ai-video",
+      chapter: "0.2",
+      title: "A1 Day 2 · German Alphabet, Personal Pronouns and First Verbs · AI video",
+      description: "AI video lesson for the German alphabet, personal pronouns and basic verb conjugation.",
+      url: "https://youtu.be/mjI8Zvc6cFs",
+    }] },
     3: {
       videoResources: [
         {
@@ -460,7 +466,7 @@ const sortVideoResourcesByLessonOrder = (resources = [], entries = []) => {
 export const getLessonVideoResources = (level, day, entry = {}) => {
   const normalizedLevel = normalizeLevel(level);
   const dayKey = String(Number(day || entry?.day || entry?.assignmentDay || 0));
-  if (normalizedLevel === "A1" && dayKey === "2") return [];
+
   const showTeacherVideos = shouldShowTeacherLectureVideo(normalizedLevel, dayKey) && dayKey !== "0";
   const dictionaryEntry =
     LESSON_VIDEO_DICTIONARY[normalizedLevel]?.[dayKey] || {};
