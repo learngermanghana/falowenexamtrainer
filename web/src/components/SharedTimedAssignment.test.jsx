@@ -89,7 +89,7 @@ test("a rejected start stays locked and explains the failure", async () => {
   render(<Harness level="B1" assignmentKey="B1-6.18" day={18} />);
   fireEvent.click(screen.getByRole("checkbox"));
   await act(async () => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
-  expect(screen.getByText(/This timed attempt could not be started/)).toHaveTextContent("could not be started");
+  expect(screen.getByText(/Falowen could not confirm the timed attempt online/)).toHaveTextContent("could not confirm");
   expect(screen.getByTestId("lock")).toHaveTextContent("true");
   expect(screen.queryByLabelText(/seconds remaining/)).not.toBeInTheDocument();
   log.mockRestore();
@@ -225,7 +225,7 @@ test("failed cloud acknowledgement rolls back the optimistic countdown without u
   await act(async () => rejectStart(new Error("permission-denied")));
   expect(screen.queryByLabelText(/seconds remaining/)).not.toBeInTheDocument();
   expect(screen.getByTestId("lock")).toHaveTextContent("true");
-  expect(screen.getByText(/This timed attempt could not be started/)).toBeInTheDocument();
+  expect(screen.getByText(/Falowen could not confirm the timed attempt online/)).toBeInTheDocument();
   log.mockRestore();
 });
 
@@ -282,5 +282,20 @@ test("denied enrollment check never creates a timed assignment", async () => {
   await act(async()=>fireEvent.click(screen.getByRole("button",{name:/^Start/})));
   expect(setDoc).not.toHaveBeenCalled();
   expect(screen.getByTestId("lock")).toHaveTextContent("true");
+  log.mockRestore();
+});
+
+
+test("A1 Day 16 never starts the timer when server authorization is rejected", async () => {
+  ensureCourseSubmissionAccess.mockRejectedValueOnce(new Error("Active Full Course access is required to submit assignments."));
+  const log = jest.spyOn(console, "error").mockImplementation(() => {});
+  render(<Harness level="A1" assignmentKey="A1-9" />);
+  fireEvent.click(screen.getByRole("checkbox"));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
+  expect(setDoc).not.toHaveBeenCalled();
+  expect(screen.getByTestId("lock")).toHaveTextContent("true");
+  expect(screen.queryByLabelText(/seconds remaining/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Active Full Course access is required/)).toBeInTheDocument();
+  expect(localStorage.getItem(buildTimedAssignmentStorageKey("A1-9", "A1"))).toBeNull();
   log.mockRestore();
 });
