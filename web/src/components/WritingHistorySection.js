@@ -27,6 +27,7 @@ export const buildWritingHistoryRecord = ({ userId, studentCode, level, day, les
     improvedVersion: data?.improvedVersion || data?.structuredFeedback?.improvedVersion || "",
     feedback: data?.feedback || "",
     structuredFeedback: data?.structuredFeedback || data || null,
+    ...(data?.referenceMaterials ? { referenceMaterials: data.referenceMaterials } : {}),
     submissionDate: now,
     createdAt: now,
     lastUpdatedDate: now,

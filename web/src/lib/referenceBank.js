@@ -22,9 +22,9 @@ export function isReferenceEntry(entry) {
     validList(materials?.original, 5, argumentKeys) && validList(materials?.suggested, 5, argumentKeys) &&
     validList(materials?.vocabulary, 5, ["term", "meaning"]) && validList(materials?.phrases, 4) &&
     validList(materials?.mistakes, 5, ["wrong", "correct", "reason"]) &&
-    materials.original.length + materials.suggested.length >= 3 &&
+    materials.original.length + materials.suggested.length >= (entry.recovered === true ? 1 : 3) &&
     materials.original.length + materials.suggested.length <= 5 &&
-    materials.vocabulary.length > 0 && materials.phrases.length > 0;
+    (entry.recovered === true || (materials.vocabulary.length > 0 && materials.phrases.length > 0));
 }
 
 export const referenceEntryId = (uid, entry) => `${uid}__${entry.language}__${entry.level}__${entry.assignmentKey}`;
@@ -47,7 +47,7 @@ export function revisionStatus(revision, now = Date.now()) {
 
 export function referenceSections(materials) {
   const argumentsAsText = items => items.map(({ claim, reason, example }) => [
-    claim, `Begründung: ${reason}`, `Beispiel: ${example}`,
+    claim, ...(reason ? [`Begründung: ${reason}`] : []), ...(example ? [`Beispiel: ${example}`] : []),
   ].join("\n"));
   return [
     ["Kernargumente aus deinem Text", argumentsAsText(materials.original)],
@@ -108,4 +108,18 @@ export function revisionThemes(entry) {
 export function dailyRevisionEntries(entries, now = Date.now()) {
   return [...entries].filter(entry => revisionStatus(entry.revision, now) === "Due for revision")
     .sort((a,b) => a.revision.dueAt - b.revision.dueAt || a.day - b.day).slice(0,3);
+}
+
+// Recovery is deliberately extractive: never invent arguments or alter marks.
+export function recoverReferenceAttempt(attempt) {
+  if (isReferenceEntry(attempt?.referenceMaterials)) return attempt.referenceMaterials;
+  if (String(attempt?.level || attempt?.courseLevel).toUpperCase() !== "C1" || !assignments.has(Number(attempt.day))) return null;
+  const text = String(attempt.originalText || attempt.originalLetter || "").trim();
+  if (!text || !(attempt.structuredFeedback || attempt.feedback || attempt.score != null)) return null;
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+  const candidates = sentences.map(line => line.trim().replace(/\s+/g," ")).filter(line => line.length >= 35 && line.length <= 350 && !line.includes("["));
+  const ranked = candidates.map((claim,index)=>({claim,index,weight:/\b(weil|da|denn|sollte|muss|kann|können|wichtig|dadurch|deshalb|folglich|jedoch|während)\b/i.test(claim)?1:0})).sort((a,b)=>b.weight-a.weight||a.index-b.index).slice(0,5).sort((a,b)=>a.index-b.index);
+  if (!ranked.length) return null;
+  const day = Number(attempt.day);
+  return {version:1,language:"german",level:"C1",day,assignmentKey:assignments.get(day),topic:getLessonsByLevel("C1").find(item=>item.day===day)?.title || "C1",recovered:true,materials:{original:ranked.map(({claim})=>({claim,reason:"",example:""})),suggested:[],vocabulary:[],phrases:[],mistakes:[]}};
 }

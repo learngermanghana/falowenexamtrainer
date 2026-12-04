@@ -65,6 +65,7 @@ export function buildReferenceBankPdf(entries, { detailed = false } = {}) {
     pdf.addPage();
     toc[index].destination = pdf.getNumberOfPages();
     header(`Tag ${entry.day}   /   ${entry.topic}`);
+    if (entry.recovered) write("Auszüge aus deinem bewerteten Text (keine KI-Zusammenfassung).");
     for (const [heading, lines] of (detailed ? referenceSections(entry.materials) : quickReferenceSections(entry.materials)).filter(([heading]) => heading !== "Typische Fehler")) {
       if (y > height - footerSpace - 55) {
         pdf.addPage();

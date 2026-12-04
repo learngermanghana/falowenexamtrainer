@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { isReferenceEntry } from "../lib/referenceBank";
@@ -8,7 +8,7 @@ import { styles } from "../styles";
 function SaveReferenceBankAction({ entry, user }) {
   const [state, setState] = useState({ busy: false, saved: false, message: "" });
 
-  const save = async () => {
+  const save = useCallback(async () => {
     setState({ busy: true, saved: false, message: "" });
     try {
       const result = await saveReferenceEntry(user, entry);
@@ -21,8 +21,9 @@ function SaveReferenceBankAction({ entry, user }) {
           : error.message || "Could not save this entry. Try again.";
       setState({ busy: false, saved: false, message });
     }
-  };
+  }, [entry, user]);
 
+  useEffect(() => { save(); }, [save]); // Retry remains available if automatic saving fails.
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
       {state.saved
