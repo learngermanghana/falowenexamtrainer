@@ -75,14 +75,36 @@ test("C1 first seven games contain fictional evidence dossiers and three rounds"
  for(let d=1;d<=7;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
 });
 test("C1 media dossier separates claim from evidence",()=>{
- render(<DecisionWorld id="C1:3" storageKey="one"/>);expect(screen.getByText("Belegakte · fiktive Informationen")).toBeVisible();expect(within(screen.getByRole("region",{name:"Quellenanalyse"})).getByText(/Keine Vergleichsgruppe; alternative Erklärungen/)).toBeVisible();
+  const world = getDecisionWorld("C1:3");
+ render(<DecisionWorld id="C1:3" storageKey="one"/>);
+ expect(screen.getByText(/Prüfe die Belege/)).toBeVisible();
+ const dossier = screen.getByText("Belegakte · fiktive Informationen");
+ expect(dossier.closest("details")).not.toHaveAttribute("open");
+ fireEvent.click(dossier);
+ expect(within(screen.getByRole("region", { name: "Quellenanalyse" })).getByText(/Keine Vergleichsgruppe; alternative Erklärungen/)).toBeVisible();
+ const choose = round => fireEvent.click(screen.getByRole("button", { name: world.rounds[round].choices[0][0] }));
+ choose(0);
+ expect(screen.getByRole("status", { name: "Folge deiner Entscheidung" })).toHaveFocus();
+ fireEvent.click(screen.getByRole("button", { name: "Andere Entscheidung ausprobieren" }));
+ expect(screen.getByRole("button", { name: world.rounds[0].choices[0][0] })).toBeEnabled();
+ for (const round of [0, 1, 2]) {
+   choose(round);
+   fireEvent.click(screen.getByRole("button", { name: round === 2 ? "Bilanz ansehen" : "Weiter" }));
+ }
+ expect(screen.getByRole("heading", { name: "Deine Bilanz" })).toHaveFocus();
+ expect(within(screen.getByRole("heading", { name: "Deine Bilanz" }).parentElement).getByRole("status")).toHaveTextContent("Mission abgeschlossen");
+ const recap = screen.getByText("Entscheidungen und Auswertung");
+ expect(recap.closest("details")).not.toHaveAttribute("open");
+ expect(readGameStars("one", "C1:3")).toBe(1);
+ fireEvent.click(screen.getByRole("button", { name: "Erneut spielen" }));
+ expect(screen.getByText("C1 · Runde 1 von 3")).toBeVisible();
 });
 
 test("C1 days 8–14 contain evidence dossiers and three decision rounds",()=>{
  for(let d=8;d<=14;d++){const w=getDecisionWorld("C1:"+d);expect(w.evidence.length).toBeGreaterThanOrEqual(2);expect(w.rounds).toHaveLength(3);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const c of r.choices)expect(c[1]).toHaveLength(w.labels.length);}}
 });
 test("advertising evidence distinguishes clicks from purchasing outcomes",()=>{
- render(<DecisionWorld id="C1:9" storageKey="one"/>);expect(within(screen.getByRole("region",{name:"Quellenanalyse"})).getByText(/Kaufabschlüsse und Zufriedenheit wurden nicht erhoben/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/B weist eine höhere Klickrate/}));expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("10 Prozent gegenüber 6 Prozent");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/B weist eine höhere Klickrate/})).toBeEnabled();
+ render(<DecisionWorld id="C1:9" storageKey="one"/>);fireEvent.click(screen.getByText("Belegakte · fiktive Informationen"));expect(within(screen.getByRole("region",{name:"Quellenanalyse"})).getByText(/Kaufabschlüsse und Zufriedenheit wurden nicht erhoben/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/B weist eine höhere Klickrate/}));expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("10 Prozent gegenüber 6 Prozent");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/B weist eine höhere Klickrate/})).toBeEnabled();
 });
 
 test("C1 days 1–21 retain all evidence dossiers and three rounds",()=>{
@@ -91,7 +113,7 @@ test("C1 days 1–21 retain all evidence dossiers and three rounds",()=>{
  expect(getDecisionWorld("B1:27").title).toBe("Scham am Fluss");
 });
 test("C1 lifelong learning game distinguishes completion rate from causes",()=>{
- render(<DecisionWorld id="C1:15" storageKey="one"/>);expect(within(screen.getByRole("region",{name:"Quellenanalyse"})).getByText(/40 Personen meldeten sich/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/}));expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("Ursachenbehauptung");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/})).toBeEnabled();
+ render(<DecisionWorld id="C1:15" storageKey="one"/>);fireEvent.click(screen.getByText("Belegakte · fiktive Informationen"));expect(within(screen.getByRole("region",{name:"Quellenanalyse"})).getByText(/40 Personen meldeten sich/)).toBeVisible();fireEvent.click(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/}));expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("Ursachenbehauptung");fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));expect(screen.getByRole("button",{name:/Die Abschlussquote beträgt 60 Prozent/})).toBeEnabled();
 });
 
  test("B1 story commits only confirmed choices and clears on replay",()=>{

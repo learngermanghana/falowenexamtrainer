@@ -72,11 +72,12 @@ export default function CampusGamesPage(){
  const chapter=missionById(search.get("chapter"));
  const topic=getTopicGame(search.get("level"),search.get("day"));
  const enrolled=normalizeCourseLevel(studentProfile?.level);
+ const lessonDay=chapter?.day ?? topic?.day;
  const level=chapter?"A1":topic?.level||(LEVELS.includes(search.get("level"))?search.get("level"):LEVELS.includes(enrolled)?enrolled:"A1");
  if(!user?.uid)return null;
  const storageKey="falowen:city:v1:"+user.uid;
  return <div key={user.uid} className="curriculum-games-shell">
- {chapter||topic?<><div className="curriculum-library-toolbar"><button type="button" onClick={()=>setSearch({level})}>← All chapter games</button><Link to="/campus/course">Course Book</Link></div>
+ {chapter||topic?<><div className="curriculum-library-toolbar"><button type="button" onClick={()=>setSearch({level})}>← All chapter games</button><Link to={`/campus/course/lesson/${level}/${lessonDay}${chapter ? `?chapter=${encodeURIComponent(chapter.chapter)}` : ""}`}>Back to lesson</Link></div>
  <p className="curriculum-game-context">{level} · Day {chapter?.day||topic.day} · {chapter?.title||getChapterCards(level).find(c=>c.day===topic.day)?.topic}</p>
  <CurriculumGame chapter={chapter} topic={topic} storageKey={storageKey}/></>:
  <GameLibrary key={level} level={level} storageKey={storageKey} onLevel={l=>setSearch({level:l})} onPlay={c=>setSearch(c.mission?{chapter:c.id}:{level,day:String(c.day)})}/>}
