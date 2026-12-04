@@ -261,10 +261,13 @@ const B1Day1PreservedSections = ({ activeTab }) => {
             title={writing.title}
             submissionNote={writing.submissionNote}
           >
+            <p>{writing.instructions}</p>
+            <blockquote>
+              <strong>{writing.sourceTitle}</strong>
+              <p>{writing.sourceText}</p>
+            </blockquote>
             <ol style={listSpacing}>
-              <li>Sagen Sie, ob persönlicher Kontakt im Traumberuf für Sie wichtig ist.</li>
-              <li>Nennen Sie einen Vorteil oder Nachteil von Homeoffice.</li>
-              <li>Begründen Sie Ihre Meinung.</li>
+              {writing.taskPoints.map((point) => <li key={point}>{point}</li>)}
             </ol>
           </WorkbookTaskCard>
 
@@ -276,13 +279,9 @@ const B1Day1PreservedSections = ({ activeTab }) => {
               lessonId: "B1-day-1",
               workbookId: "B1-day-1",
               writingTaskId: "B1-day-1-teil-2-writing",
-              taskTitle: "Ist persönlicher Kontakt im Traumberuf wichtiger als flexible Arbeit im Homeoffice?",
-              taskPoints: [
-                "Sagen Sie, ob persönlicher Kontakt im Traumberuf für Sie wichtig ist.",
-                "Nennen Sie einen Vorteil oder Nachteil von Homeoffice.",
-                "Begründen Sie Ihre Meinung.",
-              ],
-              draftPlaceholder: "Liebe Forum-Mitglieder,\n\nich bin der Meinung, dass ...",
+              taskTitle: writing.title,
+              taskPoints: [writing.instructions, writing.sourceTitle + ": " + writing.sourceText, ...writing.taskPoints],
+              draftPlaceholder: "Meiner Meinung nach ...",
             }}
           />
 
