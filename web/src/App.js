@@ -500,6 +500,19 @@ function App() {
     return <PublicExamPracticePage level={String(publicExamPracticeMatch[1] || "").toUpperCase()} />;
   }
 
+  // Public book purchases use order credentials, not Campus authentication.
+  if (location.pathname === "/books" || location.pathname === "/books/") return <BookStoreCheckout catalogOnly />;
+  if (location.pathname === "/books/deutsch-a1-course-workbook" || location.pathname === "/books/deutsch-a1-course-workbook/") return <BookStoreCheckout detailBook="a1" />;
+  if (location.pathname === "/books/how-to-unlock-your-german-writing-skills-a1-c2" || location.pathname === "/books/how-to-unlock-your-german-writing-skills-a1-c2/") return <BookStoreCheckout detailBook="writing" />;
+  if (location.pathname === "/books/deutsch-a2-course-workbook" || location.pathname === "/books/deutsch-a2-course-workbook/") return <BookStoreCheckout slug="deutsch-a2-course-workbook" />;
+  if (location.pathname === "/books/deutsch-b1-course-workbook" || location.pathname === "/books/deutsch-b1-course-workbook/") return <BookStoreCheckout slug="deutsch-b1-course-workbook" />;
+  if (location.pathname === "/books/german-a1-exam-preparation" || location.pathname === "/books/german-a1-exam-preparation/") return <BookStoreCheckout slug="german-a1-exam-preparation" />;
+  const bookCheckout = location.pathname.match(/^\/books\/([^/]+)\/checkout\/?$/);
+  if (bookCheckout) return <BookStoreCheckout slug={bookCheckout[1]} checkout />;
+  if (location.pathname === "/books/complete") return <BookStoreCheckout completed />;
+  const examGuide = location.pathname.match(/^\/books\/(goethe-a1-writing-model-exams|goethe-a2-four-skills-exam-guide|goethe-b1-four-skills-exam-guide)\/?$/);
+  if (examGuide) return <ExamGuideComingSoon slug={examGuide[1]} />;
+
   if (!isFirebaseConfigured) {
     return (
       <div style={{ ...styles.container, display: "grid", gap: 12 }}>
@@ -539,18 +552,6 @@ function App() {
       ? <ChatGPTConnectPage user={user} studentProfile={studentProfile} />
       : <AuthGate initialMode="login" onBack={() => navigate("/")} onSwitchToSignup={() => navigate("/signup")} />;
   }
-
-  if (location.pathname === "/books" || location.pathname === "/books/") return <BookStoreCheckout catalogOnly />;
-  if (location.pathname === "/books/deutsch-a1-course-workbook" || location.pathname === "/books/deutsch-a1-course-workbook/") return <BookStoreCheckout detailBook="a1" />;
-  if (location.pathname === "/books/how-to-unlock-your-german-writing-skills-a1-c2" || location.pathname === "/books/how-to-unlock-your-german-writing-skills-a1-c2/") return <BookStoreCheckout detailBook="writing" />;
-  if (location.pathname === "/books/deutsch-a2-course-workbook" || location.pathname === "/books/deutsch-a2-course-workbook/") return <BookStoreCheckout slug="deutsch-a2-course-workbook" />;
-  if (location.pathname === "/books/deutsch-b1-course-workbook" || location.pathname === "/books/deutsch-b1-course-workbook/") return <BookStoreCheckout slug="deutsch-b1-course-workbook" />;
-  if (location.pathname === "/books/german-a1-exam-preparation" || location.pathname === "/books/german-a1-exam-preparation/") return <BookStoreCheckout slug="german-a1-exam-preparation" />;
-  const bookCheckout = location.pathname.match(/^\/books\/([^/]+)\/checkout\/?$/);
-  if (bookCheckout) return <BookStoreCheckout slug={bookCheckout[1]} checkout />;
-  if (location.pathname === "/books/complete") return <BookStoreCheckout completed />;
-  const examGuide = location.pathname.match(/^\/books\/(goethe-a1-writing-model-exams|goethe-a2-four-skills-exam-guide|goethe-b1-four-skills-exam-guide)\/?$/);
-  if (examGuide) return <ExamGuideComingSoon slug={examGuide[1]} />;
 
   if (location.pathname === "/payment-complete") {
     return <PaymentComplete />;
