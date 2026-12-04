@@ -313,9 +313,11 @@ service cloud.firestore {
           resource.data.uid == request.auth.uid);
       allow list: if courseUser() && resource.data.uid == request.auth.uid &&
         resource.data.language == 'german' && resource.data.level == 'C1' && request.query.limit <= 28;
-      allow create: if canWriteCourseWork(request.resource.data, false) &&
+      allow create: if courseUser() &&
+        (request.resource.data.get('recovered', false) == true || canWriteCourseWork(request.resource.data, false)) &&
         validReferenceBankEntry(request.resource.data, entryId);
-      allow update: if canWriteCourseWork(request.resource.data, false) &&
+      allow update: if courseUser() &&
+        (canWriteCourseWork(request.resource.data, false) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'personalNotes', 'updatedAt'])) &&
         resource.data.uid == request.auth.uid && validReferenceBankEntry(request.resource.data, entryId);
     }
 
