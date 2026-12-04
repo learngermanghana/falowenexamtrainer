@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { buildReferenceBankPdf } from "../lib/referenceBankPdf";
-import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS } from "../lib/referenceBank";
-import { loadReferenceBank, reviewReferenceEntry } from "../services/referenceBank";
+import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS, REVISION_THEMES, revisionThemes, dailyRevisionEntries } from "../lib/referenceBank";
+import { loadReferenceBank, reviewReferenceEntry, savePersonalNotes } from "../services/referenceBank";
 import { styles } from "../styles";
 import "./ReferenceBank.css";
 
@@ -87,6 +87,12 @@ export default function ReferenceBank({ user }) {
   const [retry, setRetry] = useState(0);
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
+  const [theme, setTheme] = useState("");
+  const [mode, setMode] = useState("all");
+  const [revealedDays, setRevealedDays] = useState([]);
+  const [editing, setEditing] = useState(null);
+  const [note, setNote] = useState("");
+  const [noteBusy, setNoteBusy] = useState(false);
   const [day, setDay] = useState("");
   const [dueOnly, setDueOnly] = useState(false);
   const [selected, setSelected] = useState([]);
@@ -118,7 +124,10 @@ export default function ReferenceBank({ user }) {
   const { entries, status } = load;
   const topics = [...new Set(entries.map(entry => entry.topic))];
   const searchTerms = searchKey(search).split(/\s+/).filter(Boolean);
+  const daily = dailyRevisionEntries(entries, now);
   const visible = entries.filter(entry => {
+    if (mode === "daily" && !daily.some(item => item.assignmentKey === entry.assignmentKey)) return false;
+    if (theme && !revisionThemes(entry).includes(theme)) return false;
     if (day && Number(day) !== entry.day) return false;
     if (dueOnly && revisionStatus(entry.revision, now) !== "Due for revision") return false;
     if (topic && topic !== entry.topic) return false;
@@ -127,6 +136,17 @@ export default function ReferenceBank({ user }) {
     return searchTerms.every(term => text.includes(term));
   });
 
+  const saveNote = async entry => {
+    setNoteBusy(true);
+    setMessage("");
+    try {
+      const personalNotes = await savePersonalNotes(user, entry, note);
+      setLoad(old => ({...old, entries: old.entries.map(item => item.assignmentKey === entry.assignmentKey ? {...item, personalNotes} : item)}));
+      setEditing(null);
+      setMessage("Personal notes saved.");
+    } catch (error) { setMessage(error.message || "Could not save notes."); }
+    finally { setNoteBusy(false); }
+  };
   const download = chosen => {
     setMessage("");
     try {
@@ -158,7 +178,13 @@ export default function ReferenceBank({ user }) {
         }}>Try again</button></div>}
       {status === "ready" && !entries.length && <p>Nothing saved yet. Open a Day 1–28 writing lesson, mark your draft and save the revision material.</p>}
       {entries.length > 0 && <>
+        <div className="reference-actions">
+          {[["all","All revision"],["daily","Five-minute revision"],["exam","Exam preparation"]].map(([key,label]) => <button key={key} type="button" style={styles.secondaryButton} aria-pressed={mode === key} onClick={() => { setMode(key); setRevealedDays([]); setRecalling(null); setDay(""); setTopic(""); setTheme(""); setSearch(""); setDueOnly(false); }}>{label}</button>)}
+        </div>
+        {mode === "daily" && <p>{daily.length ? "Recall the key arguments from up to three due lessons." : "No lessons are due today. Use All revision for extra practice."}</p>}
+        {mode === "exam" && <p>Recall each topic before revealing its key points.</p>}
         <div className="reference-filters">
+          <label>Theme<select value={theme} onChange={event => setTheme(event.target.value)}><option value="">All themes</option>{REVISION_THEMES.map(([name]) => <option key={name}>{name}</option>)}</select></label>
           <label>Search<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Day, topic or word" /></label>
           <label>Day<select value={day} onChange={event => setDay(event.target.value)}><option value="">All days</option>{Array.from({ length: 28 }, (_, i) => i + 1).map(value => <option key={value} value={value}>Day {value}{entries.some(entry => entry.day === value) ? "" : " (not saved)"}</option>)}</select></label>
           <label className="reference-check"><input type="checkbox" checked={dueOnly} onChange={event => setDueOnly(event.target.checked)} /> Due for revision</label>
@@ -182,6 +208,7 @@ export default function ReferenceBank({ user }) {
               <header>
                 <p>Day {entry.day} · {status} · {entry.revision.step}/4 reviews{entry.revision.dueAt ? ` · Review ${dateLabel(entry.revision.dueAt)}` : ""}</p>
                 <h3 lang="de">{entry.topic}</h3>
+                {revisionThemes(entry).length > 0 && <p>Related themes: {revisionThemes(entry).map(name => <button key={name} type="button" style={styles.secondaryButton} onClick={() => {setTheme(name); setDay(""); setTopic(""); setMode("all");}}>{name}</button>)}</p>}
               </header>
               <div className="reference-actions">
                 {!reviewing && <button type="button" style={styles.primaryButton} onClick={() => { setNow(Date.now()); setRecalling(entry.assignmentKey); }}>Test my memory</button>}
@@ -193,9 +220,12 @@ export default function ReferenceBank({ user }) {
                 </label>
                 <Link to={`/campus/course/lesson/C1/${entry.day}?view=write`}>Open writing lesson</Link>
               </div>
-              {reviewing
+              {mode === "exam" && !revealedDays.includes(entry.assignmentKey) && !reviewing ? <button type="button" style={styles.secondaryButton} onClick={() => setRevealedDays(old => [...old, entry.assignmentKey])}>Reveal key points</button> : reviewing
                 ? <Recall entry={entry} onReview={review} onClose={() => setRecalling(null)} />
                 : <><div lang="de" className="reference-materials"><h4>Quick Revision</h4><Materials entry={entry} quick /></div><details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details></>}
+              {(mode !== "exam" || revealedDays.includes(entry.assignmentKey)) && <div>
+                {editing === entry.assignmentKey ? <><label>Personal notes<textarea maxLength={1000} rows={3} value={note} onChange={event => setNote(event.target.value)} /></label><button type="button" disabled={noteBusy} onClick={() => saveNote(entry)}>Save notes</button><button type="button" disabled={noteBusy} onClick={() => setEditing(null)}>Cancel</button></> : <>{entry.personalNotes && <p style={{whiteSpace:"pre-wrap"}}>{entry.personalNotes}</p>}<button type="button" style={styles.secondaryButton} disabled={noteBusy} onClick={() => {setEditing(entry.assignmentKey); setNote(entry.personalNotes || "");}}>Edit personal notes</button></>}
+              </div>}
             </article>
           );
         })}
