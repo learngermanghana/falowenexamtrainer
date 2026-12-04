@@ -80,7 +80,7 @@ test("Day 3 marking, replacement, recall, transfer and PDF", async ({ page }, te
   await page.getByRole("link", { name: "Open Reference Bank" }).click();
   await expect(page.getByRole("navigation", { name: "C1 Course Book sections" }).getByRole("button", { name: "Reference Bank" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: result.topic })).toHaveCount(1);
-  await expect(page.getByText(/Due for revision/)).toBeVisible();
+  await expect(page.getByRole("article").getByText(/Due for revision/)).toBeVisible();
   await page.getByRole("button", { name: "Test my memory" }).click();
   await expect(page.getByText("Informationsquellen prüfen", { exact: false })).toHaveCount(0);
   const reveal = page.getByRole("button", { name: "Reveal reference arguments" });
