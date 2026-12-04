@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import ReferenceBank from "./ReferenceBank";
+const ReferenceBank = lazy(() => import("./ReferenceBank"));
 import { styles } from "../styles";
 
 export default function LessonRevisionPanel({ lesson }) {
@@ -9,6 +9,6 @@ export default function LessonRevisionPanel({ lesson }) {
   if (lesson?.level !== "C1" || !user?.uid || !["", "german", "de", "deutsch"].includes(String(lesson.program || lesson.language || "").toLowerCase())) return null;
   return <section>
     <button type="button" style={styles.secondaryButton} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "Close Revision" : "Revision — all days"}</button>
-    {open && <ReferenceBank user={user} />}
+    {open && <Suspense fallback={<p role="status">Loading revision…</p>}><ReferenceBank user={user} /></Suspense>}
   </section>;
 }
