@@ -64,8 +64,8 @@ describe("A1 workbook AI video header", () => {
         lessonId: "A1-0.1",
         day: 1,
         chapter: "0.1",
-        youtubeId: "5WIMkENgdGE",
-        sourceUrl: "https://youtu.be/5WIMkENgdGE",
+        youtubeId: "jZUBwUUtzJw",
+        sourceUrl: "https://youtu.be/jZUBwUUtzJw",
       }),
     );
     expect(model.youtubeId).not.toBe("CqFbBQG9M3U");
@@ -281,7 +281,7 @@ describe("A1 workbook AI video header", () => {
     ).toBe(1);
     expect(document.querySelector("iframe")).toHaveAttribute(
       "src",
-      "https://www.youtube-nocookie.com/embed/5WIMkENgdGE",
+      "https://www.youtube-nocookie.com/embed/jZUBwUUtzJw",
     );
   });
 

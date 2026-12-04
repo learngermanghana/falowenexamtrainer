@@ -40,7 +40,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       videoResources: [A1_DAY0_ORIENTATION_VIDEO_RESOURCE],
     },
     1: {
-      ai_grammar_video: "https://youtu.be/5WIMkENgdGE",
+      ai_grammar_video: "https://youtu.be/jZUBwUUtzJw",
     },
     2: { videoResources: [] },
     3: {
