@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { buildReferenceBankPdf } from "../lib/referenceBankPdf";
-import { referenceSections, revisionStatus, TRANSFER_PROMPTS } from "../lib/referenceBank";
+import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS } from "../lib/referenceBank";
 import { loadReferenceBank, reviewReferenceEntry } from "../services/referenceBank";
 import { styles } from "../styles";
 import "./ReferenceBank.css";
@@ -9,8 +9,8 @@ import "./ReferenceBank.css";
 const dateLabel = time => new Date(time).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 const searchKey = value => value.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ß", "ss");
 
-function Materials({ entry, argumentsOnly = false }) {
-  const sections = referenceSections(entry.materials);
+function Materials({ entry, argumentsOnly = false, quick = false }) {
+  const sections = quick ? quickReferenceSections(entry.materials) : referenceSections(entry.materials);
   return (argumentsOnly ? sections.slice(0, 2) : sections).map(([heading, lines]) => (
     <div key={heading}>
       <h4>{heading}</h4>
@@ -87,7 +87,10 @@ export default function ReferenceBank({ user }) {
   const [retry, setRetry] = useState(0);
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
+  const [day, setDay] = useState("");
+  const [dueOnly, setDueOnly] = useState(false);
   const [selected, setSelected] = useState([]);
+  const [includeDetails, setIncludeDetails] = useState(false);
   const [recalling, setRecalling] = useState(null);
   const [message, setMessage] = useState("");
   const [now, setNow] = useState(Date.now);
@@ -116,6 +119,8 @@ export default function ReferenceBank({ user }) {
   const topics = [...new Set(entries.map(entry => entry.topic))];
   const searchTerms = searchKey(search).split(/\s+/).filter(Boolean);
   const visible = entries.filter(entry => {
+    if (day && Number(day) !== entry.day) return false;
+    if (dueOnly && revisionStatus(entry.revision, now) !== "Due for revision") return false;
     if (topic && topic !== entry.topic) return false;
     if (!searchTerms.length) return true;
     const text = searchKey(`Day ${entry.day} Tag ${entry.day} ${entry.topic} ${referenceSections(entry.materials).flat(2).join(" ")}`);
@@ -125,7 +130,7 @@ export default function ReferenceBank({ user }) {
   const download = chosen => {
     setMessage("");
     try {
-      buildReferenceBankPdf(chosen).save("Falowen-C1-Reference-Bank.pdf");
+      buildReferenceBankPdf(chosen, { detailed: includeDetails }).save("Falowen-C1-Reference-Bank.pdf");
       setMessage("Revision book prepared.");
     } catch {
       setMessage("Could not create the PDF. Try again.");
@@ -155,12 +160,15 @@ export default function ReferenceBank({ user }) {
       {entries.length > 0 && <>
         <div className="reference-filters">
           <label>Search<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Day, topic or word" /></label>
+          <label>Day<select value={day} onChange={event => setDay(event.target.value)}><option value="">All days</option>{Array.from({ length: 28 }, (_, i) => i + 1).map(value => <option key={value} value={value}>Day {value}{entries.some(entry => entry.day === value) ? "" : " (not saved)"}</option>)}</select></label>
+          <label className="reference-check"><input type="checkbox" checked={dueOnly} onChange={event => setDueOnly(event.target.checked)} /> Due for revision</label>
           <label>Topic<select value={topic} onChange={event => setTopic(event.target.value)}>
             <option value="">All topics</option>
             {topics.map(value => <option key={value}>{value}</option>)}
           </select></label>
         </div>
         <div className="reference-actions">
+          <label className="reference-check"><input type="checkbox" checked={includeDetails} onChange={event => setIncludeDetails(event.target.checked)} /> Include detailed explanations in PDF</label>
           <button type="button" style={styles.secondaryButton} disabled={!selected.length}
             onClick={() => download(entries.filter(entry => selected.includes(entry.assignmentKey)))}>Export selected topics ({selected.length})</button>
           <button type="button" style={styles.secondaryButton} onClick={() => download(entries)}>Export complete bank</button>
@@ -187,7 +195,7 @@ export default function ReferenceBank({ user }) {
               </div>
               {reviewing
                 ? <Recall entry={entry} onReview={review} onClose={() => setRecalling(null)} />
-                : <details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details>}
+                : <><div lang="de" className="reference-materials"><h4>Quick Revision</h4><Materials entry={entry} quick /></div><details><summary>View revision materials</summary><div lang="de" className="reference-materials"><Materials entry={entry} /></div></details></>}
             </article>
           );
         })}

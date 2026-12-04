@@ -1,11 +1,11 @@
 import { jsPDF } from "jspdf";
 import regularFont from "../assets/reference-bank/NotoSans-Regular.ttf?inline";
 import boldFont from "../assets/reference-bank/NotoSans-Bold.ttf?inline";
-import { referenceSections } from "./referenceBank";
+import { referenceSections, quickReferenceSections } from "./referenceBank";
 
 const pdfText = text => text.normalize("NFC");
 
-export function buildReferenceBankPdf(entries) {
+export function buildReferenceBankPdf(entries, { detailed = false } = {}) {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
   for (const [style, source] of [["normal", regularFont], ["bold", boldFont]]) {
     const filename = `NotoSans-${style}.ttf`;
@@ -65,7 +65,7 @@ export function buildReferenceBankPdf(entries) {
     pdf.addPage();
     toc[index].destination = pdf.getNumberOfPages();
     header(`Tag ${entry.day}   /   ${entry.topic}`);
-    for (const [heading, lines] of referenceSections(entry.materials)) {
+    for (const [heading, lines] of (detailed ? referenceSections(entry.materials) : quickReferenceSections(entry.materials))) {
       if (y > height - footerSpace - 55) {
         pdf.addPage();
         y = margin;
