@@ -1,3 +1,4 @@
+import LessonRevisionPanel from "./LessonRevisionPanel";
 import "./AdvancedWorkbookLayout.css";
 import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
@@ -406,7 +407,8 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
     : normalizedLevel === "B2"
       ? getB2DayTabs(day)
       : B2_C1_WORKBOOK_TABS;
-  const rotatingTabs = gamePath ? baseTabs.map(tab => tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab) : baseTabs;
+  const lessonTabs = normalizedLevel === "C1" ? baseTabs.flatMap(tab => tab.key === "finish" ? [{ key: "revision", label: "Revision", description: "My mistakes" }, tab] : [tab]) : baseTabs;
+  const rotatingTabs = gamePath ? lessonTabs.map(tab => tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab) : lessonTabs;
   const rotatingKeys = useMemo(() => new Set(rotatingTabs.map((tab) => tab.key)), [rotatingTabs]);
   const requestedView = useMemo(
     () => normalizeAdvancedSectionView(new URLSearchParams(location.search || "").get("view") || ""),
@@ -447,9 +449,10 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
         renderLegacyGrammarPanel={false}
       />
     </div>
+    {normalizedLevel === "C1" && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: "C1" }} embedded />}
     {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
-    {normalizedLevel === "C1" && activeTab !== "game" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
+    {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>
   );
 };

@@ -48,6 +48,8 @@ const ADVANCED_ALIASES = Object.freeze({
   finish: "finish",
   complete: "finish",
   review: "review",
+  revision: "revision",
+  mistakes: "revision",
   read: "lesen",
   reading: "lesen",
   lesen: "lesen",
