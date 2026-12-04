@@ -22,7 +22,7 @@ const marking = {
   referenceMaterials: result,
 };
 
-async function setup(page, { omitAppendix = false } = {}) {
+async function setup(page, { omitAppendix = false, failFirstSave = false } = {}) {
   const requests = [];
   await page.route("**/src/context/AuthContext.js*", route => route.fulfill({
     contentType: "text/javascript",
@@ -37,7 +37,9 @@ async function setup(page, { omitAppendix = false } = {}) {
     contentType: "text/javascript",
     body: `
       const entries = new Map();
+      let failNextSave = ${JSON.stringify(failFirstSave)};
       export const saveReferenceEntry = async (user, entry) => {
+        if (failNextSave) { failNextSave = false; throw Object.assign(new Error("Offline"), { code: "unavailable" }); }
         const exists = entries.has(entry.assignmentKey);
         entries.set(entry.assignmentKey, { ...entry, revision: { step: 0, dueAt: Date.now() - 1000 } });
         return exists ? "updated" : "saved";
@@ -72,11 +74,12 @@ test("Day 3 marking, replacement, recall, transfer and PDF", async ({ page }, te
   await page.getByRole("button", { name: "Analyse my text" }).click();
   await expect(page.getByText(marking.summary, { exact: false }).first()).toBeVisible();
   expect(requests[0].referenceBank.day).toBe(3);
-  await page.getByRole("button", { name: "Save to Reference Bank" }).click();
+  // Successful marking automatically saves the reference entry.
   await expect(page.getByText("Reference Bank entry saved.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Reference Bank" })).toBeVisible();
   await page.getByRole("button", { name: "Analyse again" }).click();
-  await page.getByRole("button", { name: "Save to Reference Bank" }).click();
   await expect(page.getByText("Reference Bank entry updated.")).toBeVisible();
+  expect(requests).toHaveLength(2);
   await page.getByRole("link", { name: "Open Reference Bank" }).click();
   await expect(page.getByRole("navigation", { name: "C1 Course Book sections" }).getByRole("button", { name: "Reference Bank" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: result.topic })).toHaveCount(1);
@@ -139,4 +142,16 @@ test("a lower-level Course Book does not expose the German C1 Reference Bank", a
   await expect(page.getByRole("heading", { name: "Reference Bank", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Reference Bank", exact: true })).toHaveCount(0);
   expect(requests).toHaveLength(0);
+});
+
+
+test("automatic Reference Bank save failure exposes a working retry", async ({ page }) => {
+  await setup(page, { failFirstSave: true });
+  await page.goto("/browser-tests/reference-bank.html");
+  await page.getByRole("textbox", { name: "Your opinion essay" }).fill(draft);
+  await page.getByRole("button", { name: "Analyse my text" }).click();
+  await expect(page.getByText("Reconnect to save this entry.")).toBeVisible();
+  await page.getByRole("button", { name: "Save to Reference Bank" }).click();
+  await expect(page.getByText("Reference Bank entry saved.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Reference Bank" })).toBeVisible();
 });
