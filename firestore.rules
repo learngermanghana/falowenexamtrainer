@@ -280,7 +280,8 @@ service cloud.firestore {
 
     function validReferenceBankEntry(data, entryId) {
       return data.keys().hasOnly(['uid', 'language', 'level', 'day', 'assignmentKey', 'topic',
-                                  'materials', 'version', 'revision', 'updatedAt']) &&
+                                  'materials', 'version', 'revision', 'updatedAt', 'personalNotes']) &&
+        (!('personalNotes' in data) || (data.personalNotes is string && data.personalNotes.size() <= 1000)) &&
         data.uid == request.auth.uid && data.language == 'german' && data.level == 'C1' &&
         data.version == 1 && data.day is int && data.day >= 1 && data.day <= 28 &&
         data.assignmentKey == (
