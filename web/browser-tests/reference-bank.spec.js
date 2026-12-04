@@ -97,7 +97,7 @@ test("Day 3 marking, replacement, recall, transfer and PDF", async ({ page }, te
   await expect(page.getByText(/Vier-Tage-Woche/)).toBeVisible();
   await page.getByRole("button", { name: "Close practice" }).click();
   await page.getByText("View revision materials").click();
-  await expect(page.getByText("Dabei ist zu berücksichtigen, dass …")).toBeVisible();
+  await expect(page.getByText("Dabei ist zu berücksichtigen, dass …", { exact: true }).first()).toBeVisible();
   await page.getByRole("searchbox", { name: "Search" }).fill("glaubwurdigkeit");
   await expect(page.getByRole("heading", { name: result.topic })).toBeVisible();
   await page.getByRole("combobox", { name: "Topic" }).selectOption(result.topic);

@@ -44,6 +44,7 @@ const TimedAssignmentContext = createContext({
   setAgreed: () => {},
   start: () => {},
   startBusy: false,
+  retryCloudCheck: () => {},
 });
 
 export const useTimedAssignment = () => useContext(TimedAssignmentContext);
@@ -182,10 +183,17 @@ export default function SharedTimedAssignment({
   );
   const [attemptState, setAttemptState] = useState(() => (enabled ? (localSession ? "active" : "loading") : "disabled"));
   const [cloudState, setCloudState] = useState(() => (enabled && attemptRef ? "loading" : "local"));
+  const [cloudRetry, setCloudRetry] = useState(0);
   const [status, setStatus] = useState("");
   const [warningMessage, setWarningMessage] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [startBusy, setStartBusy] = useState(false);
+  const retryCloudCheck = useCallback(() => {
+    setStatus("");
+    setCloudState("loading");
+    setCloudRetry(value => value + 1);
+  }, []);
+
   const reviewUnlocked = isTimedAssignmentReviewUnlocked({
     attemptState,
     progress: assignmentProgress,
@@ -313,6 +321,7 @@ export default function SharedTimedAssignment({
     localSession,
     normalizedLevel,
     autoSubmit,
+    cloudRetry,
   ]);
 
   const markExpired = useCallback(() => {
@@ -517,6 +526,7 @@ export default function SharedTimedAssignment({
     setAgreed,
     start,
     startBusy,
+    retryCloudCheck,
   }), [
     agreed,
     assignmentLocked,
@@ -537,6 +547,7 @@ export default function SharedTimedAssignment({
     session,
     start,
     startBusy,
+    retryCloudCheck,
     status,
     warningMessage,
   ]);
@@ -571,6 +582,7 @@ export function TimedAssignmentPanel({ studyMode = false } = {}) {
     setAgreed,
     start,
     startBusy,
+    retryCloudCheck,
   } = timed;
 
   const active = attemptState === "active" && secondsLeft > 0;
@@ -693,6 +705,11 @@ export function TimedAssignmentPanel({ studyMode = false } = {}) {
         </p>
       )}
 
+      {cloudError && !reviewOpen ? (
+        <button type="button" onClick={retryCloudCheck} style={{ ...styles.secondaryButton, width: "fit-content" }}>
+          Retry checking timed attempt
+        </button>
+      ) : null}
       {status && !reviewOpen ? <p role="status" style={{ margin: 0, color: "#9f1239", fontWeight: 800 }}>{status}</p> : null}
     </section>
   );

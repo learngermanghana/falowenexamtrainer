@@ -178,7 +178,7 @@ test("A1 Day 17 starts counting immediately while the cloud write is pending", a
   expect(screen.getByText(/Timed practice · 25 minutes/)).toBeInTheDocument();
   expect(screen.getByText("Teil 1 Sprechen, Teil 2 Hören and Teil 3 Lesen")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("checkbox"));
-  act(() => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Start/ })); await Promise.resolve(); });
   expect(screen.getByLabelText("1500 seconds remaining")).toBeInTheDocument();
   expect(screen.getByTestId("lock")).toHaveTextContent("false");
 
@@ -219,7 +219,7 @@ test("failed cloud acknowledgement rolls back the optimistic countdown without u
   const log = jest.spyOn(console, "error").mockImplementation(() => {});
   render(<Harness level="A1" assignmentKey="A1-11" />);
   fireEvent.click(screen.getByRole("checkbox"));
-  act(() => fireEvent.click(screen.getByRole("button", { name: /^Start/ })));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Start/ })); await Promise.resolve(); });
   expect(screen.getByLabelText("1500 seconds remaining")).toBeInTheDocument();
   await act(async () => {});
   await act(async () => rejectStart(new Error("permission-denied")));
@@ -296,6 +296,27 @@ test("A1 Day 16 never starts the timer when server authorization is rejected", a
   expect(screen.getByTestId("lock")).toHaveTextContent("true");
   expect(screen.queryByLabelText(/seconds remaining/)).not.toBeInTheDocument();
   expect(screen.getByText(/Active Full Course access is required/)).toBeInTheDocument();
+  expect(localStorage.getItem(buildTimedAssignmentStorageKey("A1-9", "A1"))).toBeNull();
+  log.mockRestore();
+});
+
+test("A1 Day 16 can retry cloud verification without consuming a timed attempt", () => {
+  let fail;
+  onSnapshot.mockImplementation((_ref, next, onError) => {
+    snapshot = next;
+    fail = onError;
+    next({ exists: () => false });
+    return unsubscribe;
+  });
+  const log = jest.spyOn(console, "error").mockImplementation(() => {});
+  render(<Harness level="A1" assignmentKey="A1-9" />);
+  act(() => fail({ code: "unavailable" }));
+  expect(screen.getByRole("button", { name: "Retry checking timed attempt" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /^Start/ })).toBeDisabled();
+  act(() => fireEvent.click(screen.getByRole("button", { name: "Retry checking timed attempt" })));
+  expect(onSnapshot).toHaveBeenCalledTimes(2);
+  expect(screen.queryByRole("button", { name: "Retry checking timed attempt" })).not.toBeInTheDocument();
+  expect(setDoc).not.toHaveBeenCalled();
   expect(localStorage.getItem(buildTimedAssignmentStorageKey("A1-9", "A1"))).toBeNull();
   log.mockRestore();
 });
