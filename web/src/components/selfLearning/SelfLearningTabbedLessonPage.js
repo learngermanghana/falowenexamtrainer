@@ -1,3 +1,4 @@
+import LessonRevisionPanel from "../LessonRevisionPanel";
 import React, { useEffect, useState } from "react";
 import AppBackButton from "../navigation/AppBackButton";
 
@@ -48,6 +49,7 @@ export default function SelfLearningTabbedLessonPage({ lesson }) {
 
   return <div style={{ ...styles.container, display: "grid", gap: 16 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
+      <LessonRevisionPanel lesson={lesson} />
     <header style={{ borderRadius: 20, overflow: "hidden", border: "1px solid #e5e7eb", boxShadow: "0 18px 40px rgba(15,23,42,.12)", background: "#fff" }}>
       <div style={{ minHeight: 250, backgroundImage: `linear-gradient(90deg, rgba(15,23,42,.88), rgba(15,23,42,.42)), url(${lesson.heroImage || DEFAULT_HERO})`, backgroundSize: "cover", backgroundPosition: "center", color: "#fff", padding: "28px clamp(18px,4vw,36px)", display: "grid", alignContent: "end", gap: 16 }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
