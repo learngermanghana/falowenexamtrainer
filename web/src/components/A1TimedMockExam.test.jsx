@@ -36,7 +36,7 @@ describe("A1 timed mock exam", () => {
     expect(getA1MockExamDurationSeconds("A1-14.1")).toBe(30 * 60);
   });
 
-  test("starts a persistent 30-minute mock for Day 20", () => {
+  test("does not allow a local-only timed attempt when the learner is signed out", () => {
     render(
       <MemoryRouter initialEntries={["/workbook"]}>
         <Routes><Route path="/workbook" element={<A1TimedMockExam assignment={{ assignmentKey: "A1-12.3" }}><TimedAssignmentPanel /></A1TimedMockExam>} /></Routes>
@@ -45,14 +45,13 @@ describe("A1 timed mock exam", () => {
 
     const unlockButton = screen.getByRole("button", { name: "Start 30-minute mock" });
     expect(unlockButton).toBeDisabled();
-    expect(document.querySelector("[data-a1-timed-mock-exam]")).toHaveAttribute("data-assignment-locked", "true");
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(unlockButton);
 
-    expect(screen.getByText("30:00")).toBeInTheDocument();
-    expect(document.querySelector("[data-a1-timed-mock-exam]")).toHaveAttribute("data-assignment-locked", "false");
-    const saved = JSON.parse(window.localStorage.getItem(buildA1MockExamStorageKey("A1-12.3")));
-    expect(saved.endsAt - Date.now()).toBe(getA1MockExamDurationSeconds("A1-12.3") * 1000);
+    expect(document.querySelector("[data-a1-timed-mock-exam]")).toHaveAttribute("data-assignment-locked", "true");
+    expect(screen.queryByText("30:00")).not.toBeInTheDocument();
+    expect(screen.getByText(/Sign in again and reconnect/)).toBeInTheDocument();
+    expect(window.localStorage.getItem(buildA1MockExamStorageKey("A1-12.3"))).toBeNull();
   });
 
   test("keeps preparation tabs open while assignment and submission tabs are locked", () => {

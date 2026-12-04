@@ -115,6 +115,22 @@ const writeLocalSession = (assignmentKey, level, session) => {
 
 const remainingSeconds = getTimedAssignmentRemainingSeconds;
 
+export function timedStartErrorMessage(error) {
+  const code = String(error?.code || "").toLowerCase();
+  const message = String(error?.message || "");
+  if (code.includes("permission-denied")) {
+    return "Timed work was not authorized for this account. Check your active course enrollment with Falowen support. No timer was started.";
+  }
+  if (code.includes("unauthenticated") || /sign in again/i.test(message)) {
+    return "Your sign-in has expired. Sign in again before starting timed work. No attempt was used.";
+  }
+  if (/course access|enrollment|expired|full course|trial/i.test(message)) {
+    return message + " No timed attempt was used.";
+  }
+  return "Falowen could not confirm the timed attempt online. Check your connection and try again; your saved draft remains available.";
+}
+
+
 const warningForSeconds = (secondsLeft) => {
   if (secondsLeft <= 60 && secondsLeft > 0) return { threshold: 60, label: "1 minute remaining" };
   if (secondsLeft <= 300 && secondsLeft > 60) return { threshold: 300, label: "5 minutes remaining" };
@@ -357,57 +373,60 @@ export default function SharedTimedAssignment({
 
   const start = useCallback(async () => {
     if (!enabled || !agreed || startBusy || attemptState !== "none" || reviewUnlocked) return;
-    if (attemptRef && cloudState !== "ready") {
+    // Timed work must be server-authorized; a local-only clock could otherwise
+    // look started while no server attempt exists to protect the submission.
+    if (!attemptRef || !currentUser?.uid) {
+      setStatus("Sign in again and reconnect before starting timed work. No attempt was used.");
+      return;
+    }
+    if (cloudState !== "ready") {
       setStatus("Falowen is still checking whether this timed attempt was already used.");
       return;
     }
 
-    const now = Date.now();
-    const nextSession = {
-      startedAt: now,
-      endsAt: now + (durationSeconds * 1000),
-      durationSeconds,
-    };
-
-    startWritePendingRef.current = true;
     setStartBusy(true);
     setStatus("");
     setWarningMessage("");
-    // The student should see the countdown on the first click, not only after
-    // a slow cloud write resolves or the page is refreshed.
-    writeLocalSession(assignmentKey, normalizedLevel, nextSession);
-    expiryHandledRef.current = false;
-    warningThresholdsRef.current = new Set();
-    setSession(nextSession);
-    setSecondsLeft(durationSeconds);
-    setAttemptState("active");
-    setAgreed(false);
-
     try {
-      if (attemptRef && currentUser?.uid) {
-        await ensureCourseSubmissionAccess(currentUser, { force: true });
-        await setDoc(attemptRef, {
-          studentId: currentUser.uid,
-          studentEmail: currentUser.email || "",
-          timerRecord: true,
-          assignmentKey: String(assignmentKey || "").trim().toUpperCase(),
-          level: normalizedLevel,
-          status: "active",
-          startedAt: serverTimestamp(),
-          clientStartedAt: now,
-          durationSeconds,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      }
-
+      // Request the short-lived server grant before displaying a running clock.
+      // A rejected enrollment or unavailable access endpoint must not consume
+      // an attempt or misleadingly begin a countdown.
+      await ensureCourseSubmissionAccess(currentUser, { force: true });
+      const now = Date.now();
+      const nextSession = {
+        startedAt: now,
+        endsAt: now + (durationSeconds * 1000),
+        durationSeconds,
+      };
+      startWritePendingRef.current = true;
+      // Keep the first-click countdown responsive after the access check.
+      writeLocalSession(assignmentKey, normalizedLevel, nextSession);
+      expiryHandledRef.current = false;
+      warningThresholdsRef.current = new Set();
+      setSession(nextSession);
+      setSecondsLeft(durationSeconds);
+      setAttemptState("active");
+      setAgreed(false);
+      await setDoc(attemptRef, {
+        studentId: currentUser.uid,
+        studentEmail: currentUser.email || "",
+        timerRecord: true,
+        assignmentKey: String(assignmentKey || "").trim().toUpperCase(),
+        level: normalizedLevel,
+        status: "active",
+        startedAt: serverTimestamp(),
+        clientStartedAt: now,
+        durationSeconds,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
     } catch (error) {
       console.error("Could not start timed assignment", error);
       writeLocalSession(assignmentKey, normalizedLevel, null);
       setSession(null);
       setSecondsLeft(durationSeconds);
       setAttemptState("none");
-      setStatus("This timed attempt could not be started. It may already have been used or Falowen is offline.");
+      setStatus(timedStartErrorMessage(error));
     } finally {
       startWritePendingRef.current = false;
       setStartBusy(false);
