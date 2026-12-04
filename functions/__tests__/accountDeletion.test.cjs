@@ -38,9 +38,13 @@ test("purge waits for deadline and preserves financial records",async()=>{
  await api._purgeDueAccounts({db,auth,storage,purgeSheets:async()=>{}});assert.deepEqual(events,[]);
  rows.set("accountDeletionRequests/student",{status:"pending",deleteAt:"2000-01-01T00:00:00Z"});
  rows.set("writingSubmissions/essay",{uid:"student"});rows.set("paystackInitRequests/payment",{uid:"student"});
+ rows.set("learnerReferenceBank/student__german__C1__C1-1.3",{uid:"student"});
+ rows.set("learnerReferenceBank/another__german__C1__C1-1.3",{uid:"another"});
  await api._purgeDueAccounts({db,auth,storage,purgeSheets:async()=>{}});
  assert.ok(!rows.has("writingSubmissions/essay"));assert.ok(rows.has("paystackInitRequests/payment"));
  assert.ok(events.indexOf("auth")>events.indexOf("delete:writingSubmissions/essay"));
+ assert.ok(!rows.has("learnerReferenceBank/student__german__C1__C1-1.3"));
+ assert.ok(rows.has("learnerReferenceBank/another__german__C1__C1-1.3"));
 });
 test("failed cleanup remains blocked and keeps identity for retry",async()=>{
  const {api,db,rows,storage}=fixture();

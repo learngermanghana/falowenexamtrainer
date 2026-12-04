@@ -565,6 +565,8 @@ const readPracticeProgress = (key) => {
   }
 };
 
+const ReferenceBank = React.lazy(() => import("./ReferenceBank"));
+
 const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" }) => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -603,7 +605,17 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
   const assignedLevel = levels.includes(resolvedDefaultLevel) ? resolvedDefaultLevel : levels[0] || "";
   const selectedCourseLevel = levelChoice?.assignedLevel === assignedLevel && levels.includes(levelChoice.level)
     ? levelChoice.level : assignedLevel;
-  const setSelectedCourseLevel = level => setLevelChoice({ assignedLevel, level });
+  const referenceLink = new URLSearchParams(location.search).get("referenceBank") === "1";
+  const canOpenReferenceBank = Boolean(user?.uid && !isFrenchProgram && (!trialLevel || (trialLevel === "C1" && day1Available)) &&
+    studentProfile?.accountType !== "exam_only" && !studentProfile?.levelEnrollmentCheckPending &&
+    !studentProfile?.levelEnrollmentCheckError && levels.includes("C1") &&
+    !studentProfile?.blockedEnrollmentLevels?.includes("C1"));
+  const displayedCourseLevel = canOpenReferenceBank && referenceLink ? "C1" : selectedCourseLevel;
+  const setSelectedCourseLevel = level => {
+    setLevelChoice({ assignedLevel, level });
+    if (referenceLink) navigate("/campus/course");
+  };
+  const referenceOpen = canOpenReferenceBank && referenceLink;
   const [activeSubTab, setActiveSubTab] = useState("courseBook");
   const [courseSubmitOpen, setCourseSubmitOpen] = useState(false);
 
@@ -931,6 +943,25 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
       className={usesSharedA2B1Design ? "course-book a2-b1-course-book" : "course-book"}
       style={{ display: "grid", gap: 14, paddingBottom: 80 }}
     >
+      {canOpenReferenceBank && displayedCourseLevel === "C1" && activeSubTab === "courseBook" ? (
+        <nav aria-label="C1 Course Book sections" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <button type="button" aria-pressed={!referenceOpen}
+            style={referenceOpen ? styles.secondaryButton : styles.primaryButton}
+            onClick={() => {
+              setLevelChoice({ assignedLevel, level: "C1" });
+              if (referenceOpen) navigate("/campus/course");
+            }}>Lessons</button>
+          <button type="button" aria-pressed={referenceOpen}
+            style={referenceOpen ? styles.primaryButton : styles.secondaryButton}
+            onClick={() => !referenceOpen && navigate("/campus/course?referenceBank=1")}>Reference Bank</button>
+        </nav>
+      ) : null}
+      {referenceOpen ? (
+        <React.Suspense fallback={<p role="status">Loading Reference Bank…</p>}>
+          <ReferenceBank key={user.uid} user={user} />
+        </React.Suspense>
+      ) : null}
+
       {activeSubTab === "classMembers" ? (
         isSelfLearningLevel ? (
           <section role="status" style={{ ...styles.card, borderColor: "#bfdbfe", background: "#eff6ff", color: "#1e3a8a", padding: 14 }}>
@@ -962,7 +993,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
         </section>
       ) : null}
 
-      {activeSubTab === "courseBook" ? (
+      {activeSubTab === "courseBook" && !referenceOpen ? (
         <>
           <section className="course-book-hero" style={courseBookStyles.hero}>
             <div data-a1-coursebook-hero-header="true" style={courseBookStyles.heroHeader}>

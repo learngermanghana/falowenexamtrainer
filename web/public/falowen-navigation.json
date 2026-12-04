@@ -108,6 +108,18 @@
       ]
     },
     {
+      "id": "c1-reference-bank",
+      "label": "Reference Bank",
+      "route": "/campus/course?referenceBank=1",
+      "purpose": "Find private revision materials saved after marking German C1 Course Book writing on Days 1–28, practise active recall and export PDFs.",
+      "requiresLogin": true,
+      "aliases": [
+        "C1 writing revision",
+        "test my memory",
+        "argument bank"
+      ]
+    },
+    {
       "id": "music",
       "label": "Music",
       "route": "/campus/music",

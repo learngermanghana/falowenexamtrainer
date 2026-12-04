@@ -299,7 +299,7 @@ const toLegacyRubric = (normalized) => {
   return rubric;
 };
 
-export const markLetterWithAI = async ({ text, level, studentName, program, submissionContext, promptType, previousText, previousFeedback, taskId, taskContext, idToken }) => {
+export const markLetterWithAI = async ({ text, level, studentName, program, submissionContext, promptType, previousText, previousFeedback, taskId, taskContext, idToken, referenceBank }) => {
   const response = await axios.post(
     `${backendUrl}/writing/mark`,
     {
@@ -313,6 +313,7 @@ export const markLetterWithAI = async ({ text, level, studentName, program, subm
       previousFeedback,
       taskId,
       taskContext,
+      ...(referenceBank ? { referenceBank } : {}),
     },
     { headers: authHeaders(idToken) }
   );

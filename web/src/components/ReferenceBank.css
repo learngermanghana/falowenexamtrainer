@@ -1,0 +1,83 @@
+.reference-bank,
+.reference-entry,
+.reference-recall {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reference-bank {
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.reference-entry {
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+}
+
+.reference-bank h2,
+.reference-bank h3,
+.reference-bank p {
+  margin: 0;
+}
+
+.reference-bank p {
+  line-height: 1.5;
+}
+
+.reference-actions,
+.reference-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.reference-filters > label {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.reference-filters label,
+.reference-recall label {
+  display: grid;
+  gap: 6px;
+}
+
+.reference-filters input,
+.reference-filters select,
+.reference-recall textarea {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.reference-check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+}
+
+.reference-bank button,
+.reference-bank summary {
+  min-height: 44px;
+}
+
+.reference-bank summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+.reference-bank li {
+  white-space: pre-line;
+  margin: 0 0 8px;
+}

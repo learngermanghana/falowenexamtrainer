@@ -348,7 +348,7 @@ export default function StandardFourStageLessonPage({ lesson, canonicalLesson = 
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
           {fullEssay ? (<>
-            <EmbeddedWritingPracticePanel />
+            <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={fieldLabel}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(e) => setProgress((old) => ({ ...old, aiWritingDone: e.target.checked }))} />I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
           </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
         </WritingCheatSheetTabs>

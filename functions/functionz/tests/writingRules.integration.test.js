@@ -69,17 +69,18 @@ const clearAuthEmulator = () =>
     method: "DELETE",
   });
 
-const fields = (values) => ({
-  fields: Object.fromEntries(
-    Object.entries(values).map(([key, value]) => [
-      key,
-      typeof value === "number"
-        ? { integerValue: String(value) }
-        : typeof value === "boolean"
-          ? { booleanValue: value }
-          : { stringValue: String(value) },
-    ]),
-  ),
+const encode = value => {
+  if (value === null) return { nullValue: null };
+  if (value instanceof Date) return { timestampValue: value.toISOString() };
+  if (typeof value === "number") return { integerValue: String(value) };
+  if (typeof value === "boolean") return { booleanValue: value };
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(encode) } };
+  if (typeof value === "object") return { mapValue: fields(value) };
+  return { stringValue: value };
+};
+
+const fields = values => ({
+  fields: Object.fromEntries(Object.entries(values).map(([key, value]) => [key, encode(value)])),
 });
 
 const write = async (token, path, values) => {
@@ -117,8 +118,9 @@ const ownedWritingCases = [
   ["writingFeedback", (uid) => `writingFeedback/${uid}-feedback`],
 ];
 
+jest.setTimeout(30000);
+
 describe("private writing Firestore rules", () => {
-  beforeAll(() => jest.setTimeout(30000));
   afterAll(async () => {
     await clearAuthEmulator();
   });
@@ -220,4 +222,54 @@ describe("private writing Firestore rules", () => {
       ).status,
     ).toBe(403);
   });
+
+  it("isolates C1 Reference Bank records and requires an active course grant for saves and reviews", async () => {
+    const [owner, other] = await Promise.all([signUp("reference-owner"), signUp("reference-other")]);
+    const uid = owner.localId;
+    const path = `learnerReferenceBank/${uid}__german__C1__C1-1.3`;
+    const profile = { uid, level: "C1", program: "german", paymentStatus: "paid" };
+    const grant = {
+      uid, profileId: uid, profileFields: profile, mode: "full", levels: ["C1"], expiresAtMs: Date.now() + 600000,
+    };
+    const point = { claim: "Quellen prüfen", reason: "Das stützt die Einschätzung.", example: "Ein Faktencheck." };
+    const data = {
+      uid, level: "C1", version: 1, assignmentKey: "C1-1.3", day: 3, language: "german",
+      topic: "Fake News und Algorithmen",
+      materials: { original: [point], suggested: [point, point], vocabulary: [{ term: "die Glaubwürdigkeit", meaning: "credibility" }], phrases: ["Zunächst lässt sich feststellen, dass …"], mistakes: [] },
+      revision: { step: 0, dueAt: Date.now() + 86400000 }, updatedAt: new Date(),
+    };
+    expect((await read(owner.idToken, path)).status).toBe(404);
+    expect((await read(other.idToken, path)).status).toBe(403);
+    expect((await write(owner.idToken, path, data)).status).toBe(403);
+    expect((await write("owner", `students/${uid}`, profile)).ok).toBe(true);
+    expect((await write("owner", `courseSubmissionAccess/${uid}`, grant)).ok).toBe(true);
+    expect((await write(owner.idToken, path, { ...data, day: 4 })).status).toBe(403);
+    expect((await write(owner.idToken, path, { ...data, language: "swahili" })).status).toBe(403);
+    expect((await write(owner.idToken, path, data)).ok).toBe(true);
+    expect((await read(owner.idToken, path)).ok).toBe(true);
+    expect((await read(other.idToken, path)).status).toBe(403);
+    expect((await write(other.idToken, path, data)).status).toBe(403);
+    expect((await write(owner.idToken, path, { ...data, topic: "Medienkompetenz" })).ok).toBe(true);
+
+    const list = (token, ownerUid, scoped = true) => fetch(`${DB_URL}:runQuery`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ structuredQuery: {
+        from: [{ collectionId: "learnerReferenceBank" }], limit: 28,
+        ...(scoped ? { where: { compositeFilter: { op: "AND", filters:
+          Object.entries({ uid: ownerUid, level: "C1", language: "german" }).map(([fieldPath, value]) => ({
+            fieldFilter: { field: { fieldPath }, op: "EQUAL", value: encode(value) },
+          })),
+        } } } : {}),
+      } }),
+    });
+    const ownerList = await list(owner.idToken, uid);
+    expect(ownerList.ok).toBe(true);
+    expect((await ownerList.json()).filter(row => row.document)).toHaveLength(1);
+    expect((await list(other.idToken, uid)).status).toBe(403);
+    expect((await list(owner.idToken, uid, false)).status).toBe(403);
+    expect((await write("owner", `courseSubmissionAccess/${uid}`, { ...grant, expiresAtMs: 1 })).ok).toBe(true);
+    expect((await write(owner.idToken, path, data)).status).toBe(403);
+  });
+
 });

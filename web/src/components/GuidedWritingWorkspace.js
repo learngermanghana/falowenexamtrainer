@@ -1,3 +1,5 @@
+import SaveReferenceBankButton from "./SaveReferenceBankButton";
+import { referenceRequest } from "../lib/referenceBank";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
@@ -273,6 +275,7 @@ export default function GuidedWritingWorkspace({
   const sync = useRef({ base: null, dirty: false, saving: null, conflict: false });
   const [analysisStatus, setAnalysisStatus] = useState("idle");
   const [analysisError, setAnalysisError] = useState("");
+  const [referenceResult, setReferenceResult] = useState(null);
   const [copyMessage, setCopyMessage] = useState("");
 
   const opinionMode = isOpinionWritingTask(config);
@@ -503,6 +506,7 @@ export default function GuidedWritingWorkspace({
 
     setAnalysisStatus("loading");
     setAnalysisError("");
+    setReferenceResult(null);
     try {
       const data = await markLetterWithAI({
         text: draft,
@@ -513,6 +517,9 @@ export default function GuidedWritingWorkspace({
         program: studentProfile?.program,
         submissionContext: "course-guided-writing-analysis",
         promptType: formalMode ? "formal-letter" : "argument",
+        referenceBank: referenceRequest({
+          user, level: config.level, day: lessonDay, program: studentProfile?.program, writingPrompt: promptText,
+        }),
       });
       const normalized = normalizeWritingFeedback(
         data?.structuredFeedback ?? data,
@@ -548,6 +555,9 @@ export default function GuidedWritingWorkspace({
         analysisUpdatedAt: new Date().toISOString(),
       }));
       setWritingHistory((old) => dedupeAttempts([historyRecord, ...old]));
+      if (data.referenceMaterials) setReferenceResult({
+        uid: userId, entry: data.referenceMaterials, draft, key: historyRecord.createdAt,
+      });
       await saveWritingAttempt({
         userId,
         studentCode,
@@ -914,6 +924,8 @@ export default function GuidedWritingWorkspace({
               draft={finalEssay}
               structuredFeedback={state.analysisFeedback}
             />
+            {referenceResult?.draft === finalEssay.trim() && !state.feedbackStale &&
+              <SaveReferenceBankButton result={referenceResult} day={lessonDay} />}
           </div>
         ) : null}
       </section>
