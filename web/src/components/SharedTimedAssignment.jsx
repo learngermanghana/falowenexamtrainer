@@ -184,15 +184,16 @@ export default function SharedTimedAssignment({
   const [attemptState, setAttemptState] = useState(() => (enabled ? (localSession ? "active" : "loading") : "disabled"));
   const [cloudState, setCloudState] = useState(() => (enabled && attemptRef ? "loading" : "local"));
   const [cloudRetry, setCloudRetry] = useState(0);
+  const [status, setStatus] = useState("");
+  const [warningMessage, setWarningMessage] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [startBusy, setStartBusy] = useState(false);
   const retryCloudCheck = useCallback(() => {
     setStatus("");
     setCloudState("loading");
     setCloudRetry(value => value + 1);
   }, []);
-  const [status, setStatus] = useState("");
-  const [warningMessage, setWarningMessage] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [startBusy, setStartBusy] = useState(false);
+
   const reviewUnlocked = isTimedAssignmentReviewUnlocked({
     attemptState,
     progress: assignmentProgress,
