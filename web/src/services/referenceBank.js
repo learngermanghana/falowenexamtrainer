@@ -29,6 +29,7 @@ export async function saveReferenceEntry(user, entry) {
     transaction.set(ref, {
       uid: user.uid, day, assignmentKey, topic, materials, version, language, level,
       revision: initialRevision(),
+      ...(typeof previous?.personalNotes === 'string' ? { personalNotes: previous.personalNotes } : {}),
       updatedAt: serverTimestamp(),
     });
     return previous ? "updated" : "saved";
@@ -47,5 +48,18 @@ export async function reviewReferenceEntry(user, entry, recalled) {
     const revision = nextRevision(current.revision, recalled);
     if (revision !== current.revision) transaction.update(ref, { revision });
     return revision;
+  });
+}
+
+export async function savePersonalNotes(user, entry, notes) {
+  if (!user?.uid || !isReferenceEntry(entry) || typeof notes !== "string" || notes.length > 1000) throw new Error("Invalid personal notes.");
+  await ensureCourseSubmissionAccess(user);
+  const ref = doc(db, COLLECTION, referenceEntryId(user.uid, entry));
+  return runTransaction(db, async transaction => {
+    const current = (await transaction.get(ref)).data();
+    if (!current || current.uid !== user.uid) throw new Error("Saved entry not found.");
+    if ((current.personalNotes || "") !== (entry.personalNotes || "")) throw new Error("Notes changed on another device. Reopen revision.");
+    transaction.update(ref, { personalNotes: notes.trim(), updatedAt: serverTimestamp() });
+    return notes.trim();
   });
 }

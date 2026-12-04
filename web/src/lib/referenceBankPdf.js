@@ -65,7 +65,7 @@ export function buildReferenceBankPdf(entries, { detailed = false } = {}) {
     pdf.addPage();
     toc[index].destination = pdf.getNumberOfPages();
     header(`Tag ${entry.day}   /   ${entry.topic}`);
-    for (const [heading, lines] of (detailed ? referenceSections(entry.materials) : quickReferenceSections(entry.materials))) {
+    for (const [heading, lines] of (detailed ? referenceSections(entry.materials) : quickReferenceSections(entry.materials)).filter(([heading]) => heading !== "Typische Fehler")) {
       if (y > height - footerSpace - 55) {
         pdf.addPage();
         y = margin;
@@ -74,6 +74,7 @@ export function buildReferenceBankPdf(entries, { detailed = false } = {}) {
       for (const line of lines.length ? lines : ["Keine Einträge."]) write(line);
       y += 6;
     }
+    if (entry.personalNotes) { write("Eigene Notizen", { bold: true }); write(entry.personalNotes); }
   });
 
   for (const { tocPage, start, height: rowHeight, destination } of toc) {

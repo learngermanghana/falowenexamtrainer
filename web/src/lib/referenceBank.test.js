@@ -1,4 +1,4 @@
-import { quickReferenceSections, initialRevision, nextRevision, referenceRequest, revisionStatus } from "./referenceBank";
+import { quickReferenceSections, initialRevision, nextRevision, referenceRequest, revisionStatus, revisionThemes, dailyRevisionEntries } from "./referenceBank";
 
 const DAY = 86400000;
 
@@ -40,5 +40,14 @@ test("quick revision caps complete lines at 100 words including headings", () =>
   expect(sections.flat(2).join(" ").split(/\s+/).length).toBeLessThanOrEqual(100);
   expect(sections.flat(2)).toContain(claim);
   expect(sections.flat(2).join(" ")).not.toContain("Not in quick view");
-  expect(sections.find(([heading]) => heading === "Typische Fehler")[1].length).toBeLessThanOrEqual(2);
+  expect(sections.some(([heading]) => heading === "Typische Fehler")).toBe(false);
+});
+
+test("media arguments connect to multiple themes without AI", () => {
+  expect(revisionThemes({topic:"Fake News",materials:{original:[{claim:"Medienkompetenz und Algorithmen"}],suggested:[]}})).toEqual(["Gesellschaft","Bildung","Technologie"]);
+});
+test("daily revision prioritizes at most three overdue lessons", () => {
+  const entries = [4,2,1,3,5].map(day => ({day,revision:{step:0,dueAt:day}}));
+  expect(dailyRevisionEntries(entries,4).map(x=>x.day)).toEqual([1,2,3]);
+  expect(dailyRevisionEntries(entries,0)).toEqual([]);
 });
