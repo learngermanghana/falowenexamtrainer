@@ -74,6 +74,7 @@ export function buildReferenceBankPdf(entries, { detailed = false } = {}) {
       for (const line of lines.length ? lines : ["Keine Einträge."]) write(line);
       y += 6;
     }
+    if (entry.personalNotes) { write("Eigene Notizen", { bold: true }); write(entry.personalNotes); }
   });
 
   for (const { tocPage, start, height: rowHeight, destination } of toc) {
