@@ -77,6 +77,9 @@ const SW_CAROUSEL_COPY = [
 ];
 WORDING.sw = WORDING.en.map((slide, index) => ({ ...slide, ...SW_CAROUSEL_COPY[index] }));
 
+const GAME_SLIDE_COPY = {"en":{"kicker":"FALOWEN STORY ADVENTURES","title":"Learn German through","accent":"interactive games.","desc":"Meet Lukas, solve everyday missions and practise German with story adventures and curriculum-based games.","action":"Explore German games"},"de":{"kicker":"FALOWEN ABENTEUER","title":"Lerne Deutsch mit","accent":"interaktiven Spielen.","desc":"Begleite Lukas, löse Aufgaben aus dem Alltag und übe Deutsch mit Geschichten und Lernspielen.","action":"Deutschspiele entdecken"},"fr":{"kicker":"AVENTURES FALOWEN","title":"Apprenez l’allemand avec","accent":"des jeux interactifs.","desc":"Suivez Lukas et pratiquez l’allemand dans des situations du quotidien.","action":"Découvrir les jeux"},"sw":{"kicker":"MICHEZO YA FALOWEN","title":"Jifunze Kijerumani kwa","accent":"michezo shirikishi.","desc":"Fuata hadithi ya Lukas na ufanye mazoezi ya Kijerumani katika hali za kila siku.","action":"Gundua michezo"}};
+for (const language of Object.keys(WORDING)) WORDING[language].splice(2,0,{...GAME_SLIDE_COPY[language],href:"/learn-german-with-games",kind:"games"});
+
 const CLASS_COPY = {
   en: { title:"Find your next class", label:"NEXT INTAKE", generic:"Start your German journey", desc:"A clear foundation. A tutor to guide you.", date:"Next intake", schedule:"Class schedule", format:"Learning format", online:"Live online classes", zone:"Time zone", pending:"See available classes", times:"View meeting times", cta:"View class details & register", other:"Already learning German?", explore:"Explore classes", loading:"Loading upcoming classes…", benefits:["Live online lessons","Lesson recordings","Structured workbooks"] },
   de: { title:"Finde deinen nächsten Kurs", label:"NÄCHSTER KURSSTART", generic:"Starte deine Deutschreise", desc:"Eine klare Grundlage. Begleitung durch eine Lehrkraft.", date:"Kursstart", schedule:"Unterrichtszeiten", format:"Unterrichtsform", online:"Live-Online-Unterricht", zone:"Zeitzone", pending:"Verfügbare Kurse ansehen", times:"Unterrichtszeiten ansehen", cta:"Kursdetails & Anmeldung", other:"Du lernst bereits Deutsch?", explore:"Kurse entdecken", loading:"Kurse werden geladen…", benefits:["Live-Online-Unterricht","Aufzeichnungen","Arbeitsbücher"] },
@@ -147,6 +150,14 @@ function SlideIllustration({kind,language,art}) {
         <div className="falowen-slide-music-caption"><span>Follow the lyrics</span><span>Listen & learn</span></div>
       </div>
     </div>
+  );
+  if(kind==="games") return (
+    <div className="falowen-slide-illustration" aria-hidden="true"><div className="falowen-slide-paper">
+      <div className="falowen-slide-paper-label">FALOWEN · STORY ADVENTURES</div>
+      <strong>Lukas lernt Deutsch</strong><small>Folge 1 · Lukas' erster Schultag</small>
+      <svg viewBox="0 0 240 110" width="100%" role="presentation"><rect width="240" height="110" rx="12" fill="#d9edf7"/><circle cx="30" cy="23" r="12" fill="#eec66b"/><path d="M0 84Q65 48 130 78T240 60V110H0Z" fill="#96bc9a"/><rect x="145" y="37" width="75" height="60" fill="#fff1d8"/><path d="M137 38L182 10L228 38Z" fill="#527b94"/><rect x="174" y="65" width="18" height="32" fill="#936e50"/><circle cx="65" cy="47" r="13" fill="#e3ac83"/><path d="M52 47Q46 26 65 29Q84 29 78 45L65 37Z" fill="#8d603c"/><rect x="52" y="62" width="27" height="25" rx="8" fill="#67ae90"/><path d="M58 86L53 102M73 86L80 102" stroke="#344e65" strokeWidth="8" strokeLinecap="round"/></svg>
+      <div className="falowen-slide-answer selected">Guten Morgen, Lukas!</div><div className="falowen-slide-progress"><span /></div>
+    </div></div>
   );
   if(kind==="chatgpt") return (
     <div className="falowen-slide-illustration" aria-hidden="true">
