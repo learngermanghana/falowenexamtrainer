@@ -4,9 +4,9 @@ const { validateLyrics } = require("../../../server/musicLyrics.cjs");
 const read = file => fs.readFileSync(path.resolve(process.cwd(),file),"utf8");
 
 describe("Falowen Music studio lyrics for published R2 tracks", () => {
-  test("shares 84 current Admin reference drafts after retiring the old A2-1.1 placeholder as visibly unverified reference texts", () => {
+  test("shares 88 current Admin reference drafts after retiring the old A2-1.1 placeholder as visibly unverified reference texts", () => {
     const drafts=JSON.parse(read("public/music/studio-drafts.json"));
-    expect(drafts.tracks).toHaveLength(84);
+    expect(drafts.tracks).toHaveLength(88);
     const day13=drafts.tracks.filter(entry=>entry.level==="A1"&&entry.day===13);
     expect(day13).toHaveLength(1);
     expect(day13[0]).toMatchObject({assignmentKey:"A1-3.5",title:"Die Rechnung im Café"});
