@@ -86,3 +86,7 @@ For questions about the title or grammar topic of a specific Falowen day, prefer
 - Course assignment scores belong in Results, not the Exams Room.
 - Signed-in homepage: use View full class schedule on the next live class card for the assigned timetable.
 - Billing offers Pay balance or Continue payment when available. A checkout return is not proof of payment: refresh status and inspect transaction history before paying again.
+
+## German learning games
+
+- https://www.falowen.app/learn-german-with-games — public game overview and free A1 sample; full course games require eligible enrollment. A1 Story Adventures has 22 episodes; higher-level story upgrades are in development.
