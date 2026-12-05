@@ -75,8 +75,8 @@ describe("A1 lesson links preserve the lesson resource hub", () => {
   );
 
   it("keeps the Day 1 teacher, AI, grammar and workbook resources configured for their separate stages", () => {
-    expect(getTeacherVideoUrls(1, "0.1")).toContain("https://youtu.be/jXUJ3VTBlcE");
-    expect(getAiVideoUrls(1, "0.1")).toContain("https://youtu.be/5WIMkENgdGE");
+    expect(getTeacherVideoUrls(1, "0.1")).toEqual(["https://youtu.be/zH8U7npZ7jQ"]);
+    expect(getAiVideoUrls(1, "0.1")).toContain("https://youtu.be/jZUBwUUtzJw");
     expect(getA1GrammarRoute({ day: 1, chapter: "0.1" })).toBe(
       "/campus/course/basic-greetings-goodbyes-and-how-you-are-day-1",
     );
@@ -88,7 +88,7 @@ describe("A1 lesson links preserve the lesson resource hub", () => {
   it("keeps the Day 2 Chapter 1.1 resources configured for their separate stages", () => {
     expect(getTeacherVideoUrls(2, "1.1")).toEqual([]);
     expect(getTeacherVideoUrls(2, "0.2")).toEqual([]);
-    expect(getAiVideoUrls(2, "0.2")).toEqual([]);
+    expect(getAiVideoUrls(2, "0.2")).toEqual(["https://youtu.be/mjI8Zvc6cFs"]);
     expect(getAiVideoUrls(2, "1.1")).toEqual([]);
     expect(getA1GrammarRoute({ day: 2, chapter: "1.1" })).toBe("");
     expect(getConfiguredInAppWorkbookResourceRoute({ level: "A1", day: 2, chapter: "1.1" })).toBe(
