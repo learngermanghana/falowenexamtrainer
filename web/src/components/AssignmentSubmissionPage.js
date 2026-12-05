@@ -53,6 +53,7 @@ import { validateA2B1WorkbookSubmissionSections } from "./a2B1WorkbookSectionPro
 const SUBMISSION_COLLECTION = "submissions";
 const DRAFT_COLLECTION = "submissionDrafts";
 const LOCK_COLLECTION = "submissionLocks";
+const SCORE_COLLECTION = "scores";
 const MIN_SUBMISSION_CHARACTERS = 20;
 const MIN_RESUBMISSION_IMPROVEMENT_WORDS = 8;
 const MIN_RESUBMISSION_IMPROVEMENT_CHARACTERS = 25;
@@ -902,6 +903,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   }, [automaticSubmissionId, user?.uid]);
   const [recentSubmissions, setRecentSubmissions] = useState([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [publishedReview, setPublishedReview] = useState(null);
   const [submissionDataLoaded, setSubmissionDataLoaded] = useState(false);
   const [timedAutoSubmitCheck, setTimedAutoSubmitCheck] = useState(0);
   const [cooldownNow, setCooldownNow] = useState(() => Date.now());
@@ -1344,6 +1346,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       if (refreshInFlight) return;
       if (!db || !user?.uid) {
         setRecentSubmissions([]);
+        setPublishedReview(null);
         setLockedChapters(new Set());
         setLockInfoByChapterKey({});
         setDraftsByAssignment({});
@@ -1401,6 +1404,40 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
             const entryLevel = normalizeLevel(entry.level || selectedSubmitLevel);
             return entryLevel === "GENERAL" || accessibleSubmitLevels.includes(entryLevel);
           });
+        // Published Results can contain a tutor mark even when the original
+        // submission has not received its score. Never count score projections
+        // as additional submission attempts. Only look up the signed-in profile's
+        // student code, and only when this selected assignment has an attempt.
+        const selectedKey = normalizeAssignmentIdentity(selectedCanonicalAssignmentKey);
+        const selectedAttempts = entries.filter(entry =>
+          selectedKey && [entry.assignmentKey, entry.canonicalAssignmentKey, entry.assignmentId, entry.assignment_id]
+            .some(key => normalizeAssignmentIdentity(key) === selectedKey) &&
+          (isSubmissionAttemptStatus(entry.status) || Number(entry.attemptNumber || entry.attempt || 0) > 0)
+        );
+        let reviewRows = [];
+        const codes = [...new Set([studentCode, String(studentCode || "").toLowerCase(), String(studentCode || "").toUpperCase()].filter(Boolean))];
+        if (codes.length && selectedAttempts.length && getLatestSubmissionScore(selectedAttempts) === null) {
+          const scoresRef = collection(db, SCORE_COLLECTION);
+          const responses = await Promise.allSettled(
+            ["studentcode", "studentCode"].map(field =>
+              getDocs(query(scoresRef, where(field, "in", codes)))
+            )
+          );
+          if (!active) return;
+          const byId = new Map();
+          responses.forEach(response => {
+            if (response.status !== "fulfilled") return;
+            response.value.docs.forEach(snapshot => {
+              const row = snapshot.data() || {};
+              const ownerCode = String(row.studentCode || row.studentcode || "").trim().toLowerCase();
+              if (ownerCode && codes.some(code => String(code).trim().toLowerCase() === ownerCode)) {
+                byId.set(snapshot.id, row);
+              }
+            });
+          });
+          reviewRows = [...byId.values()];
+        }
+        setPublishedReview({ uid: user.uid, assignmentKey: selectedKey, rows: reviewRows });
         setRecentSubmissions(entries);
 
         // Locks
@@ -1493,7 +1530,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       window.removeEventListener("focus", refreshWhenVisible);
       document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
-  }, [accessibleSubmitLevels, assignmentOptions, buildChapterKey, selectedCanonicalAssignmentKey, selectedSubmitLevel, user?.uid]);
+  }, [accessibleSubmitLevels, assignmentOptions, buildChapterKey, selectedCanonicalAssignmentKey, selectedSubmitLevel, studentCode, user?.uid]);
 
   // When assignment changes, pull draft text (if any) into editor.
   useEffect(() => {
@@ -1575,10 +1612,43 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     }, 0);
   }, [isSameSelectedAssignment, recentSubmissions]);
 
-  const latestSelectedAssignmentScore = useMemo(
-    () => getLatestSubmissionScore(recentSubmissions, isSameSelectedAssignment),
-    [isSameSelectedAssignment, recentSubmissions]
-  );
+  const latestSelectedAssignmentScore = useMemo(() => {
+    const submissionScore = getLatestSubmissionScore(recentSubmissions, isSameSelectedAssignment);
+    if (submissionScore !== null) return submissionScore;
+    if (publishedReview?.uid !== user?.uid ||
+        publishedReview?.assignmentKey !== normalizeAssignmentIdentity(selectedCanonicalAssignmentKey)) return null;
+
+    const attempts = recentSubmissions.filter(entry => isSameSelectedAssignment(entry) &&
+      (isSubmissionAttemptStatus(entry.status) || Number(entry.attemptNumber || entry.attempt || 0) > 0));
+    if (!attempts.length) return null;
+    const latestAttempt = attempts.slice().sort((a, b) =>
+      (Number(b.attemptNumber || b.attempt || 0) - Number(a.attemptNumber || a.attempt || 0)) ||
+      ((toDateValue(b.resubmittedAt || b.submittedAt || b.createdAt)?.getTime() || 0) -
+        (toDateValue(a.resubmittedAt || a.submittedAt || a.createdAt)?.getTime() || 0))
+    )[0];
+    const latestNumber = Number(latestAttempt.attemptNumber || latestAttempt.attempt || attempts.length);
+    const latestTime = toDateValue(latestAttempt.resubmittedAt || latestAttempt.submittedAt || latestAttempt.createdAt)?.getTime() || 0;
+    const reviewedRows = publishedReview.rows.filter(row => {
+      if (!isSameSelectedAssignment(row)) return false;
+      if (row.submissionId) return row.submissionId === latestAttempt.id;
+      const number = Number(row.attemptNumber || row.attempt || row.attempt_number || 0);
+      if (number) return number === latestNumber;
+      // Legacy projections without an attempt id must not unlock a later
+      // unreviewed resubmission using an older attempt's mark.
+      const reviewedAt = toDateValue(row.markedAt || row.scoredAt || row.updatedAt || row.date || row.createdAt)?.getTime() || 0;
+      return latestNumber === 1 || Boolean(latestTime && reviewedAt >= latestTime);
+    }).map(row => ({
+      ...row,
+      score: row.score ?? row.finalScore ?? row.percentage ?? row.mark ?? row.grade,
+      createdAt: row.createdAt || row.date,
+      previousScore: null,
+    }));
+    // The server also refuses retries when a matching published mark is a pass.
+    if (reviewedRows.some(row => (getSubmissionScore(row) ?? -1) >= PASS_THRESHOLD_SCORE)) {
+      return Math.max(...reviewedRows.map(row => getSubmissionScore(row) ?? -1));
+    }
+    return getLatestSubmissionScore(reviewedRows);
+  }, [isSameSelectedAssignment, recentSubmissions, publishedReview, selectedCanonicalAssignmentKey, user?.uid]);
 
   const selectedAssignmentPassedFromSubmission = useMemo(() => {
     if (typeof latestSelectedAssignmentScore === "number") {
