@@ -1,3 +1,4 @@
+import storyCatalog from "../data/a1StoryCatalog.json";
 import React,{useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link,useSearchParams} from "react-router-dom";
