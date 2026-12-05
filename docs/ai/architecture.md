@@ -187,6 +187,15 @@ GameScene provides original inline SVG environments for library cards and select
 
 The level library derives 100 XP once per completed chapter from existing completion saves or new best-star records. Restaurant, railway, interview, pharmacy and bank games record the highest earned one-to-three stars under account-keyed localStorage keys; replay cannot reduce stars or stack XP. Legacy completion receives XP but no invented performance stars. Other activities without completion signals remain untracked. These rewards are device-local, optional, and never academic grades or course progress.
 
+Completed games offer an optional next activity in the same CEFR level, ordered
+by the existing chapter library, and a return to the current lesson. The last
+activity offers the study link alone. Scored games award one to three stars
+using incorrect attempts, retaining existing game-specific thresholds.
+Open-ended decision and speaking activities award a participation star.
+Legacy saves with no record of incorrect attempts keep their completion, and
+a fresh replay can earn stars. Kiswahili decision games keep their participation
+reward and link to the next published lesson game where available.
+
 The library features the first unfinished interactive activity and displays the count of activities with saved completion on this device. This count is not official curriculum progress; some older scenarios do not save completion. A2 Days 17 and 18 add fictional pharmacy vocabulary (asking staff for advice, not selecting treatment) and bank arithmetic worlds through the shared CurriculumGame renderer. Their completion flags are account-scoped browser storage, separate from legacy saves. Optional speech uses only locally installed German voices; no network fallback. The illustrated scenes react to correct answers and respect reduced motion. No backend, billing or grading changes.
 
 The German Campus Games tab (`/campus/games`) presents a day-ordered, level-first A1–C1 chapter library. The active learner level is selected by default. Cards show the canonical curriculum day, chapter, topic and game name; both Day 16 A1 chapters retain distinct assignment IDs. The existing `?chapter=` and `?level=&day=` deep links open the exact chapter game. A1–B1 lesson Game tabs use the same CurriculumGame component; B2/C1 retain their chapter-specific links. There is no standalone city mode, adventure menu or mission passport in this library. Character selection appears only inside the relevant mapped adventure. The active game links back to its exact Course Book day and preserves the chapter code for A1 days with multiple chapters.

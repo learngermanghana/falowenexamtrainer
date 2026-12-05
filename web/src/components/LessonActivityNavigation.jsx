@@ -98,11 +98,11 @@ export function LessonActivityNavigation({
   );
 }
 
-export function LessonGamePanel({ assignmentKey, level, day }) {
+export function LessonGamePanel({ assignmentKey, level, day, onBackToStudy }) {
   const uid = useContext(ReadingStudentContext);
   const game = getTopicGame(level, day);
   const mission = assignmentKey ? missionById(assignmentKey) : null;
   const storageKey = uid ? "falowen:city:v1:" + uid : undefined;
-  if (game || (mission && storageKey)) return <CurriculumGame chapter={mission} topic={game} storageKey={storageKey} />;
+  if (game || (mission && storageKey)) return <CurriculumGame chapter={mission} topic={game} storageKey={storageKey} onBackToStudy={onBackToStudy} />;
   return <section className="lesson-activity-panel" aria-label="Game"><p>{mission ? "Sign in to play this chapter game." : "No game is available for this lesson."}</p></section>;
 }

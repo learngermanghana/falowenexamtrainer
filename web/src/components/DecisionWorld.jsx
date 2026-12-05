@@ -1,3 +1,4 @@
+import GameCompletion from "./GameCompletion";
 import GameNpcDialogue from "./GameNpcDialogue";
 import AdvancedGameScene from "./AdvancedGameScene";
 import { playAdvance } from "./gameAudio.js";
@@ -198,7 +199,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       {focused && done && <div className="interview-dialogue">
         <h3 ref={taskRef} tabIndex={-1}>{copy.summary}</h3>
         <p role="status">{saveFailed ? copy.saveError : copy.complete}</p>
-        <button type="button" onClick={replay}>{copy.replay}</button>
+        <button type="button" onClick={replay}>{copy.replay}</button><GameCompletion/>
       </div>}
       <CompletionDetails {...(focused ? { className: "decision-history" } : {})}>
         {focused && <summary>Entscheidungen und Auswertung</summary>}
@@ -242,7 +243,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         {academic && <C1AcademicDefense id={id} world={world} history={history} claim={researchClaim} links={researchLinks} response={findingResponse}/>}
         {!focused && <>
           <p role="status">{copy.complete}</p>
-          <button type="button" onClick={replay}>{copy.replay}</button>
+          <button type="button" onClick={replay}>{copy.replay}</button><GameCompletion/>
         </>}
       </> : <>
         <div className="interview-dialogue">

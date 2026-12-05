@@ -1,4 +1,5 @@
-import { playAnswer, playAdvance } from "./gameAudio.js";
+import GameCompletion, { useGameRetries } from "./GameCompletion";
+import { playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState} from "react";
 import {PLACES,MISSIONS,newGame,restoreCity,moveCity,completeAnswer,arrived,targetFor} from "../data/falowenCity";
 import {getCharacter} from "../data/falowenSupermarket";
@@ -7,6 +8,7 @@ import "./CampusGamesPage.css";
 
 export default function ChapterDirectionsGame({storageKey,character}){
  const [state,setState]=useState(()=>{try{return restoreCity(localStorage.getItem(storageKey));}catch{return newGame();}});
+ const retries = useGameRetries({ resumed: state.mission > 0 || state.question > 0, slot: "adventure" });
  const [step,setStep]=useState(0);
  const [heading,setHeading]=useState("down");
  const [trail,setTrail]=useState(()=>[state.position]);
@@ -33,6 +35,7 @@ export default function ChapterDirectionsGame({storageKey,character}){
  }
  function restart(){
   if(!finished&&!window.confirm("Restart this adventure? Your best XP will be kept."))return;
+  retries.reset();
   setTrail([newGame().position]);setStep(0);setHeading("down");setState({...newGame(),best:state.best});setChoice(null);setHint(false);setNotice("");
  }
  function onKeyDown(e){
@@ -68,12 +71,12 @@ export default function ChapterDirectionsGame({storageKey,character}){
     <p role="status" className="city-caption">{notice||"Follow the roads. Use the buttons or focus the controls and use arrow keys."}</p>
    </div>
    <div className="city-task">
-    {finished?<><span className="city-eyebrow">ABENTEUER ABGESCHLOSSEN</span><h2>Sehr gut gemacht!</h2><p>Du hast alle drei Missionen abgeschlossen.</p><strong>300 XP · All locations completed</strong><button onClick={restart}>Play again</button></>:<>
+    {finished?<><span className="city-eyebrow">ABENTEUER ABGESCHLOSSEN</span><h2>Sehr gut gemacht!</h2><p>Du hast alle drei Missionen abgeschlossen.</p><strong>300 XP · All locations completed</strong><button onClick={restart}>Play again</button><GameCompletion errors={retries.errors}/></>:<>
      <span className="city-eyebrow">MISSION {state.mission+1} / {MISSIONS.length} · {target.name}</span>
      {!atTarget?<><h2>{mission.directions}</h2><button className="city-secondary" onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Hide hint":"I need a hint"}</button>{hint&&<p>{mission.hint}</p>}</>:<>
       <p className="city-caption">Angekommen! · Question {state.question+1} of {mission.questions.length}</p>
       <h2>{question.prompt}</h2>
-      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>{playAnswer(i===question.correct);setChoice(i);}}>{option}</button>)}
+      {question.choices.map((option,i)=><button key={i} className={"city-option "+(choice===i?(i===question.correct?"correct":"incorrect"):"")} disabled={choice===question.correct} onClick={()=>{retries.checkAnswer(i===question.correct);setChoice(i);}}>{option}</button>)}
       <div role="status">{choice!==null&&(choice===question.correct?<p>Richtig! {question.feedback}</p>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>)}</div>
       {choice===question.correct&&<button onClick={advance}>{state.question+1===mission.questions.length?(state.mission===MISSIONS.length-1?"Finish game":"Next mission"):"Next question"}</button>}
      </>}

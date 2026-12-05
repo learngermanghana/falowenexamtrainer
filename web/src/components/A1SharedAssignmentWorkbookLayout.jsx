@@ -423,7 +423,7 @@ export default function A1SharedAssignmentWorkbookLayout({
         <A1StudyPartner key={assignmentKey} lesson={{ ...assignment, kind: "assignment" }} section={availableSections.find(section => section.key === visibleActiveTab)?.label || ({ overview: "Overview", grammar: "Grammar", music: "Music", dictionary: "Vocabulary", assignment: "Assignment preparation" }[visibleActiveTab] || "")} />
       )}
 
-      {visibleActiveTab === "game" && <LessonGamePanel assignmentKey={assignmentKey} />}
+      {visibleActiveTab === "game" && <LessonGamePanel assignmentKey={assignmentKey} onBackToStudy={() => openTab("overview")} />}
       <div data-workbook-content>
         <div data-workbook-panel={overviewTab} hidden={visibleActiveTab !== overviewTab}>{overview}</div>
         {hasGrammar ? (

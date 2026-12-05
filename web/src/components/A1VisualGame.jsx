@@ -1,3 +1,4 @@
+import GameCompletion from "./GameCompletion";
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useState,useRef} from "react";
 import "./A1SceneGame.css";
@@ -7,19 +8,19 @@ import { MovementActor } from "./GameMovement";
 import {getCharacter} from "../data/falowenSupermarket";
 import {VISUAL_GAMES,FAMILY_PEOPLE,CLOTHES,COLORS,correctVisualAnswer} from "../data/a1VisualGames";
 
-export default function A1VisualGame({id,progress,character,onAnswer,onReplay,onBack}){
+export default function A1VisualGame({id,progress,character,onAnswer,onReplay,onBack,errors,onCheck=playAnswer}){
  const game=VISUAL_GAMES[id];
  if(!game)return null;
  return <section className="a1-visual-game city-dialogue" aria-label={game.name}>
   <button type="button" className="city-secondary" onClick={onBack}>Back to chapter</button>
   <h3>{game.icon} {game.name}</h3>
   <p className="city-caption">Visual game · {progress.best?"Badge earned":progress.next+" / "+game.rounds.length+" rounds"}</p>
-  {progress.next===game.rounds.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Alle drei Runden geschafft. Visual game badge earned!</p><button type="button" onClick={onReplay}>Play visual game again</button><button type="button" className="city-secondary" onClick={onBack}>Continue chapter practice</button></div>:
-  <VisualRound key={id+":"+progress.next} id={id} game={game} round={progress.next} character={character} onAnswer={onAnswer}/>}
+  {progress.next===game.rounds.length?<div className="city-receipt"><h3>Sehr gut gemacht!</h3><p>Alle drei Runden geschafft. Visual game badge earned!</p><button type="button" onClick={onReplay}>Play visual game again</button><button type="button" className="city-secondary" onClick={onBack}>Continue chapter practice</button><GameCompletion errors={errors}/></div>:
+  <VisualRound key={id+":"+progress.next} id={id} game={game} round={progress.next} character={character} onAnswer={onAnswer} onCheck={onCheck}/>}
  </section>;
 }
 
-function VisualRound({id,game,round,character,onAnswer}){
+function VisualRound({id,game,round,character,onAnswer,onCheck}){
  const task=game.rounds[round], [value,setValue]=useState({}),[selected,setSelected]=useState(null),[checked,setChecked]=useState(false);
  const advanced=useRef(false);
  const correct=checked&&correctVisualAnswer(id,round,value);
@@ -36,7 +37,7 @@ function VisualRound({id,game,round,character,onAnswer}){
   <span className="city-eyebrow">RUNDE {round+1} / {game.rounds.length}</span>
   <h4 lang="de">{task.prompt}</h4>
   {game.kind==="family"?<FamilyBoard character={character} round={round} value={value} selected={selected} choose={choose} assign={assign} locked={correct}/>:game.kind==="clothes"?<ClothesBoard character={character} value={value} assign={assign} locked={correct}/>:<RoomBoard character={character} round={round} value={value} choose={item=>{setValue({object:item});setChecked(false);}} place={place=>assign("place",place)} locked={correct}/>}
-  {!correct&&<button type="button" onClick={()=>{playAnswer(correctVisualAnswer(id,round,value));setChecked(true);}}>Überprüfen</button>}
+  {!correct&&<button type="button" onClick={()=>{onCheck(correctVisualAnswer(id,round,value));setChecked(true);}}>Überprüfen</button>}
   {checked&&<p role="status">{correct?"Richtig! "+task.feedback:"Noch nicht richtig. Schau dir die Aufgabe noch einmal an."}</p>}
   {correct&&<button type="button" onClick={()=>{if(advanced.current)return;advanced.current=true;playAdvance(round+1===game.rounds.length);onAnswer(value);}}>{round+1===game.rounds.length?"Finish visual game":"Nächste Runde"}</button>}
  </>;

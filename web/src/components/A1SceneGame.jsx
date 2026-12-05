@@ -21,7 +21,7 @@ const menu = { Pizza: "🍕", Wasser: "🥛", Tee: "☕", Brot: "🥖", Käse: "
 const dragType = "application/x-falowen-item";
 export const hasChapterScene = id => Object.hasOwn(scenes, id);
 
-export default function A1SceneGame({ mission, round, character, onNext }) {
+export default function A1SceneGame({ mission, round, character, onNext, onCheck = playAnswer }) {
   const scene = scenes[mission.id];
   const step = mission.steps[round];
   return (
@@ -31,12 +31,12 @@ export default function A1SceneGame({ mission, round, character, onNext }) {
         <strong>{step ? `Round ${round + 1} / ${mission.steps.length}` : "✓ Complete"}</strong>
       </header>
       {step && <SceneRound key={round} scene={scene.kind} step={step} round={round}
-        character={character} onNext={onNext} finished={round + 1 === mission.steps.length} />}
+        character={character} onNext={onNext} onCheck={onCheck} finished={round + 1 === mission.steps.length} />}
     </section>
   );
 }
 
-function SceneRound({ scene, step, round, character, onNext, finished }) {
+function SceneRound({ scene, step, round, character, onNext, onCheck, finished }) {
   const [selected, setSelected] = useState([]);
   const [wrong, setWrong] = useState(false);
   const [attempted,setAttempted]=useState(null);
@@ -52,25 +52,25 @@ function SceneRound({ scene, step, round, character, onNext, finished }) {
     if (solved) return;
     setAttempted(item);
     if (item !== step.answer) {
-      playAnswer(false);
+      onCheck(false);
       setWrong(true);
       return;
     }
     setWrong(false);
-    playAnswer(true);
+    onCheck(true);
     setSelected([item]);
   }
   function addItem(item) {
     if (solved || selected.includes(item) || !step.options.includes(item)) return;
     setAttempted(item);
     if (!step.answer.includes(item)) {
-      playAnswer(false);
+      onCheck(false);
       setWrong(true);
       return;
     }
     setWrong(false);
     const next = [...selected, item];
-    if (isCorrect(step, next)) playAnswer(true);
+    if (isCorrect(step, next)) onCheck(true);
     else playGameSound("click");
     setSelected(next);
   }

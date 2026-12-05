@@ -1,3 +1,4 @@
+import GameCompletion, { useGameRetries } from "./GameCompletion";
 import AdvancedGameScene from "./AdvancedGameScene";
 import {sceneKind} from "./GameScene";
 import { playAdvance, playGameSound } from "./gameAudio.js";
@@ -61,13 +62,14 @@ function RiverGame({ game }) {
           <p>{totals.trust > 0 ? "Die Nachbarschaft hat Gründe, dem Team wieder zu vertrauen." : "Das Vertrauen ist gesunken. Welche Zusage könntest du mit einer Handlung belegen?"}</p>
           <p>{riverFollowUp[game.level]}</p>
           <button type="button" onClick={() => setDecisions([])}>Erneut spielen</button>
+          <GameCompletion participation />
         </>
       )}
     </>
   );
 }
 
-function SentenceRound({ sentence, onReplay }) {
+function SentenceRound({ sentence, onReplay, retries }) {
   const words = sentence.split(" ");
   const chunkSize = Math.ceil(words.length / 3);
   const chunks = Array.from({ length: Math.ceil(words.length / chunkSize) }, (_, index) =>
@@ -88,7 +90,11 @@ function SentenceRound({ sentence, onReplay }) {
         {chunks.map((_, index) => chunks.length - index - 1).map((index) => (
           <button key={index} type="button" disabled={selected.includes(index)} onClick={() => {
             const next = [...selected, index];
-            if (next.length === chunks.length) playGameSound(next.every((item, position) => item === position) ? "complete" : "retry");
+            if (next.length === chunks.length) {
+              const correctOrder = next.every((item, position) => item === position);
+              if (!correctOrder) retries.recordError();
+              playGameSound(correctOrder ? "complete" : "retry");
+            }
             setSelected(next);
           }}>
             {chunks[index]}
@@ -96,7 +102,7 @@ function SentenceRound({ sentence, onReplay }) {
         ))}
       </div>
       {complete && <p role="status">{correct ? "Der Satz stimmt!" : "Die Satzteile stehen noch nicht in der richtigen Reihenfolge."}</p>}
-      {correct ? <button type="button" onClick={onReplay}>Erneut spielen</button> : (
+      {correct ? <><button type="button" onClick={onReplay}>Erneut spielen</button><GameCompletion errors={retries.errors}/></> : (
         <button type="button" disabled={!selected.length} onClick={() => setSelected([])}>Satz zurücksetzen</button>
       )}
     </>
@@ -106,15 +112,17 @@ function SentenceRound({ sentence, onReplay }) {
 function ScenarioGame({ game }) {
   const [choice, setChoice] = useState("");
   const [replay, setReplay] = useState(0);
+  const retries = useGameRetries();
   const options = (game.day + replay) % 2 ? [game.alternative, game.suggested] : [game.suggested, game.alternative];
   const success = choice === game.suggested;
-  const restart = () => { setReplay(replay + 1); setChoice(""); };
+  const restart = () => { setReplay(replay + 1); setChoice(""); retries.reset(); };
   return (
     <>
       <AdvancedGameScene kind={sceneKind(game.level+":"+game.day+" "+game.title)} level={game.level} phase={success?"done":choice?"retry":"ready"}/>
       <p>{game.situation}</p>
       <div className="topic-game-options" role="group" aria-label="Deine Entscheidung">
         {options.map((option) => <button key={option} type="button" aria-pressed={choice === option} disabled={success} onClick={() => {
+          if (option !== game.suggested) retries.recordError();
           playGameSound(option === game.suggested ? (game.level === "A2" ? "success" : "complete") : "retry");
           setChoice(option);
         }}>{option}</button>)}
@@ -128,8 +136,8 @@ function ScenarioGame({ game }) {
       {success && (
         <>
           <p>{followUp[game.level]}</p>
-          {game.level === "A2" ? <SentenceRound sentence={game.suggested} onReplay={restart} /> : (
-            <button type="button" onClick={restart}>Erneut spielen</button>
+          {game.level === "A2" ? <SentenceRound sentence={game.suggested} onReplay={restart} retries={retries} /> : (
+            <><button type="button" onClick={restart}>Erneut spielen</button><GameCompletion errors={retries.errors}/></>
           )}
         </>
       )}

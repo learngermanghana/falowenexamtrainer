@@ -44,3 +44,37 @@
 @keyframes a1-starter-rain{50%{transform:translateY(5px)}}
 @keyframes a1-starter-sun{50%{filter:brightness(1.25);transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.a1-starter-world .visual-mission-object[data-correct] :is(svg,.visual-object-symbol),.a1-starter-world .starter-clock-workshop[data-solved] svg,.a1-starter-world .starter-letter>span{animation:none!important}}
+
+.curriculum-game-player .game-completion {
+  display: grid;
+  gap: .5rem;
+  margin-block-start: .9rem;
+}
+.curriculum-game-player .game-completion p {
+  margin: 0;
+}
+.curriculum-game-player .game-completion-stars {
+  letter-spacing: .12em;
+}
+.curriculum-game-player .game-completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.curriculum-game-player .game-completion-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border-radius: .55rem;
+  border: 1px solid #214c78;
+  background: #fff;
+  color: #183d66;
+  font: inherit;
+  font-weight: 700;
+}
+.curriculum-game-player .game-completion-actions .game-completion-next {
+  background: #183d66;
+  color: #fff;
+}
