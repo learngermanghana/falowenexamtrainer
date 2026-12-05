@@ -1,6 +1,6 @@
 import { GameCompletionContext } from "./GameCompletion";
 import { nextCurriculumGame } from "../data/curriculumGameCards";
-import storyCatalog from "../data/a1StoryCatalog.json";
+import storyCatalog from "../data/a1StoryCatalog.js";
 import A1StoryAdventure from "./A1StoryAdventure.jsx";
 import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
