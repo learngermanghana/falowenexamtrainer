@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
 import BookPdfDownloadInjector, {
@@ -198,18 +198,19 @@ it("shows the configured A2 Day 4 AI grammar preview alongside the teacher previ
   expect(screen.getByRole("link", { name: /Watch lesson/i })).toBeInTheDocument();
 });
 
-it("offers direct activity navigation and shows only the applicable required parts", () => {
-  const onChange = jest.fn();
-  render(<MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
-    <WorkbookTabNav activeTab="overview" onChange={onChange} ariaLabel="A2 Day 14 workbook sections" />
+it.each([
+  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "Part 3.", "reading task."],
+  ["B1", 1, "/campus/course/lesson/B1/1?view=workbook", "Parts 2, 3, and 4.", "writing, reading, and listening tasks."],
+])("explains %s Day %s in plain English using the actual required parts", (level, day, path, parts, tasks) => {
+  render(<MemoryRouter initialEntries={[path]}>
+    <WorkbookTabNav activeTab="overview" onChange={() => {}} ariaLabel={`${level} Day ${day} workbook sections`} />
   </MemoryRouter>);
   const overview = screen.getByRole("region", { name: "Lesson overview" });
-  expect(overview).toHaveTextContent("Teil 1 · Sprechen");
-  expect(overview).toHaveTextContent("Teil 3 · Lesen");
-  expect(overview).not.toHaveTextContent("Teil 2");
-  expect(overview).not.toHaveTextContent("Teil 4");
-  fireEvent.click(screen.getByRole("button", { name: /Teil 3 · Lesen.*Required/ }));
-  expect(onChange).toHaveBeenCalledWith("lesen");
-  expect(screen.queryByRole("button", { name: /Open assignment|Go to Submit/i })).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Assignment" })).toBeEnabled();
+  expect(overview).toHaveTextContent("four tabs: Overview, Music, Assignment, and Game");
+  expect(overview).toHaveTextContent("Music and Game are optional.");
+  expect(overview).toHaveTextContent("Part 1 is group speaking practice.");
+  expect(overview).toHaveTextContent(`Your main assignment is ${parts}`);
+  expect(overview).toHaveTextContent(`Complete the ${tasks}`);
+  expect(overview).toHaveTextContent("choose Submit inside the Assignment tab");
+  expect(overview.querySelector("button")).toBeNull();
 });
