@@ -236,3 +236,58 @@ test("a slower assignment-specific refresh keeps the existing correction form un
   await act(async () => finishSelected({ docs: [failed()], empty: false }));
   expect(screen.getByRole("textbox", { name: /Corrected (work|answers)/ })).toBeEnabled();
 });
+
+
+test("a published failed result unlocks A2 Day 21 even when its submission has no mark", async () => {
+  rows.submissionLocks = [lock()];
+  rows.submissions = [entry("first", { ...failed().data(), score: null })];
+  rows.scores = [
+    entry("published", { studentcode: "ST-1", assignmentId: "A2-8.21", level: "A2",
+      submissionId: "first", score: 35, date: "2026-01-02" }),
+    entry("another-assignment", { studentcode: "ST-1", assignmentId: "A2-8.22", level: "A2", score: 90 }),
+    entry("another-student", { studentcode: "OTHER", assignmentId: "A2-8.21", level: "A2", score: 90 }),
+  ];
+  open();
+  const editor = await screen.findByRole("textbox", { name: /Corrected (work|answers)/ });
+  fireEvent.change(editor, { target: { value: corrected } });
+  fireEvent.change(screen.getByRole("textbox", { name: /What did you improve/ }), {
+    target: { value: "I completed the invitation and corrected the weekend plans and missing answers." },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /Submit resubmission/i }));
+  await waitFor(() => expect(httpsCallable).toHaveBeenCalledWith(expect.anything(), "submitAssignmentResubmission"));
+  const callable = httpsCallable.mock.results[0].value;
+  expect(callable).toHaveBeenCalledWith(expect.objectContaining({
+    assignmentKey: "A2-8.21", previousScore: 35, attempt: 2,
+  }));
+});
+
+test.each([0, 59])("published score %s is a reviewed failure, not an unmarked result", async (score) => {
+  rows.submissionLocks = [lock()];
+  rows.submissions = [entry("first", { ...failed().data(), score: null })];
+  rows.scores = [entry("published", { studentCode: "ST-1", assignmentId: "A2-8.21",
+    level: "A2", score, date: "2026-01-02" })];
+  open();
+  expect(await screen.findByRole("textbox", { name: /Corrected (work|answers)/ })).toBeInTheDocument();
+});
+
+test("a published passing mark cannot unlock a resubmission", async () => {
+  rows.submissionLocks = [lock()];
+  rows.submissions = [entry("first", { ...failed().data(), score: null })];
+  rows.scores = [entry("published", { studentcode: "ST-1", assignmentId: "A2-8.21",
+    level: "A2", score: 60, submissionId: "first" })];
+  open();
+  await waitFor(() => expect(screen.getAllByText("Not required").length).toBeGreaterThan(0));
+  expect(screen.queryByRole("textbox", { name: /Corrected (work|answers)/ })).not.toBeInTheDocument();
+});
+
+test("unrelated published marks do not unlock an unreviewed assignment", async () => {
+  rows.submissionLocks = [lock()];
+  rows.submissions = [entry("first", { ...failed().data(), score: null })];
+  rows.scores = [
+    entry("wrong-assignment", { studentCode: "ST-1", assignmentId: "A2-8.22", level: "A2", score: 30 }),
+    entry("wrong-student", { studentCode: "OTHER", assignmentId: "A2-8.21", level: "A2", score: 30 }),
+  ];
+  open();
+  await screen.findByText("Awaiting review");
+  expect(screen.queryByRole("textbox", { name: /Corrected (work|answers)/ })).not.toBeInTheDocument();
+});
