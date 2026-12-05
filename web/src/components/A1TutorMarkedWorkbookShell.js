@@ -1,3 +1,4 @@
+import A1CurriculumPractice from "./A1CurriculumPractice";
 import React, { Children, isValidElement } from "react";
 import { useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -185,6 +186,7 @@ const A1TutorMarkedWorkbookShell = ({
       {assignment.assignmentKey === "A1-13" ? <A1Day21WeatherResources /> : null}
       {isFirstA1Workbook ? firstWorkbookOverview : !groupAssignmentSections && <A1TutorMarkedOverviewGuidance />}
       {overviewNodes}
+      <A1CurriculumPractice assignmentKey={assignment.assignmentKey} />
       {assignment.assignmentKey !== "A1-0.2_1.1" ? <PublishedHoerenPractice assignmentKey={assignment.assignmentKey} /> : null}
     </div>
   );
