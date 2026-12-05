@@ -9,10 +9,10 @@ export function counterargument(labels,choice){
  if(max-min>=2)return choice[2]+" Welche Zugeständnisse wären bei "+weakest+" vertretbar?";
  return choice[2]+" Welche Annahme müsste noch geprüft werden, bevor wir uns darauf einigen?";
 }
-export function B2DebateTable({world,round,selected}){
+export function B2DebateTable({world,round,selected,audio=true}){
  return <section className="b2-debate-table" aria-label="Diskussionsrunde">
- <GameConversation speaker="Moderation" text={round.prompt}/>
- <GameConversation speaker="Kritische Perspektive" variant="customer" text={counterargument(world.labels,selected)} reaction={selected?"retry":"neutral"}/>
+ <GameConversation audio={audio} speaker="Moderation" text={round.prompt}/>
+ <GameConversation audio={audio} speaker="Kritische Perspektive" variant="customer" text={counterargument(world.labels,selected)} reaction={selected?"retry":"neutral"}/>
  <small>Fiktive Diskussionsimpulse · keine Sprachbewertung</small>
  </section>;
 }

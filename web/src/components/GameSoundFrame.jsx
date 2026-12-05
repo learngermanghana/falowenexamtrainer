@@ -5,7 +5,7 @@ import GameSoundtrack from "./GameSoundtrack.jsx";
 import "./GameExperience.css";
 import "./CompactGameLayout.css";
 
-export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, ...props }) {
+export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, streamlined = false, ...props }) {
   const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
@@ -42,23 +42,8 @@ export default function GameSoundFrame({ as: Element = "div", children, language
     if (clickRevision.current === getSoundRevision()) playGameSound(clickSound.current);
   }
 
-  return (
-    <Element
-      {...props}
-      ref={frame}
-      onDropCapture={() => { interaction.current = true; queueMicrotask(() => { interaction.current = false; }); }}
-      data-game-audio=""
-      data-game-compact=""
-      data-game-focus={focused ? "true" : undefined}
-      role={focused ? "dialog" : props.role}
-      aria-modal={focused ? true : undefined}
-      aria-label={focused ? (swahili?"Mchezo":"Spielansicht") : props["aria-label"]}
-      data-game-reaction={reaction?.kind}
-      data-game-reaction-cycle={reaction ? reaction.revision % 2 : undefined}
-      onClickCapture={captureClick}
-      onClick={handleClick}
-    >
-      <div className="game-compact-toolbar">
+  const toolbar = (
+    <div className="game-compact-toolbar">
         <button
           type="button"
           className="city-secondary"
@@ -71,8 +56,33 @@ export default function GameSoundFrame({ as: Element = "div", children, language
           {swahili ? (muted ? "Washa sauti" : "Zima sauti") : `Spielton ${muted ? "aus" : "an"}`}
         </button>
         <button ref={focusButton} type="button" className="city-secondary" data-game-silent="" aria-pressed={focused} onClick={()=>setFocused(v=>!v)}>{focused?"Ansicht schließen":"Großansicht"}</button>
-        {level && day && <GameSoundtrack level={level} day={day} language={language} />}
+        {!streamlined && level && day && <GameSoundtrack level={level} day={day} language={language} />}
       </div>
+  );
+
+  return (
+    <Element
+      {...props}
+      ref={frame}
+      onDropCapture={() => { interaction.current = true; queueMicrotask(() => { interaction.current = false; }); }}
+      data-game-audio=""
+      data-game-compact=""
+      data-game-streamlined={streamlined ? "" : undefined}
+      data-game-focus={focused ? "true" : undefined}
+      role={focused ? "dialog" : props.role}
+      aria-modal={focused ? true : undefined}
+      aria-label={focused ? (swahili?"Mchezo":"Spielansicht") : props["aria-label"]}
+      data-game-reaction={reaction?.kind}
+      data-game-reaction-cycle={reaction ? reaction.revision % 2 : undefined}
+      onClickCapture={captureClick}
+      onClick={handleClick}
+    >
+      {streamlined ? (
+        <details className="game-player-settings">
+          <summary data-game-silent="">Spieleinstellungen</summary>
+          {toolbar}
+        </details>
+      ) : toolbar}
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {children}
     </Element>

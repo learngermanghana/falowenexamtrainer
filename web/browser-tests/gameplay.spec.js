@@ -208,3 +208,30 @@ test("speaking studio changes prompts without requesting a microphone", async ({
   await page.getByRole("button", { name: "Finish speaking" }).click();
   await expect(page.getByRole("button", { name: "Start speaking timer" })).toBeVisible();
 });
+
+test("A2 and B1 offer one task audio control and show the choices within the tablet screen", async ({ page, context }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window.speechSynthesis, "getVoices", {
+      value: () => [{ lang: "de-DE", localService: true }],
+    });
+  });
+
+  await openGame(page, context, "A2:1");
+  await expect(page.getByRole("button", { name: "Anhören", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Musik abspielen" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Leon/ })).toBeInViewport();
+
+  await page.evaluate(() => window.gameAudit.open("B1:1"));
+  const choice = page.getByRole("group", { name: "Wähle eine Antwort" }).getByRole("button").first();
+  await expect(choice).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Aufgabe anhören" })).toHaveCount(1);
+  await expect(page.getByLabel("Dein Spielverlauf")).toBeHidden();
+  await page.getByText("Materialien und freiwillige Vertiefung").click();
+  await expect(page.getByLabel("Dein Spielverlauf")).toBeVisible();
+  await expect(page.getByRole("button", { name: /anhören/i })).toHaveCount(1);
+  await page.getByText("Materialien und freiwillige Vertiefung").click();
+  await choice.click();
+  await page.getByRole("button", { name: "Weiter", exact: true }).click();
+  await expect(page.getByText("B1 · Runde 2 von 3")).toBeInViewport();
+});

@@ -12,6 +12,7 @@ test("hotel plan validates budget and supports undo without double counting",()=
  expect(screen.getByRole("status")).toHaveTextContent("zu teuer");
  click(/Einzelzimmer/);click("Zum Plan hinzufügen");
  expect(screen.getByText("40 €",{exact:true})).toBeVisible();
+ fireEvent.click(screen.getByText("Dein Plan"));
  click("Letzten Schritt ändern");
  expect(screen.getByText("170 €",{exact:true})).toBeVisible();
  click(/Einzelzimmer/);click("Zum Plan hinzufügen");
