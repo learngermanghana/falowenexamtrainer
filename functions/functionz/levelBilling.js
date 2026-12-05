@@ -144,7 +144,7 @@ async function processLevelEnrollmentWebhook({admin,data}){
     const stamp=admin.firestore.FieldValue.serverTimestamp();
     const row=enrollment.data(),balance=ledgerBalance(row);
     const date=String(data.paid_at||data.paidAt||new Date().toISOString()).slice(0,10);
-    const record={studentId:p.studentId,enrollmentId:p.enrollmentId,reference,amount:amount/100,receivedDate:date,method:"paystack",source:"enrollment_checkout"};
+    const record={studentId:p.studentId,enrollmentId:p.enrollmentId,reference,amount:amount/100,receivedDate:date,method:"paystack",source:"enrollment_checkout",checkoutAmount:p.checkoutAmount,processingSurcharge:Math.round((p.checkoutAmount-amount/100)*100)/100,currency:"GHS"};
     // Preserve the confirmed money for staff review if the invoice changed mid-checkout.
     if(!student.exists||!enrollment.exists||!validRow(row,p.enrollmentId)||balance===null||amount>balance||row.status==="cancelled"){
       tx.update(paymentRef,{status:"paid_unallocated",allocationError:"Enrollment or balance changed before payment confirmation",paidAt:stamp,paystackTransactionId:data.id||null});
@@ -168,7 +168,7 @@ async function processLevelEnrollmentWebhook({admin,data}){
     const patch={...lifecycle,paid:(moneyCents(row.paid)+amount)/100,balanceDue:remaining/100,paymentStatus:remaining?"Partially Paid":"Paid",sheetVersion:Number(row.sheetVersion||1)+1,sheetSyncStatus:"pending"};
     tx.set(unique,{...record,createdAt:stamp});
     tx.set(ref.collection("payments").doc(key),{...record,createdAt:stamp});
-    tx.update(ref,{...patch,updatedAt:stamp});
+    tx.update(ref,{...patch,lastPaystackReference:reference,updatedAt:stamp});
     tx.update(paymentRef,{status:"paid",paidAt:stamp,levelEnrollmentAllocation:p.enrollmentId,paystackTransactionId:data.id||null});
     tx.set(db.collection("auditLogs").doc(),{...record,type:"student.levelPaymentRecorded",after:patch,createdAt:stamp});
     return {status:200,body:{status:"paid",reference}};
