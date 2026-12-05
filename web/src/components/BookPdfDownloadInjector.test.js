@@ -110,21 +110,20 @@ describe("BookPdfDownloadInjector helpers", () => {
     expect(screen.getByRole("button", { name: "Next lesson →" })).toBeEnabled();
 
     expect(screen.queryByRole("button", { name: "Download or print workbook PDF" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /View complete A2 book/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", "/books/deutsch-a2-course-workbook");
   });
 
-  it("preserves the B1 workbook PDF action while the B1 textbook is being prepared", () => {
-    const printSpy = jest.spyOn(window, "print").mockImplementation(() => {});
+  it("offers the B1 course book and only the current AI video on Day 1", () => {
     render(
-      <MemoryRouter initialEntries={["/campus/course/lesson/B1/8?view=workbook"]}>
+      <MemoryRouter initialEntries={["/campus/course/lesson/B1/1?view=workbook"]}>
         <BookPdfDownloadInjector />
+        <A2B1LearningResources level="B1" day={1} />
       </MemoryRouter>
     );
     expect(screen.getByLabelText("B1 workbook tools")).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "How to use this lesson" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Download or print workbook PDF" }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
-    printSpy.mockRestore();
+    expect(screen.getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", "/books/deutsch-b1-course-workbook");
+    expect(screen.queryByRole("button", { name: "Download or print workbook PDF" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Watch grammar explanation/ })).toHaveAttribute("href", "https://youtu.be/vStrXxfGBEs");
   });
 
   it("keeps printable lesson metadata without covering Study Buddy with a floating download", () => {
@@ -153,7 +152,7 @@ describe("BookPdfDownloadInjector helpers", () => {
     expect(screen.queryByRole("button", { name: "Download or print PDF" })).not.toBeInTheDocument();
   });
 
-  it("hides A2 per-section Save PDF actions without hiding B1 section printing", () => {
+  it("hides A2 per-section Save PDF actions and B1 per-section exports", () => {
     const a2 = render(
       <MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
         <WorkbookTabNav activeTab="sprechen" onChange={() => {}} ariaLabel="A2 Day 14 workbook sections" />
@@ -167,7 +166,7 @@ describe("BookPdfDownloadInjector helpers", () => {
         <WorkbookTabNav activeTab="sprechen" onChange={() => {}} ariaLabel="B1 Day 8 workbook sections" />
       </MemoryRouter>
     );
-    expect(screen.getByRole("button", { name: /Save .* as PDF/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
   });
 
   it("exposes the school print stamp", () => {
@@ -211,6 +210,6 @@ it("offers direct activity navigation and shows only the applicable required par
   expect(overview).not.toHaveTextContent("Teil 4");
   fireEvent.click(screen.getByRole("button", { name: /Teil 3 · Lesen.*Required/ }));
   expect(onChange).toHaveBeenCalledWith("lesen");
-  fireEvent.click(screen.getByRole("button", { name: "Go to Submit →" }));
-  expect(onChange).toHaveBeenCalledWith("submit");
+  expect(screen.queryByRole("button", { name: /Open assignment|Go to Submit/i })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Assignment" })).toBeEnabled();
 });

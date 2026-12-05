@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import CourseBookOffer from "./A1CourseBookOffer";
 import { styles } from "../styles";
 import { courseSchedules } from "../data/courseSchedule";
 import { getLessonVideoResources } from "../data/lessonVideoDictionary";
@@ -128,7 +129,8 @@ const LessonResourceItem = ({ number, icon, title, actionLabel, url, onClick }) 
   );
 };
 
-const WorkbookStartGuide = ({ level, day, grammarUrl, workbookUrl, mode = "workbook", entry: suppliedEntry }) => {
+const WorkbookStartGuide = ({ level, day, grammarUrl, workbookUrl, mode = "workbook", entry: suppliedEntry, showBookOffer = true }) => {
+  const normalizedLevel = normalizeLevel(level);
   const entry = useMemo(() => suppliedEntry || findEntry(level, day), [day, level, suppliedEntry]);
   const videos = useMemo(
     () => mergeVideoResources(
@@ -170,14 +172,8 @@ const WorkbookStartGuide = ({ level, day, grammarUrl, workbookUrl, mode = "workb
             actionLabel="View complete A1 book · Digital or printed on demand"
             url="/books/deutsch-a1-course-workbook"
           />
-        ) : normalizeLevel(level) === "A2" ? (
-          <LessonResourceItem
-            number="3"
-            icon="📘"
-            title="Complete A2 Course & Workbook · 328 pages"
-            actionLabel="View complete A2 book · Digital or printed on demand"
-            url="/books/deutsch-a2-course-workbook"
-          />
+        ) : ["A2", "B1"].includes(normalizedLevel) ? (
+          showBookOffer && <CourseBookOffer level={normalizedLevel} />
         ) : (
           <LessonResourceItem
             number="3"

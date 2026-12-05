@@ -216,7 +216,7 @@ export const WorkbookTabNav = ({
     return tab;
   });
   const activeTabDefinition = effectiveTabs.find((tab) => tab.key === activeTab);
-  const sectionPdf = activeTab !== "submit" && activeTab !== "game" && legacyGrammarContext?.level !== "A2";
+  const sectionPdf = activeTab !== "submit" && activeTab !== "game" && !legacyGrammarContext;
   const canOpenPart = (key) => effectiveKeys.has(key) && !isTabLocked(key);
 
   const navRef = useRef(null);
@@ -243,14 +243,13 @@ export const WorkbookTabNav = ({
   }, [workbookNavigationKey]);
 
   const workbookTabs = displayTabs.filter(({ key }) => key !== "references");
-  const hasSectionContent = !["overview", "game"].includes(activeTab);
   const workbookTools = (
     <>
       <TimedAssignmentPanel />
       {activeTab !== "submit" && activeTab !== "game" && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           {legacyGrammarContext && effectiveKeys.has("submit") ? <div ref={setProgressHost} /> : null}
-          {sectionPdf && (!legacyGrammarContext || hasSectionContent) ? <WorkbookSectionPdfAction sectionLabel={activeTabDefinition?.label || "section"} /> : null}
+          {sectionPdf ? <WorkbookSectionPdfAction sectionLabel={activeTabDefinition?.label || "section"} /> : null}
         </div>
       )}
     </>
@@ -277,9 +276,6 @@ export const WorkbookTabNav = ({
               <section className="lesson-activity-panel a2-b1-learning-plan" aria-label="Lesson overview">
                 <h2>Your learning plan</h2>
                 <p>Review the grammar, prepare for class and complete today's assignments.</p>
-                {workbookTabs.some(({ key }) => key !== "submit" && canOpenPart(key)) && (
-                  <button type="button" className="a2-b1-primary-action" onClick={() => selectTab(workbookTabs.find(({ key }) => key !== "submit" && canOpenPart(key)).key)}>Open assignment →</button>
-                )}
                 <h3>Today's activities</h3>
                 <div className="a2-b1-activity-list">
                   {workbookTabs.filter(({ key }) => key !== "submit").map(({ key, label, description }) => {
@@ -295,12 +291,6 @@ export const WorkbookTabNav = ({
                     );
                   })}
                 </div>
-                {effectiveKeys.has("submit") && (
-                  <div className="a2-b1-submit-row">
-                    <span>Submit your completed assignments when ready.</span>
-                    <button type="button" disabled={!canOpenPart("submit")} onClick={() => selectTab("submit")}>Go to Submit →</button>
-                  </div>
-                )}
                 <p className="a2-b1-optional-note">Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
               </section>
               <A2B1LearningResources level={legacyGrammarContext.level} day={legacyGrammarContext.day} />
