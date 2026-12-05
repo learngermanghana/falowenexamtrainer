@@ -1,9 +1,10 @@
 import React,{useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link,useSearchParams} from "react-router-dom";
-import {getLessonsByLevel} from "../data/lessonCatalog";
+import {getChapterCards,gameSearchParams} from "../data/curriculumGameCards";
+export {getChapterCards} from "../data/curriculumGameCards";
 import {getTopicGame,TOPIC_GAME_LEVELS} from "../data/topicGames";
-import {A1_GAME_MISSIONS,missionById,restoreChapterProgress,chapterProgress} from "../data/a1ChapterGames";
+import {missionById,restoreChapterProgress,chapterProgress} from "../data/a1ChapterGames";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import CurriculumGame from "./CurriculumGame";
 import {restoreVisualProgress,visualProgress} from "../data/a1VisualGames";
@@ -16,20 +17,9 @@ import {A2_PLANNING} from "../data/a2PlanningMissions";
 import {A2_VISUAL} from "../data/a2VisualMissions";
 import GameScene,{sceneKind} from "./GameScene";
 import {readGameStars,summarizeRewards} from "../data/gameRewards";
-import {WORLDS,readWorldBest,readRestaurantBest,readRailBest,getDecisionWorld} from "../data/curriculumGameMetadata";
+import {WORLDS,readWorldBest,readRestaurantBest,readRailBest} from "../data/curriculumGameMetadata";
 
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
-const themes=[[/restaurant|essen|food|café|trinken/i,"🍽️"],[/verkehr|bahnhof|travel|reise|transport/i,"🚆"],[/arbeit|beruf|job|bewerb|interview/i,"💼"],[/wohnung|zimmer|housing|home/i,"🏠"],[/umwelt|klima|natur|environment/i,"🌱"],[/familie|family|freunde/i,"👥"],[/digital|medien|internet/i,"💻"],[/film|kino|kultur/i,"🎬"]];
-const iconFor=s=>themes.find(([r])=>r.test(s))?.[1]||"🧩";
-const interactive=new Set(["A2:8","A2:11","A2:13","A2:17","A2:18","B1:4"]);
-const titles={"A1-2.3":"Familienbaum","A1-12.1":"Zimmer-Detektiv","A1-4.7":"Sprechstudio","A1-5.9":"Sprech-Challenge","A1-3":"Supermarkt-Abenteuer","A1-8":"Am Bahnhof","A1-11":"Finde den Weg","A2:11":"Bahnreise","A2:13":"Job Challenge"};
-export function getChapterCards(level){
- if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:A1_STARTER[m.id]?.name||titles[m.id]||m.name,icon:m.icon,mission:m,practice:!A1_STARTER[m.id]&&!["A1-2","A1-2.3","A1-3","A1-5","A1-6","A1-8","A1-10","A1-11","A1-12.1","A1-4.7","A1-5.9"].includes(m.id)}));
- return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
-  const topic=getTopicGame(level,l.day),id=level+":"+l.day;
-  return {id,day:l.day,chapter:l.chapter,topic:l.title,title:A2_PLANNING[id]?.title||A2_VISUAL[id]?.title||getDecisionWorld(id)?.title||WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!A2_PLANNING[id]&&!A2_VISUAL[id]&&!interactive.has(id)&&!getDecisionWorld(id)&&!topic.environment};
- });
-}
 function GameLibrary({level,storageKey,onLevel,onPlay}){
  const [filter,setFilter]=useState("");
  const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
@@ -80,6 +70,6 @@ export default function CampusGamesPage(){
  {chapter||topic?<><div className="curriculum-library-toolbar"><button type="button" onClick={()=>setSearch({level})}>← All chapter games</button><Link to={`/campus/course/lesson/${level}/${lessonDay}${chapter ? `?chapter=${encodeURIComponent(chapter.chapter)}` : ""}`}>Back to lesson</Link></div>
  <p className="curriculum-game-context">{level} · Day {chapter?.day||topic.day} · {chapter?.title||getChapterCards(level).find(c=>c.day===topic.day)?.topic}</p>
  <CurriculumGame chapter={chapter} topic={topic} storageKey={storageKey}/></>:
- <GameLibrary key={level} level={level} storageKey={storageKey} onLevel={l=>setSearch({level:l})} onPlay={c=>setSearch(c.mission?{chapter:c.id}:{level,day:String(c.day)})}/>}
+ <GameLibrary key={level} level={level} storageKey={storageKey} onLevel={l=>setSearch({level:l})} onPlay={c=>setSearch(gameSearchParams(level,c))}/>}
  </div>;
 }

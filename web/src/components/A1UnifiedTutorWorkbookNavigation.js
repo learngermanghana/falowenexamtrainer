@@ -526,7 +526,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
         activeKey={activeView}
         onSelect={(key) => key === "grammar" && !hasInlineGrammar ? navigate(grammarRoute) : selectView(key)}
       />
-      {activeView === "game" && <LessonGamePanel assignmentKey={assignmentKey} />}
+      {activeView === "game" && <LessonGamePanel assignmentKey={assignmentKey} onBackToStudy={() => selectView("overview")} />}
       {activeView === "grammar" && hasInlineGrammar && <A1WorkbookGrammarNotes assignmentKey={assignmentKey} />}
       <div style={{ marginTop: 12 }}><A1CourseBookOffer /></div>
 

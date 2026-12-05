@@ -16,7 +16,7 @@ const hints = [
   "Start with Ich habe. Which article goes with the object Hund?",
 ];
 
-export default function KasusParkGame({ mission, round, onNext }) {
+export default function KasusParkGame({ mission, round, onNext, onCheck = playAnswer }) {
   const [solvedRound, setSolvedRound] = useState(-1);
   const step = mission.steps[round];
   const solved = solvedRound === round;
@@ -38,7 +38,7 @@ export default function KasusParkGame({ mission, round, onNext }) {
         ))}
         <span className="kasus-dog" data-solved={solved} aria-hidden="true" style={{ left: position.x + "%", top: position.y + "%" }}><span className="game-dog-body">🐕</span></span>
       </div>
-      {step && <ParkRound key={round} step={step} round={round} solved={solved}
+      {step && <ParkRound key={round} step={step} round={round} solved={solved} onCheck={onCheck}
         onSolve={() => setSolvedRound(round)} onNext={value => {
           setSolvedRound(-1);
           onNext(value);
@@ -47,7 +47,7 @@ export default function KasusParkGame({ mission, round, onNext }) {
   );
 }
 
-function ParkRound({ step, round, solved, onSolve, onNext }) {
+function ParkRound({ step, round, solved, onSolve, onNext, onCheck }) {
   const ordering = step.type === "order";
   const cards = shuffledCards(ordering ? step.answer : step.options, 909 + round);
   const [selection, setSelection] = useState([]);
@@ -60,7 +60,7 @@ function ParkRound({ step, round, solved, onSolve, onNext }) {
     if (!card || solved || selection.includes(index)) return;
     const correct = ordering ? card.text === step.answer[selection.length] : isCorrect(step, card.text);
     if (!correct) {
-      playAnswer(false);
+      onCheck(false);
       setWrong({ index });
       return;
     }
@@ -68,7 +68,7 @@ function ParkRound({ step, round, solved, onSolve, onNext }) {
     const updated = [...selection, index];
     setSelection(updated);
     if (!ordering || isCorrect(step, updated.map(id => step.answer[id]))) {
-      playAnswer(true);
+      onCheck(true);
       onSolve();
     } else {
       playGameSound("click");

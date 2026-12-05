@@ -306,7 +306,7 @@ export const WorkbookTabNav = ({
               <A2B1LearningResources level={legacyGrammarContext.level} day={legacyGrammarContext.day} />
             </div>
           )}
-          {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} />}
+          {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} onBackToStudy={() => selectTab("overview")} />}
         </>
       ) : <nav
         ref={navRef}
@@ -450,7 +450,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
       />
     </div>
     {normalizedLevel === "C1" && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: "C1" }} embedded />}
-    {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} />}
+    {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} onBackToStudy={() => selectAdvancedTab("learn")} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
     {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>

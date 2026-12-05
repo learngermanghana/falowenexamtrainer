@@ -3,6 +3,7 @@ import {render,screen,fireEvent,within} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
+import {nextCurriculumGame} from "../data/curriculumGameCards";
 import {ReadingStudentContext} from "../services/savedReadingPhrases";
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
@@ -37,7 +38,8 @@ test("directions map is attached to A1-11 and preserves account-scoped movement"
  expect(screen.getByRole("heading",{name:"Gehe drei Felder nach links und zwei Felder nach oben."})).toBeVisible();
 });
 test("job mission changes the dialogue after each relevant document and is identical in the workbook",async()=>{
- render(<MemoryRouter><ReadingStudentContext.Provider value="one"><LessonGamePanel level="A2" day={13}/></ReadingStudentContext.Provider></MemoryRouter>);
+ const backToStudy = jest.fn();
+ render(<MemoryRouter><ReadingStudentContext.Provider value="one"><LessonGamePanel level="A2" day={13} onBackToStudy={backToStudy}/></ReadingStudentContext.Provider></MemoryRouter>);
  expect(screen.getByRole("heading",{name:"Job Challenge"})).toBeVisible();
  click(/Kinokarte/);expect(screen.getByRole("status")).toHaveTextContent("Dokument mit Ihrer Ausbildung");
  click(/Lebenslauf/);click("Weiter zum Gespräch");
@@ -47,6 +49,9 @@ test("job mission changes the dialogue after each relevant document and is ident
  click(/Ja, am Samstag habe ich Zeit/);click("Weiter zum Gespräch");
  click(/Wie sieht ein typischer Arbeitstag/);click("Ergebnis ansehen");
  expect(screen.getByRole("status")).toHaveTextContent("Einladung zur nächsten Runde");
+ expect(screen.getByRole("img", { name: "2 out of 3 stars" })).toBeVisible();
+ click("Back to study");
+ expect(backToStudy).toHaveBeenCalledTimes(1);
  click("Erneut spielen");expect(screen.getByText(/Haben Sie Ihren Lebenslauf dabei/)).toBeVisible();
 });
 test("A1 deep links remain accessible above A1 and no unauthenticated library is rendered",async()=>{
@@ -67,4 +72,45 @@ test("C1 topic deep link returns to the selected level library",async()=>{
  expect(within(help).getByText("Bilanz ansehen")).toHaveAttribute("lang", "de");
  click(/All chapter games/);
  expect(screen.getByRole("button",{name:"C1"})).toHaveAttribute("aria-pressed","true");
+});
+test("completing parcel delivery awards stars, preserves retries on reload, and waits for Next level", async () => {
+ const url = "/campus/games?chapter=A1-2";
+ const run = mount(url);
+ await screen.findByRole("button", { name: "Door 72" });
+ expect(screen.queryByRole("link", { name: "Next level" })).not.toBeInTheDocument();
+ click("Door 72");
+ click("Door 27");
+ click("Next round");
+ run.unmount();
+
+ mount(url);
+ await screen.findByRole("button", { name: "Door 42" });
+ click("Door 42");
+ click("Next round");
+ click("Door 15");
+ click("Finish game");
+
+ expect(screen.getByRole("img", { name: "2 out of 3 stars" })).toBeVisible();
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:A1-2")).toBe("2");
+ expect(screen.getByRole("link", { name: "Back to study" })).toHaveAttribute("href", "/campus/course/lesson/A1/4?chapter=2");
+ const next = screen.getByRole("link", { name: "Next level" });
+ expect(next).toHaveAttribute("href", "/campus/games?chapter=A1-1.3");
+ fireEvent.click(next);
+ expect(screen.queryByRole("link", { name: "Next level" })).not.toBeInTheDocument();
+ expect(await screen.findByText(/A1 · Day 5 ·/)).toBeVisible();
+});
+
+test("a legacy completion offers navigation without inventing an accuracy score", async () => {
+ localStorage.setItem("falowen:city:v1:one:a1-chapters:v1", JSON.stringify({"A1-2": { next: 3, best: true }}));
+ mount("/campus/games?chapter=A1-2");
+ expect(await screen.findByRole("link", { name: "Next level" })).toBeVisible();
+ expect(screen.queryByRole("img", { name: /out of 3 stars/ })).not.toBeInTheDocument();
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:A1-2")).toBeNull();
+});
+
+test("recommendations preserve both chapters on A1 Day 16 and stop at the last activity", () => {
+ const cards = getChapterCards("A1");
+ const [first, second] = cards.filter(card => card.day === 16);
+ expect(nextCurriculumGame("A1", first.id)).toMatchObject({ day: 16, path: "/campus/games?chapter=" + second.id });
+ expect(nextCurriculumGame("A1", cards.at(-1).id)).toBeNull();
 });

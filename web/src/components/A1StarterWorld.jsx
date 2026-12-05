@@ -1,3 +1,4 @@
+import GameCompletion, { GameStars } from "./GameCompletion";
 import { playAnswer, playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState,useRef} from "react";
 import {A1_STARTER} from "../data/a1StarterWorlds";
@@ -52,7 +53,7 @@ export default function A1StarterWorld({id,storageKey}){
  const ordered=items=>items.map((_,i)=>(i+replay)%items.length);
  return <section className="world-mission a1-starter-world" data-world-kind={world.kind} data-solved={solved} lang="de" aria-label={world.name}>
  <header><small>A1 · {world.icon} · Visual mission</small><h2>{world.name}</h2><GameProgress value={round} max={world.rounds.length} label="Mission progress"/></header>
- {done?<div role="status" className="interview-result a1-mission-finale" data-finale={world.kind}><span className="a1-finale-icon" aria-hidden="true">{world.icon}</span><h3>Sehr gut gemacht!</h3><p>{"★".repeat(starsForErrors(errors))+"☆".repeat(3-starsForErrors(errors))} · Mission complete</p><button type="button" onClick={restart}>Play again</button></div>:<>
+ {done?<div role="status" className="interview-result a1-mission-finale" data-finale={world.kind}><span className="a1-finale-icon" aria-hidden="true">{world.icon}</span><h3>Sehr gut gemacht!</h3><p><GameStars stars={starsForErrors(errors)}/> · Mission complete</p><button type="button" onClick={restart}>Play again</button><GameCompletion/></div>:<>
  {world.kind==="letter"&&<div className="starter-letter"><small>AN: Frau Müller</small>{world.rounds.slice(0,round+(solved?1:0)).map((r,i)=><p key={i}>{r.reply}</p>)}<span aria-hidden="true">✉</span></div>}
  {world.kind==="negation"&&round===0&&<div className="starter-shelf" aria-label="Shelf with a book, an empty space and a bag"><span>📕</span><span className="starter-empty">?</span><span>🎒</span></div>}
  {world.kind==="greetings"&&<School time={current.time} person={current.person} say={solved?current.reply:current.say} solved={solved}/>}

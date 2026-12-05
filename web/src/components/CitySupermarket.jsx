@@ -1,4 +1,5 @@
-import { playAnswer, playAdvance } from "./gameAudio.js";
+import GameCompletion, { useGameRetries } from "./GameCompletion";
+import { playAdvance } from "./gameAudio.js";
 import React,{useEffect,useState} from "react";
 import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,newShop,restoreShop,changeBasket,goCheckout,answerDialogue,getCharacter} from "../data/falowenSupermarket";
 import "./A1AdventurePolish.css";
@@ -12,6 +13,7 @@ const shelfPosition = index => 24 + index * 8.4;
 
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
+ const retries = useGameRetries({ resumed: state.stage !== "greeting", slot: "adventure" });
  const [choice,setChoice]=useState(null);
  const [motion,setMotion]=useState(()=>({position:SHOP_STOPS[state.stage],action:"idle",revision:0}));
  function move(position,action,item=""){setMotion(old=>({position,action,item,revision:old.revision+1}));}
@@ -31,11 +33,12 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
   setState(nextState);setChoice(null);setNotice("");
  }
  function checkout(){
-  if(!basketMatches(state.items)){playAnswer(false);setNotice("Überprüfe deine Einkaufsliste. Check the items and quantities.");return;}
-  playAnswer(true);move(SHOP_STOPS.checkout,"walk");setState(goCheckout(state));setNotice("");
+  if(!basketMatches(state.items)){retries.checkAnswer(false);setNotice("Überprüfe deine Einkaufsliste. Check the items and quantities.");return;}
+  retries.checkAnswer(true);move(SHOP_STOPS.checkout,"walk");setState(goCheckout(state));setNotice("");
  }
  function reset(){
   if(state.stage!=="done"&&!window.confirm("Restart the shopping mission?"))return;
+  retries.reset();
   move(SHOP_STOPS.greeting,"idle");setStorageFailed(false);setState(newShop(state.best));setChoice(null);setNotice("");
  }
  return <section className="city-shop" aria-label="Supermarket mission">
@@ -58,7 +61,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
   {task&&<div className="city-dialogue">
    <GameNpcDialogue key={state.stage+":prompt"} speaker={task.speaker} line={task.line} character={state.stage==="greeting"?"amina":"lukas"} reaction={choice!==null?(correct?"happy":"retry"):"neutral"} greeting={state.stage==="greeting"&&choice===null}/>
    <h3 lang="de">{task.prompt}</h3>
-   {task.choices.map((opt,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{playAnswer(i===task.correct);setChoice(i);}}>{opt}</button>)}
+   {task.choices.map((opt,i)=><button type="button" key={i} className={"city-option "+(choice===i?(correct?"correct":"incorrect"):"")} disabled={!!correct} onClick={()=>{retries.checkAnswer(i===task.correct);setChoice(i);}}>{opt}</button>)}
    {choice!==null&&<div role="status">{correct?<><p>Richtig! {task.feedback}</p><GameNpcDialogue key={state.stage+":reply"} speaker={task.speaker} line={task.reply} character={state.stage==="greeting"?"amina":"lukas"} reaction="happy" reply/></>:<p>Nicht ganz richtig. Versuch es noch einmal!</p>}</div>}
    {correct&&<button type="button" onClick={next}>{state.stage==="payment"?"Finish shopping":state.stage==="checkout"?"Bezahlen":"Zum Regal gehen"}</button>}
   </div>}
@@ -79,7 +82,7 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
    <h4>Kassenbon</h4>
    {PRODUCTS.map((p,i)=>state.items[i]>0?<div key={p.id}><span>{state.items[i]} × {p.name}</span><strong>{euros(p.price*state.items[i])}</strong></div>:null)}
    <div><span>Gesamt</span><strong>{euros(total)}</strong></div><div><span>Bar bezahlt</span><strong>{euros(BUDGET)}</strong></div><div><span>Wechselgeld</span><strong>{euros(BUDGET-total)}</strong></div>
-   <button type="button" onClick={reset}>Play shopping again</button>
+   <button type="button" onClick={reset}>Play shopping again</button><GameCompletion errors={retries.errors}/>
   </div>}
   {storageFailed&&<p role="status">Local storage is unavailable. Shopping progress may not survive a reload.</p>}
   <footer>{onBack&&<button type="button" className="city-secondary" aria-label="Back to city map" onClick={onBack}>← Back to city map</button>}{state.stage!=="done"&&<button type="button" className="city-secondary" onClick={reset}>Restart shopping</button>}<small>Optional practice · Fictional prices · No course grades</small></footer>

@@ -298,7 +298,7 @@ export default function A1SharedAssignmentWorkbookBridge({ assignmentKey }) {
             groupActivities
           />
           {activeTab === "music" && <WorkbookDayMusic level="A1" day={assignment.day} learningMode="tutor" hideLegacyNotes />}
-          {activeTab === "game" && <LessonGamePanel assignmentKey={assignment.assignmentKey} />}
+          {activeTab === "game" && <LessonGamePanel assignmentKey={assignment.assignmentKey} onBackToStudy={() => openTab("overview")} />}
         </>,
         navHost,
       )}
