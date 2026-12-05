@@ -119,7 +119,7 @@ import { normalizeLesson } from "./lessonModel";
     expect(dictionary.B1[1].videoResources).toEqual([
       expect.objectContaining({
         chapter: "1.1",
-        url: "https://youtu.be/_mmAtSzWbNo",
+        url: "https://youtu.be/vStrXxfGBEs",
       }),
     ]);
     expect(dictionary.B1[2].videoResources).toEqual([
@@ -135,7 +135,7 @@ import { normalizeLesson } from "./lessonModel";
       }),
     ]);
     expect(getB1LessonResourceOverride(1).aiVideo).toBe(
-      "https://youtu.be/_mmAtSzWbNo"
+      "https://youtu.be/vStrXxfGBEs"
     );
     expect(getB1LessonResourceOverride(2).aiVideo).toBe(
       "https://youtu.be/Skl0FjF5JBg"

@@ -1,3 +1,4 @@
+import { getB1LessonResourceOverride } from "./b1LessonResourceOverrides";
 import { getA1TeacherVideoResources } from "./a1TeacherVideoResources";
 import {
   getTeacherLectureVideoResources,
@@ -284,7 +285,7 @@ export const LESSON_VIDEO_DICTIONARY = {
   },
   B1: {
     1: {
-      ai_grammar_video: "https://youtu.be/vStrXxfGBEs",
+      ai_grammar_video: getB1LessonResourceOverride(1).aiVideo,
     },
     4: {
       ai_grammar_video: "https://youtu.be/ACEq0gpykN0",

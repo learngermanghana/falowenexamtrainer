@@ -56,7 +56,7 @@ describe("WorkbookStartGuide video cards", () => {
         entry={{
           day: 1,
           chapter: "1.1",
-          ai_grammar_video: "https://youtu.be/_mmAtSzWbNo",
+          ai_grammar_video: "https://youtu.be/vStrXxfGBEs",
           video: "https://youtu.be/wMrdW2DhD5o",
         }}
       />
@@ -65,7 +65,7 @@ describe("WorkbookStartGuide video cards", () => {
     expect(screen.queryByRole("link", { name: "Watch teacher video" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Watch AI video" })).toHaveAttribute(
       "href",
-      "https://youtu.be/_mmAtSzWbNo"
+      "https://youtu.be/vStrXxfGBEs"
     );
   });
 
@@ -82,8 +82,8 @@ describe("WorkbookStartGuide video cards", () => {
       }}
     />);
     expect(screen.getByRole("heading", { name: "Supporting materials" })).toBeInTheDocument();
-    expect(screen.getByText(/Complete A2 Course & Workbook · 328 pages/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /View complete A2 book/ })).toHaveAttribute(
+    expect(screen.getByText(/Complete A2 Course & Workbook/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Buy book/ })).toHaveAttribute(
       "href", "/books/deutsch-a2-course-workbook"
     );
     expect(screen.queryByRole("button", { name: "Download / Print PDF" })).not.toBeInTheDocument();
@@ -94,13 +94,10 @@ describe("WorkbookStartGuide video cards", () => {
     printSpy.mockRestore();
   });
 
-  test("B1 Supporting materials still offers its original workbook PDF download", () => {
-    const printSpy = jest.spyOn(window, "print").mockImplementation(() => {});
+  test("B1 Supporting materials offers the complete book without a lesson download", () => {
     render(<WorkbookStartGuide level="B1" day={8} entry={{ day: 8, chapter: "3.8" }} />);
-    expect(screen.queryByRole("link", { name: /View complete A2 book/ })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Download / Print PDF" }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
-    printSpy.mockRestore();
+    expect(screen.getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", "/books/deutsch-b1-course-workbook");
+    expect(screen.queryByRole("button", { name: "Download / Print PDF" })).not.toBeInTheDocument();
   });
 
   test.each(["B2", "C1"])("keeps the %s PDF action inside supporting materials", (level) => {

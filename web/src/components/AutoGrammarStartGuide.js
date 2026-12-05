@@ -6,6 +6,7 @@ import { courseSchedules } from "../data/courseSchedule";
 import { A1_GRAMMAR_ROUTE_ENTRIES } from "../data/a1GrammarRoutes";
 import { A2_GRAMMAR_ROUTE_ENTRIES } from "../data/a2GrammarRoutes";
 import { normalizeInAppPath } from "../utils/courseWorkbookRoutes";
+import { getA2B1WorkbookExperienceContext } from "./BookPdfDownloadInjector";
 import WorkbookStartGuide from "./WorkbookStartGuide";
 
 const toArray = (value) => (Array.isArray(value) ? value : value ? [value] : []);
@@ -118,7 +119,7 @@ export default function AutoGrammarStartGuide() {
         boxSizing: "border-box",
       }}
     >
-      <WorkbookStartGuide mode="grammar" level={match.level} day={match.day} entry={match.entry} />
+      <WorkbookStartGuide mode="grammar" level={match.level} day={match.day} entry={match.entry} showBookOffer={!getA2B1WorkbookExperienceContext(pathname, search)} />
     </div>,
     mountNode
   );

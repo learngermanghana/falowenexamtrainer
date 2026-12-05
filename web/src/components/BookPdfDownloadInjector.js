@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./LessonActivityNavigation.css";
+import CourseBookOffer from "./A1CourseBookOffer";
 import { courseSchedules } from "../data/courseSchedule";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import { normalizeA2B1SectionView } from "../utils/lessonSectionDeepLinks";
@@ -256,13 +257,6 @@ const actionRowStyle = {
   alignItems: "center",
 };
 
-const primaryActionStyle = {
-  ...inlineButtonStyle,
-  border: "1px solid #1d4ed8",
-  background: "#1d4ed8",
-  color: "#ffffff",
-};
-
 const disabledActionStyle = {
   ...inlineButtonStyle,
   opacity: 0.45,
@@ -324,7 +318,7 @@ export const A2B1LearningResources = ({ level, day }) => {
   );
 };
 
-const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
+const A2B1WorkbookExperience = ({ context, onNavigate }) => {
   const { level, day, chapter, title } = context;
   const courseProgress = Math.max(0, Math.min(100, Math.round((day / MAX_A2_B1_DAY) * 100)));
   const previousDay = day > 1 ? day - 1 : null;
@@ -357,11 +351,6 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
       </div>
 
       <div style={actionRowStyle}>
-        {level !== "A2" ? (
-          <button type="button" style={primaryActionStyle} onClick={onPrint} aria-label="Download or print workbook PDF">
-            Download / Print PDF
-          </button>
-        ) : null}
         <button
           type="button"
           style={previousDestination ? inlineButtonStyle : disabledActionStyle}
@@ -379,8 +368,7 @@ const A2B1WorkbookExperience = ({ context, onPrint, onNavigate }) => {
           Next lesson →
         </button>
       </div>
-
-
+      <CourseBookOffer level={level} />
     </section>
   );
 };
@@ -410,7 +398,7 @@ export default function BookPdfDownloadInjector() {
     <>
       <style>{`@media print { .book-pdf-download-action { display: none !important; } }`}</style>
       {a2B1Context ? (
-        <A2B1WorkbookExperience context={a2B1Context} onPrint={() => window.print()} onNavigate={navigate} />
+        <A2B1WorkbookExperience context={a2B1Context} onNavigate={navigate} />
       ) : null}
       <div className="book-print-stamp" style={stampStyle} aria-hidden="true">
         <strong>{SCHOOL_PRINT_STAMP}</strong>

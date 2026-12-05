@@ -58,24 +58,20 @@ const StatefulAdvancedNav = ({ day = 16, level = "C1" }) => {
 };
 
 describe("universal lesson section deep links", () => {
-  test("keeps a section-specific PDF action beside the B1 shared navigation", () => {
-    const printSpy = jest.spyOn(window, "print").mockImplementation(() => {});
-
+  test("keeps B1 section navigation without PDF actions", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/b1-day-6-workbook"]}>
         <StatefulWorkbookNav ariaLabel="B1 Day 6 workbook sections" tabs={STANDARD_WORKBOOK_TABS} />
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Save Teil 1 as PDF" }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Teil 2 · Schreiben · Assignment" }));
-    expect(screen.getByRole("button", { name: "Save Teil 2 as PDF" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Submit · Send work" }));
     expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
-    printSpy.mockRestore();
   });
 
   test("normalizes common learner wording into canonical section keys", () => {
@@ -125,10 +121,11 @@ describe("universal lesson section deep links", () => {
     );
 
     expect(screen.getByRole("region", { name: "Lesson overview" })).toHaveTextContent("Teil 1 · Sprechen");
-    expect(screen.getByRole("button", { name: "Go to Submit →" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Open assignment|Go to Submit/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Assignment" }));
-    expect(screen.getByRole("button", { name: /Submit/ })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Submit · Send work" }));
+    expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("submit");
     fireEvent.click(screen.getByRole("button", { name: "Music" }));
     expect(screen.getByTestId("active-workbook-tab")).toHaveTextContent("references");
 
