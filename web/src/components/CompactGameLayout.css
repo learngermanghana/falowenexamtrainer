@@ -40,7 +40,7 @@ body:has(.curriculum-game-player[data-game-compact]) :is(.study-buddy-reopen,.st
   font-size: .85rem;
 }
 [data-game-streamlined] .game-player-settings summary { cursor: pointer; padding: 6px 0; }
-.city-games[data-game-streamlined] :is(.advanced-game-scene, .a2-mission-stage) { position: static; }
+.city-games[data-game-streamlined] :is(.focused-decision, .a2-visual-mission, .planning-mission) :is(.advanced-game-scene, .a2-mission-stage) { position: static; }
 [data-game-streamlined] :is(.game-scene-art, .visual-room) { max-height: clamp(84px, 14vh, 130px); }
 [data-game-streamlined] .a2-stage-caption { display: none; }
 [data-game-streamlined] .planning-layout { grid-template-columns: minmax(0, 1fr); }
