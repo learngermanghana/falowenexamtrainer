@@ -1,3 +1,4 @@
+import GameEnglishHelp from "./GameEnglishHelp.jsx";
 import GameCompletion from "./GameCompletion";
 import GameNpcDialogue from "./GameNpcDialogue";
 import AdvancedGameScene from "./AdvancedGameScene";
@@ -248,7 +249,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       </> : <>
         <div className="interview-dialogue">
           <h3>{round.title}</h3>
-          {language==="sw"?<GameNpcDialogue language="sw" speaker="Mhusika" line={round.prompt} greeting={history.length===0&&!selected}/>:<p>{round.prompt}</p>}
+          {language==="sw"?<GameNpcDialogue language="sw" speaker="Mhusika" line={round.prompt} greeting={history.length===0&&!selected}/>:<p>{round.prompt}</p>}{immersive&&<GameEnglishHelp key={history.length} id={id} index={history.length}/>}
           {history.length > 0 && (
             <details className="decision-history">
               <summary>{copy.history}</summary>
