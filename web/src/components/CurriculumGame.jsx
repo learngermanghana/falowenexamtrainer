@@ -1,5 +1,7 @@
 import { GameCompletionContext } from "./GameCompletion";
 import { nextCurriculumGame } from "../data/curriculumGameCards";
+import storyCatalog from "../data/a1StoryCatalog.js";
+import A1StoryAdventure from "./A1StoryAdventure.jsx";
 import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
 import React,{lazy,Suspense} from "react";
@@ -64,6 +66,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy})
  else if(topic)game=<TopicGame game={topic}/>;
  else return null;
  const level = chapter ? "A1" : topic.level;
+ const episode=chapter&&storyCatalog.episodes.find(e=>e.lessonId===identity||e.aliases.includes(identity));
  const day = chapter?.day ?? topic.day;
  const studyPath = `/campus/course/lesson/${level}/${day}${chapter ? `?chapter=${encodeURIComponent(chapter.chapter)}` : ""}`;
  const completion = {identity,storageKey,studyPath,onBackToStudy,next:nextCurriculumGame(level,identity)};
@@ -72,7 +75,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy})
      <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
      <GameLoadBoundary>
        <GameCompletionContext.Provider value={completion}>
-         <Suspense fallback={<p role="status">Loading game…</p>}>{game}</Suspense>
+         <Suspense fallback={<p role="status">Loading game…</p>}>{episode?<A1StoryAdventure episode={episode} characters={storyCatalog.characters}>{game}</A1StoryAdventure>:game}</Suspense>
        </GameCompletionContext.Provider>
      </GameLoadBoundary>
    </GameSoundFrame>
