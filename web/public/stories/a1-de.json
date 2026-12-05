@@ -87,7 +87,34 @@
         "Wie geht es dir?",
         "Danke"
       ],
-      "next": "a1-story-2"
+      "next": "a1-story-2",
+      "missionEn": "Greet the people in the German class.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Begrüße die Menschen im Deutschkurs."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "hoffmann",
+            "text": "Guten Morgen! Wie geht es dir?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-0.1"
+        },
+        {
+          "id": "closing",
+          "text": "Lukas hat neue Freunde."
+        }
+      ]
     },
     {
       "id": "a1-story-2",
@@ -113,7 +140,34 @@
         "er",
         "lernen"
       ],
-      "next": "a1-story-3"
+      "next": "a1-story-3",
+      "missionEn": "Help spell names and practise pronouns.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Hilf beim Buchstabieren und bei den Pronomen."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schulbüro",
+          "dialogue": {
+            "speaker": "hoffmann",
+            "text": "Wie schreibt man deinen Namen?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-0.2_1.1"
+        },
+        {
+          "id": "closing",
+          "text": "Die Namensschilder sind fertig."
+        }
+      ]
     },
     {
       "id": "a1-story-3",
@@ -138,7 +192,34 @@
         "du spielst",
         "wir wohnen"
       ],
-      "next": "a1-story-4"
+      "next": "a1-story-4",
+      "missionEn": "Match people with the correct verbs.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Verbinde Personen mit den richtigen Verben."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "anna",
+            "text": "Was machst du gern?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-1.2"
+        },
+        {
+          "id": "closing",
+          "text": "Die Freunde lernen zusammen."
+        }
+      ]
     },
     {
       "id": "a1-story-4",
@@ -163,7 +244,34 @@
         "siebenundzwanzig",
         "zweiundvierzig"
       ],
-      "next": "a1-story-5"
+      "next": "a1-story-5",
+      "missionEn": "Find the correct house numbers for the parcels.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Finde die richtigen Hausnummern für die Pakete."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Straße",
+          "dialogue": {
+            "speaker": "david",
+            "text": "Welche Nummer ist richtig?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-2"
+        },
+        {
+          "id": "closing",
+          "text": "Alle Pakete sind am richtigen Ort."
+        }
+      ]
     },
     {
       "id": "a1-story-5",
@@ -188,7 +296,34 @@
         "die Tasche",
         "das Buch"
       ],
-      "next": "a1-story-6"
+      "next": "a1-story-6",
+      "missionEn": "Introduce yourself and identify the objects.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Stelle dich vor und finde die passenden Gegenstände."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Klassenzimmer",
+          "dialogue": {
+            "speaker": "anna",
+            "text": "Wie heißt du? Ist das deine Tasche?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-1.3"
+        },
+        {
+          "id": "closing",
+          "text": "Die Gegenstände sind wieder bei ihren Besitzern."
+        }
+      ]
     },
     {
       "id": "a1-story-6",
@@ -213,7 +348,34 @@
         "der Bruder",
         "Fußball spielen"
       ],
-      "next": "a1-story-7"
+      "next": "a1-story-7",
+      "missionEn": "Find family members and talk about hobbies.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Finde Familienmitglieder und sprich über Hobbys."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Wohnzimmer",
+          "dialogue": {
+            "speaker": "lisa",
+            "text": "Das ist meine Familie."
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-2.3"
+        },
+        {
+          "id": "closing",
+          "text": "Alle kennen die Familie besser."
+        }
+      ]
     },
     {
       "id": "a1-story-7",
@@ -238,7 +400,34 @@
         "Euro",
         "Ich möchte"
       ],
-      "next": "a1-story-8"
+      "next": "a1-story-8",
+      "missionEn": "Buy the items and check the prices.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Kaufe passende Dinge und achte auf die Preise."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Supermarkt",
+          "dialogue": {
+            "speaker": "becker",
+            "text": "Was kostet das?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-3"
+        },
+        {
+          "id": "closing",
+          "text": "Der Einkauf für die Party ist fertig."
+        }
+      ]
     },
     {
       "id": "a1-story-8",
@@ -264,7 +453,34 @@
         "Deutsch",
         "Englisch"
       ],
-      "next": "a1-story-9"
+      "next": "a1-story-9",
+      "missionEn": "Match countries and languages.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Ordne Länder und Sprachen richtig zu."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "david",
+            "text": "Woher kommst du?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-4"
+        },
+        {
+          "id": "closing",
+          "text": "Die Gäste finden ihre Länder und Sprachen."
+        }
+      ]
     },
     {
       "id": "a1-story-9",
@@ -289,7 +505,34 @@
         "den Hund",
         "einen Hund"
       ],
-      "next": "a1-story-10"
+      "next": "a1-story-10",
+      "missionEn": "Solve clues using nominative and accusative.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Löse die Hinweise mit Nominativ und Akkusativ."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Park",
+          "dialogue": {
+            "speaker": "becker",
+            "text": "Ich sehe einen Hund."
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-5"
+        },
+        {
+          "id": "closing",
+          "text": "Der Hund ist wieder bei seinem Besitzer."
+        }
+      ]
     },
     {
       "id": "a1-story-10",
@@ -315,7 +558,34 @@
         "blau",
         "die Lampe"
       ],
-      "next": "a1-story-11"
+      "next": "a1-story-11",
+      "missionEn": "Find the objects with the correct colours.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Finde die Gegenstände in der richtigen Farbe."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Ausstellung",
+          "dialogue": {
+            "speaker": "fischer",
+            "text": "Wo ist die rote Lampe?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-6"
+        },
+        {
+          "id": "closing",
+          "text": "Die Ausstellung ist bereit."
+        }
+      ]
     },
     {
       "id": "a1-story-11",
@@ -340,7 +610,34 @@
         "halb vier",
         "um acht Uhr"
       ],
-      "next": "a1-story-12"
+      "next": "a1-story-12",
+      "missionEn": "Set the clocks to the correct times.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Stelle die Uhren richtig ein."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "anna",
+            "text": "Wie spät ist es?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-7"
+        },
+        {
+          "id": "closing",
+          "text": "Lukas kennt jetzt die richtige Uhrzeit."
+        }
+      ]
     },
     {
       "id": "a1-story-12",
@@ -365,7 +662,34 @@
         "die Fahrkarte",
         "achtzehn Uhr"
       ],
-      "next": "a1-story-13"
+      "next": "a1-story-13",
+      "missionEn": "Read the timetable and find the right connection.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Lies den Fahrplan und finde die passende Verbindung."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Bahnhof",
+          "dialogue": {
+            "speaker": "becker",
+            "text": "Wann fährt der Zug?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-8"
+        },
+        {
+          "id": "closing",
+          "text": "Die Freunde können ihre Reise beginnen."
+        }
+      ]
     },
     {
       "id": "a1-story-13",
@@ -390,7 +714,34 @@
         "Hast du Zeit?",
         "die Fahrkarte"
       ],
-      "next": "a1-story-14"
+      "next": "a1-story-14",
+      "missionEn": "Ask questions and calculate prices.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Stelle Fragen und berechne die Preise."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Ticketschalter",
+          "dialogue": {
+            "speaker": "fischer",
+            "text": "Hast du Zeit?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-3.5"
+        },
+        {
+          "id": "closing",
+          "text": "Der Tag in der Stadt ist geplant."
+        }
+      ]
     },
     {
       "id": "a1-story-14",
@@ -415,7 +766,34 @@
         "müssen",
         "wollen"
       ],
-      "next": "a1-story-15"
+      "next": "a1-story-15",
+      "missionEn": "Plan activities using modal verbs.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Plane Aktivitäten mit Modalverben."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "david",
+            "text": "Was wollen wir machen?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-3.6"
+        },
+        {
+          "id": "closing",
+          "text": "Alle haben einen Plan."
+        }
+      ]
     },
     {
       "id": "a1-story-15",
@@ -441,7 +819,34 @@
         "bitte",
         "Vielen Dank"
       ],
-      "next": "a1-story-16"
+      "next": "a1-story-16",
+      "missionEn": "Practise introductions, questions and polite requests.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Übe Vorstellung, Fragen und höfliche Bitten."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "hoffmann",
+            "text": "Stellen Sie sich bitte vor."
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-4.7"
+        },
+        {
+          "id": "closing",
+          "text": "Lukas fühlt sich sicherer."
+        }
+      ]
     },
     {
       "id": "a1-story-16",
@@ -469,7 +874,34 @@
         "nicht",
         "der Kaffee"
       ],
-      "next": "a1-story-17"
+      "next": "a1-story-17",
+      "missionEn": "Correct the order using kein and nicht.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Korrigiere die Bestellung mit kein und nicht."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Café",
+          "dialogue": {
+            "speaker": "fischer",
+            "text": "Ist der Kaffee heiß?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-9"
+        },
+        {
+          "id": "closing",
+          "text": "Das Missverständnis ist geklärt."
+        }
+      ]
     },
     {
       "id": "a1-story-17",
@@ -495,7 +927,34 @@
         "rechts",
         "verboten"
       ],
-      "next": "a1-story-18"
+      "next": "a1-story-18",
+      "missionEn": "Give polite directions and follow signs.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Gib höfliche Anweisungen und beachte Schilder."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Stadt",
+          "dialogue": {
+            "speaker": "becker",
+            "text": "Entschuldigung, wo ist der Bahnhof?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-11"
+        },
+        {
+          "id": "closing",
+          "text": "Der Besucher findet den Weg."
+        }
+      ]
     },
     {
       "id": "a1-story-18",
@@ -520,7 +979,34 @@
         "auf den",
         "beim Arzt"
       ],
-      "next": "a1-story-19"
+      "next": "a1-story-19",
+      "missionEn": "Find objects and describe their positions.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Finde Gegenstände und beschreibe ihre Position."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Wohnung",
+          "dialogue": {
+            "speaker": "lisa",
+            "text": "Wo liegt der Schlüssel?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-12.1"
+        },
+        {
+          "id": "closing",
+          "text": "Der Schlüssel ist wieder da."
+        }
+      ]
     },
     {
       "id": "a1-story-19",
@@ -545,7 +1031,34 @@
         "Kann ich bitte?",
         "Vielen Dank"
       ],
-      "next": "a1-story-20"
+      "next": "a1-story-20",
+      "missionEn": "Ask questions and make polite requests.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Stelle Fragen und formuliere höfliche Bitten."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Schule",
+          "dialogue": {
+            "speaker": "anna",
+            "text": "Kann ich dir helfen?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-5.9"
+        },
+        {
+          "id": "closing",
+          "text": "Lukas spricht mit mehr Mut."
+        }
+      ]
     },
     {
       "id": "a1-story-20",
@@ -570,7 +1083,34 @@
         "weil",
         "Mit freundlichen Grüßen"
       ],
-      "next": "a1-story-21"
+      "next": "a1-story-21",
+      "missionEn": "Build a short formal message.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Baue eine kurze formelle Nachricht."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Wohnung",
+          "dialogue": {
+            "speaker": "hoffmann",
+            "text": "Schreiben Sie mir bitte eine E-Mail."
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-12.3"
+        },
+        {
+          "id": "closing",
+          "text": "Die Nachricht ist fertig."
+        }
+      ]
     },
     {
       "id": "a1-story-21",
@@ -595,7 +1135,34 @@
         "kalt",
         "der Regenschirm"
       ],
-      "next": "a1-story-22"
+      "next": "a1-story-22",
+      "missionEn": "Read the weather and choose suitable items.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Lies den Wetterbericht und wähle passende Dinge."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Park",
+          "dialogue": {
+            "speaker": "david",
+            "text": "Wie ist das Wetter?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-13"
+        },
+        {
+          "id": "closing",
+          "text": "Die Freunde haben einen neuen Plan."
+        }
+      ]
     },
     {
       "id": "a1-story-22",
@@ -620,7 +1187,34 @@
         "der Termin",
         "Gute Besserung"
       ],
-      "next": null
+      "next": null,
+      "missionEn": "Describe symptoms and ask for an appointment.",
+      "audio": {
+        "type": "local-speech",
+        "language": "de"
+      },
+      "learningObjectives": [
+        "Beschreibe Beschwerden und bitte um einen Termin."
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "location": "Arztpraxis",
+          "dialogue": {
+            "speaker": "wagner",
+            "text": "Wie kann ich Ihnen helfen?"
+          }
+        },
+        {
+          "id": "mission",
+          "engine": "existing-curriculum-game",
+          "lessonId": "A1-14.1"
+        },
+        {
+          "id": "closing",
+          "text": "Lukas hat einen Termin. Die Freunde feiern das Ende ihrer A1-Abenteuer. Neue Abenteuer warten in A2!"
+        }
+      ]
     }
   ]
 }
