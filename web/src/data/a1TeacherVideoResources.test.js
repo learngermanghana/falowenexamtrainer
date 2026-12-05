@@ -319,3 +319,13 @@ test("A1 Day 18 Chapter 12.1 exposes the approved teacher lecture", () => {
   expect(lesson.resources.teacherVideo?.url).toBe(url);
   expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
 });
+
+
+test("A1 Day 1 uses the requested teacher lecture without replacing the AI video", () => {
+  const url = "https://youtu.be/zH8U7npZ7jQ";
+  expect(getA1TeacherVideoResources(1, "0.1").map(video => video.url)).toEqual([url]);
+  const lesson = normalizeLesson({ day: 1, chapter: "0.1", lesen_hören: { chapter: "0.1", video: url, youtube_link: url } }, "A1");
+  expect(lesson.resources.teacherVideo?.url).toBe(url);
+  expect(lesson.resources.videos.filter(video => /teacher/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
+  expect(lesson.resources.aiVideo?.url).not.toBe(url);
+});

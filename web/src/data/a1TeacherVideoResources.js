@@ -1,5 +1,5 @@
 const A1_TEACHER_VIDEO_ENTRIES = [
-  [1, "0.1", "Greetings and Asking About Well-being", "https://youtu.be/jXUJ3VTBlcE"],
+  [1, "0.1", "Greetings and Asking About Well-being", "https://youtu.be/zH8U7npZ7jQ"],
   [3, "1.1", "Personal Information, Articles, Adjectives and W-Questions", "https://youtu.be/Ygbpt6yC_f4"],
   [3, "1.2", "Personal Pronouns and Verb Conjugation", "https://youtu.be/PxV62u_UJko"],
   [4, "2", "German Numbers", "https://youtu.be/31pCzRKQ7aA"],

@@ -99,3 +99,11 @@ test("A1 Day 11 Chapter 7 and Day 12 Chapter 8 use their requested lectures with
     expect(JSON.stringify(visible)).not.toContain(old);
   }
 });
+
+
+test("A1 Day 1 keeps the approved AI video separate from the new teacher lecture", () => {
+  const resources = getLessonVideoResources("A1", 1, { day: 1, chapter: "0.1" });
+  expect(getA1TeacherVideoResources(1, "0.1").map(video => video.url)).toEqual(["https://youtu.be/zH8U7npZ7jQ"]);
+  expect(resources.filter(video => /teacher|tutor lecture/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual(["https://youtu.be/zH8U7npZ7jQ"]);
+  expect(JSON.stringify(resources)).toContain("jZUBwUUtzJw");
+});

@@ -886,8 +886,8 @@ const RAW_COURSE_SCHEDULES = {
       grammar_topic: "Formal and Informal Greetings",
       assignment: true,
       lesen_hören: {
-        video: "https://youtu.be/CqFbBQG9M3U",
-        youtube_link: "https://youtu.be/CqFbBQG9M3U",
+        video: "https://youtu.be/zH8U7npZ7jQ",
+        youtube_link: "https://youtu.be/zH8U7npZ7jQ",
         grammarbook_link: "/campus/course/basic-greetings-goodbyes-and-how-you-are-day-1",
         workbook_link: "/campus/course/a1-day-1-greetings-workbook",
         assignment: true,
