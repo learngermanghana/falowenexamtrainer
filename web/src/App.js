@@ -2,6 +2,7 @@ import CampusNavigation from "./components/CampusNavigation";
 import { C1StudyMaterialLayout } from "./components/C1StudyPartner";
 import { normalizeCourseLevel } from "./utils/levelAccess";
 import SwahiliB2PilotWorkbook from "./components/SwahiliB2PilotWorkbook";
+import SwahiliB1DraftWorkbook from "./components/SwahiliB1DraftWorkbook";
 import SwahiliB1Day28Workbook from "./components/SwahiliB1Day28Workbook";
 import SwahiliB1Day26Workbook from "./components/SwahiliB1Day26Workbook";
 import SwahiliB1Day27Workbook from "./components/SwahiliB1Day27Workbook";
@@ -1004,6 +1005,10 @@ const AppShell = ({
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B2")
               ? <SwahiliB2PilotWorkbook key={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
+          {Array.from({length:17},(_,i)=>i+1).map(day => <Route key={`b1-draft-${day}`} path={`/campus/course/swahili/b1/day-${day}`} element={
+            isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1")
+              ? <SwahiliB1DraftWorkbook key={day} day={day} /> : <Navigate to="/campus/course" replace />
+          } />)}
           <Route path="/campus/course/swahili/b1/day-18" element={
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B1") || ["B1", "B2", "C1", "C2"].includes(normalizeCourseLevel(studentProfile?.level) || normalizeCourseLevel(studentProfile?.className))
               ? <SwahiliB1Day26Workbook key={user?.uid} uid={user?.uid} /> : <Navigate to="/campus/course" replace />

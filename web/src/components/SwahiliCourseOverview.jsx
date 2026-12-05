@@ -33,6 +33,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const level = levelChoice?.uid === uid && levelChoice?.enrollment === enrollment && levels.includes(levelChoice?.level)
     ? levelChoice.level : defaultLevel;
   const personal = Boolean(!preview && uid);
+  const canReviewB1Drafts = !preview && testingLevel === "B1";
   const { records: allRecords, failed } = useSwahiliProgress(uid, personal);
   const records = allRecords?.filter(row => row.level === level) ?? null;
   const { lessons: LESSONS, published: PUBLISHED, required: ASSIGNMENTS, completed, reviewed, known: submissionKnown, next, percent, allSubmitted } = summarizeSwahiliLevel(level, records);
@@ -54,7 +55,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const submitPath = lesson => lessonPath(lesson) + "?view=submit";
   const query = search.trim().toLowerCase();
   const visible = LESSONS.filter((lesson) => {
-    const record = records?.find((entry) => entry.day === lesson.day);
+    const record = records?.find((entry) => entry.lessonDoc === lesson.lessonDoc);
     const published = lesson.published;
     const matchesFilter = filter === "all" || (filter === "available" && published) ||
       (filter === "next" && lesson === next) ||
@@ -142,7 +143,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
       {visible.length === 0 && <p style={book.emptyState}>{filter === "needsRevision" ? "No lessons currently need revision." : "No lessons match your search or filter."}</p>}
       {visible.map((lesson) => {
         const published = lesson.published;
-        const record = published ? records?.find(({ day }) => day === lesson.day) : null;
+        const record = published ? records?.find(entry => entry.lessonDoc === lesson.lessonDoc) : null;
         const badge = !published ? "Coming soon" : record?.submitted ? {
           reviewed: "Reviewed",
           needs_revision: "Needs revision",
@@ -184,7 +185,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
               </div>
               <div className="course-book-lesson-actions" style={book.lessonActions}>
                 {published ? <Link to={lessonPath(lesson)} style={primaryLink}>{level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
-                  <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={`Somo la ${lesson.day} coming soon`}>Coming soon · In preparation</span>}
+                  canReviewB1Drafts && level === "B1" && lesson.day >= 1 && lesson.day <= 17 ? <Link to={lessonPath(lesson)} style={primaryLink}>Review workbook draft</Link> : <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={`Somo la ${lesson.day} coming soon`}>Coming soon · In preparation</span>}
               </div>
             </div>
           </article>
