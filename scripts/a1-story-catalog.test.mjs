@@ -1,7 +1,6 @@
-import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
-const catalog=JSON.parse(readFileSync(new URL("../web/src/data/a1StoryCatalog.json",import.meta.url),"utf8"));
+import catalog from "../web/src/data/a1StoryCatalog.js";
 test("A1 story has exactly 22 unique chronological episodes and valid character references",()=>{
  assert.equal(catalog.episodes.length,22);
  assert.equal(Object.keys(catalog.characters).length,10);
