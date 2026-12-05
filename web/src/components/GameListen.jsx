@@ -6,7 +6,7 @@ export function getLocalGermanVoice(voices=[]){
 export function getLocalVoice(voices, language){
  return voices.find(v=>v.localService===true&&v.lang?.toLowerCase().split(/[-_]/)[0]===language)||null;
 }
-export default function GameListen({text, language="de"}){
+export default function GameListen({text, language="de", compact = false}){
  const swahili=language==="sw";
  const [available,setAvailable]=useState(false),[message,setMessage]=useState("");
  useEffect(()=>{
@@ -32,5 +32,5 @@ export default function GameListen({text, language="de"}){
    document.dispatchEvent(new Event("falowen:game-listen"));synth.cancel();synth.speak(utterance);setMessage("");
   }catch{setMessage(swahili?"Sauti haipatikani. Soma maandishi.":"Audio nicht verfügbar. Lies den Text.");}
  }
- return <div className="game-listen" lang={language}>{available&&text&&<button type="button" data-game-silent="" onClick={play}>{swahili?"🔊 Sikiliza":"🔊 Anhören (lokale Stimme)"}</button>}{!available&&<small>{swahili?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}{message&&<small>{message}</small>}</div>;
+ return <div className="game-listen" lang={language}>{available&&text&&<button type="button" data-game-silent="" onClick={play}>{swahili?"🔊 Sikiliza":compact?"Aufgabe anhören":"🔊 Anhören (lokale Stimme)"}</button>}{!compact&&!available&&<small>{swahili?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}{message&&<small>{message}</small>}</div>;
 }

@@ -39,9 +39,9 @@ export function C1ResearchLab({world,claim,links,checks,onClaim,onLink,onCheck})
  <fieldset><legend>Welche Aspekte möchtest du prüfen?</legend>{criteria.map(([id,label])=><label key={id}><input type="checkbox" checked={Boolean(checks[i]?.includes(id))} onChange={()=>onCheck(i,id)}/>{label}</label>)}</fieldset></article>)}</div>
  <small>Prüfkriterien sind keine verifizierten Quellenbewertungen. Alle Fallakten sind fiktiv.</small></details>;
 }
-export function C1NewFinding({id,response,onResponse}){
+export function C1NewFinding({id,response,onResponse,audio=true}){
  const options=["Ich halte die These vorläufig aufrecht, schränke aber ihren Geltungsbereich ein.","Ich revidiere die These und erläutere, welche neue Information ausschlaggebend ist.","Ich enthalte mich eines abschließenden Urteils, bis die Vergleichbarkeit geprüft ist."];
- return <section className="c1-new-finding" aria-label="Hypothetischer neuer Befund"><h4>Hypothetischer neuer Befund</h4><GameConversation speaker="Forschungsgruppe" text={hypotheticalFinding(id)} variant="customer"/><p>Wie verändert dieser fiktive Befund deine Schlussfolgerung?</p><div className="decision-options">{options.map((option,i)=><button key={i} type="button" aria-pressed={response===option} onClick={()=>onResponse(option)}>{option}</button>)}</div>{response&&<p className="c1-research-response">Begründe deine Reaktion: „Angesichts des neuen Befunds …“</p>}<small>Zusatzübung · ohne Spielpunkte.</small></section>;
+ return <section className="c1-new-finding" aria-label="Hypothetischer neuer Befund"><h4>Hypothetischer neuer Befund</h4><GameConversation audio={audio} speaker="Forschungsgruppe" text={hypotheticalFinding(id)} variant="customer"/><p>Wie verändert dieser fiktive Befund deine Schlussfolgerung?</p><div className="decision-options">{options.map((option,i)=><button key={i} type="button" aria-pressed={response===option} onClick={()=>onResponse(option)}>{option}</button>)}</div>{response&&<p className="c1-research-response">Begründe deine Reaktion: „Angesichts des neuen Befunds …“</p>}<small>Zusatzübung · ohne Spielpunkte.</small></section>;
 }
 export function C1ResearchSummary({world,claim,links,checks,response}){
  const evidence=world.evidence||[world.intro];

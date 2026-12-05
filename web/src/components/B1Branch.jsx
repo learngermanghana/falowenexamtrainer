@@ -12,11 +12,11 @@ export function branchFor(labels,choice){
  if(max-min>=2)return {kind:"negotiate",title:"Einen Kompromiss aushandeln",prompt:"Deine Wahl stärkt "+strengths+". Wie kannst du auch "+focus+" berücksichtigen?",options:["Ich schlage einen Kompromiss vor, der beide Seiten berücksichtigt.","Ich erkläre meine Priorität und frage nach einem Gegenvorschlag."],replies:["Ihr prüft eine gemeinsame Lösung.","Die andere Seite erhält Raum für einen eigenen Vorschlag."]};
  return {kind:"develop",title:"Den Plan weiterentwickeln",prompt:"Deine Entscheidung hat ähnliche Auswirkungen auf die Spielbereiche. Was möchtest du als Nächstes klären?",options:["Ich vereinbare einen konkreten nächsten Schritt.","Ich frage, ob noch etwas unklar ist."],replies:["Ihr besprecht die Umsetzung des Plans.","Ihr klärt offene Fragen, bevor ihr weitermacht."]};
 }
-export function B1Branch({branch,answer,onChoose}){
+export function B1Branch({branch,answer,onChoose,audio=true}){
  return <section className="b1-branch" data-path={branch.kind} aria-label="Dein neuer Gesprächsweg">
- <small>Zusätzliche Gesprächsübung · ohne Spielpunkte</small><h4>{branch.title}</h4><p>{branch.prompt}</p><GameListen text={branch.prompt}/>
+ <small>Zusätzliche Gesprächsübung · ohne Spielpunkte</small><h4>{branch.title}</h4><p>{branch.prompt}</p>{audio&&<GameListen text={branch.prompt}/>}
  <div className="decision-options">{branch.options.map((option,i)=><button type="button" key={i} aria-pressed={answer===i} onClick={()=>onChoose(i)}>{option}</button>)}</div>
- {answer!==null&&<div className="b1-branch-response"><p>{branch.replies[answer]}</p><GameListen text={branch.replies[answer]}/><small>Sag deinen Vorschlag jetzt mit eigenen Worten.</small></div>}
+ {answer!==null&&<div className="b1-branch-response"><p>{branch.replies[answer]}</p>{audio&&<GameListen text={branch.replies[answer]}/>}<small>Sag deinen Vorschlag jetzt mit eigenen Worten.</small></div>}
  </section>;
 }
 export function B1AdventureReflection({history,branches}){

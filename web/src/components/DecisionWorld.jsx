@@ -70,7 +70,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const immersive = language === "de" && id.startsWith("B1:");
   const advancedDebate = language === "de" && id.startsWith("B2:");
   const academic = language === "de" && id.startsWith("C1:");
-  const focused = language === "de" && /^(B2|C1|C2):/.test(id);
+  const focused = language === "de" && /^(B1|B2|C1|C2):/.test(id);
   const taskRef = useRef(null);
   const [focusStep,setFocusStep]=useState(false);
   const feedbackRef = useRef(null);
@@ -118,7 +118,9 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
 
   useEffect(() => {
     if (!focused || !focusStep) return;
-    (selected ? feedbackRef : taskRef).current?.focus();
+    const target = (selected ? feedbackRef : taskRef).current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: "nearest" });
   }, [focused, focusStep, history.length, selected]);
 
   function advance() {
@@ -156,16 +158,27 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   }
 
   if (focused && !done) return (
-    <section className="world-mission decision-world focused-decision" data-b2={advancedDebate} data-c1={academic} aria-label={world.title} lang={language}>
+    <section className="world-mission decision-world focused-decision" data-b1={immersive} data-b2={advancedDebate} data-c1={academic} aria-label={world.title} lang={language}>
       <header><small>{id.split(":")[0]} · Runde {history.length+1} von {world.rounds.length}</small><h2>{world.title}</h2><GameProgress label={copy.round} value={history.length} max={world.rounds.length}/></header>
+      {(immersive || advancedDebate || academic) && <AdvancedGameScene
+        kind={world.scene || sceneKind(id + " " + world.title)}
+        level={id.split(":")[0]}
+        step={history.length}
+        total={world.rounds.length}
+        phase={selected ? "selected" : "ready"}
+      />}
       <div className="interview-dialogue" ref={taskRef} tabIndex={-1}>
-        <small>{selected?"Schritt 2 · Lies die Rückmeldung":"Schritt 1 · Wähle eine Antwort"}</small>
+        <small>{selected ? "Lies die Folge deiner Wahl" : "Wähle eine Antwort"}</small>
         <h3>{round.title}</h3><p>{round.prompt}</p>
         {!selected && history.length === 0 && <>
           {world.objective && <p><strong>Ziel:</strong> {world.objective}</p>}
           <p>{world.intro}</p>
         </>}
       </div>
+      {!selected && <div className="decision-prompt-tools">
+        <GameListen text={round.prompt} language={language} compact />
+        {immersive && <GameEnglishHelp key={history.length} id={id} index={history.length}/>}
+      </div>}
       {academic && !selected && world.evidence?.length > 0 && (
         <details className="decision-history" key={history.length}>
           <summary>{copy.dossier}</summary>
@@ -173,16 +186,33 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         </details>
       )}
       {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} onClick={() => { setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
-        <div ref={feedbackRef} tabIndex={-1} role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p></div>
-        <button type="button" onClick={advance}>{lastRound?copy.finish:copy.next}</button>
-        <button type="button" className="city-secondary" onClick={()=>setSelected(null)}>{copy.retry}</button>
+        <div ref={feedbackRef} tabIndex={-1} role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
+        <div className="decision-round-actions">
+          <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
+          <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
+        </div>
       </>}
       <details className="decision-history" key={"materials:"+history.length}><summary>Materialien und freiwillige Vertiefung</summary>
-        <AdvancedGameScene kind={world.scene||sceneKind(id+" "+world.title)} level={id.split(":")[0]} step={history.length} total={world.rounds.length} phase={selected?"selected":"ready"} location={round.title}/>
-        <GameListen text={round.prompt} language={language}/>
+        {immersive && <>
+          {history.length > 0 && <p>{world.intro}</p>}
+          <B1Story world={world} history={history} selected={selected}/>
+          <div className="decision-meters" aria-label={copy.consequences}>
+            {world.labels.map((label, i) => <div key={label}>
+              <strong>{label}</strong>
+              <output>{totals[i]}</output>
+              <meter min={-3} max={world.rounds.length * 3} value={totals[i]} aria-label={label}/>
+            </div>)}
+          </div>
+          {history.length > 0 && <details className="decision-history"><summary>{copy.history}</summary>
+            <ol>{history.map((choice, i) => <li key={i}>{choice[0]}</li>)}</ol>
+          </details>}
+          {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer} audio={false}/>}
+          <B1Roleplay id={id} labels={world.labels} selected={selected} audio={false}/>
+          {selected && <B1SpeakingCoach/>}
+        </>}
         {!academic && world.evidence?.length>0 && <ul>{world.evidence.map(item=><li key={item}>{item}</li>)}</ul>}
-        {advancedDebate && <><B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={false}/><B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/><B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={false}/>{history.length>0&&<button type="button" onClick={revise}>Letzte Strategie überarbeiten</button>}{challenge&&<B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}<B2DebateTable world={world} round={round} selected={selected}/>{selected&&<B2Comparison world={world} round={round} selected={selected}/>}</>}
-        {academic&&<><C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>{history.length>=1&&<C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse}/>}<C1ExpertPanel world={world} selected={selected}/></>}
+        {advancedDebate && <><B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={false}/><B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/><B2ArgumentBoard notes={notes} onNote={(id,value)=>setNotes(old=>({...old,[id]:value}))} history={history} evidence={chosenEvidence} finished={false}/>{history.length>0&&<button type="button" onClick={revise}>Letzte Strategie überarbeiten</button>}{revision > 0 && <small>Überarbeitungen in diesem Spiel: {revision}</small>}{challenge&&<B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}<B2DebateTable world={world} round={round} selected={selected} audio={false}/>{selected&&<B2Comparison world={world} round={round} selected={selected}/>}</>}
+        {academic&&<><C1ResearchLab world={world} claim={researchClaim} links={researchLinks} checks={researchChecks} onClaim={setResearchClaim} onLink={(i,value)=>setResearchLinks(old=>({...old,[i]:value}))} onCheck={toggleResearchCheck}/>{history.length>=1&&<C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse} audio={false}/>}<C1ExpertPanel world={world} selected={selected} audio={false}/></>}
       </details>
       <small>{copy.optional}</small>
     </section>
@@ -249,7 +279,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
       </> : <>
         <div className="interview-dialogue">
           <h3>{round.title}</h3>
-          {language==="sw"?<GameNpcDialogue language="sw" speaker="Mhusika" line={round.prompt} greeting={history.length===0&&!selected}/>:<p>{round.prompt}</p>}{immersive&&<GameEnglishHelp key={history.length} id={id} index={history.length}/>}
+          {language==="sw"?<GameNpcDialogue language="sw" speaker="Mhusika" line={round.prompt} greeting={history.length===0&&!selected}/>:<p>{round.prompt}</p>}
           {history.length > 0 && (
             <details className="decision-history">
               <summary>{copy.history}</summary>
@@ -258,14 +288,6 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
           )}
           {language!=="sw"&&<GameListen text={round.prompt} language={language} />}
         </div>
-        {branch && <B1Branch branch={branch} answer={branchAnswer} onChoose={setBranchAnswer}/>}
-        {immersive && <B1Roleplay id={id} labels={world.labels} selected={selected}/>}
-        {advancedDebate && history.length>0 && <button type="button" className="city-secondary" onClick={revise}>Letzte Strategie überarbeiten</button>}
-        {advancedDebate && revision>0 && <small>Überarbeitungen in diesem Spiel: {revision}</small>}
-        {advancedDebate && challenge && <B2StrategyChallenge key={strategyVersion+":"+history.length} challenge={challenge} value={strategyAnswer} onChange={setStrategyAnswer}/>}
-        {advancedDebate && <B2DebateTable world={world} round={round} selected={selected}/>}
-        {academic && history.length>=1 && <C1NewFinding id={id} response={findingResponse} onResponse={setFindingResponse}/>}
-        {academic && <C1ExpertPanel world={world} selected={selected}/>}
         <div className="decision-options">
           {round.choices.map(choice => (
             <button type="button" key={choice[0]} aria-pressed={selected === choice} disabled={Boolean(selected)}
@@ -274,8 +296,6 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         </div>
         {selected && <>
           <div role="status" aria-label={copy.result} className="interview-dialogue"><strong>{copy.result}</strong>{language==="sw"?<GameNpcDialogue language="sw" speaker="Matokeo" line={selected[2]} reply/>:<p>{selected[2]}</p>}{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
-          {immersive && <B1SpeakingCoach/>}
-          {advancedDebate && <B2Comparison key={history.length+":"+round.choices.indexOf(selected)} world={world} round={round} selected={selected}/>}
           <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
         </>}

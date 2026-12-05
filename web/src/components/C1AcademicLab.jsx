@@ -16,11 +16,11 @@ export function expertQuestion(labels,choice){
  const weakest=labels.filter((_,i)=>choice[1][i]===low).join(", ");
  return high-low>=2?"Wie ließe sich der Zielkonflikt bei "+weakest+" begrenzen, ohne die anderen Ziele zu gefährden?":"Welche alternative Erklärung oder Einschränkung müsste berücksichtigt werden, bevor aus diesem Vorschlag eine belastbare Empfehlung wird?";
 }
-export function C1ExpertPanel({world,selected}){
+export function C1ExpertPanel({world,selected,audio=true}){
  return <section className="c1-expert-panel" aria-label="Expertenrunde">
  <h4>Expertenrunde</h4>
- <GameConversation speaker="Forschungsleitung" text="Auf welche Angaben stützt sich deine Position? Trenne Beobachtung, Deutung und Empfehlung."/>
- <GameConversation speaker="Kritische Perspektive" variant="customer" reaction={selected?"retry":"neutral"} text={expertQuestion(world.labels,selected)}/>
+ <GameConversation audio={audio} speaker="Forschungsleitung" text="Auf welche Angaben stützt sich deine Position? Trenne Beobachtung, Deutung und Empfehlung."/>
+ <GameConversation audio={audio} speaker="Kritische Perspektive" variant="customer" reaction={selected?"retry":"neutral"} text={expertQuestion(world.labels,selected)}/>
  <small>Fiktive Gesprächsimpulse · keine fachliche Begutachtung.</small>
  </section>;
 }

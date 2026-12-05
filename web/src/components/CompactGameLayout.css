@@ -32,3 +32,22 @@
 /* Keep optional history and consequence panels on their own rows. */
 @media(min-width:800px){[data-game-compact] .planning-mission> :not(header):not(small):not(.a2-mission-stage):not(.planning-layout){grid-column:1/-1;grid-row:auto}}
 body:has(.curriculum-game-player[data-game-compact]) :is(.study-buddy-reopen,.study-buddy-bar){display:none!important}
+
+[data-game-streamlined] .game-player-settings {
+  justify-self: end;
+  width: fit-content;
+  margin: 0 0 6px auto;
+  font-size: .85rem;
+}
+[data-game-streamlined] .game-player-settings summary { cursor: pointer; padding: 6px 0; }
+.city-games[data-game-streamlined] :is(.focused-decision, .a2-visual-mission, .planning-mission) :is(.advanced-game-scene, .a2-mission-stage) { position: static; }
+[data-game-streamlined] :is(.game-scene-art, .visual-room) { max-height: clamp(84px, 14vh, 130px); }
+[data-game-streamlined] .a2-stage-caption { display: none; }
+[data-game-streamlined] .planning-layout { grid-template-columns: minmax(0, 1fr); }
+[data-game-streamlined] .a2-planning-resources { margin: 0; font-size: .9rem; }
+.focused-decision .decision-prompt-tools { display: flex; align-items: start; gap: 8px; flex-wrap: wrap; }
+.focused-decision .decision-prompt-tools :is(.game-listen, .game-english-help) { margin: 0 !important; }
+.focused-decision .game-listen:empty { display: none; }
+
+.focused-decision .decision-round-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.focused-decision .decision-round-actions > button:first-child { flex: 1 0 auto; }

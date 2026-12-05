@@ -31,8 +31,10 @@ test("dream planning records choices and gives a participation reward",()=>{
  render(<DecisionWorld id="B1:1" storageKey="one"/>);
  const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/zwei Wochen eine Stadt besuchen/);expect(screen.getByRole("status", {name:"Folge deiner Entscheidung"})).toHaveTextContent("Ersparnisse");click("Weiter");
+ expect(screen.getByText("Bisherige Entscheidungen")).not.toBeVisible();
+ fireEvent.click(screen.getByText("Materialien und freiwillige Vertiefung"));
  expect(screen.getByText("Bisherige Entscheidungen")).toBeVisible();click(/Teilzeit arbeiten/);click("Weiter");click(/Abreise verschieben/);click("Bilanz ansehen");
- expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
+ expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();fireEvent.click(screen.getByText("Entscheidungen und Auswertung"));expect(screen.getByText(/Wenn ich die Möglichkeit hätte/)).toBeVisible();expect(readGameStars("one","B1:1")).toBe(1);expect(readGameStars("two","B1:1")).toBe(0);
 });
 
 test("B1 days 8–14 map to interactive worlds with three rounds",()=>{
@@ -58,7 +60,7 @@ test("interview decisions preserve history and earn participation only at comple
  render(<DecisionWorld id="B1:19" storageKey="one"/>);const click=name=>fireEvent.click(screen.getByRole("button",{name}));
  click(/Termine organisiert/);click("Weiter");expect(readGameStars("one","B1:19")).toBe(0);
  click(/Fehler und wie/);click("Weiter");click(/Einarbeitung/);click("Bilanz ansehen");
- expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
+ expect(screen.getByRole("heading",{name:"Deine Bilanz"})).toBeVisible();fireEvent.click(screen.getByText("Entscheidungen und Auswertung"));expect(screen.getByText(/Eine meiner Stärken ist/)).toBeVisible();expect(readGameStars("one","B1:19")).toBe(1);expect(readGameStars("two","B1:19")).toBe(0);
 });
 
 test("all 27 regular B1 days are interactive and speaking mock remains excluded",()=>{

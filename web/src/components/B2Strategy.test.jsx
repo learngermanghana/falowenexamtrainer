@@ -15,10 +15,12 @@ test("revising the last confirmed strategy restores totals and removes its chall
  render(<DecisionWorld id="B2:4" storageKey="test"/>);
  fireEvent.click(screen.getByRole("button",{name:world.rounds[0].choices[0][0]}));
  fireEvent.click(screen.getByRole("button",{name:"Weiter"}));
- expect(screen.getByRole("meter",{name:"Entwicklung"})).toHaveAttribute("value","3");
+ fireEvent.click(screen.getByText("Materialien und freiwillige Vertiefung"));
+ expect(within(screen.getByRole("region",{name:"Strategieübersicht"})).getByText("3 bestätigt")).toBeVisible();
  expect(screen.getByLabelText("Neue Verhandlungsbedingung")).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Letzte Strategie überarbeiten"}));
- expect(screen.getByRole("meter",{name:"Entwicklung"})).toHaveAttribute("value","0");
+ fireEvent.click(screen.getByText("Materialien und freiwillige Vertiefung"));
+ expect(within(screen.getByRole("region",{name:"Strategieübersicht"})).getAllByText("0 bestätigt")).toHaveLength(world.labels.length);
  expect(screen.queryByLabelText("Neue Verhandlungsbedingung")).not.toBeInTheDocument();
 });
 
