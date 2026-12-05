@@ -235,3 +235,72 @@ test("A2 and B1 offer one task audio control and show the choices within the tab
   await page.getByRole("button", { name: "Weiter", exact: true }).click();
   await expect(page.getByText("B1 · Runde 2 von 3")).toBeInViewport();
 });
+
+async function dragToDestination(page, target) {
+  const handle = page.locator(".destination-walk").filter({ has: target }).locator(".destination-walk-handle").first();
+  await handle.scrollIntoViewIfNeeded();
+  const from = await handle.boundingBox();
+  const to = await target.boundingBox();
+  const start = { x: from.x + from.width / 2, y: from.y + from.height / 2 };
+  const end = { x: to.x + to.width / 2, y: to.y + to.height / 2 };
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
+    const touch = await page.context().newCDPSession(page);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [start] });
+    for (let i = 1; i <= 8; i += 1) {
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{
+        x: start.x + (end.x - start.x) * i / 8,
+        y: start.y + (end.y - start.y) * i / 8,
+      }] });
+    }
+    await expect(page.locator(".destination-walk-ghost svg")).toBeVisible();
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await touch.detach();
+  } else {
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x, end.y, { steps: 8 });
+    await expect(page.locator(".destination-walk-ghost svg")).toBeVisible();
+    await page.mouse.up();
+  }
+}
+
+test("A1 supermarket entrance accepts drag and opens the shop", async ({ page, context }) => {
+  await openGame(page, context, "A1-3");
+  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
+  await page.getByRole("button", { name: "5 Euro", exact: true }).click();
+  await page.getByRole("button", { name: "Weiter zur Mission" }).click();
+  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
+  await dragToDestination(page, page.getByRole("button", { name: /Supermarkt betreten/ }));
+  await expect(page.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeVisible();
+});
+
+for (const [id, target, feedback] of [
+  ["A2:1", /^Leon/, /Auftrag erfüllt/],
+  ["B1:4", /^Wohnung A:/, /730 € Warmmiete/],
+  ["B2:4", /^3\.000 € monatlich/, /konkreter Weg/],
+]) {
+  test(id + " dragging to a destination uses the normal gameplay result", async ({ page, context }) => {
+    await openGame(page, context, id);
+    await dragToDestination(page, page.getByRole("button", { name: target }));
+    await expect(page.getByRole("status").filter({ hasText: feedback })).toBeVisible();
+  });
+}
+
+test("C1 newsroom opens evidence on drop and supports keyboard submission", async ({ page, context }) => {
+  await openGame(page, context, "C1:3");
+  await dragToDestination(page, page.getByText("Belegakte · fiktive Informationen", { exact: true }));
+  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeVisible();
+  const answer = page.getByRole("button", { name: "Datengrundlage, Zeitraum und alternative Erklärungen." });
+  await answer.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Weiter", exact: true })).toBeVisible();
+});
+
+test("A2 railway accepts keyboard platform selection", async ({ page, context }) => {
+  await openGame(page, context, "A2:11");
+  await page.getByRole("button", { name: "Zug RE 21" }).click();
+  await expect(page.getByText(/Zieh die Figur zum Ziel/)).toBeVisible();
+  await page.getByRole("button", { name: "Gleis 2", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("Du bist eingestiegen.");
+});

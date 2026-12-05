@@ -1,6 +1,7 @@
+import DestinationWalk from "./DestinationWalk";
 import GameCompletion, { useGameRetries } from "./GameCompletion";
 import { playAdvance } from "./gameAudio.js";
-import React,{useEffect,useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import {BUDGET,PRODUCTS,SHOPPING_LIST,DIALOGUES,basketTotal,basketMatches,euros,newShop,restoreShop,changeBasket,goCheckout,answerDialogue,getCharacter} from "../data/falowenSupermarket";
 import "./A1AdventurePolish.css";
 import CityAvatar from "./CityAvatar";
@@ -14,9 +15,19 @@ const shelfPosition = index => 24 + index * 8.4;
 export default function CitySupermarket({storageKey,character,onBack,onBest}){
  const [state,setState]=useState(()=>{try{return restoreShop(localStorage.getItem(storageKey));}catch{return newShop();}});
  const retries = useGameRetries({ resumed: state.stage !== "greeting", slot: "adventure" });
+ const [entered,setEntered]=useState(state.stage!=="greeting");
+ const entranceRequested=useRef(false);
+ const titleRef=useRef(null);
  const [choice,setChoice]=useState(null);
  const [motion,setMotion]=useState(()=>({position:SHOP_STOPS[state.stage],action:"idle",revision:0}));
  function move(position,action,item=""){setMotion(old=>({position,action,item,revision:old.revision+1}));}
+ useEffect(()=>{
+  if(!entered||!entranceRequested.current)return;
+  entranceRequested.current=false;
+  titleRef.current?.focus({preventScroll:true});
+  const frame=requestAnimationFrame(()=>setMotion(old=>old.action==="idle"?{...old,position:15,action:"walk"}:old));
+  return()=>cancelAnimationFrame(frame);
+ },[entered]);
  const [notice,setNotice]=useState("");
  const [storageFailed,setStorageFailed]=useState(false);
  const total=basketTotal(state.items);
@@ -39,11 +50,19 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
  function reset(){
   if(state.stage!=="done"&&!window.confirm("Restart the shopping mission?"))return;
   retries.reset();
+  setEntered(false);
   move(SHOP_STOPS.greeting,"idle");setStorageFailed(false);setState(newShop(state.best));setChoice(null);setNotice("");
  }
+ if(!entered)return <section className="city-shop" aria-label="Supermarket mission">
+  <h2>Supermarkt-Abenteuer</h2>
+  <p>Geh zum Supermarkt.</p>
+  <DestinationWalk character={character}>
+   <button type="button" data-game-destination="" onClick={()=>{entranceRequested.current=true;setEntered(true);}}>🛒 Supermarkt betreten</button>
+  </DestinationWalk>
+ </section>;
  return <section className="city-shop" aria-label="Supermarket mission">
   <header className="city-shop-header">
-   <div><span className="city-eyebrow">A1–A2 · EINKAUFEN</span><h2>Supermarkt-Abenteuer</h2><p>Help {avatar.name} shop for groceries, talk to the shopkeeper and pay at the checkout.</p></div>
+   <div><span className="city-eyebrow">A1–A2 · EINKAUFEN</span><h2 ref={titleRef} tabIndex={-1}>Supermarkt-Abenteuer</h2><p>Help {avatar.name} shop for groceries, talk to the shopkeeper and pay at the checkout.</p></div>
    <CityAvatar character={character} size={68}/>
   </header>
   <div className="city-shop-summary"><div><small>Restbudget</small><strong>{euros(BUDGET-total)}</strong></div><div><small>Warenkorb</small><strong>{euros(total)}</strong></div><div><small>Shopping best</small><strong>{state.best?100:0} XP</strong></div></div>
@@ -67,12 +86,12 @@ export default function CitySupermarket({storageKey,character,onBack,onBest}){
   </div>}
   {state.stage==="basket"&&<>
    <div className="city-list"><strong>Einkaufsliste</strong><p lang="de">{SHOPPING_LIST}</p><small>Du hast 20,00 Euro.</small></div>
-   <div className="a1-shop-aisle"><div className="a1-shop-sign" aria-hidden="true">SUPERMARKT</div><div className="city-shelves a1-shop-shelves" aria-label="Supermarket shelves">
+   <DestinationWalk character={character}><div className="a1-shop-aisle"><div className="a1-shop-sign" aria-hidden="true">SUPERMARKT</div><div className="city-shelves a1-shop-shelves" aria-label="Supermarket shelves">
     {PRODUCTS.map((p,i)=><article key={p.id} className="city-product" data-in-basket={state.items[i]>0}>
      <span aria-hidden="true" className="city-product-icon">{p.icon}</span><strong>{p.name}</strong><small>{p.unit} · {euros(p.price)}</small>
-     <div className="city-quantity"><button type="button" className="city-secondary" aria-label={p.name+" entfernen"} disabled={state.items[i]===0} onClick={()=>{move(shelfPosition(i),"walk");setState(s=>changeBasket(s,i,-1));setNotice("");}}>−</button><span aria-label={p.name+" Menge"}>{state.items[i]}</span><button type="button" className="city-secondary" aria-label={p.name+" hinzufügen"} disabled={total+p.price>BUDGET} onClick={()=>{move(shelfPosition(i),"pickup",p.icon);setState(s=>changeBasket(s,i,1));setNotice("");}}>+</button></div>
+     <div className="city-quantity"><button type="button" className="city-secondary" aria-label={p.name+" entfernen"} disabled={state.items[i]===0} onClick={()=>{move(shelfPosition(i),"walk");setState(s=>changeBasket(s,i,-1));setNotice("");}}>−</button><span aria-label={p.name+" Menge"}>{state.items[i]}</span><button type="button" className="city-secondary" data-game-destination="" aria-label={p.name+" hinzufügen"} disabled={total+p.price>BUDGET} onClick={()=>{move(shelfPosition(i),"pickup",p.icon);setState(s=>changeBasket(s,i,1));setNotice("");}}>+</button></div>
     </article>)}
-   </div></div>
+   </div></div></DestinationWalk>
    <div className="a1-shopping-basket" aria-label="Shopping basket"><span aria-hidden="true">🛒</span><div><strong>Warenkorb</strong><div className="a1-basket-items">{PRODUCTS.map((p,i)=>state.items[i]>0?<span key={p.id+":"+state.items[i]} className="a1-basket-item" aria-label={state.items[i]+" × "+p.name}><span aria-hidden="true">{p.icon} × {state.items[i]}</span></span>:null)}{!state.items.some(n=>n>0)&&<small>Leer</small>}</div></div></div>
    <button type="button" onClick={checkout}>Zur Kasse gehen</button>
    {notice&&<p role="alert">{notice}</p>}

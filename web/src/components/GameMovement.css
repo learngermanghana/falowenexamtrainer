@@ -20,3 +20,33 @@
 
 .game-motion-position{pointer-events:none}.game-motion-scene{contain:layout paint;max-height:340px}.game-motion-scene .game-motion-actor{max-width:64px}.game-motion-scene .game-motion-item,.game-motion-trolley{white-space:nowrap}
 @media(max-width:480px){.game-motion-scene{min-height:160px;aspect-ratio:1.85}.game-motion-scene .game-motion-position{bottom:14%}.game-motion-scene .game-motion-item{font-size:1rem;left:75%;bottom:20px}.game-motion-trolley{left:60%}}
+
+.destination-walk { display: grid; gap: 8px; min-width: 0; }
+.destination-walk-lane {
+  position: relative;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  padding-inline: 29% 8px;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: #29415e;
+}
+.destination-walk-lane .game-motion-position { bottom: 2px; }
+.destination-walk-lane .game-motion-position svg { width: 45px; height: 45px; }
+.destination-walk-handle {
+  position: absolute;
+  inset: 0 auto 0 15%;
+  width: 48px;
+  max-width: 26%;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+}
+.destination-walk[data-dragging="true"] .game-motion-position { transition: none; }
+.destination-walk[data-dragging="true"] [data-game-destination]:not(:disabled) { outline: 2px dashed #1d4ed8; outline-offset: -3px; }
+
+.destination-walk { position: relative; }
+.destination-walk-ghost { position: absolute; inset-inline: 0; height: 0; z-index: 5; pointer-events: none; }
+.destination-walk-ghost .game-motion-position { bottom: auto; transform: translate(-50%, -50%); }
+.destination-walk[data-dragging="true"] .destination-walk-lane .game-motion-position { visibility: hidden; }
