@@ -577,13 +577,20 @@ app.post("/paystack/webhook", async (req, res) => {
       normalizeStudentBilling(student);
 
     const checkoutAmountPaid = roundMoney(Number(data.amount || 0) / 100);
-    const metadataTuitionAmount = Number(
-      data?.metadata?.tuitionAmount ?? data?.metadata?.amountRequested
-    );
-    const tuitionAmountPaid =
-      Number.isFinite(metadataTuitionAmount) && metadataTuitionAmount > 0
-        ? roundMoney(metadataTuitionAmount)
-        : checkoutAmountPaid;
+    // The reference-keyed checkout intent is authoritative; never infer
+    // tuition from gross when a shared processing fee may be included.
+    const intentSnap = await db.collection("paystackInitRequests").doc(reference).get();
+    const intent = intentSnap.exists ? intentSnap.data() : null;
+    const { resolveTuitionCredit } = require("./verifiedTuitionCredit");
+    let tuitionAmountPaid;
+    try {
+      tuitionAmountPaid = resolveTuitionCredit({
+        intent, metadata: data?.metadata, checkoutAmountPaid, reference,
+        studentCode: String(student.studentCode || match.ref.id), email,
+      });
+    } catch (error) {
+      return reject("tuition_allocation_needs_review", { allocationError: error.message, checkoutAmountPaid });
+    }
     const expectedCheckoutAmount = Number(data?.metadata?.checkoutAmount || 0);
     const studentFeeContribution = roundMoney(
       Number(data?.metadata?.studentFeeContribution || 0)
