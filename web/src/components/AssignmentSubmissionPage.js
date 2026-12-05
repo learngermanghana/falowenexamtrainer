@@ -902,8 +902,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     return () => { clearTimeout(timeout); unsubscribe(); };
   }, [automaticSubmissionId, user?.uid]);
   const [recentSubmissions, setRecentSubmissions] = useState([]);
-  const [publishedReview, setPublishedReview] = useState(null);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [publishedReview, setPublishedReview] = useState(null);
   const [submissionDataLoaded, setSubmissionDataLoaded] = useState(false);
   const [timedAutoSubmitCheck, setTimedAutoSubmitCheck] = useState(0);
   const [cooldownNow, setCooldownNow] = useState(() => Date.now());
