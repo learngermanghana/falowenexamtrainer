@@ -330,6 +330,17 @@
   ],
   "routes": [
     {
+      "src": "/learn-german-with-games\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.falowen.app/learn-german-with-games"
+      }
+    },
+    {
+      "src": "/learn-german-with-games/?",
+      "dest": "/learn-german-with-games.html"
+    },
+    {
       "src": "/exams-landing\\.html",
       "status": 308,
       "headers": {
@@ -1065,9 +1076,13 @@
     },
     {
       "src": "/api/class-presentation/preparation",
-      "methods": ["POST"],
+      "methods": [
+        "POST"
+      ],
       "dest": "https://us-central1-falowen-examiner-trainer.cloudfunctions.net/api/class-presentation/preparation",
-      "headers": { "Cache-Control": "private, no-store" }
+      "headers": {
+        "Cache-Control": "private, no-store"
+      }
     },
     {
       "src": "/api/(.*)",
