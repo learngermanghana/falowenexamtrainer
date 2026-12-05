@@ -139,11 +139,11 @@
         },
         {
           "start": 47.56,
-          "end": 49.0,
+          "end": 49,
           "text": "Ich suche meinen Schlüssel."
         },
         {
-          "start": 49.0,
+          "start": 49,
           "end": 50.76,
           "text": "Ich finde meinen Schlüssel,"
         },
@@ -159,11 +159,11 @@
         },
         {
           "start": 54.4,
-          "end": 56.0,
+          "end": 56,
           "text": "Ich mag diesen Tag."
         },
         {
-          "start": 56.0,
+          "start": 56,
           "end": 58.06,
           "text": "Das ist mein Freund,"
         },
@@ -189,11 +189,11 @@
         },
         {
           "start": 72.36,
-          "end": 74.0,
+          "end": 74,
           "text": "Ich nehme einen Bus."
         },
         {
-          "start": 74.0,
+          "start": 74,
           "end": 75.7,
           "text": "Das ist mein Bruder,"
         },
@@ -1398,6 +1398,15 @@
       "recordingObjectKey": "music/a1/day-22/Ich brauche einen Termin.mp3",
       "publishUntimedReference": true,
       "lyrics": "[Verse 1]\nIch bin heute krank,\nmein Kopf tut weh.\nIch habe auch Fieber,\nund mein Hals tut weh.\n\n[Chorus]\nMir geht es nicht gut,\nich brauche etwas Ruhe.\nIch muss zum Arzt,\nich brauche einen Termin.\n\n[Instrumental – Soft Guitar]\n\n[Verse 2]\nIch rufe beim Arzt an.\nHaben Sie einen Termin?\nVielleicht heute Nachmittag?\nUm halb vier kann ich kommen.\n\nIch nehme den Bus,\ndie Praxis ist nicht weit.\nDer Arzt untersucht mich,\nund nimmt sich etwas Zeit.\n\n[Chorus]\nMir geht es nicht gut,\nich brauche etwas Ruhe.\nIch muss zum Arzt,\nich brauche einen Termin.\n\n[Outro]\nIch trinke viel Tee,\nich bleibe im Bett.\nMorgen geht es mir\nhoffentlich besser.\n\n[Instrumental Fade Out]"
+    },
+    {
+      "level": "C1",
+      "day": 5,
+      "assignmentKey": "C1-1.5",
+      "title": "Was morgen zählt",
+      "recordingObjectKey": "music/c1/day-05/Was morgen zählt.mp3",
+      "publishUntimedReference": true,
+      "lyrics": "[Verse 1]\nDie Stellen bleiben unbesetzt,\nder Arbeitsmarkt gerät unter Druck.\nWer heute auf Weiterbildung setzt,\nblickt morgen voller Mut zurück.\n\n[Chorus]\nWas morgen zählt, ist, was wir lernen.\nNeue Wege, neue Perspektiven.\nWas morgen zählt, ist unser Wissen.\nWir dürfen keine Chance missen.\n\n[Verse 2]\nWährend die Nachfrage weiter steigt,\nfehlt es an qualifiziertem Personal.\nDer demografische Wandel zeigt,\nWeiterbildung ist zentral.\n\nAnstatt nur auf Nachwuchs zu warten,\nsollten Betriebe Chancen schaffen.\nWer gezielt in Bildung investiert,\nprofitiert von dem, was daraus wird.\n\n[Chorus]\nWas morgen zählt, ist, was wir lernen.\nNeue Wege, neue Perspektiven.\nWas morgen zählt, ist unser Wissen.\nWir dürfen keine Chance missen.\n\nOb Umschulung oder Qualifikation,\nBildung bleibt die beste Investition.\nWas morgen zählt, liegt in unserer Hand.\nGemeinsam stärken wir das Land.\n\n[Outro]\nLebenslang lernen, bereit für den Wandel.\nDie Zukunft entsteht durch unser Handeln."
     }
   ]
 }
