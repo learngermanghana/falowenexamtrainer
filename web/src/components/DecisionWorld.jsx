@@ -1,3 +1,4 @@
+import DestinationWalk from "./DestinationWalk";
 import GameEnglishHelp from "./GameEnglishHelp.jsx";
 import GameCompletion from "./GameCompletion";
 import GameNpcDialogue from "./GameNpcDialogue";
@@ -97,6 +98,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
   const [saveFailed, setSaveFailed] = useState(false);
   const done = history.length === world.rounds.length;
   const round = world.rounds[history.length];
+  const walkToDecision = (history.length === 0 && ["B1:4", "B2:4"].includes(id)) || (id === "C1:3" && history.length < 2);
   const lastRound = history.length === world.rounds.length - 1;
   const totals = decisionTotals(selected ? [...history, selected] : history, world.labels.length);
 
@@ -157,6 +159,7 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
     setSaveFailed(false);
   }
 
+  const DecisionArea = walkToDecision && !selected ? DestinationWalk : React.Fragment;
   if (focused && !done) return (
     <section className="world-mission decision-world focused-decision" data-b1={immersive} data-b2={advancedDebate} data-c1={academic} aria-label={world.title} lang={language}>
       <header><small>{id.split(":")[0]} · Runde {history.length+1} von {world.rounds.length}</small><h2>{world.title}</h2><GameProgress label={copy.round} value={history.length} max={world.rounds.length}/></header>
@@ -179,19 +182,21 @@ export default function DecisionWorld({ id, storageKey, world = getDecisionWorld
         <GameListen text={round.prompt} language={language} compact />
         {immersive && <GameEnglishHelp key={history.length} id={id} index={history.length}/>}
       </div>}
+      <DecisionArea key={history.length}>
       {academic && !selected && world.evidence?.length > 0 && (
         <details className="decision-history" key={history.length}>
-          <summary>{copy.dossier}</summary>
+          <summary data-game-destination="">{copy.dossier}</summary>
           <C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/>
         </details>
       )}
-      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} onClick={() => { setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
+      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} data-game-destination="" onClick={() => { setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
         <div ref={feedbackRef} tabIndex={-1} role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
         <div className="decision-round-actions">
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
           <button type="button" className="city-secondary" onClick={() => setSelected(null)}>{copy.retry}</button>
         </div>
       </>}
+      </DecisionArea>
       <details className="decision-history" key={"materials:"+history.length}><summary>Materialien und freiwillige Vertiefung</summary>
         {immersive && <>
           {history.length > 0 && <p>{world.intro}</p>}

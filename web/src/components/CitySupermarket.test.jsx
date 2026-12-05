@@ -7,18 +7,25 @@ jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"}});});
 const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3"]}><CampusGamesPage/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
+async function openShopStory(){
+ await screen.findByRole("button",{name:"Abenteuer starten"});
+ click("Abenteuer starten");
+ click("5 Euro");
+ click("Weiter zur Mission");
+}
 test("character selection, shopping basket, checkout and receipt resume without changing map progress",async()=>{
  const view=mount();
+ await openShopStory();
  await screen.findByRole("button",{name:"Ama"});
  click("Ama");expect(screen.getByRole("button",{name:"Ama"})).toHaveAttribute("aria-pressed","true");
- click("Abenteuer starten");expect(screen.getByText(/Help Ama shop/)).toBeInTheDocument();
+ click("Abenteuer starten");click(/Supermarkt betreten/);expect(screen.getByText(/Help Ama shop/)).toBeInTheDocument();
  click("Ich habe Kopfschmerzen.");expect(screen.getByText(/Nicht ganz richtig/)).toBeInTheDocument();
  click("Guten Tag! Wo finde ich die Milch, bitte?");click("Zum Regal gehen");expect(document.querySelector(".game-location-shell")).toHaveAttribute("data-location","aisles");
  click("Zur Kasse gehen");expect(screen.getByRole("alert")).toHaveTextContent("Überprüfe deine Einkaufsliste");
  click("Brot hinzufügen");expect(document.querySelector(".game-motion-scene .game-motion-actor")).toHaveAttribute("data-action","pickup");expect(document.querySelector(".game-motion-scene .game-motion-position")).toHaveStyle({left:"24%"});click("Milch hinzufügen");click("Milch hinzufügen");click("Äpfel hinzufügen");
  click("Käse hinzufügen");click("Zur Kasse gehen");expect(screen.getByRole("alert")).toBeInTheDocument();
  click("Käse entfernen");
- view.unmount();mount();await screen.findByRole("button",{name:"Ama"});
+ view.unmount();mount();await openShopStory();await screen.findByRole("button",{name:"Ama"});
  expect(screen.getByRole("button",{name:"Ama"})).toHaveAttribute("aria-pressed","true");
  click("Abenteuer starten");
  expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
@@ -33,7 +40,7 @@ test("character selection, shopping basket, checkout and receipt resume without 
 });
 test("shopping saves stay isolated by account",async()=>{
  localStorage.setItem("falowen:city:v1:one:shop:v1",JSON.stringify({stage:"basket",items:[1,2,1,0,0,0],best:false}));
- const view=mount();await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
+ const view=mount();await openShopStory();click("Abenteuer starten");expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
  useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3"]}><CampusGamesPage/></MemoryRouter>);
- await screen.findByRole("button",{name:"Abenteuer starten"});click("Abenteuer starten");expect(screen.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeInTheDocument();
+ await openShopStory();click("Abenteuer starten");click(/Supermarkt betreten/);expect(screen.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeInTheDocument();
 });

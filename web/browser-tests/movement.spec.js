@@ -75,6 +75,10 @@ async function trackWalk(actors, action, { requireViewport = true, reducedMotion
 async function startShopping(page) {
   await page.goto("/browser-tests/movement.html");
   await button(page, "Abenteuer starten").click();
+  await button(page, "5 Euro").click();
+  await button(page, "Weiter zur Mission").click();
+  await button(page, "Abenteuer starten").click();
+  await page.getByRole("button", { name: /Supermarkt betreten/ }).click();
   await button(page, "Guten Tag! Wo finde ich die Milch, bitte?").click();
   return page.locator(".game-motion-scene .game-motion-position svg");
 }
