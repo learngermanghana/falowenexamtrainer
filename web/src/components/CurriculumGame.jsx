@@ -1,7 +1,8 @@
 import { GameCompletionContext } from "./GameCompletion";
 import { nextCurriculumGame } from "../data/curriculumGameCards";
 import storyCatalog from "../data/a1StoryCatalog.js";
-import A1StoryAdventure from "./A1StoryAdventure.jsx";
+import StoryAdventure from "./StoryAdventure.jsx";
+import { A1_STORY_SERIES } from "../data/storySeries.js";
 import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
 import React,{lazy,Suspense} from "react";
@@ -75,7 +76,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy})
      <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
      <GameLoadBoundary>
        <GameCompletionContext.Provider value={completion}>
-         <Suspense fallback={<p role="status">Loading game…</p>}>{episode?<A1StoryAdventure episode={episode} characters={storyCatalog.characters}>{game}</A1StoryAdventure>:game}</Suspense>
+         <Suspense fallback={<p role="status">Loading game…</p>}>{episode?<StoryAdventure series={A1_STORY_SERIES} episode={episode} characters={storyCatalog.characters}>{game}</StoryAdventure>:game}</Suspense>
        </GameCompletionContext.Provider>
      </GameLoadBoundary>
    </GameSoundFrame>
