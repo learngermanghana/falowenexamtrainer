@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updated": "2026-12-01",
+  "version": 17,
+  "updated": "2026-12-05",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
     {
@@ -680,6 +680,24 @@
       "coursebook": true,
       "slides": true,
       "objectKey": "music/a1/day-09/Mein Bester Freund.mp3",
+      "approved": true
+    },
+    {
+      "id": "r2-c1-day-05-b64_V2FzIG1vcmdlbiB6w6RobHQubXAz",
+      "title": "Was morgen zählt",
+      "level": "C1",
+      "day": 5,
+      "assignmentKey": "C1-1.5",
+      "topic": "Fachkräftemangel und Weiterbildung",
+      "type": "Learning song",
+      "genre": "Deep Soul Trap × Afro-Soul",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-c1-day-05-b64_V2FzIG1vcmdlbiB6w6RobHQubXAz",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/c1/day-05/Was morgen zählt.mp3",
       "approved": true
     }
   ]
