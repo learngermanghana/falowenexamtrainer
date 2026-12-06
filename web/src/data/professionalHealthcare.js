@@ -35,7 +35,8 @@ export const healthcareCourse = {
       },
       "lecture": {
         "title": "Patientenaufnahme – Kommunikation im Berufsalltag",
-        "url": "",
+        "url": "https://youtu.be/XT8qJ61Jq_E",
+        "youtubeId": "XT8qJ61Jq_E",
         "notes": [
           "Introduce yourself and request registration details politely.",
           "Extract and confirm personal and insurance information.",
