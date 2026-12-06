@@ -1,4 +1,6 @@
-import { healthcareCourse,gradeProfessionalTask,professionalDraftKey,professionalGrammarByTask,gradeProfessionalGrammar } from "./professionalHealthcare";
+import { gradeProfessionalTask,professionalDraftKey,gradeProfessionalGrammar } from "./professionalHealthcare";
+const {courses:[healthcareCourse]}=require("../../../functions/functionz/professionalContent.json");
+const professionalGrammarByTask=Object.fromEntries(healthcareCourse.chapters.flatMap(ch=>ch.tasks.map(t=>[t.id,t.grammar])));
 const tasks=healthcareCourse.chapters.flatMap(ch=>ch.tasks);
 test("volume one has 3 chapters, 15 slides, 60 vocabulary items and no recorded speaking",()=>{expect(healthcareCourse.syllabus).toHaveLength(12);expect(healthcareCourse.chapters).toHaveLength(3);expect(tasks).toHaveLength(15);expect(new Set(tasks.map(t=>t.id)).size).toBe(15);for(const ch of healthcareCourse.chapters){expect(ch.vocabulary).toHaveLength(20);expect(ch.tasks).toHaveLength(5);expect(ch.tasks[0].audio).toBeTruthy();expect(ch.tasks[3].type).toBe("form");expect(ch.tasks[3].audio).toBe("");}expect(tasks.every(t=>["form","text","choice"].includes(t.type))).toBe(true);});
 test("all 45 grammar items have working model feedback",()=>{for(const task of tasks){const g=professionalGrammarByTask[task.id];expect(g.items).toHaveLength(3);expect(gradeProfessionalGrammar(g,{}).every(r=>!r.correct)).toBe(true);expect(gradeProfessionalGrammar(g,Object.fromEntries(g.items.map((item,i)=>[i,item.accepted[0]]))).every(r=>r.correct)).toBe(true);}});
