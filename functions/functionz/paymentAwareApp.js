@@ -259,6 +259,7 @@ const findStudentByCodeOrEmail = async ({ studentCode = "", email = "", uid = ""
 // Exam-only purchases reuse the same Paystack credentials and authenticated backend.
 registerCourseTypeRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail, normalizeStudentBilling });
 registerMockCommerceRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail });
+require("./professionalCommerce").registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOrEmail});
 require("./swahiliSubmission").registerSwahiliSubmissionRoute(app, { admin, getAuthedUser });
 require("./germanSubmissionAccess").registerGermanSubmissionAccessRoute(app, { admin, getAuthedUser });
 registerBookCommerceRoutes(app, { admin });
@@ -513,6 +514,10 @@ app.post("/paystack/webhook", async (req, res) => {
       return res.status(result.status === "rejected" ? 202 : 200).json(result);
     }
 
+    if(data?.metadata?.productType === "professional_course") {
+      const result = await require("./professionalCommerce").processProfessionalWebhook({admin,data});
+      return res.status(result.status === "rejected" ? 202 : 200).json(result);
+    }
     // Mock purchases NEVER flow through the tuition balance/contract updater.
     // Only a signed Paystack event with an existing server-issued mock order
     // can create an exam entitlement. Webhook retries are idempotent.

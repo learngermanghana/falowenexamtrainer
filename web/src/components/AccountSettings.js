@@ -935,6 +935,7 @@ const AccountSettings = () => {
       {activeTab === "documents" ? <StudentDocumentsPanel user={user} studentProfile={studentProfile} /> : null}
 
       {activeTab === "deleteAccount" ? <AccountDeletionCard /> : null}
+      {activeTab === "upgrade" && <section style={styles.card}><h2 style={styles.sectionTitle}>Professional German</h2><p>Study industry-specific German independently alongside your current course.</p><Link to="/campus/professional">Explore professional courses</Link></section>}
       {activeTab === "upgrade" && levelBillingUnverified ? (
         <section style={styles.card}><h2>Course upgrade</h2><p role="status">{studentProfile?.levelEnrollmentCheckError ? "Unable to verify your course records. Refresh or contact Falowen before paying." : "Checking your level enrollment records…"}</p></section>
       ) : activeTab === "upgrade" && showManagedUpgrade ? (
