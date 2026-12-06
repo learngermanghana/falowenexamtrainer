@@ -17,7 +17,7 @@ const validId=id=>IDS.includes(id);
 // No free access. Paid checkout stays closed until price, protected delivery and review are approved.
 function releasePolicy(id,config={},course=courseFor(id)){
  const prepared=course?.chapters.length||0;
- const complete=Boolean(course&&course.syllabus.length>0&&prepared===course.syllabus.length&&course.chapters.every(ch=>ch.podcast?.url&&ch.lecture?.url&&ch.tasks?.[0]?.audioUrl));
+ const complete=Boolean(course&&course.syllabus.length>0&&prepared===course.syllabus.length&&course.chapters.every(ch=>ch.lecture?.url&&ch.tasks?.[0]?.audioUrl));
  // Healthcare only, reviewed full syllabus and recorded media, explicit server-side release.
  const published=id===LIVE&&complete&&config.contentReviewed===true;
  const purchaseAvailable=published&&config.purchaseEnabled===true;

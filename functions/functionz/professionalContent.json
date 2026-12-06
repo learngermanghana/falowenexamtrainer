@@ -29,11 +29,6 @@
             "Clarify incomplete documents without making clinical decisions.",
             "Transfer information accurately into a written record."
           ],
-          "podcast": {
-            "title": "Patientenaufnahme im Berufsalltag",
-            "url": "https://youtu.be/c8XfJrlyM8k",
-            "youtubeId": "c8XfJrlyM8k"
-          },
           "lecture": {
             "title": "Patientenaufnahme – Kommunikation im Berufsalltag",
             "url": "https://youtu.be/XT8qJ61Jq_E",
@@ -440,11 +435,6 @@
             "Clarify uncertain reported allergies without making treatment decisions.",
             "Transfer and document the patient’s own statements."
           ],
-          "podcast": {
-            "title": "Anamnese im Berufsalltag",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Anamnese – Kommunikation im Berufsalltag",
             "url": "",
@@ -869,11 +859,6 @@
             "Relay concerning symptoms promptly without assigning a triage category.",
             "Write objective observation reports based on supplied facts."
           ],
-          "podcast": {
-            "title": "Beschwerden und Symptome im Berufsalltag",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Beschwerden und Symptome – Kommunikation im Berufsalltag",
             "url": "",
@@ -1289,11 +1274,6 @@
             "Report patient statements without changing a medication plan.",
             "Distinguish an allergy report from a verified record."
           ],
-          "podcast": {
-            "title": "Genau nachfragen – Medikamente und Allergien",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Patientenangaben zu Medikamenten und Allergien",
             "url": "",
@@ -1687,11 +1667,6 @@
             "Recognize refusal and pass it on without pressure.",
             "Record agreed arrangements and patient requests."
           ],
-          "podcast": {
-            "title": "Respekt und Selbstbestimmung im Alltag",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Wünsche, Einverständnis und Alltagssprache",
             "url": "",
@@ -2078,11 +2053,6 @@
             "Refer procedure-related questions to the responsible professional.",
             "Transfer schedules and document changed appointments."
           ],
-          "podcast": {
-            "title": "Vor einer Untersuchung gut informiert",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Termine und verständliche Rückfragen",
             "url": "",
@@ -2478,11 +2448,6 @@
             "Identify location, time and notification status in a message.",
             "Distinguish observed information from inference; follow local emergency procedures."
           ],
-          "podcast": {
-            "title": "Klar und ruhig kommunizieren",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Beobachtungen, Uhrzeiten und Rückmeldungen",
             "url": "",
@@ -2878,11 +2843,6 @@
             "Clarify reported versus confirmed information.",
             "Summarize pending follow-up without inventing facts."
           ],
-          "podcast": {
-            "title": "Informationen sicher weitergeben",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Strukturierte Übergabe und indirekte Rede",
             "url": "",
@@ -3291,11 +3251,6 @@
             "Read and correct incomplete fictional records.",
             "Write a concise chronological entry without adding private or invented data."
           ],
-          "podcast": {
-            "title": "Sachlich und nachvollziehbar dokumentieren",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Berichtssprache, Quellen und zeitliche Abfolge",
             "url": "",
@@ -3702,11 +3657,6 @@
             "Distinguish logistical information from confidential information.",
             "Arrange communication with authorized staff without making promises."
           ],
-          "podcast": {
-            "title": "Empathisch sprechen und Grenzen respektieren",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Höfliche Gesprächsführung und Vertraulichkeit",
             "url": "",
@@ -4096,11 +4046,6 @@
             "Use respectful disagreement and request feedback.",
             "Document a team agreement without creating unsupported responsibilities."
           ],
-          "podcast": {
-            "title": "Im Team klar und respektvoll sprechen",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Rückfragen, Absprachen und konstruktives Feedback",
             "url": "",
@@ -4501,11 +4446,6 @@
             "Distinguish missing, reported and confirmed information across several documents.",
             "Complete a self-review simulation without claiming a professional qualification."
           ],
-          "podcast": {
-            "title": "Ein Arbeitstag – vom Empfang bis zur Übergabe",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Kommunikative Abschlusssimulation B1–B2",
             "url": "",
@@ -4950,11 +4890,6 @@
             "Offer help without promising unavailable services.",
             "Document reservations."
           ],
-          "podcast": {
-            "title": "Herzlicher Service auf Deutsch",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Der Check-in im Hotel",
             "url": "",
@@ -5370,11 +5305,6 @@
             "Report and escalate incidents within assigned responsibilities.",
             "Document confirmed resolutions."
           ],
-          "podcast": {
-            "title": "Kundenorientierter IT-Support",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Indirekte Fragen und Ticket-Dokumentation",
             "url": "",
@@ -5783,11 +5713,6 @@
             "Report warning messages without operating equipment independently.",
             "Transfer work order information."
           ],
-          "podcast": {
-            "title": "Sicherheit am Arbeitsplatz",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Imperativ und Modalverben im Handwerk",
             "url": "",
@@ -6203,11 +6128,6 @@
             "Communicate agenda changes.",
             "Draft formal requests."
           ],
-          "podcast": {
-            "title": "Moderne Bürokorrespondenz",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Satzverbindungen und formelle Korrespondenz",
             "url": "",
@@ -6629,11 +6549,6 @@
             "Report visible discrepancies to the responsible team.",
             "Read and document delivery notes."
           ],
-          "podcast": {
-            "title": "Effiziente Warenannahme",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Wechselpräpositionen im Lager",
             "url": "",
@@ -7058,11 +6973,6 @@
             "Clarify conflicts respectfully.",
             "Write a workplace absence message."
           ],
-          "podcast": {
-            "title": "Erfolgreich im Beruf starten",
-            "url": "",
-            "youtubeId": ""
-          },
           "lecture": {
             "title": "Trennbare und reflexive Verben im Berufsalltag",
             "url": "",
