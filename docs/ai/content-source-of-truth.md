@@ -194,3 +194,7 @@ Native Chapters 1–3 from Falowen_Healthcare_Volume_1_Revised.pdf (not committe
 
 ## Multi-industry professional preview
 `web/src/data/professionalIndustries.js` expands the supplied Multi-Industry Chapter 1 framework with six fictional industry chapters, 30 task slides, 90 grammar prompts, 120 vocabulary entries and six single-speaker scripts under 400 characters. Existing `ProfessionalPilot` owner gate and Healthcare route retained; course selector uses course/chapter-keyed local drafts. New media links pending. No microphone, server enrollment, payment, public listing or certification changes. New examples require subject-matter review before release.
+
+### Professional German — current media and content policy
+
+The current source is `functions/functionz/professionalContent.json` (authenticated backend delivery), with the public catalogue metadata in `web/src/data/professionalIndustries.js` and the shared chapter renderer in `web/src/components/ProfessionalPilot.jsx`. This supersedes the earlier four-tab pilot notes above. All seven professional industries use Lecture, Grammar and Task only. Healthcare has 12 draft chapters; each requires a recorded lecture and Task 1 listening recording, not a podcast. The existing Chapter 1 podcast remains a separate YouTube resource, outside the course. The other regular German/Kiswahili radio experiences are unchanged. Professional checkout remains gated on completed and reviewed course content and verified payment.
