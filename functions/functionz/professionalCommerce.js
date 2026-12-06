@@ -15,17 +15,17 @@ const enrolled=(db,uid,id)=>db.collection("professionalEnrollments").doc(uid).co
 const validId=id=>IDS.includes(id);
 // All other courses remain interest-only until their publication workflow is implemented.
 // No free access. Paid checkout stays closed until price, protected delivery and review are approved.
-function releasePolicy(id,config={}){
- const course=courseFor(id);
+function releasePolicy(id,config={},course=courseFor(id)){
  const prepared=course?.chapters.length||0;
  const complete=Boolean(course&&course.syllabus.length>0&&prepared===course.syllabus.length&&course.chapters.every(ch=>ch.podcast?.url&&ch.lecture?.url&&ch.tasks?.[0]?.audioUrl));
  // Healthcare only, reviewed full syllabus and recorded media, explicit server-side release.
- const purchaseAvailable=id===LIVE&&complete&&config.contentReviewed===true&&config.purchaseEnabled===true;
- return {publishedChapters:purchaseAvailable?prepared:0,preparedChapters:prepared,priceGhs:STANDARD_PRICE_GHS,purchaseAvailable};
+ const published=id===LIVE&&complete&&config.contentReviewed===true;
+ const purchaseAvailable=published&&config.purchaseEnabled===true;
+ return {publishedChapters:published?prepared:0,preparedChapters:prepared,priceGhs:STANDARD_PRICE_GHS,purchaseAvailable};
 }
-async function policy(db,id){return releasePolicy(id,(await db.collection("professionalCourseSettings").doc(id).get()).data()||{});}
+async function policy(db,id){return releasePolicy(id,id===LIVE?(await db.collection("professionalCourseSettings").doc(id).get()).data()||{}:{}); }
 function canReadCourse(data,uid,id,now=Date.now()){return data?.uid===uid&&data.courseId===id&&effectiveEnrollment(data,now)?.status==="paid";}
-function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const paid=data.courseId===LIVE&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&data.expiresAtMs>now&&typeof data.reference==="string"&&data.reference.length>0;return {status:paid?"paid":data.courseId===LIVE?"payment_required":"interest",expiresAtMs:paid?data.expiresAtMs:null};}
+function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const verified=data.courseId===LIVE&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&isReference(data.reference);const paid=verified&&data.expiresAtMs>now;return {status:paid?"paid":verified?"expired":data.courseId===LIVE?"payment_required":"interest",expiresAtMs:verified?data.expiresAtMs:null};}
 function owns(match,user){return match?.snap?.exists&&match.snap.data()?.uid===user.uid&&match.snap.data()?.role==="student"&&!["archived","deleted","inactive","withdrawn"].includes(String(match.snap.data()?.status||"").toLowerCase());}
 function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOrEmail}){
  const db=admin.firestore();
@@ -95,7 +95,9 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   if(result.paid)return res.status(409).json({error:"You already have access."});
   const order=result.order;
   if(result.existing){
-   if(order.authorizationUrl)return res.json({authorizationUrl:order.authorizationUrl,reference:order.reference});
+   if(order.status==="duplicate_charge_review")return res.status(409).json({error:"A second payment requires reconciliation. Contact Falowen support before paying again."});
+   if(order.uid!==user.uid||order.courseId!==id)return res.status(409).json({error:"Checkout record needs reconciliation."});
+   if(order.authorizationUrl){const url=new URL(order.authorizationUrl);if(url.origin==="https://checkout.paystack.com")return res.json({authorizationUrl:url.href,reference:order.reference});}
    return res.status(409).json({error:"A checkout is already being prepared. Use Check payment status or contact support if it cannot be recovered."});
   }
   const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET,"Content-Type":"application/json"},body:JSON.stringify({email,currency:"GHS",amount,reference,callback_url:"https://www.falowen.app/campus/professional?paymentReturn=1",metadata:{productType:PRODUCT,uid:user.uid,courseId:id}})});
@@ -114,14 +116,15 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   if(!isReference(reference))return res.json({status:"not_started"});
   const order=(await orderRef(db,reference).get()).data();
   if(!order||order.uid!==user.uid||order.courseId!==id)return res.status(403).json({error:"Payment reference does not belong to this enrollment."});
-  if(order.status==="paid")return res.json({status:"paid"});
+  if(order.status==="duplicate_charge_review")return res.json({status:"review_required"});
+  if(order.status==="paid"){const grant=(await enrolled(db,user.uid,id).get()).data();return res.json({status:canReadCourse(grant,user.uid,id)?"paid":"expired"});}
   if(!process.env.PAYSTACK_SECRET)return res.status(503).json({error:"Payment verification temporarily unavailable."});
   const response=await fetch("https://api.paystack.co/transaction/verify/"+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET}});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok||!payload.status||payload.data?.reference!==reference)return res.json({status:"pending"});
   if(payload.data.status!=="success")return res.json({status:"pending"});
   const result=await processProfessionalWebhook({admin,data:payload.data});
-  return res.json({status:["synced","duplicate"].includes(result.status)?"paid":"pending"});
+  return res.json({status:["synced","duplicate"].includes(result.status)?"paid":result.status==="duplicate_charge_review"?"review_required":"pending"});
  }));
 
 }
@@ -130,13 +133,17 @@ async function processProfessionalWebhook({admin,data}){
  const db=admin.firestore();
  return db.runTransaction(async tx=>{
   const orderRef=db.collection("professionalOrders").doc(ref),order=(await tx.get(orderRef)).data();
-  if(!order||!validId(order.courseId)||data.metadata?.productType!==PRODUCT||order.uid!==data.metadata?.uid||order.courseId!==data.metadata?.courseId||order.amount!==Number(data.amount)||order.currency!=="GHS"||data.currency!=="GHS"||data.status!=="success"||order.email!==String(data.customer?.email||"").toLowerCase())return {status:"rejected"};
+  if(!order||order.courseId!==LIVE||order.amount!==STANDARD_PRICE_GHS*100||!["initializing","pending","paid","duplicate_charge_review"].includes(order.status)||data.metadata?.productType!==PRODUCT||order.uid!==data.metadata?.uid||order.courseId!==data.metadata?.courseId||order.amount!==Number(data.amount)||order.currency!=="GHS"||data.currency!=="GHS"||data.status!=="success"||order.email!==String(data.customer?.email||"").toLowerCase())return {status:"rejected"};
   if(order.status==="paid")return {status:"duplicate"};
+  if(order.status==="duplicate_charge_review")return {status:"duplicate_charge_review"};
   const paidAt=Date.parse(data.paid_at||data.paidAt||"");if(!Number.isFinite(paidAt))return {status:"rejected"};
   const e=enrolled(db,order.uid,order.courseId),old=(await tx.get(e)).data();
   const deletion=(await tx.get(db.collection("accountDeletionRequests").doc(order.uid))).data();
   if(["pending","processing","completed"].includes(deletion?.status))return {status:"rejected"};
-  const expiresAtMs=Math.max(paidAt,Number(old?.expiresAtMs)||0)+YEAR;
+  // Do not silently turn a second charge during an active term into a renewal.
+  // Record it for reconciliation, without changing the original grant.
+  if(canReadCourse(old,order.uid,order.courseId,paidAt)&&old.reference!==ref){tx.update(orderRef,{status:"duplicate_charge_review",paidAtMs:paidAt});return {status:"duplicate_charge_review"};}
+  const expiresAtMs=paidAt+YEAR;
   tx.set(e,{uid:order.uid,courseId:order.courseId,status:"paid",expiresAtMs,reference:ref,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
   tx.update(orderRef,{status:"paid",paidAtMs:paidAt,expiresAtMs});
   return {status:"synced"};
