@@ -1,0 +1,33 @@
+import React from "react";
+import { render, screen, fireEvent } from "@testing-library/react";
+import SwahiliMarketGame, { marketTotal, marketMatches, SOKONI_MISSION } from "./SwahiliMarketGame";
+import GameScene from "./GameScene";
+jest.mock("./gameAudio",()=>({playAnswer:jest.fn(),playAdvance:jest.fn()}));
+jest.mock("./GameConversation",()=>()=>null);
+test("Sokoni basket, bargaining and payment complete with correct amounts and allow replay",()=>{
+ const {container}=render(<SwahiliMarketGame />);
+ expect(screen.getByText("SOKONI")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Kagua kikapu"}));
+ expect(screen.getByText("Kagua idadi ya bidhaa kwenye orodha.")).toBeInTheDocument();
+ for(const [label,n] of [["machungwa",4],["maparachichi",2],["mafungu ya mchicha",4]]) for(let i=0;i<n;i++)fireEvent.click(screen.getByRole("button",{name:"Ongeza "+label}));
+ expect(container.querySelector(".game-motion-position")).toHaveStyle({left:"69%"});
+ fireEvent.click(screen.getByRole("button",{name:"Kagua kikapu"}));
+ fireEvent.click(screen.getByRole("button",{name:"Sitakulipa!"}));
+ expect(screen.getByText("Omba punguzo kwa heshima.")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Unaweza kupunguza bei kidogo, tafadhali?"}));
+ fireEvent.change(screen.getByRole("spinbutton"),{target:{value:"8000"}});
+ fireEvent.click(screen.getByRole("button",{name:"Lipa"}));
+ expect(screen.getByText("Kagua jumla ya bili.")).toBeInTheDocument();
+ fireEvent.change(screen.getByRole("spinbutton"),{target:{value:"7500"}});
+ fireEvent.click(screen.getByRole("button",{name:"Lipa"}));
+ expect(screen.getByText("Hongera! Umelipa.")).toBeInTheDocument();
+ expect(screen.getByText(/Risiti: 7,500 TSh/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Cheza tena"}));
+ expect(screen.getByRole("button",{name:"Kagua kikapu"})).toBeInTheDocument();
+});
+test("market budget and German signage remain independent",()=>{
+ expect(marketTotal(SOKONI_MISSION.products,SOKONI_MISSION.target)).toBe(8000);
+ expect(marketMatches(SOKONI_MISSION.products,SOKONI_MISSION.target,SOKONI_MISSION.target)).toBe(true);
+ const {rerender}=render(<GameScene kind="shop"/>);expect(screen.getByText("MARKT")).toBeInTheDocument();
+ rerender(<GameScene kind="shop" language="sw"/>);expect(screen.queryByText("MARKT")).toBeNull();expect(screen.getByText("SOKONI")).toBeInTheDocument();
+});
