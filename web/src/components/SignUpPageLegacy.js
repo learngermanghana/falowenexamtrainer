@@ -863,7 +863,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               <option disabled>Logistics &amp; Transport · Coming soon</option>
               <option disabled>Beruf &amp; Ausbildung · Coming soon</option>
             </select>
-            <ProfessionalPrice quote={fxQuote} />
+            <ProfessionalPrice quote={fxQuote} /><p>12 chapters with video and written lessons, grammar, vocabulary, listening practice and practical workplace documents such as emails, SMS, forms and reports. Language practice only; not a medical qualification.</p>
             <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout is not yet available; you can register your interest now.</p>
           </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
