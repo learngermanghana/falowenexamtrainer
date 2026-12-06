@@ -65,6 +65,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const pairs=await Promise.all(IDS.map(async id=>[id,await policy(db,id),effectiveEnrollment((await enrolled(db,user.uid,id).get()).data())]));
   return res.json({courses:Object.fromEntries(pairs.map(([id,p])=>[id,p])),enrollments:Object.fromEntries(pairs.filter(x=>x[2]).map(([id,,e])=>[id,e]))});
  }));
+ require("./professionalMarking").registerProfessionalMarking(app,{db,wrap,courseFor,enrolled,canReadCourse,chat:(...args)=>require("./openaiClient").createChatCompletion(...args),authorize:async(user,id)=>validId(id)&&owns(await profile(user),user)&&(await policy(db,id)).publishedChapters>0&&canReadCourse((await enrolled(db,user.uid,id).get()).data(),user.uid,id)});
  app.post("/professional/enroll",wrap(async(req,res,user)=>{
   const id=req.body?.courseId;
   if(!validId(id))return res.status(400).json({error:"Unknown course."});
