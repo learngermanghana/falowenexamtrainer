@@ -18,6 +18,7 @@ import { useToast } from "../context/ToastContext";
 import PasswordGuidance from "./PasswordGuidance";
 import { formatCurrency } from "../lib/formatters";
 import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
+import ProfessionalPrice from "./ProfessionalPrice";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { resolveUniversityInvitation } from "../lib/universityInvitations";
 import {
@@ -862,6 +863,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               <option disabled>Logistics &amp; Transport · Coming soon</option>
               <option disabled>Beruf &amp; Ausbildung · Coming soon</option>
             </select>
+            <ProfessionalPrice quote={fxQuote} />
             <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout is not yet available; you can register your interest now.</p>
           </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
@@ -1277,7 +1279,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <strong>Review your registration</strong>
             <span>{name} · {professional ? "Professional German · Healthcare B1–B2" : `${isSwahili ? "Kiswahili" : "German"} · ${examPreparation ? examLevel : selectedLevel}`}</span>
             {!independentCourse && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
-            {professional && <span>Paid self-learning · No free trial · Access locked until payment is verified</span>}
+            {professional && <><ProfessionalPrice quote={fxQuote} /><span>Paid self-learning · No free trial · Access locked until payment is verified</span></>}
             {!independentCourse && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
             {registrationChecks.map(([label, complete]) => <span key={label} style={{ color: complete ? "#166534" : "#475569" }}>{complete ? "✓" : "○"} {label}</span>)}
             {!registrationReady && <small>Complete the remaining requirements before creating your account. Select Create account to see which fields need attention.</small>}
