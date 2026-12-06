@@ -1258,9 +1258,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {!examPreparation && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
             {!examPreparation && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
             {registrationChecks.map(([label, complete]) => <span key={label} style={{ color: complete ? "#166534" : "#475569" }}>{complete ? "✓" : "○"} {label}</span>)}
-            {!registrationReady && <small>Complete the remaining requirements before creating your account.</small>}
+            {!registrationReady && <small>Complete the remaining requirements before creating your account. Select Create account to see which fields need attention.</small>}
           </section>
-          <button style={{ ...styles.primaryButton, opacity: registrationReady ? 1 : 0.65 }} type="submit" disabled={loading || !registrationReady}>
+          <button style={{ ...styles.primaryButton, opacity: registrationReady ? 1 : 0.65 }} type="submit" disabled={loading}>
             {loading ? t("signupPage.actions.creating") : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
           </button>
           <p style={{ ...styles.helperText, margin: "-4px 0 0", textAlign: "center" }}>

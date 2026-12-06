@@ -10,9 +10,11 @@ describe("C1 writing practice template consistency", () => {
     expect(section.items).toBe(C1_FORMAL_EMAIL_TEMPLATE);
     expect(section.items).toHaveLength(7);
     expect(section.items[0].meaning).toContain("Betreff:");
-    expect(section.items[1].meaning).toContain("Sehr geehrte Frau");
-    expect(section.items[2].meaning).toContain("mit diesem Schreiben möchte ich mich");
-    expect(section.items[5].meaning).toContain("Möglicherweise ließe sich");
+    expect(section.items[1].meaning).toContain("Sehr geehrte Damen und Herren,");
+    expect(section.items[2].meaning).toContain("Eingangs möchte ich betonen");
+    expect(section.items[2].meaning).toContain("mein Anliegen bezüglich");
+    expect(section.items[5].meaning).toContain("Als tragfähigen Kompromiss");
+    expect(section.items[5].meaning).toContain("Dadurch ließe sich");
     expect(section.items[6].meaning).toContain("Mit freundlichen Grüßen");
   });
 

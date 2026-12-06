@@ -139,7 +139,7 @@ describe("Exams Room writing tasks", () => {
     expect(screen.getByRole("heading", { name: "Move to an Open-Plan Office" })).toBeInTheDocument();
     const guide = screen.getByTestId("c1-formal-email-guide");
     expect(guide).toHaveTextContent("Show C1 formal email template");
-    expect(guide).toHaveTextContent("Möglicherweise ließe sich die Situation");
+    expect(guide).toHaveTextContent("Dadurch ließe sich");
     expect(guide).toHaveTextContent("Mit freundlichen Grüßen");
     expect(screen.getByText(/Empfänger\/-in: Ihre Vorgesetzte/)).toBeInTheDocument();
     expect(screen.getByText(/organisatorische Notwendigkeiten/)).toBeInTheDocument();

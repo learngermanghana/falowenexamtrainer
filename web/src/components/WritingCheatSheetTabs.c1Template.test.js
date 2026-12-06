@@ -20,7 +20,7 @@ test("C1 Course Book formal email cheat sheet includes subject, polite argument 
   render(<WritingCheatSheetTabs level="C1" day={9}><div>Writing task</div></WritingCheatSheetTabs>);
   userEvent.click(screen.getByRole("tab", { name: "Cheat Sheet" }));
   expect(screen.getByText(/FORMAL EMAIL · C1 Part 2 structure/)).toBeInTheDocument();
-  expect(screen.getByText(/mit diesem Schreiben möchte ich mich bezüglich/)).toBeInTheDocument();
-  expect(screen.getByText(/Möglicherweise ließe sich die Situation/)).toBeInTheDocument();
+  expect(screen.getByText(/Eingangs möchte ich betonen/)).toBeInTheDocument();
+  expect(screen.getByText(/Dadurch ließe sich/)).toBeInTheDocument();
   expect(screen.getByText(/Mit freundlichen Grüßen/)).toBeInTheDocument();
 });
