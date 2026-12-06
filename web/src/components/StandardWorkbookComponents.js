@@ -161,6 +161,39 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
   </button>
 );
 
+const workbookPartNumbers = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4, lesen2: 4 };
+const englishList = new Intl.ListFormat("en", { type: "conjunction" });
+
+function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts, part4 }) {
+  const tabLabels = [...primaryTabs.map(({ label }) => label), "Assignment", "Game"];
+  const availableParts = [...new Set(workbookTabs.map(({ key }) => workbookPartNumbers[key]).filter(Boolean))];
+  const assignedParts = availableParts.filter((number) => requiredParts.has(number));
+  const assignmentSkills = { 2: "writing", 3: "reading", 4: part4 === "reading" ? "reading" : "listening" };
+  const assignedSkills = [...new Set(assignedParts.map((number) => assignmentSkills[number]))];
+  const partLabel = availableParts.length === 1 ? "Part" : "Parts";
+  const assignmentLabel = assignedParts.length === 1 ? "Part" : "Parts";
+  const sections = [
+    ...(workbookTabs.some(({ key }) => key === "grammar") ? ["Grammar notes"] : []),
+    ...(availableParts.length ? [`${partLabel} ${availableParts.length === 4 ? "1–4" : englishList.format(availableParts.map(String))}`] : []),
+  ];
+
+  return (
+    <section className="lesson-activity-panel" aria-label="Lesson overview">
+      <h2>How to use this lesson</h2>
+      <p>This lesson has {tabLabels.length === 4 ? "four" : "three"} tabs: <strong>{englishList.format(tabLabels)}</strong>. {tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>
+      <p>Open <strong>Assignment</strong> to {sections.length ? `find ${englishList.format(sections)}.` : "find your work."}</p>
+      {availableParts.includes(1) && <p><strong>Part 1 is group speaking practice.</strong> Prepare your ideas before class, then do the activity together in class.</p>}
+      {assignedParts.length > 0 && (
+        <p>
+          <strong>Your main assignment is {assignmentLabel} {englishList.format(assignedParts.map(String))}.</strong>{" "}
+          Complete the {englishList.format(assignedSkills)} {assignedParts.length === 1 ? "task" : "tasks"}.
+          {workbookTabs.some(({ key }) => key === "submit") && <> When you’re ready, choose <strong>Submit</strong> inside the Assignment tab.</>}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export const WorkbookTabNav = ({
   activeTab,
   onChange,
@@ -242,6 +275,10 @@ export const WorkbookTabNav = ({
     };
   }, [workbookNavigationKey]);
 
+  const primaryTabs = [
+    { key: "overview", label: "Overview" },
+    ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label })),
+  ];
   const workbookTabs = displayTabs.filter(({ key }) => key !== "references");
   const workbookTools = (
     <>
@@ -264,8 +301,8 @@ export const WorkbookTabNav = ({
             compact
             workbookNavigation
             navigationRef={navRef}
-            primary={[{ key: "overview", label: "Overview" }, ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label }))]}
-            workbook={workbookTabs.map(tab => { const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4, lesen2: 4 }[tab.key]; const skill = { sprechen: "Sprechen", schreiben: "Schreiben", lesen: "Lesen", hoeren: sectionProfile?.part4 === "reading" ? "Lesen" : "Hören", lesen2: "Lesen" }[tab.key]; return number ? { ...tab, label: `Teil ${number} · ${skill}`, description: number === 1 ? "Class Practice" : requiredParts.has(number) ? "Assignment" : "Practice" } : tab; })}
+            primary={primaryTabs}
+            workbook={workbookTabs.map(tab => { const number = workbookPartNumbers[tab.key]; const skill = { sprechen: "Sprechen", schreiben: "Schreiben", lesen: "Lesen", hoeren: sectionProfile?.part4 === "reading" ? "Lesen" : "Hören", lesen2: "Lesen" }[tab.key]; return number ? { ...tab, label: `Teil ${number} · ${skill}`, description: number === 1 ? "Class Practice" : requiredParts.has(number) ? "Assignment" : "Practice" } : tab; })}
             activeKey={activeTab}
             onSelect={selectTab}
             isLocked={isTabLocked}
@@ -273,26 +310,12 @@ export const WorkbookTabNav = ({
           {workbookTools}
           {activeTab === "overview" && (
             <div className="a2-b1-overview">
-              <section className="lesson-activity-panel a2-b1-learning-plan" aria-label="Lesson overview">
-                <h2>Your learning plan</h2>
-                <p>Review the grammar, prepare for class and complete today's assignments.</p>
-                <h3>Today's activities</h3>
-                <div className="a2-b1-activity-list">
-                  {workbookTabs.filter(({ key }) => key !== "submit").map(({ key, label, description }) => {
-                    const number = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4 }[key];
-                    const heading = key === "grammar" ? "Grammar" : key === "sprechen" ? "Teil 1 · Sprechen (Class Practice)" : `${[label, description].filter(Boolean).join(" · ")} (${requiredParts.has(number) ? "Assignment" : "Practice"})`;
-                    const hint = { grammar: "Review the grammar notes.", sprechen: "Prepare your class presentation.", schreiben: "Complete your writing task.", lesen: "Read and answer the questions.", hoeren: sectionProfile?.part4 === "reading" ? "Read and complete the exercise." : "Listen and complete the exercise." }[key];
-                    const status = key === "grammar" ? "Review" : key === "sprechen" ? "In class" : requiredParts.has(number) ? "Required" : "Practice";
-                    return (
-                      <button type="button" key={key} className="a2-b1-activity-link" disabled={!canOpenPart(key)} onClick={() => selectTab(key)}>
-                        <span><strong>{heading}</strong><small>{hint}</small></span>
-                        <span className="a2-b1-activity-status">{status} <span aria-hidden="true">›</span></span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="a2-b1-optional-note">Use {effectiveKeys.has("references") ? "Music and Game" : "Game"} for optional practice.</p>
-              </section>
+              <WorkbookOverviewInstructions
+                primaryTabs={primaryTabs}
+                workbookTabs={workbookTabs}
+                requiredParts={requiredParts}
+                part4={sectionProfile?.part4}
+              />
               <A2B1LearningResources level={legacyGrammarContext.level} day={legacyGrammarContext.day} />
             </div>
           )}
