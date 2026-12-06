@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { healthcareCourse, gradeProfessionalTask, professionalDraftKey } from "../data/professionalHealthcare";
+import { healthcareCourse, gradeProfessionalTask, professionalDraftKey, professionalGrammarByTask, gradeProfessionalGrammar } from "../data/professionalHealthcare";
 import "./ProfessionalPilot.css";
 const tabs=["Podcast","Lecture","Grammar","Task"];
 function AudioPreview({text,label,url}) {
@@ -42,7 +42,7 @@ function TaskSlide({task,answer,onAnswer,reviewed,onReview}) {
   const ready=task.type==="form"?task.fields.every(f=>String(answer?.[f.id]||"").trim()):task.type==="choice"?Number.isInteger(answer):task.type==="speaking"?Boolean(answer):Boolean(String(answer||"").trim());
   const update=value=>{setFeedback(false);onAnswer(value);};
   return <section aria-label={task.title}>
-    <h2>{task.title}</h2><p>{task.instruction}</p>
+    <p className="professional-kicker">Part A — Workplace Situation</p><h2>{task.title}</h2><p>{task.instruction}</p>
     {task.situation&&<blockquote lang="de">{task.situation}</blockquote>}
     {task.type==="form"&&<><AudioPreview text={task.audio} label="Listen to patient"/><div className="professional-fields">{task.fields.map(field=><label key={field.id}>{field.label}<input value={answer?.[field.id]||""} onChange={e=>update({...answer,[field.id]:e.target.value})}/>{feedback&&<small>{result.find(r=>r.id===field.id)?.correct?"Correct":"Review the audio and try again"}</small>}</label>)}</div></>}
     {task.type==="choice"&&<fieldset><legend>Choose one response</legend>{task.options.map((option,i)=><label key={option} className="professional-choice"><input type="radio" name={task.id} checked={answer===i} onChange={()=>update(i)}/>{option}</label>)}</fieldset>}
@@ -53,13 +53,26 @@ function TaskSlide({task,answer,onAnswer,reviewed,onReview}) {
     {reviewed&&!feedback&&<small>Previously reviewed</small>}
   </section>;
 }
+function GrammarSlide({exercise,answers={},reviewed,onAnswer,onReview}) {
+  const [show,setShow]=useState(false);
+  const result=gradeProfessionalGrammar(exercise,answers);
+  const ready=exercise.items.every((_,i)=>String(answers[i]||"").trim());
+  return <section aria-label="Applied grammar" className="professional-grammar-task">
+    <p className="professional-kicker">Part B — Grammar Test</p><h2>{exercise.title}</h2>
+    <p>Complete the sentences in German. For the full-sentence exercise, compare your wording with the model.</p>
+    {exercise.items.map((item,i)=><label key={i}>{i+1}. {item.prompt}<input value={answers[i]||""} onChange={e=>{setShow(false);onAnswer({...answers,[i]:e.target.value});}}/>{show&&<small>{result[i].correct?"Correct":"Compare with model: "+item.accepted[0]}</small>}</label>)}
+    <button type="button" disabled={!ready} onClick={()=>{setShow(true);onReview();}}>Check grammar</button>
+    {show&&<p role="status">{result.filter(r=>r.correct).length}/{result.length} matched the model. Other valid wording may be possible.</p>}
+    {reviewed&&!show&&<small>Previously reviewed</small>}
+  </section>;
+}
 export default function ProfessionalPilot({uid}) {
   const course=healthcareCourse,chapter=course.chapters[0],key=professionalDraftKey(uid,course.id,chapter.id);
   const [tab,setTab]=useState("Podcast"),[page,setPage]=useState(0);
-  const [draft,setDraft]=useState(()=>{try{const v=JSON.parse(localStorage.getItem(key)||"{}");return {answers:v.answers||{},reviewed:v.reviewed||{}};}catch{return {answers:{},reviewed:{}};}});
+  const [draft,setDraft]=useState(()=>{try{const v=JSON.parse(localStorage.getItem(key)||"{}");return {answers:v.answers||{},reviewed:v.reviewed||{},grammarAnswers:v.grammarAnswers||{},grammarReviewed:v.grammarReviewed||{}};}catch{return {answers:{},reviewed:{},grammarAnswers:{},grammarReviewed:{}};}});
   const [storageError,setStorageError]=useState(false);
   useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(draft));setStorageError(false);}catch{setStorageError(true);}},[key,draft]);
-  const task=chapter.tasks[page],count=chapter.tasks.filter(t=>draft.reviewed[t.id]).length;
+  const task=chapter.tasks[page],count=chapter.tasks.filter(t=>draft.reviewed[t.id]&&draft.grammarReviewed[t.id]).length;
   return <article className="professional-pilot">
     <Link to="/campus/course">← Back to Course Book</Link>
     <p className="professional-kicker">Developer preview · Professional German · {course.level}</p>
@@ -71,8 +84,8 @@ export default function ProfessionalPilot({uid}) {
     {tab==="Podcast"&&<section><h2>{chapter.podcast.title}</h2><AudioPreview text={chapter.podcast.script} label="Play podcast preview" url={chapter.podcast.url}/></section>}
     {tab==="Lecture"&&<section><h2>{chapter.lecture.title}</h2>{chapter.lecture.url?<video controls preload="none" src={chapter.lecture.url}/>:<p>Recorded lesson video not yet supplied. Lecture notes are available below.</p>}<ul>{chapter.lecture.notes.map(note=><li key={note}>{note}</li>)}</ul></section>}
     {tab==="Grammar"&&<section><h2>Grammar in context</h2>{chapter.grammar.map(topic=><div key={topic.title}><h3>{topic.title}</h3><p>{topic.rule}</p>{topic.examples.map(example=><p key={example} lang="de">{example}</p>)}</div>)}<h3>Professional vocabulary</h3><dl>{chapter.vocabulary.map(([de,en])=><React.Fragment key={de}><dt lang="de">{de}</dt><dd>{en}</dd></React.Fragment>)}</dl></section>}
-    {tab==="Task"&&<><p>Task {page+1} of {chapter.tasks.length}</p><TaskSlide key={task.id} task={task} answer={draft.answers[task.id]} reviewed={draft.reviewed[task.id]} onAnswer={value=>setDraft(old=>({answers:{...old.answers,[task.id]:value},reviewed:{...old.reviewed,[task.id]:false}}))} onReview={()=>setDraft(old=>({...old,reviewed:{...old.reviewed,[task.id]:true}}))}/><div className="professional-pagination"><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span>{page+1}/{chapter.tasks.length}</span><button disabled={page===chapter.tasks.length-1} onClick={()=>setPage(p=>p+1)}>Next</button></div>{count===chapter.tasks.length&&<p role="status">All five tasks reviewed. Pilot practice complete; no certificate or official score issued.</p>}</>}
+    {tab==="Task"&&<><p>Slide {page+1} of {chapter.tasks.length} · Situation + Grammar · suggested 8–12 min</p><TaskSlide key={task.id} task={task} answer={draft.answers[task.id]} reviewed={draft.reviewed[task.id]} onAnswer={value=>setDraft(old=>({answers:{...old.answers,[task.id]:value},reviewed:{...old.reviewed,[task.id]:false}}))} onReview={()=>setDraft(old=>({...old,reviewed:{...old.reviewed,[task.id]:true}}))}/><GrammarSlide key={task.id} exercise={professionalGrammarByTask[task.id]} answers={draft.grammarAnswers[task.id]} reviewed={draft.grammarReviewed[task.id]} onAnswer={value=>setDraft(old=>({...old,grammarAnswers:{...old.grammarAnswers,[task.id]:value},grammarReviewed:{...old.grammarReviewed,[task.id]:false}}))} onReview={()=>setDraft(old=>({...old,grammarReviewed:{...old.grammarReviewed,[task.id]:true}}))}/><div className="professional-pagination"><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span>{page+1}/{chapter.tasks.length}</span><button disabled={page===chapter.tasks.length-1} onClick={()=>setPage(p=>p+1)}>Next</button></div>{count===chapter.tasks.length&&<p role="status">All five tasks reviewed. Pilot practice complete; no certificate or official score issued.</p>}</>}
     <details><summary>Course syllabus · Chapter 1 pilot</summary><ol>{course.syllabus.map((title,i)=><li key={title}>{title} — {i===0?"Preview available":"Planned"}</li>)}</ol></details>
-    <button type="button" onClick={()=>{if(window.confirm("Reset this device’s pilot answers?")){setDraft({answers:{},reviewed:{}});setPage(0);setTab("Podcast");}}}>Reset pilot progress</button>
+    <button type="button" onClick={()=>{if(window.confirm("Reset this device’s pilot answers?")){setDraft({answers:{},reviewed:{},grammarAnswers:{},grammarReviewed:{}});setPage(0);setTab("Podcast");}}}>Reset pilot progress</button>
   </article>;
 }

@@ -8,6 +8,8 @@ export const healthcareCourse = {
     grammar: [
       { title: "Höfliche indirekte Fragen", rule: "Use verb-final word order in indirect questions.", examples: ["Könnten Sie mir sagen, welche Medikamente Sie einnehmen?", "Könnten Sie mir sagen, ob Allergien bekannt sind?"] },
       { title: "Seit + Dativ", rule: "Use seit with the present tense for an ongoing symptom.", examples: ["Seit zwei Tagen habe ich Beschwerden.", "Seit wann haben Sie Schmerzen?"] },
+      { title: "Modalverben und Konjunktiv II", rule: "Use kann for ability and könnte for a polite offer. The infinitive goes to the end.", examples: ["Ich kann Ihre Sorge verstehen.", "Ich könnte beim zuständigen Fachpersonal nachfragen."] },
+      { title: "Perfekt in berichteten Angaben", rule: "In a dass clause, the past participle precedes the finite auxiliary at the end.", examples: ["Sie berichtet, dass sie gestern ein Medikament eingenommen hat."] },
       { title: "Patientenangaben wiedergeben", rule: "Use berichtet, dass … with verb-final order to attribute a statement.", examples: ["Die Patientin berichtet, dass sie seit zwei Tagen Bauchschmerzen hat."] }
     ],
     vocabulary: [["die Aufnahme","admission"],["die Beschwerden","symptoms"],["die Vorerkrankung","pre-existing condition"],["die Allergie","allergy"],["die Angaben","information"],["die Übergabe","handover"]],
@@ -28,3 +30,125 @@ export function gradeProfessionalTask(task, answer) {
   return null;
 }
 export const professionalDraftKey = (uid, course, chapter) => "falowen:professional-preview:v1:"+[uid,course,chapter].map(encodeURIComponent).join(":");
+
+// One situation plus one applied grammar exercise per slide; practice-only answer keys.
+export const professionalGrammarByTask = {
+  "admission": {
+    "title": "Seit + Dativ",
+    "items": [
+      {
+        "prompt": "Ich habe seit ___ Tagen Bauchschmerzen. (zwei)",
+        "accepted": [
+          "zwei"
+        ]
+      },
+      {
+        "prompt": "Seit ___ Woche nehme ich das Medikament. (eine)",
+        "accepted": [
+          "einer"
+        ]
+      },
+      {
+        "prompt": "Seit ___ Monat habe ich diese Beschwerden. (ein)",
+        "accepted": [
+          "einem"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Konjunktiv II und indirekte Fragen",
+    "items": [
+      {
+        "prompt": "Form a polite request: Wie heißen die Tabletten? Begin with: Könnten Sie mir sagen, …?",
+        "accepted": [
+          "Könnten Sie mir sagen, wie die Tabletten heißen"
+        ]
+      },
+      {
+        "prompt": "Complete: Könnten Sie mir sagen, ob Sie das Medikament regelmäßig ___? (einnehmen)",
+        "accepted": [
+          "einnehmen"
+        ]
+      },
+      {
+        "prompt": "Complete: Wäre es möglich, mir den Namen des Medikaments zu ___? (nennen)",
+        "accepted": [
+          "nennen"
+        ]
+      }
+    ]
+  },
+  "reaction": {
+    "title": "Modalverben und höfliche Reaktionen",
+    "items": [
+      {
+        "prompt": "Ich ___ Ihre Sorge verstehen. (können)",
+        "accepted": [
+          "kann"
+        ]
+      },
+      {
+        "prompt": "Complete the polite offer: Ich ___ beim zuständigen Fachpersonal nachfragen. (können, Konjunktiv II)",
+        "accepted": [
+          "könnte"
+        ]
+      },
+      {
+        "prompt": "Sie ___ Ihre Fragen gern mit dem zuständigen Fachpersonal besprechen. (dürfen)",
+        "accepted": [
+          "dürfen"
+        ]
+      }
+    ]
+  },
+  "handover": {
+    "title": "Nebensätze mit dass",
+    "items": [
+      {
+        "prompt": "Die Patientin berichtet, dass sie seit zwei Tagen Bauchschmerzen ___. (haben)",
+        "accepted": [
+          "hat"
+        ]
+      },
+      {
+        "prompt": "Sie gibt an, dass sie ein Asthmaspray ___. (verwenden)",
+        "accepted": [
+          "verwendet"
+        ]
+      },
+      {
+        "prompt": "Sie sagt, dass sie gegen Penicillin allergisch ___. (sein)",
+        "accepted": [
+          "ist"
+        ]
+      }
+    ]
+  },
+  "documentation": {
+    "title": "Perfekt und berichtete Angaben",
+    "items": [
+      {
+        "prompt": "Die Patientin gibt an, dass sie gestern ein Medikament ___. (einnehmen, Perfekt)",
+        "accepted": [
+          "eingenommen hat"
+        ]
+      },
+      {
+        "prompt": "Sie berichtet, dass sie die Beschwerden gestern erstmals ___. (bemerken, Perfekt)",
+        "accepted": [
+          "bemerkt hat"
+        ]
+      },
+      {
+        "prompt": "Sie sagt, dass sie bereits mit dem Arzt ___. (sprechen, Perfekt)",
+        "accepted": [
+          "gesprochen hat"
+        ]
+      }
+    ]
+  }
+};
+export function gradeProfessionalGrammar(exercise, answers = {}) {
+  return exercise.items.map((item,index)=>({index,correct:item.accepted.some(value=>normalizeAnswer(value)===normalizeAnswer(answers[index]))}));
+}

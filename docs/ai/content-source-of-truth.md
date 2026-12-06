@@ -186,3 +186,5 @@ C1 Days 1–28 use `web/src/data/c1SpeakingPoints.js` for five topic-specific sp
 
 ## Professional German pilot
 Owner-only developer preview at `/campus/professional/healthcare`, using the existing verified owner test gate. Source: `web/src/data/professionalHealthcare.js`, `web/src/components/ProfessionalPilot.jsx`. Four tabs, five tasks, local device drafts only, objective feedback and open-task self-review. No actual enrollment, billing, AI calls, uploads, clinical assessment or certificates. Podcast and patient audio use device speech synthesis until approved recordings are supplied; lecture video is pending. Healthcare expert review and production entitlement integration required before student release.
+
+Professional pilot slide format adapted from the supplied five-task Workplace Assignments reference: Part A workplace situation and Part B applied grammar, three grammar items per slide. Both parts must be reviewed for local slide progress; no official scores or AI marking. Grammar models are practice feedback, not exhaustive answer keys.
