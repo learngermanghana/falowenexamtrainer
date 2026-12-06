@@ -183,3 +183,6 @@ B2 and C1 guided workbooks share the tab and section styles in `web/src/componen
 ### C1 speaking support and Day 3 writing
 
 C1 Days 1–28 use `web/src/data/c1SpeakingPoints.js` for five topic-specific speaking points with sentence starters and examples. The shared C1 speaking guide displays these beneath the main speaking question and retains reduced-support and practice modes. Day 3 writing uses the teacher-provided task in `web/src/data/c1Day3WritingTask.js`; `alignC1LessonContent` supplies the same prompt and four points to the writing workspace.
+
+## Professional German pilot
+Owner-only developer preview at `/campus/professional/healthcare`, using the existing verified owner test gate. Source: `web/src/data/professionalHealthcare.js`, `web/src/components/ProfessionalPilot.jsx`. Four tabs, five tasks, local device drafts only, objective feedback and open-task self-review. No actual enrollment, billing, AI calls, uploads, clinical assessment or certificates. Podcast and patient audio use device speech synthesis until approved recordings are supplied; lecture video is pending. Healthcare expert review and production entitlement integration required before student release.
