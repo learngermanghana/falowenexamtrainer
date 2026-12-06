@@ -3,9 +3,10 @@ import bookSharePages from "../data/bookSharePages.json";
 
 // Workbook lessons and tutor-marked assignments remain available without buying.
 // This compact optional book offer is shown outside interactive tablists.
-export default function CourseBookOffer({ level = "A1" }) {
+export default function CourseBookOffer({ level = "A1", compact = false }) {
   const book = bookSharePages[`${level.toLowerCase()}-course-workbook`];
   const isA1 = level === "A1";
+  if (compact && !isA1) return <a className="a2-b1-resource-book" href={book.href} aria-label="Buy book">Buy the Book</a>;
   return (
     <aside
       aria-label={`Complete ${level} course book`}

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./LessonActivityNavigation.css";
 import CourseBookOffer from "./A1CourseBookOffer";
@@ -290,7 +290,8 @@ const WorkbookVideoLink = ({ resource, teacher = false }) => {
   );
 };
 
-export const A2B1LearningResources = ({ level, day }) => {
+export const A2B1LearningResources = ({ level, day, compact = false }) => {
+  const [selected, setSelected] = useState(null);
   const entry = (courseSchedules?.[level] || []).find((item) => Number(item?.day) === Number(day));
   const resources = getLessonVideoResources(level, day, entry || {});
   // A schedule's generic video can share a URL with a typed AI dictionary entry.
@@ -305,6 +306,28 @@ export const A2B1LearningResources = ({ level, day }) => {
   }
   const teacherResources = resources.filter(isTeacherResource);
   const aiResources = [...aiResourcesByUrl.values()];
+  const uniqueAi = aiResources.filter((resource) => !teacherResources.some((teacher) => teacher.url === resource.url));
+  if (compact) {
+    const groups = [{ key: "ai", label: "AI Video", videos: uniqueAi }, { key: "teacher", label: "Teacher Lecture", videos: teacherResources }].filter(group => group.videos.length);
+    const active = groups.find(group => group.key === selected);
+    return (
+      <section className="a2-b1-resource-header" aria-label="Learning resources">
+        <div className="a2-b1-resource-row">
+          {groups.map(group => <button key={group.key} type="button" aria-expanded={selected === group.key} onClick={() => setSelected(current => current === group.key ? null : group.key)}>{group.label}</button>)}
+          <CourseBookOffer level={level} compact />
+        </div>
+        {active && <div className="a2-b1-resource-player">
+          {active.videos.map(resource => {
+            const id = extractYouTubeId(resource.url);
+            return <div key={resource.url} className="a2-b1-resource-video">
+              {id && /^[a-zA-Z0-9_-]{11}$/.test(id) && <iframe title={resource.title || active.label} src={`https://www.youtube-nocookie.com/embed/${id}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
+              <a href={resource.url} target="_blank" rel="noreferrer">{resource.title || active.label} · Open video</a>
+            </div>;
+          })}
+        </div>}
+      </section>
+    );
+  }
   if (!teacherResources.length && !aiResources.length) return null;
   return (
     <section className="lesson-activity-panel a2-b1-learning-resources" aria-label="Learning resources">
@@ -368,7 +391,7 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
           Next lesson →
         </button>
       </div>
-      <CourseBookOffer level={level} />
+      <A2B1LearningResources key={`${level}:${day}`} level={level} day={day} compact />
     </section>
   );
 };

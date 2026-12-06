@@ -124,3 +124,13 @@
   font: inherit;
   font-size: .8rem;
 }
+
+/* Shared A2/B1 resources: one compact row, with video content loaded on demand. */
+.a2-b1-resource-header { display: grid; gap: 8px; min-width: 0; }
+.a2-b1-resource-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+.a2-b1-resource-row > :is(button, a) { display: flex; align-items: center; justify-content: center; text-align: center; min-width: 0; min-height: 44px; padding: 5px 3px; box-sizing: border-box; border: 1px solid #bfdbfe; border-radius: 8px; background: #f8fbff; color: #1e3a8a; font: inherit; font-size: clamp(.6875rem, 2.7vw, .875rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; text-decoration: none; cursor: pointer; }
+.a2-b1-resource-row > button[aria-expanded="true"] { background: #dbeafe; border-color: #2563eb; }
+.a2-b1-resource-row > :is(button, a):focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.a2-b1-resource-player, .a2-b1-resource-video { display: grid; gap: 8px; min-width: 0; }
+.a2-b1-resource-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; }
+.a2-b1-resource-video a { overflow-wrap: anywhere; color: #1d4ed8; }
