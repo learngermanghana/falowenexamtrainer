@@ -191,3 +191,6 @@ Professional pilot slide format adapted from the supplied five-task Workplace As
 
 ## Healthcare revised Volume 1
 Native Chapters 1–3 from Falowen_Healthcare_Volume_1_Revised.pdf (not committed). Five slides each, 45 applied grammar exercises, 60 vocabulary entries, three listening scripts. Slide 4 transfers written information; recording component removed. Chapter picker, v2 isolated local drafts (old pilot drafts not migrated because questions changed), transcripts only after review, objective model matching and open self-review. Chapter 1 Radio preserved; other media pending. Existing owner preview only; clinical expert review and production entitlements pending.
+
+## Multi-industry professional preview
+`web/src/data/professionalIndustries.js` expands the supplied Multi-Industry Chapter 1 framework with six fictional industry chapters, 30 task slides, 90 grammar prompts, 120 vocabulary entries and six single-speaker scripts under 400 characters. Existing `ProfessionalPilot` owner gate and Healthcare route retained; course selector uses course/chapter-keyed local drafts. New media links pending. No microphone, server enrollment, payment, public listing or certification changes. New examples require subject-matter review before release.

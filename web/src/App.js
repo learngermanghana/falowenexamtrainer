@@ -929,7 +929,7 @@ const AppShell = ({
       {testingOwner && !isOnboarding && (testingLevel || location.pathname === "/campus/course" || location.pathname === "/campus/account") && <section aria-label="Developer testing access" style={{border:"1px solid #cbd5e1",borderRadius:12,padding:12,margin:"0 0 12px",display:"grid",gap:6}}>
         <strong>Developer testing access · {testingProgram==="swahili"?"Kiswahili":"German"}</strong>
         <label>Testing level <select aria-label="Developer testing level" value={testingLevel} onChange={event=>changeTestingLevel(event.target.value)}><option value="">Off · actual enrollment</option>{ownerTestingLevels(testingProgram).map(level=><option key={level} value={level}>{level}</option>)}</select></label>
-        {testingProgram === "german" && <Link to="/campus/professional/healthcare">Preview Professional German · Healthcare</Link>}
+        {testingProgram === "german" && <Link to="/campus/professional/healthcare">Preview Professional German · All industries</Link>}
         {testingLevel?<p role="status" style={{margin:0}}>Testing {testingLevel}. No enrollment or billing changes. This is live content, not a submission sandbox; avoid submitting test work. <button type="button" onClick={()=>changeTestingLevel("")}>Exit testing</button></p>:<small>Choose a level to inspect its Course Book. Switch language using the existing course menu. Resets when you reload or change language.</small>}
       </section>}
 
