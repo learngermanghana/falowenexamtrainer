@@ -3,10 +3,7 @@ import {useAuth} from "../context/AuthContext";
 import {getBackendUrl} from "../services/backendUrl";
 import SpeakingRecorder from "./SpeakingRecorder";
 import "./SpeakingExamDesign.css";
-export function speakingReady(task,answer){
- const turns=answer?.turns;
- return Array.isArray(turns)&&turns.length===task.speaking.turns.length&&turns.every(t=>typeof t.transcript==="string"&&t.transcript.trim()&&t.transcript.length<=1200&&/^[a-f0-9]{64}$/.test(t.receipt||""));
-}
+import {speakingReady} from "../data/professionalHealthcare";
 const base64=blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(blob);});
 export default function ProfessionalSpeakingTask({task,courseId,answer,onAnswer,onReview,reviewed,disabled=false}){
  const {idToken}=useAuth();
