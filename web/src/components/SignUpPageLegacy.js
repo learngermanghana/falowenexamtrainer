@@ -854,7 +854,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {professional ? <>
             <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
             <select id="signup-professionalCourse" value="healthcare-de" onChange={()=>{}} style={styles.select}>
-              <option value="healthcare-de">Healthcare · B1–B2 · Free Chapter 1</option>
+              <option value="healthcare-de">Healthcare · B1–B2 · Paid self-learning</option>
               <option disabled>Hospitality &amp; Gastronomy · Coming soon</option>
               <option disabled>Information Technology · Coming soon</option>
               <option disabled>Engineering &amp; Technical Trades · Coming soon</option>
@@ -862,7 +862,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               <option disabled>Logistics &amp; Transport · Coming soon</option>
               <option disabled>Beruf &amp; Ausbildung · Coming soon</option>
             </select>
-            <p style={styles.helperText}>Self-paced language practice. Chapter 1 is free; further chapters and paid access are in development. No class, attendance or payment required.</p>
+            <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout is not yet available; you can register your interest now.</p>
           </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
             <select id="signup-examLevel" name="examLevel" required value={examLevel}
@@ -1277,6 +1277,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <strong>Review your registration</strong>
             <span>{name} · {professional ? "Professional German · Healthcare B1–B2" : `${isSwahili ? "Kiswahili" : "German"} · ${examPreparation ? examLevel : selectedLevel}`}</span>
             {!independentCourse && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
+            {professional && <span>Paid self-learning · No free trial · Access locked until payment is verified</span>}
             {!independentCourse && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
             {registrationChecks.map(([label, complete]) => <span key={label} style={{ color: complete ? "#166534" : "#475569" }}>{complete ? "✓" : "○"} {label}</span>)}
             {!registrationReady && <small>Complete the remaining requirements before creating your account. Select Create account to see which fields need attention.</small>}
@@ -1285,7 +1286,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {loading ? t("signupPage.actions.creating") : professional ? "Create professional account" : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
           </button>
           <p style={{ ...styles.helperText, margin: "-4px 0 0", textAlign: "center" }}>
-            {professional ? "Start the free Healthcare chapter after signup." : examPreparation ? "You can review exam access after signup." : universityInvitation ? t("uiLanguageFlow.universityNote") : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialNote")}
+            {professional ? "Your account will open the professional enrollment page. Lessons remain locked until full payment is verified." : examPreparation ? "You can review exam access after signup." : universityInvitation ? t("uiLanguageFlow.universityNote") : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialNote")}
           </p>
           </> : null}
         </form>

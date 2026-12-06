@@ -7,7 +7,7 @@ const YEAR=365*86400000;
 const enrolled=(db,uid,id)=>db.collection("professionalEnrollments").doc(uid).collection("courses").doc(id);
 const validId=id=>IDS.includes(id);
 // All other courses remain interest-only until their publication workflow is implemented.
-// No paid release is enabled by default. Only reviewed, released content may be sold.
+// No free access. Paid checkout stays closed until price, protected delivery and review are approved.
 function releasePolicy(id,config={}){
  const live=id===LIVE;
  const publishedChapters=live?1:0;
@@ -15,7 +15,7 @@ function releasePolicy(id,config={}){
  return {publishedChapters,priceGhs,purchaseAvailable:false};
 }
 async function policy(db,id){return releasePolicy(id,(await db.collection("professionalCourseSettings").doc(id).get()).data()||{});}
-function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const paid=data.status==="paid"&&Number(data.expiresAtMs)>now;return {status:paid?"paid":data.courseId===LIVE?"preview":"interest",expiresAtMs:paid?data.expiresAtMs:null};}
+function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const paid=data.courseId===LIVE&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&data.expiresAtMs>now&&typeof data.reference==="string"&&data.reference.length>0;return {status:paid?"paid":data.courseId===LIVE?"payment_required":"interest",expiresAtMs:paid?data.expiresAtMs:null};}
 function owns(match,user){return match?.snap?.exists&&match.snap.data()?.uid===user.uid&&match.snap.data()?.role==="student"&&!["archived","deleted","inactive","withdrawn"].includes(String(match.snap.data()?.status||"").toLowerCase());}
 function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOrEmail}){
  const db=admin.firestore();
@@ -34,7 +34,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   // Use the existing restricted account policy; no regular-course or exam trial is created.
   batch.create(db.collection("students").doc(user.uid),{uid:user.uid,studentCode:user.uid,name,fullName:name,email:user.email.toLowerCase(),authEmail:user.email.toLowerCase(),role:"student",accountType:"exam_only",courseType:"professional_german",level:"B1",program:"german",className:"",status:"registered",paymentStatus:"pending",trialStatus:"not_applicable",onboardingCompleted:true,createdAt:stamp,updated_at:stamp});
   batch.set(db.collection("courseAccountAccess").doc(user.uid),{examOnly:true,canRestoreCourse:false});
-  batch.create(enrolled(db,user.uid,LIVE),{uid:user.uid,courseId:LIVE,status:"preview",createdAt:stamp});
+  batch.create(enrolled(db,user.uid,LIVE),{uid:user.uid,courseId:LIVE,status:"payment_required",createdAt:stamp});
   await batch.commit();
   await admin.auth().setCustomUserClaims(user.uid,{...claims,examOnly:true}).catch(()=>{});
   return res.status(201).json({ok:true});
@@ -48,7 +48,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const id=req.body?.courseId;
   if(!validId(id))return res.status(400).json({error:"Unknown course."});
   if(!owns(await profile(user),user))return res.status(403).json({error:"Finish Falowen registration first."});
-  await db.runTransaction(async tx=>{const ref=enrolled(db,user.uid,id);if(!(await tx.get(ref)).exists)tx.create(ref,{uid:user.uid,courseId:id,status:id===LIVE?"preview":"interest",createdAt:admin.firestore.FieldValue.serverTimestamp()});});
+  await db.runTransaction(async tx=>{const ref=enrolled(db,user.uid,id);if(!(await tx.get(ref)).exists)tx.create(ref,{uid:user.uid,courseId:id,status:id===LIVE?"payment_required":"interest",createdAt:admin.firestore.FieldValue.serverTimestamp()});});
   return res.json({ok:true});
  }));
  app.post("/professional/checkout",wrap(async(req,res,user)=>{

@@ -269,12 +269,13 @@ describe("three-step signup", () => {
     }));
   });
 
-  it("registers Professional German without class, regular trial or payment", async () => {
+  it("registers a pending Professional German account without class or trial", async () => {
     mockSignup.mockResolvedValueOnce({studentCode:"professional"});
     render(<SignUpPage />); await fillAccount();
     await userEvent.click(screen.getByRole("button",{name:/Continue to your learning/}));
     await userEvent.selectOptions(screen.getByLabelText("Course type"),"professional_german");
     expect(screen.getByLabelText("Professional course")).toHaveValue("healthcare-de");
+    expect(screen.getByText(/Full verified payment is required before learning/)).toBeInTheDocument();
     expect(screen.queryByRole("button",{name:/A1 Test Class|Pay full fee now/})).toBeNull();
     await userEvent.click(screen.getByRole("button",{name:/Continue to contact details/}));
     expect(screen.queryByLabelText("Emergency contact phone")).toBeNull();
