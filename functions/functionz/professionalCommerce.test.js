@@ -7,3 +7,37 @@ test("all seven industries use the approved fixed GHS amount; config cannot over
 
 test("paid lesson access requires matching uid, course and unexpired verified grant",()=>{const grant={uid:"u",courseId:"healthcare-de",status:"paid",expiresAtMs:20,reference:"verified"};expect(canReadCourse(grant,"u","healthcare-de",10)).toBe(true);expect(canReadCourse(grant,"other","healthcare-de",10)).toBe(false);expect(canReadCourse(grant,"u","it-de",10)).toBe(false);expect(canReadCourse(grant,"u","healthcare-de",20)).toBe(false);expect(canReadCourse({...grant,status:"payment_required"},"u","healthcare-de",10)).toBe(false);});
 test("owner preview requires verified owner identity",()=>{expect(ownerPreview({email:"moxflex@gmail.com",email_verified:true})).toBe(true);expect(ownerPreview({email:"moxflex@gmail.com",email_verified:false})).toBe(false);expect(ownerPreview({email:"other@example.com",email_verified:true})).toBe(false);});
+
+const {processProfessionalWebhook}=require("./professionalCommerce");
+function commerceFixture(){
+ const ref="12345678-1234-1234-1234-123456789abc",uid="student",courseId="healthcare-de";
+ const orders="professionalOrders/"+ref,enrollment="professionalEnrollments/"+uid+"/courses/"+courseId;
+ const records=new Map([[orders,{reference:ref,uid,courseId,email:"student@example.com",amount:49900,currency:"GHS",status:"pending"}]]);
+ const document=path=>({path,collection:name=>collection(path+"/"+name)});
+ const collection=path=>({doc:id=>document(path+"/"+id)});
+ const db={collection,runTransaction:async fn=>{const writes=[];const result=await fn({get:async ref=>({data:()=>records.get(ref.path)}),set:(ref,data)=>writes.push(()=>records.set(ref.path,{...records.get(ref.path),...data})),update:(ref,data)=>writes.push(()=>records.set(ref.path,{...records.get(ref.path),...data}))});writes.forEach(write=>write());return result;}};
+ const firestore=()=>db;firestore.FieldValue={serverTimestamp:()=>0};
+ const data={reference:ref,amount:49900,currency:"GHS",status:"success",customer:{email:"student@example.com"},metadata:{productType:"professional_course",uid,courseId},paid_at:"2026-12-06T12:00:00Z"};
+ return {admin:{firestore},data,records,orders,enrollment};
+}
+test("verified payment grants 365 days only once across webhook and return verification",async()=>{
+ const {admin,data,records,orders,enrollment}=commerceFixture();
+ expect(await processProfessionalWebhook({admin,data})).toEqual({status:"synced"});
+ const expires=Date.parse(data.paid_at)+365*86400000;
+ expect(records.get(enrollment)).toMatchObject({status:"paid",expiresAtMs:expires,uid:"student",reference:data.reference});
+ expect(records.get(orders).status).toBe("paid");
+ expect(await processProfessionalWebhook({admin,data})).toEqual({status:"duplicate"});
+ expect(records.get(enrollment).expiresAtMs).toBe(expires);
+});
+test("wrong amount, currency, identity, product or unsuccessful payment cannot activate",async()=>{
+ for(const patch of [{amount:1},{currency:"USD"},{status:"failed"},{customer:{email:"other@example.com"}},{metadata:{productType:"mock_package",uid:"student",courseId:"healthcare-de"}},{metadata:{productType:"professional_course",uid:"other",courseId:"healthcare-de"}}]){
+  const {admin,data,records,enrollment}=commerceFixture();
+  expect(await processProfessionalWebhook({admin,data:{...data,...patch}})).toEqual({status:"rejected"});
+  expect(records.has(enrollment)).toBe(false);
+ }
+});
+test("a deleted or deleting account cannot be reactivated by late payment",async()=>{
+ const {admin,data,records,enrollment}=commerceFixture();records.set("accountDeletionRequests/student",{status:"pending"});
+ expect(await processProfessionalWebhook({admin,data})).toEqual({status:"rejected"});
+ expect(records.has(enrollment)).toBe(false);
+});

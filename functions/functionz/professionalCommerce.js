@@ -89,6 +89,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
    }
    const order={reference,uid:user.uid,courseId:id,email,amount,currency:"GHS",status:"initializing",createdAt:admin.firestore.FieldValue.serverTimestamp()};
    tx.create(orderRef(db,reference),order);tx.set(lock,{reference});
+   if(!grant)tx.create(enrolled(db,user.uid,id),{uid:user.uid,courseId:id,status:"payment_required",createdAt:admin.firestore.FieldValue.serverTimestamp()});
    return {order};
   });
   if(result.paid)return res.status(409).json({error:"You already have access."});
