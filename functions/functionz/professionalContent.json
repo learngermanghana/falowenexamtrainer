@@ -4871,7 +4871,292 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "healthcare-final-v1",
+        "title": "Berufliche Kommunikation – Abschlussaufgabe",
+        "description": "An untimed language self-assessment. Listening revisits the Anamnese recording; the other sections use new fictional workplace scenarios. Objective answers are checked against models; writing is self-reviewed. No official certificate or clinical qualification.",
+        "sections": [
+          {
+            "id": "listening",
+            "label": "Listening",
+            "task": {
+              "type": "form",
+              "title": "Anamnese – Hörverstehen",
+              "instruction": "Listen again to the Anamnese recording. Complete all seven information fields without consulting the chapter answers.",
+              "situation": "Frau Schneider reports her medical history to Dr. Neuhaus.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Frühere Operation",
+                  "accepted": [
+                    "Gallenblasen-OP",
+                    "Gallenblasenoperation",
+                    "Gallenblasen-Operation"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zeitpunkt",
+                  "accepted": [
+                    "vor vier Jahren",
+                    "vor 4 Jahren"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Vorerkrankung",
+                  "accepted": [
+                    "Bluthochdruck",
+                    "Hypertonie"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Seit wann?",
+                  "accepted": [
+                    "seit 2020",
+                    "2020"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Dauermedikation",
+                  "accepted": [
+                    "Ramipril 5 mg täglich",
+                    "Ramipril 5mg täglich",
+                    "täglich Ramipril 5 mg"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rauchstatus",
+                  "accepted": [
+                    "seit zwei Jahren rauchfrei",
+                    "seit 2 Jahren rauchfrei",
+                    "Nichtraucherin seit zwei Jahren",
+                    "Nichtraucherin seit 2 Jahren"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Allergien",
+                  "accepted": [
+                    "unklar",
+                    "nicht sicher bekannt",
+                    "nicht bekannt"
+                  ]
+                }
+              ],
+              "audio": "Guten Tag, ich heiße Schneider. Vor vier Jahren hatte ich eine Gallenblasenoperation. Seit 2020 habe ich Bluthochdruck. Ich nehme täglich Ramipril, fünf Milligramm. Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
+              "audioUrl": "https://youtu.be/YChTSMVS-I4",
+              "id": "healthcare-final-listening",
+              "grammar": {
+                "title": "Past tenses and time prepositions",
+                "items": [
+                  {
+                    "prompt": "Die Patientin hat ___ 2020 Bluthochdruck. (seit/vor)",
+                    "accepted": [
+                      "seit"
+                    ]
+                  },
+                  {
+                    "prompt": "Sie hat eine OP gehabt. → Sie ___ eine OP. (Präteritum)",
+                    "accepted": [
+                      "hatte"
+                    ]
+                  },
+                  {
+                    "prompt": "Correct: Vor zwei Jahren leidet er an Asthma. (Präteritum)",
+                    "accepted": [
+                      "Vor zwei Jahren litt er an Asthma"
+                    ]
+                  }
+                ]
+              },
+              "audioYoutubeId": "YChTSMVS-I4"
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "healthcare-final-reading",
+              "type": "form",
+              "title": "Aufnahme und Übergabe",
+              "instruction": "Read the fictional workplace note and transfer the facts in German.",
+              "situation": "Fiktiver Vermerk: Frau Elise Winter wurde um 08:40 Uhr in Zimmer 27 aufgenommen. Sie berichtet, dass sie ihren aktuellen Medikamentenplan nicht dabei habe. Ihr Allergiestatus ist unklar. Um 11:20 Uhr brachte ihr Bruder Unterlagen; der Inhalt wurde noch nicht geprüft. Das Gespräch mit Dr. Lenz um 14:15 Uhr ist bestätigt. Frau Winter bittet darum, bei einer Terminänderung informiert zu werden.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Name",
+                  "accepted": [
+                    "Elise Winter",
+                    "Frau Winter"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zimmer",
+                  "accepted": [
+                    "27",
+                    "Zimmer 27"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Aufnahme",
+                  "accepted": [
+                    "08:40",
+                    "08:40 Uhr",
+                    "8:40 Uhr"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Allergiestatus",
+                  "accepted": [
+                    "unklar"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Unterlagen gebracht",
+                  "accepted": [
+                    "11:20",
+                    "11:20 Uhr"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Inhalt der Unterlagen",
+                  "accepted": [
+                    "noch nicht geprüft",
+                    "nicht geprüft"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gespräch",
+                  "accepted": [
+                    "14:15",
+                    "14:15 Uhr"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Die Patientin sagt, sie ___ den Plan vergessen. (haben, Konjunktiv I)",
+                  "accepted": [
+                    "habe"
+                  ]
+                },
+                {
+                  "prompt": "Könnten Sie sagen, wann der Termin ___? (beginnen)",
+                  "accepted": [
+                    "beginnt"
+                  ]
+                },
+                {
+                  "prompt": "Das Team wurde um 11 Uhr ___. (informieren)",
+                  "accepted": [
+                    "informiert"
+                  ]
+                },
+                {
+                  "prompt": "Seit ___ Woche besteht die Beschwerde. (eine, Dativ)",
+                  "accepted": [
+                    "einer"
+                  ]
+                },
+                {
+                  "prompt": "Der Termin ist ___ 14:15 Uhr bestätigt. (für/seit)",
+                  "accepted": [
+                    "für"
+                  ]
+                },
+                {
+                  "prompt": "Ich frage nach, ___ die Angabe unklar ist. (weil/obwohl)",
+                  "accepted": [
+                    "weil",
+                    "obwohl"
+                  ]
+                },
+                {
+                  "prompt": "Der Wechsel von der Früh- zur Spätschicht heißt ___. (Schichtwechsel)",
+                  "accepted": [
+                    "Schichtwechsel",
+                    "der Schichtwechsel"
+                  ]
+                },
+                {
+                  "prompt": "Die ___ muss geklärt werden, bevor vertrauliche Informationen weitergegeben werden. (authorization; Berechtigung)",
+                  "accepted": [
+                    "Berechtigung"
+                  ]
+                },
+                {
+                  "prompt": "Die Unterlagen wurden von ___ Bruder gebracht. (ihr, Dativ)",
+                  "accepted": [
+                    "ihrem"
+                  ]
+                },
+                {
+                  "prompt": "Die Patientin bittet darum, informiert zu ___. (werden/sein)",
+                  "accepted": [
+                    "werden"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "healthcare-final-communication",
+              "type": "choice",
+              "title": "Vertrauliche Auskunft",
+              "instruction": "Choose the appropriate workplace response.",
+              "situation": "Ein Anrufer behauptet, der Bruder einer Patientin zu sein. Er verlangt medizinische Informationen. Seine Auskunftsberechtigung wurde noch nicht geklärt.",
+              "options": [
+                "Ich bestätige alle Angaben sofort.",
+                "Ich verstehe Ihr Anliegen. Bevor vertrauliche Informationen weitergegeben werden, muss die Berechtigung nach den geltenden Regeln geklärt werden.",
+                "Ich dokumentiere, dass die Patientin zugestimmt hat, obwohl ich das nicht weiß."
+              ],
+              "correct": 1,
+              "explanation": "Acknowledge the request without disclosing confidential information or inventing consent."
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "healthcare-final-writing",
+              "type": "text",
+              "title": "Schriftliche Übergabe",
+              "instruction": "Write 60–85 words using only the supplied fictional facts. Distinguish reported information from confirmed arrangements and open points.",
+              "situation": "Frau Elise Winter, Zimmer 27, Aufnahme 08:40 Uhr. Aktueller Medikamentenplan laut Patientin nicht dabei, Allergiestatus unklar. Bruder bringt Unterlagen 11:20 Uhr; Inhalt noch nicht geprüft. Gespräch mit Dr. Lenz für 14:15 Uhr bestätigt. Wunsch: Information bei Terminänderung.",
+              "model": "Frau Elise Winter wurde um 08:40 Uhr aufgenommen und befindet sich in Zimmer 27. Nach eigenen Angaben hatte sie ihren aktuellen Medikamentenplan nicht dabei. Der Allergiestatus ist unklar. Um 11:20 Uhr brachte ihr Bruder Unterlagen, deren Inhalt noch nicht geprüft wurde. Das Gespräch mit Dr. Lenz um 14:15 Uhr ist bestätigt. Frau Winter bat darum, bei einer Terminänderung informiert zu werden. Die offenen Punkte werden dem zuständigen Team weitergegeben.",
+              "checklist": [
+                "Patient and room",
+                "Chronological timestamps",
+                "Patient-reported medication and uncertain allergy information",
+                "Unreviewed documents",
+                "Confirmed appointment and patient request",
+                "No invented diagnosis, treatment or consent"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "hospitality-de",

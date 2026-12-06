@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useLocation,useNavigate } from "react-router-dom";
+import {professionalSlug,previewCourseSlug,professionalPagePath} from "../utils/professionalRoutes";
 import { gradeProfessionalTask, professionalDraftKey, gradeProfessionalGrammar } from "../data/professionalHealthcare";
 import {getBackendUrl} from "../services/backendUrl";
 import "./ProfessionalPilot.css";
+import ProfessionalWorkspace from "./ProfessionalWorkspace";
 
 const tabs=["Lecture","Grammar","Task"];
 function AudioPreview({text,label,url,reveal=false}) {
@@ -19,7 +21,7 @@ function AudioPreview({text,label,url,reveal=false}) {
   };
   return <div>{url?<audio controls preload="none" src={url}/>:<><p>Recorded listening audio pending · device-generated German preview</p><button type="button" onClick={play}>{label}</button> <button type="button" onClick={()=>window.speechSynthesis?.cancel()}>Stop</button></>}{error&&<p role="status">{error}</p>}{reveal&&<details><summary>Transcript (practice support)</summary><p lang="de">{text}</p></details>}</div>;
 }
-function TaskSlide({task,answer,onAnswer,reviewed,onReview}) {
+export function TaskSlide({task,answer,onAnswer,reviewed,onReview}) {
   const [feedback,setFeedback]=useState(false);
   const result=gradeProfessionalTask(task,answer);
   const ready=task.type==="form"?task.fields.every(f=>String(answer?.[f.id]||"").trim())&&(!task.extra||String(answer?.extra||"").trim()):task.type==="choice"?Number.isInteger(answer):Boolean(String(answer||"").trim());
@@ -36,7 +38,7 @@ function TaskSlide({task,answer,onAnswer,reviewed,onReview}) {
     {reviewed&&!feedback&&<small>Previously reviewed</small>}
   </section>;
 }
-function GrammarSlide({exercise,answers={},reviewed,onAnswer,onReview}) {
+export function GrammarSlide({exercise,answers={},reviewed,onAnswer,onReview}) {
   const [show,setShow]=useState(false);
   const result=gradeProfessionalGrammar(exercise,answers);
   const ready=exercise.items.every((_,i)=>String(answers[i]||"").trim());
@@ -51,22 +53,23 @@ function GrammarSlide({exercise,answers={},reviewed,onAnswer,onReview}) {
 }
 export default function ProfessionalPilot({uid,user}) {
   const [courses,setCourses]=useState([]),[error,setError]=useState("");
-  const [courseId,setCourseId]=useState("healthcare-de");
-  const [chapterIndex,setChapterIndex]=useState(0);
+  const location=useLocation(),navigate=useNavigate();
+  const slug=previewCourseSlug(location.pathname);
   useEffect(()=>{let active=true;(async()=>{try{const token=await user.getIdToken();const response=await fetch(getBackendUrl()+"/professional/owner-preview",{headers:{Authorization:"Bearer "+token},cache:"no-store"});if(!response.ok)throw Error("Owner preview access could not be verified.");const data=await response.json();if(active)setCourses(data.courses||[]);}catch(e){if(active)setError(e.message);}})();return()=>{active=false;};},[user]);
-  const course=courses.find(c=>c.id===courseId);
-  if(!course)return <p role={error?"alert":"status"}>{error||"Checking owner preview access…"}</p>;
-  return <><section className="professional-pilot" aria-label="Professional course catalogue"><h1>Falowen Professional German</h1><p>Developer preview · additional chapters and media in development</p><div className="professional-fields">{courses.map(c=><button key={c.id} type="button" aria-pressed={course.id===c.id} onClick={()=>{setCourseId(c.id);setChapterIndex(0);}}>{c.title} · {c.level} · {c.chapters.length} chapter(s)</button>)}</div></section><ProfessionalChapter key={course.id+":"+chapterIndex} uid={uid} course={course} chapterIndex={chapterIndex} setChapterIndex={setChapterIndex}/></>;
+  const course=courses.find(c=>professionalSlug(c)===slug);
+  if(!courses.length)return <p role={error?"alert":"status"}>{error||"Checking owner preview access…"}</p>;
+  if(!course)return <section className="professional-pilot" role="alert"><h1>Preview course not found</h1><button onClick={()=>navigate(professionalPagePath(courses[0],"home",0,true))}>Open Healthcare preview</button></section>;
+  return <><section className="professional-pilot" aria-label="Professional course catalogue"><h1>Falowen Professional German</h1><p>Developer preview · additional chapters and media in development</p><div className="professional-fields">{courses.map(c=><button key={c.id} type="button" aria-pressed={course.id===c.id} onClick={()=>navigate(professionalPagePath(c,"home",0,true))}>{c.title} · {c.level} · {c.chapters.length} chapter(s)</button>)}</div></section><ProfessionalWorkspace key={course.id} uid={uid} course={course} preview ChapterComponent={ProfessionalChapter} TaskComponent={TaskSlide} GrammarComponent={GrammarSlide}/></>;
 }
-export function ProfessionalChapter({uid,course,chapterIndex,setChapterIndex,production=false}) {
+export function ProfessionalChapter({uid,course,chapterIndex,setChapterIndex,production=false,embedded=false,onProgressChange}) {
   const chapter=course.chapters[chapterIndex],key=professionalDraftKey(uid,course.id,chapter.id);
   const [tab,setTab]=useState("Lecture"),[page,setPage]=useState(0);
   const [draft,setDraft]=useState(()=>{try{const v=JSON.parse(localStorage.getItem(key)||"{}");return {answers:v.answers||{},reviewed:v.reviewed||{},grammarAnswers:v.grammarAnswers||{},grammarReviewed:v.grammarReviewed||{}};}catch{return {answers:{},reviewed:{},grammarAnswers:{},grammarReviewed:{}};}});
   const [storageError,setStorageError]=useState(false);
-  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(draft));setStorageError(false);}catch{setStorageError(true);}},[key,draft]);
+  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(draft));setStorageError(false);onProgressChange?.();}catch{setStorageError(true);}},[key,draft,onProgressChange]);
   const task=chapter.tasks[page],count=chapter.tasks.filter(t=>draft.reviewed[t.id]&&draft.grammarReviewed[t.id]).length;
   return <article className="professional-pilot">
-    {!production && <Link to="/campus/course">← Back to Course Book</Link>}
+    {!production && !embedded && <Link to="/campus/course">← Back to Course Book</Link>}
     <p className="professional-kicker">{production?"Paid course":"Developer preview"} · Professional German · {course.level}</p>
     <h1>{course.title}</h1><label>Chapter<select value={chapterIndex} onChange={e=>setChapterIndex(Number(e.target.value))}>{course.chapters.map((ch,i)=><option key={ch.id} value={i}>{i+1} · {ch.title}</option>)}</select></label><h2>Chapter {chapterIndex+1} · {chapter.title}</h2>{chapter.objectives&&<details><summary>Learning objectives</summary><ul>{chapter.objectives.map(item=><li key={item}>{item}</li>)}</ul></details>}
     <p>Fictional language-training scenarios only. Do not enter real personal or workplace data. No professional certification or operational training.</p>
