@@ -632,7 +632,7 @@ export const AuthProvider = ({ children }) => {
       // Fail closed before making a new Firebase Auth user, so an alternate email
       // cannot silently create another student profile using the same phone.
       let signupTrialPermit = "";
-      if (profile.courseType !== "exam_preparation") {
+      if (!["exam_preparation","professional_german"].includes(profile.courseType)) {
         const check = await checkSignupDuplicate({
           name: profile.name || profile.firstName || "",
           email: normalizedEmail,
@@ -668,6 +668,18 @@ export const AuthProvider = ({ children }) => {
       }
       setIdToken(token);
 
+      if (profile.courseType === "professional_german") {
+        try {
+          const response = await fetch(`${getBackendUrl()}/professional/register`, {method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify({name:profile.name,courseId:profile.professionalCourseId})});
+          const result = await response.json().catch(()=>({}));
+          if(!response.ok) throw new Error(result.error || "Could not register for Professional German.");
+          setIdToken(await credential.user.getIdToken(true));
+          const registered = await fetchStudentProfileByUid(credential.user.uid);
+          if(!registered) throw new Error("Registration profile is not yet available. Sign in again.");
+          setStudentProfile(registered);
+          return {studentCode:credential.user.uid};
+        } catch(error) {await signOut(auth).catch(()=>{});throw error;}
+      }
       if (profile.courseType === "exam_preparation") {
         let registration;
         try {

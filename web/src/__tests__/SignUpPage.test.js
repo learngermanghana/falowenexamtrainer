@@ -269,6 +269,19 @@ describe("three-step signup", () => {
     }));
   });
 
+  it("registers Professional German without class, regular trial or payment", async () => {
+    mockSignup.mockResolvedValueOnce({studentCode:"professional"});
+    render(<SignUpPage />); await fillAccount();
+    await userEvent.click(screen.getByRole("button",{name:/Continue to your learning/}));
+    await userEvent.selectOptions(screen.getByLabelText("Course type"),"professional_german");
+    expect(screen.getByLabelText("Professional course")).toHaveValue("healthcare-de");
+    expect(screen.queryByRole("button",{name:/A1 Test Class|Pay full fee now/})).toBeNull();
+    await userEvent.click(screen.getByRole("button",{name:/Continue to contact details/}));
+    expect(screen.queryByLabelText("Emergency contact phone")).toBeNull();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("button",{name:"Create professional account"}));
+    await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"healthcare-de"}));
+  });
   it("requires course type and class on step two", async () => {
     render(<SignUpPage />); await fillAccount();
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));

@@ -264,6 +264,7 @@ import { trackAdmissionsEngagement } from "./services/admissionsEngagementServic
 const SwahiliGamesPage = React.lazy(() => import("./components/SwahiliGamesPage"));
 const CampusGamesPage = React.lazy(() => import("./components/CampusGamesPage"));
 const ProfessionalPilot = React.lazy(() => import("./components/ProfessionalPilot"));
+const ProfessionalCampus = React.lazy(() => import("./components/ProfessionalCampus"));
 
 const getTabStructure = (t) => {
   return [
@@ -636,7 +637,7 @@ function App() {
   if (!user) {
     // Keep a direct protected mock URL intact through sign-in so the learner
     // arrives at the exam they selected instead of returning to the homepage.
-    if (location.pathname.startsWith("/campus/course/") || location.pathname.startsWith("/exams/")) {
+    if (location.pathname === "/campus/professional" || location.pathname.startsWith("/campus/course/") || location.pathname.startsWith("/exams/")) {
       return <AuthGate initialMode="login" onBack={() => navigate("/")} onSwitchToSignup={() => isMockPortal() ? window.location.assign("https://www.falowen.app/signup") : setAuthMode("signup")} />;
     }
     if (authMode === "signup" && isMockPortal()) return <MockExamSignupPage />;
@@ -666,6 +667,10 @@ function App() {
     );
   }
 
+  if (user && studentProfile && (location.pathname === "/campus/professional" || studentProfile.courseType === "professional_german")) {
+    if(location.pathname !== "/campus/professional") return <Navigate to="/campus/professional" replace/>;
+    return <React.Suspense fallback={<p>Loading Professional German…</p>}><ProfessionalCampus key={user.uid} user={user} professionalOnly={studentProfile.courseType === "professional_german"} logout={logout}/></React.Suspense>;
+  }
   const isExamOnlyAccount = studentProfile?.accountType === "exam_only";
   if (isExamOnlyAccount) {
     return <MockExamOnlyGate>{(entitledLevels) => <ExamProvider entitledLevels={entitledLevels}><AppShell

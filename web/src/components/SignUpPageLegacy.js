@@ -145,7 +145,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [selectedCourseType, setCourseType] = useState(initialDraft?.courseType || "");
   const courseType = universityInvitation || courseDiscount ? "full_course" : selectedCourseType;
   const [examLevel, setExamLevel] = useState(initialDraft?.examLevel || requestedSignup.level || "A1");
+  const professional = courseType === "professional_german";
   const examPreparation = courseType === "exam_preparation";
+  const independentCourse = examPreparation || professional;
   const [emergencyContactPhone, setEmergencyContactPhone] = useState(initialDraft?.emergencyContactPhone || "");
   const duplicateContactNumber = areSameContactNumber(phone, emergencyContactPhone, countryCode);
   const [germanPayment, setPaymentOption] = useState(["trial", "full", "part"].includes(initialDraft?.paymentOption) ? initialDraft.paymentOption : "trial");
@@ -245,7 +247,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
   const classSelectionValid = filteredClassOptions.some(option => option.value === selectedClass);
   useEffect(() => {
-    if (isSwahili || examPreparation || !publicClassesLoaded) return;
+    if (isSwahili || independentCourse || !publicClassesLoaded) return;
     const requested = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("class") : "";
     const requestedName = requested ? findPublicClassName(publicClasses, requested) : "";
     const linked = !requestedClassApplied.current && filteredClassOptions.find(option => option.value === requestedName);
@@ -257,7 +259,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       const { selectedClass: ignored, ...remaining } = prev;
       return remaining;
     });
-  }, [isSwahili, examPreparation, publicClassesLoaded, publicClasses, filteredClassOptions, classSelectionValid, selectedClass, recommendedClass]);
+  }, [isSwahili, independentCourse, publicClassesLoaded, publicClasses, filteredClassOptions, classSelectionValid, selectedClass, recommendedClass]);
 
   const tuitionFeeForLevel = useMemo(
     () => computeTuitionStatus({ level: selectedLevel, paidAmount: 0 }).tuitionFee,
@@ -316,8 +318,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
   const continueStep = () => {
     const issues = step === 1 ? accountIssues() : {
-      ...(!["full_course", "exam_preparation"].includes(courseType) ? { courseType: "Choose a course type." } : {}),
-      ...(!examPreparation && !isSwahili && !classSelectionValid ? { selectedClass: "Choose a class that fits your schedule." } : {}),
+      ...(!["full_course", "exam_preparation", "professional_german"].includes(courseType) ? { courseType: "Choose a course type." } : {}),
+      ...(!independentCourse && !isSwahili && !classSelectionValid ? { selectedClass: "Choose a class that fits your schedule." } : {}),
     };
     if (showStepError(issues)) return;
     setAuthError("");
@@ -384,8 +386,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
   const registrationChecks = [
     ["Official name and account details", Object.keys(accountIssues()).length === 0],
-    ["Course and class", ["full_course", "exam_preparation"].includes(courseType) && (examPreparation || isSwahili || (publicClassesLoaded && classSelectionValid))],
-    ...(!examPreparation ? [["Contact and address details", Boolean(isValidCountryCode(countryCode.toUpperCase()) && phoneToE164(phone, countryCode) && phoneToE164(emergencyContactPhone, countryCode) && !duplicateContactNumber && normalizeWhitespace(location) && normalizeWhitespace(address))]] : []),
+    ["Course and class", ["full_course", "exam_preparation", "professional_german"].includes(courseType) && (independentCourse || isSwahili || (publicClassesLoaded && classSelectionValid))],
+    ...(!independentCourse ? [["Contact and address details", Boolean(isValidCountryCode(countryCode.toUpperCase()) && phoneToE164(phone, countryCode) && phoneToE164(emergencyContactPhone, countryCode) && !duplicateContactNumber && normalizeWhitespace(location) && normalizeWhitespace(address))]] : []),
     ["Terms and privacy consent", hasConsented],
   ];
   const registrationReady = registrationChecks.every(([, complete]) => complete);
@@ -408,17 +410,17 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
     const validationIssues = accountIssues();
 
-    if (!examPreparation && paymentOption !== "trial" && (initialPaymentAmount === "" || Number.isNaN(numericInitialPayment))) {
+    if (!independentCourse && paymentOption !== "trial" && (initialPaymentAmount === "" || Number.isNaN(numericInitialPayment))) {
       validationIssues.initialPaymentAmount = `Enter a number without commas or spaces. You need at least ${formatMoney(
         MIN_INITIAL_PAYMENT
       )} to start a paid account.`;
     }
 
-    if (!examPreparation && paymentOption !== "trial" && numericInitialPayment < 0) {
+    if (!independentCourse && paymentOption !== "trial" && numericInitialPayment < 0) {
       validationIssues.initialPaymentAmount = "Initial payment cannot be negative. Remove the minus sign and try again.";
     }
 
-    if (!examPreparation && paymentOption !== "trial" && (!numericInitialPayment || numericInitialPayment < MIN_INITIAL_PAYMENT)) {
+    if (!independentCourse && paymentOption !== "trial" && (!numericInitialPayment || numericInitialPayment < MIN_INITIAL_PAYMENT)) {
       validationIssues.initialPaymentAmount = `Enter ${formatMoney(
         MIN_INITIAL_PAYMENT
       )} or more to reserve your class.`;
@@ -428,11 +430,11 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       validationIssues.firstName ||= t("signupDetails.legalNameRequired");
     }
 
-    if (!examPreparation && !isSwahili && !classSelectionValid) {
+    if (!independentCourse && !isSwahili && !classSelectionValid) {
       validationIssues.selectedClass = "Pick a class to reserve your seat. If unsure, choose the closest option for now.";
     }
 
-    if (!examPreparation) {
+    if (!independentCourse) {
       if (!cleanedPhone) {
         validationIssues.phone = t("signupDetails.phoneCountryInvalid");
       }
@@ -456,7 +458,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       }
     }
 
-    if (!["full_course", "exam_preparation"].includes(courseType)) {
+    if (!["full_course", "exam_preparation", "professional_german"].includes(courseType)) {
       validationIssues.courseType = "Choose a course type.";
     }
 
@@ -484,6 +486,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
     setLoading(true);
     try {
+      if (professional) {
+        const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId: "healthcare-de" });
+        onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
+        window.location.assign("/campus/professional");
+        return;
+      }
       if (examPreparation) {
         const receipt = await signup(cleanedEmail, password, {
           courseType, name: cleanedName, level: examLevel,
@@ -674,7 +682,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             </p>
             <h3 style={{ margin: "6px 0 4px", fontSize: 20, lineHeight: 1.25 }}>{t("uiLanguageFlow.motivation")}</h3>
             <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, opacity: 0.95 }}>
-              {universityInvitation ? t("uiLanguageFlow.universityIntro") : examPreparation ? "Create a German exam preparation account." : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialIntro")}
+              {universityInvitation ? t("uiLanguageFlow.universityIntro") : professional ? "Create your Professional German account." : examPreparation ? "Create a German exam preparation account." : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialIntro")}
             </p>
           </div>
         </div>
@@ -840,9 +848,22 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <option value="">Choose a course type</option>
             <option value="full_course">Full course</option>
             <option value="exam_preparation">Exam preparation</option>
+            <option value="professional_german">Professional German</option>
           </select>
           {fieldErrors.courseType && <p style={styles.fieldError}>{fieldErrors.courseType}</p>}
-          {examPreparation ? <>
+          {professional ? <>
+            <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
+            <select id="signup-professionalCourse" value="healthcare-de" onChange={()=>{}} style={styles.select}>
+              <option value="healthcare-de">Healthcare · B1–B2 · Free Chapter 1</option>
+              <option disabled>Hospitality &amp; Gastronomy · Coming soon</option>
+              <option disabled>Information Technology · Coming soon</option>
+              <option disabled>Engineering &amp; Technical Trades · Coming soon</option>
+              <option disabled>Business &amp; Administration · Coming soon</option>
+              <option disabled>Logistics &amp; Transport · Coming soon</option>
+              <option disabled>Beruf &amp; Ausbildung · Coming soon</option>
+            </select>
+            <p style={styles.helperText}>Self-paced language practice. Chapter 1 is free; further chapters and paid access are in development. No class, attendance or payment required.</p>
+          </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
             <select id="signup-examLevel" name="examLevel" required value={examLevel}
               onChange={(event) => setExamLevel(event.target.value)} style={styles.select}>
@@ -1080,7 +1101,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
           </fieldset>
           <fieldset aria-label={t("uiLanguageFlow.steps", { returnObjects: true })[2]} disabled={step !== 3 || loading} hidden={step !== 3} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, display: step === 3 ? "grid" : "none", gap: 12 }}>
-          {!examPreparation && <>
+          {!independentCourse && <>
           <label htmlFor="signup-country" style={styles.label}>{t("signupDetails.countryOfResidence")}</label>
           <CountryCombobox
             id="signup-country" label={t("signupDetails.countryOfResidence")}
@@ -1249,22 +1270,22 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           </fieldset>
           <div style={{ display: "flex", gap: 12, justifyContent: "space-between", flexWrap: "wrap" }}>
             {step > 1 ? <button type="button" style={styles.secondaryButton} disabled={loading} onClick={() => { setAuthError(""); setStep((current) => current - 1); }}>{t("uiLanguageFlow.back")}</button> : null}
-            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading || (step === 2 && !examPreparation && !isSwahili && !publicClassesLoaded)}>{step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact")} →</button> : null}
+            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading || (step === 2 && !independentCourse && !isSwahili && !publicClassesLoaded)}>{step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact")} →</button> : null}
           </div>
           {step === 3 ? <>
           <section aria-label="Registration review" style={{ border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, display: "grid", gap: 8 }}>
             <strong>Review your registration</strong>
-            <span>{name} · {isSwahili ? "Kiswahili" : "German"} · {examPreparation ? examLevel : selectedLevel}</span>
-            {!examPreparation && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
-            {!examPreparation && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
+            <span>{name} · {professional ? "Professional German · Healthcare B1–B2" : `${isSwahili ? "Kiswahili" : "German"} · ${examPreparation ? examLevel : selectedLevel}`}</span>
+            {!independentCourse && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
+            {!independentCourse && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}
             {registrationChecks.map(([label, complete]) => <span key={label} style={{ color: complete ? "#166534" : "#475569" }}>{complete ? "✓" : "○"} {label}</span>)}
             {!registrationReady && <small>Complete the remaining requirements before creating your account. Select Create account to see which fields need attention.</small>}
           </section>
           <button style={{ ...styles.primaryButton, opacity: registrationReady ? 1 : 0.65 }} type="submit" disabled={loading}>
-            {loading ? t("signupPage.actions.creating") : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
+            {loading ? t("signupPage.actions.creating") : professional ? "Create professional account" : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
           </button>
           <p style={{ ...styles.helperText, margin: "-4px 0 0", textAlign: "center" }}>
-            {examPreparation ? "You can review exam access after signup." : universityInvitation ? t("uiLanguageFlow.universityNote") : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialNote")}
+            {professional ? "Start the free Healthcare chapter after signup." : examPreparation ? "You can review exam access after signup." : universityInvitation ? t("uiLanguageFlow.universityNote") : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialNote")}
           </p>
           </> : null}
         </form>
