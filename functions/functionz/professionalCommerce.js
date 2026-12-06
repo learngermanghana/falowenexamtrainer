@@ -4,17 +4,19 @@ const PRODUCT="professional_course";
 const IDS=["healthcare-de","hospitality-de","it-de","engineering-de","business-de","logistics-de","ausbildung-de"];
 const LIVE="healthcare-de";
 const YEAR=365*86400000;
+const STANDARD_PRICE_GHS=499;
 const enrolled=(db,uid,id)=>db.collection("professionalEnrollments").doc(uid).collection("courses").doc(id);
 const validId=id=>IDS.includes(id);
 // All other courses remain interest-only until their publication workflow is implemented.
 // No free access. Paid checkout stays closed until price, protected delivery and review are approved.
-function releasePolicy(id,config={}){
+function releasePolicy(id){
  const live=id===LIVE;
  const publishedChapters=live?1:0;
- const priceGhs=Number.isInteger(config.priceGhs)&&config.priceGhs>0&&config.priceGhs<=100000?config.priceGhs:null;
+ // Fixed launch price for every industry; no client-controlled amount or unapproved override.
+ const priceGhs=STANDARD_PRICE_GHS;
  return {publishedChapters,priceGhs,purchaseAvailable:false};
 }
-async function policy(db,id){return releasePolicy(id,(await db.collection("professionalCourseSettings").doc(id).get()).data()||{});}
+async function policy(_db,id){return releasePolicy(id); }
 function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const paid=data.courseId===LIVE&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&data.expiresAtMs>now&&typeof data.reference==="string"&&data.reference.length>0;return {status:paid?"paid":data.courseId===LIVE?"payment_required":"interest",expiresAtMs:paid?data.expiresAtMs:null};}
 function owns(match,user){return match?.snap?.exists&&match.snap.data()?.uid===user.uid&&match.snap.data()?.role==="student"&&!["archived","deleted","inactive","withdrawn"].includes(String(match.snap.data()?.status||"").toLowerCase());}
 function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOrEmail}){
