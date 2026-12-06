@@ -555,7 +555,7 @@
               "type": "form",
               "title": "Anamnesebogen",
               "instruction": "Listen and complete the seven fields.",
-              "situation": "Dr. Neuhaus asks Frau Schneider about her medical history.",
+              "situation": "Frau Schneider reports her medical history to Dr. Neuhaus.",
               "fields": [
                 {
                   "id": "f0",
@@ -619,8 +619,8 @@
                   ]
                 }
               ],
-              "audio": "Dr. Neuhaus: Frau Schneider, hatten Sie früher Erkrankungen oder Operationen? Frau Schneider: Vor vier Jahren hatte ich eine Gallenblasen-OP. Seit 2020 habe ich Bluthochdruck. Dr. Neuhaus: Nehmen Sie regelmäßig Medikamente ein? Rauchen Sie? Frau Schneider: Ich nehme täglich Ramipril, fünf Milligramm. Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Dr. Neuhaus: Sind Ihnen Allergien bekannt? Frau Schneider: Das weiß ich nicht genau.",
-              "audioUrl": "",
+              "audio": "Guten Tag, ich heiße Schneider. Vor vier Jahren hatte ich eine Gallenblasenoperation. Seit 2020 habe ich Bluthochdruck. Ich nehme täglich Ramipril, fünf Milligramm. Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
+              "audioUrl": "https://youtu.be/YChTSMVS-I4",
               "id": "healthcare-ch02-task01",
               "grammar": {
                 "title": "Past tenses and time prepositions",
@@ -644,7 +644,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "audioYoutubeId": "YChTSMVS-I4"
             },
             {
               "type": "text",
