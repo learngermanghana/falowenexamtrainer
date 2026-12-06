@@ -18,7 +18,7 @@ export const professionalCatalogue = [
       "Kommunikation im Team",
       "Berufliche Simulation"
     ],
-    "preparedChapters": 3
+    "preparedChapters": 12
   },
   {
     "id": "hospitality-de",
