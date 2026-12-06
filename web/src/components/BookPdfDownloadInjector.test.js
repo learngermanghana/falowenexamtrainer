@@ -1,9 +1,8 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
 import BookPdfDownloadInjector, {
-  A2B1LearningResources,
   getA2B1WorkbookExperienceContext,
   getA2B1WorkbookNavigationDestination,
   getPrintableBookKind,
@@ -92,16 +91,19 @@ describe("BookPdfDownloadInjector helpers", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
         <BookPdfDownloadInjector />
-        <A2B1LearningResources level="A2" day={14} />
+        
       </MemoryRouter>
     );
 
     expect(screen.getByLabelText("A2 workbook tools")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "How to use this lesson" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "← Course Book" })).toBeInTheDocument();
-    const teacherVideo = screen.getByRole("link", { name: /Watch lesson.*Teacher lecture video/i });
+    expect(screen.queryByTitle(/Teacher lecture video/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Teacher Lecture" }));
+    const teacherVideo = screen.getByRole("link", { name: /Teacher lecture video.*Open video/i });
     expect(teacherVideo).toHaveAttribute("href", expect.stringContaining("peuEAMRsFKI"));
-    expect(screen.getByRole("link", { name: /Watch grammar explanation.*AI grammar video/i })).toHaveAttribute(
+    fireEvent.click(screen.getByRole("button", { name: "AI Video" }));
+    expect(screen.getByRole("link", { name: /AI grammar video.*Open video/i })).toHaveAttribute(
       "href",
       expect.stringContaining("qWy7yMgwmvQ")
     );
@@ -117,13 +119,14 @@ describe("BookPdfDownloadInjector helpers", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/lesson/B1/1?view=workbook"]}>
         <BookPdfDownloadInjector />
-        <A2B1LearningResources level="B1" day={1} />
+        
       </MemoryRouter>
     );
     expect(screen.getByLabelText("B1 workbook tools")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", "/books/deutsch-b1-course-workbook");
     expect(screen.queryByRole("button", { name: "Download or print workbook PDF" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Watch grammar explanation/ })).toHaveAttribute("href", "https://youtu.be/vStrXxfGBEs");
+    fireEvent.click(screen.getByRole("button", { name: "AI Video" }));
+    expect(screen.getByRole("region", { name: "Learning resources" }).querySelector('a[href="https://youtu.be/vStrXxfGBEs"]')).not.toBeNull();
   });
 
   it("keeps printable lesson metadata without covering Study Buddy with a floating download", () => {
@@ -180,7 +183,8 @@ describe("BookPdfDownloadInjector helpers", () => {
   ])("uses Day 1 Small Talk metadata and AI video on %s", pathname => {
     const search = "?radio=done&view=submit&level=A2&assignmentKey=A2-1.1&assignmentId=A2-1.1";
     expect(getA2B1WorkbookExperienceContext(pathname, search)).toMatchObject({ level: "A2", day: 1 });
-    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /><A2B1LearningResources level="A2" day={1} /></MemoryRouter>);
+    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "AI Video" }));
     expect(document.querySelector('a[href*="HMEs3mEKdrk"]')).not.toBeNull();
     expect(document.querySelector('a[href*="AxSh8t71Jlo"]')).toBeNull();
   });
@@ -189,13 +193,15 @@ it("shows the configured A2 Day 4 AI grammar preview alongside the teacher previ
   render(
     <MemoryRouter initialEntries={["/campus/course/a2-day-4-wo-moechten-wir-uns-treffen-workbook?view=grammar"]}>
       <BookPdfDownloadInjector />
-      <A2B1LearningResources level="A2" day={4} />
+      
     </MemoryRouter>
   );
-  const link = screen.getByRole("link", { name: /Watch grammar explanation/i });
-  expect(link).toHaveAttribute("href", "https://youtu.be/U14gkjld0ys");
-  expect(link.querySelector("img")).toHaveAttribute("src", "https://i.ytimg.com/vi/U14gkjld0ys/mqdefault.jpg");
-  expect(screen.getByRole("link", { name: /Watch lesson/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Teacher Lecture" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "AI Video" }));
+  expect(document.querySelector('a[href="https://youtu.be/U14gkjld0ys"]')).not.toBeNull();
+  expect(document.querySelector('iframe[src="https://www.youtube-nocookie.com/embed/U14gkjld0ys"]')).not.toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "AI Video" }));
+  expect(document.querySelector("iframe")).toBeNull();
 });
 
 it.each([
@@ -214,3 +220,13 @@ it.each([
   expect(overview).toHaveTextContent("choose Submit inside the Assignment tab");
   expect(overview.querySelector("button")).toBeNull();
 });
+
+ it("places a single resource header before the existing four workbook tabs", () => {
+  render(<MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}><BookPdfDownloadInjector /><WorkbookTabNav activeTab="overview" onChange={() => {}} ariaLabel="A2 Day 14 workbook sections" /></MemoryRouter>);
+  const header = screen.getByRole("region", { name: "Learning resources" });
+  const navigation = screen.getByRole("navigation", { name: "A2 Day 14 workbook sections" });
+  expect(header.compareDocumentPosition(navigation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  for (const name of ["Overview", "Music", "Assignment", "Game"]) expect(navigation.querySelector(`button[aria-label="${name}"]`) || [...navigation.querySelectorAll("button")].find(button => button.textContent.trim() === name)).toBeTruthy();
+  expect(screen.getAllByRole("region", { name: "Learning resources" })).toHaveLength(1);
+  expect(screen.getByRole("region", { name: "Lesson overview" })).not.toContainElement(header);
+ });
