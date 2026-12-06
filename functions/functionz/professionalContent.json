@@ -868,7 +868,8 @@
               "Understand descriptions of symptoms, onset and intensity.",
               "Ask precise follow-up questions.",
               "Relay concerning symptoms promptly without assigning a triage category.",
-              "Write objective observation reports based on supplied facts."
+              "Write objective observation reports based on supplied facts.",
+              "Beschreiben Sie Beschwerden mit Ort, Beginn und Qualität. „Er berichtet über Atemnot“ ist eine Patientenangabe, keine Diagnose. Ein schriftlicher Vermerk ersetzt keine sofortige Meldung nach dem örtlichen Notfallverfahren."
             ]
           },
           "grammar": [
@@ -978,9 +979,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Beschwerden erfassen",
-              "instruction": "Listen and fill the fields. Do not assign a triage category.",
-              "situation": "Herr Krause reports symptoms during a fictional call.",
+              "title": "Dringliche Meldung – interner Vermerk",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Fiktiver nachträglicher Vermerk:\nHerr Krause berichtet über starke, stechende Schmerzen rechts in der Brust seit zwei Stunden. Außerdem nennt er Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. Die Mitarbeiterin kündigte an, das zuständige medizinische Team sofort zu informieren. In einem echten Notfall gilt das örtliche Notfallverfahren.",
               "fields": [
                 {
                   "id": "f0",
@@ -1035,7 +1036,7 @@
                   ]
                 }
               ],
-              "audio": "Mitarbeiterin: Guten Tag, welche Beschwerden haben Sie? Herr Krause: Ich habe seit zwei Stunden starke, stechende Schmerzen rechts in der Brust. Mir ist übel. Mitarbeiterin: Haben Sie weitere Beschwerden? Herr Krause: Mein linker Arm fühlt sich taub an, und ich bekomme schwer Luft. Mitarbeiterin: Ich nehme Ihre Angaben ernst und informiere sofort das zuständige medizinische Team.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch03-task01",
               "grammar": {
@@ -1061,7 +1062,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Incident report"
             },
             {
               "type": "text",
@@ -1284,7 +1286,8 @@
               "Report patient statements without changing a medication plan.",
               "Distinguish an allergy report from a verified record.",
               "Indirekte Fragen: With ob or a question word, the finite verb goes to the end. Beispiel: Könnten Sie sagen, wie das Medikament heißt?",
-              "Konjunktiv I und Passiv: Use Konjunktiv I to report information and passive to describe documentation. Beispiel: Sie gebe an, das Präparat nicht zu kennen."
+              "Konjunktiv I und Passiv: Use Konjunktiv I to report information and passive to describe documentation. Beispiel: Sie gebe an, das Präparat nicht zu kennen.",
+              "Fragen Sie nach dem Namen, der Packung und dem aktuellen Plan: „Könnten Sie mir sagen, wie das Präparat heißt?“ Unbekannte Angaben bleiben als unklar gekennzeichnet. Beschreiben Sie die berichtete Hautreaktion, ohne eine Allergie zu bestätigen oder eine Medikation zu ändern."
             ]
           },
           "grammar": [
@@ -1390,9 +1393,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "E-Mail zum Medikamentenplan",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Von: Eva Sommer\nBetreff: Fehlender Medikamentenplan\nGuten Tag, meinen Medikamentenplan habe ich zu Hause vergessen. Ich nehme morgens ein Medikament, dessen Namen ich nicht weiß. Früher hatte ich eine Hautreaktion auf ein Pflaster. Einen Allergiepass habe ich nicht dabei. Mein Mann bringt den Plan heute um 16 Uhr mit.\nMit freundlichen Grüßen\nEva Sommer",
               "fields": [
                 {
                   "id": "f0",
@@ -1440,7 +1443,7 @@
                   ]
                 }
               ],
-              "audio": "Guten Tag, ich bin Eva Sommer. Meinen Medikamentenplan habe ich zu Hause vergessen. Ich nehme ein Medikament morgens, aber den Namen weiß ich nicht. Gegen ein Pflaster hatte ich früher eine Hautreaktion. Einen Allergiepass habe ich nicht dabei. Mein Mann bringt den Plan heute um 16 Uhr.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch04-task01",
               "grammar": {
@@ -1465,7 +1468,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Email"
             },
             {
               "type": "text",
@@ -1677,7 +1681,8 @@
               "Recognize refusal and pass it on without pressure.",
               "Record agreed arrangements and patient requests.",
               "Höfliche Bitten: Use würden or könnten with an infinitive for courteous requests. Beispiel: Möchten Sie jetzt oder später darüber sprechen?",
-              "Reflexive Verben und Dativ: Use reflexive pronouns and dative objects in appropriate contexts. Beispiel: Sie möchte sich selbst anziehen."
+              "Reflexive Verben und Dativ: Use reflexive pronouns and dative objects in appropriate contexts. Beispiel: Sie möchte sich selbst anziehen.",
+              "Erfragen Sie Wünsche: „Wobei wünschen Sie Unterstützung?“ Respektieren Sie Privatsphäre und eine Ablehnung. Mit „nach dem Frühstück“ und „um elf Uhr“ geben Sie die gewünschte Reihenfolge und Uhrzeit genau an."
             ]
           },
           "grammar": [
@@ -1783,9 +1788,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Nachricht mit persönlichen Wünschen",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Nachricht von Nora Klein:\nGuten Morgen! Ich möchte heute erst nach dem Frühstück ins Bad. Mein Handtuch liegt im Schrank. Beim Anziehen möchte ich möglichst selbstständig bleiben. Bitte klopfen Sie an, bevor Sie hereinkommen. Meine Schwester kommt um 11 Uhr zu Besuch. Danke!",
               "fields": [
                 {
                   "id": "f0",
@@ -1833,7 +1838,7 @@
                   ]
                 }
               ],
-              "audio": "Guten Morgen, ich heiße Nora Klein. Ich möchte heute erst nach dem Frühstück ins Bad. Mein Handtuch liegt im Schrank. Beim Anziehen möchte ich möglichst selbstständig bleiben. Bitte klopfen Sie an, bevor Sie hereinkommen. Meine Schwester kommt um 11 Uhr zu Besuch.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch05-task01",
               "grammar": {
@@ -1860,7 +1865,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "SMS"
             },
             {
               "type": "text",
@@ -2063,7 +2069,8 @@
               "Refer procedure-related questions to the responsible professional.",
               "Transfer schedules and document changed appointments.",
               "Temporale Präpositionen: Use am with dates/days, um with clock times and vor/nach with dative. Beispiel: Die Untersuchung ist am Montag um neun Uhr.",
-              "Indirekte Fragen und Futur: In indirect questions the finite verb is final; werden + infinitive can express future arrangements. Beispiel: Wissen Sie, wann der Termin beginnt?"
+              "Indirekte Fragen und Futur: In indirect questions the finite verb is final; werden + infinitive can express future arrangements. Beispiel: Wissen Sie, wann der Termin beginnt?",
+              "Bestätigen Sie Tag, Uhrzeit und Raum: „Die Untersuchung findet am Mittwoch um 10:30 Uhr in Raum 204 statt.“ Bei einer Änderung nennen Sie den alten und neuen Termin. Fragen zur medizinischen Vorbereitung klärt die zuständige Fachkraft."
             ]
           },
           "grammar": [
@@ -2169,9 +2176,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Terminbestätigung per E-Mail",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Von: Lea Wolf, Anmeldung\nBetreff: Untersuchungstermin Herr Adler\nDer Termin von Herrn Adler ist am Mittwoch um 10:30 Uhr in Raum 204. Herr Adler soll sich an der Anmeldung melden. Seine Überweisung liegt bereits vor. Er hat noch Fragen zur Vorbereitung. Frau Dr. Seidel wird diese Fragen mit ihm klären.\nMit freundlichen Grüßen\nLea Wolf",
               "fields": [
                 {
                   "id": "f0",
@@ -2220,7 +2227,7 @@
                   ]
                 }
               ],
-              "audio": "Hier spricht Lea Wolf aus der Anmeldung. Der Termin von Herrn Adler ist am Mittwoch um 10:30 Uhr in Raum 204. Er soll sich an der Anmeldung melden. Seine Überweisung liegt bereits vor. Er hat noch Fragen zur Vorbereitung. Frau Dr. Seidel wird diese Fragen mit ihm klären.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch06-task01",
               "grammar": {
@@ -2245,7 +2252,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Email"
             },
             {
               "type": "text",
@@ -2458,7 +2466,8 @@
               "Identify location, time and notification status in a message.",
               "Distinguish observed information from inference; follow local emergency procedures.",
               "Kurze Hauptsätze und Satzverbindungen: Use short factual sentences; use weil for a reason and dass for reported information. Beispiel: Die Patientin sagt, dass ihr schwindlig sei.",
-              "Präteritum und Zeitangaben: Record past events with explicit timestamps and distinguish observations from reports. Beispiel: Um 14:10 Uhr meldete er Beschwerden."
+              "Präteritum und Zeitangaben: Record past events with explicit timestamps and distinguish observations from reports. Beispiel: Um 14:10 Uhr meldete er Beschwerden.",
+              "Eine Meldung enthält Ort, Zeitpunkt, beobachtete oder berichtete Veränderung und die bereits erfolgte Weiterleitung. Das Beispiel dokumentiert ein gemeldetes Ereignis. In einem echten Notfall gilt das örtliche Notfallverfahren; ein schriftlicher Eintrag ersetzt keine sofortige Meldung."
             ]
           },
           "grammar": [
@@ -2564,9 +2573,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Ereignisprotokoll – Meldungsverlauf",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Fiktiver nachträglicher Eintrag\nVerfasser: Tim Koch, Station B\n14:10 Uhr: Frau Reuter in Zimmer 212 berichtet über plötzlich starken Schwindel.\n14:12 Uhr: Das zuständige medizinische Team wurde informiert.\nWeitere Angaben liegen dem Verfasser noch nicht vor.",
               "fields": [
                 {
                   "id": "f0",
@@ -2616,7 +2625,7 @@
                   ]
                 }
               ],
-              "audio": "Hier ist Tim Koch von Station B. Um 14:10 Uhr hat Frau Reuter im Zimmer 212 gesagt, dass ihr plötzlich sehr schwindlig sei. Ich habe ihre Aussage weitergemeldet. Das zuständige medizinische Team wurde um 14:12 Uhr informiert. Weitere Angaben liegen mir noch nicht vor.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch07-task01",
               "grammar": {
@@ -2641,7 +2650,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Incident report"
             },
             {
               "type": "text",
@@ -2853,7 +2863,8 @@
               "Clarify reported versus confirmed information.",
               "Summarize pending follow-up without inventing facts.",
               "Konjunktiv I: Use reported speech to mark what a person states. Beispiel: Er berichtet, er habe schlecht geschlafen.",
-              "Partizipien und Passiv: Use participles and passive to describe completed communication steps. Beispiel: Der vereinbarte Termin wurde bestätigt."
+              "Partizipien und Passiv: Use participles and passive to describe completed communication steps. Beispiel: Der vereinbarte Termin wurde bestätigt.",
+              "Ordnen Sie die Übergabe nach Person, aktuellem Stand, vereinbarten Terminen und offenen Punkten. „Er berichtet, er habe schlecht geschlafen“ kennzeichnet die Quelle. Unbestätigte Angaben und fehlende Unterlagen dürfen nicht als erledigt dargestellt werden."
             ]
           },
           "grammar": [
@@ -2959,9 +2970,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Schriftliche Übergabenotiz",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Übergabe: Frühschicht → Spätschicht\nVerfasserin: Anna Roth\nHerr Vogt, Zimmer 18: Er berichtet, dass er schlecht geschlafen habe. Das Gespräch mit Frau Dr. Linde ist um 15 Uhr geplant. Die angeforderten Unterlagen fehlen noch. Bitte den offenen Punkt bei der Übergabe berücksichtigen.",
               "fields": [
                 {
                   "id": "f0",
@@ -3017,7 +3028,7 @@
                   ]
                 }
               ],
-              "audio": "Guten Tag, hier ist Anna Roth aus der Frühschicht. Herr Vogt liegt in Zimmer 18. Er berichtet, dass er schlecht geschlafen habe. Sein Gespräch mit Frau Dr. Linde ist um 15 Uhr geplant. Die angeforderten Unterlagen fehlen noch. Die Spätschicht soll über den offenen Punkt informiert sein.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch08-task01",
               "grammar": {
@@ -3042,7 +3053,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Handover note"
             },
             {
               "type": "text",
@@ -3261,7 +3273,8 @@
               "Read and correct incomplete fictional records.",
               "Write a concise chronological entry without adding private or invented data.",
               "Präteritum und Passiv: Use concise factual past-tense statements, including passive for recorded events. Beispiel: Um 9 Uhr äußerte sie einen Wunsch.",
-              "Indirekte Rede und Quellenangaben: Use nach Angaben or Konjunktiv I to distinguish reported information. Beispiel: Nach eigenen Angaben habe er wenig geschlafen."
+              "Indirekte Rede und Quellenangaben: Use nach Angaben or Konjunktiv I to distinguish reported information. Beispiel: Nach eigenen Angaben habe er wenig geschlafen.",
+              "Eine sachliche Dokumentation benennt Zeitpunkt, Aussage, Weitergabe und Rückmeldung. Vermeiden Sie Bewertungen wie „schwierig“. Schreiben Sie, was gesagt oder beobachtet wurde: „Die Patientin bat zweimal um eine Rückmeldung.“"
             ]
           },
           "grammar": [
@@ -3367,9 +3380,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Dokumentation im Zeitverlauf",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Fiktiver Eintrag von Paul Graf\n09:10 Uhr – Frau Engel äußerte den Wunsch nach einem Gespräch mit der zuständigen Fachkraft.\n09:20 Uhr – Wunsch weitergegeben.\nGespräch für 11 Uhr vereinbart.\nFrau Engel bat um schriftliche Bestätigung. Weitere Angaben wurden nicht erhalten.",
               "fields": [
                 {
                   "id": "f0",
@@ -3421,7 +3434,7 @@
                   ]
                 }
               ],
-              "audio": "Hier ist Paul Graf. Um 9:10 Uhr sagte Frau Engel, sie wünsche ein Gespräch mit der zuständigen Fachkraft. Um 9:20 Uhr habe ich den Wunsch weitergegeben. Das Gespräch wurde für 11 Uhr vereinbart. Frau Engel bat um eine schriftliche Bestätigung. Weitere Angaben habe ich nicht erhalten.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch09-task01",
               "grammar": {
@@ -3446,7 +3459,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Documentation log"
             },
             {
               "type": "text",
@@ -3667,7 +3681,8 @@
               "Distinguish logistical information from confidential information.",
               "Arrange communication with authorized staff without making promises.",
               "Konjunktiv II: Use polite forms to acknowledge questions and arrange conversations. Beispiel: Ich würde Ihre Frage gerne weiterleiten.",
-              "Nebensätze mit wenn und dass: Use subordinate clauses to explain conditions and communicate understanding. Beispiel: Ich verstehe, dass Sie sich Sorgen machen."
+              "Nebensätze mit wenn und dass: Use subordinate clauses to explain conditions and communicate understanding. Beispiel: Ich verstehe, dass Sie sich Sorgen machen.",
+              "Zeigen Sie Verständnis: „Ich verstehe, dass Sie sich Sorgen machen.“ Erfragen Sie Anliegen und Erreichbarkeit, ohne vertrauliche Informationen offenzulegen. Eine behauptete Verwandtschaft ist keine bestätigte Auskunftsberechtigung."
             ]
           },
           "grammar": [
@@ -3773,9 +3788,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "E-Mail einer Angehörigen",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Von: Miriam Held\nBetreff: Gesprächstermin\nGuten Tag, ich bin die Tochter von Herrn Held. Ich möchte ein Gespräch mit der zuständigen Fachkraft vereinbaren. Mein Vater hat mir gesagt, dass er selbst dabei sein möchte. Ich bin heute zwischen 14 und 16 Uhr erreichbar. Bitte geben Sie mir Bescheid, wann ein Gespräch möglich ist.\nMit freundlichen Grüßen\nMiriam Held",
               "fields": [
                 {
                   "id": "f0",
@@ -3818,7 +3833,7 @@
                   ]
                 }
               ],
-              "audio": "Guten Tag, ich bin Miriam Held, die Tochter von Herrn Held. Ich möchte ein Gespräch mit der zuständigen Fachkraft vereinbaren. Mein Vater hat mir gesagt, dass er selbst dabei sein möchte. Ich bin heute zwischen 14 und 16 Uhr erreichbar. Bitte geben Sie mir Bescheid, wann ein Gespräch möglich ist.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch10-task01",
               "grammar": {
@@ -3843,7 +3858,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Email"
             },
             {
               "type": "text",
@@ -4056,7 +4072,8 @@
               "Use respectful disagreement and request feedback.",
               "Document a team agreement without creating unsupported responsibilities.",
               "Modalverben und würde: Modal verbs express requests and obligations in context; würde makes suggestions polite. Beispiel: Könnten wir die Zuständigkeit klären?",
-              "Nebensätze mit obwohl, damit und weil: Express contrast, purpose and reason; finite verbs go at the end. Beispiel: Wir notieren die Absprache, damit alle informiert sind."
+              "Nebensätze mit obwohl, damit und weil: Express contrast, purpose and reason; finite verbs go at the end. Beispiel: Wir notieren die Absprache, damit alle informiert sind.",
+              "Formulieren Sie Zuständigkeiten und Fristen eindeutig: „Jana erstellt die Zusammenfassung bis 15:30 Uhr.“ Bei einem Missverständnis hilft eine sachliche Rückfrage: „Können wir den offenen Punkt gemeinsam klären?“ Mit damit erklären Sie den Zweck einer Absprache."
             ]
           },
           "grammar": [
@@ -4162,9 +4179,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Interne Teamnachricht",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Von: Lisa Berg\nHallo zusammen, unsere Teambesprechung findet heute um 13:30 Uhr in Raum 3 statt. Wir besprechen offene Unterlagen und Zuständigkeiten. Jonas übernimmt das Protokoll. Die Rückmeldungen sollen bis 16 Uhr vorliegen. Wer verhindert ist, meldet sich bitte bei der Teamleitung. Danke!",
               "fields": [
                 {
                   "id": "f0",
@@ -4213,7 +4230,7 @@
                   ]
                 }
               ],
-              "audio": "Hallo zusammen, hier ist Lisa Berg. Unsere Teambesprechung findet heute um 13:30 Uhr in Raum 3 statt. Wir besprechen offene Unterlagen und Zuständigkeiten. Jonas übernimmt das Protokoll. Die Rückmeldungen sollen bis 16 Uhr vorliegen. Wer verhindert ist, meldet sich bitte bei der Teamleitung.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch11-task01",
               "grammar": {
@@ -4238,7 +4255,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Team message"
             },
             {
               "type": "text",
@@ -4456,7 +4474,8 @@
               "Distinguish missing, reported and confirmed information across several documents.",
               "Complete a self-review simulation without claiming a professional qualification.",
               "Wiederholung: indirekte Rede und Fragen: Use Konjunktiv I to mark reported information; indirect questions have final verbs. Beispiel: Sie gibt an, sie habe ihren Plan vergessen.",
-              "Wiederholung: Zeitangaben, Passiv und Nebensätze: Use precise time expressions, passive for recorded actions and connectors for relationships. Beispiel: Um 11 Uhr wurde die Nachricht weitergeleitet."
+              "Wiederholung: Zeitangaben, Passiv und Nebensätze: Use precise time expressions, passive for recorded actions and connectors for relationships. Beispiel: Um 11 Uhr wurde die Nachricht weitergeleitet.",
+              "Fassen Sie Informationen aus Aufnahme, Rückfragen und Übergabe zusammen. Unterscheiden Sie bestätigte Termine, Patientenangaben und offene Punkte. Verwenden Sie präzise Zeitangaben und neutrale Sprache. Ergänzen Sie keine Diagnose, Behandlung oder Einwilligung, die nicht im Text steht."
             ]
           },
           "grammar": [
@@ -4562,9 +4581,9 @@
           "tasks": [
             {
               "type": "form",
-              "title": "Hören – Informationen erfassen",
-              "instruction": "Listen to the fictional workplace recording and complete the fields in German.",
-              "situation": "A fictional healthcare workplace message. Listen for the stated information.",
+              "title": "Aufnahme – schriftliche Vorabinformation",
+              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
+              "situation": "Von: Daniel Stein\nBetreff: Aufnahmetermin heute\nGuten Morgen, mein Aufnahmetermin ist heute um 9 Uhr. Meinen Medikamentenplan habe ich vergessen. Ob ich Allergien habe, weiß ich nicht sicher. Meine Frau bringt die Unterlagen um 12 Uhr. Ich möchte vor dem Gespräch mit der Ärztin noch eine Frage klären.\nMit freundlichen Grüßen\nDaniel Stein",
               "fields": [
                 {
                   "id": "f0",
@@ -4623,7 +4642,7 @@
                   ]
                 }
               ],
-              "audio": "Guten Morgen, ich heiße Daniel Stein. Mein Aufnahmetermin ist heute um 9 Uhr. Meinen Medikamentenplan habe ich vergessen. Ob ich Allergien habe, weiß ich nicht sicher. Meine Frau bringt die Unterlagen um 12 Uhr. Ich möchte vor dem Gespräch mit der Ärztin noch eine Frage klären.",
+              "audio": "",
               "audioUrl": "",
               "id": "healthcare-ch12-task01",
               "grammar": {
@@ -4648,7 +4667,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Intake message"
             },
             {
               "type": "text",
@@ -5156,7 +5176,8 @@
             }
           }
         ]
-      }
+      },
+      "releaseNotice": "12 chapters with video and written lessons, grammar, vocabulary, listening practice and practical workplace documents such as emails, SMS, forms and reports. Language practice only; not a medical qualification."
     },
     {
       "id": "hospitality-de",

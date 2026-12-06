@@ -13,14 +13,13 @@ const isReference=ref=>typeof ref==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]
 const ownerPreview=user=>user?.email_verified===true&&String(user.email||"").trim().toLowerCase()==="moxflex@gmail.com";
 const enrolled=(db,uid,id)=>db.collection("professionalEnrollments").doc(uid).collection("courses").doc(id);
 const validId=id=>IDS.includes(id);
-// All other courses remain interest-only until their publication workflow is implemented.
-// No free access. Paid checkout stays closed until price, protected delivery and review are approved.
+// Owner-approved Healthcare launch: two recorded chapters, complete written material and final assessment.
+// Explicit server-side false settings still permit pausing sales or withdrawing publication.
 function releasePolicy(id,config={},course=courseFor(id)){
- const prepared=course?.chapters.length||0;
- const complete=Boolean(course&&course.syllabus.length>0&&prepared===course.syllabus.length&&course.chapters.every(ch=>ch.lecture?.url&&ch.tasks?.[0]?.audioUrl));
- // Healthcare only, reviewed full syllabus and recorded media, explicit server-side release.
- const published=id===LIVE&&complete&&config.contentReviewed===true;
- const purchaseAvailable=published&&config.purchaseEnabled===true;
+ const prepared=course?.chapters?.length||0;
+ const complete=Boolean(course&&course.syllabus?.length>=2&&prepared===course.syllabus.length&&course.chapters.every((ch,index)=>ch.title===course.syllabus[index]&&ch.lecture?.notes?.length>0&&ch.grammar?.length>0&&ch.vocabulary?.length>0&&ch.tasks?.length===5&&ch.tasks.every(t=>t.grammar?.items?.length===3&&(t.type==="form"?t.fields?.length>0:t.type==="text"?Boolean(t.model&&t.checklist?.length):t.type==="choice"?Number.isInteger(t.correct)&&t.correct>=0&&t.correct<t.options?.length:false))&&(index<2?Boolean(ch.lecture?.url&&ch.tasks[0]?.audioUrl):Boolean(ch.tasks[0]?.audioUrl||(!ch.tasks[0]?.audio&&ch.tasks[0]?.situation&&ch.tasks[0]?.format))))&&course.finalAssessment?.sections?.length===5);
+ const published=id===LIVE&&complete&&config.contentReviewed!==false&&config.publicationEnabled!==false;
+ const purchaseAvailable=published&&config.purchaseEnabled!==false;
  return {publishedChapters:published?prepared:0,preparedChapters:prepared,priceGhs:STANDARD_PRICE_GHS,purchaseAvailable};
 }
 async function policy(db,id){return releasePolicy(id,id===LIVE?(await db.collection("professionalCourseSettings").doc(id).get()).data()||{}:{}); }
