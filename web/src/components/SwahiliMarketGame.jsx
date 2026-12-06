@@ -12,16 +12,15 @@ import {playAnswer,playAdvance} from "./gameAudio";
 export const marketTotal=(products,quantities)=>products.reduce((sum,p)=>sum+p.price*(quantities[p.id]||0),0);
 export const marketMatches=(products,quantities,target)=>products.every(p=>(quantities[p.id]||0)===(target[p.id]||0));
 export default function SwahiliMarketGame({mission=SOKONI_MISSION,day=10}){
- const initial=null;
- const [quantities,setQuantities]=useState(initial?.quantities||{}),[phase,setPhase]=useState(initial?.phase||"basket"),[discount,setDiscount]=useState(initial?.discount||0),[payment,setPayment]=useState(""),[feedback,setFeedback]=useState(""),[errors,setErrors]=useState(initial?.errors||0),[saveFailed,setSaveFailed]=useState(false);
+ const [quantities,setQuantities]=useState({}),[phase,setPhase]=useState("basket"),[discount,setDiscount]=useState(0),[payment,setPayment]=useState(""),[feedback,setFeedback]=useState("");
  const [lastProduct,setLastProduct]=useState(null);
- const locked=useRef(false),errorsRef=useRef(initial?.errors||0);
+ const locked=useRef(false);
 
  const total=marketTotal(mission.products,quantities),due=total-discount;
  const correctCount=mission.products.filter(p=>(quantities[p.id]||0)===(mission.target[p.id]||0)).length;
  const stages=mission.discount?["basket","bargain","pay","done"]:["basket","pay","done"];
  const step=stages.indexOf(phase);
- function fail(message){errorsRef.current++;setErrors(errorsRef.current);setFeedback(message);playAnswer(false);}
+ function fail(message){setFeedback(message);playAnswer(false);}
  function move(next){if(locked.current)return;locked.current=true;setFeedback("");setPhase(next);playAdvance(next==="done");}
  React.useEffect(()=>{locked.current=false;},[phase]);
  function change(product,amount){
@@ -35,7 +34,7 @@ export default function SwahiliMarketGame({mission=SOKONI_MISSION,day=10}){
  function checkout(){if(locked.current)return;if(!marketMatches(mission.products,quantities,mission.target)){fail("Kagua idadi ya bidhaa kwenye orodha.");return;}move(mission.discount?"bargain":"pay");}
  function bargain(polite){if(locked.current)return;if(!polite){fail("Omba punguzo kwa heshima.");return;}setDiscount(mission.discount);move("pay");}
  function pay(){if(locked.current)return;if(!payment.trim()||Number(payment)!==due){fail("Kagua jumla ya bili.");return;}move("done");}
- function restart(){setSaveFailed(false);locked.current=false;errorsRef.current=0;setErrors(0);setQuantities({});setLastProduct(null);setDiscount(0);setPayment("");setFeedback("");setPhase("basket");}
+ function restart(){locked.current=false;setQuantities({});setLastProduct(null);setDiscount(0);setPayment("");setFeedback("");setPhase("basket");}
  return <section className="world-mission sw-immersive" lang="sw" aria-label={mission.title}>
  <header><small>A1 · Somo la {day}</small><h2>{mission.title}</h2><p>{mission.intro}</p><GameProgress label="Hatua za mchezo" value={step} max={stages.length-1}/></header>
  <AdvancedGameScene kind="shop" level="A1" language="sw" step={step} total={stages.length-1}
@@ -49,10 +48,9 @@ export default function SwahiliMarketGame({mission=SOKONI_MISSION,day=10}){
  </div><div className="sw-immersive-task">
  {phase==="basket"&&<><h3>Orodha ya ununuzi</h3><p>{mission.products.filter(p=>mission.target[p.id]>0).map(p=>mission.target[p.id]+" × "+p.label).join(" · ")}</p><GameProgress label="Bidhaa zinazolingana na orodha" value={correctCount} max={mission.products.length}/>
  <div className="sw-market-products">{mission.products.map(p=><div className="sw-market-product" key={p.id} draggable={total+p.price<=mission.budget} onDragStart={e=>e.dataTransfer.setData(dragType,p.id)}><span aria-hidden="true">{p.icon}</span><div><strong>{p.label}</strong><small>{p.price.toLocaleString("en")} TSh</small></div><button type="button" aria-label={"Punguza "+p.label} disabled={!quantities[p.id]} onClick={()=>change(p,-1)}>−</button><output aria-label={"Idadi ya "+p.label}>{quantities[p.id]||0}</output><button type="button" aria-label={"Ongeza "+p.label} disabled={total+p.price>mission.budget||(quantities[p.id]||0)>=20} onClick={()=>change(p,1)}>+</button></div>)}</div><button type="button" onClick={checkout}>Kagua kikapu</button></>}
- {phase==="bargain"&&<><GameConversation language="sw" speaker="Muuzaji" text="Jumla ni shilingi elfu nane. Unataka punguzo?" reaction={feedback?"retry":"neutral"}/><button type="button" onClick={()=>bargain(true)}>Unaweza kupunguza bei kidogo, tafadhali?</button><button type="button" onClick={()=>bargain(false)}>Sitakulipa!</button></>}
+ {phase==="bargain"&&<><GameConversation language="sw" speaker="Muuzaji" text="Jumla ni shilingi elfu nane. Unataka kusema nini?" reaction={feedback?"retry":"neutral"}/><button type="button" onClick={()=>bargain(true)}>Unaweza kupunguza bei kidogo, tafadhali?</button><button type="button" onClick={()=>bargain(false)}>Sitakulipa!</button></>}
  {phase==="pay"&&<><GameConversation language="sw" speaker="Muuzaji" text="Jumla ni shilingi ngapi?" reaction={feedback?"retry":"neutral"}/>{discount>0&&<p>Muuzaji: Sawa, punguzo la shilingi {discount}.</p>}<label>Andika kiasi cha kulipa (TSh)<input type="number" min="0" inputMode="numeric" value={payment} onChange={e=>setPayment(e.target.value)}/></label><button type="button" onClick={pay}>Lipa</button></>}
  {phase==="done"&&<div role="status"><h3>Hongera! Umelipa.</h3><p>Risiti: {due.toLocaleString("en")} TSh</p><p>{mission.reflection}</p><button type="button" onClick={restart}>Cheza tena</button><GameCompletion participation /></div>}
- {saveFailed&&<p role="status">Maendeleo hayakuweza kuhifadhiwa kwenye kifaa hiki.</p>}
  {feedback&&<p role="status" className="sw-immersive-feedback">{feedback}</p>}
  </div></div><small>Zoezi la hiari · Bei za kubuni · Halina alama za kozi</small></section>;
 }
