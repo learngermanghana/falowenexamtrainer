@@ -5200,13 +5200,14 @@
           ],
           "lecture": {
             "title": "Der Check-in im Hotel",
-            "url": "",
+            "url": "https://www.youtube.com/watch?v=GRS64aa4tZQ",
             "notes": [
               "Welcome guests using Sie.",
               "Confirm dates and preferences.",
               "Offer help without promising unavailable services.",
               "Document reservations."
-            ]
+            ],
+            "youtubeId": "GRS64aa4tZQ"
           },
           "grammar": [
             {
