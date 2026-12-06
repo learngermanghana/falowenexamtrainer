@@ -7,3 +7,5 @@ test("drafts isolate accounts and chapters and revised version",()=>{expect(prof
 test("radio preserved; other media not fabricated",()=>{expect(healthcareCourse.chapters[0].podcast.youtubeId).toBe("c8XfJrlyM8k");expect(healthcareCourse.chapters.slice(1).every(c=>!c.podcast.url)).toBe(true);expect(healthcareCourse.chapters.slice(1).every(c=>!c.lecture.url)).toBe(true);});
 
 test("chapter one has the supplied AI lecture",()=>{expect(healthcareCourse.chapters[0].lecture.youtubeId).toBe("XT8qJ61Jq_E");expect(healthcareCourse.chapters[0].lecture.url).toBe("https://youtu.be/XT8qJ61Jq_E");});
+
+test("chapter one listening uses the supplied YouTube recording and single-speaker script",()=>{const task=healthcareCourse.chapters[0].tasks[0];expect(task.audioYoutubeId).toBe("C9DLdVdZuLc");expect(task.audioUrl).toBe("https://youtu.be/C9DLdVdZuLc");expect(task.audio).toContain("Mein Name ist Thomas Weber");expect(task.audio).not.toContain("Frau Meier:");expect(task.fields).toHaveLength(6);});

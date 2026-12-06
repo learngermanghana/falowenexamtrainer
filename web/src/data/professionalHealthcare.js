@@ -204,8 +204,9 @@ export const healthcareCourse = {
               ]
             }
           ],
-          "audio": "Frau Meier: Guten Tag, willkommen in unserer Klinik. Wie kann ich Ihnen helfen? Herr Weber: Ich habe heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann. Frau Meier: Vielen Dank. Könnten Sie mir bitte Ihren Namen und Ihr Geburtsdatum nennen? Herr Weber: Ich heiße Thomas Weber. Ich bin am 14. März 1978 in Köln geboren. Frau Meier: Bei welcher Krankenkasse sind Sie versichert? Wen dürfen wir im Notfall kontaktieren? Herr Weber: Bei der AOK. Meine Frau Sabine Weber ist mein Notfallkontakt. Ihre Telefonnummer reiche ich nach.",
-          "audioUrl": "",
+          "audio": "Guten Tag. Mein Name ist Thomas Weber. Ich habe heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann. Ich bin am vierzehnten März neunzehnhundertachtundsiebzig in Köln geboren. Ich bin bei der AOK versichert. Mein Notfallkontakt ist meine Ehefrau Sabine Weber. Ihre Telefonnummer habe ich gerade nicht zur Hand. Ich werde sie später nachreichen. Vielen Dank.",
+          "audioUrl": "https://youtu.be/C9DLdVdZuLc",
+          "audioYoutubeId": "C9DLdVdZuLc",
           "id": "healthcare-ch01-task01",
           "grammar": {
             "title": "Polite requests and indirect questions",
