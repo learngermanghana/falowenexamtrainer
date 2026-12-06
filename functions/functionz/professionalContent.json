@@ -4895,7 +4895,7 @@
       "finalAssessment": {
         "id": "healthcare-final-v1",
         "title": "Berufliche Kommunikation – Abschlussaufgabe",
-        "description": "An untimed language self-assessment. Listening revisits the Anamnese recording; the other sections use new fictional workplace scenarios. Objective answers are checked against models; writing is self-reviewed. No official certificate or clinical qualification.",
+        "description": "An untimed professional language assessment. Listening revisits Anamnese; other sections use fictional workplace situations. Objective answers are checked against accepted models, and written responses receive AI language feedback in one combined submission. Pass mark: 60/100. No official certificate or clinical qualification.",
         "sections": [
           {
             "id": "listening",
@@ -5200,13 +5200,14 @@
           ],
           "lecture": {
             "title": "Der Check-in im Hotel",
-            "url": "",
+            "url": "https://www.youtube.com/watch?v=GRS64aa4tZQ",
             "notes": [
               "Welcome guests using Sie.",
               "Confirm dates and preferences.",
               "Offer help without promising unavailable services.",
               "Document reservations."
-            ]
+            ],
+            "youtubeId": "GRS64aa4tZQ"
           },
           "grammar": [
             {

@@ -1,0 +1,27 @@
+const {getUnit,prepare,mark}=require("./professionalMarking");
+const course=require("./professionalContent.json").courses[0];
+function answer(unit){const answers={},grammarAnswers={};for(const s of unit.sections){if(s.task){const t=s.task;answers[s.id]=t.type==="form"?Object.fromEntries([...t.fields.map(f=>[f.id,f.accepted[0]]),...(t.extra?[["extra",t.extra.model]]:[])]):t.type==="choice"?t.correct:t.model;}if(s.grammar){const g=Object.fromEntries(s.grammar.items.map((q,i)=>[i,q.accepted[0]]));if(unit.final)answers[s.id]=g;else grammarAnswers[s.id]=g;}}return {answers,grammarAnswers};}
+test("every chapter uses a single request for all writing and correct models sum to 100",async()=>{for(const c of course.chapters){const unit=getUnit(course,c.id),prepared=prepare(unit,answer(unit));const chat=jest.fn(async()=>JSON.stringify({items:prepared.written.map(w=>({id:w.id,content:5,language:3,register:2,feedback:"Good",example:w.model}))}));const result=await mark(prepared,chat);expect(chat).toHaveBeenCalledTimes(1);expect(result.score).toBe(100);expect(result.passed).toBe(true);expect(result.parts).toHaveLength(5);}});
+test("final uses the same one-call workflow",async()=>{const unit=getUnit(course,course.finalAssessment.id),p=prepare(unit,answer(unit));const chat=jest.fn(async()=>JSON.stringify({items:p.written.map(w=>({id:w.id,content:5,language:3,register:2,feedback:"Good",example:w.model}))}));expect((await mark(p,chat)).score).toBe(100);expect(chat).toHaveBeenCalledTimes(1);});
+test("reject missing answers and malformed AI marks",async()=>{const unit=getUnit(course,course.chapters[0].id);expect(()=>prepare(unit,{})).toThrow();const p=prepare(unit,answer(unit));await expect(mark(p,async()=>JSON.stringify({items:[]}))).rejects.toThrow();});
+
+function routeFixture({passing=true,providerError=false}={}){
+ const {registerProfessionalMarking}=require("./professionalMarking");
+ const records=new Map(),routes=new Map();let time=1000000;
+ const doc=path=>({path,collection:name=>collection(path+"/"+name),get:async()=>snapshot(path)});
+ const snapshot=path=>({exists:records.has(path),data:()=>records.get(path)});
+ const collection=path=>({doc:id=>doc(path+"/"+id)});
+ function merge(old,value){const out={...old};for(const [key,v] of Object.entries(value)){out[key]=v&&typeof v==="object"&&!Array.isArray(v)&&out[key]&&typeof out[key]==="object"&&!Array.isArray(out[key])?merge(out[key],v):v;}return out;}
+ const db={collection,runTransaction:async fn=>{const writes=[];const result=await fn({get:async ref=>snapshot(ref.path),set:(ref,value)=>writes.push(()=>records.set(ref.path,merge(records.get(ref.path)||{},value))),create:(ref,value)=>writes.push(()=>{if(records.has(ref.path))throw Error("duplicate");records.set(ref.path,value);})});writes.forEach(write=>write());return result;}};
+ const app={get:(path,handler)=>routes.set(path,handler),post:(path,handler)=>routes.set(path,handler)};
+ const unit=getUnit(course,course.chapters[0].id),body={courseId:course.id,unitId:unit.id,...answer(unit)};
+ if(!passing){for(const s of unit.sections){if(s.task.type==="form")for(const f of s.task.fields)body.answers[s.id][f.id]="wrong";if(s.task.type==="choice")body.answers[s.id]=(s.task.correct+1)%s.task.options.length;for(const i of Object.keys(body.grammarAnswers[s.id]))body.grammarAnswers[s.id][i]="wrong";}}
+ const chat=jest.fn(async(_,options)=>{if(providerError)throw Error("provider unavailable");return JSON.stringify({items:prepare(unit,body).written.map(v=>({id:v.id,content:passing?5:0,language:passing?3:0,register:passing?2:0,feedback:"Feedback",example:v.model}))});});
+ registerProfessionalMarking(app,{db,wrap:h=>(req,res)=>h(req,res,{uid:"u"}),authorize:async()=>true,courseFor:()=>course,enrolled:()=>doc("grant"),canReadCourse:()=>true,chat});
+ const clock=jest.spyOn(Date,"now").mockImplementation(()=>time);
+ async function submit(value=body){const res={statusCode:200,status(n){this.statusCode=n;return this;},json(value){this.value=value;return this;}};await routes.get("/professional/mark-chapter")({body:value},res);return res;}
+ return {body,chat,submit,records,advance:()=>{time+=31000;},restore:()=>clock.mockRestore(),enableProvider:()=>{providerError=false;}};
+}
+test("passed submissions cannot consume another AI call even with modified answers",async()=>{const f=routeFixture();try{const first=await f.submit();expect(first.value.result.score).toBe(100);f.body.grammarAnswers[course.chapters[0].tasks[0].id][0]="different";f.advance();const second=await f.submit();expect(second.value.reused).toBe(true);expect(second.value.result.number).toBe(1);expect(f.chat).toHaveBeenCalledTimes(1);}finally{f.restore();}});
+test("failed submissions reuse unchanged results and permit a corrected attempt",async()=>{const f=routeFixture({passing:false});try{const first=await f.submit();expect(first.value.result.passed).toBe(false);expect((await f.submit()).value.reused).toBe(true);f.advance();f.body.grammarAnswers[course.chapters[0].tasks[0].id][0]="changed";const second=await f.submit();expect(second.value.result.number).toBe(2);expect(f.chat).toHaveBeenCalledTimes(2);}finally{f.restore();}});
+test("technical error does not consume a graded attempt",async()=>{const f=routeFixture({providerError:true});try{expect((await f.submit()).statusCode).toBe(503);f.advance();f.enableProvider();expect((await f.submit()).value.result.number).toBe(1);}finally{f.restore();}});
