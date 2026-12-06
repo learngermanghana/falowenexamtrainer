@@ -5531,13 +5531,14 @@
           ],
           "lecture": {
             "title": "Indirekte Fragen und Ticket-Dokumentation",
-            "url": "",
+            "url": "https://www.youtube.com/watch?v=avm_9EcTDiA",
             "notes": [
               "Extract issue details.",
               "Ask clarifying questions.",
               "Report and escalate incidents within assigned responsibilities.",
               "Document confirmed resolutions."
-            ]
+            ],
+            "youtubeId": "avm_9EcTDiA"
           },
           "grammar": [
             {
