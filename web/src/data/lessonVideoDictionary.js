@@ -183,7 +183,15 @@ export const LESSON_VIDEO_DICTIONARY = {
       ],
     },
     20: {
-      ai_grammar_video: "https://youtu.be/mTwDMOAEMTU",
+      videoResources: [
+        {
+          key: "a1-day20-letter-writing-ai-video",
+          chapter: "12.3",
+          title: "A1 Day 20 · Brief schreiben · AI video",
+          description: "Learn formal and informal letter writing using Ich hoffe, es geht Ihnen/dir gut, Ich möchte, and short sentences that answer all three task points.",
+          url: "https://youtu.be/gDV9-YFbzpI",
+        },
+      ],
     },
   },
   A2: {
