@@ -10,6 +10,7 @@ import {
   runTransaction,
   query,
   serverTimestamp,
+  startAfter,
   setDoc,
   where,
 } from "../firebase";
@@ -185,6 +186,7 @@ export const loadWritingAttempts = async ({
   level,
   lessonId,
   workbookId,
+  allPages = false,
 } = {}) => {
   const ownerId = buildDocId({ userId, studentCode, mode, workspaceKey });
   if (!ownerId || !userId || !isFirebaseConfigured || !db) return [];
@@ -200,7 +202,15 @@ export const loadWritingAttempts = async ({
       limit(requestedSize),
     );
     const snapshot = await getDocs(attemptsQuery);
-    const attempts = snapshot.docs
+    const documents = [...snapshot.docs];
+    if (allPages) {
+      let page = snapshot;
+      while (page.docs.length === requestedSize) {
+        page = await getDocs(query(attemptsQuery, startAfter(page.docs[page.docs.length - 1])));
+        documents.push(...page.docs);
+      }
+    }
+    const attempts = documents
       .map((item) => ({ id: item.id, ...item.data() }))
       .filter((attempt) => {
         if (level && String(attempt.level || attempt.courseLevel || "").toUpperCase() !== String(level).toUpperCase()) {
@@ -219,6 +229,7 @@ export const loadWritingAttempts = async ({
     return attempts;
   } catch (error) {
     console.error("Failed to load writing attempts from Firebase", error);
+    if (allPages) throw error;
     return [];
   }
 };
