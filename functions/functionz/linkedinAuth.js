@@ -97,7 +97,7 @@ function registerLinkedInRoutes(app,{admin,requireAuthenticatedUser,getFirestore
     const nonce=random();
     res.set("Content-Security-Policy","default-src 'none'; script-src 'nonce-"+nonce+"'; frame-ancestors 'none'; base-uri 'none'");
     res.set("Content-Type","text/html; charset=utf-8");
-    return res.send('<!doctype html><meta charset="utf-8"><title>Return to Falowen</title><p>Return to Falowen to finish signing in. You may close this window.</p><script nonce="'+nonce+'">const q=new URLSearchParams(location.search);const payload={type:"falowen-linkedin",state:q.get("state"),code:q.get("code"),error:q.get("error")};history.replaceState(null,"",location.pathname);if(window.opener){window.opener.postMessage(payload,"https://falowen.app");window.close();}</script>');
+    return res.send('<!doctype html><meta charset="utf-8"><title>Return to Falowen</title><p>Return to Falowen to finish signing in. You may close this window.</p><script nonce="'+nonce+'">const q=new URLSearchParams(location.search);const payload={type:"falowen-linkedin",state:q.get("state"),code:q.get("code"),error:q.get("error")};history.replaceState(null,"",location.pathname);if(window.opener){window.opener.postMessage(payload,"https://falowen.app");window.opener.postMessage(payload,"https://www.falowen.app");window.close();}</script>');
   });
   app.post("/auth/linkedin/complete",async(req,res)=>{
     const cfg=guard(req,res);
