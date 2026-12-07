@@ -16,7 +16,7 @@ jest.mock("../lib/pageMeta", () => ({ updatePageMeta: jest.fn() }));
 
 const renderHome = (props={}) => render(<LandingPage program="german" onSignUp={jest.fn()} onLogin={jest.fn()} {...props} />);
 
-describe("Falowen current six-slide public homepage and iPhone navigation", () => {
+describe("Falowen current seven-slide public homepage and iPhone navigation", () => {
   beforeEach(async()=>{ await i18n.changeLanguage("en"); });
   afterEach(()=>{ cleanup(); jest.clearAllMocks(); });
 
@@ -30,19 +30,21 @@ describe("Falowen current six-slide public homepage and iPhone navigation", () =
     expect(screen.queryByText(/Goethe pass rate/i)).not.toBeInTheDocument();
   });
 
-  it("rotates six focused slides with classes, music, placement, exams, books and ChatGPT",()=>{
+  it("rotates seven focused slides with classes, music, games, placement, exams, books and ChatGPT",()=>{
     renderHome();
     const slides=within(screen.getByRole("group",{name:"Select carousel slide"}));
-    expect(slides.getAllByRole("button")).toHaveLength(6);
+    expect(slides.getAllByRole("button")).toHaveLength(7);
     fireEvent.click(slides.getByRole("button",{name:"Show slide 2"}));
     expect(screen.getByRole("link",{name:/German songs/i})).toHaveAttribute("href","https://music.falowen.app/");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 3"}));
-    expect(screen.getByRole("link",{name:/Take free placement test/i})).toHaveAttribute("href","/placement-test");
+    expect(screen.getByRole("link",{name:/Explore German games/i})).toHaveAttribute("href","/learn-german-with-games");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 4"}));
-    expect(screen.getByRole("link",{name:/Explore exam practice/i})).toHaveAttribute("href","/exam-practice");
+    expect(screen.getByRole("link",{name:/Take free placement test/i})).toHaveAttribute("href","/placement-test");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 5"}));
-    expect(screen.getByRole("link",{name:/Browse German books/i})).toHaveAttribute("href","/books");
+    expect(screen.getByRole("link",{name:/Explore exam practice/i})).toHaveAttribute("href","/exam-practice");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 6"}));
+    expect(screen.getByRole("link",{name:/Browse German books/i})).toHaveAttribute("href","/books");
+    fireEvent.click(slides.getByRole("button",{name:"Show slide 7"}));
     expect(screen.getByRole("link",{name:/How to use Falowen with ChatGPT/i})).toHaveAttribute("href","/learn-german-with-chatgpt");
     expect(screen.queryByRole("heading",{name:"Start in three simple steps"})).not.toBeInTheDocument();
   });
