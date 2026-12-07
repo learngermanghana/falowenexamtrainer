@@ -18,7 +18,7 @@ const requiredMarkers = {
     'writingVideo.heading || "Get ideas for this exact essay"',
   ],
   "web/src/data/lessonVideoDictionary.js": [
-    'https://youtu.be/7h0XURhtGFg',
+    'https://youtu.be/m8FnTId0xpI',
     'url: "https://youtu.be/PP38eObAMh8"',
   ],
   "web/src/components/ObjectsAndColorsPage.js": [

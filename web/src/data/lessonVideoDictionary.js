@@ -122,10 +122,10 @@ export const LESSON_VIDEO_DICTIONARY = {
         {
           key: "a1-day10-possessive-articles-ai-video",
           chapter: "6",
-          title: "A1 Day 10 · Possessive Articles · AI video",
+          title: "A1 Day 10 · Objects, Colors and Possessive Articles · AI video",
           description:
-            "AI video lesson for mein, dein, sein, ihr, unser, euer and possessive endings in nominative and accusative sentences.",
-          url: "https://youtu.be/7h0XURhtGFg",
+            "AI video lesson for room objects, colors, and possessive articles in nominative and accusative sentences.",
+          url: "https://youtu.be/m8FnTId0xpI",
         },
       ],
     },
