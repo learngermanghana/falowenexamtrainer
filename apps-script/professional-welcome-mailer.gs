@@ -1,3 +1,6 @@
+// RETIRED: Professional welcome delivery now uses the existing Student Automations
+// web app (v5.24+) and its LEVEL_ENROLLMENT_SYNC_SECRET.
+// Do not deploy this legacy standalone receiver. See docs/professional-enrolment-journey.md.
 // Deploy as a separate Apps Script web app, run as owner. Keep token in Script Properties.
 function doPost(e) {
  var reply=x=>ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);

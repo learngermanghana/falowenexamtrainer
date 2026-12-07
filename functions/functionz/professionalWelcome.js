@@ -14,13 +14,13 @@ async function sendProfessionalWelcome({admin,reference,courseFor,fetchImpl=fetc
  const grant=(await db.collection("professionalEnrollments").doc(order.uid).collection("courses").doc(order.courseId).get()).data();
  const deletion=(await db.collection("accountDeletionRequests").doc(order.uid).get()).data();
  if(!grant||grant.uid!==order.uid||grant.courseId!==order.courseId||grant.status!=="paid"||grant.reference!==reference||!Number.isFinite(grant.expiresAtMs)||grant.expiresAtMs<=Date.now()||["pending","processing","completed"].includes(deletion?.status))return "not_eligible";
- const url=String(env.PROFESSIONAL_MAILER_URL||""),token=String(env.PROFESSIONAL_MAILER_TOKEN||"");
+ const url=String(env.LEVEL_ENROLLMENT_SYNC_URL||"").trim(),secret=String(env.LEVEL_ENROLLMENT_SYNC_SECRET||"");
  let status="not_configured";
- if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&token){
+ if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&secret){
   try{
    const user=await admin.auth().getUser(order.uid);
    if(user.disabled||String(user.email||"").toLowerCase()!==order.email)return "not_eligible";
-   const response=await fetchImpl(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token,action:"professionalWelcome",id:"professional_"+reference,to:order.email,...buildProfessionalWelcome({course,expiresAtMs:grant.expiresAtMs}),enrolment:{reference,uid:order.uid,courseId:order.courseId,status:"paid",currency:order.currency,amountMinor:order.amount,paidAtMs:order.paidAtMs,expiresAtMs:grant.expiresAtMs}}),signal:AbortSignal.timeout(8000)});
+   const response=await fetchImpl(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({secret,action:"professionalWelcome",id:"professional_"+reference,to:order.email,...buildProfessionalWelcome({course,expiresAtMs:grant.expiresAtMs}),enrolment:{reference,uid:order.uid,courseId:order.courseId,status:"paid",currency:order.currency,amountMinor:order.amount,paidAtMs:order.paidAtMs,expiresAtMs:grant.expiresAtMs}}),signal:AbortSignal.timeout(8000)});
    const result=await response.json();
    status=response.ok&&result.ok===true&&result.sent===true?"sent":"failed";
   }catch{status="failed";}
