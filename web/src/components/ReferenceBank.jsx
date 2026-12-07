@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { loadWritingAttempts } from "../services/writingProgressService";
 import { Link } from "react-router-dom";
 import { buildReferenceBankPdf } from "../lib/referenceBankPdf";
-import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS, REVISION_THEMES, revisionThemes, dailyRevisionEntries, recoverReferenceAttempt } from "../lib/referenceBank";
+import { referenceSections, quickReferenceSections, revisionStatus, TRANSFER_PROMPTS, REVISION_THEMES, revisionThemes, dailyRevisionEntries, latestMarkedReferenceEntries } from "../lib/referenceBank";
 import { loadReferenceBank, reviewReferenceEntry, savePersonalNotes, saveReferenceEntry } from "../services/referenceBank";
 import { styles } from "../styles";
 import "./ReferenceBank.css";
@@ -154,17 +154,14 @@ export default function ReferenceBank({ user }) {
   const recover = async () => {
     setRecovering(true); setMessage("");
     try {
-      const attempts = await loadWritingAttempts({userId:user.uid,studentCode:studentProfile?.studentCode || studentProfile?.studentcode || user.uid,mode:"course",level:"C1",pageSize:50});
-      const existing = new Set(entries.map(entry=>entry.day));
+      const attempts = await loadWritingAttempts({userId:user.uid,studentCode:studentProfile?.studentCode || studentProfile?.studentcode || user.uid,mode:"course",level:"C1",pageSize:50,allPages:true});
       let count = 0;
-      for (const attempt of attempts) {
-        const entry = recoverReferenceAttempt(attempt);
-        if (!entry || existing.has(entry.day)) continue;
-        await saveReferenceEntry(user,entry,{onlyIfMissing:true});
-        existing.add(entry.day); count++;
+      for (const entry of latestMarkedReferenceEntries(attempts)) {
+        const result = await saveReferenceEntry(user,entry);
+        if (result === "saved" || result === "updated") count++;
       }
       setLoad({status:"ready",entries:await loadReferenceBank(user.uid)});
-      setMessage(count ? "Recovered saved writing points." : "No additional recoverable marked attempts found.");
+      setMessage(count ? `${count} revision ${count === 1 ? "entry updated" : "entries updated"} from marked writing.` : "No newer usable marked writing found.");
     } catch(error) { setMessage(error.message || "Recovery failed. Try again."); }
     finally { setRecovering(false); }
   };
@@ -197,8 +194,8 @@ export default function ReferenceBank({ user }) {
           setLoad({ status: "loading", entries: [] });
           setRetry(value => value + 1);
         }}>Try again</button></div>}
-      {status === "ready" && <button type="button" style={styles.secondaryButton} disabled={recovering} onClick={recover}>{recovering ? "Recovering…" : "Recover previously marked writing"}</button>}
-      {status === "ready" && !entries.length && <p>No revision summaries saved yet. Recover previously marked writing or analyse a new draft.</p>}
+      {status === "ready" && <button type="button" style={styles.secondaryButton} disabled={recovering} onClick={recover}>{recovering ? "Syncing…" : "Sync latest marked work"}</button>}
+      {status === "ready" && !entries.length && <p>No revision summaries saved yet. Sync latest marked work or analyse a new draft.</p>}
       {entries.length > 0 && <>
         <div className="reference-actions">
           {[["all","All revision"],["daily","Five-minute revision"],["exam","Exam preparation"]].map(([key,label]) => <button key={key} type="button" style={styles.secondaryButton} aria-pressed={mode === key} onClick={() => { setMode(key); setRevealedDays([]); setRecalling(null); setDay(""); setTopic(""); setTheme(""); setSearch(""); setDueOnly(false); }}>{label}</button>)}
@@ -230,6 +227,7 @@ export default function ReferenceBank({ user }) {
               <header>
                 <p>Day {entry.day} · {status} · {entry.revision.step}/4 reviews{entry.revision.dueAt ? ` · Review ${dateLabel(entry.revision.dueAt)}` : ""}</p>
                 <h3 lang="de">{entry.topic}</h3>
+                {entry.sourceMarkedAt && <p>Latest marked work: {dateLabel(entry.sourceMarkedAt)}</p>}
                 {entry.recovered && <p>Recovered excerpts from your marked text (not an AI summary).</p>}
                 {revisionThemes(entry).length > 0 && <p>Related themes: {revisionThemes(entry).map(name => <button key={name} type="button" style={styles.secondaryButton} onClick={() => {setTheme(name); setDay(""); setTopic(""); setMode("all");}}>{name}</button>)}</p>}
               </header>
