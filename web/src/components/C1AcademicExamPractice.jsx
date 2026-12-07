@@ -44,7 +44,7 @@ function RecordedListening({ lesson }) {
     {notice && <p role="alert">{notice}</p>}
   </div>;
 }
-function ExamExercise({ lesson }) {
+function ExamExercise({ lesson, directWriting = false }) {
   const [answers, setAnswers] = useState({});
   const [checked, setChecked] = useState(false);
   const [showModel, setShowModel] = useState(false);
@@ -80,14 +80,14 @@ function ExamExercise({ lesson }) {
     </> : <>
       <ol className="workbook-prompt-list">{lesson.prompts.map(p => <li key={p}>{p}</li>)}</ol>
       {lesson.followups && <div className="workbook-followups"><h3>Nachfragen</h3><ol className="workbook-prompt-list">{lesson.followups.map(p => <li key={p}>{p}</li>)}</ol></div>}
-      <p>Bearbeite die Aufgabe zunächst selbst im bestehenden Falowen {lesson.skill === "Sprechen" ? "Sprechen" : "Schreiben"}-Übungsbereich oder im Unterricht. Diese Zusatzaufgabe wird nicht automatisch bewertet.</p>
+      {!directWriting && <p>Bearbeite die Aufgabe zunächst selbst im bestehenden Falowen {lesson.skill === "Sprechen" ? "Sprechen" : "Schreiben"}-Übungsbereich oder im Unterricht. Diese Zusatzaufgabe wird nicht automatisch bewertet.</p>}
       <button type="button" style={styles.linkButton} aria-expanded={showModel} onClick={() => setShowModel(v => !v)}>{showModel ? "Muster ausblenden" : "Muster und Selbstcheck anzeigen"}</button>
       {showModel && <><p style={{ whiteSpace: "pre-wrap" }}><strong>{lesson.skill === "Sprechen" ? "Modellausschnitt" : "Musterantwort"}</strong>{"\n"}{lesson.model}</p><ul>{lesson.rubric.map(p => <li key={p}>{p}</li>)}</ul></>}
     </>}
   </section>;
 }
-export default function C1AcademicExamPractice({ day, tab }) {
+export default function C1AcademicExamPractice({ day, tab, directWriting = false }) {
   const lesson = getC1Phase2Lesson(day);
   const target = lesson?.skill === "Sprechen" ? "speak" : lesson?.skill === "Schreiben" ? "write" : "learn";
-  return lesson && target === tab ? <ExamExercise key={day} lesson={lesson} /> : null;
+  return lesson && target === tab ? <ExamExercise key={day} lesson={lesson} directWriting={directWriting} /> : null;
 }

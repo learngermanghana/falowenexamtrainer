@@ -249,6 +249,7 @@ export default function GuidedWritingWorkspace({
   storageKey,
   cloudField,
   onStatusChange,
+  compact = false,
 }) {
   const { user, idToken, studentProfile } = useAuth();
   const { showToast } = useToast();
@@ -287,7 +288,7 @@ export default function GuidedWritingWorkspace({
   const showPlanningNotes = !isAdvancedWritingLevel(config.level);
   const germanTextType = formalMode ? "deinen formellen Text" : opinionMode ? "deine Stellungnahme" : "deinen Text";
   const modeLabel = formalMode ? "Formal letter" : opinionMode ? "Opinion essay" : "Writing";
-  const templateText = getTemplateForMode({ formalMode, opinionMode, config });
+  const templateText = compact === true ? "" : getTemplateForMode({ formalMode, opinionMode, config });
 
   const questions = useMemo(
     () =>
@@ -314,7 +315,7 @@ export default function GuidedWritingWorkspace({
     template: templateText,
   });
   const finalEssay = singleBoxMode
-    ? (storedFinalEssay || autoText || templateText)
+    ? (storedFinalEssay || autoText || (compact ? "" : templateText))
     : state.combinedDraftMode === "auto" ? autoText : state.finalEssay;
   const completeCount = questions.filter((question) => question.complete).length;
   const placeholderWarning = hasUnfilledPlaceholders(finalEssay);
@@ -610,6 +611,7 @@ export default function GuidedWritingWorkspace({
       }}
     >
       <header style={{ display: "grid", gap: 6 }}>
+        {!compact && <>
         <span
           style={{
             ...styles.badge,
@@ -643,6 +645,7 @@ export default function GuidedWritingWorkspace({
             {nextQuestion ? <small style={{ color: "#1e3a8a", fontWeight: 800 }}>Next unlock: {nextQuestion.section} · {Math.max(nextQuestion.minimumWords - nextQuestion.words, 0)} words to go</small> : <small style={{ color: "#166534", fontWeight: 900 }}>Mission complete: all five answer cards are ready.</small>}
           </div>
         )}
+        </>}
         <small
           style={{
             color: saveStatus === "error" ? "#b91c1c" : "#166534",
@@ -780,14 +783,14 @@ export default function GuidedWritingWorkspace({
           gap: 12,
         }}
       >
-        <h3 style={{ margin: 0 }}>{singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}</h3>
-        <small style={{ color: "#475569", fontWeight: 700 }}>
+        <h3 style={{ margin: 0 }}>{compact ? (formalMode ? "Ihre Nachricht" : "Ihr Text") : singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}</h3>
+        {!compact && <small style={{ color: "#475569", fontWeight: 700 }}>
           {singleBoxMode
             ? "Use the short starters only as a structure. Replace every ... with your own ideas."
             : state.combinedDraftMode === "auto"
               ? "Automatically built from your answers"
               : "You are editing the combined version"}
-        </small>
+        </small>}
 
         {singleBoxMode && showPlanningNotes ? (
           <div style={{ border: "1px solid #c4b5fd", borderRadius: 14, padding: 12, background: "#faf5ff", display: "grid", gap: 8 }}>
@@ -818,7 +821,7 @@ export default function GuidedWritingWorkspace({
           </div>
         ) : null}
 
-        {singleBoxMode && templateText ? (
+        {singleBoxMode && templateText && !compact ? (
           <div style={{ border: "1px solid #fed7aa", borderRadius: 14, padding: 12, background: "#fffbeb", display: "grid", gap: 8 }}>
             <strong>{showPlanningNotes ? "Step 2 · Turn your points into German" : `Redemittel für ${germanTextType}`}</strong>
             <span style={{ color: "#92400e", lineHeight: 1.65 }}>
@@ -833,8 +836,10 @@ export default function GuidedWritingWorkspace({
           </div>
         ) : null}
 
+        {compact === "support" && templateText && <button type="button" style={{ ...styles.secondaryButton, width: "fit-content" }} onClick={() => insertTemplate(templateText)}>Insert {formalMode ? "formal letter" : opinionMode ? "opinion essay" : "writing"} template</button>}
         <textarea
           ref={combinedDraftRef}
+          placeholder={compact ? (formalMode ? "Schreiben Sie Ihre Nachricht hier …" : "Schreiben Sie Ihren Text hier …") : undefined}
           aria-label={singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}
           value={finalEssay}
           onChange={(event) =>

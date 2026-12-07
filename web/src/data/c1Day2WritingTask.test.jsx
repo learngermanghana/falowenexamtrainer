@@ -5,6 +5,9 @@ import { alignC1LessonContent } from "./c1ContentRefresh";
 import { getStandardWritingConfig } from "./standardLessonJourney";
 import { C1_DAY2_WRITING_CONTEXT, C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TITLE } from "./c1Day2WritingTask";
 import WritingTaskPrompt from "../components/WritingTaskPrompt";
+import C1AcademicExamPractice from "../components/C1AcademicExamPractice";
+import { getC1DirectWritingConfig, getC1DirectWritingTask } from "../components/C1DirectWriting";
+import { getC1Phase2Lesson } from "./c1Phase2Lessons";
 import GuidedWritingWorkspace from "../components/GuidedWritingWorkspace";
 import C1SpeakGrammarGuide from "../components/C1SpeakGrammarGuide";
 import guide from "./selfLearningLessons/c1/day2LearningSpeakingGuide";
@@ -51,4 +54,37 @@ test("Day 2 speaking presents one question and five points with starters and exa
   expect(screen.getAllByRole("listitem")).toHaveLength(10);
   expect(screen.getByText("Sprache")).toBeTruthy();
   expect(screen.queryByText("Leitfrage:")).toBeNull();
+});
+
+
+test("Day 4 direct exam task has four points and one blank formal editor without duplicated guidance", () => {
+  const task = getC1Phase2Lesson(4);
+  const config = { level: "C1", day: 4, taskType: "Formelle E-Mail", title: task.title, topic: [task.instruction, ...task.prompts].join("\\n"), targetWords: 120, questions: [] };
+  localStorage.removeItem("test-c1-day4-direct");
+  render(<><C1AcademicExamPractice day={4} tab="write" directWriting /><GuidedWritingWorkspace compact config={config} storageKey="test-c1-day4-direct" /></>);
+  expect(screen.getByText(task.title)).toBeTruthy();
+  expect(screen.getByText(task.instruction)).toBeTruthy();
+  task.prompts.forEach(point => expect(screen.getByText(point)).toBeTruthy());
+  expect(screen.getAllByRole("textbox")).toHaveLength(1);
+  expect(screen.getByRole("textbox", { name: "Your formal letter" }).value).toBe("");
+  expect(screen.queryByText("Main writing task")).toBeNull();
+  expect(screen.queryByText("Insert formal letter template")).toBeNull();
+  expect(screen.queryByText(/Diese Zusatzaufgabe/)).toBeNull();
+  expect(screen.getByText(/Target: about 120/)).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Analyse my text" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Muster und Selbstcheck anzeigen" })).toBeTruthy();
+});
+
+
+test("All seven C1 academic writing days use one task with the matching format and target", () => {
+  const days = Array.from({ length: 28 }, (_, index) => index + 1);
+  expect(days.filter(day => getC1DirectWritingTask(day))).toEqual([4, 8, 12, 16, 20, 24, 28]);
+  days.filter(day => getC1DirectWritingTask(day)).forEach(day => {
+    const task = getC1DirectWritingTask(day);
+    const config = getC1DirectWritingConfig(day);
+    expect(task.prompts).toHaveLength(4);
+    expect(config.targetWords).toBe(task.part === 2 ? 120 : 230);
+    expect(config.taskType).toBe(task.part === 2 ? "Formelle E-Mail" : "Forumsbeitrag / Stellungnahme");
+    task.prompts.forEach(point => expect(config.topic).toContain(point));
+  });
 });

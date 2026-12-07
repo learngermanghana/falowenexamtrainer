@@ -160,14 +160,14 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
         <label style={{ fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} /> I completed a speaking practice.</label>
       </Section> : null}
 
-      {active === "write" ? <Section title="Guided writing builder">
-        <WritingCheatSheetTabs level={lesson.level} day={lesson.day}>
+      {active === "write" ? <Section title="Schreiben">
+        <WritingCheatSheetTabs compact level={lesson.level} day={lesson.day}>
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={{ fontWeight: 800 }}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} /> I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
-          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+          </>) : <GuidedWritingWorkspace compact="support" config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
         </WritingCheatSheetTabs>
       </Section> : null}
 
