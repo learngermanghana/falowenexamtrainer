@@ -1,0 +1,162 @@
+{
+  "courses": [
+    {
+      "id": "healthcare-de",
+      "slug": "healthcare",
+      "title": "Deutsch im Gesundheitswesen",
+      "label": "Healthcare",
+      "heading": "German for healthcare and nursing communication",
+      "description": "Practise patient admission, anamnesis, documentation and respectful communication with patients and colleagues.",
+      "level": "B1–B2",
+      "syllabus": [
+        "Patientenaufnahme",
+        "Anamnese",
+        "Beschwerden und Symptome",
+        "Medikamente und Allergien",
+        "Körperpflege und Alltag",
+        "Untersuchungen",
+        "Notfallsituationen",
+        "Patientenübergabe",
+        "Pflegedokumentation",
+        "Gespräche mit Angehörigen",
+        "Kommunikation im Team",
+        "Berufliche Simulation"
+      ],
+      "preparedChapters": 12,
+      "chapterTitle": "Patientenaufnahme",
+      "youtubeId": "XT8qJ61Jq_E",
+      "objectives": [
+        "Introduce yourself and request registration details politely.",
+        "Extract and confirm personal and insurance information.",
+        "Clarify incomplete documents without making clinical decisions.",
+        "Transfer information accurately into a written record."
+      ]
+    },
+    {
+      "id": "hospitality-de",
+      "slug": "hospitality",
+      "title": "Deutsch für Hotellerie und Gastronomie",
+      "label": "Hospitality & Gastronomy",
+      "heading": "German for hotels and restaurants",
+      "description": "Welcome guests, confirm reservations, clarify preferences and communicate professionally at reception.",
+      "level": "A2–B1",
+      "syllabus": [
+        "Gäste empfangen und begrüßen"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Gäste empfangen und begrüßen",
+      "youtubeId": "GRS64aa4tZQ",
+      "objectives": [
+        "Welcome guests using Sie.",
+        "Confirm dates and preferences.",
+        "Offer help without promising unavailable services.",
+        "Document reservations."
+      ]
+    },
+    {
+      "id": "it-de",
+      "slug": "it",
+      "title": "Deutsch für IT-Berufe",
+      "label": "Information Technology",
+      "heading": "German for IT professionals",
+      "description": "Clarify technical support requests, document tickets and communicate incident updates in German.",
+      "level": "B1–B2",
+      "syllabus": [
+        "Technischer Support – Kundenanfragen bearbeiten"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Technischer Support – Kundenanfragen bearbeiten",
+      "youtubeId": "avm_9EcTDiA",
+      "objectives": [
+        "Extract issue details.",
+        "Ask clarifying questions.",
+        "Report and escalate incidents within assigned responsibilities.",
+        "Document confirmed resolutions."
+      ]
+    },
+    {
+      "id": "engineering-de",
+      "slug": "engineering",
+      "title": "Deutsch für Technik und Handwerk",
+      "label": "Engineering & Technical Trades",
+      "heading": "German for engineering and skilled trades",
+      "description": "Understand workshop instructions, clarify responsibilities and report work orders and warnings in German.",
+      "level": "B1–B2",
+      "syllabus": [
+        "Der erste Tag in der Werkstatt"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Der erste Tag in der Werkstatt",
+      "youtubeId": "5oUvVOLrZHM",
+      "objectives": [
+        "Understand supervisor messages.",
+        "Clarify instructions and authorization.",
+        "Report warning messages without operating equipment independently.",
+        "Transfer work order information."
+      ]
+    },
+    {
+      "id": "business-de",
+      "slug": "business",
+      "title": "Deutsch für Wirtschaft und Verwaltung",
+      "label": "Business & Administration",
+      "heading": "German for business and office communication",
+      "description": "Arrange appointments, negotiate alternatives and write formal workplace correspondence.",
+      "level": "B1–C1",
+      "syllabus": [
+        "Professionelle Kommunikation im Büro"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Professionelle Kommunikation im Büro",
+      "youtubeId": "-G0R8J84hz8",
+      "objectives": [
+        "Record appointment requests.",
+        "Negotiate alternative dates.",
+        "Communicate agenda changes.",
+        "Draft formal requests."
+      ]
+    },
+    {
+      "id": "logistics-de",
+      "slug": "logistics",
+      "title": "Deutsch für Logistik und Transport",
+      "label": "Logistics & Transport",
+      "heading": "German for logistics and warehouse communication",
+      "description": "Record deliveries, clarify discrepancies and communicate about goods and delivery documents.",
+      "level": "A2–B1",
+      "syllabus": [
+        "Warenannahme und Lieferkontrolle"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Warenannahme und Lieferkontrolle",
+      "youtubeId": "mWZTjkh7Ajc",
+      "objectives": [
+        "Record delivery details.",
+        "Clarify missing items.",
+        "Report visible discrepancies to the responsible team.",
+        "Read and document delivery notes."
+      ]
+    },
+    {
+      "id": "ausbildung-de",
+      "slug": "ausbildung",
+      "title": "Deutsch für Beruf und Ausbildung",
+      "label": "Beruf & Ausbildung",
+      "heading": "German for vocational training and work",
+      "description": "Introduce yourself at work, understand schedules and roles, and write professional workplace messages.",
+      "level": "A2–B1",
+      "syllabus": [
+        "Der erste Arbeitstag"
+      ],
+      "preparedChapters": 1,
+      "chapterTitle": "Der erste Arbeitstag",
+      "youtubeId": "Sr_iJjnOKc8",
+      "objectives": [
+        "Introduce yourself in writing.",
+        "Understand schedules and roles.",
+        "Clarify conflicts respectfully.",
+        "Write a workplace absence message."
+      ]
+    }
+  ]
+}
