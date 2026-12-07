@@ -17,7 +17,7 @@ const validId=id=>IDS.includes(id);
 // Explicit server-side false settings still permit pausing sales or withdrawing publication.
 function releasePolicy(id,config={},course=courseFor(id)){
  const prepared=course?.chapters?.length||0;
- const complete=Boolean(course&&course.syllabus?.length>=2&&prepared===course.syllabus.length&&course.chapters.every((ch,index)=>ch.title===course.syllabus[index]&&ch.lecture?.notes?.length>0&&ch.grammar?.length>0&&ch.vocabulary?.length>0&&ch.tasks?.length===5&&ch.tasks.every(t=>t.grammar?.items?.length===3&&(t.type==="form"?t.fields?.length>0:t.type==="text"?Boolean(t.model&&t.checklist?.length):t.type==="choice"?Number.isInteger(t.correct)&&t.correct>=0&&t.correct<t.options?.length:false))&&(index<2?Boolean(ch.lecture?.url&&ch.tasks[0]?.audioUrl):Boolean(ch.tasks[0]?.audioUrl||(!ch.tasks[0]?.audio&&ch.tasks[0]?.situation&&ch.tasks[0]?.format))))&&course.finalAssessment?.sections?.length===5);
+ const complete=Boolean(course&&course.syllabus?.length>=2&&prepared===course.syllabus.length&&course.chapters.every((ch,index)=>ch.title===course.syllabus[index]&&ch.lecture?.notes?.length>0&&ch.grammar?.length>0&&ch.vocabulary?.length>0&&ch.tasks?.length===5&&ch.tasks.every(t=>t.grammar?.items?.length===3&&(t.type==="speaking"?t.speaking?.turns?.length===5&&t.speaking.turns.every(s=>s.prompt&&s.hint&&s.criterion):t.type==="form"?t.fields?.length>0:t.type==="text"?Boolean(t.model&&t.checklist?.length):t.type==="choice"?Number.isInteger(t.correct)&&t.correct>=0&&t.correct<t.options?.length:false))&&(index<2?Boolean(ch.lecture?.url&&(ch.tasks[0]?.type==="speaking"||ch.tasks[0]?.audioUrl)):Boolean(ch.tasks[0]?.type==="speaking"||ch.tasks[0]?.audioUrl||(!ch.tasks[0]?.audio&&ch.tasks[0]?.situation&&ch.tasks[0]?.format))))&&course.finalAssessment?.sections?.length===5);
  const published=id===LIVE&&complete&&config.contentReviewed!==false&&config.publicationEnabled!==false;
  const purchaseAvailable=published&&config.purchaseEnabled!==false;
  return {publishedChapters:published?prepared:0,preparedChapters:prepared,priceGhs:STANDARD_PRICE_GHS,purchaseAvailable};
@@ -65,6 +65,9 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const pairs=await Promise.all(IDS.map(async id=>[id,await policy(db,id),effectiveEnrollment((await enrolled(db,user.uid,id).get()).data())]));
   return res.json({courses:Object.fromEntries(pairs.map(([id,p])=>[id,p])),enrollments:Object.fromEntries(pairs.filter(x=>x[2]).map(([id,,e])=>[id,e]))});
  }));
+ const authorizeProfessional=async(user,id)=>validId(id)&&owns(await profile(user),user)&&(await policy(db,id)).publishedChapters>0&&canReadCourse((await enrolled(db,user.uid,id).get()).data(),user.uid,id);
+ require("./professionalMarking").registerProfessionalMarking(app,{db,wrap,courseFor,enrolled,canReadCourse,chat:(...args)=>require("./openaiClient").createChatCompletion(...args),authorize:authorizeProfessional});
+ require("./professionalSpeech").registerProfessionalSpeech(app,{db,wrap,courseFor,authorize:async(user,id)=>ownerPreview(user)||await authorizeProfessional(user,id)});
  app.post("/professional/enroll",wrap(async(req,res,user)=>{
   const id=req.body?.courseId;
   if(!validId(id))return res.status(400).json({error:"Unknown course."});

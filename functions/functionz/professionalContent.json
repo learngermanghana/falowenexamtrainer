@@ -146,63 +146,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Aufnahmeformular",
-              "instruction": "Listen and complete the six fields. If the phone number is unavailable, say so.",
-              "situation": "Frau Meier registers Herr Weber at the clinic desk.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Thomas Weber"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Geburtsdatum",
-                  "accepted": [
-                    "14.03.1978",
-                    "14. März 1978",
-                    "14.3.1978"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Geburtsort",
-                  "accepted": [
-                    "Köln"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Krankenkasse",
-                  "accepted": [
-                    "AOK"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Notfallkontakt",
-                  "accepted": [
-                    "Sabine Weber",
-                    "Ehefrau Sabine Weber"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Telefonnummer",
-                  "accepted": [
-                    "nicht angegeben",
-                    "wird nachgereicht",
-                    "unbekannt",
-                    "nicht bekannt"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag. Mein Name ist Thomas Weber. Ich habe heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann. Ich bin am vierzehnten März neunzehnhundertachtundsiebzig in Köln geboren. Ich bin bei der AOK versichert. Mein Notfallkontakt ist meine Ehefrau Sabine Weber. Ihre Telefonnummer habe ich gerade nicht zur Hand. Ich werde sie später nachreichen. Vielen Dank.",
-              "audioUrl": "https://youtu.be/C9DLdVdZuLc",
-              "audioYoutubeId": "C9DLdVdZuLc",
+              "type": "speaking",
+              "title": "Patientenaufnahme – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Ihre Rolle: Mitarbeiter/in an der Anmeldung. Gesprächspartner: Patient Thomas Weber. Fiktive Übung.",
               "id": "healthcare-ch01-task01",
               "grammar": {
                 "title": "Polite requests and indirect questions",
@@ -226,7 +173,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in an der Anmeldung",
+                "partner": "Patient Thomas Weber",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag. Ich habe heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann.",
+                    "hint": "Begrüßen Sie den Patienten und fragen Sie nach seinem Namen und Geburtsdatum.",
+                    "criterion": "Begrüßung, höfliche Frage nach Name und Geburtsdatum"
+                  },
+                  {
+                    "prompt": "Ich heiße Thomas Weber, geboren am 14. März 1978.",
+                    "hint": "Fragen Sie nach seinem Geburtsort und seiner Krankenkasse.",
+                    "criterion": "Geburtsort und Krankenkasse erfragen"
+                  },
+                  {
+                    "prompt": "Ich bin in Köln geboren und bei der AOK versichert.",
+                    "hint": "Fragen Sie nach dem Notfallkontakt.",
+                    "criterion": "Notfallkontakt erfragen"
+                  },
+                  {
+                    "prompt": "Mein Notfallkontakt ist meine Ehefrau Sabine Weber. Die Telefonnummer habe ich gerade nicht zur Hand.",
+                    "hint": "Bitten Sie höflich darum, die Telefonnummer nachzureichen.",
+                    "criterion": "Fehlende Telefonnummer höflich klären"
+                  },
+                  {
+                    "prompt": "Ja, ich reiche die Nummer später nach. Was passiert jetzt?",
+                    "hint": "Fassen Sie die Angaben kurz zusammen und erklären Sie, dass Sie die nächsten Schritte mit dem zuständigen Team klären.",
+                    "criterion": "Angaben korrekt zusammenfassen, keine medizinische Entscheidung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung, höfliche Frage nach Name und Geburtsdatum",
+                "Geburtsort und Krankenkasse erfragen",
+                "Notfallkontakt erfragen",
+                "Fehlende Telefonnummer höflich klären",
+                "Angaben korrekt zusammenfassen, keine medizinische Entscheidung"
+              ],
+              "model": "Begrüßen Sie den Patienten und fragen Sie nach seinem Namen und Geburtsdatum. Fragen Sie nach seinem Geburtsort und seiner Krankenkasse. Fragen Sie nach dem Notfallkontakt. Bitten Sie höflich darum, die Telefonnummer nachzureichen. Fassen Sie die Angaben kurz zusammen und erklären Sie, dass Sie die nächsten Schritte mit dem zuständigen Team klären."
             },
             {
               "type": "text",
@@ -390,7 +377,7 @@
               "type": "text",
               "title": "Aufnahmevermerk",
               "instruction": "Write 40–60 words: name, date and place of birth, appointment, insurer, emergency contact and missing phone number. Do not invent an operation or signed documents.",
-              "situation": "Use the facts from Task 1. No reason beyond the scheduled inpatient admission has been confirmed.",
+              "situation": "Thomas Weber, geb. 14.03.1978 in Köln; stationäre Aufnahme bei Dr. Hoffmann; AOK; Notfallkontakt Ehefrau Sabine Weber; Telefonnummer wird nachgereicht. No reason beyond the scheduled inpatient admission has been confirmed.",
               "model": "Herr Thomas Weber, geboren am 14.03.1978 in Köln, gibt an, heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann zu haben. Er ist nach eigenen Angaben bei der AOK versichert. Als Notfallkontakt nennt er seine Ehefrau Sabine Weber. Die Telefonnummer wird nachgereicht.",
               "checklist": [
                 "All supplied facts",
@@ -552,75 +539,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Anamnesebogen",
-              "instruction": "Listen and complete the seven fields.",
-              "situation": "Frau Schneider reports her medical history to Dr. Neuhaus.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Frühere Operation",
-                  "accepted": [
-                    "Gallenblasen-OP",
-                    "Gallenblasenoperation",
-                    "Gallenblasen-Operation"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Zeitpunkt",
-                  "accepted": [
-                    "vor vier Jahren",
-                    "vor 4 Jahren"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Vorerkrankung",
-                  "accepted": [
-                    "Bluthochdruck",
-                    "Hypertonie"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Seit wann?",
-                  "accepted": [
-                    "seit 2020",
-                    "2020"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Dauermedikation",
-                  "accepted": [
-                    "Ramipril 5 mg täglich",
-                    "Ramipril 5mg täglich",
-                    "täglich Ramipril 5 mg"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Rauchstatus",
-                  "accepted": [
-                    "seit zwei Jahren rauchfrei",
-                    "seit 2 Jahren rauchfrei",
-                    "Nichtraucherin seit zwei Jahren",
-                    "Nichtraucherin seit 2 Jahren"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Allergien",
-                  "accepted": [
-                    "unklar",
-                    "nicht sicher bekannt",
-                    "nicht bekannt"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag, ich heiße Schneider. Vor vier Jahren hatte ich eine Gallenblasenoperation. Seit 2020 habe ich Bluthochdruck. Ich nehme täglich Ramipril, fünf Milligramm. Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
-              "audioUrl": "https://youtu.be/YChTSMVS-I4",
+              "type": "speaking",
+              "title": "Anamnesegespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Ihre Rolle: Mitarbeiter/in im Gesundheitswesen. Gesprächspartner: Patientin Frau Schneider. Fiktive Übung.",
               "id": "healthcare-ch02-task01",
               "grammar": {
                 "title": "Past tenses and time prepositions",
@@ -645,7 +567,46 @@
                   }
                 ]
               },
-              "audioYoutubeId": "YChTSMVS-I4"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in im Gesundheitswesen",
+                "partner": "Patientin Frau Schneider",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, mein Name ist Schneider.",
+                    "hint": "Begrüßen Sie die Patientin und fragen Sie nach früheren Operationen.",
+                    "criterion": "Höfliche Frage nach Operationen"
+                  },
+                  {
+                    "prompt": "Ich hatte vor vier Jahren eine Gallenblasenoperation.",
+                    "hint": "Fragen Sie nach Vorerkrankungen und deren Dauer.",
+                    "criterion": "Vorerkrankungen und Dauer"
+                  },
+                  {
+                    "prompt": "Seit 2020 habe ich Bluthochdruck.",
+                    "hint": "Fragen Sie nach regelmäßigen Medikamenten.",
+                    "criterion": "Medikamente erfragen"
+                  },
+                  {
+                    "prompt": "Ich nehme täglich Ramipril, fünf Milligramm.",
+                    "hint": "Fragen Sie nach Rauchen und bekannten Allergien.",
+                    "criterion": "Rauchstatus und Allergien erfragen"
+                  },
+                  {
+                    "prompt": "Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
+                    "hint": "Fassen Sie die Angaben zusammen und weisen Sie auf die noch unklaren Allergien hin.",
+                    "criterion": "Fakten korrekt wiedergeben, Unsicherheit bewahren"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Frage nach Operationen",
+                "Vorerkrankungen und Dauer",
+                "Medikamente erfragen",
+                "Rauchstatus und Allergien erfragen",
+                "Fakten korrekt wiedergeben, Unsicherheit bewahren"
+              ],
+              "model": "Begrüßen Sie die Patientin und fragen Sie nach früheren Operationen. Fragen Sie nach Vorerkrankungen und deren Dauer. Fragen Sie nach regelmäßigen Medikamenten. Fragen Sie nach Rauchen und bekannten Allergien. Fassen Sie die Angaben zusammen und weisen Sie auf die noch unklaren Allergien hin."
             },
             {
               "type": "text",
@@ -815,7 +776,7 @@
               "type": "text",
               "title": "Anamnese dokumentieren",
               "instruction": "Write a 50–70 word factual history. Include surgery, condition, medication, smoking status and uncertain allergy status.",
-              "situation": "Use the listening facts and the age (62) supplied in Slide 4.",
+              "situation": "Frau Schneider, 62 Jahre; Gallenblasen-OP vor vier Jahren; Bluthochdruck seit 2020; laut Patientin Ramipril 5 mg täglich; seit zwei Jahren rauchfrei; Allergiestatus unklar.",
               "model": "Frau Schneider, 62 Jahre alt, berichtet über eine Gallenblasenoperation vor vier Jahren. Nach eigenen Angaben besteht seit 2020 Bluthochdruck. Die Patientin gibt an, täglich Ramipril in einer Dosierung von fünf Milligramm einzunehmen. Vor zwei Jahren habe sie mit dem Rauchen aufgehört. Ob Allergien bestehen, ist nach ihren Angaben unklar.",
               "checklist": [
                 "All supplied history",
@@ -4895,81 +4856,16 @@
       "finalAssessment": {
         "id": "healthcare-final-v1",
         "title": "Berufliche Kommunikation – Abschlussaufgabe",
-        "description": "An untimed language self-assessment. Listening revisits the Anamnese recording; the other sections use new fictional workplace scenarios. Objective answers are checked against models; writing is self-reviewed. No official certificate or clinical qualification.",
+        "description": "An untimed professional language assessment. Speaking revisits Anamnese; other sections use fictional workplace situations. Objective answers are checked against accepted models, and spoken and written responses receive AI language feedback in one combined submission. Pass mark: 60/100. No official certificate or clinical qualification.",
         "sections": [
           {
             "id": "listening",
-            "label": "Listening",
+            "label": "Speaking",
             "task": {
-              "type": "form",
-              "title": "Anamnese – Hörverstehen",
-              "instruction": "Listen again to the Anamnese recording. Complete all seven information fields without consulting the chapter answers.",
-              "situation": "Frau Schneider reports her medical history to Dr. Neuhaus.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Frühere Operation",
-                  "accepted": [
-                    "Gallenblasen-OP",
-                    "Gallenblasenoperation",
-                    "Gallenblasen-Operation"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Zeitpunkt",
-                  "accepted": [
-                    "vor vier Jahren",
-                    "vor 4 Jahren"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Vorerkrankung",
-                  "accepted": [
-                    "Bluthochdruck",
-                    "Hypertonie"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Seit wann?",
-                  "accepted": [
-                    "seit 2020",
-                    "2020"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Dauermedikation",
-                  "accepted": [
-                    "Ramipril 5 mg täglich",
-                    "Ramipril 5mg täglich",
-                    "täglich Ramipril 5 mg"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Rauchstatus",
-                  "accepted": [
-                    "seit zwei Jahren rauchfrei",
-                    "seit 2 Jahren rauchfrei",
-                    "Nichtraucherin seit zwei Jahren",
-                    "Nichtraucherin seit 2 Jahren"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Allergien",
-                  "accepted": [
-                    "unklar",
-                    "nicht sicher bekannt",
-                    "nicht bekannt"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag, ich heiße Schneider. Vor vier Jahren hatte ich eine Gallenblasenoperation. Seit 2020 habe ich Bluthochdruck. Ich nehme täglich Ramipril, fünf Milligramm. Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
-              "audioUrl": "https://youtu.be/YChTSMVS-I4",
+              "type": "speaking",
+              "title": "Anamnesegespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Ihre Rolle: Mitarbeiter/in im Gesundheitswesen. Gesprächspartner: Patientin Frau Schneider. Fiktive Übung.",
               "id": "healthcare-final-listening",
               "grammar": {
                 "title": "Past tenses and time prepositions",
@@ -4994,7 +4890,46 @@
                   }
                 ]
               },
-              "audioYoutubeId": "YChTSMVS-I4"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in im Gesundheitswesen",
+                "partner": "Patientin Frau Schneider",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, mein Name ist Schneider.",
+                    "hint": "Begrüßen Sie die Patientin und fragen Sie nach früheren Operationen.",
+                    "criterion": "Höfliche Frage nach Operationen"
+                  },
+                  {
+                    "prompt": "Ich hatte vor vier Jahren eine Gallenblasenoperation.",
+                    "hint": "Fragen Sie nach Vorerkrankungen und deren Dauer.",
+                    "criterion": "Vorerkrankungen und Dauer"
+                  },
+                  {
+                    "prompt": "Seit 2020 habe ich Bluthochdruck.",
+                    "hint": "Fragen Sie nach regelmäßigen Medikamenten.",
+                    "criterion": "Medikamente erfragen"
+                  },
+                  {
+                    "prompt": "Ich nehme täglich Ramipril, fünf Milligramm.",
+                    "hint": "Fragen Sie nach Rauchen und bekannten Allergien.",
+                    "criterion": "Rauchstatus und Allergien erfragen"
+                  },
+                  {
+                    "prompt": "Vor zwei Jahren habe ich mit dem Rauchen aufgehört. Ob ich Allergien habe, weiß ich nicht genau.",
+                    "hint": "Fassen Sie die Angaben zusammen und weisen Sie auf die noch unklaren Allergien hin.",
+                    "criterion": "Fakten korrekt wiedergeben, Unsicherheit bewahren"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Frage nach Operationen",
+                "Vorerkrankungen und Dauer",
+                "Medikamente erfragen",
+                "Rauchstatus und Allergien erfragen",
+                "Fakten korrekt wiedergeben, Unsicherheit bewahren"
+              ],
+              "model": "Begrüßen Sie die Patientin und fragen Sie nach früheren Operationen. Fragen Sie nach Vorerkrankungen und deren Dauer. Fragen Sie nach regelmäßigen Medikamenten. Fragen Sie nach Rauchen und bekannten Allergien. Fassen Sie die Angaben zusammen und weisen Sie auf die noch unklaren Allergien hin."
             }
           },
           {
@@ -5315,70 +5250,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Reservierungsformular",
-              "situation": "A guest provides reservation details.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Thomas Müller"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Zimmer",
-                  "accepted": [
-                    "Einzelzimmer"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Anreise",
-                  "accepted": [
-                    "12.10",
-                    "12. Oktober",
-                    "12.10."
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Abreise",
-                  "accepted": [
-                    "15.10",
-                    "15. Oktober",
-                    "15.10."
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Zimmerwunsch",
-                  "accepted": [
-                    "ruhig",
-                    "ruhiges Zimmer"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Extras",
-                  "accepted": [
-                    "WLAN und Frühstück",
-                    "WLAN, Frühstück"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Rechnung",
-                  "accepted": [
-                    "Firmenrechnung",
-                    "auf die Firma"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag! Mein Name ist Thomas Müller. Ich habe ein Einzelzimmer für drei Nächte gebucht, vom 12. bis zum 15. Oktober. Ich reise geschäftlich an und benötige unbedingt ein ruhiges Zimmer mit WLAN und Frühstück. Könnten Sie mir bitte die Rechnung auf meine Firma stellen? Vielen Dank!",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Reservierung und Check-in – KI-Sprechen",
+              "situation": "Ihre Rolle: Rezeptionist/in. Gesprächspartner: Gast Thomas Müller. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "hospitality-ch01-task01",
               "grammar": {
                 "title": "Sie-form",
@@ -5402,7 +5277,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Gast Thomas Müller",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag! Ich habe ein Zimmer bei Ihnen gebucht.",
+                    "hint": "Begrüßen Sie den Gast und fragen Sie nach seinem Namen und der Buchung.",
+                    "criterion": "Begrüßung, Name und Buchung"
+                  },
+                  {
+                    "prompt": "Ich heiße Thomas Müller. Es ist ein Einzelzimmer.",
+                    "hint": "Fragen Sie nach Anreise und Abreise.",
+                    "criterion": "Reisedaten"
+                  },
+                  {
+                    "prompt": "Vom 12. bis zum 15. Oktober. Ich bin geschäftlich hier.",
+                    "hint": "Fragen Sie nach besonderen Zimmerwünschen.",
+                    "criterion": "Zimmerwünsche"
+                  },
+                  {
+                    "prompt": "Ich brauche ein ruhiges Zimmer mit WLAN und Frühstück.",
+                    "hint": "Erfragen Sie die gewünschte Rechnungsadresse oder den Rechnungsempfänger.",
+                    "criterion": "Rechnungswunsch"
+                  },
+                  {
+                    "prompt": "Bitte stellen Sie die Rechnung auf meine Firma.",
+                    "hint": "Bestätigen Sie die Angaben und erklären Sie, dass Sie die Verfügbarkeit prüfen.",
+                    "criterion": "Zusammenfassung ohne ungesicherte Zusage"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung, Name und Buchung",
+                "Reisedaten",
+                "Zimmerwünsche",
+                "Rechnungswunsch",
+                "Zusammenfassung ohne ungesicherte Zusage"
+              ],
+              "model": "Begrüßen Sie den Gast und fragen Sie nach seinem Namen und der Buchung. Fragen Sie nach Anreise und Abreise. Fragen Sie nach besonderen Zimmerwünschen. Erfragen Sie die gewünschte Rechnungsadresse oder den Rechnungsempfänger. Bestätigen Sie die Angaben und erklären Sie, dass Sie die Verfügbarkeit prüfen."
             },
             {
               "type": "text",
@@ -5731,61 +5646,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Supportticket",
-              "situation": "A user describes an issue.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Sabine Becker"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Abteilung",
-                  "accepted": [
-                    "Buchhaltung"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Programm",
-                  "accepted": [
-                    "E-Mail-Programm",
-                    "Mailprogramm"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Auslöser",
-                  "accepted": [
-                    "Anhang öffnen",
-                    "beim Öffnen eines Anhangs"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Fehlercode",
-                  "accepted": [
-                    "404",
-                    "Code 404"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Bisherige Maßnahme",
-                  "accepted": [
-                    "Computer neu gestartet",
-                    "Neustart",
-                    "PC neu gestartet"
-                  ]
-                }
-              ],
-              "audio": "Hallo, hier ist Sabine Becker aus der Buchhaltung. Mein E-Mail-Programm stürzt seit heute Morgen ständig ab, wenn ich einen Anhang öffnen möchte. Die Fehlermeldung lautet Code 404. Ich habe den Computer bereits neu gestartet, aber das Problem besteht weiterhin. Bitte beheben Sie das schnell!",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Supportgespräch – KI-Sprechen",
+              "situation": "Ihre Rolle: IT-Support-Mitarbeiter/in. Gesprächspartner: Nutzerin Sabine Becker. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "it-ch01-task01",
               "grammar": {
                 "title": "Indirect questions",
@@ -5809,7 +5673,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Support-Mitarbeiter/in",
+                "partner": "Nutzerin Sabine Becker",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich habe ein Problem mit meinem E-Mail-Programm.",
+                    "hint": "Begrüßen Sie die Nutzerin und fragen Sie nach Name und Abteilung.",
+                    "criterion": "Name und Abteilung erfragen"
+                  },
+                  {
+                    "prompt": "Sabine Becker aus der Buchhaltung.",
+                    "hint": "Fragen Sie, seit wann und bei welcher Aktion das Problem auftritt.",
+                    "criterion": "Zeitpunkt und Auslöser"
+                  },
+                  {
+                    "prompt": "Seit heute Morgen stürzt es ab, wenn ich einen Anhang öffne.",
+                    "hint": "Fragen Sie nach der Fehlermeldung.",
+                    "criterion": "Fehlermeldung"
+                  },
+                  {
+                    "prompt": "Die Meldung lautet Code 404.",
+                    "hint": "Fragen Sie nach bereits versuchten Maßnahmen.",
+                    "criterion": "Bisherige Maßnahmen"
+                  },
+                  {
+                    "prompt": "Ich habe den Computer neu gestartet, aber das Problem besteht weiter.",
+                    "hint": "Fassen Sie das Ticket zusammen und erklären Sie die nächsten Supportschritte ohne eine Lösung zu versprechen.",
+                    "criterion": "Präzise Zusammenfassung, Weiterleitung oder Prüfung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Name und Abteilung erfragen",
+                "Zeitpunkt und Auslöser",
+                "Fehlermeldung",
+                "Bisherige Maßnahmen",
+                "Präzise Zusammenfassung, Weiterleitung oder Prüfung"
+              ],
+              "model": "Begrüßen Sie die Nutzerin und fragen Sie nach Name und Abteilung. Fragen Sie, seit wann und bei welcher Aktion das Problem auftritt. Fragen Sie nach der Fehlermeldung. Fragen Sie nach bereits versuchten Maßnahmen. Fassen Sie das Ticket zusammen und erklären Sie die nächsten Supportschritte ohne eine Lösung zu versprechen."
             },
             {
               "type": "text",
@@ -6139,59 +6043,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Arbeitsauftrag erfassen",
-              "situation": "A supervisor gives a fictional briefing. This is language practice, not an instruction to operate equipment.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Ansprechpartner im Gespräch",
-                  "accepted": [
-                    "Jan"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Maschine",
-                  "accepted": [
-                    "Fräsmaschine"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Schutzausrüstung",
-                  "accepted": [
-                    "Schutzbrille und Sicherheitsschuhe",
-                    "Schutzbrille, Sicherheitsschuhe"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Halle",
-                  "accepted": [
-                    "3",
-                    "Halle 3"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Frist",
-                  "accepted": [
-                    "14 Uhr",
-                    "14:00"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Dokument",
-                  "accepted": [
-                    "Prüfprotokoll"
-                  ]
-                }
-              ],
-              "audio": "Hallo Jan! Bitte lies vor Arbeitsbeginn die Hinweise zur Fräsmaschine. Trage deine Schutzbrille und Sicherheitsschuhe. Die Bauteile aus Halle 3 sind bis 14 Uhr für die Kontrolle vorgesehen. Frage bei der Teamleitung nach der Freigabe. Die Ergebnisse gehören in das Prüfprotokoll.",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Arbeitsauftrag besprechen – KI-Sprechen",
+              "situation": "Ihre Rolle: Neue/r Mitarbeiter/in in der Werkstatt. Gesprächspartner: Teamleitung. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "engineering-ch01-task01",
               "grammar": {
                 "title": "Modal verbs",
@@ -6215,7 +6070,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Neue/r Mitarbeiter/in in der Werkstatt",
+                "partner": "Teamleitung",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen! Heute besprechen wir Ihren ersten Arbeitsauftrag.",
+                    "hint": "Begrüßen Sie die Teamleitung und fragen Sie nach der Einweisung.",
+                    "criterion": "Einweisung erfragen"
+                  },
+                  {
+                    "prompt": "Bitte lesen Sie zuerst die Hinweise zur Fräsmaschine.",
+                    "hint": "Fragen Sie nach der vorgesehenen Schutzausrüstung.",
+                    "criterion": "Schutzausrüstung erfragen"
+                  },
+                  {
+                    "prompt": "Für diesen fiktiven Auftrag sind Schutzbrille und Sicherheitsschuhe vorgesehen.",
+                    "hint": "Fragen Sie nach Bauteilen, Halle und Frist.",
+                    "criterion": "Arbeitsauftrag klären"
+                  },
+                  {
+                    "prompt": "Die Bauteile aus Halle 3 sind bis 14 Uhr für die Kontrolle vorgesehen.",
+                    "hint": "Fragen Sie nach Freigabe und Dokumentation.",
+                    "criterion": "Freigabe und Dokumentation"
+                  },
+                  {
+                    "prompt": "Die Freigabe erfolgt durch die Teamleitung; die Ergebnisse gehören ins Prüfprotokoll.",
+                    "hint": "Bestätigen Sie den Auftrag und erklären Sie, dass Sie vor Beginn die Freigabe abwarten.",
+                    "criterion": "Fakten bestätigen, keine unbefugte Bedienung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Einweisung erfragen",
+                "Schutzausrüstung erfragen",
+                "Arbeitsauftrag klären",
+                "Freigabe und Dokumentation",
+                "Fakten bestätigen, keine unbefugte Bedienung"
+              ],
+              "model": "Begrüßen Sie die Teamleitung und fragen Sie nach der Einweisung. Fragen Sie nach der vorgesehenen Schutzausrüstung. Fragen Sie nach Bauteilen, Halle und Frist. Fragen Sie nach Freigabe und Dokumentation. Bestätigen Sie den Auftrag und erklären Sie, dass Sie vor Beginn die Freigabe abwarten."
             },
             {
               "type": "text",
@@ -6554,70 +6449,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Terminanfrage",
-              "situation": "A business partner leaves a message.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Anruferin",
-                  "accepted": [
-                    "Frau Dr. Weber",
-                    "Dr. Weber"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Organisation",
-                  "accepted": [
-                    "Marketingverband"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Gesprächspartner",
-                  "accepted": [
-                    "Herr Schneider",
-                    "Herrn Schneider"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Datum",
-                  "accepted": [
-                    "18.11",
-                    "18. November",
-                    "18.11."
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Uhrzeit",
-                  "accepted": [
-                    "10:30",
-                    "10:30 Uhr"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Themen",
-                  "accepted": [
-                    "Budget und Werbekampagne",
-                    "Budget, Werbekampagne"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Bestätigung",
-                  "accepted": [
-                    "per E-Mail",
-                    "E-Mail"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag, hier spricht Frau Dr. Weber vom Marketingverband. Ich möchte einen Termin mit Herrn Schneider vereinbaren. Passt es ihm am 18. November um 10:30 Uhr? Wir müssten das neue Budget und die Werbekampagne besprechen. Bitte senden Sie mir eine Bestätigung per E-Mail!",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Terminanfrage am Telefon – KI-Sprechen",
+              "situation": "Ihre Rolle: Mitarbeiter/in im Büro. Gesprächspartner: Frau Dr. Weber. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "business-ch01-task01",
               "grammar": {
                 "title": "Genitive",
@@ -6641,7 +6476,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in im Büro",
+                "partner": "Frau Dr. Weber",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich möchte einen Termin vereinbaren.",
+                    "hint": "Begrüßen Sie die Anruferin und fragen Sie nach Name und Organisation.",
+                    "criterion": "Name und Organisation"
+                  },
+                  {
+                    "prompt": "Frau Dr. Weber vom Marketingverband.",
+                    "hint": "Fragen Sie, mit wem sie sprechen möchte.",
+                    "criterion": "Gesprächspartner"
+                  },
+                  {
+                    "prompt": "Mit Herrn Schneider, bitte.",
+                    "hint": "Fragen Sie nach Datum und Uhrzeit.",
+                    "criterion": "Terminvorschlag"
+                  },
+                  {
+                    "prompt": "Am 18. November um 10:30 Uhr.",
+                    "hint": "Fragen Sie nach den Gesprächsthemen.",
+                    "criterion": "Gesprächsthemen"
+                  },
+                  {
+                    "prompt": "Das neue Budget und die Werbekampagne. Bitte bestätigen Sie den Termin per E-Mail.",
+                    "hint": "Fassen Sie die Anfrage zusammen und erklären Sie, dass Sie die Verfügbarkeit prüfen.",
+                    "criterion": "Zusammenfassung, Bestätigung nicht vortäuschen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Name und Organisation",
+                "Gesprächspartner",
+                "Terminvorschlag",
+                "Gesprächsthemen",
+                "Zusammenfassung, Bestätigung nicht vortäuschen"
+              ],
+              "model": "Begrüßen Sie die Anruferin und fragen Sie nach Name und Organisation. Fragen Sie, mit wem sie sprechen möchte. Fragen Sie nach Datum und Uhrzeit. Fragen Sie nach den Gesprächsthemen. Fassen Sie die Anfrage zusammen und erklären Sie, dass Sie die Verfügbarkeit prüfen."
             },
             {
               "type": "text",
@@ -6975,69 +6850,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Warenannahmeformular",
-              "situation": "A delivery driver provides shipment information.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Spedition",
-                  "accepted": [
-                    "Spedition Schulze",
-                    "Schulze"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Empfänger",
-                  "accepted": [
-                    "TransLog",
-                    "Firma TransLog"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Paletten",
-                  "accepted": [
-                    "12",
-                    "12 Paletten"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Ware",
-                  "accepted": [
-                    "Ersatzteile"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Frachtbriefnummer",
-                  "accepted": [
-                    "TL-884"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Beschädigte Kartons",
-                  "accepted": [
-                    "2",
-                    "zwei",
-                    "2 Kartons"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Palette",
-                  "accepted": [
-                    "3",
-                    "Palette 3"
-                  ]
-                }
-              ],
-              "audio": "Guten Morgen! Hier ist die Spedition Schulze. Ich liefere 12 Paletten Ersatzteile für die Firma TransLog. Die Frachtbriefnummer lautet TL-884. Bitte prüfen Sie die Kartons auf Beschädigungen. Zwei Kartons auf Palette 3 sind eingedrückt. Bitte vermerken Sie das auf dem Lieferschein!",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Warenannahmegespräch – KI-Sprechen",
+              "situation": "Ihre Rolle: Mitarbeiter/in in der Warenannahme. Gesprächspartner: Fahrer/in der Spedition. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "logistics-ch01-task01",
               "grammar": {
                 "title": "Location and destination",
@@ -7061,7 +6877,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in in der Warenannahme",
+                "partner": "Fahrer/in der Spedition",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, ich habe eine Lieferung für Sie.",
+                    "hint": "Begrüßen Sie den Fahrer und fragen Sie nach Spedition und Empfänger.",
+                    "criterion": "Spedition und Empfänger"
+                  },
+                  {
+                    "prompt": "Spedition Schulze, für TransLog.",
+                    "hint": "Fragen Sie nach Art und Menge der Ware.",
+                    "criterion": "Ware und Menge"
+                  },
+                  {
+                    "prompt": "Zwölf Paletten Ersatzteile.",
+                    "hint": "Fragen Sie nach der Frachtbriefnummer.",
+                    "criterion": "Frachtbriefnummer"
+                  },
+                  {
+                    "prompt": "Die Nummer lautet TL-884. Zwei Kartons sehen beschädigt aus.",
+                    "hint": "Fragen Sie nach der betroffenen Palette und dem sichtbaren Schaden.",
+                    "criterion": "Schaden klären"
+                  },
+                  {
+                    "prompt": "Zwei Kartons auf Palette 3 sind eingedrückt.",
+                    "hint": "Fassen Sie den Sachverhalt zusammen und erklären Sie, dass Sie den sichtbaren Schaden dokumentieren.",
+                    "criterion": "Sachliche Dokumentation ohne erfundene Prüfung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Spedition und Empfänger",
+                "Ware und Menge",
+                "Frachtbriefnummer",
+                "Schaden klären",
+                "Sachliche Dokumentation ohne erfundene Prüfung"
+              ],
+              "model": "Begrüßen Sie den Fahrer und fragen Sie nach Spedition und Empfänger. Fragen Sie nach Art und Menge der Ware. Fragen Sie nach der Frachtbriefnummer. Fragen Sie nach der betroffenen Palette und dem sichtbaren Schaden. Fassen Sie den Sachverhalt zusammen und erklären Sie, dass Sie den sichtbaren Schaden dokumentieren."
             },
             {
               "type": "text",
@@ -7399,60 +7255,10 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Ausbildungsstart erfassen",
-              "situation": "A new apprentice introduces herself.",
-              "instruction": "Listen and complete the form in German.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Sarah Neumann"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Rolle",
-                  "accepted": [
-                    "Auszubildende",
-                    "Azubi"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Bereich",
-                  "accepted": [
-                    "Büromanagement"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Arbeitsbeginn",
-                  "accepted": [
-                    "08:00",
-                    "8 Uhr",
-                    "08:00 Uhr"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Ansprechpartnerin",
-                  "accepted": [
-                    "Frau Hoffmann"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Abteilungen",
-                  "accepted": [
-                    "Personal und Buchhaltung",
-                    "Personalabteilung und Buchhaltung"
-                  ]
-                }
-              ],
-              "audio": "Guten Tag! Ich bin Sarah Neumann, die neue Auszubildende im Büromanagement. Meine Arbeitszeit beginnt täglich um 08:00 Uhr. Meine Ansprechpartnerin ist Frau Hoffmann. Heute werde ich die Abteilungen Personal und Buchhaltung kennenlernen. Ich freue mich sehr auf die Zusammenarbeit!",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Erster Arbeitstag – KI-Sprechen",
+              "situation": "Ihre Rolle: Mitarbeiter/in im Ausbildungsteam. Gesprächspartner: Auszubildende Sarah Neumann. Fiktive Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "ausbildung-ch01-task01",
               "grammar": {
                 "title": "Reflexive pronouns",
@@ -7476,7 +7282,47 @@
                     ]
                   }
                 ]
-              }
+              },
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in im Ausbildungsteam",
+                "partner": "Auszubildende Sarah Neumann",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag! Ich bin heute zum ersten Mal hier.",
+                    "hint": "Begrüßen Sie die neue Kollegin und fragen Sie nach ihrem Namen.",
+                    "criterion": "Begrüßung und Name"
+                  },
+                  {
+                    "prompt": "Ich heiße Sarah Neumann.",
+                    "hint": "Fragen Sie nach Ausbildungsberuf und Bereich.",
+                    "criterion": "Ausbildungsberuf"
+                  },
+                  {
+                    "prompt": "Ich mache eine Ausbildung im Büromanagement.",
+                    "hint": "Fragen Sie nach Arbeitsbeginn und Ansprechpartnerin.",
+                    "criterion": "Arbeitsbeginn und Kontakt"
+                  },
+                  {
+                    "prompt": "Ich beginne um acht Uhr. Meine Ansprechpartnerin ist Frau Hoffmann.",
+                    "hint": "Fragen Sie, welche Abteilungen sie heute kennenlernt.",
+                    "criterion": "Abteilungen erfragen"
+                  },
+                  {
+                    "prompt": "Personal und Buchhaltung. Ich freue mich auf die Zusammenarbeit!",
+                    "hint": "Bestätigen Sie die Angaben, wünschen Sie einen guten Start und bieten Sie Hilfe an.",
+                    "criterion": "Freundliche Zusammenfassung und Abschluss"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Name",
+                "Ausbildungsberuf",
+                "Arbeitsbeginn und Kontakt",
+                "Abteilungen erfragen",
+                "Freundliche Zusammenfassung und Abschluss"
+              ],
+              "model": "Begrüßen Sie die neue Kollegin und fragen Sie nach ihrem Namen. Fragen Sie nach Ausbildungsberuf und Bereich. Fragen Sie nach Arbeitsbeginn und Ansprechpartnerin. Fragen Sie, welche Abteilungen sie heute kennenlernt. Bestätigen Sie die Angaben, wünschen Sie einen guten Start und bieten Sie Hilfe an."
             },
             {
               "type": "text",
