@@ -629,8 +629,8 @@ export const AuthProvider = ({ children }) => {
         error.code = "auth/emergency-contact-matches-student";
         throw error;
       }
-      // Fail closed before making a new Firebase Auth user, so an alternate email
-      // cannot silently create another student profile using the same phone.
+      // Duplicate identities remain blocked. Temporary verification failures
+      // can save an authenticated application, never an active trial.
       let signupTrialPermit = "";
       let pendingVerification = false;
       if (!["exam_preparation","professional_german"].includes(profile.courseType)) {

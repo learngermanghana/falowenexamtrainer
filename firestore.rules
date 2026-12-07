@@ -510,7 +510,8 @@ service cloud.firestore {
       allow read: if courseUser() || (request.auth != null && (studentId == request.auth.uid || resource.data.uid == request.auth.uid || resource.data.email == request.auth.token.email));
       allow create: if signedIn() && (isStaff() || (!isExamOnly() && request.resource.data.get('courseType', 'full_course') == 'full_course' && !request.resource.data.keys().hasAny(['accountDeletionStatus', 'notificationsPausedForDeletion', 'systemDeletionTest', 'accountType', 'courseEnrollmentPreserved', 'secondaryProgram', 'coursePlacements', 'courseDiscount', 'courseCheckoutStartedAt'])
         && request.resource.data.get('uid', '') == request.auth.uid
-        && !pendingSignupReview()
+        && (!existsAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)) ||
+          getAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)).data.status == 'approved')
         && validSignupTrialPermit(studentId)
         && request.resource.data.get('role', 'student') == 'student'
         && request.resource.data.get('isTutor', false) == false

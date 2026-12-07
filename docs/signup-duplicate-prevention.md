@@ -45,3 +45,9 @@ backend with verified primary phone ownership and an owner-only admissions
 override. Profile phone/email edits should refresh the identity snapshots; the
 backend compares current raw fields first to prevent stale snapshot false blocks.
 The existing Firebase Auth email/password recovery remains unchanged.
+
+## Pending verification fallback
+
+For German and Kiswahili full-course registration, network failures, backend 5xx responses, missing permits and manual browser holds may save an authenticated application in `pendingSignupApplications/{uid}` instead of an enrolled student. Validation failures, rate limits and explicit duplicate/rejection responses remain blocking. Applicants cannot approve or edit the saved record, and no trial timestamps or course profile are created. Admin → Students → Needs attention displays the pending queue; approval checks the authenticated identity, existing student code/UID/contact matches and earlier browser decisions, confirms German tuition, and creates the trial and marks the request approved in a single transaction. Rejection creates no student. Reviewed applications retain a minimal audit record. Existing signup, institutional and exam-only paths remain separate.
+
+Deployment order: release composed Firestore rules, deploy the existing API function with the new approval route, publish the student client, then publish the Admin queue. Verify normal signup, 503 fallback, browser hold, duplicate/rate-limit rejection, denied applicant writes, admin approval and retry/login using a controlled test account. Do not enable the staged signup-permit enforcement or merge without checking the existing security regression suite. No new scheduled functions are required.

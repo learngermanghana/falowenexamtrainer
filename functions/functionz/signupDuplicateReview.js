@@ -1,6 +1,6 @@
 "use strict";
 const { randomUUID } = require("node:crypto");
-const { reviewSignupNetwork, observedSignupIp } = require("./signupNetworkReview");
+const { reviewSignupNetwork, observedSignupIp, getSignupNetworkReviewRef } = require("./signupNetworkReview");
 
 // Public registration review: compare private student records on the server.
 // Never return matched names, emails, phone numbers, codes, or record counts.
@@ -140,14 +140,24 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
     const ref = db.collection("pendingSignupApplications").doc(uid);
     try {
       const authUser = decision === "approved" ? await admin.auth().getUser(uid) : null;
+      // Resolve the existing browser review outside the transaction. If it
+      // cannot be checked, approval remains safely pending.
+      const initial = (await ref.get()).data();
+      const networkRef = initial?.profile && validatedApplication({...initial.profile,email:initial.email})
+        ? await getSignupNetworkReviewRef(db,{email:initial.email,phoneIdentity:canonicalPhone(initial.profile.phone),program:initial.profile.program})
+        : null;
       const outcome = await db.runTransaction(async tx => {
         const snapshot = await tx.get(ref);
         const row = snapshot.data();
         if (!row || row.status !== "pending") return {status:409,error:"This registration is no longer pending."};
+
+        const network = networkRef ? await tx.get(networkRef) : null;
         if (decision === "rejected") {
-          tx.update(ref,{status:"rejected",reviewedAt:new Date(),reviewedBy:reviewer.uid});
+          if (network?.data()?.status === "pending") tx.update(networkRef,{status:"rejected",reviewedAt:new Date(),reviewedBy:reviewer.uid});
+          tx.set(ref,{uid,studentCode:row.studentCode,status:"rejected",reviewedAt:new Date(),reviewedBy:reviewer.uid});
           return {status:200};
         }
+        if (network?.data()?.status === "rejected") return {status:409,error:"An earlier browser review rejected this registration. Contact admissions support."};
         const draft = row.profile || {};
         const email = String(row.email || "").toLowerCase();
         const input = {...draft,email};
@@ -161,11 +171,12 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
         if (existingCode.exists || !existingUid.empty || await findProbableDuplicate(db,input,tx)) return {status:409,error:"An existing student identity was found. Resolve the duplicate before approving."};
         // Copy only admissions fields; security, payment and trial state are server-owned.
         const text = (key,max=180) => String(draft[key] || "").trim().slice(0,max);
-        const amount = key => typeof draft[key] === "number" && Number.isFinite(draft[key]) && draft[key] > 0 ? draft[key] : null;
+
         const now = new Date();
         const end = new Date(now.getTime()+7*86400000);
         const purge = new Date(end.getTime()+30*86400000);
-        const tuition = amount("tuitionFee");
+        const tuition = draft.program === "german" ? req.body?.tuitionFee : null;
+        if (draft.program === "german" && (typeof tuition !== "number" || !Number.isFinite(tuition) || tuition <= 0 || tuition > 100000)) return {status:422,error:"Confirm the correct German tuition before approving."};
         const name = text("name");
         const phone = text("phone",50);
         const emergency = text("emergencyContactPhone",50);
@@ -184,7 +195,8 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
           trialStatus:"active",trialStartedAt:now,trialUsedAt:now,trialEndsAt:end,trialPurgeAt:purge,
           joined_at:now.toISOString(),updated_at:now,syncedToSheets:false,about:""
         });
-        tx.update(ref,{status:"approved",reviewedAt:now,reviewedBy:reviewer.uid});
+        if (network?.data()?.status === "pending") tx.update(networkRef,{status:"approved",reviewedAt:now,reviewedBy:reviewer.uid});
+        tx.set(ref,{uid,studentCode:row.studentCode,status:"approved",reviewedAt:now,reviewedBy:reviewer.uid});
         return {status:200};
       });
       return res.status(outcome.status).json(outcome.error ? {error:outcome.error} : {ok:true});
