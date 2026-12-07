@@ -26,9 +26,20 @@ export const professionalCatalogue = [
     "title": "Deutsch für Hotellerie und Gastronomie",
     "level": "A2–B1",
     "syllabus": [
-      "Gäste empfangen und begrüßen"
+      "Gäste empfangen und begrüßen",
+      "Reservierungen bearbeiten und ändern",
+      "Telefonische Gästeanfragen",
+      "Beschwerden und Lösungen",
+      "Service im Restaurant",
+      "Zimmerservice und Sonderwünsche",
+      "Housekeeping und Zimmerstatus",
+      "Rechnungen und Zahlungen",
+      "Allergien und Gästewünsche kommunizieren",
+      "Veranstaltungen koordinieren",
+      "Schichtübergabe",
+      "Hotelsimulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   },
   {
     "id": "it-de",
@@ -36,9 +47,20 @@ export const professionalCatalogue = [
     "title": "Deutsch für IT-Berufe",
     "level": "B1–B2",
     "syllabus": [
-      "Technischer Support – Kundenanfragen bearbeiten"
+      "Technischer Support – Kundenanfragen bearbeiten",
+      "Support-Tickets dokumentieren",
+      "Netzwerkprobleme besprechen",
+      "Teammeetings und Aufgaben",
+      "Technische Dokumentation",
+      "Softwareänderungen und Updates",
+      "Störungen und Eskalation",
+      "Datenschutz im IT-Alltag",
+      "Projektkommunikation",
+      "Kundenkommunikation und Erwartungen",
+      "Technische Präsentationen",
+      "IT-Service-Simulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   },
   {
     "id": "engineering-de",
@@ -46,9 +68,20 @@ export const professionalCatalogue = [
     "title": "Deutsch für Technik und Handwerk",
     "level": "B1–B2",
     "syllabus": [
-      "Der erste Tag in der Werkstatt"
+      "Der erste Tag in der Werkstatt",
+      "Arbeitsaufträge und technische Anweisungen",
+      "Material und Bauteile beschreiben",
+      "Maße und Toleranzen kommunizieren",
+      "Qualitätskontrolle und Prüfberichte",
+      "Werkzeug- und Materialbedarf",
+      "Wartungsberichte verstehen",
+      "Störungen melden",
+      "Schichtübergabe",
+      "Kundenaufträge besprechen",
+      "Technische Besprechungen",
+      "Werkstattsimulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   },
   {
     "id": "business-de",
@@ -56,9 +89,20 @@ export const professionalCatalogue = [
     "title": "Deutsch für Wirtschaft und Verwaltung",
     "level": "B1–C1",
     "syllabus": [
-      "Professionelle Kommunikation im Büro"
+      "Professionelle Kommunikation im Büro",
+      "Geschäftliche E-Mails",
+      "Termine und Kalender organisieren",
+      "Besprechungen und Protokolle",
+      "Angebote und Bestellungen",
+      "Rechnungen und Rückfragen",
+      "Kundenbeschwerden bearbeiten",
+      "Interne Kommunikation",
+      "Berichte und Zusammenfassungen",
+      "Verhandlungen und Alternativen",
+      "Präsentationen und Projektstatus",
+      "Bürosimulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   },
   {
     "id": "logistics-de",
@@ -66,9 +110,20 @@ export const professionalCatalogue = [
     "title": "Deutsch für Logistik und Transport",
     "level": "A2–B1",
     "syllabus": [
-      "Warenannahme und Lieferkontrolle"
+      "Warenannahme und Lieferkontrolle",
+      "Lagerbestand und Inventur",
+      "Lagerorte und Kommissionierung",
+      "Verpackung und Versand",
+      "Transportaufträge verstehen",
+      "Liefertermine abstimmen",
+      "Retouren bearbeiten",
+      "Beschädigungen dokumentieren",
+      "Bestandsabweichungen klären",
+      "Schichtübergabe im Lager",
+      "Kunden- und Speditionskontakt",
+      "Logistiksimulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   },
   {
     "id": "ausbildung-de",
@@ -76,8 +131,19 @@ export const professionalCatalogue = [
     "title": "Deutsch für Beruf und Ausbildung",
     "level": "A2–B1",
     "syllabus": [
-      "Der erste Arbeitstag"
+      "Der erste Arbeitstag",
+      "Regeln und Pflichten am Arbeitsplatz",
+      "Arbeitszeiten und Dienstpläne",
+      "Berufsschule und Lernaufgaben",
+      "Arbeitsanweisungen verstehen",
+      "Kommunikation im Team",
+      "Berichtsheft und Ausbildungsnachweis",
+      "Abwesenheit und Krankmeldung",
+      "Feedback und Rückfragen",
+      "Konflikte respektvoll klären",
+      "Berufliche Entwicklung",
+      "Ausbildungssimulation"
     ],
-    "preparedChapters": 1
+    "preparedChapters": 2
   }
 ];

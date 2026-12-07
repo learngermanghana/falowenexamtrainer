@@ -5218,7 +5218,18 @@
       "title": "Deutsch für Hotellerie und Gastronomie",
       "level": "A2–B1",
       "syllabus": [
-        "Gäste empfangen und begrüßen"
+        "Gäste empfangen und begrüßen",
+        "Reservierungen bearbeiten und ändern",
+        "Telefonische Gästeanfragen",
+        "Beschwerden und Lösungen",
+        "Service im Restaurant",
+        "Zimmerservice und Sonderwünsche",
+        "Housekeeping und Zimmerstatus",
+        "Rechnungen und Zahlungen",
+        "Allergien und Gästewünsche kommunizieren",
+        "Veranstaltungen koordinieren",
+        "Schichtübergabe",
+        "Hotelsimulation"
       ],
       "chapters": [
         {
@@ -5703,6 +5714,498 @@
               "example": "Die Gepäckaufbewahrung ist an der Rezeption."
             }
           }
+        },
+        {
+          "id": "hospitality-ch02",
+          "title": "Reservierungen bearbeiten und ändern",
+          "english": "Managing and changing reservations",
+          "objectives": [
+            "Understand the managing and changing reservations workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Reservierung R-307 · Hotel Lindenhof",
+            "scenario": "Frau Berger möchte ihre Buchung ändern. Prüfen Sie die verfügbaren Termine und Zimmer, bestätigen Sie nur die gesicherten Konditionen und dokumentieren Sie die Änderung.",
+            "outcome": "Eine nachvollziehbare Buchungsänderung mit neuem Termin, Preis und bestätigten Leistungen."
+          },
+          "lecture": {
+            "title": "Reservierungen bearbeiten und ändern",
+            "url": "",
+            "notes": [
+              "Use umbuchen for changing an existing reservation, stornieren for cancelling and bestätigen for confirming. A request is not yet a confirmed booking.",
+              "Say vom 5. bis zum 7. Mai to express the new stay. The nightly rate is pro Nacht; do not confuse it with the total.",
+              "Use würde gern and wäre möglich to soften requests. Offer a specific alternative only when availability is confirmed.",
+              "In a written confirmation repeat the reservation number, new dates, room type, price and included service. Do not promise a refund or fee waiver without confirmation."
+            ],
+            "workplaceDocument": {
+              "title": "Reservierung R-307 · Hotel Lindenhof",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Buchungsnummer",
+                  "R-307"
+                ],
+                [
+                  "Gast",
+                  "Frau Berger"
+                ],
+                [
+                  "Bisheriger Aufenthalt",
+                  "4.–6. Mai"
+                ],
+                [
+                  "Neuer Aufenthalt",
+                  "5.–7. Mai"
+                ],
+                [
+                  "Zimmer",
+                  "Doppelzimmer"
+                ],
+                [
+                  "Preis pro Nacht",
+                  "110 €"
+                ],
+                [
+                  "Leistung",
+                  "Frühstück inklusive"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Gast Frau Berger",
+                "line": "Guten Tag, ich würde gern meine Reservierung ändern."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Erfragen Sie die Buchungsnummer."
+              },
+              {
+                "speaker": "Gast Frau Berger",
+                "line": "R-307, auf den Namen Berger."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach dem neuen Zeitraum."
+              },
+              {
+                "speaker": "Gast Frau Berger",
+                "line": "Vom 5. bis zum 7. Mai. Ist ein Doppelzimmer frei?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Bestätigen Sie die verfügbare Alternative laut Reservierungsübersicht."
+              },
+              {
+                "speaker": "Gast Frau Berger",
+                "line": "Wie viel kostet das Zimmer pro Nacht?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie den Preis und die enthaltene Leistung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Konjunktiv II for requests",
+              "rule": "würde + infinitive; wäre + adjective",
+              "examples": [
+                "Ich würde gern umbuchen.",
+                "Wäre ein Doppelzimmer frei?"
+              ],
+              "structure": "würde + infinitive; wäre + adjective",
+              "contrast": "Ich würde gern umbuchen. / Wäre ein Doppelzimmer frei?",
+              "mistake": "Ich würde gern umbuche.",
+              "correction": "Ich würde gern umbuchen.",
+              "practice": "Ask politely whether a different room is available."
+            },
+            {
+              "title": "Date ranges and accusative",
+              "rule": "vom … bis zum; für + accusative",
+              "examples": [
+                "Wir buchen für zwei Nächte.",
+                "Vom fünften bis zum siebten Mai."
+              ],
+              "structure": "vom … bis zum; für + accusative",
+              "contrast": "Wir buchen für zwei Nächte. / Vom fünften bis zum siebten Mai.",
+              "mistake": "Wir buchen für zwei Nächten.",
+              "correction": "Wir buchen für zwei Nächte.",
+              "practice": "Confirm the dates and number of nights."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Umbuchung",
+              "booking change"
+            ],
+            [
+              "die Stornierung",
+              "cancellation"
+            ],
+            [
+              "die Buchungsnummer",
+              "booking number"
+            ],
+            [
+              "der Zeitraum",
+              "period"
+            ],
+            [
+              "der Aufenthalt",
+              "stay"
+            ],
+            [
+              "die Verlängerung",
+              "extension"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "das Doppelzimmer",
+              "double room"
+            ],
+            [
+              "der Zimmerpreis",
+              "room rate"
+            ],
+            [
+              "die Übernachtung",
+              "overnight stay"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "die Alternative",
+              "alternative"
+            ],
+            [
+              "die Kondition",
+              "condition"
+            ],
+            [
+              "die Gebühr",
+              "fee"
+            ],
+            [
+              "die Rückerstattung",
+              "refund"
+            ],
+            [
+              "die Reisedaten",
+              "travel dates"
+            ],
+            [
+              "die Belegung",
+              "occupancy"
+            ],
+            [
+              "der Gesamtpreis",
+              "total price"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Umbuchung": {
+              "forms": "die Umbuchungen",
+              "example": "Ich bestätige die Umbuchung."
+            },
+            "die Stornierung": {
+              "forms": "die Stornierungen",
+              "example": "Eine Stornierung ist noch nicht bestätigt."
+            },
+            "die Buchungsnummer": {
+              "forms": "die Buchungsnummern",
+              "example": "Wie lautet Ihre Buchungsnummer?"
+            },
+            "der Zeitraum": {
+              "forms": "die Zeiträume",
+              "example": "Welcher Zeitraum passt Ihnen?"
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch02-task01",
+              "type": "speaking",
+              "title": "Managing and changing reservations – KI-Sprechen",
+              "format": "Reservierung R-307 · Hotel Lindenhof",
+              "situation": "Ihre Rolle: Rezeptionist/in. Frau Berger möchte ihre Buchung ändern. Prüfen Sie die verfügbaren Termine und Zimmer, bestätigen Sie nur die gesicherten Konditionen und dokumentieren Sie die Änderung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Gast Frau Berger",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich würde gern meine Reservierung ändern.",
+                    "hint": "Erfragen Sie die Buchungsnummer.",
+                    "criterion": "Höfliche Begrüßung und Buchungsnummer"
+                  },
+                  {
+                    "prompt": "R-307, auf den Namen Berger.",
+                    "hint": "Fragen Sie nach dem neuen Zeitraum.",
+                    "criterion": "Neuen Zeitraum erfragen"
+                  },
+                  {
+                    "prompt": "Vom 5. bis zum 7. Mai. Ist ein Doppelzimmer frei?",
+                    "hint": "Bestätigen Sie die verfügbare Alternative laut Reservierungsübersicht.",
+                    "criterion": "Verfügbares Doppelzimmer und Zeitraum"
+                  },
+                  {
+                    "prompt": "Wie viel kostet das Zimmer pro Nacht?",
+                    "hint": "Nennen Sie den Preis und die enthaltene Leistung.",
+                    "criterion": "110 Euro pro Nacht und Frühstück"
+                  },
+                  {
+                    "prompt": "Das passt. Können Sie mir die Änderung schriftlich bestätigen?",
+                    "hint": "Fassen Sie die neue Buchung zusammen und kündigen Sie die Bestätigung an.",
+                    "criterion": "Neue Daten, Zimmer, Preis und schriftliche Bestätigung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Begrüßung und Buchungsnummer",
+                "Neuen Zeitraum erfragen",
+                "Verfügbares Doppelzimmer und Zeitraum",
+                "110 Euro pro Nacht und Frühstück",
+                "Neue Daten, Zimmer, Preis und schriftliche Bestätigung"
+              ],
+              "model": "Erfragen Sie die Buchungsnummer. Fragen Sie nach dem neuen Zeitraum. Bestätigen Sie die verfügbare Alternative laut Reservierungsübersicht. Nennen Sie den Preis und die enthaltene Leistung. Fassen Sie die neue Buchung zusammen und kündigen Sie die Bestätigung an.",
+              "grammar": {
+                "title": "Konjunktiv II for requests",
+                "items": [
+                  {
+                    "prompt": "Ich ___ gern umbuchen. (würden)",
+                    "accepted": [
+                      "würde"
+                    ]
+                  },
+                  {
+                    "prompt": "___ ein Doppelzimmer frei? (sein, Konjunktiv II)",
+                    "accepted": [
+                      "Wäre"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Daten ___? (bestätigen)",
+                    "accepted": [
+                      "bestätigen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch02-task02",
+              "type": "text",
+              "title": "Alternative anbieten",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "Frau Berger fragt nach einem Doppelzimmer vom 5. bis 7. Mai. Laut Übersicht ist es für 110 Euro pro Nacht verfügbar.",
+              "instruction": "Write a polite two- or three-sentence reply confirming availability and the rate.",
+              "model": "Gern können wir Ihnen vom 5. bis zum 7. Mai ein Doppelzimmer anbieten. Der Preis beträgt 110 Euro pro Nacht, inklusive Frühstück.",
+              "checklist": [
+                "New dates",
+                "Room type and nightly price",
+                "Polite register"
+              ],
+              "grammar": {
+                "title": "Date ranges and accusative",
+                "items": [
+                  {
+                    "prompt": "Wir buchen ___ zwei Nächte. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Aufenthalt dauert ___ 5. bis zum 7. Mai. (vom/am)",
+                    "accepted": [
+                      "vom"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zimmer kostet 110 Euro pro ___. (Nacht)",
+                    "accepted": [
+                      "Nacht"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch02-task03",
+              "type": "choice",
+              "title": "Unbestätigte Rückerstattung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Frau Berger fragt nach einer Erstattung für die alte Buchung. Sie haben keine bestätigte Erstattungsregel.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche die volle Erstattung.",
+                "Ich prüfe die geltenden Konditionen und melde mich mit einer bestätigten Auskunft.",
+                "Ich ignoriere die Frage."
+              ],
+              "correct": 1,
+              "explanation": "Confirm only what is documented.",
+              "grammar": {
+                "title": "Konjunktiv II for requests",
+                "items": [
+                  {
+                    "prompt": "Ich möchte wissen, ___ eine Gebühr anfällt. (ob/dass)",
+                    "accepted": [
+                      "ob"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Konditionen ___? (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir melden uns, sobald die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch02-task04",
+              "type": "form",
+              "title": "Buchungsänderung erfassen",
+              "format": "Reservierung R-307 · Hotel Lindenhof",
+              "situation": "Buchungsnummer: R-307\nGast: Frau Berger\nBisheriger Aufenthalt: 4.–6. Mai\nNeuer Aufenthalt: 5.–7. Mai\nZimmer: Doppelzimmer\nPreis pro Nacht: 110 €\nLeistung: Frühstück inklusive",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Buchungsnummer",
+                  "accepted": [
+                    "R-307"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Berger"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Bisheriger Aufenthalt",
+                  "accepted": [
+                    "4.–6. Mai"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Neuer Aufenthalt",
+                  "accepted": [
+                    "5.–7. Mai"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Zimmer",
+                  "accepted": [
+                    "Doppelzimmer"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Preis pro Nacht",
+                  "accepted": [
+                    "110 €"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Leistung",
+                  "accepted": [
+                    "Frühstück inklusive"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Date ranges and accusative",
+                "items": [
+                  {
+                    "prompt": "Die Buchung lautet ___ den Namen Berger. (auf/in)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Frühstück ist im Preis ___. (enthalten)",
+                    "accepted": [
+                      "enthalten"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bestätigen den Zeitraum vom fünften bis ___ siebten Mai. (zum/zur)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch02-task05",
+              "type": "text",
+              "title": "Änderungsbestätigung",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Buchungsnummer: R-307\nGast: Frau Berger\nBisheriger Aufenthalt: 4.–6. Mai\nNeuer Aufenthalt: 5.–7. Mai\nZimmer: Doppelzimmer\nPreis pro Nacht: 110 €\nLeistung: Frühstück inklusive",
+              "instruction": "Write a 50–70 word email confirming R-307, 5–7 May, double room, 110 euros nightly, breakfast included. Do not invent cancellation terms.",
+              "model": "Sehr geehrte Frau Berger, vielen Dank für Ihre Anfrage. Hiermit bestätigen wir die Änderung Ihrer Reservierung R-307. Ihr neuer Aufenthalt ist vom 5. bis zum 7. Mai in einem Doppelzimmer gebucht. Der Preis beträgt 110 Euro pro Nacht; das Frühstück ist inklusive. Bei Fragen helfen wir Ihnen gern weiter. Mit freundlichen Grüßen, Rezeption",
+              "checklist": [
+                "Reservation number",
+                "New arrival/departure and room",
+                "Nightly price and breakfast",
+                "Formal email"
+              ],
+              "grammar": {
+                "title": "Konjunktiv II for requests",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Anfrage. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ Ihnen ein Doppelzimmer anbieten. (können)",
+                    "accepted": [
+                      "können"
+                    ]
+                  },
+                  {
+                    "prompt": "Bei Fragen helfen wir ___ gern weiter. (Sie, Dativ)",
+                    "accepted": [
+                      "Ihnen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -5712,7 +6215,18 @@
       "title": "Deutsch für IT-Berufe",
       "level": "B1–B2",
       "syllabus": [
-        "Technischer Support – Kundenanfragen bearbeiten"
+        "Technischer Support – Kundenanfragen bearbeiten",
+        "Support-Tickets dokumentieren",
+        "Netzwerkprobleme besprechen",
+        "Teammeetings und Aufgaben",
+        "Technische Dokumentation",
+        "Softwareänderungen und Updates",
+        "Störungen und Eskalation",
+        "Datenschutz im IT-Alltag",
+        "Projektkommunikation",
+        "Kundenkommunikation und Erwartungen",
+        "Technische Präsentationen",
+        "IT-Service-Simulation"
       ],
       "chapters": [
         {
@@ -6199,6 +6713,500 @@
               "example": "Die Weiterleitung an das zuständige Team ist vermerkt."
             }
           }
+        },
+        {
+          "id": "it-ch02",
+          "title": "Support-Tickets dokumentieren",
+          "english": "Documenting support tickets",
+          "objectives": [
+            "Understand the documenting support tickets workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Ticket IT-241 · Druckauftrag bleibt hängen",
+            "scenario": "Herr Hahn aus dem Vertrieb meldet einen blockierten Druckauftrag. Dokumentieren Sie beobachtete Fakten, bisherige Maßnahmen und Zuständigkeit, ohne eine Ursache zu erfinden.",
+            "outcome": "Ein strukturierter Ticketvermerk mit Status und nächstem Schritt."
+          },
+          "lecture": {
+            "title": "Support-Tickets dokumentieren",
+            "url": "",
+            "notes": [
+              "A useful ticket separates symptom, impact, attempted action and next step. Write laut Nutzer or nach Angaben des Nutzers for reported facts.",
+              "Use seit with the present tense when the problem is ongoing. A past action is expressed with Perfekt: Der Nutzer hat es erneut versucht.",
+              "Passive phrases such as Das Ticket wird weitergeleitet describe a planned or ongoing step. Das Ticket wurde weitergeleitet describes a completed step.",
+              "Never request a password or promise a technical repair. The exercise assesses German communication, not technical troubleshooting."
+            ],
+            "workplaceDocument": {
+              "title": "Ticket IT-241 · Druckauftrag bleibt hängen",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Ticket",
+                  "IT-241"
+                ],
+                [
+                  "Abteilung",
+                  "Vertrieb"
+                ],
+                [
+                  "Gerät",
+                  "Drucker P-04"
+                ],
+                [
+                  "Seit",
+                  "09:15 Uhr"
+                ],
+                [
+                  "Symptom",
+                  "Auftrag bleibt in Warteschlange"
+                ],
+                [
+                  "Maßnahme",
+                  "Erneuter Druckversuch ohne Erfolg"
+                ],
+                [
+                  "Status",
+                  "Weiterleitung an IT-Team"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Mitarbeiter Herr Hahn",
+                "line": "Guten Morgen, unser Drucker funktioniert nicht richtig."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Erfragen Sie Name und Abteilung."
+              },
+              {
+                "speaker": "Mitarbeiter Herr Hahn",
+                "line": "Hahn aus dem Vertrieb, Drucker P-04."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach dem Zeitpunkt und dem Symptom."
+              },
+              {
+                "speaker": "Mitarbeiter Herr Hahn",
+                "line": "Seit 09:15 Uhr bleibt der Auftrag in der Warteschlange."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach bisherigen Versuchen."
+              },
+              {
+                "speaker": "Mitarbeiter Herr Hahn",
+                "line": "Ich habe erneut gedruckt, aber ohne Erfolg."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach der Auswirkung auf die Arbeit."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Reported information and indirect questions",
+              "rule": "ob / question word + subject + final verb",
+              "examples": [
+                "Wissen Sie, seit wann der Auftrag hängt?"
+              ],
+              "structure": "ob / question word + subject + final verb",
+              "contrast": "Wissen Sie, seit wann der Auftrag hängt?",
+              "mistake": "Wissen Sie, seit wann hängt der Auftrag?",
+              "correction": "Wissen Sie, seit wann der Auftrag hängt?",
+              "practice": "Ask for time and observed symptom."
+            },
+            {
+              "title": "Passive and tense",
+              "rule": "werden + Partizip II; wurde + Partizip II",
+              "examples": [
+                "Das Ticket wird weitergeleitet.",
+                "Das Ticket wurde weitergeleitet."
+              ],
+              "structure": "werden + Partizip II; wurde + Partizip II",
+              "contrast": "Das Ticket wird weitergeleitet. / Das Ticket wurde weitergeleitet.",
+              "mistake": "Das Ticket wird weiterleiten.",
+              "correction": "Das Ticket wird weitergeleitet.",
+              "practice": "Distinguish planned and completed escalation."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Warteschlange",
+              "queue"
+            ],
+            [
+              "der Druckauftrag",
+              "print job"
+            ],
+            [
+              "die Auswirkung",
+              "impact"
+            ],
+            [
+              "der Vorgang",
+              "process"
+            ],
+            [
+              "der Anwender",
+              "user"
+            ],
+            [
+              "die Anwenderin",
+              "user"
+            ],
+            [
+              "das Gerät",
+              "device"
+            ],
+            [
+              "die Gerätenummer",
+              "device number"
+            ],
+            [
+              "der Versuch",
+              "attempt"
+            ],
+            [
+              "das Symptom",
+              "symptom"
+            ],
+            [
+              "die Priorität",
+              "priority"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Eskalation",
+              "escalation"
+            ],
+            [
+              "die Weiterleitung",
+              "forwarding"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "der Zeitpunkt",
+              "point in time"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Ticketvermerk",
+              "ticket note"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Warteschlange": {
+              "forms": "die Warteschlangen",
+              "example": "Der Auftrag bleibt in der Warteschlange."
+            },
+            "der Druckauftrag": {
+              "forms": "die Druckaufträge",
+              "example": "Der Druckauftrag wird nicht ausgeführt."
+            },
+            "die Auswirkung": {
+              "forms": "die Auswirkungen",
+              "example": "Die Auswirkung ist noch zu klären."
+            },
+            "der Vorgang": {
+              "forms": "die Vorgänge",
+              "example": "Bei welchem Vorgang tritt der Fehler auf?"
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch02-task01",
+              "type": "speaking",
+              "title": "Documenting support tickets – KI-Sprechen",
+              "format": "Ticket IT-241 · Druckauftrag bleibt hängen",
+              "situation": "Ihre Rolle: IT-Service-Desk. Herr Hahn aus dem Vertrieb meldet einen blockierten Druckauftrag. Dokumentieren Sie beobachtete Fakten, bisherige Maßnahmen und Zuständigkeit, ohne eine Ursache zu erfinden.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Service-Desk",
+                "partner": "Mitarbeiter Herr Hahn",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, unser Drucker funktioniert nicht richtig.",
+                    "hint": "Erfragen Sie Name und Abteilung.",
+                    "criterion": "Name und Abteilung"
+                  },
+                  {
+                    "prompt": "Hahn aus dem Vertrieb, Drucker P-04.",
+                    "hint": "Fragen Sie nach dem Zeitpunkt und dem Symptom.",
+                    "criterion": "Zeit und Symptom"
+                  },
+                  {
+                    "prompt": "Seit 09:15 Uhr bleibt der Auftrag in der Warteschlange.",
+                    "hint": "Fragen Sie nach bisherigen Versuchen.",
+                    "criterion": "Bisherige Maßnahme"
+                  },
+                  {
+                    "prompt": "Ich habe erneut gedruckt, aber ohne Erfolg.",
+                    "hint": "Fragen Sie nach der Auswirkung auf die Arbeit.",
+                    "criterion": "Auswirkung erfragen"
+                  },
+                  {
+                    "prompt": "Ich kann die Angebote nicht ausdrucken.",
+                    "hint": "Fassen Sie die Angaben zusammen und kündigen Sie die Weiterleitung an.",
+                    "criterion": "Sachliche Zusammenfassung und Eskalation"
+                  }
+                ]
+              },
+              "checklist": [
+                "Name und Abteilung",
+                "Zeit und Symptom",
+                "Bisherige Maßnahme",
+                "Auswirkung erfragen",
+                "Sachliche Zusammenfassung und Eskalation"
+              ],
+              "model": "Erfragen Sie Name und Abteilung. Fragen Sie nach dem Zeitpunkt und dem Symptom. Fragen Sie nach bisherigen Versuchen. Fragen Sie nach der Auswirkung auf die Arbeit. Fassen Sie die Angaben zusammen und kündigen Sie die Weiterleitung an.",
+              "grammar": {
+                "title": "Reported information and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Wissen Sie, wann der Fehler ___? (auftreten)",
+                    "accepted": [
+                      "auftritt"
+                    ]
+                  },
+                  {
+                    "prompt": "Können Sie sagen, ___ der Drucker reagiert? (ob/dass)",
+                    "accepted": [
+                      "ob"
+                    ]
+                  },
+                  {
+                    "prompt": "Welche Meldung ___? (erscheinen)",
+                    "accepted": [
+                      "erscheint"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch02-task02",
+              "type": "text",
+              "title": "Ticket-Rückfrage",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "Herr Hahn sagt nur: Es geht nicht. Sie müssen die Gerätenummer, den Zeitpunkt und die Fehlermeldung erfragen.",
+              "instruction": "Write three indirect questions.",
+              "model": "Könnten Sie mir sagen, welche Gerätenummer der Drucker hat? Wissen Sie, seit wann der Fehler auftritt? Können Sie beschreiben, welche Meldung erscheint?",
+              "checklist": [
+                "Device",
+                "Onset",
+                "Error message",
+                "Indirect questions"
+              ],
+              "grammar": {
+                "title": "Passive and tense",
+                "items": [
+                  {
+                    "prompt": "Ich möchte wissen, welches Gerät betroffen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie sagen, wann der Auftrag hängen ___? (bleiben, Präsens)",
+                    "accepted": [
+                      "bleibt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Nutzer hat es erneut ___. (versuchen)",
+                    "accepted": [
+                      "versucht"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch02-task03",
+              "type": "choice",
+              "title": "Unbekannte Ursache",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Ursache ist nicht bestätigt. Der Nutzer fragt, ob der Drucker morgen sicher funktioniert.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich garantiere die Reparatur bis morgen.",
+                "Ich melde den Fall zur Prüfung und gebe eine Rückmeldung, sobald bestätigte Informationen vorliegen.",
+                "Ich fordere sein Passwort an."
+              ],
+              "correct": 1,
+              "explanation": "Communicate confirmed status, not a guarantee.",
+              "grammar": {
+                "title": "Reported information and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Das Ticket ___ weitergeleitet. (werden, Präsens)",
+                    "accepted": [
+                      "wird"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir melden uns, sobald Informationen ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch02-task04",
+              "type": "form",
+              "title": "Ticketfelder dokumentieren",
+              "format": "Ticket IT-241 · Druckauftrag bleibt hängen",
+              "situation": "Ticket: IT-241\nAbteilung: Vertrieb\nGerät: Drucker P-04\nSeit: 09:15 Uhr\nSymptom: Auftrag bleibt in Warteschlange\nMaßnahme: Erneuter Druckversuch ohne Erfolg\nStatus: Weiterleitung an IT-Team",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Ticket",
+                  "accepted": [
+                    "IT-241"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Abteilung",
+                  "accepted": [
+                    "Vertrieb"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Gerät",
+                  "accepted": [
+                    "Drucker P-04"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Seit",
+                  "accepted": [
+                    "09:15 Uhr",
+                    "09:15"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Symptom",
+                  "accepted": [
+                    "Auftrag bleibt in Warteschlange"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Maßnahme",
+                  "accepted": [
+                    "Erneuter Druckversuch ohne Erfolg"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Weiterleitung an IT-Team"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Passive and tense",
+                "items": [
+                  {
+                    "prompt": "Seit neun Uhr ___ die Störung. (bestehen)",
+                    "accepted": [
+                      "besteht"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Fall wurde gestern ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch02-task05",
+              "type": "text",
+              "title": "Eskalationsvermerk",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Ticket: IT-241\nAbteilung: Vertrieb\nGerät: Drucker P-04\nSeit: 09:15 Uhr\nSymptom: Auftrag bleibt in Warteschlange\nMaßnahme: Erneuter Druckversuch ohne Erfolg\nStatus: Weiterleitung an IT-Team",
+              "instruction": "Write a 60–80 word note using ticket IT-241. Include device, department, onset, reported symptom, failed attempt and escalation; no diagnosis.",
+              "model": "Ticket IT-241: Herr Hahn aus dem Vertrieb meldet eine Störung am Drucker P-04. Seit 09:15 Uhr bleibt der Druckauftrag laut Nutzer in der Warteschlange. Ein erneuter Druckversuch blieb ohne Erfolg. Die Ursache ist noch nicht bestätigt. Das Ticket wird an das zuständige IT-Team weitergeleitet. Eine Rückmeldung erfolgt nach der Prüfung.",
+              "checklist": [
+                "Ticket and device",
+                "Reported facts",
+                "Time and attempt",
+                "No invented cause",
+                "Next step"
+              ],
+              "grammar": {
+                "title": "Reported information and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Laut Nutzer ___ der Auftrag hängen. (bleiben)",
+                    "accepted": [
+                      "bleibt"
+                    ]
+                  },
+                  {
+                    "prompt": "Bevor wir antworten, ___ wir die Angaben. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache konnte nicht bestätigt ___. (werden)",
+                    "accepted": [
+                      "werden"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -6208,7 +7216,18 @@
       "title": "Deutsch für Technik und Handwerk",
       "level": "B1–B2",
       "syllabus": [
-        "Der erste Tag in der Werkstatt"
+        "Der erste Tag in der Werkstatt",
+        "Arbeitsaufträge und technische Anweisungen",
+        "Material und Bauteile beschreiben",
+        "Maße und Toleranzen kommunizieren",
+        "Qualitätskontrolle und Prüfberichte",
+        "Werkzeug- und Materialbedarf",
+        "Wartungsberichte verstehen",
+        "Störungen melden",
+        "Schichtübergabe",
+        "Kundenaufträge besprechen",
+        "Technische Besprechungen",
+        "Werkstattsimulation"
       ],
       "chapters": [
         {
@@ -6704,6 +7723,497 @@
               "example": "Ich melde die Warnleuchte der zuständigen Person."
             }
           }
+        },
+        {
+          "id": "engineering-ch02",
+          "title": "Arbeitsaufträge und technische Anweisungen",
+          "english": "Work orders and instructions",
+          "objectives": [
+            "Understand the work orders and instructions workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Arbeitsauftrag W-318 · Sichtprüfung",
+            "scenario": "Sie erhalten einen Auftrag zur sprachlichen Dokumentation einer Sichtprüfung. Klären Sie Menge, Frist und Zuständigkeit. Es geht um die Kommunikation, nicht um die Durchführung technischer Arbeiten.",
+            "outcome": "Ein Arbeitsvermerk, der bestätigte Angaben und offene Freigaben trennt."
+          },
+          "lecture": {
+            "title": "Arbeitsaufträge und technische Anweisungen",
+            "url": "",
+            "notes": [
+              "Modal verbs convey different responsibilities: sollen expresses an instruction, müssen an obligation and dürfen permission. Nicht dürfen is not the same as nicht müssen.",
+              "Use zunächst, anschließend and zum Schluss to describe the order of communication or documentation tasks.",
+              "A work order is not proof that the task is completed. Use vorgesehen or ausstehend for pending work.",
+              "Read back numbers and deadlines to prevent misunderstandings. Technical safety decisions belong to qualified staff and local procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Arbeitsauftrag W-318 · Sichtprüfung",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Auftragsnummer",
+                  "W-318"
+                ],
+                [
+                  "Bauteil",
+                  "Gehäuse"
+                ],
+                [
+                  "Menge",
+                  "16 Stück"
+                ],
+                [
+                  "Ort",
+                  "Halle 2"
+                ],
+                [
+                  "Frist",
+                  "13:30 Uhr"
+                ],
+                [
+                  "Zuständig",
+                  "Frau Klein"
+                ],
+                [
+                  "Status",
+                  "Freigabe ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Teamleiterin Frau Klein",
+                "line": "Guten Morgen, wir besprechen Auftrag W-318."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach Bauteil und Stückzahl."
+              },
+              {
+                "speaker": "Teamleiterin Frau Klein",
+                "line": "Es geht um 16 Gehäuse in Halle 2."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie nach der Frist."
+              },
+              {
+                "speaker": "Teamleiterin Frau Klein",
+                "line": "Der Vermerk soll bis 13:30 Uhr vorliegen."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie, wer zuständig ist und ob die Freigabe vorliegt."
+              },
+              {
+                "speaker": "Teamleiterin Frau Klein",
+                "line": "Ich bin zuständig. Die Freigabe steht noch aus."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Bestätigen Sie, dass Sie die ausstehende Freigabe vermerken."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Modal verbs and word order",
+              "rule": "modal verb in position 2 + infinitive at end",
+              "examples": [
+                "Wir sollen die Angaben dokumentieren."
+              ],
+              "structure": "modal verb in position 2 + infinitive at end",
+              "contrast": "Wir sollen die Angaben dokumentieren.",
+              "mistake": "Wir sollen dokumentieren die Angaben.",
+              "correction": "Wir sollen die Angaben dokumentieren.",
+              "practice": "Confirm what you have been asked to document."
+            },
+            {
+              "title": "Sequence and time",
+              "rule": "zunächst / anschließend / bis + deadline",
+              "examples": [
+                "Zunächst klären wir die Freigabe. Bis 13:30 Uhr liegt der Vermerk vor."
+              ],
+              "structure": "zunächst / anschließend / bis + deadline",
+              "contrast": "Zunächst klären wir die Freigabe. Bis 13:30 Uhr liegt der Vermerk vor.",
+              "mistake": "Bis 13:30 Uhr wir melden den Status.",
+              "correction": "Bis 13:30 Uhr melden wir den Status.",
+              "practice": "Report the deadline and pending approval."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Gehäuse",
+              "housing"
+            ],
+            [
+              "die Sichtprüfung",
+              "visual inspection"
+            ],
+            [
+              "die Auftragsnummer",
+              "order number"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "der Arbeitsauftrag",
+              "work order"
+            ],
+            [
+              "die Stückzahl",
+              "quantity"
+            ],
+            [
+              "die Anweisung",
+              "instruction"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Reihenfolge",
+              "sequence"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Rückfrage",
+              "clarifying question"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "das Bauteil",
+              "component"
+            ],
+            [
+              "die Zeichnung",
+              "drawing"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "der Arbeitsstand",
+              "work status"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Teamleitung",
+              "team lead"
+            ],
+            [
+              "die Kontrolle",
+              "check"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Gehäuse": {
+              "forms": "die Gehäuse",
+              "example": "Das Gehäuse gehört zum Auftrag W-318."
+            },
+            "die Sichtprüfung": {
+              "forms": "die Sichtprüfungen",
+              "example": "Die Sichtprüfung ist noch ausstehend."
+            },
+            "die Auftragsnummer": {
+              "forms": "die Auftragsnummern",
+              "example": "Wie lautet die Auftragsnummer?"
+            },
+            "die Frist": {
+              "forms": "die Fristen",
+              "example": "Die Frist ist 13:30 Uhr."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch02-task01",
+              "type": "speaking",
+              "title": "Work orders and instructions – KI-Sprechen",
+              "format": "Arbeitsauftrag W-318 · Sichtprüfung",
+              "situation": "Ihre Rolle: Werkstattmitarbeiter/in. Sie erhalten einen Auftrag zur sprachlichen Dokumentation einer Sichtprüfung. Klären Sie Menge, Frist und Zuständigkeit. Es geht um die Kommunikation, nicht um die Durchführung technischer Arbeiten.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Werkstattmitarbeiter/in",
+                "partner": "Teamleiterin Frau Klein",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, wir besprechen Auftrag W-318.",
+                    "hint": "Fragen Sie nach Bauteil und Stückzahl.",
+                    "criterion": "Bauteil und Menge"
+                  },
+                  {
+                    "prompt": "Es geht um 16 Gehäuse in Halle 2.",
+                    "hint": "Fragen Sie nach der Frist.",
+                    "criterion": "Frist erfragen"
+                  },
+                  {
+                    "prompt": "Der Vermerk soll bis 13:30 Uhr vorliegen.",
+                    "hint": "Fragen Sie, wer zuständig ist und ob die Freigabe vorliegt.",
+                    "criterion": "Zuständigkeit und Freigabe"
+                  },
+                  {
+                    "prompt": "Ich bin zuständig. Die Freigabe steht noch aus.",
+                    "hint": "Bestätigen Sie, dass Sie die ausstehende Freigabe vermerken.",
+                    "criterion": "Freigabestatus bestätigen"
+                  },
+                  {
+                    "prompt": "Gut, können Sie die Auftragsdaten zusammenfassen?",
+                    "hint": "Fassen Sie Nummer, Menge, Ort, Frist und Status zusammen.",
+                    "criterion": "Vollständige sachliche Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Bauteil und Menge",
+                "Frist erfragen",
+                "Zuständigkeit und Freigabe",
+                "Freigabestatus bestätigen",
+                "Vollständige sachliche Zusammenfassung"
+              ],
+              "model": "Fragen Sie nach Bauteil und Stückzahl. Fragen Sie nach der Frist. Fragen Sie, wer zuständig ist und ob die Freigabe vorliegt. Bestätigen Sie, dass Sie die ausstehende Freigabe vermerken. Fassen Sie Nummer, Menge, Ort, Frist und Status zusammen.",
+              "grammar": {
+                "title": "Modal verbs and word order",
+                "items": [
+                  {
+                    "prompt": "Wir ___ die Angaben dokumentieren. (sollen)",
+                    "accepted": [
+                      "sollen"
+                    ]
+                  },
+                  {
+                    "prompt": "Sie ___ ohne Freigabe nicht beginnen. (dürfen)",
+                    "accepted": [
+                      "dürfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich muss die Nummer ___. (notieren)",
+                    "accepted": [
+                      "notieren"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch02-task02",
+              "type": "text",
+              "title": "Auftrag rückbestätigen",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "W-318: 16 Gehäuse, Halle 2, 13:30 Uhr. Freigabe ausstehend.",
+              "instruction": "Write a short read-back of the instruction and ask who confirms approval.",
+              "model": "Habe ich richtig verstanden, dass es um 16 Gehäuse in Halle 2 geht? Der Vermerk soll bis 13:30 Uhr vorliegen. Wer bestätigt die Freigabe?",
+              "checklist": [
+                "Quantity and location",
+                "Deadline",
+                "Approval question"
+              ],
+              "grammar": {
+                "title": "Sequence and time",
+                "items": [
+                  {
+                    "prompt": "___ Sie bitte die Frist. (bestätigen, Imperativ)",
+                    "accepted": [
+                      "Bestätigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wer ___ für den Auftrag zuständig? (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir haben ___ Freigabe. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch02-task03",
+              "type": "choice",
+              "title": "Freigabe fehlt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kollege sagt, dass die Freigabe noch aussteht.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich vermerke den offenen Status und kläre ihn mit der zuständigen Teamleitung.",
+                "Ich schreibe, dass die Freigabe erteilt wurde.",
+                "Ich entscheide ohne Rücksprache."
+              ],
+              "correct": 0,
+              "explanation": "Record the actual status and refer the matter to authorized staff.",
+              "grammar": {
+                "title": "Modal verbs and word order",
+                "items": [
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde den Status ___ der Teamleitung. (bei/über)",
+                    "accepted": [
+                      "bei"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/mit)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch02-task04",
+              "type": "form",
+              "title": "Arbeitsauftrag übertragen",
+              "format": "Arbeitsauftrag W-318 · Sichtprüfung",
+              "situation": "Auftragsnummer: W-318\nBauteil: Gehäuse\nMenge: 16 Stück\nOrt: Halle 2\nFrist: 13:30 Uhr\nZuständig: Frau Klein\nStatus: Freigabe ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftragsnummer",
+                  "accepted": [
+                    "W-318"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bauteil",
+                  "accepted": [
+                    "Gehäuse"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Menge",
+                  "accepted": [
+                    "16 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Ort",
+                  "accepted": [
+                    "Halle 2"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Frist",
+                  "accepted": [
+                    "13:30 Uhr",
+                    "13:30"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Frau Klein"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Freigabe ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Sequence and time",
+                "items": [
+                  {
+                    "prompt": "Die Gehäuse befinden sich in ___ Halle 2. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Bis 13:30 Uhr ___ wir den Vermerk. (erstellen)",
+                    "accepted": [
+                      "erstellen"
+                    ]
+                  },
+                  {
+                    "prompt": "Anschließend ___ wir die Angaben. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch02-task05",
+              "type": "text",
+              "title": "Arbeitsstand melden",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Auftragsnummer: W-318\nBauteil: Gehäuse\nMenge: 16 Stück\nOrt: Halle 2\nFrist: 13:30 Uhr\nZuständig: Frau Klein\nStatus: Freigabe ausstehend",
+              "instruction": "Write 50–70 words: W-318, 16 housings in Hall 2, documentation due 13:30, Frau Klein responsible, approval pending. Do not claim inspection completed.",
+              "model": "Zum Auftrag W-318 wurden die Auftragsdaten erfasst. Vorgesehen sind 16 Gehäuse in Halle 2. Der Vermerk soll bis 13:30 Uhr vorliegen. Frau Klein ist für den Auftrag zuständig. Die Freigabe steht noch aus; eine abgeschlossene Sichtprüfung wurde nicht bestätigt. Offene Fragen werden mit der Teamleitung geklärt.",
+              "checklist": [
+                "Order and quantity",
+                "Location and deadline",
+                "Responsible person",
+                "Pending status"
+              ],
+              "grammar": {
+                "title": "Modal verbs and word order",
+                "items": [
+                  {
+                    "prompt": "Die Daten wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Freigabe ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Es gibt noch ___ bestätigte Prüfung. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -6713,7 +8223,18 @@
       "title": "Deutsch für Wirtschaft und Verwaltung",
       "level": "B1–C1",
       "syllabus": [
-        "Professionelle Kommunikation im Büro"
+        "Professionelle Kommunikation im Büro",
+        "Geschäftliche E-Mails",
+        "Termine und Kalender organisieren",
+        "Besprechungen und Protokolle",
+        "Angebote und Bestellungen",
+        "Rechnungen und Rückfragen",
+        "Kundenbeschwerden bearbeiten",
+        "Interne Kommunikation",
+        "Berichte und Zusammenfassungen",
+        "Verhandlungen und Alternativen",
+        "Präsentationen und Projektstatus",
+        "Bürosimulation"
       ],
       "chapters": [
         {
@@ -7204,6 +8725,497 @@
               "example": "Wir bitten um Rückmeldung bis Freitag."
             }
           }
+        },
+        {
+          "id": "business-ch02",
+          "title": "Geschäftliche E-Mails",
+          "english": "Business emails",
+          "objectives": [
+            "Understand the business emails workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Anfrage B-42 · Büromaterial",
+            "scenario": "Sie holen ein Angebot für 24 Ordner ein. Die Lieferung wird bis zum 18. Juni benötigt. Klären Sie Preis, Liefertermin und Zahlungsbedingungen und schreiben Sie eine formelle Anfrage.",
+            "outcome": "Eine vollständige Angebotsanfrage mit Rückmeldefrist."
+          },
+          "lecture": {
+            "title": "Geschäftliche E-Mails",
+            "url": "",
+            "notes": [
+              "A professional email begins with a meaningful subject, a formal greeting and the purpose of the message. Avoid burying the request in long introductions.",
+              "Use Wir bitten um + accusative or Wir würden uns über + accusative freuen to request a response politely.",
+              "Distinguish Lieferung bis zum 18. Juni (deadline) from Lieferung am 18. Juni (exact date). Specify whether prices include delivery.",
+              "An enquiry is not an order. Close with a reply deadline and do not imply that an offer has been accepted."
+            ],
+            "workplaceDocument": {
+              "title": "Anfrage B-42 · Büromaterial",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Referenz",
+                  "B-42"
+                ],
+                [
+                  "Artikel",
+                  "Ordner"
+                ],
+                [
+                  "Menge",
+                  "24 Stück"
+                ],
+                [
+                  "Liefertermin",
+                  "18. Juni"
+                ],
+                [
+                  "Rückmeldung bis",
+                  "12. Juni"
+                ],
+                [
+                  "Kontakt",
+                  "Frau Neumann"
+                ],
+                [
+                  "Status",
+                  "Angebot ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Lieferantin Frau Neumann",
+                "line": "Neumann, guten Tag. Wie kann ich Ihnen helfen?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Stellen Sie sich vor und nennen Sie den Zweck des Anrufs."
+              },
+              {
+                "speaker": "Lieferantin Frau Neumann",
+                "line": "Um welchen Artikel geht es?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie 24 Ordner."
+              },
+              {
+                "speaker": "Lieferantin Frau Neumann",
+                "line": "Bis wann benötigen Sie die Ware?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie den 18. Juni als Lieferfrist."
+              },
+              {
+                "speaker": "Lieferantin Frau Neumann",
+                "line": "Welche Angaben soll das Angebot enthalten?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Erfragen Sie Preis, Lieferkosten und Zahlungsbedingungen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Formal noun-verb combinations",
+              "rule": "bitten um + Akkusativ; sich freuen über + Akkusativ",
+              "examples": [
+                "Wir bitten um ein Angebot."
+              ],
+              "structure": "bitten um + Akkusativ; sich freuen über + Akkusativ",
+              "contrast": "Wir bitten um ein Angebot.",
+              "mistake": "Wir bitten für ein Angebot.",
+              "correction": "Wir bitten um ein Angebot.",
+              "practice": "Write a precise request for a quotation."
+            },
+            {
+              "title": "Subordinate clauses and deadlines",
+              "rule": "falls + verb-final; bis zum + date",
+              "examples": [
+                "Falls Sie Rückfragen haben, melden Sie sich bitte."
+              ],
+              "structure": "falls + verb-final; bis zum + date",
+              "contrast": "Falls Sie Rückfragen haben, melden Sie sich bitte.",
+              "mistake": "Falls Sie haben Rückfragen, melden Sie sich bitte.",
+              "correction": "Falls Sie Rückfragen haben, melden Sie sich bitte.",
+              "practice": "Give a polite reply deadline and condition."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Angebotsanfrage",
+              "request for quotation"
+            ],
+            [
+              "der Ordner",
+              "binder"
+            ],
+            [
+              "die Lieferfrist",
+              "delivery deadline"
+            ],
+            [
+              "die Zahlungsbedingung",
+              "payment term"
+            ],
+            [
+              "die Betreffzeile",
+              "subject line"
+            ],
+            [
+              "die Anrede",
+              "salutation"
+            ],
+            [
+              "die Grußformel",
+              "closing"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "das Angebot",
+              "quotation"
+            ],
+            [
+              "die Bestellung",
+              "order"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Einzelpreis",
+              "unit price"
+            ],
+            [
+              "der Gesamtpreis",
+              "total price"
+            ],
+            [
+              "die Lieferkosten",
+              "delivery charges"
+            ],
+            [
+              "die Rückmeldung",
+              "reply"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "die Kondition",
+              "term"
+            ],
+            [
+              "die Korrespondenz",
+              "correspondence"
+            ],
+            [
+              "der Ansprechpartner",
+              "contact person"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Angebotsanfrage": {
+              "forms": "die Angebotsanfragen",
+              "example": "Wir senden Ihnen eine Angebotsanfrage."
+            },
+            "der Ordner": {
+              "forms": "die Ordner",
+              "example": "Wir benötigen 24 Ordner."
+            },
+            "die Lieferfrist": {
+              "forms": "die Lieferfristen",
+              "example": "Bitte teilen Sie uns die Lieferfrist mit."
+            },
+            "die Zahlungsbedingung": {
+              "forms": "die Zahlungsbedingungen",
+              "example": "Welche Zahlungsbedingungen gelten?"
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch02-task01",
+              "type": "speaking",
+              "title": "Business emails – KI-Sprechen",
+              "format": "Anfrage B-42 · Büromaterial",
+              "situation": "Ihre Rolle: Sachbearbeiter/in. Sie holen ein Angebot für 24 Ordner ein. Die Lieferung wird bis zum 18. Juni benötigt. Klären Sie Preis, Liefertermin und Zahlungsbedingungen und schreiben Sie eine formelle Anfrage.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in",
+                "partner": "Lieferantin Frau Neumann",
+                "turns": [
+                  {
+                    "prompt": "Neumann, guten Tag. Wie kann ich Ihnen helfen?",
+                    "hint": "Stellen Sie sich vor und nennen Sie den Zweck des Anrufs.",
+                    "criterion": "Höfliche Vorstellung und Angebotsanfrage"
+                  },
+                  {
+                    "prompt": "Um welchen Artikel geht es?",
+                    "hint": "Nennen Sie 24 Ordner.",
+                    "criterion": "Artikel und Menge"
+                  },
+                  {
+                    "prompt": "Bis wann benötigen Sie die Ware?",
+                    "hint": "Nennen Sie den 18. Juni als Lieferfrist.",
+                    "criterion": "Liefertermin"
+                  },
+                  {
+                    "prompt": "Welche Angaben soll das Angebot enthalten?",
+                    "hint": "Erfragen Sie Preis, Lieferkosten und Zahlungsbedingungen.",
+                    "criterion": "Drei Angebotsbestandteile"
+                  },
+                  {
+                    "prompt": "Ich prüfe das und melde mich schriftlich.",
+                    "hint": "Bitten Sie um Rückmeldung bis 12. Juni und bedanken Sie sich.",
+                    "criterion": "Rückmeldefrist und höflicher Abschluss"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Vorstellung und Angebotsanfrage",
+                "Artikel und Menge",
+                "Liefertermin",
+                "Drei Angebotsbestandteile",
+                "Rückmeldefrist und höflicher Abschluss"
+              ],
+              "model": "Stellen Sie sich vor und nennen Sie den Zweck des Anrufs. Nennen Sie 24 Ordner. Nennen Sie den 18. Juni als Lieferfrist. Erfragen Sie Preis, Lieferkosten und Zahlungsbedingungen. Bitten Sie um Rückmeldung bis 12. Juni und bedanken Sie sich.",
+              "grammar": {
+                "title": "Formal noun-verb combinations",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ ein Angebot. (um/für)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir freuen uns ___ Ihre Rückmeldung. (über/mit)",
+                    "accepted": [
+                      "über"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie uns den Preis ___? (mitteilen)",
+                    "accepted": [
+                      "mitteilen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch02-task02",
+              "type": "text",
+              "title": "Betreff und Einleitung",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "Referenz B-42: 24 Ordner, Angebot erbeten.",
+              "instruction": "Write a concise subject line and a formal opening sentence.",
+              "model": "Betreff: Angebotsanfrage B-42 – 24 Ordner\nSehr geehrte Frau Neumann, wir bitten um ein Angebot für 24 Ordner.",
+              "checklist": [
+                "Meaningful subject",
+                "Formal greeting",
+                "Purpose and quantity"
+              ],
+              "grammar": {
+                "title": "Subordinate clauses and deadlines",
+                "items": [
+                  {
+                    "prompt": "Sehr geehrte Frau Neumann, wir ___ ein Angebot. (benötigen)",
+                    "accepted": [
+                      "benötigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten um ___ Kostenvoranschlag. (ein, Akkusativ)",
+                    "accepted": [
+                      "einen"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Mühe. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch02-task03",
+              "type": "choice",
+              "title": "Anfrage oder Bestellung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kollege fragt, ob die Bestellung bereits verbindlich ist. Ein Angebot wurde noch nicht erhalten.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ja, die Ware ist bestellt.",
+                "Nein, wir haben bisher nur ein Angebot angefragt.",
+                "Ich bestätige die Zahlung."
+              ],
+              "correct": 1,
+              "explanation": "An enquiry does not establish a binding order.",
+              "grammar": {
+                "title": "Formal noun-verb combinations",
+                "items": [
+                  {
+                    "prompt": "Falls Sie Rückfragen ___, melden Sie sich bitte. (haben)",
+                    "accepted": [
+                      "haben"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bestellung ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir haben ein Angebot ___. (anfragen)",
+                    "accepted": [
+                      "angefragt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch02-task04",
+              "type": "form",
+              "title": "Anfrage im Büroregister",
+              "format": "Anfrage B-42 · Büromaterial",
+              "situation": "Referenz: B-42\nArtikel: Ordner\nMenge: 24 Stück\nLiefertermin: 18. Juni\nRückmeldung bis: 12. Juni\nKontakt: Frau Neumann\nStatus: Angebot ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "B-42"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Artikel",
+                  "accepted": [
+                    "Ordner"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Menge",
+                  "accepted": [
+                    "24 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Liefertermin",
+                  "accepted": [
+                    "18. Juni"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Rückmeldung bis",
+                  "accepted": [
+                    "12. Juni"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Frau Neumann"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Angebot ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Subordinate clauses and deadlines",
+                "items": [
+                  {
+                    "prompt": "Die Ware wird bis ___ 18. Juni benötigt. (zum/zur)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "Bitte nennen Sie ___ Einzelpreis. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rückmeldung erfolgt am zwölften ___. (Juni)",
+                    "accepted": [
+                      "Juni"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch02-task05",
+              "type": "text",
+              "title": "Formelle Angebotsanfrage",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: B-42\nArtikel: Ordner\nMenge: 24 Stück\nLiefertermin: 18. Juni\nRückmeldung bis: 12. Juni\nKontakt: Frau Neumann\nStatus: Angebot ausstehend",
+              "instruction": "Write 70–90 words requesting an offer for 24 binders, reference B-42, delivery by 18 June, price, delivery costs, payment terms and reply by 12 June.",
+              "model": "Sehr geehrte Frau Neumann, unter der Referenz B-42 bitten wir um ein Angebot für 24 Ordner. Wir benötigen die Ware bis zum 18. Juni. Bitte teilen Sie uns den Einzel- und Gesamtpreis, die Lieferkosten sowie die geltenden Zahlungsbedingungen mit. Könnten Sie außerdem bestätigen, ob die Lieferung bis zu diesem Termin möglich ist? Wir würden uns über eine Rückmeldung bis zum 12. Juni freuen. Vielen Dank im Voraus. Mit freundlichen Grüßen",
+              "checklist": [
+                "Formal email",
+                "Reference and quantity",
+                "Delivery deadline",
+                "Price, costs, payment terms",
+                "Reply deadline"
+              ],
+              "grammar": {
+                "title": "Formal noun-verb combinations",
+                "items": [
+                  {
+                    "prompt": "Können Sie bestätigen, ob die Lieferung möglich ___? (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ uns über eine Rückmeldung freuen. (würden)",
+                    "accepted": [
+                      "würden"
+                    ]
+                  },
+                  {
+                    "prompt": "Mit freundlichen ___. (Gruß, Plural Dativ)",
+                    "accepted": [
+                      "Grüßen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -7213,7 +9225,18 @@
       "title": "Deutsch für Logistik und Transport",
       "level": "A2–B1",
       "syllabus": [
-        "Warenannahme und Lieferkontrolle"
+        "Warenannahme und Lieferkontrolle",
+        "Lagerbestand und Inventur",
+        "Lagerorte und Kommissionierung",
+        "Verpackung und Versand",
+        "Transportaufträge verstehen",
+        "Liefertermine abstimmen",
+        "Retouren bearbeiten",
+        "Beschädigungen dokumentieren",
+        "Bestandsabweichungen klären",
+        "Schichtübergabe im Lager",
+        "Kunden- und Speditionskontakt",
+        "Logistiksimulation"
       ],
       "chapters": [
         {
@@ -7712,6 +9735,498 @@
               "example": "Bitte ergänzen Sie einen Vermerk."
             }
           }
+        },
+        {
+          "id": "logistics-ch02",
+          "title": "Lagerbestand und Inventur",
+          "english": "Stock and inventory",
+          "objectives": [
+            "Understand the stock and inventory workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Inventurliste I-76 · Artikel K-210",
+            "scenario": "Die Bestandsliste nennt 48 Kartons. Bei der Zählung werden 45 Kartons festgestellt. Dokumentieren Sie die Differenz und klären Sie den weiteren Prüfauftrag mit der Lagerleitung.",
+            "outcome": "Ein sachlicher Inventurvermerk mit Soll-, Ist- und Differenzmenge."
+          },
+          "lecture": {
+            "title": "Lagerbestand und Inventur",
+            "url": "",
+            "notes": [
+              "Sollbestand is the quantity in the system; Istbestand is the counted quantity. A discrepancy is not proof of theft or loss.",
+              "Use es fehlen + plural noun: Es fehlen drei Kartons. For one item use es fehlt ein Karton.",
+              "Location answers wo? and uses dative: im Regal, auf der Palette. Movement toward a place answers wohin? and uses accusative.",
+              "A stock report should give the article, location, both quantities and whether a recount has been completed. Do not adjust inventory without the responsible team's instruction."
+            ],
+            "workplaceDocument": {
+              "title": "Inventurliste I-76 · Artikel K-210",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Inventurnummer",
+                  "I-76"
+                ],
+                [
+                  "Artikel",
+                  "K-210"
+                ],
+                [
+                  "Lagerort",
+                  "Regal B-4"
+                ],
+                [
+                  "Sollbestand",
+                  "48 Kartons"
+                ],
+                [
+                  "Istbestand",
+                  "45 Kartons"
+                ],
+                [
+                  "Differenz",
+                  "3 Kartons fehlen"
+                ],
+                [
+                  "Status",
+                  "Nachzählung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Lagerleitung Herr Roth",
+                "line": "Guten Morgen, welchen Artikel zählen Sie?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie Artikel K-210 und den Lagerort."
+              },
+              {
+                "speaker": "Lagerleitung Herr Roth",
+                "line": "Wie viele Kartons stehen laut Liste dort?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie den Sollbestand."
+              },
+              {
+                "speaker": "Lagerleitung Herr Roth",
+                "line": "Und wie viele haben Sie gezählt?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Nennen Sie den Istbestand."
+              },
+              {
+                "speaker": "Lagerleitung Herr Roth",
+                "line": "Wie groß ist die Differenz?"
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Erklären Sie, dass drei Kartons fehlen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Quantity and plural agreement",
+              "rule": "es fehlt + singular; es fehlen + plural",
+              "examples": [
+                "Es fehlt ein Karton.",
+                "Es fehlen drei Kartons."
+              ],
+              "structure": "es fehlt + singular; es fehlen + plural",
+              "contrast": "Es fehlt ein Karton. / Es fehlen drei Kartons.",
+              "mistake": "Es fehlt drei Kartons.",
+              "correction": "Es fehlen drei Kartons.",
+              "practice": "State the difference between the recorded and counted quantities."
+            },
+            {
+              "title": "Two-way prepositions",
+              "rule": "wo? + dative; wohin? + accusative",
+              "examples": [
+                "Die Ware liegt im Regal.",
+                "Die Ware kommt ins Regal."
+              ],
+              "structure": "wo? + dative; wohin? + accusative",
+              "contrast": "Die Ware liegt im Regal. / Die Ware kommt ins Regal.",
+              "mistake": "Die Ware liegt ins Regal.",
+              "correction": "Die Ware liegt im Regal.",
+              "practice": "Describe the stock location precisely."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Sollbestand",
+              "expected stock"
+            ],
+            [
+              "der Istbestand",
+              "actual stock"
+            ],
+            [
+              "die Inventur",
+              "inventory count"
+            ],
+            [
+              "die Nachzählung",
+              "recount"
+            ],
+            [
+              "das Regal",
+              "shelf"
+            ],
+            [
+              "der Lagerort",
+              "storage location"
+            ],
+            [
+              "die Differenz",
+              "difference"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Artikel",
+              "item"
+            ],
+            [
+              "die Artikelnummer",
+              "item number"
+            ],
+            [
+              "die Bestandsliste",
+              "stock list"
+            ],
+            [
+              "der Bestand",
+              "stock"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Palette",
+              "pallet"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Zählung",
+              "count"
+            ],
+            [
+              "die Lagerleitung",
+              "warehouse lead"
+            ],
+            [
+              "die Kontrolle",
+              "check"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Sollbestand": {
+              "forms": "die Sollbestände",
+              "example": "Der Sollbestand beträgt 48 Kartons."
+            },
+            "der Istbestand": {
+              "forms": "die Istbestände",
+              "example": "Der Istbestand beträgt 45 Kartons."
+            },
+            "die Inventur": {
+              "forms": "die Inventuren",
+              "example": "Heute findet die Inventur statt."
+            },
+            "die Nachzählung": {
+              "forms": "die Nachzählungen",
+              "example": "Eine Nachzählung steht noch aus."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch02-task01",
+              "type": "speaking",
+              "title": "Stock and inventory – KI-Sprechen",
+              "format": "Inventurliste I-76 · Artikel K-210",
+              "situation": "Ihre Rolle: Lagermitarbeiter/in. Die Bestandsliste nennt 48 Kartons. Bei der Zählung werden 45 Kartons festgestellt. Dokumentieren Sie die Differenz und klären Sie den weiteren Prüfauftrag mit der Lagerleitung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Lagermitarbeiter/in",
+                "partner": "Lagerleitung Herr Roth",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, welchen Artikel zählen Sie?",
+                    "hint": "Nennen Sie Artikel K-210 und den Lagerort.",
+                    "criterion": "Artikel und Lagerort"
+                  },
+                  {
+                    "prompt": "Wie viele Kartons stehen laut Liste dort?",
+                    "hint": "Nennen Sie den Sollbestand.",
+                    "criterion": "48 Kartons"
+                  },
+                  {
+                    "prompt": "Und wie viele haben Sie gezählt?",
+                    "hint": "Nennen Sie den Istbestand.",
+                    "criterion": "45 Kartons"
+                  },
+                  {
+                    "prompt": "Wie groß ist die Differenz?",
+                    "hint": "Erklären Sie, dass drei Kartons fehlen.",
+                    "criterion": "Differenz korrekt"
+                  },
+                  {
+                    "prompt": "Bitte vermerken Sie das. Wir klären die Nachzählung.",
+                    "hint": "Bestätigen Sie den Vermerk und den offenen Status.",
+                    "criterion": "Dokumentation und offene Nachzählung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Artikel und Lagerort",
+                "48 Kartons",
+                "45 Kartons",
+                "Differenz korrekt",
+                "Dokumentation und offene Nachzählung"
+              ],
+              "model": "Nennen Sie Artikel K-210 und den Lagerort. Nennen Sie den Sollbestand. Nennen Sie den Istbestand. Erklären Sie, dass drei Kartons fehlen. Bestätigen Sie den Vermerk und den offenen Status.",
+              "grammar": {
+                "title": "Quantity and plural agreement",
+                "items": [
+                  {
+                    "prompt": "Es ___ drei Kartons. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Es ___ ein Karton. (fehlen)",
+                    "accepted": [
+                      "fehlt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Artikel liegt in ___ Regal. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch02-task02",
+              "type": "text",
+              "title": "Bestandsabweichung melden",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "Soll: 48 Kartons; Ist: 45 Kartons; Regal B-4.",
+              "instruction": "Write two sentences comparing both quantities and stating the difference.",
+              "model": "Laut Liste sollen 48 Kartons im Regal B-4 stehen. Gezählt wurden 45 Kartons; es fehlen drei.",
+              "checklist": [
+                "Expected and actual",
+                "Three missing",
+                "Location"
+              ],
+              "grammar": {
+                "title": "Two-way prepositions",
+                "items": [
+                  {
+                    "prompt": "Laut Liste ___ 48 Kartons vorhanden sein. (sollen)",
+                    "accepted": [
+                      "sollen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir haben 45 Kartons ___. (zählen)",
+                    "accepted": [
+                      "gezählt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Differenz ___ drei Kartons. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch02-task03",
+              "type": "choice",
+              "title": "Ungeklärte Differenz",
+              "format": "Berufliche Entscheidung",
+              "situation": "Sie finden weniger Kartons als in der Liste. Eine Nachzählung steht aus.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich ändere den Bestand ohne Rücksprache.",
+                "Ich melde die Differenz und vermerke, dass die Nachzählung noch aussteht.",
+                "Ich bestätige, dass alle Kartons vorhanden sind."
+              ],
+              "correct": 1,
+              "explanation": "Report the count without inventing a cause or decision.",
+              "grammar": {
+                "title": "Quantity and plural agreement",
+                "items": [
+                  {
+                    "prompt": "Die Nachzählung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde die Differenz ___ der Lagerleitung. (bei/auf)",
+                    "accepted": [
+                      "bei"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch02-task04",
+              "type": "form",
+              "title": "Inventurliste übertragen",
+              "format": "Inventurliste I-76 · Artikel K-210",
+              "situation": "Inventurnummer: I-76\nArtikel: K-210\nLagerort: Regal B-4\nSollbestand: 48 Kartons\nIstbestand: 45 Kartons\nDifferenz: 3 Kartons fehlen\nStatus: Nachzählung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Inventurnummer",
+                  "accepted": [
+                    "I-76"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Artikel",
+                  "accepted": [
+                    "K-210"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Lagerort",
+                  "accepted": [
+                    "Regal B-4"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Sollbestand",
+                  "accepted": [
+                    "48 Kartons"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Istbestand",
+                  "accepted": [
+                    "45 Kartons"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Differenz",
+                  "accepted": [
+                    "3 Kartons fehlen"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Nachzählung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Two-way prepositions",
+                "items": [
+                  {
+                    "prompt": "Die Kartons stehen auf ___ Palette. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ware kommt in ___ Regal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ den Lagerort. (notieren)",
+                    "accepted": [
+                      "notieren"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch02-task05",
+              "type": "text",
+              "title": "Inventurvermerk",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Inventurnummer: I-76\nArtikel: K-210\nLagerort: Regal B-4\nSollbestand: 48 Kartons\nIstbestand: 45 Kartons\nDifferenz: 3 Kartons fehlen\nStatus: Nachzählung ausstehend",
+              "instruction": "Write 45–65 words using I-76, K-210, B-4, expected 48, counted 45, three missing, recount pending.",
+              "model": "Bei der Inventur I-76 wurde der Artikel K-210 im Regal B-4 gezählt. Laut Bestandsliste sollen 48 Kartons vorhanden sein. Tatsächlich wurden 45 Kartons gezählt. Es fehlen drei Kartons. Die Abweichung wird der Lagerleitung gemeldet. Eine Nachzählung steht noch aus; die Ursache der Differenz ist nicht bestätigt.",
+              "checklist": [
+                "References",
+                "Location",
+                "Both quantities and difference",
+                "Recount pending"
+              ],
+              "grammar": {
+                "title": "Quantity and plural agreement",
+                "items": [
+                  {
+                    "prompt": "Der Sollbestand beträgt 48 ___. (Karton, Plural)",
+                    "accepted": [
+                      "Kartons"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir melden, dass drei Kartons ___. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -7721,7 +10236,18 @@
       "title": "Deutsch für Beruf und Ausbildung",
       "level": "A2–B1",
       "syllabus": [
-        "Der erste Arbeitstag"
+        "Der erste Arbeitstag",
+        "Regeln und Pflichten am Arbeitsplatz",
+        "Arbeitszeiten und Dienstpläne",
+        "Berufsschule und Lernaufgaben",
+        "Arbeitsanweisungen verstehen",
+        "Kommunikation im Team",
+        "Berichtsheft und Ausbildungsnachweis",
+        "Abwesenheit und Krankmeldung",
+        "Feedback und Rückfragen",
+        "Konflikte respektvoll klären",
+        "Berufliche Entwicklung",
+        "Ausbildungssimulation"
       ],
       "chapters": [
         {
@@ -8209,6 +10735,487 @@
               "example": "Ich sende meine Krankmeldung an die zuständige Person."
             }
           }
+        },
+        {
+          "id": "ausbildung-ch02",
+          "title": "Regeln und Pflichten am Arbeitsplatz",
+          "english": "Workplace rules and responsibilities",
+          "objectives": [
+            "Understand the workplace rules and responsibilities workplace scenario.",
+            "Ask and respond to professional questions in German.",
+            "Read and record confirmed workplace information.",
+            "Produce a clear professional written response."
+          ],
+          "mission": {
+            "title": "Einarbeitungsplan · Woche 2",
+            "scenario": "Sie sind Alex in der zweiten Ausbildungswoche. Frau Hoffmann erklärt die fiktiven betrieblichen Regeln. Fragen Sie nach Zuständigkeiten, Pausen und dem Ausbildungsnachweis. Bei Unklarheiten fragen Sie nach, statt Regeln zu erraten.",
+            "outcome": "Eine verständliche Zusammenfassung der vereinbarten Regeln und eine höfliche Rückfrage."
+          },
+          "lecture": {
+            "title": "Regeln und Pflichten am Arbeitsplatz",
+            "url": "",
+            "notes": [
+              "Müssen describes an obligation, dürfen permission and sollen an instruction. These examples refer only to the fictional workplace rules, not legal requirements.",
+              "Use sich melden, sich informieren and sich notieren correctly: Ich melde mich; ich notiere mir die Zeit.",
+              "Use um for a clock time and vor for an earlier point in time. Say vor Arbeitsbeginn when describing the fictional absence notice.",
+              "When unsure, ask respectfully: Habe ich das richtig verstanden? Keep confirmed facts separate from your assumptions."
+            ],
+            "workplaceDocument": {
+              "title": "Einarbeitungsplan · Woche 2",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Arbeitsbeginn",
+                  "08:00 Uhr"
+                ],
+                [
+                  "Teamrunde",
+                  "08:15 Uhr"
+                ],
+                [
+                  "Pause",
+                  "12:00–12:30 Uhr"
+                ],
+                [
+                  "Berichtsheft",
+                  "Freitag"
+                ],
+                [
+                  "Ansprechpartnerin",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Abwesenheit",
+                  "Vor Arbeitsbeginn melden"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Ausbilderin Frau Hoffmann",
+                "line": "Guten Morgen, Alex. Heute besprechen wir die Regeln."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie höflich nach Arbeitsbeginn und Teamrunde."
+              },
+              {
+                "speaker": "Ausbilderin Frau Hoffmann",
+                "line": "Wir beginnen um acht, die Teamrunde ist um 08:15 Uhr."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Fragen Sie, wann die Pause stattfindet."
+              },
+              {
+                "speaker": "Ausbilderin Frau Hoffmann",
+                "line": "Von zwölf bis halb eins. Am Freitag sehen wir Ihr Berichtsheft an."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Bestätigen Sie Pause und Berichtsheft-Termin."
+              },
+              {
+                "speaker": "Ausbilderin Frau Hoffmann",
+                "line": "Wenn Sie fehlen, melden Sie sich bitte vor Arbeitsbeginn bei mir."
+              },
+              {
+                "speaker": "Lernhinweis",
+                "line": "Bestätigen Sie die Regel und fragen Sie bei Unklarheiten nach."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Modal verbs",
+              "rule": "müssen / sollen / dürfen + infinitive at end",
+              "examples": [
+                "Ich muss mich vor Arbeitsbeginn melden."
+              ],
+              "structure": "müssen / sollen / dürfen + infinitive at end",
+              "contrast": "Ich muss mich vor Arbeitsbeginn melden.",
+              "mistake": "Ich muss melde mich.",
+              "correction": "Ich muss mich melden.",
+              "practice": "Explain one fictional workplace responsibility."
+            },
+            {
+              "title": "Reflexive pronouns and time",
+              "rule": "ich → mich/mir; um + time; vor + dative",
+              "examples": [
+                "Ich melde mich vor Arbeitsbeginn. Ich notiere mir den Termin."
+              ],
+              "structure": "ich → mich/mir; um + time; vor + dative",
+              "contrast": "Ich melde mich vor Arbeitsbeginn. Ich notiere mir den Termin.",
+              "mistake": "Ich melde mir bei Frau Hoffmann.",
+              "correction": "Ich melde mich bei Frau Hoffmann.",
+              "practice": "Ask how to report an absence."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Pflicht",
+              "responsibility"
+            ],
+            [
+              "die Regel",
+              "rule"
+            ],
+            [
+              "das Berichtsheft",
+              "training diary"
+            ],
+            [
+              "die Teamrunde",
+              "team briefing"
+            ],
+            [
+              "der Arbeitsbeginn",
+              "start of work"
+            ],
+            [
+              "die Pause",
+              "break"
+            ],
+            [
+              "die Abwesenheit",
+              "absence"
+            ],
+            [
+              "die Einarbeitung",
+              "onboarding"
+            ],
+            [
+              "der Ausbildungsnachweis",
+              "training record"
+            ],
+            [
+              "die Anweisung",
+              "instruction"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "die Erlaubnis",
+              "permission"
+            ],
+            [
+              "die Verantwortung",
+              "responsibility"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Pünktlichkeit",
+              "punctuality"
+            ],
+            [
+              "die Ansprechpartnerin",
+              "contact person"
+            ],
+            [
+              "die Meldung",
+              "notification"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Pflicht": {
+              "forms": "die Pflichten",
+              "example": "Ich möchte meine Pflichten verstehen."
+            },
+            "die Regel": {
+              "forms": "die Regeln",
+              "example": "Welche Regeln gelten im Team?"
+            },
+            "das Berichtsheft": {
+              "forms": "die Berichtshefte",
+              "example": "Wann soll ich das Berichtsheft vorlegen?"
+            },
+            "die Teamrunde": {
+              "forms": "die Teamrunden",
+              "example": "Die Teamrunde beginnt um 08:15 Uhr."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch02-task01",
+              "type": "speaking",
+              "title": "Workplace rules and responsibilities – KI-Sprechen",
+              "format": "Einarbeitungsplan · Woche 2",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Sie sind Alex in der zweiten Ausbildungswoche. Frau Hoffmann erklärt die fiktiven betrieblichen Regeln. Fragen Sie nach Zuständigkeiten, Pausen und dem Ausbildungsnachweis. Bei Unklarheiten fragen Sie nach, statt Regeln zu erraten.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Ausbilderin Frau Hoffmann",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, Alex. Heute besprechen wir die Regeln.",
+                    "hint": "Fragen Sie höflich nach Arbeitsbeginn und Teamrunde.",
+                    "criterion": "Arbeitsbeginn und Teamrunde"
+                  },
+                  {
+                    "prompt": "Wir beginnen um acht, die Teamrunde ist um 08:15 Uhr.",
+                    "hint": "Fragen Sie, wann die Pause stattfindet.",
+                    "criterion": "Pause erfragen"
+                  },
+                  {
+                    "prompt": "Von zwölf bis halb eins. Am Freitag sehen wir Ihr Berichtsheft an.",
+                    "hint": "Bestätigen Sie Pause und Berichtsheft-Termin.",
+                    "criterion": "Pause und Freitag"
+                  },
+                  {
+                    "prompt": "Wenn Sie fehlen, melden Sie sich bitte vor Arbeitsbeginn bei mir.",
+                    "hint": "Bestätigen Sie die Regel und fragen Sie bei Unklarheiten nach.",
+                    "criterion": "Abwesenheitsregel und Kontakt"
+                  },
+                  {
+                    "prompt": "Genau. Haben Sie alles verstanden?",
+                    "hint": "Fassen Sie die wichtigsten Regeln zusammen und bedanken Sie sich.",
+                    "criterion": "Zeit, Pause, Berichtsheft, Meldung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Arbeitsbeginn und Teamrunde",
+                "Pause erfragen",
+                "Pause und Freitag",
+                "Abwesenheitsregel und Kontakt",
+                "Zeit, Pause, Berichtsheft, Meldung"
+              ],
+              "model": "Fragen Sie höflich nach Arbeitsbeginn und Teamrunde. Fragen Sie, wann die Pause stattfindet. Bestätigen Sie Pause und Berichtsheft-Termin. Bestätigen Sie die Regel und fragen Sie bei Unklarheiten nach. Fassen Sie die wichtigsten Regeln zusammen und bedanken Sie sich.",
+              "grammar": {
+                "title": "Modal verbs",
+                "items": [
+                  {
+                    "prompt": "Ich ___ um acht Uhr anfangen. (müssen)",
+                    "accepted": [
+                      "muss"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Regeln beachten. (sollen)",
+                    "accepted": [
+                      "sollen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch02-task02",
+              "type": "text",
+              "title": "Höfliche Rückfrage",
+              "format": "Kurze berufliche Nachricht",
+              "situation": "Sie wissen nicht, ob Sie das Berichtsheft am Freitag morgens oder nachmittags vorlegen sollen.",
+              "instruction": "Write two polite sentences asking for clarification.",
+              "model": "Frau Hoffmann, soll ich das Berichtsheft am Freitag morgens oder nachmittags vorlegen? Vielen Dank für Ihre Hilfe.",
+              "checklist": [
+                "Ask timing",
+                "Formal polite register"
+              ],
+              "grammar": {
+                "title": "Reflexive pronouns and time",
+                "items": [
+                  {
+                    "prompt": "Ich notiere ___ die Uhrzeit. (Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  },
+                  {
+                    "prompt": "Wann ___ ich das Berichtsheft vorlegen? (sollen)",
+                    "accepted": [
+                      "soll"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bedanke ___ für Ihre Hilfe. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch02-task03",
+              "type": "choice",
+              "title": "Unklare Regel",
+              "format": "Berufliche Entscheidung",
+              "situation": "Sie haben die Regel zur Abwesenheit nicht verstanden.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich frage Frau Hoffmann nach und notiere mir die bestätigte Regel.",
+                "Ich erfinde eine eigene Regel.",
+                "Ich bleibe ohne Nachricht zu Hause."
+              ],
+              "correct": 0,
+              "explanation": "Ask the designated person rather than guessing.",
+              "grammar": {
+                "title": "Modal verbs",
+                "items": [
+                  {
+                    "prompt": "Ich ___ bei Unklarheiten nach. (nachfragen)",
+                    "accepted": [
+                      "frage"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Regel nicht erfinden. (dürfen)",
+                    "accepted": [
+                      "dürfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich habe die Regel ___. (verstehen)",
+                    "accepted": [
+                      "verstanden"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch02-task04",
+              "type": "form",
+              "title": "Einarbeitungsplan verstehen",
+              "format": "Einarbeitungsplan · Woche 2",
+              "situation": "Arbeitsbeginn: 08:00 Uhr\nTeamrunde: 08:15 Uhr\nPause: 12:00–12:30 Uhr\nBerichtsheft: Freitag\nAnsprechpartnerin: Frau Hoffmann\nAbwesenheit: Vor Arbeitsbeginn melden",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Arbeitsbeginn",
+                  "accepted": [
+                    "08:00 Uhr",
+                    "08:00"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Teamrunde",
+                  "accepted": [
+                    "08:15 Uhr",
+                    "08:15"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Pause",
+                  "accepted": [
+                    "12:00–12:30 Uhr",
+                    "12:00–12:30"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Berichtsheft",
+                  "accepted": [
+                    "Freitag"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Ansprechpartnerin",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Abwesenheit",
+                  "accepted": [
+                    "Vor Arbeitsbeginn melden"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Reflexive pronouns and time",
+                "items": [
+                  {
+                    "prompt": "Die Teamrunde beginnt ___ 08:15 Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Pause ist ___ zwölf bis halb eins. (von/um)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "___ Freitag bespreche ich das Berichtsheft. (am/um)",
+                    "accepted": [
+                      "Am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch02-task05",
+              "type": "text",
+              "title": "Wochenregeln zusammenfassen",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Arbeitsbeginn: 08:00 Uhr\nTeamrunde: 08:15 Uhr\nPause: 12:00–12:30 Uhr\nBerichtsheft: Freitag\nAnsprechpartnerin: Frau Hoffmann\nAbwesenheit: Vor Arbeitsbeginn melden",
+              "instruction": "Write 45–65 words in first person: start 08:00, team round 08:15, break 12:00–12:30, diary Friday, report absence to Frau Hoffmann before work.",
+              "model": "Ich beginne um acht Uhr mit der Arbeit. Um 08:15 Uhr nehme ich an der Teamrunde teil. Meine Pause ist von zwölf bis halb eins. Am Freitag bespreche ich mein Berichtsheft mit Frau Hoffmann. Wenn ich fehle, muss ich mich vor Arbeitsbeginn bei ihr melden. Bei Fragen wende ich mich an sie.",
+              "checklist": [
+                "First person",
+                "Start and team meeting",
+                "Break and diary",
+                "Absence contact"
+              ],
+              "grammar": {
+                "title": "Modal verbs",
+                "items": [
+                  {
+                    "prompt": "Wenn ich fehle, ___ ich mich vorher. (melden)",
+                    "accepted": [
+                      "melde"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich wende mich ___ Frau Hoffmann. (an/auf)",
+                    "accepted": [
+                      "an"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Hilfe. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     }
