@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { getBackendUrl } from "../services/backendUrl";
 import { getActionCodeSettings, reload, sendEmailVerification } from "../firebase";
+import { linkedinCertificationUrl, linkedinShareUrl } from "../lib/linkedinCredentials";
 
 const LEVELS = ["A1", "A2", "B1"];
 
@@ -40,6 +41,13 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
   const [verifiedEmail, setVerifiedEmail] = useState(Boolean(user?.emailVerified));
   const [verificationBusy, setVerificationBusy] = useState("");
   const [verificationNotice, setVerificationNotice] = useState("");
+  // A successful document response does not imply a publicly verifiable credential.
+  // Only use a trusted, server-issued verification URL if the student record has one.
+  const linkedCredentials = studentProfile?.verifiedCredentials || {};
+  const certificateRecord = linkedCredentials?.german?.[level] || null;
+  const publicCredentialUrl = certificateRecord?.verified === true ? certificateRecord?.publicUrl : "";
+  const credentialUrl = publicCredentialUrl ? linkedinCertificationUrl({ level, credentialUrl: publicCredentialUrl, credentialId: certificateRecord?.id, issuedAt: certificateRecord?.issuedAt }) : "";
+  const shareUrl = publicCredentialUrl ? linkedinShareUrl(publicCredentialUrl) : "";
 
   useEffect(() => {
     setVerifiedEmail(Boolean(user?.emailVerified));
@@ -206,6 +214,23 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
           </button>
         </article>
       </div>
+
+      <section aria-label="LinkedIn certificate sharing" style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
+        <strong>LinkedIn credentials</strong>
+        <p style={{ margin: 0, fontSize: 13, color: "#475569" }}>
+          Add a verified Falowen certificate to your LinkedIn profile or share its public verification page. Your academic record is never posted automatically.
+        </p>
+        {verifiedEmail && !trialReason && credentialUrl ? (
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href={credentialUrl} target="_blank" rel="noopener noreferrer" style={{ background: "#0a66c2", color: "#fff", padding: "10px 14px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>Add certificate to LinkedIn</a>
+            {shareUrl && <a href={shareUrl} target="_blank" rel="noopener noreferrer" style={{ border: "1px solid #0a66c2", color: "#0a66c2", padding: "10px 14px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>Share verified credential</a>}
+          </div>
+        ) : (
+          <p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>
+            LinkedIn sharing becomes available once Falowen has issued a publicly verifiable certificate for this level. Downloading a PDF alone does not make a certificate publicly verifiable.
+          </p>
+        )}
+      </section>
 
       <p style={{ margin: 0, color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>
         Academic downloads cover German A1–B1. Kiswahili documents require their own
