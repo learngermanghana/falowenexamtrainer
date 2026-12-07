@@ -10,7 +10,7 @@ function fail(message,status=400){throw Object.assign(new Error(message),{status
 function textAnswer(value,max=2500){if(typeof value!=="string"||!value.trim()||value.length>max)fail("Complete every answer within the allowed length.");return value.trim();}
 function getUnit(course,id){
  const chapter=course.chapters.find(c=>c.id===id);
- if(chapter)return {id,title:chapter.title,sections:chapter.tasks.map(t=>({id:t.id,title:t.title,task:t,grammar:t.grammar,taskMax:10,grammarMax:10}))};
+ if(chapter){const workplace=chapter.assessmentMode==="workplace";return {id,title:chapter.title,sections:chapter.tasks.map(t=>({id:t.id,title:t.title,task:t,grammar:workplace?null:t.grammar,taskMax:workplace?20:10,grammarMax:workplace?0:10}))};}
  const final=course.finalAssessment;
  if(final?.id===id)return {id,title:final.title,final:true,sections:final.sections.map(s=>({id:s.id,title:s.label,task:s.task,grammar:s.grammar,taskMax:s.task?20:0,grammarMax:s.grammar?20:0}))};
  return null;
@@ -61,7 +61,7 @@ async function mark(prepared,chat){
  return {score,passed:score>=PASS,parts};
 }
 const courseRef=(db,uid,id)=>db.collection("professionalMarking").doc(digest([uid,id]));
-function registerProfessionalMarking(app,{db,wrap,authorize,courseFor,enrolled,canReadCourse,chat}){
+function registerProfessionalMarking(app,{db,wrap,authorize,authorizePreview=()=>false,courseFor,enrolled,canReadCourse,chat}){
  const allowed=async(user,id)=>{const course=courseFor(id);if(!course||!await authorize(user,id))fail("Verified active course access required.",403);return course;};
  const route=handler=>wrap(async(req,res,user)=>{try{return await handler(req,res,user);}catch(e){if(e.status)return res.status(e.status).json({error:e.message});throw e;}});
  app.get("/professional/results/:courseId",route(async(req,res,user)=>{
@@ -72,6 +72,26 @@ function registerProfessionalMarking(app,{db,wrap,authorize,courseFor,enrolled,c
   const id=req.params.courseId,course=await allowed(user,id),unit=getUnit(course,req.params.unitId);if(!unit)fail("Unknown chapter.",404);
   const snap=await courseRef(db,user.uid,id).collection("units").doc(unit.id).collection("attempts").orderBy("number","desc").limit(50).get();
   return res.json({attempts:snap.docs.map(d=>d.data())});
+ }));
+ // Owner-only diagnostic. Uses canonical tasks and real transcript receipts, but
+ // does not write learner grades, unlock chapters, or create paid enrollments.
+ app.post("/professional/preview-mark-chapter",route(async(req,res,user)=>{
+  if(!await authorizePreview(user))fail("Owner preview access required.",403);
+  const body=req.body||{},id=body.courseId,course=courseFor(id),unit=course&&getUnit(course,body.unitId);
+  if(!unit||unit.final)fail("Unknown preview chapter.",404);
+  const prepared=prepare(unit,body);await validateSpeechReceipts(db,user.uid,id,unit,body);
+  const root=courseRef(db,user.uid,id),ref=root.collection("preview").doc("marking"),token=randomUUID(),now=Date.now();
+  await db.runTransaction(async tx=>{
+   const old=(await tx.get(ref)).data()||{};
+   if(old.pending?.until>now)fail("Preview marking is already running.",409);
+   if(old.lastStartedAt&&now-old.lastStartedAt<COOLDOWN)fail("Please review the preview before trying again.",429);
+   tx.set(ref,{pending:{token,until:now+LEASE},lastStartedAt:now},{merge:true});
+  });
+  try{
+   const graded=await mark(prepared,chat);
+   return res.json({result:{...graded,number:1,unitId:unit.id,title:unit.title,markedAt:Date.now(),preview:true}});
+  }catch(e){return res.status(503).json({error:"Technical preview marking error. Your draft is still available."});}
+  finally{await db.runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.data()?.pending?.token===token)tx.set(ref,{pending:null},{merge:true});}).catch(()=>{});}
  }));
  app.post("/professional/mark-chapter",route(async(req,res,user)=>{
   const body=req.body||{},id=body.courseId,course=await allowed(user,id),unit=getUnit(course,body.unitId);
