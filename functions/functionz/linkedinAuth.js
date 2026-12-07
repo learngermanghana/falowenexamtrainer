@@ -12,7 +12,7 @@ const config = () => {
 };
 const sign = (value, secret) => crypto.createHmac("sha256",secret).update("falowen-linkedin-v1:"+value).digest("base64url");
 function makeState(mode, uid, proofHash, secret) {
-  const body=Buffer.from(JSON.stringify({mode,uid,proofHash,nonce:random(),exp:Date.now()+600000})).toString("base64url");
+  const body=Buffer.from(JSON.stringify({mode,uidHash:uid?digest(uid):null,proofHash,nonce:random(),exp:Date.now()+600000})).toString("base64url");
   return body+"."+sign(body,secret);
 }
 function readState(state, proof, secret) {
@@ -91,11 +91,12 @@ function registerLinkedInRoutes(app,{admin,requireAuthenticatedUser,getFirestore
     if(!cfg)return res.status(503).json({error:"LinkedIn sign-in is not enabled."});
     try{
       const state=readState(req.body?.state,req.body?.proof,cfg.secret),db=getFirestoreSafe();
-      let uid=state.uid;
+      let uid=null;
       if(state.mode==="link"){
         const user=await requireAuthenticatedUser(req,res,{allowGuest:false});
         if(!user)return;
-        if(user.uid!==uid||!recent(user))return res.status(403).json({error:"Sign in again before linking LinkedIn."});
+        if(!equal(digest(user.uid),state.uidHash)||!recent(user))return res.status(403).json({error:"Sign in again before linking LinkedIn."});
+        uid=user.uid;
         await eligibleStudent(db,admin,uid);
       }
       const subject=await subjectFromCode(req.body?.code,state,cfg);
