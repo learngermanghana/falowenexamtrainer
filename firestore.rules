@@ -19,10 +19,11 @@ service cloud.firestore {
     }
 
     function courseUser() {
-      return signedIn() && !isExamOnly() && (isStaff() || !pendingSignupReview()) && (
-        isStaff() ||
-        !exists(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)) ||
-        get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)).data.get('courseAccessAllowed', false) == true
+      return signedIn() && !isExamOnly() && (
+        isStaff() || (!pendingSignupReview() && (
+          !exists(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)) ||
+          get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)).data.get('courseAccessAllowed', false) == true
+        ))
       );
     }
 
@@ -324,11 +325,15 @@ service cloud.firestore {
           resource.data.uid == request.auth.uid);
       allow list: if courseUser() && resource.data.uid == request.auth.uid &&
         resource.data.language == 'german' && resource.data.level == 'C1' && request.query.limit <= 28;
-      allow create: if courseUser() &&
-        (request.resource.data.get('recovered', false) == true || canWriteCourseWork(request.resource.data, false)) &&
+      // canWriteCourseWork already checks courseUser. Avoid repeating those
+      // document lookups and rule expressions on the same write.
+      allow create: if
+        ((request.resource.data.get('recovered', false) == true && courseUser()) ||
+          canWriteCourseWork(request.resource.data, false)) &&
         validReferenceBankEntry(request.resource.data, entryId);
-      allow update: if courseUser() &&
-        (canWriteCourseWork(request.resource.data, false) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'personalNotes', 'updatedAt'])) &&
+      allow update: if
+        (canWriteCourseWork(request.resource.data, false) ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'personalNotes', 'updatedAt']) && courseUser())) &&
         resource.data.uid == request.auth.uid && validReferenceBankEntry(request.resource.data, entryId) &&
         request.resource.data.get('sourceMarkedAt', 0) >= resource.data.get('sourceMarkedAt', 0);
     }
