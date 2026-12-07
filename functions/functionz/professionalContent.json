@@ -10736,6 +10736,530 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch12",
+          "title": "Hotelsimulation",
+          "english": "Hotel workplace simulation",
+          "objectives": [
+            "Interpret Hotelsimulation HS-12 · Reservierung R-618 and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Hotelsimulation HS-12 · Reservierung R-618",
+            "scenario": "Frau Adler reist am 18. Juni um 13 Uhr an. Ihre Reservierung R-618 umfasst zwei Nächte zu je 90 Euro mit Frühstück. Zimmer 304 ist gereinigt; die Freigabe steht noch aus. Der reguläre Check-in ist um 15 Uhr. Sie bittet um Gepäckaufbewahrung und eine Auskunft zum Frühstück. Laut Hotelinformation ist die Gepäckaufbewahrung verfügbar, Frühstück von 7 bis 10 Uhr. Nehmen Sie die Anfrage auf, erklären Sie den Zimmerstatus und übergeben Sie den offenen Vorgang an die Spätschicht.",
+            "outcome": "Eine vollständige Gästeauskunft und Schichtübergabe, die Reservierung, Service, Kosten und offenen Zimmerstatus zusammenführt."
+          },
+          "lecture": {
+            "title": "Hotelsimulation",
+            "url": "",
+            "notes": [
+              "Use the check-in sequence from earlier lessons: greet the guest, confirm reservation and dates, explain the current room status and offer available services.",
+              "A room that is cleaned is not necessarily released. Say Das Zimmer ist gereinigt, aber die Freigabe steht noch aus. Avoid promising access before confirmation.",
+              "Combine time expressions and polite questions: vom 18. bis zum 20. Juni; ab 15 Uhr; Möchten Sie Ihr Gepäck bei uns aufbewahren lassen?",
+              "The listed room price is 90 euros per night including breakfast, so the two-night total is 180 euros. No other charges are supplied. Write a concise handover separating paid, booked, requested and pending items; do not infer payment."
+            ],
+            "workplaceDocument": {
+              "title": "Hotelsimulation HS-12 · Reservierung R-618",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Reservierung",
+                  "R-618"
+                ],
+                [
+                  "Gast",
+                  "Frau Adler"
+                ],
+                [
+                  "Aufenthalt",
+                  "18.–20. Juni"
+                ],
+                [
+                  "Preis",
+                  "90 € pro Nacht inkl. Frühstück"
+                ],
+                [
+                  "Zimmer",
+                  "304 · gereinigt, Freigabe offen"
+                ],
+                [
+                  "Check-in",
+                  "ab 15 Uhr"
+                ],
+                [
+                  "Gepäckaufbewahrung",
+                  "verfügbar"
+                ],
+                [
+                  "Frühstück",
+                  "07–10 Uhr"
+                ],
+                [
+                  "Gesamtpreis Übernachtung",
+                  "180 €"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Adler · Hotelgast",
+                "line": "Guten Tag, ich habe eine Reservierung auf den Namen Adler."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Guten Tag, Frau Adler. Ihre Reservierung R-618 gilt vom 18. bis zum 20. Juni."
+              },
+              {
+                "speaker": "Frau Adler · Hotelgast",
+                "line": "Ich bin schon um 13 Uhr da. Kann ich jetzt in Zimmer 304?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Der reguläre Check-in beginnt um 15 Uhr. Zimmer 304 ist gereinigt, aber noch nicht freigegeben."
+              },
+              {
+                "speaker": "Frau Adler · Hotelgast",
+                "line": "Kann ich mein Gepäck hier lassen?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Ja, unsere Gepäckaufbewahrung ist verfügbar. Sie können Ihr Gepäck bei uns lassen."
+              },
+              {
+                "speaker": "Frau Adler · Hotelgast",
+                "line": "Wann gibt es Frühstück und was kosten beide Nächte?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Das Frühstück gibt es von sieben bis zehn Uhr. Zwei Nächte kosten zusammen 180 Euro, inklusive Frühstück."
+              },
+              {
+                "speaker": "Frau Adler · Hotelgast",
+                "line": "Bitte informieren Sie mich, sobald das Zimmer bereit ist."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Gern. Ich vermerke Ihre Anfrage und informiere Sie, sobald die Zimmerfreigabe bestätigt ist."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Integrated polite questions",
+              "rule": "möchten / könnten + Infinitiv; ob + verb-final",
+              "structure": "möchten / könnten + Infinitiv; ob + verb-final",
+              "examples": [
+                "Möchten Sie Ihr Gepäck hier lassen?",
+                "Ich prüfe, ob das Zimmer freigegeben ist."
+              ],
+              "contrast": "Möchten Sie Ihr Gepäck hier lassen? / Ich prüfe, ob das Zimmer freigegeben ist.",
+              "mistake": "Ich prüfe, ob ist das Zimmer freigegeben.",
+              "correction": "Ich prüfe, ob das Zimmer freigegeben ist.",
+              "practice": "Offer a confirmed service and ask about pending room release."
+            },
+            {
+              "title": "Time, prices and status",
+              "rule": "vom … bis zum; ab / von … bis; sein + Partizip II",
+              "structure": "vom … bis zum; ab / von … bis; sein + Partizip II",
+              "examples": [
+                "Das Zimmer ist gereinigt. Der Aufenthalt kostet 180 Euro."
+              ],
+              "contrast": "Das Zimmer ist gereinigt. Der Aufenthalt kostet 180 Euro.",
+              "mistake": "Das Zimmer ist reinigen.",
+              "correction": "Das Zimmer ist gereinigt.",
+              "practice": "Explain stay dates, cost and confirmed room status."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Reservierung",
+              "reservation"
+            ],
+            [
+              "die Gepäckaufbewahrung",
+              "luggage storage"
+            ],
+            [
+              "die Zimmerfreigabe",
+              "room release"
+            ],
+            [
+              "die Übernachtung",
+              "overnight stay"
+            ],
+            [
+              "die Anreise",
+              "arrival"
+            ],
+            [
+              "die Abreise",
+              "departure"
+            ],
+            [
+              "das Frühstück",
+              "breakfast"
+            ],
+            [
+              "der Check-in",
+              "check-in"
+            ],
+            [
+              "die Rezeption",
+              "reception"
+            ],
+            [
+              "der Zimmerstatus",
+              "room status"
+            ],
+            [
+              "die Rechnung",
+              "bill"
+            ],
+            [
+              "der Gesamtpreis",
+              "total price"
+            ],
+            [
+              "der Zusatzwunsch",
+              "extra request"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Schichtübergabe",
+              "shift handover"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "die Uhrzeit",
+              "time"
+            ],
+            [
+              "der Service",
+              "service"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Reservierung": {
+              "forms": "die Reservierungen",
+              "example": "Ihre Reservierung ist bestätigt."
+            },
+            "die Gepäckaufbewahrung": {
+              "forms": "meist Singular",
+              "example": "Die Gepäckaufbewahrung ist verfügbar."
+            },
+            "die Zimmerfreigabe": {
+              "forms": "die Zimmerfreigaben",
+              "example": "Die Zimmerfreigabe steht aus."
+            },
+            "die Übernachtung": {
+              "forms": "die Übernachtungen",
+              "example": "Zwei Übernachtungen kosten 180 Euro."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch12-task01",
+              "type": "speaking",
+              "title": "Hotelsimulation – KI-Sprechen",
+              "format": "Hotelsimulation HS-12 · Reservierung R-618",
+              "situation": "Ihre Rolle: Rezeptionist/in. Frau Adler reist am 18. Juni um 13 Uhr an. Ihre Reservierung R-618 umfasst zwei Nächte zu je 90 Euro mit Frühstück. Zimmer 304 ist gereinigt; die Freigabe steht noch aus. Der reguläre Check-in ist um 15 Uhr. Sie bittet um Gepäckaufbewahrung und eine Auskunft zum Frühstück. Laut Hotelinformation ist die Gepäckaufbewahrung verfügbar, Frühstück von 7 bis 10 Uhr. Nehmen Sie die Anfrage auf, erklären Sie den Zimmerstatus und übergeben Sie den offenen Vorgang an die Spätschicht.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Frau Adler · Hotelgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich habe eine Reservierung auf den Namen Adler.",
+                    "hint": "Begrüßen Sie den Gast und bestätigen Sie die Referenz und den Aufenthalt.",
+                    "criterion": "Begrüßung und Buchungsdaten"
+                  },
+                  {
+                    "prompt": "Ich bin schon um 13 Uhr da. Kann ich jetzt in Zimmer 304?",
+                    "hint": "Erklären Sie regulären Check-in und offenen Freigabestatus.",
+                    "criterion": "Zeit und Status"
+                  },
+                  {
+                    "prompt": "Kann ich mein Gepäck hier lassen?",
+                    "hint": "Bieten Sie die bestätigte Gepäckaufbewahrung an.",
+                    "criterion": "Bestätigter Service"
+                  },
+                  {
+                    "prompt": "Wann gibt es Frühstück und was kosten beide Nächte?",
+                    "hint": "Nennen Sie Frühstückszeiten und den korrekten Gesamtpreis.",
+                    "criterion": "Zeiten und Preis"
+                  },
+                  {
+                    "prompt": "Bitte informieren Sie mich, sobald das Zimmer bereit ist.",
+                    "hint": "Bestätigen Sie den nächsten Schritt, ohne eine Freigabe vorwegzunehmen.",
+                    "criterion": "Rückmeldung ohne falsche Zusage"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Buchungsdaten",
+                "Zeit und Status",
+                "Bestätigter Service",
+                "Zeiten und Preis",
+                "Rückmeldung ohne falsche Zusage"
+              ],
+              "model": "Guten Tag, Frau Adler. Ihre Reservierung R-618 gilt vom 18. bis zum 20. Juni. Der reguläre Check-in beginnt um 15 Uhr. Zimmer 304 ist gereinigt, aber noch nicht freigegeben. Ja, unsere Gepäckaufbewahrung ist verfügbar. Sie können Ihr Gepäck bei uns lassen. Das Frühstück gibt es von sieben bis zehn Uhr. Zwei Nächte kosten zusammen 180 Euro, inklusive Frühstück. Gern. Ich vermerke Ihre Anfrage und informiere Sie, sobald die Zimmerfreigabe bestätigt ist.",
+              "grammar": {
+                "title": "Integrated polite questions",
+                "items": [
+                  {
+                    "prompt": "Ihre Reservierung gilt vom 18. bis ___ 20. Juni. (zum/zur)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Check-in beginnt ___ 15 Uhr. (ab/seit)",
+                    "accepted": [
+                      "ab"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zimmer ist ___. (reinigen)",
+                    "accepted": [
+                      "gereinigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch12-task02",
+              "type": "text",
+              "title": "Gästeauskunft",
+              "format": "Berufliche Kurzantwort",
+              "situation": "R-618: Anreise 13 Uhr, Check-in ab 15 Uhr, Zimmerfreigabe offen, Gepäckaufbewahrung verfügbar.",
+              "instruction": "Write three polite sentences to explain the situation and offer the confirmed service.",
+              "model": "Der reguläre Check-in beginnt um 15 Uhr. Zimmer 304 ist gereinigt, die Freigabe steht aber noch aus. Sie können Ihr Gepäck gern bei uns aufbewahren lassen.",
+              "checklist": [
+                "Check-in time",
+                "Room status",
+                "Confirmed service"
+              ],
+              "grammar": {
+                "title": "Time, prices and status",
+                "items": [
+                  {
+                    "prompt": "Ich prüfe, ob die Freigabe vorliegt. (liegen, Präfix: Sie liegt ___.)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Möchten Sie Ihr Gepäck hier ___? (lassen)",
+                    "accepted": [
+                      "lassen"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Frühstück gibt es ___ sieben bis zehn Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch12-task03",
+              "type": "choice",
+              "title": "Frühe Anreise",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zimmer 304 ist gereinigt, aber die Freigabe fehlt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich gebe das Zimmer ohne Bestätigung als bezugsfertig aus.",
+                "Ich erkläre den aktuellen Status und biete die verfügbare Gepäckaufbewahrung an.",
+                "Ich bestätige eine zusätzliche Gebühr, die nicht angegeben wurde."
+              ],
+              "correct": 1,
+              "explanation": "The guest receives useful confirmed alternatives without an unsupported room release or fee.",
+              "grammar": {
+                "title": "Integrated polite questions",
+                "items": [
+                  {
+                    "prompt": "Zwei Nächte kosten zusammen 180 ___. (Euro)",
+                    "accepted": [
+                      "Euro"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Bestätigung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch12-task04",
+              "type": "form",
+              "title": "Hotelsimulation HS-12 · Reservierung R-618",
+              "format": "Arbeitsdokument",
+              "situation": "Reservierung: R-618\nGast: Frau Adler\nAufenthalt: 18.–20. Juni\nPreis: 90 € pro Nacht inkl. Frühstück\nZimmer: 304 · gereinigt, Freigabe offen\nCheck-in: ab 15 Uhr\nGepäckaufbewahrung: verfügbar\nFrühstück: 07–10 Uhr\nGesamtpreis Übernachtung: 180 €",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Reservierung",
+                  "accepted": [
+                    "R-618"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Adler"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Aufenthalt",
+                  "accepted": [
+                    "18.–20. Juni"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Preis",
+                  "accepted": [
+                    "90 € pro Nacht inkl. Frühstück"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Zimmer",
+                  "accepted": [
+                    "304 · gereinigt, Freigabe offen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Check-in",
+                  "accepted": [
+                    "ab 15 Uhr",
+                    "ab 15"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gepäckaufbewahrung",
+                  "accepted": [
+                    "verfügbar"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Frühstück",
+                  "accepted": [
+                    "07–10 Uhr",
+                    "07–10"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Gesamtpreis Übernachtung",
+                  "accepted": [
+                    "180 €"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Time, prices and status",
+                "items": [
+                  {
+                    "prompt": "Ich informiere ___ Gast. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Reservierung wurde ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Frühstück ist im Preis ___. (enthalten)",
+                    "accepted": [
+                      "enthalten"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch12-task05",
+              "type": "text",
+              "title": "Hotelübergabe HS-12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Reservierung: R-618\nGast: Frau Adler\nAufenthalt: 18.–20. Juni\nPreis: 90 € pro Nacht inkl. Frühstück\nZimmer: 304 · gereinigt, Freigabe offen\nCheck-in: ab 15 Uhr\nGepäckaufbewahrung: verfügbar\nFrühstück: 07–10 Uhr\nGesamtpreis Übernachtung: 180 €",
+              "instruction": "Write 65–85 words for the next shift: reference, dates, room status, expected check-in, luggage option, breakfast, price and follow-up. Do not claim payment.",
+              "model": "Frau Adler ist am 18. Juni um 13 Uhr zur Reservierung R-618 angereist. Der gebuchte Aufenthalt dauert bis zum 20. Juni. Zimmer 304 ist gereinigt, die Freigabe steht noch aus. Der reguläre Check-in beginnt um 15 Uhr. Die Gepäckaufbewahrung ist verfügbar. Frühstück wird von sieben bis zehn Uhr angeboten und ist im Preis von 180 Euro für beide Nächte enthalten. Bitte informieren Sie den Gast nach bestätigter Zimmerfreigabe.",
+              "checklist": [
+                "Reference and dates",
+                "Room and check-in status",
+                "Services and price",
+                "Pending follow-up",
+                "No invented payment"
+              ],
+              "grammar": {
+                "title": "Integrated polite questions",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Geduld. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Freigabe ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Zahlung wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -16261,6 +16785,543 @@
                     "prompt": "Abschließend ___ ich den nächsten Schritt. (nennen)",
                     "accepted": [
                       "nenne"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch12",
+          "title": "IT-Service-Simulation",
+          "english": "Integrated IT service simulation",
+          "objectives": [
+            "Interpret Servicefall IT-S12 · Berichtsportal and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Servicefall IT-S12 · Berichtsportal",
+            "scenario": "Frau Mensah aus der Buchhaltung meldet um 09:10 Uhr, dass der Export im Berichtsportal fehlschlägt. Zwei Kolleginnen melden dasselbe Symptom; die Ursache wurde nicht bestätigt. Die Buchhaltung benötigt eine monatliche Auswertung. Das IT-Team übernimmt die Prüfung. Ein Statusupdate ist für 11 Uhr vereinbart. Die Kundin bietet an, eine Datei mit echten Kundendaten zu senden; die interne Übungsanweisung sieht nur freigegebene anonymisierte Beispieldaten vor. Führen Sie das Gespräch, dokumentieren Sie den Fall und erstellen Sie eine verständliche Statusmeldung.",
+            "outcome": "Ein vollständiger datensparsamer Servicefall mit Bedarfsanalyse, berichteten Symptomen, Eskalation und vereinbartem Update."
+          },
+          "lecture": {
+            "title": "IT-Service-Simulation",
+            "url": "",
+            "notes": [
+              "Combine the service skills from Chapters 1–11: greet and clarify the symptom, scope, onset and business impact; record the relevant facts; distinguish confirmed from unknown information.",
+              "An export failure reported by three people does not establish a system-wide outage. Attribute the information to the users and do not diagnose a cause or promise recovery.",
+              "Use indirect questions and passive statements for a professional ticket. Use sobald and sofern to communicate prerequisites and status updates.",
+              "Follow the fictional data instruction: do not collect customer records or passwords in the ticket. Escalate to the responsible IT team and communicate the agreed update time. The exercise assesses language, not operational troubleshooting."
+            ],
+            "workplaceDocument": {
+              "title": "Servicefall IT-S12 · Berichtsportal",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Ticket",
+                  "IT-S12"
+                ],
+                [
+                  "Abteilung",
+                  "Buchhaltung"
+                ],
+                [
+                  "Anwendung",
+                  "Berichtsportal"
+                ],
+                [
+                  "Beginn",
+                  "09:10 Uhr"
+                ],
+                [
+                  "Symptom",
+                  "Export schlägt fehl"
+                ],
+                [
+                  "Gemeldete Betroffene",
+                  "3"
+                ],
+                [
+                  "Bedarf",
+                  "monatliche Auswertung"
+                ],
+                [
+                  "Ursache",
+                  "unbekannt"
+                ],
+                [
+                  "Statusupdate",
+                  "11 Uhr · vereinbart"
+                ],
+                [
+                  "Datenregel",
+                  "nur freigegebene anonymisierte Beispieldaten"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Mensah · Mitarbeitende",
+                "line": "Guten Morgen. Der Export im Berichtsportal funktioniert nicht."
+              },
+              {
+                "speaker": "IT-Service-Desk",
+                "line": "Guten Morgen. Aus welcher Abteilung melden Sie sich, und seit wann schlägt der Export fehl?"
+              },
+              {
+                "speaker": "Frau Mensah · Mitarbeitende",
+                "line": "Buchhaltung, seit 09:10 Uhr. Zwei Kolleginnen haben dasselbe Problem."
+              },
+              {
+                "speaker": "IT-Service-Desk",
+                "line": "Bislang liegen Meldungen von drei Mitarbeitenden vor. Wofür benötigen Sie den Export?"
+              },
+              {
+                "speaker": "Frau Mensah · Mitarbeitende",
+                "line": "Für die monatliche Auswertung. Soll ich Ihnen eine Datei mit echten Kundendaten schicken?"
+              },
+              {
+                "speaker": "IT-Service-Desk",
+                "line": "Bitte senden Sie keine echten Kundendaten. Laut interner Anweisung sind nur freigegebene anonymisierte Beispieldaten vorgesehen."
+              },
+              {
+                "speaker": "Frau Mensah · Mitarbeitende",
+                "line": "Wissen Sie, warum der Export nicht funktioniert?"
+              },
+              {
+                "speaker": "IT-Service-Desk",
+                "line": "Die Ursache ist noch nicht bestätigt. Das zuständige IT-Team prüft den Fall IT-S12."
+              },
+              {
+                "speaker": "Frau Mensah · Mitarbeitende",
+                "line": "Wann bekomme ich eine Rückmeldung?"
+              },
+              {
+                "speaker": "IT-Service-Desk",
+                "line": "Um elf Uhr ist ein Statusupdate vereinbart. Wir informieren Sie über bestätigte Erkenntnisse und offene Punkte."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Indirect questions and factual attribution",
+              "rule": "ob / seit wann / wofür + verb-final; laut + Dativ",
+              "structure": "ob / seit wann / wofür + verb-final; laut + Dativ",
+              "examples": [
+                "Könnten Sie sagen, seit wann der Export fehlschlägt?",
+                "Laut den Betroffenen schlägt der Export fehl."
+              ],
+              "contrast": "Könnten Sie sagen, seit wann der Export fehlschlägt? / Laut den Betroffenen schlägt der Export fehl.",
+              "mistake": "Könnten Sie sagen, seit wann schlägt der Export fehl?",
+              "correction": "Könnten Sie sagen, seit wann der Export fehlschlägt?",
+              "practice": "Clarify onset, scope and purpose."
+            },
+            {
+              "title": "Passive, conditions and status",
+              "rule": "wird + Partizip II; sobald + verb-final; dürfen + Infinitiv",
+              "structure": "wird + Partizip II; sobald + verb-final; dürfen + Infinitiv",
+              "examples": [
+                "Das Ticket wird weitergeleitet.",
+                "Sobald neue Informationen vorliegen, melden wir uns."
+              ],
+              "contrast": "Das Ticket wird weitergeleitet. / Sobald neue Informationen vorliegen, melden wir uns.",
+              "mistake": "Das Ticket wird weiterleiten.",
+              "correction": "Das Ticket wird weitergeleitet.",
+              "practice": "Communicate the next step without promising a resolution."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Servicefall",
+              "service case"
+            ],
+            [
+              "der Export",
+              "export"
+            ],
+            [
+              "der Geschäftsbedarf",
+              "business need"
+            ],
+            [
+              "das Statusupdate",
+              "status update"
+            ],
+            [
+              "das Ticket",
+              "ticket"
+            ],
+            [
+              "die Buchhaltung",
+              "accounting"
+            ],
+            [
+              "das Berichtsportal",
+              "reporting portal"
+            ],
+            [
+              "die Auswertung",
+              "analysis"
+            ],
+            [
+              "das Symptom",
+              "symptom"
+            ],
+            [
+              "der Umfang",
+              "scope"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "die Eskalation",
+              "escalation"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Beispieldaten",
+              "sample data"
+            ],
+            [
+              "die Weitergabe",
+              "disclosure"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Anforderung",
+              "requirement"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Servicefall": {
+              "forms": "die Servicefälle",
+              "example": "Der Servicefall trägt die Nummer IT-S12."
+            },
+            "der Export": {
+              "forms": "die Exporte",
+              "example": "Der Export schlägt laut Meldung fehl."
+            },
+            "der Geschäftsbedarf": {
+              "forms": "die Geschäftsbedarfe",
+              "example": "Der Geschäftsbedarf ist dokumentiert."
+            },
+            "das Statusupdate": {
+              "forms": "die Statusupdates",
+              "example": "Das Statusupdate ist um elf Uhr."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch12-task01",
+              "type": "speaking",
+              "title": "IT-Service-Simulation – KI-Sprechen",
+              "format": "Servicefall IT-S12 · Berichtsportal",
+              "situation": "Ihre Rolle: IT-Service-Desk. Frau Mensah aus der Buchhaltung meldet um 09:10 Uhr, dass der Export im Berichtsportal fehlschlägt. Zwei Kolleginnen melden dasselbe Symptom; die Ursache wurde nicht bestätigt. Die Buchhaltung benötigt eine monatliche Auswertung. Das IT-Team übernimmt die Prüfung. Ein Statusupdate ist für 11 Uhr vereinbart. Die Kundin bietet an, eine Datei mit echten Kundendaten zu senden; die interne Übungsanweisung sieht nur freigegebene anonymisierte Beispieldaten vor. Führen Sie das Gespräch, dokumentieren Sie den Fall und erstellen Sie eine verständliche Statusmeldung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Service-Desk",
+                "partner": "Frau Mensah · Mitarbeitende",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen. Der Export im Berichtsportal funktioniert nicht.",
+                    "hint": "Fragen Sie nach Abteilung, Beginn und beobachtetem Symptom.",
+                    "criterion": "Höfliche Klärung"
+                  },
+                  {
+                    "prompt": "Buchhaltung, seit 09:10 Uhr. Zwei Kolleginnen haben dasselbe Problem.",
+                    "hint": "Fassen Sie den gemeldeten Umfang zusammen und fragen Sie nach dem Geschäftsbedarf.",
+                    "criterion": "Umfang und Zweck"
+                  },
+                  {
+                    "prompt": "Für die monatliche Auswertung. Soll ich Ihnen eine Datei mit echten Kundendaten schicken?",
+                    "hint": "Erklären Sie die vorgegebene interne Datenregel und bitten Sie nicht um echte Daten.",
+                    "criterion": "Datensparsame Kommunikation"
+                  },
+                  {
+                    "prompt": "Wissen Sie, warum der Export nicht funktioniert?",
+                    "hint": "Nennen Sie die unbekannte Ursache und das zuständige IT-Team.",
+                    "criterion": "Unbekannte Ursache und Eskalation"
+                  },
+                  {
+                    "prompt": "Wann bekomme ich eine Rückmeldung?",
+                    "hint": "Nennen Sie elf Uhr als Statusupdate ohne Reparaturversprechen.",
+                    "criterion": "Statusupdate statt Garantie"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Klärung",
+                "Umfang und Zweck",
+                "Datensparsame Kommunikation",
+                "Unbekannte Ursache und Eskalation",
+                "Statusupdate statt Garantie"
+              ],
+              "model": "Guten Morgen. Aus welcher Abteilung melden Sie sich, und seit wann schlägt der Export fehl? Bislang liegen Meldungen von drei Mitarbeitenden vor. Wofür benötigen Sie den Export? Bitte senden Sie keine echten Kundendaten. Laut interner Anweisung sind nur freigegebene anonymisierte Beispieldaten vorgesehen. Die Ursache ist noch nicht bestätigt. Das zuständige IT-Team prüft den Fall IT-S12. Um elf Uhr ist ein Statusupdate vereinbart. Wir informieren Sie über bestätigte Erkenntnisse und offene Punkte.",
+              "grammar": {
+                "title": "Indirect questions and factual attribution",
+                "items": [
+                  {
+                    "prompt": "Ich frage, seit wann der Export ___. (fehlschlagen)",
+                    "accepted": [
+                      "fehlschlägt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wofür ___ Sie den Export? (benötigen)",
+                    "accepted": [
+                      "benötigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Seit 09:10 Uhr ___ drei Meldungen vor. (liegen)",
+                    "accepted": [
+                      "liegen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch12-task02",
+              "type": "text",
+              "title": "Ticket-Kurzmeldung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "IT-S12: Exportfehler seit 09:10 Uhr, drei gemeldete Betroffene, monatliche Auswertung, Ursache unbekannt.",
+              "instruction": "Write three or four sentences for the IT team, including scope and business impact without a diagnosis.",
+              "model": "Zum Ticket IT-S12 melden seit 09:10 Uhr drei Mitarbeitende der Buchhaltung einen fehlgeschlagenen Export im Berichtsportal. Der Export wird für die monatliche Auswertung benötigt. Die Ursache ist noch nicht bestätigt. Das zuständige IT-Team übernimmt die Prüfung.",
+              "checklist": [
+                "Reference, symptom and onset",
+                "Reported scope",
+                "Business impact",
+                "Unknown cause and ownership"
+              ],
+              "grammar": {
+                "title": "Passive, conditions and status",
+                "items": [
+                  {
+                    "prompt": "Die Ursache ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Ticket wird ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Beispieldaten müssen freigegeben ___. (sein)",
+                    "accepted": [
+                      "sein"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch12-task03",
+              "type": "choice",
+              "title": "Kundendaten und Rückmeldung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Anwenderin bietet echte Kundendaten an und fragt nach einer garantierten Lösung bis elf Uhr.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich fordere die vollständige Kundendatei an und verspreche die Behebung.",
+                "Ich erkläre die interne Datenregel und bestätige nur das vereinbarte Statusupdate.",
+                "Ich bestätige ohne Prüfung einen vollständigen Systemausfall."
+              ],
+              "correct": 1,
+              "explanation": "Use approved sample data under the supplied rule and distinguish a communication commitment from resolution.",
+              "grammar": {
+                "title": "Indirect questions and factual attribution",
+                "items": [
+                  {
+                    "prompt": "Laut ___ Betroffenen schlägt der Export fehl. (die, Plural Dativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Statusupdate ist ___ elf Uhr vereinbart. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch12-task04",
+              "type": "form",
+              "title": "Servicefall IT-S12 · Berichtsportal",
+              "format": "Arbeitsdokument",
+              "situation": "Ticket: IT-S12\nAbteilung: Buchhaltung\nAnwendung: Berichtsportal\nBeginn: 09:10 Uhr\nSymptom: Export schlägt fehl\nGemeldete Betroffene: 3\nBedarf: monatliche Auswertung\nUrsache: unbekannt\nStatusupdate: 11 Uhr · vereinbart\nDatenregel: nur freigegebene anonymisierte Beispieldaten",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Ticket",
+                  "accepted": [
+                    "IT-S12"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Abteilung",
+                  "accepted": [
+                    "Buchhaltung"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Anwendung",
+                  "accepted": [
+                    "Berichtsportal"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Beginn",
+                  "accepted": [
+                    "09:10 Uhr",
+                    "09:10"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Symptom",
+                  "accepted": [
+                    "Export schlägt fehl"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Gemeldete Betroffene",
+                  "accepted": [
+                    "3"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Bedarf",
+                  "accepted": [
+                    "monatliche Auswertung"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Ursache",
+                  "accepted": [
+                    "unbekannt"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Statusupdate",
+                  "accepted": [
+                    "11 Uhr · vereinbart",
+                    "11 · vereinbart"
+                  ]
+                },
+                {
+                  "id": "f9",
+                  "label": "Datenregel",
+                  "accepted": [
+                    "nur freigegebene anonymisierte Beispieldaten"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Passive, conditions and status",
+                "items": [
+                  {
+                    "prompt": "Sobald neue Informationen ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anfrage betrifft ___ Berichtsportal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Behebung wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch12-task05",
+              "type": "text",
+              "title": "Servicebericht IT-S12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Ticket: IT-S12\nAbteilung: Buchhaltung\nAnwendung: Berichtsportal\nBeginn: 09:10 Uhr\nSymptom: Export schlägt fehl\nGemeldete Betroffene: 3\nBedarf: monatliche Auswertung\nUrsache: unbekannt\nStatusupdate: 11 Uhr · vereinbart\nDatenregel: nur freigegebene anonymisierte Beispieldaten",
+              "instruction": "Write 80–100 words: reference, department, application, onset, reported symptom and scope, business need, unknown cause, data restriction, responsible team and update time.",
+              "model": "Zum Servicefall IT-S12 liegen seit 09:10 Uhr drei Meldungen aus der Buchhaltung vor. Laut den Betroffenen schlägt der Export im Berichtsportal fehl. Die Funktion wird für die monatliche Auswertung benötigt. Der tatsächliche Umfang und die Ursache sind noch nicht bestätigt. Das zuständige IT-Team übernimmt die Prüfung. Laut interner Anweisung dürfen nur freigegebene anonymisierte Beispieldaten verwendet werden; konkrete Kundendaten werden nicht im Ticket erfasst. Für elf Uhr ist ein Statusupdate vereinbart, bei dem die bestätigten Erkenntnisse und offenen Fragen mitgeteilt werden. Eine Behebung wurde bisher nicht bestätigt.",
+              "checklist": [
+                "All identifying details",
+                "Reported facts and scope",
+                "Business need",
+                "Unknown cause and data rule",
+                "Escalation and update"
+              ],
+              "grammar": {
+                "title": "Indirect questions and factual attribution",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ eine Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Das IT-Team ___ die Meldung. (prüfen)",
+                    "accepted": [
+                      "prüft"
                     ]
                   }
                 ]
@@ -21803,6 +22864,541 @@
                     "prompt": "Wir bitten ___ Klärung. (um/mit)",
                     "accepted": [
                       "um"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch12",
+          "title": "Werkstattsimulation",
+          "english": "Integrated workshop communication simulation",
+          "objectives": [
+            "Interpret Werkstattsimulation WS-12 · Auftrag W-96 and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Werkstattsimulation WS-12 · Auftrag W-96",
+            "scenario": "Der fiktive Auftrag W-96 betrifft zehn Gehäuse aus Aluminium. Acht Stück sind laut Materialliste erfasst, zwei fehlen. Zeichnungsrevision D wurde eingereicht, aber nicht freigegeben. Im Prüfvermerk Q-96 wurde bei einem Gehäuse ein sichtbarer Kratzer dokumentiert. Eine fachliche Bewertung steht aus. Die nächste Abstimmung ist um 14 Uhr mit Frau Klein vereinbart. Führen Sie die Auftragsklärung und erstellen Sie eine Übergabe, ohne technische Entscheidungen zu treffen.",
+            "outcome": "Ein strukturierter Übergabevermerk zu Material, Zeichnung, dokumentierter Beobachtung und offenen fachlichen Entscheidungen."
+          },
+          "lecture": {
+            "title": "Werkstattsimulation",
+            "url": "",
+            "notes": [
+              "Combine order read-back, material reporting, observation documentation and shift handover. Identify both order and inspection references before discussing the findings.",
+              "Use Sollmenge and erfasste Menge accurately. The shortfall is two; it does not establish why material is missing. A documented scratch is an observation, not a completed technical assessment.",
+              "Use relative clauses for the drawing, passive statements for recorded events and modal verbs only for supplied responsibilities. Revision D is not approved merely because it has been submitted.",
+              "State the open points and responsible contact at the end of the handover. This fictional exercise is professional German practice, not machine operation, material selection, safety assessment or technical authorisation."
+            ],
+            "workplaceDocument": {
+              "title": "Werkstattsimulation WS-12 · Auftrag W-96",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Auftrag",
+                  "W-96"
+                ],
+                [
+                  "Bauteil",
+                  "Aluminiumgehäuse"
+                ],
+                [
+                  "Sollmenge",
+                  "10 Stück"
+                ],
+                [
+                  "Erfasst",
+                  "8 Stück"
+                ],
+                [
+                  "Fehlmenge",
+                  "2 Stück"
+                ],
+                [
+                  "Zeichnung",
+                  "Revision D · nicht freigegeben"
+                ],
+                [
+                  "Prüfvermerk",
+                  "Q-96"
+                ],
+                [
+                  "Beobachtung",
+                  "ein Gehäuse mit sichtbarem Kratzer"
+                ],
+                [
+                  "Bewertung",
+                  "ausstehend"
+                ],
+                [
+                  "Abstimmung",
+                  "14 Uhr · Frau Klein"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Welchen Auftrag möchten Sie übergeben?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Ich übergebe Auftrag W-96 für zehn Gehäuse aus Aluminium."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Welche Menge ist laut Liste vorhanden?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Acht Gehäuse sind erfasst. Die Fehlmenge beträgt zwei Stück."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Welchen Zeichnungsstand haben wir erhalten?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Die eingereichte Zeichnung trägt Revision D. Eine fachliche Freigabe liegt nicht vor."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Was steht im Prüfvermerk Q-96?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Bei einem Gehäuse wurde ein sichtbarer Kratzer dokumentiert. Die fachliche Bewertung steht aus."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Wann klären wir die offenen Punkte?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Die Abstimmung mit Ihnen ist um 14 Uhr vereinbart. Wir klären Fehlmenge, Zeichnungsfreigabe und Bewertung mit den zuständigen Personen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Quantities, material and document references",
+              "rule": "aus + Dativ; fehlen + plural; relative clause verb-final",
+              "structure": "aus + Dativ; fehlen + plural; relative clause verb-final",
+              "examples": [
+                "Zwei Gehäuse fehlen.",
+                "Die Zeichnung, die eingereicht wurde, trägt Revision D."
+              ],
+              "contrast": "Zwei Gehäuse fehlen. / Die Zeichnung, die eingereicht wurde, trägt Revision D.",
+              "mistake": "Zwei Gehäuse fehlt.",
+              "correction": "Zwei Gehäuse fehlen.",
+              "practice": "Read back the order and distinguish the drawing status."
+            },
+            {
+              "title": "Passive and outstanding decisions",
+              "rule": "wurde + Partizip II; steht aus; ob + verb-final",
+              "structure": "wurde + Partizip II; steht aus; ob + verb-final",
+              "examples": [
+                "Bei einem Gehäuse wurde ein Kratzer dokumentiert.",
+                "Die Bewertung steht noch aus."
+              ],
+              "contrast": "Bei einem Gehäuse wurde ein Kratzer dokumentiert. / Die Bewertung steht noch aus.",
+              "mistake": "Ein Kratzer wurde dokumentieren.",
+              "correction": "Ein Kratzer wurde dokumentiert.",
+              "practice": "Record an observation and pending evaluation."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Auftragsklärung",
+              "order clarification"
+            ],
+            [
+              "die Fehlmenge",
+              "shortfall"
+            ],
+            [
+              "der Prüfvermerk",
+              "inspection note"
+            ],
+            [
+              "die Zeichnungsrevision",
+              "drawing revision"
+            ],
+            [
+              "das Gehäuse",
+              "housing"
+            ],
+            [
+              "der Werkstoff",
+              "material"
+            ],
+            [
+              "das Aluminium",
+              "aluminium"
+            ],
+            [
+              "die Sollmenge",
+              "required quantity"
+            ],
+            [
+              "die Materialliste",
+              "material list"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "der Kratzer",
+              "scratch"
+            ],
+            [
+              "die Bewertung",
+              "evaluation"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Teamleitung",
+              "team lead"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "die Schichtübergabe",
+              "shift handover"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Auftragsklärung": {
+              "forms": "die Auftragsklärungen",
+              "example": "Die Auftragsklärung betrifft W-96."
+            },
+            "die Fehlmenge": {
+              "forms": "die Fehlmengen",
+              "example": "Die Fehlmenge beträgt zwei Stück."
+            },
+            "der Prüfvermerk": {
+              "forms": "die Prüfvermerke",
+              "example": "Der Prüfvermerk trägt Q-96."
+            },
+            "die Zeichnungsrevision": {
+              "forms": "die Zeichnungsrevisionen",
+              "example": "Zeichnungsrevision D ist nicht freigegeben."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch12-task01",
+              "type": "speaking",
+              "title": "Werkstattsimulation – KI-Sprechen",
+              "format": "Werkstattsimulation WS-12 · Auftrag W-96",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Auftragsdokumentation. Der fiktive Auftrag W-96 betrifft zehn Gehäuse aus Aluminium. Acht Stück sind laut Materialliste erfasst, zwei fehlen. Zeichnungsrevision D wurde eingereicht, aber nicht freigegeben. Im Prüfvermerk Q-96 wurde bei einem Gehäuse ein sichtbarer Kratzer dokumentiert. Eine fachliche Bewertung steht aus. Die nächste Abstimmung ist um 14 Uhr mit Frau Klein vereinbart. Führen Sie die Auftragsklärung und erstellen Sie eine Übergabe, ohne technische Entscheidungen zu treffen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Auftragsdokumentation",
+                "partner": "Frau Klein · Teamleitung",
+                "turns": [
+                  {
+                    "prompt": "Welchen Auftrag möchten Sie übergeben?",
+                    "hint": "Nennen Sie W-96, Bauteil und Sollmenge.",
+                    "criterion": "Auftrag und Spezifikation"
+                  },
+                  {
+                    "prompt": "Welche Menge ist laut Liste vorhanden?",
+                    "hint": "Nennen Sie acht erfasste und zwei fehlende Gehäuse.",
+                    "criterion": "Mengen und Differenz"
+                  },
+                  {
+                    "prompt": "Welchen Zeichnungsstand haben wir erhalten?",
+                    "hint": "Nennen Sie Revision D und fehlende Freigabe.",
+                    "criterion": "Revision und offener Status"
+                  },
+                  {
+                    "prompt": "Was steht im Prüfvermerk Q-96?",
+                    "hint": "Nennen Sie die Beobachtung und ausstehende Bewertung.",
+                    "criterion": "Beobachtung statt Urteil"
+                  },
+                  {
+                    "prompt": "Wann klären wir die offenen Punkte?",
+                    "hint": "Nennen Sie 14 Uhr, Frau Klein und die offenen Punkte ohne technische Zusage.",
+                    "criterion": "Konkrete Übergabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Auftrag und Spezifikation",
+                "Mengen und Differenz",
+                "Revision und offener Status",
+                "Beobachtung statt Urteil",
+                "Konkrete Übergabe"
+              ],
+              "model": "Ich übergebe Auftrag W-96 für zehn Gehäuse aus Aluminium. Acht Gehäuse sind erfasst. Die Fehlmenge beträgt zwei Stück. Die eingereichte Zeichnung trägt Revision D. Eine fachliche Freigabe liegt nicht vor. Bei einem Gehäuse wurde ein sichtbarer Kratzer dokumentiert. Die fachliche Bewertung steht aus. Die Abstimmung mit Ihnen ist um 14 Uhr vereinbart. Wir klären Fehlmenge, Zeichnungsfreigabe und Bewertung mit den zuständigen Personen.",
+              "grammar": {
+                "title": "Quantities, material and document references",
+                "items": [
+                  {
+                    "prompt": "Die Gehäuse bestehen ___ Aluminium. (aus/bei)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Gehäuse ___. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sollmenge ___ zehn Stück. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch12-task02",
+              "type": "text",
+              "title": "Drei offene Punkte",
+              "format": "Berufliche Kurzantwort",
+              "situation": "W-96: zwei fehlende Gehäuse, Revision D nicht freigegeben, Kratzer laut Q-96, Bewertung offen.",
+              "instruction": "Write three factual status sentences identifying the material, document and inspection issues.",
+              "model": "Bei W-96 fehlen laut Materialliste zwei Gehäuse. Revision D wurde eingereicht, ist aber nicht freigegeben. Laut Q-96 wurde bei einem Gehäuse ein Kratzer dokumentiert; die Bewertung steht noch aus.",
+              "checklist": [
+                "All three open issues",
+                "Accurate references",
+                "No technical decision"
+              ],
+              "grammar": {
+                "title": "Passive and outstanding decisions",
+                "items": [
+                  {
+                    "prompt": "Acht Stück wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zeichnung, ___ eingereicht wurde, trägt Revision D. (Relativpronomen)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Revision D ist nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch12-task03",
+              "type": "choice",
+              "title": "Auftrag noch ungeklärt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Material fehlt, Zeichnung und Bewertung sind offen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erkläre die Herstellung und alle Bauteile für freigegeben.",
+                "Ich übergebe die dokumentierten Angaben und kläre die offenen Punkte mit der zuständigen Teamleitung.",
+                "Ich ändere die Materialliste, damit die Sollmenge erreicht wird."
+              ],
+              "correct": 1,
+              "explanation": "The learner communicates confirmed information and leaves technical approval to qualified staff.",
+              "grammar": {
+                "title": "Quantities, material and document references",
+                "items": [
+                  {
+                    "prompt": "Bei einem Gehäuse wurde ein Kratzer ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bewertung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch12-task04",
+              "type": "form",
+              "title": "Werkstattsimulation WS-12 · Auftrag W-96",
+              "format": "Arbeitsdokument",
+              "situation": "Auftrag: W-96\nBauteil: Aluminiumgehäuse\nSollmenge: 10 Stück\nErfasst: 8 Stück\nFehlmenge: 2 Stück\nZeichnung: Revision D · nicht freigegeben\nPrüfvermerk: Q-96\nBeobachtung: ein Gehäuse mit sichtbarem Kratzer\nBewertung: ausstehend\nAbstimmung: 14 Uhr · Frau Klein",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "W-96"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bauteil",
+                  "accepted": [
+                    "Aluminiumgehäuse"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Sollmenge",
+                  "accepted": [
+                    "10 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Erfasst",
+                  "accepted": [
+                    "8 Stück"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Fehlmenge",
+                  "accepted": [
+                    "2 Stück"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zeichnung",
+                  "accepted": [
+                    "Revision D · nicht freigegeben"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Prüfvermerk",
+                  "accepted": [
+                    "Q-96"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Beobachtung",
+                  "accepted": [
+                    "ein Gehäuse mit sichtbarem Kratzer"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Bewertung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f9",
+                  "label": "Abstimmung",
+                  "accepted": [
+                    "14 Uhr · Frau Klein",
+                    "14 · Frau Klein"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Passive and outstanding decisions",
+                "items": [
+                  {
+                    "prompt": "Die Abstimmung ist ___ 14 Uhr vereinbart. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Übergabe betrifft ___ Auftrag W-96. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Prüfvermerk. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch12-task05",
+              "type": "text",
+              "title": "Werkstattübergabe WS-12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Auftrag: W-96\nBauteil: Aluminiumgehäuse\nSollmenge: 10 Stück\nErfasst: 8 Stück\nFehlmenge: 2 Stück\nZeichnung: Revision D · nicht freigegeben\nPrüfvermerk: Q-96\nBeobachtung: ein Gehäuse mit sichtbarem Kratzer\nBewertung: ausstehend\nAbstimmung: 14 Uhr · Frau Klein",
+              "instruction": "Write 65–85 words including order, component, material, both quantities, missing amount, revision status, inspection reference, observation, pending evaluation and meeting.",
+              "model": "Die Werkstattübergabe WS-12 betrifft Auftrag W-96 über zehn Aluminiumgehäuse. Laut Materialliste sind acht Stück erfasst; zwei fehlen. Zeichnungsrevision D wurde eingereicht, aber noch nicht freigegeben. Im Prüfvermerk Q-96 wurde bei einem Gehäuse ein sichtbarer Kratzer dokumentiert. Eine fachliche Bewertung steht aus. Für 14 Uhr ist die Abstimmung mit Frau Klein vereinbart. Bitte klären Sie die Fehlmenge, die Zeichnungsfreigabe und die ausstehende Bewertung mit den zuständigen Stellen. Eine technische Freigabe wurde nicht bestätigt.",
+              "checklist": [
+                "References and material",
+                "Quantities and shortfall",
+                "Revision status",
+                "Observation and evaluation",
+                "Responsible meeting"
+              ],
+              "grammar": {
+                "title": "Quantities, material and document references",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob eine Freigabe ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die offenen Punkte werden ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
                     ]
                   }
                 ]
@@ -27397,6 +28993,529 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch12",
+          "title": "Bürosimulation",
+          "english": "Integrated office communication simulation",
+          "objectives": [
+            "Interpret Bürosimulation BS-12 · Schulungsprojekt and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Bürosimulation BS-12 · Schulungsprojekt",
+            "scenario": "Für ein fiktives Schulungsprojekt liegen zwei Angebote für 25 Mappen vor. Angebot A kostet einschließlich Versand 150 Euro und nennt den 8. Dezember als möglichen Liefertermin. Angebot B kostet 135 Euro und nennt den 12. Dezember. Das Budget beträgt höchstens 145 Euro; die Lieferung wird bis zum 10. Dezember benötigt. Der Lieferant hat keinen Gegenvorschlag bestätigt. Eine interne Besprechung ist für Mittwoch um 10 Uhr in Raum 205 geplant. Bereiten Sie eine Entscheidungsvorlage vor und besprechen Sie die nächsten Schritte, ohne eine Bestellung auszulösen.",
+            "outcome": "Eine adressatengerechte Entscheidungsvorlage mit transparentem Vergleich, Verhandlungsbedarf und internem Besprechungstermin."
+          },
+          "lecture": {
+            "title": "Bürosimulation",
+            "url": "",
+            "notes": [
+              "Integrate the office skills from earlier chapters: compare quotations, write formal enquiries, summarise decisions, coordinate a meeting and communicate unresolved items.",
+              "Option A meets the desired date but exceeds the budget by five euros. Option B is ten euros below the budget but two days after the target date. Neither fulfils both constraints.",
+              "Use concessive connectors and Konjunktiv II to negotiate: Zwar …, jedoch …; Wäre ein Angebot möglich, das beide Vorgaben erfüllt? Distinguish an internal recommendation from a purchase commitment.",
+              "At B1–C1, use a concise management summary with evidence, constraints, alternatives and the next decision point. Do not invent tax terms, accepted offers or a supplier response."
+            ],
+            "workplaceDocument": {
+              "title": "Bürosimulation BS-12 · Schulungsprojekt",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Projekt",
+                  "BS-12"
+                ],
+                [
+                  "Bedarf",
+                  "25 Schulungsmappen"
+                ],
+                [
+                  "Angebot A",
+                  "150 € inkl. Versand · 8. Dezember"
+                ],
+                [
+                  "Angebot B",
+                  "135 € inkl. Versand · 12. Dezember"
+                ],
+                [
+                  "Budget",
+                  "höchstens 145 €"
+                ],
+                [
+                  "Lieferziel",
+                  "bis 10. Dezember"
+                ],
+                [
+                  "Gegenvorschlag",
+                  "nicht bestätigt"
+                ],
+                [
+                  "Besprechung",
+                  "Mittwoch, 10 Uhr, Raum 205"
+                ],
+                [
+                  "Bestellung",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Bauer · Abteilungsleitung",
+                "line": "Was benötigen wir für das Schulungsprojekt?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Wir benötigen 25 Schulungsmappen für höchstens 145 Euro einschließlich Versand bis zum 10. Dezember."
+              },
+              {
+                "speaker": "Frau Bauer · Abteilungsleitung",
+                "line": "Wie beurteilen Sie Angebot A?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Angebot A kostet 150 Euro und nennt den 8. Dezember. Es erfüllt das Lieferziel, liegt aber fünf Euro über dem Budget."
+              },
+              {
+                "speaker": "Frau Bauer · Abteilungsleitung",
+                "line": "Welche Alternative bietet Angebot B?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Angebot B kostet 135 Euro, also zehn Euro weniger als das Budget. Der 12. Dezember liegt aber zwei Tage nach dem Lieferziel."
+              },
+              {
+                "speaker": "Frau Bauer · Abteilungsleitung",
+                "line": "Was schlagen Sie vor?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Wir könnten einen Gegenvorschlag von höchstens 145 Euro einschließlich Versand mit Lieferung bis zum 10. Dezember anfragen."
+              },
+              {
+                "speaker": "Frau Bauer · Abteilungsleitung",
+                "line": "Wann entscheiden wir darüber?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Die interne Besprechung ist Mittwoch um zehn Uhr in Raum 205. Ein Gegenvorschlag ist noch nicht bestätigt; eine Bestellung wurde nicht freigegeben."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Comparison and concession",
+              "rule": "um + difference; zwar … jedoch; während + verb-final",
+              "structure": "um + difference; zwar … jedoch; während + verb-final",
+              "examples": [
+                "Angebot A erfüllt zwar das Lieferziel, überschreitet jedoch das Budget um fünf Euro."
+              ],
+              "contrast": "Angebot A erfüllt zwar das Lieferziel, überschreitet jedoch das Budget um fünf Euro.",
+              "mistake": "Angebot A überschreitet das Budget mit fünf Euro.",
+              "correction": "Angebot A überschreitet das Budget um fünf Euro.",
+              "practice": "Compare the two offers against both objectives."
+            },
+            {
+              "title": "Formal negotiation and decision reporting",
+              "rule": "Konjunktiv II wäre / könnte; relative clause; zu-infinitive",
+              "structure": "Konjunktiv II wäre / könnte; relative clause; zu-infinitive",
+              "examples": [
+                "Wäre ein Angebot möglich, das beide Vorgaben erfüllt?",
+                "Wir schlagen vor, den Lieferanten um Klärung zu bitten."
+              ],
+              "contrast": "Wäre ein Angebot möglich, das beide Vorgaben erfüllt? / Wir schlagen vor, den Lieferanten um Klärung zu bitten.",
+              "mistake": "Wir schlagen vor, den Lieferanten bitten.",
+              "correction": "Wir schlagen vor, den Lieferanten um Klärung zu bitten.",
+              "practice": "Propose a specific next action without making an unauthorised commitment."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Entscheidungsvorlage",
+              "decision brief"
+            ],
+            [
+              "die Zielvorgabe",
+              "target"
+            ],
+            [
+              "der Gegenvorschlag",
+              "counterproposal"
+            ],
+            [
+              "das Lieferziel",
+              "delivery target"
+            ],
+            [
+              "das Angebot",
+              "quotation"
+            ],
+            [
+              "das Budget",
+              "budget"
+            ],
+            [
+              "die Schulungsmappe",
+              "training folder"
+            ],
+            [
+              "der Gesamtpreis",
+              "total price"
+            ],
+            [
+              "die Versandkosten",
+              "shipping costs"
+            ],
+            [
+              "die Alternative",
+              "alternative"
+            ],
+            [
+              "die Verhandlung",
+              "negotiation"
+            ],
+            [
+              "der Vergleich",
+              "comparison"
+            ],
+            [
+              "der Zielkonflikt",
+              "trade-off"
+            ],
+            [
+              "die Abweichung",
+              "difference"
+            ],
+            [
+              "die Bestellung",
+              "purchase order"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "der Raum",
+              "room"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Beschluss",
+              "decision"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Entscheidungsvorlage": {
+              "forms": "die Entscheidungsvorlagen",
+              "example": "Die Entscheidungsvorlage fasst beide Angebote zusammen."
+            },
+            "die Zielvorgabe": {
+              "forms": "die Zielvorgaben",
+              "example": "Die Zielvorgaben betreffen Preis und Termin."
+            },
+            "der Gegenvorschlag": {
+              "forms": "die Gegenvorschläge",
+              "example": "Ein Gegenvorschlag ist noch nicht bestätigt."
+            },
+            "das Lieferziel": {
+              "forms": "die Lieferziele",
+              "example": "Angebot A erfüllt das Lieferziel."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch12-task01",
+              "type": "speaking",
+              "title": "Bürosimulation – KI-Sprechen",
+              "format": "Bürosimulation BS-12 · Schulungsprojekt",
+              "situation": "Ihre Rolle: Sachbearbeiter/in Projektassistenz. Für ein fiktives Schulungsprojekt liegen zwei Angebote für 25 Mappen vor. Angebot A kostet einschließlich Versand 150 Euro und nennt den 8. Dezember als möglichen Liefertermin. Angebot B kostet 135 Euro und nennt den 12. Dezember. Das Budget beträgt höchstens 145 Euro; die Lieferung wird bis zum 10. Dezember benötigt. Der Lieferant hat keinen Gegenvorschlag bestätigt. Eine interne Besprechung ist für Mittwoch um 10 Uhr in Raum 205 geplant. Bereiten Sie eine Entscheidungsvorlage vor und besprechen Sie die nächsten Schritte, ohne eine Bestellung auszulösen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in Projektassistenz",
+                "partner": "Frau Bauer · Abteilungsleitung",
+                "turns": [
+                  {
+                    "prompt": "Was benötigen wir für das Schulungsprojekt?",
+                    "hint": "Nennen Sie die 25 Mappen, das Budget und das Lieferziel.",
+                    "criterion": "Bedarf und beide Vorgaben"
+                  },
+                  {
+                    "prompt": "Wie beurteilen Sie Angebot A?",
+                    "hint": "Nennen Sie Preis, Termin und die Budgetabweichung.",
+                    "criterion": "Korrekte Abwägung A"
+                  },
+                  {
+                    "prompt": "Welche Alternative bietet Angebot B?",
+                    "hint": "Nennen Sie Preis, Datum und die beiden Abweichungen.",
+                    "criterion": "Korrekte Abwägung B"
+                  },
+                  {
+                    "prompt": "Was schlagen Sie vor?",
+                    "hint": "Bitten Sie um einen Gegenvorschlag für beide Vorgaben.",
+                    "criterion": "Konkreter Vorschlag"
+                  },
+                  {
+                    "prompt": "Wann entscheiden wir darüber?",
+                    "hint": "Nennen Sie Mittwoch 10 Uhr, Raum 205, und fehlende Bestellfreigabe.",
+                    "criterion": "Besprechung und keine unbeauftragte Bestellung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Bedarf und beide Vorgaben",
+                "Korrekte Abwägung A",
+                "Korrekte Abwägung B",
+                "Konkreter Vorschlag",
+                "Besprechung und keine unbeauftragte Bestellung"
+              ],
+              "model": "Wir benötigen 25 Schulungsmappen für höchstens 145 Euro einschließlich Versand bis zum 10. Dezember. Angebot A kostet 150 Euro und nennt den 8. Dezember. Es erfüllt das Lieferziel, liegt aber fünf Euro über dem Budget. Angebot B kostet 135 Euro, also zehn Euro weniger als das Budget. Der 12. Dezember liegt aber zwei Tage nach dem Lieferziel. Wir könnten einen Gegenvorschlag von höchstens 145 Euro einschließlich Versand mit Lieferung bis zum 10. Dezember anfragen. Die interne Besprechung ist Mittwoch um zehn Uhr in Raum 205. Ein Gegenvorschlag ist noch nicht bestätigt; eine Bestellung wurde nicht freigegeben.",
+              "grammar": {
+                "title": "Comparison and concession",
+                "items": [
+                  {
+                    "prompt": "Angebot A überschreitet das Budget ___ fünf Euro. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Angebot B liegt zehn Euro ___ dem Budget. (unter/über)",
+                    "accepted": [
+                      "unter"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Liefertermin liegt zwei Tage ___ dem Lieferziel. (nach/vor)",
+                    "accepted": [
+                      "nach"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch12-task02",
+              "type": "text",
+              "title": "Entscheidungsvorschlag",
+              "format": "Berufliche Kurzantwort",
+              "situation": "A: 150 Euro, 8. Dezember. B: 135 Euro, 12. Dezember. Budget 145 Euro, Lieferziel 10. Dezember.",
+              "instruction": "Write three concise sentences comparing both options and requesting a concrete counterproposal.",
+              "model": "Angebot A erfüllt zwar das Lieferziel, überschreitet jedoch das Budget um fünf Euro. Angebot B liegt zehn Euro unter dem Budget, nennt aber einen zwei Tage zu späten Liefertermin. Wir bitten um ein Angebot von höchstens 145 Euro mit Lieferung bis zum 10. Dezember.",
+              "checklist": [
+                "Both options and exact differences",
+                "Contrast",
+                "Specific counterproposal"
+              ],
+              "grammar": {
+                "title": "Formal negotiation and decision reporting",
+                "items": [
+                  {
+                    "prompt": "Angebot A erfüllt ___ das Lieferziel, ist aber teurer. (zwar/denn)",
+                    "accepted": [
+                      "zwar"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ einen Gegenvorschlag. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Wäre eine Lieferung bis zum 10. Dezember ___? (möglich)",
+                    "accepted": [
+                      "möglich"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch12-task03",
+              "type": "choice",
+              "title": "Interne Entscheidung ausstehend",
+              "format": "Berufliche Entscheidung",
+              "situation": "Keine Variante erfüllt beide Ziele; eine Bestellung ist nicht freigegeben.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige Angebot A verbindlich.",
+                "Ich fasse den Zielkonflikt zusammen und bitte um einen Gegenvorschlag vor der internen Entscheidung.",
+                "Ich erkläre Angebot B als rechtzeitig."
+              ],
+              "correct": 1,
+              "explanation": "Compare both constraints and seek an alternative without making a purchase commitment.",
+              "grammar": {
+                "title": "Comparison and concession",
+                "items": [
+                  {
+                    "prompt": "Das Angebot, ___ beide Vorgaben erfüllt, wäre geeignet. (Relativpronomen)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Besprechung findet ___ Mittwoch statt. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Sie beginnt ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch12-task04",
+              "type": "form",
+              "title": "Bürosimulation BS-12 · Schulungsprojekt",
+              "format": "Arbeitsdokument",
+              "situation": "Projekt: BS-12\nBedarf: 25 Schulungsmappen\nAngebot A: 150 € inkl. Versand · 8. Dezember\nAngebot B: 135 € inkl. Versand · 12. Dezember\nBudget: höchstens 145 €\nLieferziel: bis 10. Dezember\nGegenvorschlag: nicht bestätigt\nBesprechung: Mittwoch, 10 Uhr, Raum 205\nBestellung: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Projekt",
+                  "accepted": [
+                    "BS-12"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bedarf",
+                  "accepted": [
+                    "25 Schulungsmappen"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Angebot A",
+                  "accepted": [
+                    "150 € inkl. Versand · 8. Dezember"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Angebot B",
+                  "accepted": [
+                    "135 € inkl. Versand · 12. Dezember"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Budget",
+                  "accepted": [
+                    "höchstens 145 €"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Lieferziel",
+                  "accepted": [
+                    "bis 10. Dezember"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gegenvorschlag",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Besprechung",
+                  "accepted": [
+                    "Mittwoch, 10 Uhr, Raum 205",
+                    "Mittwoch, 10, Raum 205"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Bestellung",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Formal negotiation and decision reporting",
+                "items": [
+                  {
+                    "prompt": "Die Besprechung findet in ___ Raum 205 statt. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Bestellung wurde nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Preise verstehen sich einschließlich ___ Versandkosten. (die, Genitiv Plural)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch12-task05",
+              "type": "text",
+              "title": "Entscheidungsvorlage BS-12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Projekt: BS-12\nBedarf: 25 Schulungsmappen\nAngebot A: 150 € inkl. Versand · 8. Dezember\nAngebot B: 135 € inkl. Versand · 12. Dezember\nBudget: höchstens 145 €\nLieferziel: bis 10. Dezember\nGegenvorschlag: nicht bestätigt\nBesprechung: Mittwoch, 10 Uhr, Raum 205\nBestellung: nicht freigegeben",
+              "instruction": "Write 85–110 words with project need, both prices and dates, budget and deadline, correct comparisons, counterproposal, meeting time and pending order approval.",
+              "model": "Für das Schulungsprojekt BS-12 werden 25 Schulungsmappen benötigt. Das Budget beträgt höchstens 145 Euro einschließlich Versand; die Lieferung soll bis zum 10. Dezember erfolgen. Angebot A kostet 150 Euro und nennt den 8. Dezember. Es erfüllt zwar das Lieferziel, überschreitet jedoch das Budget um fünf Euro. Angebot B liegt mit 135 Euro zehn Euro unter dem Budget, nennt aber den 12. Dezember. Wir empfehlen, einen Gegenvorschlag anzufragen, der beide Vorgaben erfüllt. Die interne Besprechung findet am Mittwoch um zehn Uhr in Raum 205 statt. Eine Bestellung ist noch nicht freigegeben.",
+              "checklist": [
+                "Need and constraints",
+                "Both alternatives and accurate differences",
+                "Specific recommendation",
+                "Meeting details",
+                "Pending approval"
+              ],
+              "grammar": {
+                "title": "Comparison and concession",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gegenvorschlag wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Entscheidung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -32931,6 +35050,530 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch12",
+          "title": "Logistiksimulation",
+          "english": "Integrated logistics simulation",
+          "objectives": [
+            "Interpret Logistiksimulation LS-12 · Auftrag 918 and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Logistiksimulation LS-12 · Auftrag 918",
+            "scenario": "Für den fiktiven Auftrag 918 sind zwölf Kartons vorgesehen. Elf wurden erfasst; ein Karton fehlt. Bei Karton 4 wurde laut Annahmevermerk eine eingedrückte Ecke beobachtet. Die Inhaltsprüfung steht aus. Die Abholung ist für Donnerstag um 13 Uhr vorgeschlagen, aber noch nicht bestätigt. Klären Sie Soll und Ist, melden Sie die äußere Beobachtung und bereiten Sie eine Übergabe und Kundenmitteilung vor. Keine eigenständige Bestandskorrektur oder Versandfreigabe.",
+            "outcome": "Eine eindeutige Logistikübergabe mit Mengen, äußerer Beobachtung, Terminstatus und offenen Rückfragen."
+          },
+          "lecture": {
+            "title": "Logistiksimulation",
+            "url": "",
+            "notes": [
+              "Combine goods receipt, inventory reconciliation, damage communication and dispatch coordination. Start with the order number and distinguish expected and recorded quantities.",
+              "Eleven of twelve cartons were recorded; one is missing relative to the planned count. Do not infer theft, loss or responsibility from this difference.",
+              "An outer packaging observation does not prove damage to the contents. State the exact package reference and pending inspection. Use passive and adjective endings accurately.",
+              "The pickup time is proposed, not confirmed. Write a handover that separates observed facts, pending checks and next communication. This fictional case does not teach physical handling or actual shipping authorisation."
+            ],
+            "workplaceDocument": {
+              "title": "Logistiksimulation LS-12 · Auftrag 918",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Vorgang",
+                  "LS-12"
+                ],
+                [
+                  "Auftrag",
+                  "918"
+                ],
+                [
+                  "Sollmenge",
+                  "12 Kartons"
+                ],
+                [
+                  "Erfasst",
+                  "11 Kartons"
+                ],
+                [
+                  "Differenz",
+                  "1 Karton fehlt"
+                ],
+                [
+                  "Karton 4",
+                  "eingedrückte Ecke"
+                ],
+                [
+                  "Inhaltsprüfung",
+                  "ausstehend"
+                ],
+                [
+                  "Abholung",
+                  "Donnerstag, 13 Uhr · Vorschlag"
+                ],
+                [
+                  "Bestandskorrektur",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Roth · Schichtleitung",
+                "line": "Welchen Auftrag bearbeiten Sie?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Logistikkoordination",
+                "line": "LS-12 betrifft Auftrag 918 mit zwölf vorgesehenen Kartons."
+              },
+              {
+                "speaker": "Herr Roth · Schichtleitung",
+                "line": "Wie viele Kartons wurden erfasst?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Logistikkoordination",
+                "line": "Elf Kartons wurden erfasst. Gegenüber der Sollmenge fehlt ein Karton."
+              },
+              {
+                "speaker": "Herr Roth · Schichtleitung",
+                "line": "Welche Beobachtung steht im Annahmevermerk?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Logistikkoordination",
+                "line": "Bei Karton 4 wurde eine eingedrückte Ecke beobachtet. Die Inhaltsprüfung steht noch aus."
+              },
+              {
+                "speaker": "Herr Roth · Schichtleitung",
+                "line": "Wann ist die Abholung vorgesehen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Logistikkoordination",
+                "line": "Donnerstag um 13 Uhr wurde als Abholtermin vorgeschlagen. Die Bestätigung fehlt noch."
+              },
+              {
+                "speaker": "Herr Roth · Schichtleitung",
+                "line": "Was soll die Folgeschicht klären?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Logistikkoordination",
+                "line": "Bitte klären Sie die Mengendifferenz, die ausstehende Inhaltsprüfung und den Abholtermin. Eine Bestandskorrektur wurde nicht freigegeben."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Quantities and observed condition",
+              "rule": "fehlt / fehlen; bei + Dativ; adjective endings",
+              "structure": "fehlt / fehlen; bei + Dativ; adjective endings",
+              "examples": [
+                "Ein Karton fehlt.",
+                "Bei Karton 4 wurde eine eingedrückte Ecke festgestellt."
+              ],
+              "contrast": "Ein Karton fehlt. / Bei Karton 4 wurde eine eingedrückte Ecke festgestellt.",
+              "mistake": "Ein Karton fehlen.",
+              "correction": "Ein Karton fehlt.",
+              "practice": "Report the discrepancy and packaging observation precisely."
+            },
+            {
+              "title": "Planned versus completed actions",
+              "rule": "wurde + Partizip II; ist + geplant / vorgeschlagen; ob + verb-final",
+              "structure": "wurde + Partizip II; ist + geplant / vorgeschlagen; ob + verb-final",
+              "examples": [
+                "Die Abholung wurde vorgeschlagen.",
+                "Ich frage, ob der Termin bestätigt ist."
+              ],
+              "contrast": "Die Abholung wurde vorgeschlagen. / Ich frage, ob der Termin bestätigt ist.",
+              "mistake": "Ich frage, ob ist der Termin bestätigt.",
+              "correction": "Ich frage, ob der Termin bestätigt ist.",
+              "practice": "Clarify the outstanding pickup and inspection status."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Sollmenge",
+              "expected quantity"
+            ],
+            [
+              "die Differenz",
+              "difference"
+            ],
+            [
+              "der Annahmevermerk",
+              "receipt note"
+            ],
+            [
+              "die Inhaltsprüfung",
+              "contents inspection"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Verpackung",
+              "packaging"
+            ],
+            [
+              "die Ecke",
+              "corner"
+            ],
+            [
+              "die Bestandskorrektur",
+              "inventory adjustment"
+            ],
+            [
+              "die Abholung",
+              "pickup"
+            ],
+            [
+              "die Zustellung",
+              "delivery"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Schichtleitung",
+              "shift lead"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Sollmenge": {
+              "forms": "die Sollmengen",
+              "example": "Die Sollmenge beträgt zwölf Kartons."
+            },
+            "die Differenz": {
+              "forms": "die Differenzen",
+              "example": "Die Differenz beträgt einen Karton."
+            },
+            "der Annahmevermerk": {
+              "forms": "die Annahmevermerke",
+              "example": "Der Annahmevermerk nennt Karton 4."
+            },
+            "die Inhaltsprüfung": {
+              "forms": "die Inhaltsprüfungen",
+              "example": "Die Inhaltsprüfung steht aus."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch12-task01",
+              "type": "speaking",
+              "title": "Logistiksimulation – KI-Sprechen",
+              "format": "Logistiksimulation LS-12 · Auftrag 918",
+              "situation": "Ihre Rolle: Mitarbeiter/in Logistikkoordination. Für den fiktiven Auftrag 918 sind zwölf Kartons vorgesehen. Elf wurden erfasst; ein Karton fehlt. Bei Karton 4 wurde laut Annahmevermerk eine eingedrückte Ecke beobachtet. Die Inhaltsprüfung steht aus. Die Abholung ist für Donnerstag um 13 Uhr vorgeschlagen, aber noch nicht bestätigt. Klären Sie Soll und Ist, melden Sie die äußere Beobachtung und bereiten Sie eine Übergabe und Kundenmitteilung vor. Keine eigenständige Bestandskorrektur oder Versandfreigabe.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in Logistikkoordination",
+                "partner": "Herr Roth · Schichtleitung",
+                "turns": [
+                  {
+                    "prompt": "Welchen Auftrag bearbeiten Sie?",
+                    "hint": "Nennen Sie LS-12, Auftrag 918 und die Sollmenge.",
+                    "criterion": "Referenzen und Sollmenge"
+                  },
+                  {
+                    "prompt": "Wie viele Kartons wurden erfasst?",
+                    "hint": "Nennen Sie elf und einen fehlenden Karton.",
+                    "criterion": "Istmenge und Differenz"
+                  },
+                  {
+                    "prompt": "Welche Beobachtung steht im Annahmevermerk?",
+                    "hint": "Nennen Sie Karton 4 und die eingedrückte Ecke; Inhaltsprüfung offen.",
+                    "criterion": "Beobachtung und Prüfstatus"
+                  },
+                  {
+                    "prompt": "Wann ist die Abholung vorgesehen?",
+                    "hint": "Nennen Sie Donnerstag 13 Uhr als unbestätigten Vorschlag.",
+                    "criterion": "Termin ohne falsche Zusage"
+                  },
+                  {
+                    "prompt": "Was soll die Folgeschicht klären?",
+                    "hint": "Nennen Sie die Mengendifferenz, Prüfung und Terminbestätigung ohne Bestandskorrektur.",
+                    "criterion": "Konkreter Übergabeschritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen und Sollmenge",
+                "Istmenge und Differenz",
+                "Beobachtung und Prüfstatus",
+                "Termin ohne falsche Zusage",
+                "Konkreter Übergabeschritt"
+              ],
+              "model": "LS-12 betrifft Auftrag 918 mit zwölf vorgesehenen Kartons. Elf Kartons wurden erfasst. Gegenüber der Sollmenge fehlt ein Karton. Bei Karton 4 wurde eine eingedrückte Ecke beobachtet. Die Inhaltsprüfung steht noch aus. Donnerstag um 13 Uhr wurde als Abholtermin vorgeschlagen. Die Bestätigung fehlt noch. Bitte klären Sie die Mengendifferenz, die ausstehende Inhaltsprüfung und den Abholtermin. Eine Bestandskorrektur wurde nicht freigegeben.",
+              "grammar": {
+                "title": "Quantities and observed condition",
+                "items": [
+                  {
+                    "prompt": "Ein Karton ___. (fehlen)",
+                    "accepted": [
+                      "fehlt"
+                    ]
+                  },
+                  {
+                    "prompt": "Elf Kartons wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sollmenge ___ zwölf Kartons. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch12-task02",
+              "type": "text",
+              "title": "Status für die Schichtleitung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "918: zwölf erwartet, elf erfasst, Karton 4 eingedrückte Ecke, Abholung Donnerstag 13 Uhr vorgeschlagen.",
+              "instruction": "Write three or four factual sentences including the discrepancy, external observation and open pickup confirmation.",
+              "model": "Zu Auftrag 918 wurden elf von zwölf vorgesehenen Kartons erfasst; ein Karton fehlt. Bei Karton 4 wurde eine eingedrückte Ecke festgestellt. Die Inhaltsprüfung steht aus. Donnerstag um 13 Uhr ist als Abholtermin vorgeschlagen, aber noch nicht bestätigt.",
+              "checklist": [
+                "Both quantities and discrepancy",
+                "Correct packaging observation",
+                "Pending inspection and pickup"
+              ],
+              "grammar": {
+                "title": "Planned versus completed actions",
+                "items": [
+                  {
+                    "prompt": "Eine eingedrückt___ Ecke wurde beobachtet. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Inhaltsprüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung ist ___ Donnerstag vorgeschlagen. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch12-task03",
+              "type": "choice",
+              "title": "Mehrere offene Angaben",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Karton fehlt, der Inhalt von Karton 4 wurde nicht geprüft und der Abholtermin ist offen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde den Auftrag als vollständig und versandt.",
+                "Ich dokumentiere alle drei offenen Punkte getrennt und kläre sie mit der Schichtleitung.",
+                "Ich korrigiere den Bestand eigenständig."
+              ],
+              "correct": 1,
+              "explanation": "Keep the quantity difference, contents inspection and pickup confirmation separate.",
+              "grammar": {
+                "title": "Quantities and observed condition",
+                "items": [
+                  {
+                    "prompt": "Der Termin ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Vermerk. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch12-task04",
+              "type": "form",
+              "title": "Logistiksimulation LS-12 · Auftrag 918",
+              "format": "Arbeitsdokument",
+              "situation": "Vorgang: LS-12\nAuftrag: 918\nSollmenge: 12 Kartons\nErfasst: 11 Kartons\nDifferenz: 1 Karton fehlt\nKarton 4: eingedrückte Ecke\nInhaltsprüfung: ausstehend\nAbholung: Donnerstag, 13 Uhr · Vorschlag\nBestandskorrektur: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vorgang",
+                  "accepted": [
+                    "LS-12"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "918"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Sollmenge",
+                  "accepted": [
+                    "12 Kartons"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Erfasst",
+                  "accepted": [
+                    "11 Kartons"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Differenz",
+                  "accepted": [
+                    "1 Karton fehlt"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Karton 4",
+                  "accepted": [
+                    "eingedrückte Ecke"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Inhaltsprüfung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Abholung",
+                  "accepted": [
+                    "Donnerstag, 13 Uhr · Vorschlag",
+                    "Donnerstag, 13 · Vorschlag"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Bestandskorrektur",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Planned versus completed actions",
+                "items": [
+                  {
+                    "prompt": "Die Übergabe betrifft ___ Auftrag 918. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Korrektur wurde nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch12-task05",
+              "type": "text",
+              "title": "Logistikübergabe LS-12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Vorgang: LS-12\nAuftrag: 918\nSollmenge: 12 Kartons\nErfasst: 11 Kartons\nDifferenz: 1 Karton fehlt\nKarton 4: eingedrückte Ecke\nInhaltsprüfung: ausstehend\nAbholung: Donnerstag, 13 Uhr · Vorschlag\nBestandskorrektur: nicht freigegeben",
+              "instruction": "Write 60–80 words: both references, quantities, missing carton, outer condition, pending contents inspection, proposed pickup and no approved inventory correction.",
+              "model": "Die Logistikübergabe LS-12 betrifft Auftrag 918. Zwölf Kartons sind vorgesehen, elf wurden erfasst. Gegenüber der Sollmenge fehlt ein Karton. Bei Karton 4 wurde laut Annahmevermerk eine eingedrückte Ecke beobachtet. Die Inhaltsprüfung steht noch aus. Donnerstag um 13 Uhr wurde als Abholtermin vorgeschlagen; die Bestätigung fehlt. Eine Bestandskorrektur wurde nicht freigegeben. Bitte klären Sie die Mengendifferenz, den Prüfstatus und den Abholtermin mit der zuständigen Schichtleitung.",
+              "checklist": [
+                "References and quantities",
+                "Missing carton",
+                "Specific observation and inspection",
+                "Proposed pickup",
+                "No invented correction"
+              ],
+              "grammar": {
+                "title": "Quantities and observed condition",
+                "items": [
+                  {
+                    "prompt": "Die Beobachtung wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung hat noch nicht ___. (stattfinden)",
+                    "accepted": [
+                      "stattgefunden"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -38445,6 +41088,531 @@
                     "prompt": "Die Übungen werden gemeinsam ___. (besprechen)",
                     "accepted": [
                       "besprochen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch12",
+          "title": "Ausbildungssimulation",
+          "english": "Integrated apprenticeship simulation",
+          "objectives": [
+            "Interpret Ausbildungssimulation AS-12 · Beispielwoche and synthesise the skills from earlier chapters.",
+            "Clarify requirements, distinguish confirmed and open information and communicate a next step.",
+            "Apply integrated workplace grammar and vocabulary.",
+            "Produce a structured workplace report or personal plan independently."
+          ],
+          "mission": {
+            "title": "Ausbildungssimulation AS-12 · Beispielwoche",
+            "scenario": "Alex soll am Montag vier Rückmeldungen für eine Besprechung sammeln; zwei liegen bereits vor. Für Mittwoch ist von 09 bis 12 Uhr Berufsschule vorgesehen. Ein betrieblicher Termin um 10 Uhr überschneidet sich damit. Frau Hoffmann hat Alex außerdem gebeten, die formelle Anrede in geschäftlichen E-Mails zu üben. Das Berichtsheft soll am Freitag bis 14 Uhr als Entwurf vorliegen. Klären Sie die Prioritäten, fragen Sie nach dem Zeitkonflikt und formulieren Sie einen eigenen Lern- und Arbeitsplan.",
+            "outcome": "Ein persönlicher Wochenplan mit ehrlichem Arbeitsstand, höflicher Rückfrage und konkretem Lernziel."
+          },
+          "lecture": {
+            "title": "Ausbildungssimulation",
+            "url": "",
+            "notes": [
+              "Combine the apprenticeship skills from all earlier chapters: introduce your work, clarify tasks and deadlines, communicate with colleagues, reflect on learning and ask for feedback.",
+              "Use schon and noch to explain work progress honestly. Use weil to explain the schedule conflict and könnten to request a confirmed alternative.",
+              "Use Perfekt for completed work and möchte or werde for a learning plan. A planned task must not be recorded as completed in the training diary.",
+              "This is a fictional training arrangement for language practice. Do not infer employment or vocational-school legal requirements. Ask the trainer to clarify the schedule and write your own record."
+            ],
+            "workplaceDocument": {
+              "title": "Ausbildungssimulation AS-12 · Beispielwoche",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Simulation",
+                  "AS-12"
+                ],
+                [
+                  "Montagsaufgabe",
+                  "4 Rückmeldungen sammeln"
+                ],
+                [
+                  "Eingegangen",
+                  "2"
+                ],
+                [
+                  "Offen",
+                  "2"
+                ],
+                [
+                  "Berufsschule",
+                  "Mittwoch, 09–12 Uhr"
+                ],
+                [
+                  "Betrieblicher Termin",
+                  "Mittwoch, 10 Uhr · Konflikt"
+                ],
+                [
+                  "Lernziel",
+                  "formelle Anrede üben"
+                ],
+                [
+                  "Berichtsheft",
+                  "Freitag, 14 Uhr · Entwurf"
+                ],
+                [
+                  "Kontakt",
+                  "Frau Hoffmann"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, wie weit sind Sie mit der Montagsaufgabe?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich soll vier Rückmeldungen sammeln. Zwei habe ich schon erhalten, zwei fehlen noch."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Am Mittwoch steht auch ein betrieblicher Termin an. Passt das?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Der Termin um zehn Uhr überschneidet sich damit."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Was schlagen Sie vor?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Könnten wir bitte einen Ersatztermin vereinbaren? Ich warte auf Ihre bestätigte Rückmeldung."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "An welchem Lernziel arbeiten Sie diese Woche?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich möchte die formelle Anrede in geschäftlichen E-Mails üben, um sicherer zu schreiben."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wann legen Sie Ihr Berichtsheft vor?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich lege Ihnen meinen selbst geschriebenen Entwurf am Freitag bis 14 Uhr vor. Vorher kläre ich die offenen Aufgaben und notiere nur tatsächlich erledigte Tätigkeiten."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Progress and past tense",
+              "rule": "haben + Partizip II; schon / noch; fehlen agrees with subject",
+              "structure": "haben + Partizip II; schon / noch; fehlen agrees with subject",
+              "examples": [
+                "Ich habe zwei Rückmeldungen erhalten. Zwei fehlen noch."
+              ],
+              "contrast": "Ich habe zwei Rückmeldungen erhalten. Zwei fehlen noch.",
+              "mistake": "Ich habe zwei Rückmeldungen erhaltenen.",
+              "correction": "Ich habe zwei Rückmeldungen erhalten.",
+              "practice": "Report completed and outstanding work."
+            },
+            {
+              "title": "Reasons, polite suggestions and learning goals",
+              "rule": "weil + verb-final; könnten + Infinitiv; um … zu",
+              "structure": "weil + verb-final; könnten + Infinitiv; um … zu",
+              "examples": [
+                "Ich kann nicht teilnehmen, weil ich Berufsschule habe.",
+                "Ich übe, um sicherer zu schreiben."
+              ],
+              "contrast": "Ich kann nicht teilnehmen, weil ich Berufsschule habe. / Ich übe, um sicherer zu schreiben.",
+              "mistake": "Weil ich habe Berufsschule, kann ich nicht teilnehmen.",
+              "correction": "Weil ich Berufsschule habe, kann ich nicht teilnehmen.",
+              "practice": "Explain a conflict and propose a personal learning plan."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Ausbildungswoche",
+              "training week"
+            ],
+            [
+              "die Überschneidung",
+              "schedule conflict"
+            ],
+            [
+              "der Arbeitsstand",
+              "work status"
+            ],
+            [
+              "das Berichtsheft",
+              "training diary"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Berufsschule",
+              "vocational school"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "das Lernziel",
+              "learning goal"
+            ],
+            [
+              "die Anrede",
+              "salutation"
+            ],
+            [
+              "die E-Mail",
+              "email"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ],
+            [
+              "der Wochenplan",
+              "weekly plan"
+            ],
+            [
+              "die Verbesserung",
+              "improvement"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Ausbildungswoche": {
+              "forms": "die Ausbildungswochen",
+              "example": "Ich plane meine Ausbildungswoche."
+            },
+            "die Überschneidung": {
+              "forms": "die Überschneidungen",
+              "example": "Am Mittwoch gibt es eine Überschneidung."
+            },
+            "der Arbeitsstand": {
+              "forms": "die Arbeitsstände",
+              "example": "Ich berichte ehrlich über meinen Arbeitsstand."
+            },
+            "das Berichtsheft": {
+              "forms": "die Berichtshefte",
+              "example": "Das Berichtsheft ist ein Entwurf."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch12-task01",
+              "type": "speaking",
+              "title": "Ausbildungssimulation – KI-Sprechen",
+              "format": "Ausbildungssimulation AS-12 · Beispielwoche",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex soll am Montag vier Rückmeldungen für eine Besprechung sammeln; zwei liegen bereits vor. Für Mittwoch ist von 09 bis 12 Uhr Berufsschule vorgesehen. Ein betrieblicher Termin um 10 Uhr überschneidet sich damit. Frau Hoffmann hat Alex außerdem gebeten, die formelle Anrede in geschäftlichen E-Mails zu üben. Das Berichtsheft soll am Freitag bis 14 Uhr als Entwurf vorliegen. Klären Sie die Prioritäten, fragen Sie nach dem Zeitkonflikt und formulieren Sie einen eigenen Lern- und Arbeitsplan.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, wie weit sind Sie mit der Montagsaufgabe?",
+                    "hint": "Nennen Sie die vier Rückmeldungen, zwei erhalten und zwei offen.",
+                    "criterion": "Ehrlicher Arbeitsstand"
+                  },
+                  {
+                    "prompt": "Am Mittwoch steht auch ein betrieblicher Termin an. Passt das?",
+                    "hint": "Erklären Sie die Berufsschulzeit und den Konflikt mit dem Termin um zehn Uhr.",
+                    "criterion": "Konflikt mit beiden Zeiten"
+                  },
+                  {
+                    "prompt": "Was schlagen Sie vor?",
+                    "hint": "Bitten Sie um einen bestätigten Ersatztermin.",
+                    "criterion": "Höfliche Klärung"
+                  },
+                  {
+                    "prompt": "An welchem Lernziel arbeiten Sie diese Woche?",
+                    "hint": "Nennen Sie die formelle Anrede und eine selbstständige Übung.",
+                    "criterion": "Konkretes Lernziel"
+                  },
+                  {
+                    "prompt": "Wann legen Sie Ihr Berichtsheft vor?",
+                    "hint": "Nennen Sie Freitag 14 Uhr, Entwurfsstatus und eigenen nächsten Schritt.",
+                    "criterion": "Frist und eigenständiger Plan"
+                  }
+                ]
+              },
+              "checklist": [
+                "Ehrlicher Arbeitsstand",
+                "Konflikt mit beiden Zeiten",
+                "Höfliche Klärung",
+                "Konkretes Lernziel",
+                "Frist und eigenständiger Plan"
+              ],
+              "model": "Ich soll vier Rückmeldungen sammeln. Zwei habe ich schon erhalten, zwei fehlen noch. Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Der Termin um zehn Uhr überschneidet sich damit. Könnten wir bitte einen Ersatztermin vereinbaren? Ich warte auf Ihre bestätigte Rückmeldung. Ich möchte die formelle Anrede in geschäftlichen E-Mails üben, um sicherer zu schreiben. Ich lege Ihnen meinen selbst geschriebenen Entwurf am Freitag bis 14 Uhr vor. Vorher kläre ich die offenen Aufgaben und notiere nur tatsächlich erledigte Tätigkeiten.",
+              "grammar": {
+                "title": "Progress and past tense",
+                "items": [
+                  {
+                    "prompt": "Ich habe zwei Rückmeldungen ___. (erhalten)",
+                    "accepted": [
+                      "erhalten"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Rückmeldungen ___ noch. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "___ Mittwoch habe ich Berufsschule. (am/um)",
+                    "accepted": [
+                      "Am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch12-task02",
+              "type": "text",
+              "title": "Rückfrage zum Wochenplan",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Mittwoch Berufsschule 09–12 Uhr, betrieblicher Termin 10 Uhr.",
+              "instruction": "Write a polite first-person message explaining the conflict and requesting an alternative without making an unauthorised schedule change.",
+              "model": "Guten Tag, Frau Hoffmann. Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Der betriebliche Termin um zehn Uhr überschneidet sich damit. Könnten wir bitte einen Ersatztermin vereinbaren?",
+              "checklist": [
+                "Both times",
+                "Reason or conflict",
+                "Polite request"
+              ],
+              "grammar": {
+                "title": "Reasons, polite suggestions and learning goals",
+                "items": [
+                  {
+                    "prompt": "Der Termin beginnt ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Unterricht dauert ___ neun bis zwölf Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich kann nicht teilnehmen, weil ich Berufsschule ___. (haben)",
+                    "accepted": [
+                      "habe"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch12-task03",
+              "type": "choice",
+              "title": "Aufgaben und Fristen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei Rückmeldungen fehlen, Mittwochstermin ungeklärt, Berichtsheft ist noch ein Entwurf.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde alle Aufgaben als erledigt und ändere den Stundenplan selbst.",
+                "Ich berichte den tatsächlichen Stand, kläre den Termin mit Frau Hoffmann und schreibe meinen eigenen Entwurf.",
+                "Ich erfinde erledigte Tätigkeiten für das Berichtsheft."
+              ],
+              "correct": 1,
+              "explanation": "The learner reports honestly, clarifies uncertainty and completes their own work.",
+              "grammar": {
+                "title": "Progress and past tense",
+                "items": [
+                  {
+                    "prompt": "Könnten wir den Termin ___? (verschieben)",
+                    "accepted": [
+                      "verschieben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich warte ___ Ihre Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich übe, um sicherer zu ___. (schreiben)",
+                    "accepted": [
+                      "schreiben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch12-task04",
+              "type": "form",
+              "title": "Ausbildungssimulation AS-12 · Beispielwoche",
+              "format": "Arbeitsdokument",
+              "situation": "Simulation: AS-12\nMontagsaufgabe: 4 Rückmeldungen sammeln\nEingegangen: 2\nOffen: 2\nBerufsschule: Mittwoch, 09–12 Uhr\nBetrieblicher Termin: Mittwoch, 10 Uhr · Konflikt\nLernziel: formelle Anrede üben\nBerichtsheft: Freitag, 14 Uhr · Entwurf\nKontakt: Frau Hoffmann",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Simulation",
+                  "accepted": [
+                    "AS-12"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Montagsaufgabe",
+                  "accepted": [
+                    "4 Rückmeldungen sammeln"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Eingegangen",
+                  "accepted": [
+                    "2"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Offen",
+                  "accepted": [
+                    "2"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Berufsschule",
+                  "accepted": [
+                    "Mittwoch, 09–12 Uhr",
+                    "Mittwoch, 09–12"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Betrieblicher Termin",
+                  "accepted": [
+                    "Mittwoch, 10 Uhr · Konflikt",
+                    "Mittwoch, 10 · Konflikt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Lernziel",
+                  "accepted": [
+                    "formelle Anrede üben"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Berichtsheft",
+                  "accepted": [
+                    "Freitag, 14 Uhr · Entwurf",
+                    "Freitag, 14 · Entwurf"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Reasons, polite suggestions and learning goals",
+                "items": [
+                  {
+                    "prompt": "Ich möchte die formelle Anrede ___. (verbessern)",
+                    "accepted": [
+                      "verbessern"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich lege ___ Entwurf vor. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Berichtsheft soll ___ 14 Uhr vorliegen. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch12-task05",
+              "type": "text",
+              "title": "Mein Wochenplan AS-12",
+              "format": "Integrierter Arbeitsauftrag",
+              "situation": "Simulation: AS-12\nMontagsaufgabe: 4 Rückmeldungen sammeln\nEingegangen: 2\nOffen: 2\nBerufsschule: Mittwoch, 09–12 Uhr\nBetrieblicher Termin: Mittwoch, 10 Uhr · Konflikt\nLernziel: formelle Anrede üben\nBerichtsheft: Freitag, 14 Uhr · Entwurf\nKontakt: Frau Hoffmann",
+              "instruction": "Write 65–85 words in first person: current progress, both Wednesday appointments, request for clarification, formal-email learning goal and Friday diary deadline.",
+              "model": "Für die Ausbildungswoche AS-12 soll ich vier Rückmeldungen sammeln. Zwei habe ich schon erhalten, zwei fehlen noch. Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Der betriebliche Termin um zehn Uhr überschneidet sich damit, deshalb bitte ich Frau Hoffmann um einen Ersatztermin. Ich möchte die formelle Anrede in geschäftlichen E-Mails üben, um sicherer zu schreiben. Mein selbst geschriebenes Berichtsheft lege ich am Freitag bis 14 Uhr als Entwurf zur Rückmeldung vor.",
+              "checklist": [
+                "Own work and exact progress",
+                "Both appointments",
+                "Polite clarification",
+                "Specific learning goal",
+                "Draft and deadline"
+              ],
+              "grammar": {
+                "title": "Progress and past tense",
+                "items": [
+                  {
+                    "prompt": "Die Abgabe ist ___ Freitag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Unterstützung. (für/mit)",
+                    "accepted": [
+                      "für"
                     ]
                   }
                 ]
