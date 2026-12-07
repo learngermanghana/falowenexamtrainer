@@ -3,7 +3,7 @@ const refPattern=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 function buildProfessionalWelcome({course,expiresAtMs}){
  const url="https://www.falowen.app/campus/professional/"+course.id.replace(/-de$/,"")+"/home";
  const expires=new Date(expiresAtMs).toISOString().slice(0,10);
- return {subject:"Welcome to Falowen Professional German — "+course.title,text:["Hello,","Your payment is verified. Welcome to "+course.title+".","Open your course: "+url,"Your access expires on "+expires+". No automatic renewal.","Start with Course Book, watch the lecture and complete the grammar and workplace tasks. New released chapters are included while your access is active.","Language training only, not a professional qualification.","Need help? Reply to this email.","Falowen"].join("\n\n")};
+ return {subject:"Welcome to Falowen Professional German — "+course.title,text:["Hello,","Your payment is verified. Welcome to "+course.title+".","Open your course: "+url,"Your access expires on "+expires+". No automatic renewal.","Start with Course Book, read the lecture notes, watch available videos and complete the grammar and workplace tasks. New released chapters are included while your access is active.","Language training only, not a professional qualification.","Need help? Reply to this email.","Falowen"].join("\n\n")};
 }
 async function sendProfessionalWelcome({admin,reference,courseFor,fetchImpl=fetch,env=process.env}){
  if(!refPattern.test(String(reference||"")))return "not_eligible";
@@ -20,7 +20,7 @@ async function sendProfessionalWelcome({admin,reference,courseFor,fetchImpl=fetc
   try{
    const user=await admin.auth().getUser(order.uid);
    if(user.disabled||String(user.email||"").toLowerCase()!==order.email)return "not_eligible";
-   const response=await fetchImpl(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token,id:"professional_"+reference,to:order.email,...buildProfessionalWelcome({course,expiresAtMs:grant.expiresAtMs})}),signal:AbortSignal.timeout(8000)});
+   const response=await fetchImpl(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token,action:"professionalWelcome",id:"professional_"+reference,to:order.email,...buildProfessionalWelcome({course,expiresAtMs:grant.expiresAtMs}),enrolment:{reference,uid:order.uid,courseId:order.courseId,status:"paid",currency:order.currency,amountMinor:order.amount,paidAtMs:order.paidAtMs,expiresAtMs:grant.expiresAtMs}}),signal:AbortSignal.timeout(8000)});
    const result=await response.json();
    status=response.ok&&result.ok===true&&result.sent===true?"sent":"failed";
   }catch{status="failed";}
