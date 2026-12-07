@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import GuidedPresentationFields from "./GuidedPresentationFields";
+import GuidedPresentationFields, {speakingNoteIssue} from "./GuidedPresentationFields";
 import { A2_PRESENTATION_CARDS } from "../data/a2PresentationCards";
 import { useAuth } from "../context/AuthContext";
 
@@ -24,40 +24,37 @@ export default function PresentationPreparation({ level, day }) {
 function PreparationEditor({ user, level, day }) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState(null);
-  const [answer, setAnswer] = useState("");
-  const [saved, setSaved] = useState("");
-  const [answers,setAnswers] = useState(null);
-  const [savedAnswers,setSavedAnswers] = useState(null);
-  const combined=answers ? answers.map(x=>x.trim()).filter(Boolean).join("\n\n") : answer;
-  const questions=data?.task?.questions;
-  const guided=level==="A2" && questions?.length===4 && answers!==null;
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const dirty = guided ? JSON.stringify(answers)!==JSON.stringify(savedAnswers) : answer !== saved;
+  const [answers,setAnswers] = useState([]);
+  const [savedAnswers,setSavedAnswers] = useState([]);
+  const [legacy,setLegacy]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState("");
+  const dirty=JSON.stringify(answers)!==JSON.stringify(savedAnswers);
+  const valid=answers.some(x=>x.trim())&&answers.every(x=>!speakingNoteIssue(x,level));
   async function load(choice) {
     if (busy) return;
     if (dirty && !window.confirm("Discard unsaved changes and switch presentation topic?")) return;
     setBusy(true); setError("");
     try {
       const result = await request(user, { action: "load", level, day, choice });
-      setData(result); setAnswer(result.answer || ""); setSaved(result.answer || "");
-      const fields=result.task?.questions?.length===4 && level==="A2" ? (result.answers || (!result.answer ? ["","","",""] : null)) : null;
+      setData(result);setLegacy(result.legacyAnswer||(!result.notes?result.answer:"")||"");
+      const fields=result.notes||result.task.points.map(()=>"");
       setAnswers(fields);setSavedAnswers(fields);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
   async function save() {
-    if (busy || !data?.task || !combined.trim() || combined.length>3000) return;
+    if (busy || !data?.task || !valid) return;
     setBusy(true); setError("");
     try {
-      const result = await request(user, { action: "save", level, day, choice: data.task.choice, answer:combined, ...(guided?{answers}: {}) });
-      setData(result); setAnswer(result.answer); setSaved(result.answer);
-      setAnswers(result.answers||null);setSavedAnswers(result.answers||null);
+      const result = await request(user, { action: "save", level, day, choice: data.task.choice, notes:answers });
+      setData(result);
+      const fields=result.notes||answers.map(x=>x.trim());setAnswers(fields);setSavedAnswers(fields);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
   return <section aria-label="Classroom presentation preparation" style={{ border: "1px solid #ccd8e7", borderRadius: 12, padding: 16, display: "grid", gap: 10, minWidth: 0 }}>
-    {open && <p style={{ margin: 0 }}>Prepare your points before class. Your teacher can display your saved text in the matching presentation slide. This is classroom practice, not a graded submission.</p>}
+    {open && <p style={{ margin: 0 }}>Prepare keywords before class. Your teacher can display your saved notes; make your own sentences when speaking. This is classroom practice, not a graded submission.</p>}
     {!open && <><h3 style={{ margin: 0 }}>Prepare for your class presentation</h3><p style={{ margin: 0 }}>Your teacher will use your saved points during class.</p><button type="button" style={{ width: "100%", minHeight: 54, padding: "14px 20px", background: "#1d4ed8", color: "#fff", border: 0, borderRadius: 10, fontSize: "1rem", fontWeight: 700, cursor: "pointer" }} onClick={() => { setOpen(true); load(); }}>Prepare my presentation →</button></>}
     {open && !data && <>{busy ? <p role="status">Loading your presentation…</p> : <button type="button" onClick={() => load()}>Retry loading</button>}</>}
     {open && data && <>
@@ -67,16 +64,10 @@ function PreparationEditor({ user, level, day }) {
         </select>
       </label>}
       <h3 style={{ margin: 0 }}>{data.task.prompt}</h3>
-      {guided ? <GuidedPresentationFields questions={questions} points={data.task.points} answers={answers} onChange={setAnswers} disabled={busy} starters={day===22?[]:A2_PRESENTATION_CARDS[day]?.branches.map(b=>b.starter)}/> : <>
-      <ul style={{ margin: 0, paddingLeft: 20 }}>{(questions||data.task.points).map((point, i) => <li key={i}>{point}</li>)}</ul>
-      {level==="A2"&&questions?.length===4&&answer&&<p>Your earlier saved text is preserved. You can continue editing it here.</p>}
-      <label>Meine Präsentation
-        <textarea style={{ width: "100%", boxSizing: "border-box", display: "block", minHeight: 160, fontSize: 16, resize: "vertical" }} rows={8} maxLength={3000} value={answer} disabled={busy} onChange={event => setAnswer(event.target.value)} placeholder="Schreibe hier deine Stichpunkte oder Sätze …" />
-      </label></>}
-      <small>{combined.length}/3000</small>
-      <button type="button" onClick={save} disabled={busy || !combined.trim() || combined.length>3000 || !dirty}>{busy ? "Saving…" : "Save presentation"}</button>
-      <p role="status" style={{ margin: 0 }}>{dirty ? "Unsaved changes" : data.updatedAt ? "Saved. You can reopen and edit your presentation." : "Not saved yet."}</p>
-      <button type="button" disabled={busy} onClick={() => { if (!dirty || window.confirm("Close without saving your changes?")) { setOpen(false); setData(null); setAnswer(""); setSaved(""); setAnswers(null);setSavedAnswers(null); setError(""); } }}>Close preparation</button>
+      <GuidedPresentationFields level={level} questions={data.task.questions||[]} points={data.task.points} answers={answers} onChange={setAnswers} disabled={busy} legacy={legacy} starters={level==="A2"&&day!==22?A2_PRESENTATION_CARDS[day]?.branches.map(b=>b.starter):[]}/>
+      <button type="button" onClick={save} disabled={busy || !valid || !dirty}>{busy ? "Saving…" : "Save speaking notes"}</button>
+      <p role="status" style={{ margin: 0 }}>{dirty ? "Unsaved changes" : data.notes ? "Saved. Your teacher can display your speaking notes." : "No speaking notes saved yet."}</p>
+      <button type="button" disabled={busy} onClick={() => { if (!dirty || window.confirm("Close without saving your changes?")) { setOpen(false); setData(null); setAnswers([]);setSavedAnswers([]);setLegacy(""); setError(""); } }}>Close preparation</button>
     </>}
     {error && <p role="alert" style={{ margin: 0 }}>{error}</p>}
   </section>;
