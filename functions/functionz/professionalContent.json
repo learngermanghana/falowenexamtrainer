@@ -6704,6 +6704,506 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch04",
+          "title": "Beschwerden und Lösungen",
+          "english": "Handling complaints and offering solutions",
+          "objectives": [
+            "Read and interpret Beschwerde B-214 · Hotel Lindenhof.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Beschwerde B-214 · Hotel Lindenhof",
+            "scenario": "Herr König meldet, dass die Heizung in Zimmer 214 nicht funktioniert. Hören Sie aufmerksam zu, entschuldigen Sie sich für die Unannehmlichkeit, klären Sie den bestätigten Zimmerwechsel und dokumentieren Sie die Rückmeldung. Versprechen Sie keine nicht genehmigte Erstattung.",
+            "outcome": "Eine respektvolle Beschwerdeantwort und ein nachvollziehbarer Übergabevermerk."
+          },
+          "lecture": {
+            "title": "Beschwerden und Lösungen",
+            "url": "",
+            "notes": [
+              "A complaint response has four parts: acknowledge the problem, apologise for the inconvenience, clarify the facts and offer a confirmed solution. Das tut mir leid is useful; avoid blaming a colleague.",
+              "Use seit + present tense for a continuing problem: Seit gestern funktioniert die Heizung nicht. Use Perfekt for a completed contact: Ich habe die Rezeption informiert.",
+              "Use könnten or würden for polite suggestions. Wir können Ihnen Zimmer 308 ab 18 Uhr anbieten communicates a confirmed option, not a guarantee of a refund.",
+              "When documenting a complaint, distinguish the guest's report from the hotel's confirmed response. Write Erstattung nicht genehmigt rather than inventing a decision."
+            ],
+            "workplaceDocument": {
+              "title": "Beschwerde B-214 · Hotel Lindenhof",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Referenz",
+                  "B-214"
+                ],
+                [
+                  "Gast",
+                  "Herr König"
+                ],
+                [
+                  "Zimmer",
+                  "214"
+                ],
+                [
+                  "Beschwerde",
+                  "Heizung funktioniert nicht"
+                ],
+                [
+                  "Bestätigte Alternative",
+                  "Zimmer 308"
+                ],
+                [
+                  "Zimmerwechsel",
+                  "ab 18 Uhr"
+                ],
+                [
+                  "Erstattung",
+                  "nicht genehmigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr König · Hotelgast",
+                "line": "Guten Abend. In meinem Zimmer funktioniert die Heizung nicht."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Guten Abend. Das tut mir leid. Welche Zimmernummer haben Sie?"
+              },
+              {
+                "speaker": "Herr König · Hotelgast",
+                "line": "Zimmer 214. Seit gestern ist es kalt."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Sie melden also seit gestern eine Störung. Wäre ein Zimmerwechsel für Sie möglich?"
+              },
+              {
+                "speaker": "Herr König · Hotelgast",
+                "line": "Ja, wenn ich heute noch wechseln kann."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Wir können Ihnen Zimmer 308 ab 18 Uhr anbieten."
+              },
+              {
+                "speaker": "Herr König · Hotelgast",
+                "line": "Bekomme ich auch mein Geld zurück?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Eine Erstattung ist noch nicht genehmigt. Ich kann Ihre Anfrage zur Prüfung weitergeben."
+              },
+              {
+                "speaker": "Herr König · Hotelgast",
+                "line": "Gut, dann nehme ich das andere Zimmer."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Vielen Dank für Ihr Verständnis. Ich vermerke den Wechsel in Zimmer 308 ab 18 Uhr."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Polite suggestions",
+              "rule": "könnten + infinitive; würden + infinitive",
+              "structure": "könnten + infinitive; würden + infinitive",
+              "examples": [
+                "Könnten Sie kurz warten?",
+                "Wir würden Ihnen gern helfen."
+              ],
+              "contrast": "Könnten Sie kurz warten? / Wir würden Ihnen gern helfen.",
+              "mistake": "Könnten Sie warten kurz?",
+              "correction": "Könnten Sie kurz warten?",
+              "practice": "Offer a confirmed alternative politely."
+            },
+            {
+              "title": "Ongoing issues and past contact",
+              "rule": "seit + present tense; haben + past participle",
+              "structure": "seit + present tense; haben + past participle",
+              "examples": [
+                "Seit gestern funktioniert die Heizung nicht.",
+                "Der Gast hat die Rezeption informiert."
+              ],
+              "contrast": "Seit gestern funktioniert die Heizung nicht. / Der Gast hat die Rezeption informiert.",
+              "mistake": "Seit gestern hat die Heizung nicht funktioniert. (ongoing issue)",
+              "correction": "Seit gestern funktioniert die Heizung nicht.",
+              "practice": "Ask how long a problem has existed."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Beschwerde",
+              "complaint"
+            ],
+            [
+              "die Unannehmlichkeit",
+              "inconvenience"
+            ],
+            [
+              "der Zimmerwechsel",
+              "room change"
+            ],
+            [
+              "die Erstattung",
+              "refund"
+            ],
+            [
+              "die Heizung",
+              "heating"
+            ],
+            [
+              "der Mangel",
+              "defect"
+            ],
+            [
+              "die Lösung",
+              "solution"
+            ],
+            [
+              "die Alternative",
+              "alternative"
+            ],
+            [
+              "die Rückmeldung",
+              "reply"
+            ],
+            [
+              "die Entschuldigung",
+              "apology"
+            ],
+            [
+              "die Reparatur",
+              "repair"
+            ],
+            [
+              "die Genehmigung",
+              "approval"
+            ],
+            [
+              "die Reklamation",
+              "complaint"
+            ],
+            [
+              "die Wartezeit",
+              "waiting time"
+            ],
+            [
+              "die Unzufriedenheit",
+              "dissatisfaction"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "der Gast",
+              "guest"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Zusage",
+              "commitment"
+            ],
+            [
+              "die Zimmernummer",
+              "room number"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Beschwerde": {
+              "forms": "die Beschwerden",
+              "example": "Ich nehme Ihre Beschwerde auf."
+            },
+            "die Unannehmlichkeit": {
+              "forms": "die Unannehmlichkeiten",
+              "example": "Wir entschuldigen uns für die Unannehmlichkeiten."
+            },
+            "der Zimmerwechsel": {
+              "forms": "die Zimmerwechsel",
+              "example": "Ein Zimmerwechsel ist ab 18 Uhr möglich."
+            },
+            "die Erstattung": {
+              "forms": "die Erstattungen",
+              "example": "Eine Erstattung wurde noch nicht genehmigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch04-task01",
+              "type": "speaking",
+              "title": "Beschwerden und Lösungen – KI-Sprechen",
+              "format": "Beschwerde B-214 · Hotel Lindenhof",
+              "situation": "Ihre Rolle: Rezeptionist/in. Herr König meldet, dass die Heizung in Zimmer 214 nicht funktioniert. Hören Sie aufmerksam zu, entschuldigen Sie sich für die Unannehmlichkeit, klären Sie den bestätigten Zimmerwechsel und dokumentieren Sie die Rückmeldung. Versprechen Sie keine nicht genehmigte Erstattung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Herr König · Hotelgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend. In meinem Zimmer funktioniert die Heizung nicht.",
+                    "hint": "Begrüßen Sie den Gast, entschuldigen Sie sich und fragen Sie nach der Zimmernummer.",
+                    "criterion": "Entschuldigung und Zimmernummer"
+                  },
+                  {
+                    "prompt": "Zimmer 214. Seit gestern ist es kalt.",
+                    "hint": "Bestätigen Sie, seit wann das Problem besteht, und fragen Sie nach einer Alternative.",
+                    "criterion": "Dauer und höflicher Vorschlag"
+                  },
+                  {
+                    "prompt": "Ja, wenn ich heute noch wechseln kann.",
+                    "hint": "Nennen Sie die bestätigte Alternative und Uhrzeit.",
+                    "criterion": "Zimmer 308 und Uhrzeit"
+                  },
+                  {
+                    "prompt": "Bekomme ich auch mein Geld zurück?",
+                    "hint": "Erklären Sie, dass eine Erstattung noch nicht genehmigt wurde.",
+                    "criterion": "Keine falsche Zusage"
+                  },
+                  {
+                    "prompt": "Gut, dann nehme ich das andere Zimmer.",
+                    "hint": "Bestätigen Sie die Lösung und bedanken Sie sich.",
+                    "criterion": "Lösung zusammenfassen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Entschuldigung und Zimmernummer",
+                "Dauer und höflicher Vorschlag",
+                "Zimmer 308 und Uhrzeit",
+                "Keine falsche Zusage",
+                "Lösung zusammenfassen"
+              ],
+              "model": "Guten Abend. Das tut mir leid. Welche Zimmernummer haben Sie? Sie melden also seit gestern eine Störung. Wäre ein Zimmerwechsel für Sie möglich? Wir können Ihnen Zimmer 308 ab 18 Uhr anbieten. Eine Erstattung ist noch nicht genehmigt. Ich kann Ihre Anfrage zur Prüfung weitergeben. Vielen Dank für Ihr Verständnis. Ich vermerke den Wechsel in Zimmer 308 ab 18 Uhr.",
+              "grammar": {
+                "title": "Polite suggestions",
+                "items": [
+                  {
+                    "prompt": "Die Heizung funktioniert ___ gestern nicht. (seit/vor)",
+                    "accepted": [
+                      "seit"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie kurz ___? (warten)",
+                    "accepted": [
+                      "warten"
+                    ]
+                  },
+                  {
+                    "prompt": "Es tut mir ___, dass Sie Probleme haben. (leid)",
+                    "accepted": [
+                      "leid"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch04-task02",
+              "type": "text",
+              "title": "Entschuldigung und Lösung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Herr König meldet eine defekte Heizung. Zimmer 308 ist ab 18 Uhr verfügbar.",
+              "instruction": "Write two or three polite sentences acknowledging the problem and offering the confirmed room change.",
+              "model": "Es tut mir leid, dass die Heizung in Ihrem Zimmer nicht funktioniert. Wir können Ihnen ab 18 Uhr Zimmer 308 anbieten. Vielen Dank für Ihr Verständnis.",
+              "checklist": [
+                "Apology",
+                "Room and time",
+                "Polite tone"
+              ],
+              "grammar": {
+                "title": "Ongoing issues and past contact",
+                "items": [
+                  {
+                    "prompt": "Wir entschuldigen uns ___ die Unannehmlichkeiten. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast hat die Rezeption ___. (informieren)",
+                    "accepted": [
+                      "informiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir können Ihnen Zimmer 308 ___. (anbieten)",
+                    "accepted": [
+                      "anbieten"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch04-task03",
+              "type": "choice",
+              "title": "Erstattungswunsch",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Gast fordert eine Erstattung, die noch nicht genehmigt wurde.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche Ihnen eine vollständige Erstattung.",
+                "Ich nehme Ihren Wunsch auf und leite ihn zur Prüfung weiter.",
+                "Sie haben kein Recht, sich zu beschweren."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Polite suggestions",
+                "items": [
+                  {
+                    "prompt": "Eine Erstattung ist noch nicht ___. (genehmigen)",
+                    "accepted": [
+                      "genehmigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich prüfe, ___ eine Erstattung möglich ist. (ob/dass)",
+                    "accepted": [
+                      "ob"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihr Verständnis. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch04-task04",
+              "type": "form",
+              "title": "Beschwerde B-214 · Hotel Lindenhof",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: B-214\nGast: Herr König\nZimmer: 214\nBeschwerde: Heizung funktioniert nicht\nBestätigte Alternative: Zimmer 308\nZimmerwechsel: ab 18 Uhr\nErstattung: nicht genehmigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "B-214"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gast",
+                  "accepted": [
+                    "Herr König"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Zimmer",
+                  "accepted": [
+                    "214"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Beschwerde",
+                  "accepted": [
+                    "Heizung funktioniert nicht"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Bestätigte Alternative",
+                  "accepted": [
+                    "Zimmer 308"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zimmerwechsel",
+                  "accepted": [
+                    "ab 18 Uhr",
+                    "ab 18"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Erstattung",
+                  "accepted": [
+                    "nicht genehmigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Ongoing issues and past contact",
+                "items": [
+                  {
+                    "prompt": "Der Zimmerwechsel ist ___ 18 Uhr möglich. (ab/seit)",
+                    "accepted": [
+                      "ab"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast wohnt in ___ Zimmer 214. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Beschwerde wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch04-task05",
+              "type": "text",
+              "title": "Beschwerdevermerk an die nächste Schicht",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: B-214\nGast: Herr König\nZimmer: 214\nBeschwerde: Heizung funktioniert nicht\nBestätigte Alternative: Zimmer 308\nZimmerwechsel: ab 18 Uhr\nErstattung: nicht genehmigt",
+              "instruction": "Write 55–75 words documenting B-214, guest, problem, confirmed room change and pending refund request.",
+              "model": "Zur Beschwerde B-214 meldet Herr König, dass die Heizung in Zimmer 214 nicht funktioniert. Wir haben uns für die Unannehmlichkeiten entschuldigt. Als bestätigte Alternative wurde Zimmer 308 ab 18 Uhr angeboten. Herr König hat dem Zimmerwechsel zugestimmt. Eine Erstattung wurde bisher nicht genehmigt. Die Anfrage wird zur Prüfung weitergeleitet. Bitte informieren Sie den Gast über bestätigte Entscheidungen.",
+              "checklist": [
+                "Reference and reported issue",
+                "Room change and time",
+                "Unapproved refund",
+                "Neutral handover"
+              ],
+              "grammar": {
+                "title": "Polite suggestions",
+                "items": [
+                  {
+                    "prompt": "Wir ___ Ihnen gern helfen. (würden)",
+                    "accepted": [
+                      "würden"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald eine Antwort ___, informieren wir Sie. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast hat dem Wechsel ___. (zustimmen)",
+                    "accepted": [
+                      "zugestimmt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -8198,6 +8698,505 @@
                     "prompt": "Laut Nutzer ___ E-Mail weiterhin. (funktionieren)",
                     "accepted": [
                       "funktioniert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch04",
+          "title": "Teammeetings und Aufgaben",
+          "english": "Team meetings and task coordination",
+          "objectives": [
+            "Read and interpret Sprint-Board S-14 · Teamrunde.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Sprint-Board S-14 · Teamrunde",
+            "scenario": "In einer fiktiven IT-Teamrunde wird die Dokumentation eines Testsystems besprochen. Sie übernehmen die Aktualisierung der Anleitung, klären die Abhängigkeit von einer Freigabe und vereinbaren eine Rückmeldung. Keine Produktivänderung ist freigegeben.",
+            "outcome": "Ein präziser Statusbericht mit Zuständigkeit, Abhängigkeit und nächstem Termin."
+          },
+          "lecture": {
+            "title": "Teammeetings und Aufgaben",
+            "url": "",
+            "notes": [
+              "A useful team update answers three questions: Was ist erledigt? Woran arbeite ich? Was blockiert mich? Keep planned, ongoing and completed work separate.",
+              "Use subordinate clauses with sobald and solange: Sobald die Freigabe vorliegt, aktualisiere ich die Anleitung. Solange sie fehlt, bleibt die Änderung offen.",
+              "Use verantwortlich für + accusative and zuständig für + accusative to communicate ownership. A deadline can be given with bis + time or date.",
+              "A dependency is not an excuse or a confirmed failure. State what is required, who can clarify it and when you will give the next update. Do not imply authorization to change a production system."
+            ],
+            "workplaceDocument": {
+              "title": "Sprint-Board S-14 · Teamrunde",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Vorgang",
+                  "DOC-14"
+                ],
+                [
+                  "Aufgabe",
+                  "Testsystem-Anleitung aktualisieren"
+                ],
+                [
+                  "Verantwortlich",
+                  "Alex"
+                ],
+                [
+                  "Abhängigkeit",
+                  "Freigabe durch Frau Berger"
+                ],
+                [
+                  "Frist",
+                  "Donnerstag, 15 Uhr"
+                ],
+                [
+                  "Status",
+                  "in Bearbeitung"
+                ],
+                [
+                  "Produktivänderung",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Berger · Teamleitung",
+                "line": "Guten Morgen, Alex. Wie steht es um DOC-14?"
+              },
+              {
+                "speaker": "IT-Teammitglied",
+                "line": "Ich aktualisiere die Anleitung für das Testsystem. Die Aufgabe ist in Bearbeitung."
+              },
+              {
+                "speaker": "Frau Berger · Teamleitung",
+                "line": "Wer übernimmt die Dokumentation?"
+              },
+              {
+                "speaker": "IT-Teammitglied",
+                "line": "Ich bin für die Dokumentation zuständig."
+              },
+              {
+                "speaker": "Frau Berger · Teamleitung",
+                "line": "Welche Abhängigkeit besteht?"
+              },
+              {
+                "speaker": "IT-Teammitglied",
+                "line": "Ich benötige Ihre Freigabe, bevor ich die Anleitung aktualisieren kann."
+              },
+              {
+                "speaker": "Frau Berger · Teamleitung",
+                "line": "Wann können wir mit einem Update rechnen?"
+              },
+              {
+                "speaker": "IT-Teammitglied",
+                "line": "Bis Donnerstag um 15 Uhr gebe ich eine Rückmeldung zum Stand."
+              },
+              {
+                "speaker": "Frau Berger · Teamleitung",
+                "line": "Ist die Produktivänderung freigegeben?"
+              },
+              {
+                "speaker": "IT-Teammitglied",
+                "line": "Nein, die Produktivänderung ist nicht freigegeben. Sobald die Freigabe für DOC-14 vorliegt, setze ich die Dokumentation fort."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Temporal dependencies",
+              "rule": "sobald / solange + verb-final; main clause verb after subordinate clause",
+              "structure": "sobald / solange + verb-final; main clause verb after subordinate clause",
+              "examples": [
+                "Sobald die Freigabe vorliegt, aktualisiere ich die Anleitung."
+              ],
+              "contrast": "Sobald die Freigabe vorliegt, aktualisiere ich die Anleitung.",
+              "mistake": "Sobald die Freigabe liegt vor, aktualisiere ich die Anleitung.",
+              "correction": "Sobald die Freigabe vorliegt, aktualisiere ich die Anleitung.",
+              "practice": "Explain a blocker and next step."
+            },
+            {
+              "title": "Ownership and deadlines",
+              "rule": "zuständig für + accusative; bis + deadline",
+              "structure": "zuständig für + accusative; bis + deadline",
+              "examples": [
+                "Ich bin für die Dokumentation zuständig.",
+                "Bis Donnerstag liegt ein Entwurf vor."
+              ],
+              "contrast": "Ich bin für die Dokumentation zuständig. / Bis Donnerstag liegt ein Entwurf vor.",
+              "mistake": "Ich bin zuständig für der Dokumentation.",
+              "correction": "Ich bin für die Dokumentation zuständig.",
+              "practice": "Confirm your responsibility and deadline."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Abhängigkeit",
+              "dependency"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Teamrunde",
+              "team meeting"
+            ],
+            [
+              "der Statusbericht",
+              "status report"
+            ],
+            [
+              "der Vorgang",
+              "work item"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Anleitung",
+              "guide"
+            ],
+            [
+              "das Testsystem",
+              "test system"
+            ],
+            [
+              "das Produktivsystem",
+              "production system"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "der Fortschritt",
+              "progress"
+            ],
+            [
+              "das Hindernis",
+              "blocker"
+            ],
+            [
+              "die Rückmeldung",
+              "update"
+            ],
+            [
+              "die Priorität",
+              "priority"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Abhängigkeit": {
+              "forms": "die Abhängigkeiten",
+              "example": "Die Abhängigkeit ist im Ticket vermerkt."
+            },
+            "die Freigabe": {
+              "forms": "die Freigaben",
+              "example": "Die Freigabe steht noch aus."
+            },
+            "der Entwurf": {
+              "forms": "die Entwürfe",
+              "example": "Der Entwurf ist in Bearbeitung."
+            },
+            "die Zuständigkeit": {
+              "forms": "die Zuständigkeiten",
+              "example": "Die Zuständigkeit ist geklärt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch04-task01",
+              "type": "speaking",
+              "title": "Teammeetings und Aufgaben – KI-Sprechen",
+              "format": "Sprint-Board S-14 · Teamrunde",
+              "situation": "Ihre Rolle: IT-Teammitglied. In einer fiktiven IT-Teamrunde wird die Dokumentation eines Testsystems besprochen. Sie übernehmen die Aktualisierung der Anleitung, klären die Abhängigkeit von einer Freigabe und vereinbaren eine Rückmeldung. Keine Produktivänderung ist freigegeben.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Teammitglied",
+                "partner": "Frau Berger · Teamleitung",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, Alex. Wie steht es um DOC-14?",
+                    "hint": "Nennen Sie die Aufgabe und den aktuellen Status.",
+                    "criterion": "Aufgabe und Status"
+                  },
+                  {
+                    "prompt": "Wer übernimmt die Dokumentation?",
+                    "hint": "Bestätigen Sie Ihre Zuständigkeit.",
+                    "criterion": "Zuständigkeit"
+                  },
+                  {
+                    "prompt": "Welche Abhängigkeit besteht?",
+                    "hint": "Nennen Sie die ausstehende Freigabe durch Frau Berger.",
+                    "criterion": "Abhängigkeit"
+                  },
+                  {
+                    "prompt": "Wann können wir mit einem Update rechnen?",
+                    "hint": "Nennen Sie Donnerstag, 15 Uhr, als Frist für die Rückmeldung.",
+                    "criterion": "Frist"
+                  },
+                  {
+                    "prompt": "Ist die Produktivänderung freigegeben?",
+                    "hint": "Verneinen Sie und fassen Sie den nächsten Schritt zusammen.",
+                    "criterion": "Grenze und nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Aufgabe und Status",
+                "Zuständigkeit",
+                "Abhängigkeit",
+                "Frist",
+                "Grenze und nächster Schritt"
+              ],
+              "model": "Ich aktualisiere die Anleitung für das Testsystem. Die Aufgabe ist in Bearbeitung. Ich bin für die Dokumentation zuständig. Ich benötige Ihre Freigabe, bevor ich die Anleitung aktualisieren kann. Bis Donnerstag um 15 Uhr gebe ich eine Rückmeldung zum Stand. Nein, die Produktivänderung ist nicht freigegeben. Sobald die Freigabe für DOC-14 vorliegt, setze ich die Dokumentation fort.",
+              "grammar": {
+                "title": "Temporal dependencies",
+                "items": [
+                  {
+                    "prompt": "Sobald die Freigabe ___, arbeite ich weiter. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bin ___ die Dokumentation zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Aufgabe ist in ___. (Bearbeitung)",
+                    "accepted": [
+                      "Bearbeitung"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch04-task02",
+              "type": "text",
+              "title": "Stand-up-Update",
+              "format": "Berufliche Kurzantwort",
+              "situation": "DOC-14: Anleitung in Bearbeitung, Freigabe durch Frau Berger ausstehend.",
+              "instruction": "Write three sentences: current work, blocker, next action using sobald.",
+              "model": "Ich arbeite an der Anleitung für das Testsystem. Die Freigabe durch Frau Berger steht noch aus. Sobald sie vorliegt, setze ich die Aktualisierung fort.",
+              "checklist": [
+                "Current work",
+                "Dependency",
+                "Temporal clause"
+              ],
+              "grammar": {
+                "title": "Ownership and deadlines",
+                "items": [
+                  {
+                    "prompt": "Solange die Freigabe ___, bleibt der Vorgang offen. (fehlen)",
+                    "accepted": [
+                      "fehlt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Bis Donnerstag ___ ich den Status. (melden)",
+                    "accepted": [
+                      "melde"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch04-task03",
+              "type": "choice",
+              "title": "Unbestätigte Freigabe",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kollege fragt, ob die Produktivänderung bereits durchgeführt werden darf.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ja, ein offenes Ticket genügt.",
+                "Nein, die Produktivänderung ist nicht freigegeben; wir klären den Status mit der Teamleitung.",
+                "Ich melde die Änderung als abgeschlossen."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Temporal dependencies",
+                "items": [
+                  {
+                    "prompt": "Die Änderung ist nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Anleitung geprüft ___. (werden)",
+                    "accepted": [
+                      "wird"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir müssen die Zuständigkeit ___. (klären)",
+                    "accepted": [
+                      "klären"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch04-task04",
+              "type": "form",
+              "title": "Sprint-Board S-14 · Teamrunde",
+              "format": "Arbeitsdokument",
+              "situation": "Vorgang: DOC-14\nAufgabe: Testsystem-Anleitung aktualisieren\nVerantwortlich: Alex\nAbhängigkeit: Freigabe durch Frau Berger\nFrist: Donnerstag, 15 Uhr\nStatus: in Bearbeitung\nProduktivänderung: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vorgang",
+                  "accepted": [
+                    "DOC-14"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Aufgabe",
+                  "accepted": [
+                    "Testsystem-Anleitung aktualisieren"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Verantwortlich",
+                  "accepted": [
+                    "Alex"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abhängigkeit",
+                  "accepted": [
+                    "Freigabe durch Frau Berger"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Frist",
+                  "accepted": [
+                    "Donnerstag, 15 Uhr",
+                    "Donnerstag, 15"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Status",
+                  "accepted": [
+                    "in Bearbeitung"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Produktivänderung",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Ownership and deadlines",
+                "items": [
+                  {
+                    "prompt": "Der Entwurf wurde noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Ticket gehört ___ Dokumentation. (zu + der)",
+                    "accepted": [
+                      "zur"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Teamrunde beginnt ___ neun Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch04-task05",
+              "type": "text",
+              "title": "Schriftlicher Statusbericht",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Vorgang: DOC-14\nAufgabe: Testsystem-Anleitung aktualisieren\nVerantwortlich: Alex\nAbhängigkeit: Freigabe durch Frau Berger\nFrist: Donnerstag, 15 Uhr\nStatus: in Bearbeitung\nProduktivänderung: nicht freigegeben",
+              "instruction": "Write 65–85 words for DOC-14, including task owner, current state, dependency, Thursday deadline and no production authorization.",
+              "model": "Zum Vorgang DOC-14 aktualisiere ich als zuständige Person die Anleitung für das Testsystem. Die Aufgabe ist derzeit in Bearbeitung. Für den nächsten Schritt benötigen wir die Freigabe durch Frau Berger. Sobald diese vorliegt, kann die Dokumentation weiterbearbeitet werden. Bis Donnerstag um 15 Uhr gebe ich eine Rückmeldung zum aktuellen Stand und zu eventuell offenen Punkten. Eine Produktivänderung ist nicht freigegeben.",
+              "checklist": [
+                "Ticket and task owner",
+                "Status and dependency",
+                "Deadline",
+                "No invented authorization"
+              ],
+              "grammar": {
+                "title": "Temporal dependencies",
+                "items": [
+                  {
+                    "prompt": "Bevor wir fortfahren, ___ wir die Freigabe. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bin für ___ Entwurf verantwortlich. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rückmeldung erfolgt ___ Donnerstag. (am/um)",
+                    "accepted": [
+                      "am"
                     ]
                   }
                 ]
@@ -9708,6 +10707,505 @@
               }
             }
           ]
+        },
+        {
+          "id": "engineering-ch04",
+          "title": "Maße und Toleranzen kommunizieren",
+          "english": "Communicating measurements and tolerances",
+          "objectives": [
+            "Read and interpret Messprotokoll Q-81 · Übungsbauteil.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Messprotokoll Q-81 · Übungsbauteil",
+            "scenario": "Ein fiktives Messprotokoll enthält einen Sollwert von 40,0 mm und einen dokumentierten Istwert von 40,3 mm. Der vorgegebene Toleranzbereich beträgt 39,8 bis 40,2 mm. Lesen und kommunizieren Sie die Werte; die zuständige Qualitätskoordination entscheidet über die weitere Bearbeitung.",
+            "outcome": "Eine eindeutige sprachliche Abweichungsmeldung ohne eigenständige technische Freigabe."
+          },
+          "lecture": {
+            "title": "Maße und Toleranzen kommunizieren",
+            "url": "",
+            "notes": [
+              "German technical notation uses a decimal comma: 40,3 mm is vierzig Komma drei Millimeter. Read every number and unit accurately.",
+              "Der Istwert liegt über dem Sollwert describes a comparison; außerhalb des angegebenen Bereichs describes a range. Here the difference from the upper limit is 0,1 mm, not 0,3 mm.",
+              "Use größer/kleiner als for unequal quantities and so groß wie for equality. Über and unter take dative when describing a fixed relation.",
+              "Report the documented figures and refer the decision to qualified staff. This fictional language exercise does not teach measurement technique or determine product suitability."
+            ],
+            "workplaceDocument": {
+              "title": "Messprotokoll Q-81 · Übungsbauteil",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Protokoll",
+                  "Q-81"
+                ],
+                [
+                  "Bauteil",
+                  "Übungsgehäuse"
+                ],
+                [
+                  "Merkmal",
+                  "Breite"
+                ],
+                [
+                  "Sollwert",
+                  "40,0 mm"
+                ],
+                [
+                  "Istwert",
+                  "40,3 mm"
+                ],
+                [
+                  "Toleranzbereich",
+                  "39,8–40,2 mm"
+                ],
+                [
+                  "Status",
+                  "Qualitätsprüfung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Brandt · Qualitätskoordination",
+                "line": "Guten Tag, um welches Protokoll geht es?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Es geht um Q-81, die Breite des Übungsgehäuses."
+              },
+              {
+                "speaker": "Herr Brandt · Qualitätskoordination",
+                "line": "Wie hoch ist der Sollwert?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Der Sollwert beträgt 40,0 Millimeter."
+              },
+              {
+                "speaker": "Herr Brandt · Qualitätskoordination",
+                "line": "Welcher Istwert wurde dokumentiert?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Der dokumentierte Istwert beträgt 40,3 Millimeter."
+              },
+              {
+                "speaker": "Herr Brandt · Qualitätskoordination",
+                "line": "Der Bereich reicht von 39,8 bis 40,2 mm. Wie liegt der Istwert?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Der Istwert liegt 0,1 Millimeter über der oberen Grenze."
+              },
+              {
+                "speaker": "Herr Brandt · Qualitätskoordination",
+                "line": "Wer klärt das weitere Vorgehen?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Die Qualitätskoordination prüft den Vorgang. Eine Freigabe wurde noch nicht bestätigt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Comparatives and equality",
+              "rule": "comparative + als; so + adjective + wie",
+              "structure": "comparative + als; so + adjective + wie",
+              "examples": [
+                "Der Istwert ist größer als der Sollwert.",
+                "Beide Werte sind gleich groß."
+              ],
+              "contrast": "Der Istwert ist größer als der Sollwert. / Beide Werte sind gleich groß.",
+              "mistake": "Der Istwert ist größer wie der Sollwert.",
+              "correction": "Der Istwert ist größer als der Sollwert.",
+              "practice": "Compare the recorded value with the target."
+            },
+            {
+              "title": "Numerical ranges and dative",
+              "rule": "zwischen + dative; über / unter + dative for static relations",
+              "structure": "zwischen + dative; über / unter + dative for static relations",
+              "examples": [
+                "Der Wert liegt zwischen 39,8 und 40,2 mm.",
+                "Er liegt über dem Grenzwert."
+              ],
+              "contrast": "Der Wert liegt zwischen 39,8 und 40,2 mm. / Er liegt über dem Grenzwert.",
+              "mistake": "Der Wert liegt über den Grenzwert. (static relation)",
+              "correction": "Der Wert liegt über dem Grenzwert.",
+              "practice": "Describe a value relative to the stated limit."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Sollwert",
+              "target value"
+            ],
+            [
+              "der Istwert",
+              "actual value"
+            ],
+            [
+              "die Toleranz",
+              "tolerance"
+            ],
+            [
+              "der Grenzwert",
+              "limit value"
+            ],
+            [
+              "das Messprotokoll",
+              "measurement record"
+            ],
+            [
+              "die Breite",
+              "width"
+            ],
+            [
+              "die Abweichung",
+              "deviation"
+            ],
+            [
+              "der Bereich",
+              "range"
+            ],
+            [
+              "das Merkmal",
+              "characteristic"
+            ],
+            [
+              "das Maß",
+              "dimension"
+            ],
+            [
+              "der Millimeter",
+              "millimetre"
+            ],
+            [
+              "das Komma",
+              "decimal comma"
+            ],
+            [
+              "der Zahlenwert",
+              "numerical value"
+            ],
+            [
+              "die Prüfung",
+              "inspection"
+            ],
+            [
+              "die Qualitätskoordination",
+              "quality coordination"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "die Einheit",
+              "unit"
+            ],
+            [
+              "der Vergleich",
+              "comparison"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "das Übungsbauteil",
+              "training component"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Sollwert": {
+              "forms": "die Sollwerte",
+              "example": "Der Sollwert beträgt 40,0 mm."
+            },
+            "der Istwert": {
+              "forms": "die Istwerte",
+              "example": "Der Istwert beträgt 40,3 mm."
+            },
+            "die Toleranz": {
+              "forms": "die Toleranzen",
+              "example": "Die Toleranz ist im Protokoll angegeben."
+            },
+            "der Grenzwert": {
+              "forms": "die Grenzwerte",
+              "example": "Der Istwert liegt über dem oberen Grenzwert."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch04-task01",
+              "type": "speaking",
+              "title": "Maße und Toleranzen kommunizieren – KI-Sprechen",
+              "format": "Messprotokoll Q-81 · Übungsbauteil",
+              "situation": "Ihre Rolle: Werkstattmitarbeiter/in. Ein fiktives Messprotokoll enthält einen Sollwert von 40,0 mm und einen dokumentierten Istwert von 40,3 mm. Der vorgegebene Toleranzbereich beträgt 39,8 bis 40,2 mm. Lesen und kommunizieren Sie die Werte; die zuständige Qualitätskoordination entscheidet über die weitere Bearbeitung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Werkstattmitarbeiter/in",
+                "partner": "Herr Brandt · Qualitätskoordination",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, um welches Protokoll geht es?",
+                    "hint": "Nennen Sie Q-81 und das Merkmal.",
+                    "criterion": "Protokoll und Merkmal"
+                  },
+                  {
+                    "prompt": "Wie hoch ist der Sollwert?",
+                    "hint": "Nennen Sie den Sollwert mit Einheit.",
+                    "criterion": "Sollwert"
+                  },
+                  {
+                    "prompt": "Welcher Istwert wurde dokumentiert?",
+                    "hint": "Nennen Sie 40,3 mm.",
+                    "criterion": "Istwert"
+                  },
+                  {
+                    "prompt": "Der Bereich reicht von 39,8 bis 40,2 mm. Wie liegt der Istwert?",
+                    "hint": "Beschreiben Sie die Abweichung ohne Freigabeentscheidung.",
+                    "criterion": "Vergleich mit oberer Grenze"
+                  },
+                  {
+                    "prompt": "Wer klärt das weitere Vorgehen?",
+                    "hint": "Verweisen Sie auf die Qualitätskoordination.",
+                    "criterion": "Zuständigkeit und keine Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Protokoll und Merkmal",
+                "Sollwert",
+                "Istwert",
+                "Vergleich mit oberer Grenze",
+                "Zuständigkeit und keine Freigabe"
+              ],
+              "model": "Es geht um Q-81, die Breite des Übungsgehäuses. Der Sollwert beträgt 40,0 Millimeter. Der dokumentierte Istwert beträgt 40,3 Millimeter. Der Istwert liegt 0,1 Millimeter über der oberen Grenze. Die Qualitätskoordination prüft den Vorgang. Eine Freigabe wurde noch nicht bestätigt.",
+              "grammar": {
+                "title": "Comparatives and equality",
+                "items": [
+                  {
+                    "prompt": "Der Istwert ist größer ___ der Sollwert. (als/wie)",
+                    "accepted": [
+                      "als"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Wert liegt über ___ Grenzwert. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Sollwert ___ 40,0 mm. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch04-task02",
+              "type": "text",
+              "title": "Messwerte vergleichen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Sollwert 40,0 mm; Istwert 40,3 mm; obere Grenze 40,2 mm.",
+              "instruction": "Write two sentences distinguishing the difference from target and upper limit.",
+              "model": "Der Istwert liegt 0,3 mm über dem Sollwert. Die obere Grenze wird um 0,1 mm überschritten.",
+              "checklist": [
+                "Correct target difference",
+                "Correct upper-limit difference",
+                "Units"
+              ],
+              "grammar": {
+                "title": "Numerical ranges and dative",
+                "items": [
+                  {
+                    "prompt": "Der Bereich reicht ___ 39,8 bis 40,2 mm. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Wert liegt außerhalb ___ Bereichs. (der, Genitiv)",
+                    "accepted": [
+                      "des"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben sind in Millimetern ___. (angeben)",
+                    "accepted": [
+                      "angegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch04-task03",
+              "type": "choice",
+              "title": "Offene Qualitätsentscheidung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der dokumentierte Istwert liegt über der angegebenen oberen Grenze.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde die Abweichung und überlasse die weitere Entscheidung der Qualitätskoordination.",
+                "Ich ändere den dokumentierten Wert.",
+                "Ich bestätige eine technische Freigabe ohne Rücksprache."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Comparatives and equality",
+                "items": [
+                  {
+                    "prompt": "Der Istwert liegt 0,1 mm ___ der oberen Grenze. (über/unter)",
+                    "accepted": [
+                      "über"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abweichung wird ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Prüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch04-task04",
+              "type": "form",
+              "title": "Messprotokoll Q-81 · Übungsbauteil",
+              "format": "Arbeitsdokument",
+              "situation": "Protokoll: Q-81\nBauteil: Übungsgehäuse\nMerkmal: Breite\nSollwert: 40,0 mm\nIstwert: 40,3 mm\nToleranzbereich: 39,8–40,2 mm\nStatus: Qualitätsprüfung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Protokoll",
+                  "accepted": [
+                    "Q-81"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bauteil",
+                  "accepted": [
+                    "Übungsgehäuse"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Merkmal",
+                  "accepted": [
+                    "Breite"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Sollwert",
+                  "accepted": [
+                    "40,0 mm"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Istwert",
+                  "accepted": [
+                    "40,3 mm"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Toleranzbereich",
+                  "accepted": [
+                    "39,8–40,2 mm"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Qualitätsprüfung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Numerical ranges and dative",
+                "items": [
+                  {
+                    "prompt": "Beide Werte sind so groß ___ die Vergleichswerte. (als/wie)",
+                    "accepted": [
+                      "wie"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Istwert ist um 0,3 mm ___. (höher/hoch)",
+                    "accepted": [
+                      "höher"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Protokoll enthält ___ Sollwert. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch04-task05",
+              "type": "text",
+              "title": "Abweichungsmeldung Q-81",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Protokoll: Q-81\nBauteil: Übungsgehäuse\nMerkmal: Breite\nSollwert: 40,0 mm\nIstwert: 40,3 mm\nToleranzbereich: 39,8–40,2 mm\nStatus: Qualitätsprüfung ausstehend",
+              "instruction": "Write 50–70 words with component, characteristic, target, actual value, range, deviation from upper limit and pending quality review.",
+              "model": "Im Messprotokoll Q-81 ist die Breite des Übungsgehäuses dokumentiert. Der Sollwert beträgt 40,0 mm, der Istwert 40,3 mm. Der angegebene Toleranzbereich reicht von 39,8 bis 40,2 mm. Der dokumentierte Wert liegt damit 0,1 mm über der oberen Grenze. Die Abweichung wird an die Qualitätskoordination gemeldet. Die weitere Prüfung steht aus.",
+              "checklist": [
+                "Reference and component",
+                "All values and unit",
+                "Correct comparison",
+                "Pending review"
+              ],
+              "grammar": {
+                "title": "Comparatives and equality",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Qualitätskoordination. (auf/mit)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -11206,6 +12704,506 @@
                     "prompt": "Wir ___ den Kalender aktualisieren. (werden)",
                     "accepted": [
                       "werden"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "business-ch04",
+          "title": "Besprechungen und Protokolle",
+          "english": "Meetings and minutes",
+          "objectives": [
+            "Read and interpret Besprechungsnotiz P-23 · Kundenportal.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Besprechungsnotiz P-23 · Kundenportal",
+            "scenario": "In einer fiktiven Projektbesprechung wird entschieden, einen Entwurf des Kundenportals zu prüfen. Sie halten den Beschluss, die Zuständigkeit, die Frist und einen offenen Budgetpunkt fest. Unterscheiden Sie Diskussionsbeiträge von verbindlichen Beschlüssen.",
+            "outcome": "Ein übersichtliches Ergebnisprotokoll mit Aufgaben und offenen Punkten."
+          },
+          "lecture": {
+            "title": "Besprechungen und Protokolle",
+            "url": "",
+            "notes": [
+              "An Ergebnisprotokoll records decisions and actions rather than reproducing every spoken sentence. A proposal is ein Vorschlag, a decision ein Beschluss, and an unresolved matter ein offener Punkt.",
+              "Use passive formulations for agreed actions: Es wurde beschlossen, den Entwurf zu prüfen. Use active formulations to assign ownership: Herr Stein übernimmt die Prüfung.",
+              "Reported speech at B2–C1 can use Konjunktiv I: Frau Adler erklärte, das Budget sei noch offen. A dass-clause is also acceptable when attribution is clear.",
+              "Use a clear heading and concise action items with responsibility and deadline. Do not present the discussed budget as approved."
+            ],
+            "workplaceDocument": {
+              "title": "Besprechungsnotiz P-23 · Kundenportal",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Referenz",
+                  "P-23"
+                ],
+                [
+                  "Thema",
+                  "Kundenportal"
+                ],
+                [
+                  "Beschluss",
+                  "Entwurf prüfen"
+                ],
+                [
+                  "Zuständig",
+                  "Herr Stein"
+                ],
+                [
+                  "Frist",
+                  "Freitag, 12 Uhr"
+                ],
+                [
+                  "Offener Punkt",
+                  "Budget"
+                ],
+                [
+                  "Nächste Sitzung",
+                  "Montag, 10 Uhr"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Adler · Sitzungsleitung",
+                "line": "Willkommen zur Sitzung über das Kundenportal. Was halten wir im Protokoll fest?"
+              },
+              {
+                "speaker": "Protokollführer/in",
+                "line": "Ich halte Beschlüsse, Zuständigkeiten, Fristen und offene Punkte fest."
+              },
+              {
+                "speaker": "Frau Adler · Sitzungsleitung",
+                "line": "Wir haben beschlossen, den Entwurf zu prüfen."
+              },
+              {
+                "speaker": "Protokollführer/in",
+                "line": "Ich vermerke die Prüfung des Entwurfs. Wer übernimmt sie?"
+              },
+              {
+                "speaker": "Frau Adler · Sitzungsleitung",
+                "line": "Herr Stein übernimmt das bis Freitag, 12 Uhr."
+              },
+              {
+                "speaker": "Protokollführer/in",
+                "line": "Herr Stein übernimmt die Prüfung bis Freitag um 12 Uhr."
+              },
+              {
+                "speaker": "Frau Adler · Sitzungsleitung",
+                "line": "Über das Budget haben wir noch nicht entschieden."
+              },
+              {
+                "speaker": "Protokollführer/in",
+                "line": "Ich notiere das Budget als offenen Punkt, nicht als Beschluss."
+              },
+              {
+                "speaker": "Frau Adler · Sitzungsleitung",
+                "line": "Die nächste Sitzung ist Montag um zehn Uhr."
+              },
+              {
+                "speaker": "Protokollführer/in",
+                "line": "Beschlossen wurde die Prüfung des Entwurfs durch Herrn Stein bis Freitagmittag. Das Budget bleibt offen. Die nächste Sitzung ist Montag um zehn Uhr."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Passive and infinitive clauses",
+              "rule": "wurde + Partizip II; beschließen, … zu + infinitive",
+              "structure": "wurde + Partizip II; beschließen, … zu + infinitive",
+              "examples": [
+                "Es wurde beschlossen, den Entwurf zu prüfen."
+              ],
+              "contrast": "Es wurde beschlossen, den Entwurf zu prüfen.",
+              "mistake": "Es wurde beschlossen, den Entwurf prüfen.",
+              "correction": "Es wurde beschlossen, den Entwurf zu prüfen.",
+              "practice": "State an agreed decision in minutes."
+            },
+            {
+              "title": "Reported speech (B2–C1)",
+              "rule": "Konjunktiv I: sei / habe; alternatively dass + indicative with attribution",
+              "structure": "Konjunktiv I: sei / habe; alternatively dass + indicative with attribution",
+              "examples": [
+                "Frau Adler erklärte, das Budget sei noch offen.",
+                "Sie erklärte, dass das Budget noch offen ist."
+              ],
+              "contrast": "Frau Adler erklärte, das Budget sei noch offen. / Sie erklärte, dass das Budget noch offen ist.",
+              "mistake": "Frau Adler erklärte, das Budget sein noch offen.",
+              "correction": "Frau Adler erklärte, das Budget sei noch offen.",
+              "practice": "Attribute an unresolved issue to the speaker."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Ergebnisprotokoll",
+              "action minutes"
+            ],
+            [
+              "der Beschluss",
+              "decision"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "der Tagesordnungspunkt",
+              "agenda item"
+            ],
+            [
+              "die Sitzung",
+              "meeting"
+            ],
+            [
+              "die Sitzungsleitung",
+              "chair"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "der Vorschlag",
+              "proposal"
+            ],
+            [
+              "die Entscheidung",
+              "decision"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Aufgabe",
+              "action item"
+            ],
+            [
+              "der offene Punkt",
+              "open item"
+            ],
+            [
+              "das Budget",
+              "budget"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "die Teilnehmerliste",
+              "attendance list"
+            ],
+            [
+              "die Rückmeldung",
+              "reply"
+            ],
+            [
+              "die Folgesitzung",
+              "follow-up meeting"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "das Kundenportal",
+              "customer portal"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Ergebnisprotokoll": {
+              "forms": "die Ergebnisprotokolle",
+              "example": "Ich erstelle das Ergebnisprotokoll."
+            },
+            "der Beschluss": {
+              "forms": "die Beschlüsse",
+              "example": "Der Beschluss wurde dokumentiert."
+            },
+            "die Zuständigkeit": {
+              "forms": "die Zuständigkeiten",
+              "example": "Die Zuständigkeit liegt bei Herrn Stein."
+            },
+            "der Tagesordnungspunkt": {
+              "forms": "die Tagesordnungspunkte",
+              "example": "Das Budget ist ein offener Tagesordnungspunkt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch04-task01",
+              "type": "speaking",
+              "title": "Besprechungen und Protokolle – KI-Sprechen",
+              "format": "Besprechungsnotiz P-23 · Kundenportal",
+              "situation": "Ihre Rolle: Protokollführer/in. In einer fiktiven Projektbesprechung wird entschieden, einen Entwurf des Kundenportals zu prüfen. Sie halten den Beschluss, die Zuständigkeit, die Frist und einen offenen Budgetpunkt fest. Unterscheiden Sie Diskussionsbeiträge von verbindlichen Beschlüssen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Protokollführer/in",
+                "partner": "Frau Adler · Sitzungsleitung",
+                "turns": [
+                  {
+                    "prompt": "Willkommen zur Sitzung über das Kundenportal. Was halten wir im Protokoll fest?",
+                    "hint": "Nennen Sie Beschlüsse, Zuständigkeiten und offene Punkte.",
+                    "criterion": "Protokollstruktur"
+                  },
+                  {
+                    "prompt": "Wir haben beschlossen, den Entwurf zu prüfen.",
+                    "hint": "Bestätigen Sie den Beschluss und fragen Sie nach der Zuständigkeit.",
+                    "criterion": "Beschluss und Zuständigkeit erfragen"
+                  },
+                  {
+                    "prompt": "Herr Stein übernimmt das bis Freitag, 12 Uhr.",
+                    "hint": "Wiederholen Sie Person und Frist.",
+                    "criterion": "Person und Frist"
+                  },
+                  {
+                    "prompt": "Über das Budget haben wir noch nicht entschieden.",
+                    "hint": "Kennzeichnen Sie das Budget als offen.",
+                    "criterion": "Keine falsche Entscheidung"
+                  },
+                  {
+                    "prompt": "Die nächste Sitzung ist Montag um zehn Uhr.",
+                    "hint": "Fassen Sie die Ergebnisse einschließlich des Folgetermins zusammen.",
+                    "criterion": "Vollständige Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Protokollstruktur",
+                "Beschluss und Zuständigkeit erfragen",
+                "Person und Frist",
+                "Keine falsche Entscheidung",
+                "Vollständige Zusammenfassung"
+              ],
+              "model": "Ich halte Beschlüsse, Zuständigkeiten, Fristen und offene Punkte fest. Ich vermerke die Prüfung des Entwurfs. Wer übernimmt sie? Herr Stein übernimmt die Prüfung bis Freitag um 12 Uhr. Ich notiere das Budget als offenen Punkt, nicht als Beschluss. Beschlossen wurde die Prüfung des Entwurfs durch Herrn Stein bis Freitagmittag. Das Budget bleibt offen. Die nächste Sitzung ist Montag um zehn Uhr.",
+              "grammar": {
+                "title": "Passive and infinitive clauses",
+                "items": [
+                  {
+                    "prompt": "Es wurde beschlossen, den Entwurf zu ___. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Herr Stein ___ die Aufgabe. (übernehmen)",
+                    "accepted": [
+                      "übernimmt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Frist endet ___ Freitag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch04-task02",
+              "type": "text",
+              "title": "Beschluss formulieren",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Die Sitzung beschließt die Prüfung des Entwurfs durch Herrn Stein bis Freitag, 12 Uhr.",
+              "instruction": "Write one passive decision sentence and one action item with responsibility and deadline.",
+              "model": "Es wurde beschlossen, den Entwurf zu prüfen. Herr Stein übernimmt die Prüfung bis Freitag um 12 Uhr.",
+              "checklist": [
+                "Passive decision",
+                "Owner and deadline"
+              ],
+              "grammar": {
+                "title": "Reported speech (B2–C1)",
+                "items": [
+                  {
+                    "prompt": "Frau Adler erklärte, das Budget ___ noch offen. (sein, Konjunktiv I)",
+                    "accepted": [
+                      "sei"
+                    ]
+                  },
+                  {
+                    "prompt": "Sie sagte, dass das Budget offen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Entscheidung wurde ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch04-task03",
+              "type": "choice",
+              "title": "Budget im Protokoll",
+              "format": "Berufliche Entscheidung",
+              "situation": "Das Budget wurde besprochen, aber nicht beschlossen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Budget genehmigt.",
+                "Budget: offen; Entscheidung ausstehend.",
+                "Budget aus dem Protokoll entfernen."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Passive and infinitive clauses",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Punkt bleibt ___. (offen)",
+                    "accepted": [
+                      "offen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die nächste Sitzung beginnt ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch04-task04",
+              "type": "form",
+              "title": "Besprechungsnotiz P-23 · Kundenportal",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: P-23\nThema: Kundenportal\nBeschluss: Entwurf prüfen\nZuständig: Herr Stein\nFrist: Freitag, 12 Uhr\nOffener Punkt: Budget\nNächste Sitzung: Montag, 10 Uhr",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "P-23"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Thema",
+                  "accepted": [
+                    "Kundenportal"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Beschluss",
+                  "accepted": [
+                    "Entwurf prüfen"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Herr Stein"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Frist",
+                  "accepted": [
+                    "Freitag, 12 Uhr",
+                    "Freitag, 12"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Offener Punkt",
+                  "accepted": [
+                    "Budget"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Nächste Sitzung",
+                  "accepted": [
+                    "Montag, 10 Uhr",
+                    "Montag, 10"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Reported speech (B2–C1)",
+                "items": [
+                  {
+                    "prompt": "Das Budget wurde nicht ___. (genehmigen)",
+                    "accepted": [
+                      "genehmigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zuständigkeit liegt bei ___ Stein. (Herr, Dativ)",
+                    "accepted": [
+                      "Herrn"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir haben den Entwurf zu ___. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch04-task05",
+              "type": "text",
+              "title": "Ergebnisprotokoll P-23",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: P-23\nThema: Kundenportal\nBeschluss: Entwurf prüfen\nZuständig: Herr Stein\nFrist: Freitag, 12 Uhr\nOffener Punkt: Budget\nNächste Sitzung: Montag, 10 Uhr",
+              "instruction": "Write 65–90 words in a concise minutes style, including topic, decision, responsible person, deadline, open budget issue and next meeting.",
+              "model": "Ergebnisprotokoll P-23 – Kundenportal. Es wurde beschlossen, den vorliegenden Entwurf des Kundenportals zu prüfen. Herr Stein übernimmt die Verantwortung für diese Aufgabe und gibt bis Freitag um 12 Uhr eine Rückmeldung. Frau Adler wies darauf hin, dass das Budget noch offen ist. Eine Genehmigung wurde nicht beschlossen. Der Budgetpunkt wird in der nächsten Sitzung am Montag um 10 Uhr erneut besprochen.",
+              "checklist": [
+                "Reference and decision",
+                "Owner and deadline",
+                "Open budget",
+                "Next meeting",
+                "Minutes register"
+              ],
+              "grammar": {
+                "title": "Passive and infinitive clauses",
+                "items": [
+                  {
+                    "prompt": "Sobald die Rückmeldung ___, aktualisieren wir das Protokoll. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Beschluss steht in ___ Protokoll. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sitzung wurde ___. (beenden)",
+                    "accepted": [
+                      "beendet"
                     ]
                   }
                 ]
@@ -12720,6 +14718,505 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch04",
+          "title": "Verpackung und Versand",
+          "english": "Packaging and dispatch communication",
+          "objectives": [
+            "Read and interpret Versandliste V-33 · Auftrag 516.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Versandliste V-33 · Auftrag 516",
+            "scenario": "Ein fiktiver Versandauftrag enthält drei verpackte Kartons. Das Etikett des dritten Kartons ist noch nicht bestätigt. Klären Sie die Versanddaten, melden Sie die fehlende Bestätigung und dokumentieren Sie die Abholung als geplant, nicht durchgeführt.",
+            "outcome": "Ein Versandvermerk mit korrekten Packstücken, Ziel und offenem Etikett."
+          },
+          "lecture": {
+            "title": "Verpackung und Versand",
+            "url": "",
+            "notes": [
+              "Verpackt describes a completed packaging action. Versandbereit means ready for dispatch, and versandt means dispatched. These terms must not be confused.",
+              "Use passive forms to report completed steps: Die Kartons wurden verpackt. Das Etikett wird geprüft means the check is in progress.",
+              "Send an update with shipment number, destination, number of packages and any unresolved information. Use noch nicht bestätigt to mark a missing confirmation.",
+              "The case teaches communication, not packaging regulations or equipment operation. Do not claim that an unconfirmed label is correct or that the shipment has left."
+            ],
+            "workplaceDocument": {
+              "title": "Versandliste V-33 · Auftrag 516",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Versandnummer",
+                  "V-33"
+                ],
+                [
+                  "Auftrag",
+                  "516"
+                ],
+                [
+                  "Empfänger",
+                  "Büro Nord GmbH"
+                ],
+                [
+                  "Zielort",
+                  "Bremen"
+                ],
+                [
+                  "Packstücke",
+                  "3 Kartons"
+                ],
+                [
+                  "Etikett Karton 3",
+                  "nicht bestätigt"
+                ],
+                [
+                  "Abholung",
+                  "15 Uhr · geplant"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Seidel · Versandkoordination",
+                "line": "Welche Sendung bearbeiten Sie?"
+              },
+              {
+                "speaker": "Versandmitarbeiter/in",
+                "line": "Ich bearbeite Versand V-33 für Auftrag 516."
+              },
+              {
+                "speaker": "Frau Seidel · Versandkoordination",
+                "line": "Wohin geht die Sendung?"
+              },
+              {
+                "speaker": "Versandmitarbeiter/in",
+                "line": "Die Sendung geht an Büro Nord GmbH in Bremen."
+              },
+              {
+                "speaker": "Frau Seidel · Versandkoordination",
+                "line": "Wie viele Packstücke sind vorbereitet?"
+              },
+              {
+                "speaker": "Versandmitarbeiter/in",
+                "line": "Drei Kartons wurden verpackt."
+              },
+              {
+                "speaker": "Frau Seidel · Versandkoordination",
+                "line": "Ist das dritte Etikett bestätigt?"
+              },
+              {
+                "speaker": "Versandmitarbeiter/in",
+                "line": "Nein, das Etikett des dritten Kartons ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Frau Seidel · Versandkoordination",
+                "line": "Die Abholung ist für 15 Uhr geplant. Können Sie den Status zusammenfassen?"
+              },
+              {
+                "speaker": "Versandmitarbeiter/in",
+                "line": "Die Abholung ist für 15 Uhr geplant. Drei Kartons sind verpackt; das dritte Etikett ist noch offen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Passive status statements",
+              "rule": "werden + past participle; wurden for past plural",
+              "structure": "werden + past participle; wurden for past plural",
+              "examples": [
+                "Die Kartons wurden verpackt.",
+                "Das Etikett wird geprüft."
+              ],
+              "contrast": "Die Kartons wurden verpackt. / Das Etikett wird geprüft.",
+              "mistake": "Die Kartons wurden verpacken.",
+              "correction": "Die Kartons wurden verpackt.",
+              "practice": "Distinguish completed packaging from an ongoing check."
+            },
+            {
+              "title": "Prepositions of destination and time",
+              "rule": "nach + city; um + clock time; für + accusative",
+              "structure": "nach + city; um + clock time; für + accusative",
+              "examples": [
+                "Die Sendung geht nach Bremen.",
+                "Die Abholung ist für 15 Uhr geplant."
+              ],
+              "contrast": "Die Sendung geht nach Bremen. / Die Abholung ist für 15 Uhr geplant.",
+              "mistake": "Die Sendung geht in Bremen. (destination)",
+              "correction": "Die Sendung geht nach Bremen.",
+              "practice": "State destination and planned pickup."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Packstück",
+              "package"
+            ],
+            [
+              "das Versandetikett",
+              "shipping label"
+            ],
+            [
+              "die Abholung",
+              "pickup"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "der Versand",
+              "dispatch"
+            ],
+            [
+              "die Verpackung",
+              "packaging"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Versandliste",
+              "dispatch list"
+            ],
+            [
+              "die Versandnummer",
+              "shipment number"
+            ],
+            [
+              "der Zielort",
+              "destination"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "das Etikett",
+              "label"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Prüfung",
+              "check"
+            ],
+            [
+              "der Spediteur",
+              "carrier"
+            ],
+            [
+              "die Sendung",
+              "shipment"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Packstück": {
+              "forms": "die Packstücke",
+              "example": "Die Sendung besteht aus drei Packstücken."
+            },
+            "das Versandetikett": {
+              "forms": "die Versandetiketten",
+              "example": "Das Versandetikett wird geprüft."
+            },
+            "die Abholung": {
+              "forms": "die Abholungen",
+              "example": "Die Abholung ist für 15 Uhr geplant."
+            },
+            "der Empfänger": {
+              "forms": "die Empfänger",
+              "example": "Der Empfänger ist Büro Nord GmbH."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch04-task01",
+              "type": "speaking",
+              "title": "Verpackung und Versand – KI-Sprechen",
+              "format": "Versandliste V-33 · Auftrag 516",
+              "situation": "Ihre Rolle: Versandmitarbeiter/in. Ein fiktiver Versandauftrag enthält drei verpackte Kartons. Das Etikett des dritten Kartons ist noch nicht bestätigt. Klären Sie die Versanddaten, melden Sie die fehlende Bestätigung und dokumentieren Sie die Abholung als geplant, nicht durchgeführt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Versandmitarbeiter/in",
+                "partner": "Frau Seidel · Versandkoordination",
+                "turns": [
+                  {
+                    "prompt": "Welche Sendung bearbeiten Sie?",
+                    "hint": "Nennen Sie V-33 und Auftrag 516.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Wohin geht die Sendung?",
+                    "hint": "Nennen Sie den Empfänger und Zielort.",
+                    "criterion": "Empfänger und Zielort"
+                  },
+                  {
+                    "prompt": "Wie viele Packstücke sind vorbereitet?",
+                    "hint": "Nennen Sie drei Kartons.",
+                    "criterion": "Anzahl und Status"
+                  },
+                  {
+                    "prompt": "Ist das dritte Etikett bestätigt?",
+                    "hint": "Erklären Sie den offenen Status.",
+                    "criterion": "Etikett offen"
+                  },
+                  {
+                    "prompt": "Die Abholung ist für 15 Uhr geplant. Können Sie den Status zusammenfassen?",
+                    "hint": "Nennen Sie die geplante Abholung und die ausstehende Bestätigung.",
+                    "criterion": "Keine erfundene Abholung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Empfänger und Zielort",
+                "Anzahl und Status",
+                "Etikett offen",
+                "Keine erfundene Abholung"
+              ],
+              "model": "Ich bearbeite Versand V-33 für Auftrag 516. Die Sendung geht an Büro Nord GmbH in Bremen. Drei Kartons wurden verpackt. Nein, das Etikett des dritten Kartons ist noch nicht bestätigt. Die Abholung ist für 15 Uhr geplant. Drei Kartons sind verpackt; das dritte Etikett ist noch offen.",
+              "grammar": {
+                "title": "Passive status statements",
+                "items": [
+                  {
+                    "prompt": "Die Kartons wurden ___. (verpacken)",
+                    "accepted": [
+                      "verpackt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Etikett wird ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sendung geht ___ Bremen. (nach/bei)",
+                    "accepted": [
+                      "nach"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch04-task02",
+              "type": "text",
+              "title": "Versandstatus melden",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Drei Kartons verpackt; drittes Etikett nicht bestätigt.",
+              "instruction": "Write two sentences using past and present passive where appropriate.",
+              "model": "Drei Kartons wurden verpackt. Das Etikett des dritten Kartons ist noch nicht bestätigt und wird zur Prüfung gemeldet.",
+              "checklist": [
+                "Completed packaging",
+                "Open label"
+              ],
+              "grammar": {
+                "title": "Prepositions of destination and time",
+                "items": [
+                  {
+                    "prompt": "Die Abholung ist ___ 15 Uhr geplant. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Empfänger ___ Büro Nord GmbH. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Drei Kartons sind ___. (verpacken)",
+                    "accepted": [
+                      "verpackt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch04-task03",
+              "type": "choice",
+              "title": "Abholung als geplant kennzeichnen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Abholung ist für 15 Uhr vorgesehen; sie hat noch nicht stattgefunden.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Die Sendung wurde bereits abgeholt.",
+                "Die Abholung ist für 15 Uhr geplant; die Etikettenprüfung steht noch aus.",
+                "Ich bestätige alle Etiketten ohne Prüfung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Passive status statements",
+                "items": [
+                  {
+                    "prompt": "Das Etikett ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Versandliste. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch04-task04",
+              "type": "form",
+              "title": "Versandliste V-33 · Auftrag 516",
+              "format": "Arbeitsdokument",
+              "situation": "Versandnummer: V-33\nAuftrag: 516\nEmpfänger: Büro Nord GmbH\nZielort: Bremen\nPackstücke: 3 Kartons\nEtikett Karton 3: nicht bestätigt\nAbholung: 15 Uhr · geplant",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Versandnummer",
+                  "accepted": [
+                    "V-33"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "516"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Empfänger",
+                  "accepted": [
+                    "Büro Nord GmbH"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Zielort",
+                  "accepted": [
+                    "Bremen"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Packstücke",
+                  "accepted": [
+                    "3 Kartons"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Etikett Karton 3",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Abholung",
+                  "accepted": [
+                    "15 Uhr · geplant",
+                    "15 · geplant"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Prepositions of destination and time",
+                "items": [
+                  {
+                    "prompt": "Ich melde die Rückfrage ___ der Versandkoordination. (bei/auf)",
+                    "accepted": [
+                      "bei"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung hat noch nicht ___. (stattfinden)",
+                    "accepted": [
+                      "stattgefunden"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sendung besteht ___ drei Kartons. (aus/mit)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch04-task05",
+              "type": "text",
+              "title": "Versandvermerk V-33",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Versandnummer: V-33\nAuftrag: 516\nEmpfänger: Büro Nord GmbH\nZielort: Bremen\nPackstücke: 3 Kartons\nEtikett Karton 3: nicht bestätigt\nAbholung: 15 Uhr · geplant",
+              "instruction": "Write 45–65 words: shipment and order, recipient, Bremen, three cartons, missing label confirmation and planned pickup.",
+              "model": "Für Versand V-33 zu Auftrag 516 wurden drei Kartons verpackt. Empfänger ist Büro Nord GmbH in Bremen. Das Etikett des dritten Kartons ist noch nicht bestätigt. Diese Angabe wird mit der Versandkoordination geklärt. Die Abholung ist für 15 Uhr geplant. Eine erfolgte Abholung wurde noch nicht dokumentiert.",
+              "checklist": [
+                "References and destination",
+                "Three cartons",
+                "Open label",
+                "Planned pickup"
+              ],
+              "grammar": {
+                "title": "Passive status statements",
+                "items": [
+                  {
+                    "prompt": "Ich notiere ___ Empfänger. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Status wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir fragen, ob das Etikett korrekt ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -14206,6 +16703,506 @@
                     "prompt": "Ich ___ den neuen Plan gelesen. (haben)",
                     "accepted": [
                       "habe"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch04",
+          "title": "Berufsschule und Lernaufgaben",
+          "english": "Vocational school and learning assignments",
+          "objectives": [
+            "Read and interpret Lernauftrag L-04 · Berufsschule.",
+            "Clarify professional facts and open questions in a spoken conversation.",
+            "Use the chapter's grammar to communicate precisely.",
+            "Complete the workplace deliverable using confirmed information."
+          ],
+          "mission": {
+            "title": "Lernauftrag L-04 · Berufsschule",
+            "scenario": "Alex erhält einen fiktiven Lernauftrag aus der Berufsschule: eine geschäftliche E-Mail verfassen. Die Abgabe ist Donnerstag, 12 Uhr. Im Betrieb gibt es eine vereinbarte Lernzeit am Mittwoch. Klären Sie die Aufgabe, bitten Sie bei Unsicherheit um Hilfe und berichten Sie ehrlich über Ihren Lernstand.",
+            "outcome": "Ein persönlicher Lernplan und eine höfliche Bitte um Unterstützung."
+          },
+          "lecture": {
+            "title": "Berufsschule und Lernaufgaben",
+            "url": "",
+            "notes": [
+              "In vocational school, use die Aufgabe for a task, die Abgabe for submission, and der Entwurf for a draft. Ich muss die Aufgabe abgeben expresses your responsibility.",
+              "Use zu + infinitive after expressions such as versuchen and Zeit haben: Ich versuche, die E-Mail zu schreiben. With müssen there is no zu: Ich muss die E-Mail schreiben.",
+              "Use damit to explain the purpose of a request: Können Sie mir ein Beispiel zeigen, damit ich die Anrede richtig verwende?",
+              "Report what you have already understood and what you still need to practise. Ask for guidance rather than asking someone to complete your assignment. These are fictional learning arrangements, not legal claims."
+            ],
+            "workplaceDocument": {
+              "title": "Lernauftrag L-04 · Berufsschule",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Lernauftrag",
+                  "L-04"
+                ],
+                [
+                  "Thema",
+                  "Geschäftliche E-Mail"
+                ],
+                [
+                  "Abgabe",
+                  "Donnerstag, 12 Uhr"
+                ],
+                [
+                  "Lernzeit",
+                  "Mittwoch, 14–15 Uhr"
+                ],
+                [
+                  "Ansprechpartnerin",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Offene Frage",
+                  "formelle Anrede"
+                ],
+                [
+                  "Status",
+                  "Entwurf in Arbeit"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, welchen Lernauftrag haben Sie aus der Berufsschule?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich habe den Lernauftrag L-04. Ich soll eine geschäftliche E-Mail schreiben."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wann müssen Sie die Aufgabe abgeben?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich muss die Aufgabe am Donnerstag bis 12 Uhr abgeben."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Sie haben Mittwoch von 14 bis 15 Uhr Lernzeit. Wie weit sind Sie?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Mein Entwurf ist in Arbeit. Bei der formellen Anrede bin ich noch unsicher."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wobei brauchen Sie Hilfe?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Könnten Sie mir ein Beispiel zeigen, damit ich die Anrede richtig verwende?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Natürlich. Schreiben Sie danach Ihren eigenen Entwurf."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank. Ich werde meinen Entwurf selbst überarbeiten und die Aufgabe rechtzeitig abgeben."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Infinitive with and without zu",
+              "rule": "versuchen, … zu + infinitive; modal verb + bare infinitive",
+              "structure": "versuchen, … zu + infinitive; modal verb + bare infinitive",
+              "examples": [
+                "Ich versuche, die E-Mail zu schreiben.",
+                "Ich muss die E-Mail schreiben."
+              ],
+              "contrast": "Ich versuche, die E-Mail zu schreiben. / Ich muss die E-Mail schreiben.",
+              "mistake": "Ich muss die E-Mail zu schreiben.",
+              "correction": "Ich muss die E-Mail schreiben.",
+              "practice": "Explain your learning task and what you are trying to do."
+            },
+            {
+              "title": "Purpose clauses",
+              "rule": "damit + subject + verb-final",
+              "structure": "damit + subject + verb-final",
+              "examples": [
+                "Ich bitte um Hilfe, damit ich die Anrede richtig verwende."
+              ],
+              "contrast": "Ich bitte um Hilfe, damit ich die Anrede richtig verwende.",
+              "mistake": "Damit ich verwende die Anrede richtig.",
+              "correction": "Damit ich die Anrede richtig verwende.",
+              "practice": "Ask for help and explain your purpose."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Lernauftrag",
+              "learning assignment"
+            ],
+            [
+              "die Abgabe",
+              "submission"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Anrede",
+              "salutation"
+            ],
+            [
+              "die Berufsschule",
+              "vocational school"
+            ],
+            [
+              "die Lernzeit",
+              "study time"
+            ],
+            [
+              "die Hausaufgabe",
+              "homework"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "das Beispiel",
+              "example"
+            ],
+            [
+              "die Erklärung",
+              "explanation"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Übung",
+              "exercise"
+            ],
+            [
+              "der Lernstand",
+              "learning progress"
+            ],
+            [
+              "die Verbesserung",
+              "improvement"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "der Unterricht",
+              "class"
+            ],
+            [
+              "die Wiederholung",
+              "revision"
+            ],
+            [
+              "das Lernziel",
+              "learning goal"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Lernauftrag": {
+              "forms": "die Lernaufträge",
+              "example": "Der Lernauftrag ist am Donnerstag abzugeben."
+            },
+            "die Abgabe": {
+              "forms": "die Abgaben",
+              "example": "Die Abgabe ist bis 12 Uhr möglich."
+            },
+            "der Entwurf": {
+              "forms": "die Entwürfe",
+              "example": "Mein Entwurf ist noch in Arbeit."
+            },
+            "die Anrede": {
+              "forms": "die Anreden",
+              "example": "Ich übe die formelle Anrede."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch04-task01",
+              "type": "speaking",
+              "title": "Berufsschule und Lernaufgaben – KI-Sprechen",
+              "format": "Lernauftrag L-04 · Berufsschule",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex erhält einen fiktiven Lernauftrag aus der Berufsschule: eine geschäftliche E-Mail verfassen. Die Abgabe ist Donnerstag, 12 Uhr. Im Betrieb gibt es eine vereinbarte Lernzeit am Mittwoch. Klären Sie die Aufgabe, bitten Sie bei Unsicherheit um Hilfe und berichten Sie ehrlich über Ihren Lernstand.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, welchen Lernauftrag haben Sie aus der Berufsschule?",
+                    "hint": "Nennen Sie L-04 und das Thema.",
+                    "criterion": "Auftrag und Thema"
+                  },
+                  {
+                    "prompt": "Wann müssen Sie die Aufgabe abgeben?",
+                    "hint": "Nennen Sie die Frist.",
+                    "criterion": "Frist"
+                  },
+                  {
+                    "prompt": "Sie haben Mittwoch von 14 bis 15 Uhr Lernzeit. Wie weit sind Sie?",
+                    "hint": "Nennen Sie Ihren ehrlichen Stand.",
+                    "criterion": "Lernzeit und Stand"
+                  },
+                  {
+                    "prompt": "Wobei brauchen Sie Hilfe?",
+                    "hint": "Bitten Sie um ein Beispiel und erklären Sie den Zweck.",
+                    "criterion": "Höfliche Bitte und Zweck"
+                  },
+                  {
+                    "prompt": "Natürlich. Schreiben Sie danach Ihren eigenen Entwurf.",
+                    "hint": "Bedanken Sie sich und bestätigen Sie Ihr Lernziel.",
+                    "criterion": "Eigenständiger nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Auftrag und Thema",
+                "Frist",
+                "Lernzeit und Stand",
+                "Höfliche Bitte und Zweck",
+                "Eigenständiger nächster Schritt"
+              ],
+              "model": "Ich habe den Lernauftrag L-04. Ich soll eine geschäftliche E-Mail schreiben. Ich muss die Aufgabe am Donnerstag bis 12 Uhr abgeben. Mein Entwurf ist in Arbeit. Bei der formellen Anrede bin ich noch unsicher. Könnten Sie mir ein Beispiel zeigen, damit ich die Anrede richtig verwende? Vielen Dank. Ich werde meinen Entwurf selbst überarbeiten und die Aufgabe rechtzeitig abgeben.",
+              "grammar": {
+                "title": "Infinitive with and without zu",
+                "items": [
+                  {
+                    "prompt": "Ich muss die Aufgabe ___. (abgeben)",
+                    "accepted": [
+                      "abgeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich versuche, die E-Mail ___ schreiben. (zu/um)",
+                    "accepted": [
+                      "zu"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abgabe ist ___ Donnerstag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch04-task02",
+              "type": "text",
+              "title": "Um Lernhilfe bitten",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Sie sind bei der formellen Anrede unsicher. Sie haben Mittwoch 14–15 Uhr Lernzeit.",
+              "instruction": "Write two or three polite sentences asking Frau Hoffmann for an example and explaining your purpose.",
+              "model": "Frau Hoffmann, könnten Sie mir während meiner Lernzeit am Mittwoch ein Beispiel für eine formelle Anrede zeigen? Ich möchte die Anrede richtig verwenden, damit ich meinen Entwurf selbst verbessern kann.",
+              "checklist": [
+                "Polite help request",
+                "Learning time",
+                "Purpose"
+              ],
+              "grammar": {
+                "title": "Purpose clauses",
+                "items": [
+                  {
+                    "prompt": "Ich habe Lernzeit ___ 14 bis 15 Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie mir ein Beispiel ___? (zeigen)",
+                    "accepted": [
+                      "zeigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ Hilfe. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch04-task03",
+              "type": "choice",
+              "title": "Eigenständig lernen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Alex versteht die Anrede noch nicht und muss eine eigene E-Mail schreiben.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bitte um ein Beispiel und schreibe anschließend meinen eigenen Entwurf.",
+                "Ich lasse die gesamte Aufgabe von jemand anderem schreiben.",
+                "Ich bestätige die Abgabe, obwohl die Aufgabe nicht fertig ist."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Infinitive with and without zu",
+                "items": [
+                  {
+                    "prompt": "Ich übe, damit ich die Anrede richtig ___. (verwenden)",
+                    "accepted": [
+                      "verwende"
+                    ]
+                  },
+                  {
+                    "prompt": "Mein Entwurf ist in ___. (Arbeit)",
+                    "accepted": [
+                      "Arbeit"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch04-task04",
+              "type": "form",
+              "title": "Lernauftrag L-04 · Berufsschule",
+              "format": "Arbeitsdokument",
+              "situation": "Lernauftrag: L-04\nThema: Geschäftliche E-Mail\nAbgabe: Donnerstag, 12 Uhr\nLernzeit: Mittwoch, 14–15 Uhr\nAnsprechpartnerin: Frau Hoffmann\nOffene Frage: formelle Anrede\nStatus: Entwurf in Arbeit",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Lernauftrag",
+                  "accepted": [
+                    "L-04"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Thema",
+                  "accepted": [
+                    "Geschäftliche E-Mail"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Abgabe",
+                  "accepted": [
+                    "Donnerstag, 12 Uhr",
+                    "Donnerstag, 12"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Lernzeit",
+                  "accepted": [
+                    "Mittwoch, 14–15 Uhr",
+                    "Mittwoch, 14–15"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Ansprechpartnerin",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Offene Frage",
+                  "accepted": [
+                    "formelle Anrede"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Entwurf in Arbeit"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Purpose clauses",
+                "items": [
+                  {
+                    "prompt": "Ich notiere ___ die Frist. (Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Aufgabe muss ich bis 12 Uhr ___. (abgeben)",
+                    "accepted": [
+                      "abgeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bin bei der Anrede noch ___. (unsicher)",
+                    "accepted": [
+                      "unsicher"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch04-task05",
+              "type": "text",
+              "title": "Persönlicher Lernplan",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Lernauftrag: L-04\nThema: Geschäftliche E-Mail\nAbgabe: Donnerstag, 12 Uhr\nLernzeit: Mittwoch, 14–15 Uhr\nAnsprechpartnerin: Frau Hoffmann\nOffene Frage: formelle Anrede\nStatus: Entwurf in Arbeit",
+              "instruction": "Write 45–65 words in first person including topic, deadline, learning time, uncertainty, help request and your next step.",
+              "model": "Für den Lernauftrag L-04 soll ich eine geschäftliche E-Mail schreiben. Die Abgabe ist am Donnerstag bis 12 Uhr. Am Mittwoch habe ich von 14 bis 15 Uhr Lernzeit. Mein Entwurf ist in Arbeit, aber bei der Anrede bin ich noch unsicher. Ich bitte Frau Hoffmann um ein Beispiel und überarbeite danach selbst meinen Entwurf.",
+              "checklist": [
+                "Topic and deadline",
+                "Learning time",
+                "Open question",
+                "Independent next step"
+              ],
+              "grammar": {
+                "title": "Infinitive with and without zu",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Unterstützung. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich ___ meinen Entwurf selbst verbessern. (möchten)",
+                    "accepted": [
+                      "möchte"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Aufgabe wurde noch nicht ___. (abgeben)",
+                    "accepted": [
+                      "abgegeben"
                     ]
                   }
                 ]
