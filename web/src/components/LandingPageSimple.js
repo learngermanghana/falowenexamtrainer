@@ -6,6 +6,7 @@ import academyProfile from "../data/publicAcademyProfile.json";
 import VisitorQuestionHelper from "./VisitorQuestionHelper";
 import FalowenHomepageCarousel from "./FalowenHomepageCarousel";
 import HomepageStartPaths from "./HomepageStartPaths";
+import ProfessionalMarketingSection, {professionalMarketingNav} from "./ProfessionalMarketingSection";
 import "./LandingPageMarketing.css";
 
 const COPY = {
@@ -367,6 +368,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
           </a>
           <div className="falowen-home-nav-links">
             <a href="/classes">{copy.navClasses}</a>
+            <a href="/professional-german">{professionalMarketingNav(language)}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
             <a href="/books">{copy.navBooks}</a>
@@ -388,6 +390,8 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
         <FalowenHomepageCarousel language={language} classroomImage={academyProfile.classroomImage} onSignUp={signup} />
 
         <HomepageStartPaths language={language} onSignUp={signup} />
+
+        <ProfessionalMarketingSection language={language} />
 
         <MeetOurTeam team={academyProfile.team} language={language} />
 
