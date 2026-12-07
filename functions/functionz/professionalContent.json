@@ -8714,6 +8714,515 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch08",
+          "title": "Rechnungen und Zahlungen",
+          "english": "Hotel bills and payments",
+          "objectives": [
+            "Interpret Hotelrechnung RE-83 · Abreise.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Hotelrechnung RE-83 · Abreise",
+            "scenario": "Herr Fischer reist ab. Die Rechnung enthält zwei Übernachtungen zu je 95 Euro, zweimal Frühstück zu je 12 Euro und einen Parkplatz für 15 Euro. Die Summe beträgt 229 Euro. Der Gast möchte die Rechnung prüfen und fragt nach dem Parkplatz, dessen Nutzung er bestreitet. Eine Korrektur ist noch nicht genehmigt.",
+            "outcome": "Eine verständliche Rechnungserklärung und eine sachliche Rückfrage zur strittigen Position."
+          },
+          "lecture": {
+            "title": "Rechnungen und Zahlungen",
+            "url": "",
+            "notes": [
+              "At checkout, explain the bill item by item. Je Nacht means per night; insgesamt introduces the total. Here 190 + 24 + 15 = 229 euros.",
+              "Ask whether the guest recognises a line item: Können Sie mir sagen, ob Sie den Parkplatz genutzt haben? Distinguish the amount on the bill from a disputed charge.",
+              "Use für + accusative when explaining a charge, and zahlen mit + dative when discussing a payment method. Never request a card PIN or full payment-card details in this exercise.",
+              "A question about an invoice is not proof of payment or entitlement to a correction. Acknowledge the concern, request a review from the authorised colleague and mark the status as unresolved."
+            ],
+            "workplaceDocument": {
+              "title": "Hotelrechnung RE-83 · Abreise",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Rechnung",
+                  "RE-83"
+                ],
+                [
+                  "Gast",
+                  "Herr Fischer"
+                ],
+                [
+                  "Übernachtungen",
+                  "2 × 95 €"
+                ],
+                [
+                  "Frühstück",
+                  "2 × 12 €"
+                ],
+                [
+                  "Parkplatz",
+                  "15 €"
+                ],
+                [
+                  "Rechnungsbetrag",
+                  "229 €"
+                ],
+                [
+                  "Strittige Position",
+                  "Parkplatz"
+                ],
+                [
+                  "Zahlung",
+                  "nicht bestätigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Fischer · Hotelgast",
+                "line": "Guten Morgen, ich möchte auschecken. Kann ich meine Rechnung sehen?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Guten Morgen, Herr Fischer. Sehr gern, hier ist Ihre Rechnung RE-83."
+              },
+              {
+                "speaker": "Herr Fischer · Hotelgast",
+                "line": "Was kosten die beiden Nächte und das Frühstück?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Zwei Übernachtungen kosten zusammen 190 Euro, zweimal Frühstück zusammen 24 Euro."
+              },
+              {
+                "speaker": "Herr Fischer · Hotelgast",
+                "line": "Warum stehen 15 Euro für den Parkplatz auf der Rechnung?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Für den Parkplatz sind 15 Euro aufgeführt. Haben Sie den Parkplatz genutzt?"
+              },
+              {
+                "speaker": "Herr Fischer · Hotelgast",
+                "line": "Nein, ich habe keinen Parkplatz genutzt."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Danke für den Hinweis. Ich lasse die Position prüfen; eine Korrektur ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Herr Fischer · Hotelgast",
+                "line": "Wie hoch ist der Betrag auf der Rechnung?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Auf der Rechnung stehen derzeit 229 Euro. Die Parkplatzposition wird noch geprüft."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Amounts and accusative",
+              "rule": "für + Akkusativ; je + unit; insgesamt + total",
+              "structure": "für + Akkusativ; je + unit; insgesamt + total",
+              "examples": [
+                "Für den Parkplatz sind 15 Euro aufgeführt. Insgesamt sind es 229 Euro."
+              ],
+              "contrast": "Für den Parkplatz sind 15 Euro aufgeführt. Insgesamt sind es 229 Euro.",
+              "mistake": "Für dem Parkplatz sind 15 Euro aufgeführt.",
+              "correction": "Für den Parkplatz sind 15 Euro aufgeführt.",
+              "practice": "Explain each charge and the total."
+            },
+            {
+              "title": "Payment methods and indirect questions",
+              "rule": "mit + Dativ; ob + verb-final",
+              "structure": "mit + Dativ; ob + verb-final",
+              "examples": [
+                "Möchten Sie mit der Karte zahlen?",
+                "Ich prüfe, ob die Position korrekt ist."
+              ],
+              "contrast": "Möchten Sie mit der Karte zahlen? / Ich prüfe, ob die Position korrekt ist.",
+              "mistake": "Ich prüfe, ob ist die Position korrekt.",
+              "correction": "Ich prüfe, ob die Position korrekt ist.",
+              "practice": "Clarify a disputed line without confirming a correction."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Hotelrechnung",
+              "hotel bill"
+            ],
+            [
+              "die Rechnungsposition",
+              "line item"
+            ],
+            [
+              "der Parkplatz",
+              "parking space"
+            ],
+            [
+              "der Gesamtbetrag",
+              "total amount"
+            ],
+            [
+              "die Übernachtung",
+              "overnight stay"
+            ],
+            [
+              "das Frühstück",
+              "breakfast"
+            ],
+            [
+              "die Abreise",
+              "departure"
+            ],
+            [
+              "der Einzelpreis",
+              "unit price"
+            ],
+            [
+              "die Zahlung",
+              "payment"
+            ],
+            [
+              "die Zahlungsart",
+              "payment method"
+            ],
+            [
+              "die Karte",
+              "card"
+            ],
+            [
+              "die Barzahlung",
+              "cash payment"
+            ],
+            [
+              "die Quittung",
+              "receipt"
+            ],
+            [
+              "die Korrektur",
+              "correction"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Gebühr",
+              "fee"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Rechnungsbetrag",
+              "invoice amount"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Hotelrechnung": {
+              "forms": "die Hotelrechnungen",
+              "example": "Ich erkläre Ihnen die Hotelrechnung."
+            },
+            "die Rechnungsposition": {
+              "forms": "die Rechnungspositionen",
+              "example": "Die Rechnungsposition wird geprüft."
+            },
+            "der Parkplatz": {
+              "forms": "die Parkplätze",
+              "example": "Der Parkplatz kostet laut Rechnung 15 Euro."
+            },
+            "der Gesamtbetrag": {
+              "forms": "die Gesamtbeträge",
+              "example": "Der Gesamtbetrag beträgt 229 Euro."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch08-task01",
+              "type": "speaking",
+              "title": "Rechnungen und Zahlungen – KI-Sprechen",
+              "format": "Hotelrechnung RE-83 · Abreise",
+              "situation": "Ihre Rolle: Rezeptionist/in. Herr Fischer reist ab. Die Rechnung enthält zwei Übernachtungen zu je 95 Euro, zweimal Frühstück zu je 12 Euro und einen Parkplatz für 15 Euro. Die Summe beträgt 229 Euro. Der Gast möchte die Rechnung prüfen und fragt nach dem Parkplatz, dessen Nutzung er bestreitet. Eine Korrektur ist noch nicht genehmigt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Herr Fischer · Hotelgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, ich möchte auschecken. Kann ich meine Rechnung sehen?",
+                    "hint": "Begrüßen Sie den Gast und nennen Sie RE-83.",
+                    "criterion": "Begrüßung und Referenz"
+                  },
+                  {
+                    "prompt": "Was kosten die beiden Nächte und das Frühstück?",
+                    "hint": "Nennen Sie die beiden Positionen und Teilbeträge.",
+                    "criterion": "Teilbeträge"
+                  },
+                  {
+                    "prompt": "Warum stehen 15 Euro für den Parkplatz auf der Rechnung?",
+                    "hint": "Erklären Sie die Position und fragen Sie höflich nach der Nutzung.",
+                    "criterion": "Position und Rückfrage"
+                  },
+                  {
+                    "prompt": "Nein, ich habe keinen Parkplatz genutzt.",
+                    "hint": "Nehmen Sie die Rückfrage auf, ohne eine Korrektur zu versprechen.",
+                    "criterion": "Keine unbestätigte Korrektur"
+                  },
+                  {
+                    "prompt": "Wie hoch ist der Betrag auf der Rechnung?",
+                    "hint": "Nennen Sie den ausgewiesenen Betrag und den offenen Status.",
+                    "criterion": "Ausgewiesener Betrag und offener Status"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Referenz",
+                "Teilbeträge",
+                "Position und Rückfrage",
+                "Keine unbestätigte Korrektur",
+                "Ausgewiesener Betrag und offener Status"
+              ],
+              "model": "Guten Morgen, Herr Fischer. Sehr gern, hier ist Ihre Rechnung RE-83. Zwei Übernachtungen kosten zusammen 190 Euro, zweimal Frühstück zusammen 24 Euro. Für den Parkplatz sind 15 Euro aufgeführt. Haben Sie den Parkplatz genutzt? Danke für den Hinweis. Ich lasse die Position prüfen; eine Korrektur ist noch nicht bestätigt. Auf der Rechnung stehen derzeit 229 Euro. Die Parkplatzposition wird noch geprüft.",
+              "grammar": {
+                "title": "Amounts and accusative",
+                "items": [
+                  {
+                    "prompt": "Für ___ Parkplatz sind 15 Euro aufgeführt. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Möchten Sie mit ___ Karte zahlen? (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Nächte kosten zusammen 190 ___. (Euro)",
+                    "accepted": [
+                      "Euro"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch08-task02",
+              "type": "text",
+              "title": "Rechnung erklären",
+              "format": "Berufliche Kurzantwort",
+              "situation": "2 × 95 Euro, 2 × 12 Euro, 15 Euro Parkplatz.",
+              "instruction": "Write two sentences explaining the listed total and the disputed parking charge.",
+              "model": "Die Übernachtungen und das Frühstück ergeben zusammen 214 Euro. Mit den aufgeführten 15 Euro für den Parkplatz beträgt die Rechnung 229 Euro; die Parkplatzposition wird noch geprüft.",
+              "checklist": [
+                "Correct totals",
+                "Disputed charge",
+                "Neutral wording"
+              ],
+              "grammar": {
+                "title": "Payment methods and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Der Einzelpreis beträgt 95 Euro ___ Nacht. (je/seit)",
+                    "accepted": [
+                      "je"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rechnung ___ 229 Euro. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich prüfe, ob die Position korrekt ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch08-task03",
+              "type": "choice",
+              "title": "Strittige Gebühr",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Gast bestreitet die Parkplatznutzung; die Prüfung ist offen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige sofort eine Erstattung.",
+                "Ich nehme den Einwand auf und lasse die Rechnungsposition prüfen.",
+                "Ich vermerke die Rechnung als bezahlt."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Amounts and accusative",
+                "items": [
+                  {
+                    "prompt": "Der Gast hat die Nutzung ___. (bestreiten)",
+                    "accepted": [
+                      "bestritten"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Position ist noch nicht ___. (korrigieren)",
+                    "accepted": [
+                      "korrigiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch08-task04",
+              "type": "form",
+              "title": "Hotelrechnung RE-83 · Abreise",
+              "format": "Arbeitsdokument",
+              "situation": "Rechnung: RE-83\nGast: Herr Fischer\nÜbernachtungen: 2 × 95 €\nFrühstück: 2 × 12 €\nParkplatz: 15 €\nRechnungsbetrag: 229 €\nStrittige Position: Parkplatz\nZahlung: nicht bestätigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Rechnung",
+                  "accepted": [
+                    "RE-83"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gast",
+                  "accepted": [
+                    "Herr Fischer"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Übernachtungen",
+                  "accepted": [
+                    "2 × 95 €"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Frühstück",
+                  "accepted": [
+                    "2 × 12 €"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Parkplatz",
+                  "accepted": [
+                    "15 €"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rechnungsbetrag",
+                  "accepted": [
+                    "229 €"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Strittige Position",
+                  "accepted": [
+                    "Parkplatz"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Zahlung",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Payment methods and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Ich erkläre ___ Gast die Rechnung. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihren Hinweis. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zahlung wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch08-task05",
+              "type": "text",
+              "title": "Rechnungsvermerk RE-83",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Rechnung: RE-83\nGast: Herr Fischer\nÜbernachtungen: 2 × 95 €\nFrühstück: 2 × 12 €\nParkplatz: 15 €\nRechnungsbetrag: 229 €\nStrittige Position: Parkplatz\nZahlung: nicht bestätigt",
+              "instruction": "Write 50–70 words with guest, reference, listed items, total, disputed charge, pending review and payment status.",
+              "model": "Bei der Abreise von Herrn Fischer wurde die Rechnung RE-83 besprochen. Sie enthält zwei Übernachtungen zu je 95 Euro, zweimal Frühstück zu je 12 Euro und 15 Euro für den Parkplatz. Der ausgewiesene Gesamtbetrag beträgt 229 Euro. Herr Fischer bestreitet die Parkplatznutzung. Die Position wird zur Klärung weitergegeben. Eine Korrektur und eine Zahlung sind noch nicht bestätigt.",
+              "checklist": [
+                "Reference and guest",
+                "All charges and total",
+                "Disputed item",
+                "Pending review and payment"
+              ],
+              "grammar": {
+                "title": "Amounts and accusative",
+                "items": [
+                  {
+                    "prompt": "Die Rechnung liegt zur Prüfung ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Prüfung abgeschlossen ___, informieren wir Sie. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -12234,6 +12743,505 @@
               }
             }
           ]
+        },
+        {
+          "id": "it-ch08",
+          "title": "Datenschutz im IT-Alltag",
+          "english": "Data protection in everyday IT communication",
+          "objectives": [
+            "Interpret Datenschutz-Rückfrage DS-19 · Testportal.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Datenschutz-Rückfrage DS-19 · Testportal",
+            "scenario": "Eine Mitarbeiterin fragt, ob sie eine Liste mit echten Kundennamen an ein externes Testteam senden darf. Die interne Anweisung für diesen fiktiven Fall erlaubt nur freigegebene, anonymisierte Beispieldaten. Eine Freigabe der Liste liegt nicht vor. Erklären Sie die Anweisung und leiten Sie die Frage an die zuständige Datenschutzkoordination weiter, ohne personenbezogene Daten aufzunehmen.",
+            "outcome": "Eine datensparsame, sachliche Rückmeldung und ein interner Klärungsvermerk ohne Kundendaten."
+          },
+          "lecture": {
+            "title": "Datenschutz im IT-Alltag",
+            "url": "",
+            "notes": [
+              "Distinguish personenbezogene Daten from fictional example data. Anonymisiert and pseudonymisiert are not interchangeable; a pseudonym can still be linked to an individual. Do not assume that simply deleting names anonymises a record.",
+              "Use dürfen for permission and nicht dürfen for prohibition. In this fictional case the internal instruction permits only approved anonymised example data. Avoid presenting the scenario as universal legal advice.",
+              "Use bevor, solange and erst wenn with verb-final order to explain prerequisites: Solange keine Freigabe vorliegt, darf die Liste nicht weitergegeben werden.",
+              "A support ticket can record the type of request and its status without copying real customer data, passwords or identifiers. Refer uncertain legal or organisational questions to the responsible data-protection staff."
+            ],
+            "workplaceDocument": {
+              "title": "Datenschutz-Rückfrage DS-19 · Testportal",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Vorgang",
+                  "DS-19"
+                ],
+                [
+                  "Anwendung",
+                  "Testportal"
+                ],
+                [
+                  "Anfrage",
+                  "Liste mit echten Kundennamen extern teilen"
+                ],
+                [
+                  "Interne Anweisung",
+                  "nur freigegebene, anonymisierte Beispieldaten"
+                ],
+                [
+                  "Freigabe",
+                  "nicht vorhanden"
+                ],
+                [
+                  "Zuständig",
+                  "Datenschutzkoordination"
+                ],
+                [
+                  "Status",
+                  "Klärung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Okafor · interne Anwenderin",
+                "line": "Ich arbeite am Testportal. Darf ich eine Liste mit echten Kundennamen an unser externes Testteam schicken?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Ich nehme die Anfrage unter DS-19 auf. Bitte senden Sie mir keine Kundennamen."
+              },
+              {
+                "speaker": "Frau Okafor · interne Anwenderin",
+                "line": "Wir brauchen Beispieldaten für einen Test. Welche Regel gilt hier?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Laut interner Anweisung sind nur freigegebene, anonymisierte Beispieldaten vorgesehen."
+              },
+              {
+                "speaker": "Frau Okafor · interne Anwenderin",
+                "line": "Die Liste ist noch nicht freigegeben. Kann ich sie trotzdem schicken?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Solange die Freigabe fehlt, darf die Liste nach dieser Anweisung nicht weitergegeben werden."
+              },
+              {
+                "speaker": "Frau Okafor · interne Anwenderin",
+                "line": "Wer kann das klären?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Die zuständige Datenschutzkoordination kann die Frage prüfen."
+              },
+              {
+                "speaker": "Frau Okafor · interne Anwenderin",
+                "line": "Welche Informationen braucht Ihr Ticket?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Ich dokumentiere die Anfrageart, die fehlende Freigabe und den offenen Klärungsstatus, ohne Kundendaten aufzunehmen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Permission and prohibition",
+              "rule": "dürfen / müssen + bare infinitive; nicht negates permission",
+              "structure": "dürfen / müssen + bare infinitive; nicht negates permission",
+              "examples": [
+                "Die Liste darf nicht weitergegeben werden.",
+                "Wir müssen die Freigabe klären."
+              ],
+              "contrast": "Die Liste darf nicht weitergegeben werden. / Wir müssen die Freigabe klären.",
+              "mistake": "Die Liste darf nicht weitergegeben wird.",
+              "correction": "Die Liste darf nicht weitergegeben werden.",
+              "practice": "Explain a restriction from the supplied internal instruction."
+            },
+            {
+              "title": "Conditional and temporal clauses",
+              "rule": "solange / bevor / erst wenn + verb-final",
+              "structure": "solange / bevor / erst wenn + verb-final",
+              "examples": [
+                "Solange keine Freigabe vorliegt, bleibt die Weitergabe offen."
+              ],
+              "contrast": "Solange keine Freigabe vorliegt, bleibt die Weitergabe offen.",
+              "mistake": "Solange keine Freigabe liegt vor, bleibt die Weitergabe offen.",
+              "correction": "Solange keine Freigabe vorliegt, bleibt die Weitergabe offen.",
+              "practice": "Explain the prerequisite without providing legal advice."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Weitergabe",
+              "disclosure"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Datenschutz",
+              "data protection"
+            ],
+            [
+              "die Beispieldaten",
+              "sample data"
+            ],
+            [
+              "die Anonymisierung",
+              "anonymisation"
+            ],
+            [
+              "die Pseudonymisierung",
+              "pseudonymisation"
+            ],
+            [
+              "die Kundendaten",
+              "customer data"
+            ],
+            [
+              "die personenbezogenen Daten",
+              "personal data"
+            ],
+            [
+              "die Anweisung",
+              "instruction"
+            ],
+            [
+              "das Testportal",
+              "test portal"
+            ],
+            [
+              "die Liste",
+              "list"
+            ],
+            [
+              "die Berechtigung",
+              "permission"
+            ],
+            [
+              "der Zugriff",
+              "access"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "die Anfrage",
+              "request"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Klärung",
+              "clarification"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Weitergabe": {
+              "forms": "die Weitergaben",
+              "example": "Die Weitergabe ist nicht freigegeben."
+            },
+            "die Freigabe": {
+              "forms": "die Freigaben",
+              "example": "Eine Freigabe liegt nicht vor."
+            },
+            "der Datenschutz": {
+              "forms": "meist Singular",
+              "example": "Die Frage geht an die Datenschutzkoordination."
+            },
+            "die Beispieldaten": {
+              "forms": "Plural",
+              "example": "Wir verwenden freigegebene Beispieldaten."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch08-task01",
+              "type": "speaking",
+              "title": "Datenschutz im IT-Alltag – KI-Sprechen",
+              "format": "Datenschutz-Rückfrage DS-19 · Testportal",
+              "situation": "Ihre Rolle: IT-Supportmitarbeiter/in. Eine Mitarbeiterin fragt, ob sie eine Liste mit echten Kundennamen an ein externes Testteam senden darf. Die interne Anweisung für diesen fiktiven Fall erlaubt nur freigegebene, anonymisierte Beispieldaten. Eine Freigabe der Liste liegt nicht vor. Erklären Sie die Anweisung und leiten Sie die Frage an die zuständige Datenschutzkoordination weiter, ohne personenbezogene Daten aufzunehmen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Supportmitarbeiter/in",
+                "partner": "Frau Okafor · interne Anwenderin",
+                "turns": [
+                  {
+                    "prompt": "Ich arbeite am Testportal. Darf ich eine Liste mit echten Kundennamen an unser externes Testteam schicken?",
+                    "hint": "Erfragen Sie den Vorgang, ohne Kundennamen anzufordern.",
+                    "criterion": "Datensparsame Aufnahme"
+                  },
+                  {
+                    "prompt": "Wir brauchen Beispieldaten für einen Test. Welche Regel gilt hier?",
+                    "hint": "Nennen Sie die fiktive interne Anweisung.",
+                    "criterion": "Interne Anweisung korrekt"
+                  },
+                  {
+                    "prompt": "Die Liste ist noch nicht freigegeben. Kann ich sie trotzdem schicken?",
+                    "hint": "Erklären Sie die Einschränkung mit dürfen oder solange.",
+                    "criterion": "Keine unbestätigte Erlaubnis"
+                  },
+                  {
+                    "prompt": "Wer kann das klären?",
+                    "hint": "Nennen Sie die Datenschutzkoordination.",
+                    "criterion": "Zuständigkeit"
+                  },
+                  {
+                    "prompt": "Welche Informationen braucht Ihr Ticket?",
+                    "hint": "Nennen Sie nur Anfrageart und Status, keine echten Kundendaten.",
+                    "criterion": "Datensparsamkeit und Status"
+                  }
+                ]
+              },
+              "checklist": [
+                "Datensparsame Aufnahme",
+                "Interne Anweisung korrekt",
+                "Keine unbestätigte Erlaubnis",
+                "Zuständigkeit",
+                "Datensparsamkeit und Status"
+              ],
+              "model": "Ich nehme die Anfrage unter DS-19 auf. Bitte senden Sie mir keine Kundennamen. Laut interner Anweisung sind nur freigegebene, anonymisierte Beispieldaten vorgesehen. Solange die Freigabe fehlt, darf die Liste nach dieser Anweisung nicht weitergegeben werden. Die zuständige Datenschutzkoordination kann die Frage prüfen. Ich dokumentiere die Anfrageart, die fehlende Freigabe und den offenen Klärungsstatus, ohne Kundendaten aufzunehmen.",
+              "grammar": {
+                "title": "Permission and prohibition",
+                "items": [
+                  {
+                    "prompt": "Die Liste darf nicht weitergegeben ___. (werden)",
+                    "accepted": [
+                      "werden"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Freigabe klären. (müssen)",
+                    "accepted": [
+                      "müssen"
+                    ]
+                  },
+                  {
+                    "prompt": "Solange keine Freigabe ___, bleibt die Anfrage offen. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch08-task02",
+              "type": "text",
+              "title": "Interne Datenschutz-Rückfrage",
+              "format": "Berufliche Kurzantwort",
+              "situation": "DS-19: echte Kundennamen für externen Test, Freigabe fehlt.",
+              "instruction": "Write three sentences recording the type of request, the supplied instruction and the responsible team without real personal data.",
+              "model": "Zu DS-19 liegt eine Anfrage zur externen Weitergabe von Kundendaten vor. Die interne Anweisung sieht nur freigegebene, anonymisierte Beispieldaten vor; eine Freigabe fehlt. Die Datenschutzkoordination wird um Klärung gebeten.",
+              "checklist": [
+                "Request type",
+                "Supplied rule",
+                "Missing approval and contact"
+              ],
+              "grammar": {
+                "title": "Conditional and temporal clauses",
+                "items": [
+                  {
+                    "prompt": "Die Frage wird an die Koordination ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Liste ist nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch08-task03",
+              "type": "choice",
+              "title": "Liste nicht freigegeben",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Mitarbeiterin bietet an, die echte Namensliste direkt in das Ticket zu kopieren.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bitte sie, alle Namen und Kontaktdaten einzufügen.",
+                "Ich erkläre, dass für den Vermerk keine echten Kundendaten benötigt werden, und leite die Frage weiter.",
+                "Ich erkläre die Weitergabe ohne Prüfung für erlaubt."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Permission and prohibition",
+                "items": [
+                  {
+                    "prompt": "Bevor Daten weitergegeben ___, wird die Frage geprüft. (werden)",
+                    "accepted": [
+                      "werden"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anweisung steht in ___ Dokument. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Beispieldaten freigegeben ___. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch08-task04",
+              "type": "form",
+              "title": "Datenschutz-Rückfrage DS-19 · Testportal",
+              "format": "Arbeitsdokument",
+              "situation": "Vorgang: DS-19\nAnwendung: Testportal\nAnfrage: Liste mit echten Kundennamen extern teilen\nInterne Anweisung: nur freigegebene, anonymisierte Beispieldaten\nFreigabe: nicht vorhanden\nZuständig: Datenschutzkoordination\nStatus: Klärung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vorgang",
+                  "accepted": [
+                    "DS-19"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anwendung",
+                  "accepted": [
+                    "Testportal"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Anfrage",
+                  "accepted": [
+                    "Liste mit echten Kundennamen extern teilen"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Interne Anweisung",
+                  "accepted": [
+                    "nur freigegebene, anonymisierte Beispieldaten"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Freigabe",
+                  "accepted": [
+                    "nicht vorhanden"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Datenschutzkoordination"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Klärung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Conditional and temporal clauses",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Vermerk enthält keine konkreten ___. (Kundendaten)",
+                    "accepted": [
+                      "Kundendaten"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zuständigkeit ist noch nicht ___. (klären)",
+                    "accepted": [
+                      "geklärt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch08-task05",
+              "type": "text",
+              "title": "Klärungsvermerk DS-19",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Vorgang: DS-19\nAnwendung: Testportal\nAnfrage: Liste mit echten Kundennamen extern teilen\nInterne Anweisung: nur freigegebene, anonymisierte Beispieldaten\nFreigabe: nicht vorhanden\nZuständig: Datenschutzkoordination\nStatus: Klärung ausstehend",
+              "instruction": "Write 65–85 words: application, request type, fictional internal rule, missing approval, responsible coordination and next step. Do not include personal data or legal conclusions.",
+              "model": "Zum Vorgang DS-19 liegt eine Anfrage zum Testportal vor. Es geht um die externe Weitergabe einer Liste mit echten Kundennamen. Laut der für diesen Fall geltenden internen Anweisung sind ausschließlich freigegebene, anonymisierte Beispieldaten vorgesehen. Eine Freigabe der Liste liegt nicht vor. Die Anfrage wird ohne Aufnahme konkreter Kundendaten an die zuständige Datenschutzkoordination weitergeleitet. Bis zur bestätigten Klärung bleibt die Weitergabe offen.",
+              "checklist": [
+                "Reference and request",
+                "Exact supplied instruction",
+                "Missing approval",
+                "Responsible contact",
+                "No real personal data"
+              ],
+              "grammar": {
+                "title": "Permission and prohibition",
+                "items": [
+                  {
+                    "prompt": "Die Anfrage betrifft ___ Testportal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald eine Antwort ___, informieren wir das Team. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anfrage wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -15739,6 +16747,517 @@
                     "prompt": "Wir bitten ___ Klärung. (um/mit)",
                     "accepted": [
                       "um"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch08",
+          "title": "Störungen melden",
+          "english": "Reporting workplace faults",
+          "objectives": [
+            "Interpret Störungsmeldung ST-44 · Übungsanlage.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Störungsmeldung ST-44 · Übungsanlage",
+            "scenario": "Im fiktiven Werkstattprotokoll zur Übungsanlage A-12 steht: Um 09:40 Uhr wurde eine Warnanzeige gemeldet. Der zugehörige Vorgang wurde laut Schichtmeldung unterbrochen. Die Ursache ist nicht bekannt; eine Betriebsfreigabe liegt nicht vor. Geben Sie die dokumentierten Angaben präzise an Herrn Seifert weiter. Die Übung enthält keine Anleitung zur Fehlersuche oder Maschinenbedienung.",
+            "outcome": "Eine Störungsmeldung mit Zeit, Anlage, Beobachtung und offenem Freigabestatus."
+          },
+          "lecture": {
+            "title": "Störungen melden",
+            "url": "",
+            "notes": [
+              "A fault report identifies equipment, time, observation and reported status. Warnanzeige is an observation; Ursache is a cause. Do not confuse them.",
+              "Use laut + dative and nach Angaben to distinguish reported information from confirmed findings. Write Eine Warnanzeige wurde gemeldet rather than claiming a specific malfunction.",
+              "Use passive voice to report recorded events and the modal verb dürfen to communicate a supplied restriction. Avoid making technical recommendations or deciding whether equipment is safe.",
+              "Use a concise escalation message. Include open questions and the named responsible contact. Actual workplace safety procedures and technical decisions must be handled by qualified staff."
+            ],
+            "workplaceDocument": {
+              "title": "Störungsmeldung ST-44 · Übungsanlage",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Meldung",
+                  "ST-44"
+                ],
+                [
+                  "Anlage",
+                  "A-12"
+                ],
+                [
+                  "Zeit",
+                  "09:40 Uhr"
+                ],
+                [
+                  "Beobachtung",
+                  "Warnanzeige gemeldet"
+                ],
+                [
+                  "Vorgang",
+                  "laut Schichtmeldung unterbrochen"
+                ],
+                [
+                  "Ursache",
+                  "unbekannt"
+                ],
+                [
+                  "Betriebsfreigabe",
+                  "nicht vorhanden"
+                ],
+                [
+                  "Zuständig",
+                  "Herr Seifert"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Seifert · technische Koordination",
+                "line": "Um welche Meldung handelt es sich?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Es handelt sich um ST-44 zur Übungsanlage A-12."
+              },
+              {
+                "speaker": "Herr Seifert · technische Koordination",
+                "line": "Wann wurde die Beobachtung gemeldet?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Um 09:40 Uhr wurde eine Warnanzeige gemeldet."
+              },
+              {
+                "speaker": "Herr Seifert · technische Koordination",
+                "line": "Was steht zum laufenden Vorgang im Protokoll?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Laut der Schichtmeldung wurde der Vorgang unterbrochen."
+              },
+              {
+                "speaker": "Herr Seifert · technische Koordination",
+                "line": "Ist die Ursache bekannt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Nein, die Ursache ist noch unbekannt."
+              },
+              {
+                "speaker": "Herr Seifert · technische Koordination",
+                "line": "Liegt eine Betriebsfreigabe vor?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Eine Betriebsfreigabe liegt nicht vor. Ich gebe die Meldung zur Klärung an Sie als technische Koordination weiter."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Attribution and past passive",
+              "rule": "laut + Dativ; wurde + Partizip II",
+              "structure": "laut + Dativ; wurde + Partizip II",
+              "examples": [
+                "Laut der Schichtmeldung wurde der Vorgang unterbrochen."
+              ],
+              "contrast": "Laut der Schichtmeldung wurde der Vorgang unterbrochen.",
+              "mistake": "Laut die Schichtmeldung wurde der Vorgang unterbrochen.",
+              "correction": "Laut der Schichtmeldung wurde der Vorgang unterbrochen.",
+              "practice": "State what the report says without inferring a cause."
+            },
+            {
+              "title": "Indirect questions and pending status",
+              "rule": "ob + verb-final; noch nicht + Partizip II",
+              "structure": "ob + verb-final; noch nicht + Partizip II",
+              "examples": [
+                "Ich frage, ob eine Freigabe vorliegt.",
+                "Die Ursache wurde noch nicht geklärt."
+              ],
+              "contrast": "Ich frage, ob eine Freigabe vorliegt. / Die Ursache wurde noch nicht geklärt.",
+              "mistake": "Ich frage, ob liegt eine Freigabe vor.",
+              "correction": "Ich frage, ob eine Freigabe vorliegt.",
+              "practice": "Communicate missing confirmation to the responsible team."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Störungsmeldung",
+              "fault report"
+            ],
+            [
+              "die Warnanzeige",
+              "warning indicator"
+            ],
+            [
+              "die Unterbrechung",
+              "interruption"
+            ],
+            [
+              "die Betriebsfreigabe",
+              "operating approval"
+            ],
+            [
+              "die Anlage",
+              "equipment"
+            ],
+            [
+              "der Vorgang",
+              "process"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "die Schichtmeldung",
+              "shift report"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "der Zeitpunkt",
+              "time"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Klärung",
+              "clarification"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Weiterleitung",
+              "forwarding"
+            ],
+            [
+              "die Störung",
+              "fault"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Störungsmeldung": {
+              "forms": "die Störungsmeldungen",
+              "example": "Die Störungsmeldung trägt die Nummer ST-44."
+            },
+            "die Warnanzeige": {
+              "forms": "die Warnanzeigen",
+              "example": "Eine Warnanzeige wurde gemeldet."
+            },
+            "die Unterbrechung": {
+              "forms": "die Unterbrechungen",
+              "example": "Die Unterbrechung ist im Protokoll vermerkt."
+            },
+            "die Betriebsfreigabe": {
+              "forms": "die Betriebsfreigaben",
+              "example": "Eine Betriebsfreigabe liegt nicht vor."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch08-task01",
+              "type": "speaking",
+              "title": "Störungen melden – KI-Sprechen",
+              "format": "Störungsmeldung ST-44 · Übungsanlage",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Werkstattdokumentation. Im fiktiven Werkstattprotokoll zur Übungsanlage A-12 steht: Um 09:40 Uhr wurde eine Warnanzeige gemeldet. Der zugehörige Vorgang wurde laut Schichtmeldung unterbrochen. Die Ursache ist nicht bekannt; eine Betriebsfreigabe liegt nicht vor. Geben Sie die dokumentierten Angaben präzise an Herrn Seifert weiter. Die Übung enthält keine Anleitung zur Fehlersuche oder Maschinenbedienung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Werkstattdokumentation",
+                "partner": "Herr Seifert · technische Koordination",
+                "turns": [
+                  {
+                    "prompt": "Um welche Meldung handelt es sich?",
+                    "hint": "Nennen Sie ST-44 und Anlage A-12.",
+                    "criterion": "Referenz und Anlage"
+                  },
+                  {
+                    "prompt": "Wann wurde die Beobachtung gemeldet?",
+                    "hint": "Nennen Sie Uhrzeit und Warnanzeige.",
+                    "criterion": "Zeit und Beobachtung"
+                  },
+                  {
+                    "prompt": "Was steht zum laufenden Vorgang im Protokoll?",
+                    "hint": "Geben Sie die Schichtmeldung wieder.",
+                    "criterion": "Zugeschriebener Status"
+                  },
+                  {
+                    "prompt": "Ist die Ursache bekannt?",
+                    "hint": "Verneinen Sie, ohne eine Vermutung anzustellen.",
+                    "criterion": "Keine erfundene Ursache"
+                  },
+                  {
+                    "prompt": "Liegt eine Betriebsfreigabe vor?",
+                    "hint": "Nennen Sie die fehlende Freigabe und die Zuständigkeit.",
+                    "criterion": "Freigabestatus und Eskalation"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Anlage",
+                "Zeit und Beobachtung",
+                "Zugeschriebener Status",
+                "Keine erfundene Ursache",
+                "Freigabestatus und Eskalation"
+              ],
+              "model": "Es handelt sich um ST-44 zur Übungsanlage A-12. Um 09:40 Uhr wurde eine Warnanzeige gemeldet. Laut der Schichtmeldung wurde der Vorgang unterbrochen. Nein, die Ursache ist noch unbekannt. Eine Betriebsfreigabe liegt nicht vor. Ich gebe die Meldung zur Klärung an Sie als technische Koordination weiter.",
+              "grammar": {
+                "title": "Attribution and past passive",
+                "items": [
+                  {
+                    "prompt": "Eine Warnanzeige wurde ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  },
+                  {
+                    "prompt": "Laut ___ Schichtmeldung wurde der Vorgang unterbrochen. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Vorgang wurde ___. (unterbrechen)",
+                    "accepted": [
+                      "unterbrochen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch08-task02",
+              "type": "text",
+              "title": "Störung knapp melden",
+              "format": "Berufliche Kurzantwort",
+              "situation": "A-12, 09:40 Uhr, Warnanzeige, Vorgang laut Schichtmeldung unterbrochen.",
+              "instruction": "Write two sentences attributing the reported observation and interruption.",
+              "model": "Um 09:40 Uhr wurde an Anlage A-12 eine Warnanzeige gemeldet. Laut der Schichtmeldung wurde der zugehörige Vorgang unterbrochen.",
+              "checklist": [
+                "Asset and time",
+                "Reported observation",
+                "Attributed interruption"
+              ],
+              "grammar": {
+                "title": "Indirect questions and pending status",
+                "items": [
+                  {
+                    "prompt": "Die Ursache ist ___. (unbekannt)",
+                    "accepted": [
+                      "unbekannt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe liegt nicht ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob eine Freigabe ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch08-task03",
+              "type": "choice",
+              "title": "Unbekannte Ursache",
+              "format": "Berufliche Entscheidung",
+              "situation": "Eine Warnanzeige wurde gemeldet, aber Ursache und Freigabe sind ungeklärt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde die Beobachtung und den offenen Freigabestatus an die zuständige technische Koordination.",
+                "Ich bestätige eine bestimmte technische Ursache.",
+                "Ich vermerke die Anlage ohne Prüfung als freigegeben."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Attribution and past passive",
+                "items": [
+                  {
+                    "prompt": "Die Meldung betrifft ___ Anlage A-12. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Beobachtung wurde ___ 09:40 Uhr gemeldet. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die fachliche Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch08-task04",
+              "type": "form",
+              "title": "Störungsmeldung ST-44 · Übungsanlage",
+              "format": "Arbeitsdokument",
+              "situation": "Meldung: ST-44\nAnlage: A-12\nZeit: 09:40 Uhr\nBeobachtung: Warnanzeige gemeldet\nVorgang: laut Schichtmeldung unterbrochen\nUrsache: unbekannt\nBetriebsfreigabe: nicht vorhanden\nZuständig: Herr Seifert",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Meldung",
+                  "accepted": [
+                    "ST-44"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anlage",
+                  "accepted": [
+                    "A-12"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Zeit",
+                  "accepted": [
+                    "09:40 Uhr",
+                    "09:40"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Beobachtung",
+                  "accepted": [
+                    "Warnanzeige gemeldet"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Vorgang",
+                  "accepted": [
+                    "laut Schichtmeldung unterbrochen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Ursache",
+                  "accepted": [
+                    "unbekannt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Betriebsfreigabe",
+                  "accepted": [
+                    "nicht vorhanden"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Herr Seifert"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Indirect questions and pending status",
+                "items": [
+                  {
+                    "prompt": "Herr Seifert ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Protokoll. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache wurde noch nicht ___. (klären)",
+                    "accepted": [
+                      "geklärt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch08-task05",
+              "type": "text",
+              "title": "Störungsmeldung ST-44",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Meldung: ST-44\nAnlage: A-12\nZeit: 09:40 Uhr\nBeobachtung: Warnanzeige gemeldet\nVorgang: laut Schichtmeldung unterbrochen\nUrsache: unbekannt\nBetriebsfreigabe: nicht vorhanden\nZuständig: Herr Seifert",
+              "instruction": "Write 50–75 words: reference, equipment, time, reported warning, interruption, unknown cause, missing approval and responsible contact.",
+              "model": "Die Störungsmeldung ST-44 betrifft die Übungsanlage A-12. Um 09:40 Uhr wurde eine Warnanzeige gemeldet. Laut der Schichtmeldung wurde der zugehörige Vorgang unterbrochen. Die Ursache ist noch nicht bekannt. Eine Betriebsfreigabe liegt nicht vor. Die dokumentierten Angaben werden an Herrn Seifert als zuständige technische Koordination weitergeleitet. Die fachliche Klärung steht noch aus; eine technische Bewertung wurde nicht bestätigt.",
+              "checklist": [
+                "Reference and time",
+                "Observation and attributed status",
+                "Unknown cause",
+                "No approval",
+                "Responsible contact"
+              ],
+              "grammar": {
+                "title": "Attribution and past passive",
+                "items": [
+                  {
+                    "prompt": "Die Meldung wird ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Bewertung ist nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
                     ]
                   }
                 ]
@@ -19290,6 +20809,518 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch08",
+          "title": "Interne Kommunikation",
+          "english": "Internal communication",
+          "objectives": [
+            "Interpret Interne Mitteilung IM-28 · Projektunterlagen.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Interne Mitteilung IM-28 · Projektunterlagen",
+            "scenario": "Das Team soll die Entwürfe für eine interne Projektbesprechung bis Donnerstag um 14 Uhr abgeben. Der gemeinsame Prüftermin ist Freitag um 10 Uhr in Raum 204. Eine Veröffentlichung außerhalb der Abteilung wurde nicht freigegeben. Formulieren Sie eine interne Mitteilung und stimmen Sie Zuständigkeiten und Rückfragen ab.",
+            "outcome": "Eine verständliche interne Mitteilung mit Zielgruppe, Aufgaben, Terminen und offener Veröffentlichungsfreigabe."
+          },
+          "lecture": {
+            "title": "Interne Kommunikation",
+            "url": "",
+            "notes": [
+              "Internal communication should answer who, what, by when, where and whom to contact. Use a clear subject line and place deadlines near the requested action.",
+              "Distinguish internal circulation from external publication. In this fictional case external publication has not been authorised. Do not assume permission from internal circulation.",
+              "Use damit to express purpose and um … zu when the subject of both clauses is the same: Wir sammeln die Entwürfe, um sie gemeinsam zu prüfen.",
+              "Use register appropriate to the organisation. At B2–C1 practise precise, concise messages using nominal phrases for headings and complete clauses for requests. Avoid unexplained abbreviations."
+            ],
+            "workplaceDocument": {
+              "title": "Interne Mitteilung IM-28 · Projektunterlagen",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Mitteilung",
+                  "IM-28"
+                ],
+                [
+                  "Zielgruppe",
+                  "Projektteam"
+                ],
+                [
+                  "Aufgabe",
+                  "Entwürfe abgeben"
+                ],
+                [
+                  "Abgabefrist",
+                  "Donnerstag, 14 Uhr"
+                ],
+                [
+                  "Prüftermin",
+                  "Freitag, 10 Uhr"
+                ],
+                [
+                  "Ort",
+                  "Raum 204"
+                ],
+                [
+                  "Rückfragen",
+                  "Frau Nguyen"
+                ],
+                [
+                  "Externe Veröffentlichung",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Nguyen · Abteilungsleitung",
+                "line": "Welche interne Mitteilung möchten Sie verfassen?"
+              },
+              {
+                "speaker": "Bürokoordinator/in",
+                "line": "Ich verfasse IM-28 für das Projektteam."
+              },
+              {
+                "speaker": "Frau Nguyen · Abteilungsleitung",
+                "line": "Was soll das Team bis wann erledigen?"
+              },
+              {
+                "speaker": "Bürokoordinator/in",
+                "line": "Das Team soll die Entwürfe bis Donnerstag um 14 Uhr abgeben."
+              },
+              {
+                "speaker": "Frau Nguyen · Abteilungsleitung",
+                "line": "Wozu sammeln wir die Entwürfe?"
+              },
+              {
+                "speaker": "Bürokoordinator/in",
+                "line": "Wir sammeln die Entwürfe, um sie gemeinsam zu prüfen."
+              },
+              {
+                "speaker": "Frau Nguyen · Abteilungsleitung",
+                "line": "Wann und wo findet die Prüfung statt?"
+              },
+              {
+                "speaker": "Bürokoordinator/in",
+                "line": "Der Prüftermin ist am Freitag um zehn Uhr in Raum 204."
+              },
+              {
+                "speaker": "Frau Nguyen · Abteilungsleitung",
+                "line": "Dürfen die Unterlagen extern veröffentlicht werden?"
+              },
+              {
+                "speaker": "Bürokoordinator/in",
+                "line": "Eine externe Veröffentlichung ist nicht freigegeben. Bei Rückfragen wenden sich die Mitarbeitenden an Sie."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Purpose clauses",
+              "rule": "damit + subject + verb-final; um … zu + infinitive with same subject",
+              "structure": "damit + subject + verb-final; um … zu + infinitive with same subject",
+              "examples": [
+                "Bitte reichen Sie die Entwürfe ein, damit wir sie prüfen können.",
+                "Wir sammeln die Entwürfe, um sie zu prüfen."
+              ],
+              "contrast": "Bitte reichen Sie die Entwürfe ein, damit wir sie prüfen können. / Wir sammeln die Entwürfe, um sie zu prüfen.",
+              "mistake": "Wir sammeln die Entwürfe, um wir sie prüfen.",
+              "correction": "Wir sammeln die Entwürfe, um sie zu prüfen.",
+              "practice": "Explain the purpose of an internal deadline."
+            },
+            {
+              "title": "Deadlines and relative clauses",
+              "rule": "bis + deadline; relative clause with verb-final",
+              "structure": "bis + deadline; relative clause with verb-final",
+              "examples": [
+                "Die Entwürfe, die zur Prüfung vorgesehen sind, müssen bis Donnerstag vorliegen."
+              ],
+              "contrast": "Die Entwürfe, die zur Prüfung vorgesehen sind, müssen bis Donnerstag vorliegen.",
+              "mistake": "Die Entwürfe, die sind zur Prüfung vorgesehen, müssen vorliegen.",
+              "correction": "Die Entwürfe, die zur Prüfung vorgesehen sind, müssen vorliegen.",
+              "practice": "Specify the relevant documents and review time."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Mitteilung",
+              "notice"
+            ],
+            [
+              "die Abgabefrist",
+              "submission deadline"
+            ],
+            [
+              "der Prüftermin",
+              "review appointment"
+            ],
+            [
+              "die Zielgruppe",
+              "target audience"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Abteilung",
+              "department"
+            ],
+            [
+              "das Projektteam",
+              "project team"
+            ],
+            [
+              "die Veröffentlichung",
+              "publication"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Unterlage",
+              "document"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Weitergabe",
+              "circulation"
+            ],
+            [
+              "der Betreff",
+              "subject"
+            ],
+            [
+              "die Information",
+              "information"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Mitteilung": {
+              "forms": "die Mitteilungen",
+              "example": "Die Mitteilung richtet sich an das Projektteam."
+            },
+            "die Abgabefrist": {
+              "forms": "die Abgabefristen",
+              "example": "Die Abgabefrist endet am Donnerstag."
+            },
+            "der Prüftermin": {
+              "forms": "die Prüftermine",
+              "example": "Der Prüftermin ist am Freitag."
+            },
+            "die Zielgruppe": {
+              "forms": "die Zielgruppen",
+              "example": "Die Zielgruppe ist das interne Projektteam."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch08-task01",
+              "type": "speaking",
+              "title": "Interne Kommunikation – KI-Sprechen",
+              "format": "Interne Mitteilung IM-28 · Projektunterlagen",
+              "situation": "Ihre Rolle: Bürokoordinator/in. Das Team soll die Entwürfe für eine interne Projektbesprechung bis Donnerstag um 14 Uhr abgeben. Der gemeinsame Prüftermin ist Freitag um 10 Uhr in Raum 204. Eine Veröffentlichung außerhalb der Abteilung wurde nicht freigegeben. Formulieren Sie eine interne Mitteilung und stimmen Sie Zuständigkeiten und Rückfragen ab.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Bürokoordinator/in",
+                "partner": "Frau Nguyen · Abteilungsleitung",
+                "turns": [
+                  {
+                    "prompt": "Welche interne Mitteilung möchten Sie verfassen?",
+                    "hint": "Nennen Sie IM-28 und die Zielgruppe.",
+                    "criterion": "Referenz und Zielgruppe"
+                  },
+                  {
+                    "prompt": "Was soll das Team bis wann erledigen?",
+                    "hint": "Nennen Sie Entwürfe und Donnerstag 14 Uhr.",
+                    "criterion": "Aufgabe und Frist"
+                  },
+                  {
+                    "prompt": "Wozu sammeln wir die Entwürfe?",
+                    "hint": "Erklären Sie den Zweck mit damit oder um zu.",
+                    "criterion": "Zweck"
+                  },
+                  {
+                    "prompt": "Wann und wo findet die Prüfung statt?",
+                    "hint": "Nennen Sie Freitag 10 Uhr, Raum 204.",
+                    "criterion": "Termin und Ort"
+                  },
+                  {
+                    "prompt": "Dürfen die Unterlagen extern veröffentlicht werden?",
+                    "hint": "Verneinen Sie und nennen Sie Frau Nguyen als Kontakt.",
+                    "criterion": "Freigabestatus und Kontakt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Zielgruppe",
+                "Aufgabe und Frist",
+                "Zweck",
+                "Termin und Ort",
+                "Freigabestatus und Kontakt"
+              ],
+              "model": "Ich verfasse IM-28 für das Projektteam. Das Team soll die Entwürfe bis Donnerstag um 14 Uhr abgeben. Wir sammeln die Entwürfe, um sie gemeinsam zu prüfen. Der Prüftermin ist am Freitag um zehn Uhr in Raum 204. Eine externe Veröffentlichung ist nicht freigegeben. Bei Rückfragen wenden sich die Mitarbeitenden an Sie.",
+              "grammar": {
+                "title": "Purpose clauses",
+                "items": [
+                  {
+                    "prompt": "Wir sammeln die Entwürfe, um sie zu ___. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Bitte senden Sie die Entwürfe, damit wir sie prüfen ___. (können)",
+                    "accepted": [
+                      "können"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abgabefrist endet ___ Donnerstag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch08-task02",
+              "type": "text",
+              "title": "Betreff und Arbeitsauftrag",
+              "format": "Berufliche Kurzantwort",
+              "situation": "IM-28: Entwürfe bis Donnerstag 14 Uhr; gemeinsame Prüfung Freitag.",
+              "instruction": "Write a subject line and two concise sentences giving the deadline and purpose.",
+              "model": "Betreff: IM-28 – Abgabe der Projektentwürfe\nBitte reichen Sie die Entwürfe bis Donnerstag um 14 Uhr ein. Wir sammeln sie, um sie am Freitag gemeinsam zu prüfen.",
+              "checklist": [
+                "Reference and subject",
+                "Deadline",
+                "Purpose"
+              ],
+              "grammar": {
+                "title": "Deadlines and relative clauses",
+                "items": [
+                  {
+                    "prompt": "Die Entwürfe sollen bis 14 Uhr ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Prüftermin ist ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sitzung findet in ___ Raum 204 statt. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch08-task03",
+              "type": "choice",
+              "title": "Externe Veröffentlichung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kollege möchte den internen Entwurf außerhalb der Abteilung veröffentlichen; keine Freigabe liegt vor.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige die externe Veröffentlichung.",
+                "Ich weise auf die fehlende Freigabe hin und bitte um Rücksprache mit Frau Nguyen.",
+                "Ich behaupte, dass interne Mitteilungen immer öffentlich sind."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Purpose clauses",
+                "items": [
+                  {
+                    "prompt": "Die Unterlagen, ___ wir prüfen, sind Entwürfe. (Relativpronomen)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine externe Veröffentlichung ist nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Mitteilung richtet sich ___ das Projektteam. (an/bei)",
+                    "accepted": [
+                      "an"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch08-task04",
+              "type": "form",
+              "title": "Interne Mitteilung IM-28 · Projektunterlagen",
+              "format": "Arbeitsdokument",
+              "situation": "Mitteilung: IM-28\nZielgruppe: Projektteam\nAufgabe: Entwürfe abgeben\nAbgabefrist: Donnerstag, 14 Uhr\nPrüftermin: Freitag, 10 Uhr\nOrt: Raum 204\nRückfragen: Frau Nguyen\nExterne Veröffentlichung: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Mitteilung",
+                  "accepted": [
+                    "IM-28"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zielgruppe",
+                  "accepted": [
+                    "Projektteam"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Aufgabe",
+                  "accepted": [
+                    "Entwürfe abgeben"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abgabefrist",
+                  "accepted": [
+                    "Donnerstag, 14 Uhr",
+                    "Donnerstag, 14"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Prüftermin",
+                  "accepted": [
+                    "Freitag, 10 Uhr",
+                    "Freitag, 10"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Ort",
+                  "accepted": [
+                    "Raum 204"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Rückfragen",
+                  "accepted": [
+                    "Frau Nguyen"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Externe Veröffentlichung",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Deadlines and relative clauses",
+                "items": [
+                  {
+                    "prompt": "Bei Rückfragen wenden Sie sich ___ Frau Nguyen. (an/auf)",
+                    "accepted": [
+                      "an"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Mitarbeit. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ rechtzeitige Abgabe. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch08-task05",
+              "type": "text",
+              "title": "Interne E-Mail IM-28",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Mitteilung: IM-28\nZielgruppe: Projektteam\nAufgabe: Entwürfe abgeben\nAbgabefrist: Donnerstag, 14 Uhr\nPrüftermin: Freitag, 10 Uhr\nOrt: Raum 204\nRückfragen: Frau Nguyen\nExterne Veröffentlichung: nicht freigegeben",
+              "instruction": "Write 75–95 words to the project team: clear subject, task, submission deadline, purpose, review time and room, contact and external publication status.",
+              "model": "Betreff: IM-28 – Projektentwürfe und gemeinsamer Prüftermin\nLiebe Kolleginnen und Kollegen, bitte reichen Sie Ihre Entwürfe bis Donnerstag um 14 Uhr ein, damit wir die Unterlagen rechtzeitig für die gemeinsame Prüfung zusammenstellen können. Der Prüftermin findet am Freitag um zehn Uhr in Raum 204 statt. Bitte kennzeichnen Sie offene Punkte in Ihren Entwürfen, damit diese bei der Besprechung berücksichtigt werden können. Bei Rückfragen wenden Sie sich bitte an Frau Nguyen. Eine externe Veröffentlichung der Unterlagen ist bisher nicht freigegeben. Vielen Dank für Ihre Mitarbeit.",
+              "checklist": [
+                "Audience and subject",
+                "Task and deadline",
+                "Purpose",
+                "Review time and room",
+                "Contact and publication status"
+              ],
+              "grammar": {
+                "title": "Purpose clauses",
+                "items": [
+                  {
+                    "prompt": "Die Entwürfe werden gemeinsam ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald alle Entwürfe ___, beginnen wir mit der Prüfung. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Prüftermin wurde ___. (vereinbaren)",
+                    "accepted": [
+                      "vereinbart"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -22799,6 +24830,516 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch08",
+          "title": "Beschädigungen dokumentieren",
+          "english": "Documenting damaged shipments",
+          "objectives": [
+            "Interpret Schadensvermerk SV-62 · Sendung 931.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Schadensvermerk SV-62 · Sendung 931",
+            "scenario": "Bei Sendung 931 wurden vier Kartons erfasst. Am Karton 2 wurde laut Annahmeprotokoll eine eingerissene Außenverpackung beobachtet; Karton 4 weist eine feuchte Stelle auf. Die Inhalte wurden noch nicht geprüft. Dokumentieren Sie die äußeren Beobachtungen getrennt nach Packstück und klären Sie die weitere Prüfung mit Herrn Bader.",
+            "outcome": "Ein genauer Schadensvermerk mit getrennten Beobachtungen und ausstehender Inhaltsprüfung."
+          },
+          "lecture": {
+            "title": "Beschädigungen dokumentieren",
+            "url": "",
+            "notes": [
+              "Describe visible observations precisely and separately: eingerissen, eingedrückt, feucht. Avoid words like zerstört or unbrauchbar unless established by an authorised assessment.",
+              "Use participles and adjective endings: eine eingerissene Verpackung, eine feuchte Stelle. Bei + dative identifies the package: Bei Karton 2 wurde … festgestellt.",
+              "A damage note should identify shipment, package number, observation and inspection status. The condition of outer packaging does not establish damage to contents.",
+              "Keep observed condition, possible cause and any liability decision separate. This fictional language exercise does not specify legal claims, hazardous-goods handling or physical inspection procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Schadensvermerk SV-62 · Sendung 931",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Vermerk",
+                  "SV-62"
+                ],
+                [
+                  "Sendung",
+                  "931"
+                ],
+                [
+                  "Erfasst",
+                  "4 Kartons"
+                ],
+                [
+                  "Karton 2",
+                  "eingerissene Außenverpackung"
+                ],
+                [
+                  "Karton 4",
+                  "feuchte Stelle"
+                ],
+                [
+                  "Inhaltsprüfung",
+                  "ausstehend"
+                ],
+                [
+                  "Ursache",
+                  "nicht festgestellt"
+                ],
+                [
+                  "Zuständig",
+                  "Herr Bader"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Bader · Wareneingangskoordination",
+                "line": "Welche Sendung betrifft der Vermerk?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Warenannahme",
+                "line": "Der Vermerk SV-62 betrifft Sendung 931 mit vier erfassten Kartons."
+              },
+              {
+                "speaker": "Herr Bader · Wareneingangskoordination",
+                "line": "Was wurde an Karton 2 beobachtet?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Warenannahme",
+                "line": "Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt."
+              },
+              {
+                "speaker": "Herr Bader · Wareneingangskoordination",
+                "line": "Und welche Beobachtung betrifft Karton 4?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Warenannahme",
+                "line": "Karton 4 weist laut Protokoll eine feuchte Stelle auf."
+              },
+              {
+                "speaker": "Herr Bader · Wareneingangskoordination",
+                "line": "Sind die Inhalte beschädigt oder ist die Ursache bekannt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Warenannahme",
+                "line": "Die Inhalte wurden noch nicht geprüft. Eine Ursache wurde nicht festgestellt."
+              },
+              {
+                "speaker": "Herr Bader · Wareneingangskoordination",
+                "line": "Wie geht der Vorgang weiter?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Warenannahme",
+                "line": "Ich dokumentiere beide äußeren Beobachtungen und kläre die ausstehende Inhaltsprüfung mit Ihnen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Adjective endings and observations",
+              "rule": "eine + feminine adjective -e; einen + masculine adjective -en",
+              "structure": "eine + feminine adjective -e; einen + masculine adjective -en",
+              "examples": [
+                "eine eingerissene Verpackung",
+                "eine feuchte Stelle"
+              ],
+              "contrast": "eine eingerissene Verpackung / eine feuchte Stelle",
+              "mistake": "eine eingerissen Verpackung",
+              "correction": "eine eingerissene Verpackung",
+              "practice": "Describe two different visible conditions."
+            },
+            {
+              "title": "Past passive and attribution",
+              "rule": "wurde + Partizip II; laut + Dativ; bei + Dativ",
+              "structure": "wurde + Partizip II; laut + Dativ; bei + Dativ",
+              "examples": [
+                "Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt."
+              ],
+              "contrast": "Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt.",
+              "mistake": "Bei Karton 2 wurde eine eingerissene Außenverpackung feststellen.",
+              "correction": "Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt.",
+              "practice": "Write a factual observation and distinguish unknown content damage."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Außenverpackung",
+              "outer packaging"
+            ],
+            [
+              "die Beschädigung",
+              "damage"
+            ],
+            [
+              "die Stelle",
+              "spot"
+            ],
+            [
+              "der Schadensvermerk",
+              "damage note"
+            ],
+            [
+              "die Sendung",
+              "shipment"
+            ],
+            [
+              "das Packstück",
+              "package"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Inhaltsprüfung",
+              "contents inspection"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "das Annahmeprotokoll",
+              "receipt record"
+            ],
+            [
+              "der Wareneingang",
+              "incoming goods"
+            ],
+            [
+              "die Verpackung",
+              "packaging"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Klärung",
+              "clarification"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "der Zustand",
+              "condition"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Außenverpackung": {
+              "forms": "die Außenverpackungen",
+              "example": "Die Außenverpackung ist eingerissen."
+            },
+            "die Beschädigung": {
+              "forms": "die Beschädigungen",
+              "example": "Die Beschädigung wird im Vermerk beschrieben."
+            },
+            "die Stelle": {
+              "forms": "die Stellen",
+              "example": "Karton 4 weist eine feuchte Stelle auf."
+            },
+            "der Schadensvermerk": {
+              "forms": "die Schadensvermerke",
+              "example": "Ich erstelle den Schadensvermerk SV-62."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch08-task01",
+              "type": "speaking",
+              "title": "Beschädigungen dokumentieren – KI-Sprechen",
+              "format": "Schadensvermerk SV-62 · Sendung 931",
+              "situation": "Ihre Rolle: Mitarbeiter/in Warenannahme. Bei Sendung 931 wurden vier Kartons erfasst. Am Karton 2 wurde laut Annahmeprotokoll eine eingerissene Außenverpackung beobachtet; Karton 4 weist eine feuchte Stelle auf. Die Inhalte wurden noch nicht geprüft. Dokumentieren Sie die äußeren Beobachtungen getrennt nach Packstück und klären Sie die weitere Prüfung mit Herrn Bader.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in Warenannahme",
+                "partner": "Herr Bader · Wareneingangskoordination",
+                "turns": [
+                  {
+                    "prompt": "Welche Sendung betrifft der Vermerk?",
+                    "hint": "Nennen Sie SV-62, Sendung 931 und vier erfasste Kartons.",
+                    "criterion": "Referenz und Menge"
+                  },
+                  {
+                    "prompt": "Was wurde an Karton 2 beobachtet?",
+                    "hint": "Beschreiben Sie die eingerissene Außenverpackung.",
+                    "criterion": "Karton 2 korrekt"
+                  },
+                  {
+                    "prompt": "Und welche Beobachtung betrifft Karton 4?",
+                    "hint": "Nennen Sie die feuchte Stelle.",
+                    "criterion": "Karton 4 korrekt"
+                  },
+                  {
+                    "prompt": "Sind die Inhalte beschädigt oder ist die Ursache bekannt?",
+                    "hint": "Verneinen Sie eine bestätigte Aussage und nennen Sie die ausstehende Prüfung.",
+                    "criterion": "Keine erfundene Ursache oder Inhaltsbewertung"
+                  },
+                  {
+                    "prompt": "Wie geht der Vorgang weiter?",
+                    "hint": "Nennen Sie die Dokumentation und Herrn Bader als Kontakt.",
+                    "criterion": "Dokumentation und Kontakt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Menge",
+                "Karton 2 korrekt",
+                "Karton 4 korrekt",
+                "Keine erfundene Ursache oder Inhaltsbewertung",
+                "Dokumentation und Kontakt"
+              ],
+              "model": "Der Vermerk SV-62 betrifft Sendung 931 mit vier erfassten Kartons. Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt. Karton 4 weist laut Protokoll eine feuchte Stelle auf. Die Inhalte wurden noch nicht geprüft. Eine Ursache wurde nicht festgestellt. Ich dokumentiere beide äußeren Beobachtungen und kläre die ausstehende Inhaltsprüfung mit Ihnen.",
+              "grammar": {
+                "title": "Adjective endings and observations",
+                "items": [
+                  {
+                    "prompt": "Eine eingerissen___ Außenverpackung wurde festgestellt. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Karton 4 weist eine feucht___ Stelle auf. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Vier Kartons wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch08-task02",
+              "type": "text",
+              "title": "Beobachtungen trennen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Karton 2: eingerissene Außenverpackung; Karton 4: feuchte Stelle.",
+              "instruction": "Write two separate observation sentences using the correct adjective endings.",
+              "model": "Bei Karton 2 wurde eine eingerissene Außenverpackung festgestellt. Karton 4 weist eine feuchte Stelle auf.",
+              "checklist": [
+                "Correct package references",
+                "Both observations",
+                "Accurate adjective endings"
+              ],
+              "grammar": {
+                "title": "Past passive and attribution",
+                "items": [
+                  {
+                    "prompt": "Die Beobachtung wurde ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Bei ___ Karton wurde eine Stelle festgestellt. (ein, Dativ)",
+                    "accepted": [
+                      "einem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Inhaltsprüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch08-task03",
+              "type": "choice",
+              "title": "Inhaltszustand unbekannt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Verpackungen zeigen sichtbare Auffälligkeiten; Inhalte ungeprüft.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige, dass sämtliche Inhalte beschädigt sind.",
+                "Ich dokumentiere die äußeren Beobachtungen und den ausstehenden Prüfstatus.",
+                "Ich weise ohne Prüfung eine Schuld zu."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Adjective endings and observations",
+                "items": [
+                  {
+                    "prompt": "Eine Ursache wurde nicht ___. (feststellen)",
+                    "accepted": [
+                      "festgestellt"
+                    ]
+                  },
+                  {
+                    "prompt": "Laut ___ Protokoll ist die Verpackung eingerissen. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Vermerk betrifft ___ Sendung 931. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch08-task04",
+              "type": "form",
+              "title": "Schadensvermerk SV-62 · Sendung 931",
+              "format": "Arbeitsdokument",
+              "situation": "Vermerk: SV-62\nSendung: 931\nErfasst: 4 Kartons\nKarton 2: eingerissene Außenverpackung\nKarton 4: feuchte Stelle\nInhaltsprüfung: ausstehend\nUrsache: nicht festgestellt\nZuständig: Herr Bader",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vermerk",
+                  "accepted": [
+                    "SV-62"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Sendung",
+                  "accepted": [
+                    "931"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Erfasst",
+                  "accepted": [
+                    "4 Kartons"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Karton 2",
+                  "accepted": [
+                    "eingerissene Außenverpackung"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Karton 4",
+                  "accepted": [
+                    "feuchte Stelle"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Inhaltsprüfung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Ursache",
+                  "accepted": [
+                    "nicht festgestellt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Herr Bader"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Past passive and attribution",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Inhalte wurden noch nicht ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  },
+                  {
+                    "prompt": "Herr Bader ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch08-task05",
+              "type": "text",
+              "title": "Schadensvermerk SV-62",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Vermerk: SV-62\nSendung: 931\nErfasst: 4 Kartons\nKarton 2: eingerissene Außenverpackung\nKarton 4: feuchte Stelle\nInhaltsprüfung: ausstehend\nUrsache: nicht festgestellt\nZuständig: Herr Bader",
+              "instruction": "Write 50–70 words: shipment and reference, count, observations for each carton, pending inspection, unknown cause and contact.",
+              "model": "Der Schadensvermerk SV-62 betrifft Sendung 931 mit vier erfassten Kartons. Bei Karton 2 wurde laut Annahmeprotokoll eine eingerissene Außenverpackung festgestellt. Karton 4 weist eine feuchte Stelle auf. Die Inhalte wurden bisher nicht geprüft. Eine Ursache wurde nicht festgestellt. Beide äußeren Beobachtungen werden getrennt dokumentiert und an Herrn Bader zur weiteren Klärung weitergegeben.",
+              "checklist": [
+                "Reference and quantity",
+                "Both specific observations",
+                "Pending contents inspection",
+                "Unknown cause",
+                "Contact"
+              ],
+              "grammar": {
+                "title": "Adjective endings and observations",
+                "items": [
+                  {
+                    "prompt": "Die Angaben werden getrennt ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Inhaltsbeschädigung ist nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -26286,6 +28827,519 @@
                     "prompt": "Ich ___ meine Tätigkeiten im Nachweis. (beschreiben)",
                     "accepted": [
                       "beschreibe"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch08",
+          "title": "Abwesenheit und Krankmeldung",
+          "english": "Absence and sickness notification",
+          "objectives": [
+            "Interpret Abwesenheitsmeldung AM-08 · Beispielbetrieb.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Abwesenheitsmeldung AM-08 · Beispielbetrieb",
+            "scenario": "Alex kann am Dienstag krankheitsbedingt nicht zur Arbeit kommen. Der Arbeitsbeginn ist 08 Uhr. Laut fiktiver Betriebsabsprache soll Frau Hoffmann vor Arbeitsbeginn informiert werden. Alex hat um 10 Uhr einen Arzttermin; die Dauer der Abwesenheit ist noch nicht bekannt. Melden Sie sich höflich ab und kündigen Sie eine Rückmeldung nach dem Termin an.",
+            "outcome": "Eine kurze, rechtzeitige Abwesenheitsnachricht mit bestätigten Angaben und ohne unnötige Gesundheitsdetails."
+          },
+          "lecture": {
+            "title": "Abwesenheit und Krankmeldung",
+            "url": "",
+            "notes": [
+              "Use Ich bin heute krank and Ich kann heute nicht zur Arbeit kommen. The essential language task is to notify the designated person clearly and courteously; detailed medical information is not needed here.",
+              "Use sich krankmelden and sich bei jemandem melden: Ich melde mich bei Frau Hoffmann. Nach + dative expresses after an event: nach dem Arzttermin.",
+              "Use noch nicht and sobald for uncertainty and follow-up: Ich weiß noch nicht, wie lange ich fehlen werde. Sobald ich mehr weiß, melde ich mich.",
+              "The timing rule in this fictional case comes from the supplied workplace arrangement. It is not a statement of German employment law. Do not claim a medical certificate, diagnosis or return date that has not been confirmed."
+            ],
+            "workplaceDocument": {
+              "title": "Abwesenheitsmeldung AM-08 · Beispielbetrieb",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Meldung",
+                  "AM-08"
+                ],
+                [
+                  "Tag",
+                  "Dienstag"
+                ],
+                [
+                  "Arbeitsbeginn",
+                  "08 Uhr"
+                ],
+                [
+                  "Kontakt",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Absprache",
+                  "vor Arbeitsbeginn melden"
+                ],
+                [
+                  "Arzttermin",
+                  "10 Uhr"
+                ],
+                [
+                  "Dauer",
+                  "noch unbekannt"
+                ],
+                [
+                  "Nächster Schritt",
+                  "Rückmeldung nach dem Termin"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Guten Morgen, Alex. Wie kann ich Ihnen helfen?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Guten Morgen, Frau Hoffmann. Ich bin heute krank und kann nicht zur Arbeit kommen."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Danke für die rechtzeitige Nachricht. Haben Sie einen Termin?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ja, ich habe heute um zehn Uhr einen Arzttermin."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wissen Sie schon, wie lange Sie fehlen werden?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Nein, ich weiß noch nicht, wie lange ich fehlen werde."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Können Sie mir danach eine Rückmeldung geben?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ja, nach dem Arzttermin melde ich mich erneut bei Ihnen."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Vielen Dank für die Information. Gute Besserung!"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank, Frau Hoffmann. Ich melde mich, sobald ich mehr weiß. Auf Wiederhören."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Reflexive verbs and prepositions",
+              "rule": "sich melden / sich krankmelden; bei + Dativ; nach + Dativ",
+              "structure": "sich melden / sich krankmelden; bei + Dativ; nach + Dativ",
+              "examples": [
+                "Ich melde mich bei Frau Hoffmann.",
+                "Nach dem Termin melde ich mich erneut."
+              ],
+              "contrast": "Ich melde mich bei Frau Hoffmann. / Nach dem Termin melde ich mich erneut.",
+              "mistake": "Ich melde mir bei Frau Hoffmann.",
+              "correction": "Ich melde mich bei Frau Hoffmann.",
+              "practice": "Give an absence notification and follow-up."
+            },
+            {
+              "title": "Indirect questions and future uncertainty",
+              "rule": "wie lange + verb-final; sobald + verb-final",
+              "structure": "wie lange + verb-final; sobald + verb-final",
+              "examples": [
+                "Ich weiß noch nicht, wie lange ich fehlen werde.",
+                "Sobald ich mehr weiß, melde ich mich."
+              ],
+              "contrast": "Ich weiß noch nicht, wie lange ich fehlen werde. / Sobald ich mehr weiß, melde ich mich.",
+              "mistake": "Ich weiß nicht, wie lange werde ich fehlen.",
+              "correction": "Ich weiß nicht, wie lange ich fehlen werde.",
+              "practice": "Communicate uncertainty about the duration politely."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Abwesenheit",
+              "absence"
+            ],
+            [
+              "die Krankmeldung",
+              "sickness notification"
+            ],
+            [
+              "der Arzttermin",
+              "medical appointment"
+            ],
+            [
+              "die Rückmeldung",
+              "follow-up"
+            ],
+            [
+              "der Arbeitsbeginn",
+              "start of work"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "die Absprache",
+              "arrangement"
+            ],
+            [
+              "die Dauer",
+              "duration"
+            ],
+            [
+              "die Nachricht",
+              "message"
+            ],
+            [
+              "die Information",
+              "information"
+            ],
+            [
+              "die Arbeitszeit",
+              "working time"
+            ],
+            [
+              "die Erkrankung",
+              "illness"
+            ],
+            [
+              "der Betrieb",
+              "company"
+            ],
+            [
+              "die Vertretung",
+              "cover"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Erreichbarkeit",
+              "availability"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Abmeldung",
+              "notification of absence"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Abwesenheit": {
+              "forms": "die Abwesenheiten",
+              "example": "Ich melde meine Abwesenheit."
+            },
+            "die Krankmeldung": {
+              "forms": "die Krankmeldungen",
+              "example": "Die Krankmeldung geht an Frau Hoffmann."
+            },
+            "der Arzttermin": {
+              "forms": "die Arzttermine",
+              "example": "Ich habe um zehn Uhr einen Arzttermin."
+            },
+            "die Rückmeldung": {
+              "forms": "die Rückmeldungen",
+              "example": "Nach dem Termin gebe ich eine Rückmeldung."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch08-task01",
+              "type": "speaking",
+              "title": "Abwesenheit und Krankmeldung – KI-Sprechen",
+              "format": "Abwesenheitsmeldung AM-08 · Beispielbetrieb",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex kann am Dienstag krankheitsbedingt nicht zur Arbeit kommen. Der Arbeitsbeginn ist 08 Uhr. Laut fiktiver Betriebsabsprache soll Frau Hoffmann vor Arbeitsbeginn informiert werden. Alex hat um 10 Uhr einen Arzttermin; die Dauer der Abwesenheit ist noch nicht bekannt. Melden Sie sich höflich ab und kündigen Sie eine Rückmeldung nach dem Termin an.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, Alex. Wie kann ich Ihnen helfen?",
+                    "hint": "Begrüßen Sie Frau Hoffmann und melden Sie, dass Sie heute nicht zur Arbeit kommen können.",
+                    "criterion": "Höfliche Abwesenheitsmeldung"
+                  },
+                  {
+                    "prompt": "Danke für die rechtzeitige Nachricht. Haben Sie einen Termin?",
+                    "hint": "Nennen Sie nur den Arzttermin um zehn Uhr.",
+                    "criterion": "Termin ohne unnötige Details"
+                  },
+                  {
+                    "prompt": "Wissen Sie schon, wie lange Sie fehlen werden?",
+                    "hint": "Erklären Sie, dass die Dauer noch unbekannt ist.",
+                    "criterion": "Unbekannte Dauer"
+                  },
+                  {
+                    "prompt": "Können Sie mir danach eine Rückmeldung geben?",
+                    "hint": "Bestätigen Sie eine Rückmeldung nach dem Termin.",
+                    "criterion": "Konkreter nächster Schritt"
+                  },
+                  {
+                    "prompt": "Vielen Dank für die Information. Gute Besserung!",
+                    "hint": "Bedanken Sie sich und verabschieden Sie sich höflich.",
+                    "criterion": "Höflicher Abschluss"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Abwesenheitsmeldung",
+                "Termin ohne unnötige Details",
+                "Unbekannte Dauer",
+                "Konkreter nächster Schritt",
+                "Höflicher Abschluss"
+              ],
+              "model": "Guten Morgen, Frau Hoffmann. Ich bin heute krank und kann nicht zur Arbeit kommen. Ja, ich habe heute um zehn Uhr einen Arzttermin. Nein, ich weiß noch nicht, wie lange ich fehlen werde. Ja, nach dem Arzttermin melde ich mich erneut bei Ihnen. Vielen Dank, Frau Hoffmann. Ich melde mich, sobald ich mehr weiß. Auf Wiederhören.",
+              "grammar": {
+                "title": "Reflexive verbs and prepositions",
+                "items": [
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich kann heute nicht zur Arbeit ___. (kommen)",
+                    "accepted": [
+                      "kommen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich habe ___ zehn Uhr einen Arzttermin. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch08-task02",
+              "type": "text",
+              "title": "Kurze Krankmeldung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Dienstag, vor 08 Uhr; Arzttermin 10 Uhr; Dauer unbekannt.",
+              "instruction": "Write a brief message to Frau Hoffmann stating absence, appointment time and planned follow-up.",
+              "model": "Guten Morgen, Frau Hoffmann. Ich bin heute krank und kann nicht zur Arbeit kommen. Um zehn Uhr habe ich einen Arzttermin. Ich melde mich danach erneut bei Ihnen.",
+              "checklist": [
+                "Absence",
+                "Appointment and follow-up",
+                "Polite tone"
+              ],
+              "grammar": {
+                "title": "Indirect questions and future uncertainty",
+                "items": [
+                  {
+                    "prompt": "Nach ___ Termin melde ich mich. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich weiß nicht, wie lange ich fehlen ___. (werden)",
+                    "accepted": [
+                      "werde"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald ich mehr ___, melde ich mich. (wissen)",
+                    "accepted": [
+                      "weiß"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch08-task03",
+              "type": "choice",
+              "title": "Rückkehrdatum unbekannt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Alex weiß noch nicht, wie lange die Abwesenheit dauert.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche eine Rückkehr morgen, obwohl ich es nicht weiß.",
+                "Ich informiere Frau Hoffmann über die Abwesenheit und melde mich nach dem Termin erneut.",
+                "Ich erfinde eine ärztliche Bescheinigung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Reflexive verbs and prepositions",
+                "items": [
+                  {
+                    "prompt": "Ich informiere Sie ___ Arbeitsbeginn. (vor/seit)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Dauer ist noch ___. (unbekannt)",
+                    "accepted": [
+                      "unbekannt"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihr Verständnis. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch08-task04",
+              "type": "form",
+              "title": "Abwesenheitsmeldung AM-08 · Beispielbetrieb",
+              "format": "Arbeitsdokument",
+              "situation": "Meldung: AM-08\nTag: Dienstag\nArbeitsbeginn: 08 Uhr\nKontakt: Frau Hoffmann\nAbsprache: vor Arbeitsbeginn melden\nArzttermin: 10 Uhr\nDauer: noch unbekannt\nNächster Schritt: Rückmeldung nach dem Termin",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Meldung",
+                  "accepted": [
+                    "AM-08"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Tag",
+                  "accepted": [
+                    "Dienstag"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Arbeitsbeginn",
+                  "accepted": [
+                    "08 Uhr",
+                    "08"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Absprache",
+                  "accepted": [
+                    "vor Arbeitsbeginn melden"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Arzttermin",
+                  "accepted": [
+                    "10 Uhr",
+                    "10"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Dauer",
+                  "accepted": [
+                    "noch unbekannt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Nächster Schritt",
+                  "accepted": [
+                    "Rückmeldung nach dem Termin"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Indirect questions and future uncertainty",
+                "items": [
+                  {
+                    "prompt": "Ich bin heute ___. (krank)",
+                    "accepted": [
+                      "krank"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Nachricht geht ___ Frau Hoffmann. (an/bei)",
+                    "accepted": [
+                      "an"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich möchte mich ___. (krankmelden)",
+                    "accepted": [
+                      "krankmelden"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch08-task05",
+              "type": "text",
+              "title": "Abwesenheitsnachricht AM-08",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Meldung: AM-08\nTag: Dienstag\nArbeitsbeginn: 08 Uhr\nKontakt: Frau Hoffmann\nAbsprache: vor Arbeitsbeginn melden\nArzttermin: 10 Uhr\nDauer: noch unbekannt\nNächster Schritt: Rückmeldung nach dem Termin",
+              "instruction": "Write 45–65 words in first person: Tuesday absence, timely notice to the trainer, 10 o'clock appointment, unknown duration and follow-up. Do not add a diagnosis or invent a certificate.",
+              "model": "Guten Morgen, Frau Hoffmann, leider bin ich heute krank und kann am Dienstag nicht zur Arbeit kommen. Ich informiere Sie deshalb vor Arbeitsbeginn. Um zehn Uhr habe ich einen Arzttermin. Ich weiß noch nicht, wie lange ich fehlen werde. Nach dem Termin melde ich mich erneut bei Ihnen. Vielen Dank für Ihr Verständnis. Mit freundlichen Grüßen, Alex",
+              "checklist": [
+                "Formal greeting",
+                "Absence and timing",
+                "Appointment",
+                "Unknown duration and follow-up",
+                "No invented medical details"
+              ],
+              "grammar": {
+                "title": "Reflexive verbs and prepositions",
+                "items": [
+                  {
+                    "prompt": "Eine Rückkehr wurde noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ Verständnis. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Am Dienstag ___ ich nicht zur Arbeit kommen. (können)",
+                    "accepted": [
+                      "kann"
                     ]
                   }
                 ]
