@@ -53,6 +53,7 @@ export default function C1FocusedGame({id,world,storageKey}) {
      <GameStars stars={1}/>
      <p className="c1-focus-score">{points}/{world.rounds.length} Spielpunkte</p>
      <p>Du hast alle Entscheidungen getroffen.</p>
+     <ul className="c1-focus-recap">{world.rounds.map((item,i)=><li key={i}>{item.title} · {isStrongDecision(item,history[i])?"★":"✓"}</li>)}</ul>
      <small>Spielpunkte beziehen sich auf die simulierten Folgen, nicht auf eine Kursnote.</small>
      {saveFailed&&<p role="status">Der Spielstand konnte nicht gespeichert werden.</p>}
    </div>:<div className="c1-focus-task" key={step}>
