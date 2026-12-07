@@ -11261,7 +11261,242 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "hospitality-final-v1",
+        "title": "Rezeption – Zimmerwechsel und Übergabe – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (A2–B1). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "hospitality-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: Rezeptionist/in. Gesprächspartner/in: Hotelgast Frau Berger.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Hotelgast Frau Berger",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend, ich bin Frau Berger. In meinem Zimmer 214 ist es sehr laut.",
+                    "hint": "Begrüßen Sie den Gast, entschuldigen Sie sich und fragen Sie nach der Ursache.",
+                    "criterion": "Höfliche Begrüßung, Entschuldigung und Rückfrage"
+                  },
+                  {
+                    "prompt": "Seit 18 Uhr höre ich laute Musik vom Nachbarzimmer.",
+                    "hint": "Fragen Sie, ob die Musik noch zu hören ist.",
+                    "criterion": "Aktuelle Situation erfragen"
+                  },
+                  {
+                    "prompt": "Ja, ich kann nicht schlafen. Gibt es ein anderes Zimmer?",
+                    "hint": "Bieten Sie das freie Zimmer 308 ab 20 Uhr an. Versprechen Sie keinen früheren Wechsel.",
+                    "criterion": "Konkretes Angebot und richtige Uhrzeit"
+                  },
+                  {
+                    "prompt": "20 Uhr passt. Kann ich mein Gepäck an der Rezeption lassen?",
+                    "hint": "Bestätigen Sie die Gepäckaufbewahrung an der Rezeption bis 20 Uhr.",
+                    "criterion": "Gepäckaufbewahrung und Zeit bestätigen"
+                  },
+                  {
+                    "prompt": "Danke. Muss ich mehr bezahlen?",
+                    "hint": "Erklären Sie, dass der Zimmerwechsel ohne Aufpreis bestätigt ist; fassen Sie die Vereinbarung zusammen.",
+                    "criterion": "Kein Aufpreis, Zimmer 308 und 20 Uhr bestätigen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Begrüßung, Entschuldigung und Rückfrage",
+                "Aktuelle Situation erfragen",
+                "Konkretes Angebot und richtige Uhrzeit",
+                "Gepäckaufbewahrung und Zeit bestätigen",
+                "Kein Aufpreis, Zimmer 308 und 20 Uhr bestätigen"
+              ],
+              "model": "Begrüßen Sie den Gast, entschuldigen Sie sich und fragen Sie nach der Ursache. Fragen Sie, ob die Musik noch zu hören ist. Bieten Sie das freie Zimmer 308 ab 20 Uhr an. Versprechen Sie keinen früheren Wechsel. Bestätigen Sie die Gepäckaufbewahrung an der Rezeption bis 20 Uhr. Erklären Sie, dass der Zimmerwechsel ohne Aufpreis bestätigt ist; fassen Sie die Vereinbarung zusammen."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "hospitality-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Schichtnotiz, Hotel Linden: Frau Berger, Zimmer 214, meldete um 18:30 Uhr laute Musik. Zimmer 308 ist ab 20:00 Uhr verfügbar; der Wechsel wurde ohne Aufpreis bestätigt. Das Gepäck bleibt bis 20 Uhr an der Rezeption. Herr Wolf übernimmt die Abendschicht um 19:00 Uhr. Die Ursache der Musik ist noch nicht geklärt.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Berger",
+                    "Berger"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bisheriges Zimmer",
+                  "accepted": [
+                    "214",
+                    "Zimmer 214"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Meldung",
+                  "accepted": [
+                    "18:30",
+                    "18:30 Uhr"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Neues Zimmer",
+                  "accepted": [
+                    "308",
+                    "Zimmer 308"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Zimmerwechsel",
+                  "accepted": [
+                    "20:00",
+                    "20 Uhr",
+                    "20:00 Uhr"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Aufpreis",
+                  "accepted": [
+                    "kein Aufpreis",
+                    "ohne Aufpreis"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Schichtübernahme",
+                  "accepted": [
+                    "Herr Wolf",
+                    "Wolf"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Wir entschuldigen uns ___ die Störung. (für/mit)",
+                  "accepted": [
+                    "für"
+                  ]
+                },
+                {
+                  "prompt": "Das Zimmer ist ___ 20 Uhr verfügbar. (ab/seit)",
+                  "accepted": [
+                    "ab"
+                  ]
+                },
+                {
+                  "prompt": "___ Sie bitte kurz warten? (können, höflich)",
+                  "accepted": [
+                    "Könnten"
+                  ]
+                },
+                {
+                  "prompt": "Ich frage nach, ___ das Zimmer frei ist. (ob/weil)",
+                  "accepted": [
+                    "ob"
+                  ]
+                },
+                {
+                  "prompt": "Das Gepäck bleibt an ___ Rezeption. (die)",
+                  "accepted": [
+                    "der"
+                  ]
+                },
+                {
+                  "prompt": "Der Wechsel wurde ___. (bestätigen)",
+                  "accepted": [
+                    "bestätigt"
+                  ]
+                },
+                {
+                  "prompt": "Das neue Zimmer ist ruhiger ___ das alte. (als/wie)",
+                  "accepted": [
+                    "als"
+                  ]
+                },
+                {
+                  "prompt": "Wir informieren Sie, ___ das Zimmer bereit ist. (sobald/trotz)",
+                  "accepted": [
+                    "sobald"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: surcharge",
+                  "accepted": [
+                    "Aufpreis",
+                    "der Aufpreis"
+                  ]
+                },
+                {
+                  "prompt": "Die Kollegin übernimmt ___ Schicht. (die, Akk.)",
+                  "accepted": [
+                    "die"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "hospitality-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Ein weiterer Gast möchte wissen, warum Frau Berger umzieht. Die Ursache der Musik ist noch unbekannt.",
+              "options": [
+                "Frau Berger hat Streit mit den Nachbarn.",
+                "Ich kann Ihnen dazu keine persönlichen Angaben machen. Kann ich Ihnen bei Ihrem eigenen Anliegen helfen?",
+                "Die Nachbarn sind definitiv schuld."
+              ],
+              "correct": 1,
+              "explanation": "Ich kann Ihnen dazu keine persönlichen Angaben machen. Kann ich Ihnen bei Ihrem eigenen Anliegen helfen?"
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "hospitality-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Schreiben Sie eine Übergabenotiz (60–85 Wörter) für Herrn Wolf. Nennen Sie die Meldung, den vereinbarten Wechsel, Gepäck, Kosten und den offenen Punkt.",
+              "situation": "Schichtnotiz, Hotel Linden: Frau Berger, Zimmer 214, meldete um 18:30 Uhr laute Musik. Zimmer 308 ist ab 20:00 Uhr verfügbar; der Wechsel wurde ohne Aufpreis bestätigt. Das Gepäck bleibt bis 20 Uhr an der Rezeption. Herr Wolf übernimmt die Abendschicht um 19:00 Uhr. Die Ursache der Musik ist noch nicht geklärt.",
+              "model": "Frau Berger aus Zimmer 214 meldete um 18:30 Uhr laute Musik. Für sie wurde Zimmer 308 ab 20 Uhr ohne Aufpreis bestätigt. Das Gepäck bleibt bis dahin an der Rezeption. Herr Wolf übernimmt die Schicht um 19 Uhr und kann Frau Berger beim Wechsel unterstützen. Die Ursache der Musik ist noch nicht geklärt. Bitte informieren Sie den Gast, sobald das neue Zimmer bereit ist.",
+              "checklist": [
+                "Gast und altes Zimmer",
+                "Meldung mit Uhrzeit",
+                "Zimmer 308 ab 20 Uhr",
+                "Gepäck und kein Aufpreis",
+                "Schichtübernahme und ungeklärte Ursache"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "it-de",
@@ -17329,7 +17564,242 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "it-final-v1",
+        "title": "IT-Service – Störung und Kundenkommunikation – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (B1–B2). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "it-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: IT-Supportmitarbeiter/in. Gesprächspartner/in: Kundin Frau Hahn.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Supportmitarbeiter/in",
+                "partner": "Kundin Frau Hahn",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, seit heute kann ich mich nicht im Kundenportal anmelden.",
+                    "hint": "Begrüßen Sie die Kundin und fragen Sie nach der Fehlermeldung.",
+                    "criterion": "Höfliche Begrüßung und konkrete Rückfrage"
+                  },
+                  {
+                    "prompt": "Es erscheint die Meldung „Dienst nicht verfügbar“.",
+                    "hint": "Fragen Sie, seit wann die Meldung erscheint und ob andere betroffen sind.",
+                    "criterion": "Zeit und Umfang klären"
+                  },
+                  {
+                    "prompt": "Seit 08:15 Uhr. Zwei Kollegen haben dasselbe Problem.",
+                    "hint": "Bestätigen Sie die Angaben und nennen Sie Ticket IT-482.",
+                    "criterion": "Korrekte Zusammenfassung und Ticketnummer"
+                  },
+                  {
+                    "prompt": "Wann funktioniert das Portal wieder?",
+                    "hint": "Erklären Sie, dass die Ursache noch geprüft wird und ein Update um 11 Uhr folgt.",
+                    "criterion": "Keine unbelegte Lösung zusagen, Update nennen"
+                  },
+                  {
+                    "prompt": "Kann ich Ihnen mein Passwort zur Prüfung schicken?",
+                    "hint": "Lehnen Sie das Passwort höflich ab und bestätigen Sie den nächsten Kontakt um 11 Uhr.",
+                    "criterion": "Keine Zugangsdaten anfordern, nächsten Kontakt bestätigen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Begrüßung und konkrete Rückfrage",
+                "Zeit und Umfang klären",
+                "Korrekte Zusammenfassung und Ticketnummer",
+                "Keine unbelegte Lösung zusagen, Update nennen",
+                "Keine Zugangsdaten anfordern, nächsten Kontakt bestätigen"
+              ],
+              "model": "Begrüßen Sie die Kundin und fragen Sie nach der Fehlermeldung. Fragen Sie, seit wann die Meldung erscheint und ob andere betroffen sind. Bestätigen Sie die Angaben und nennen Sie Ticket IT-482. Erklären Sie, dass die Ursache noch geprüft wird und ein Update um 11 Uhr folgt. Lehnen Sie das Passwort höflich ab und bestätigen Sie den nächsten Kontakt um 11 Uhr."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "it-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Ticket IT-482: Frau Hahn meldete um 08:15 Uhr einen Ausfall des Kundenportals. Zwei Kollegen sind ebenfalls betroffen. Fehlermeldung: Dienst nicht verfügbar. Das Ticket wurde um 08:35 Uhr an das zuständige Team weitergeleitet. Ursache und Wiederherstellungszeit sind offen. Das nächste Statusupdate ist für 11:00 Uhr vereinbart.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Ticket",
+                  "accepted": [
+                    "IT-482"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Frau Hahn",
+                    "Hahn"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Beginn",
+                  "accepted": [
+                    "08:15",
+                    "08:15 Uhr"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Betroffene Kollegen",
+                  "accepted": [
+                    "2",
+                    "zwei"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Fehlermeldung",
+                  "accepted": [
+                    "Dienst nicht verfügbar"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Weiterleitung",
+                  "accepted": [
+                    "08:35",
+                    "08:35 Uhr"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Nächstes Update",
+                  "accepted": [
+                    "11:00",
+                    "11 Uhr",
+                    "11:00 Uhr"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Die Störung wurde an das Team ___. (weiterleiten)",
+                  "accepted": [
+                    "weitergeleitet"
+                  ]
+                },
+                {
+                  "prompt": "Ich prüfe, ___ weitere Personen betroffen sind. (ob/dass)",
+                  "accepted": [
+                    "ob"
+                  ]
+                },
+                {
+                  "prompt": "Seit heute ___ die Kundin sich nicht anmelden. (können)",
+                  "accepted": [
+                    "kann"
+                  ]
+                },
+                {
+                  "prompt": "Wir melden uns, ___ neue Informationen vorliegen. (sobald/obwohl)",
+                  "accepted": [
+                    "sobald"
+                  ]
+                },
+                {
+                  "prompt": "Die Ursache ist bisher nicht ___. (klären, Partizip II)",
+                  "accepted": [
+                    "geklärt"
+                  ]
+                },
+                {
+                  "prompt": "Das Update ist ___ 11 Uhr geplant. (für/seit)",
+                  "accepted": [
+                    "für"
+                  ]
+                },
+                {
+                  "prompt": "Die Kundin berichtet, sie ___ keinen Zugang. (haben, Konjunktiv I)",
+                  "accepted": [
+                    "habe"
+                  ]
+                },
+                {
+                  "prompt": "Wir bitten Sie, keine Passwörter zu ___. (senden)",
+                  "accepted": [
+                    "senden"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: outage",
+                  "accepted": [
+                    "Ausfall",
+                    "der Ausfall",
+                    "Störung",
+                    "die Störung"
+                  ]
+                },
+                {
+                  "prompt": "Das Ticket, ___ gestern erstellt wurde, ist offen. (Relativpronomen)",
+                  "accepted": [
+                    "das"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "it-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Ein Kunde verlangt eine verbindliche Wiederherstellungszeit, obwohl das Team noch keine bestätigt hat.",
+              "options": [
+                "Das Portal funktioniert garantiert in zehn Minuten.",
+                "Wir prüfen die Ursache noch. Um 11 Uhr erhalten Sie ein Statusupdate; eine Wiederherstellungszeit ist noch nicht bestätigt.",
+                "Schicken Sie mir erst Ihr Passwort."
+              ],
+              "correct": 1,
+              "explanation": "Wir prüfen die Ursache noch. Um 11 Uhr erhalten Sie ein Statusupdate; eine Wiederherstellungszeit ist noch nicht bestätigt."
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "it-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Verfassen Sie ein sachliches Statusupdate (70–100 Wörter) an Frau Hahn: Ticket, Fehler, Umfang, Weiterleitung, offene Punkte und nächster Kontakt.",
+              "situation": "Ticket IT-482: Frau Hahn meldete um 08:15 Uhr einen Ausfall des Kundenportals. Zwei Kollegen sind ebenfalls betroffen. Fehlermeldung: Dienst nicht verfügbar. Das Ticket wurde um 08:35 Uhr an das zuständige Team weitergeleitet. Ursache und Wiederherstellungszeit sind offen. Das nächste Statusupdate ist für 11:00 Uhr vereinbart.",
+              "model": "Guten Tag Frau Hahn, vielen Dank für Ihre Meldung. Unter der Nummer IT-482 haben wir den Ausfall des Kundenportals seit 08:15 Uhr dokumentiert. Nach Ihren Angaben sind zwei weitere Kollegen betroffen; die Meldung lautet „Dienst nicht verfügbar“. Das Ticket wurde um 08:35 Uhr an das zuständige Team weitergeleitet. Die Ursache und der Zeitpunkt der Wiederherstellung stehen noch nicht fest. Wir informieren Sie um 11 Uhr über den aktuellen Stand. Vielen Dank für Ihre Geduld.",
+              "checklist": [
+                "Anrede und Ticketnummer",
+                "Zeit und Fehlermeldung",
+                "Umfang korrekt zugeordnet",
+                "Weiterleitung und offene Ursache/Wiederherstellung",
+                "Update um 11 Uhr, sachlicher Ton"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "engineering-de",
@@ -23406,7 +23876,239 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "engineering-final-v1",
+        "title": "Werkstatt – Auftragsklärung und Prüfbericht – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (B1–B2). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "engineering-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: Mitarbeiter/in in der Werkstatt. Gesprächspartner/in: Teamleiter Herr Koch.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in in der Werkstatt",
+                "partner": "Teamleiter Herr Koch",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen. Wie ist der Stand von Auftrag W-73?",
+                    "hint": "Nennen Sie Auftrag W-73 und fragen Sie, welche Angabe zuerst benötigt wird.",
+                    "criterion": "Auftragsbezug und Rückfrage"
+                  },
+                  {
+                    "prompt": "Ich brauche die Stückzahl und den Stand des Prüfberichts.",
+                    "hint": "Melden Sie 24 Teile; 20 wurden geprüft, vier stehen noch aus.",
+                    "criterion": "Stückzahlen richtig unterscheiden"
+                  },
+                  {
+                    "prompt": "Gab es eine Abweichung?",
+                    "hint": "Melden Sie eine dokumentierte Maßabweichung bei Teil 17; keine Ursache behaupten.",
+                    "criterion": "Abweichung sachlich melden"
+                  },
+                  {
+                    "prompt": "Ist die Lieferung für 15 Uhr bestätigt?",
+                    "hint": "Erklären Sie, dass 15 Uhr geplant, aber die Freigabe noch offen ist.",
+                    "criterion": "Plan und bestätigten Status unterscheiden"
+                  },
+                  {
+                    "prompt": "Bitte geben Sie der nächsten Schicht Bescheid.",
+                    "hint": "Bestätigen Sie die Übergabe um 13 Uhr und nennen Sie die offenen Punkte.",
+                    "criterion": "Übergabe, vier offene Prüfungen und Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Auftragsbezug und Rückfrage",
+                "Stückzahlen richtig unterscheiden",
+                "Abweichung sachlich melden",
+                "Plan und bestätigten Status unterscheiden",
+                "Übergabe, vier offene Prüfungen und Freigabe"
+              ],
+              "model": "Nennen Sie Auftrag W-73 und fragen Sie, welche Angabe zuerst benötigt wird. Melden Sie 24 Teile; 20 wurden geprüft, vier stehen noch aus. Melden Sie eine dokumentierte Maßabweichung bei Teil 17; keine Ursache behaupten. Erklären Sie, dass 15 Uhr geplant, aber die Freigabe noch offen ist. Bestätigen Sie die Übergabe um 13 Uhr und nennen Sie die offenen Punkte."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "engineering-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Werkstattbericht W-73: 24 Teile sind erfasst. Um 10:20 Uhr waren 20 Teile geprüft, vier Prüfungen sind offen. Bei Teil 17 wurde eine Maßabweichung dokumentiert; die Ursache ist unbekannt. Die Lieferung ist für 15:00 Uhr geplant, die Freigabe ist noch offen. Schichtübergabe an Frau Seidel um 13:00 Uhr.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "W-73"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gesamtzahl",
+                  "accepted": [
+                    "24"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Geprüfte Teile",
+                  "accepted": [
+                    "20"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Offene Prüfungen",
+                  "accepted": [
+                    "4",
+                    "vier"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Betroffenes Teil",
+                  "accepted": [
+                    "17",
+                    "Teil 17"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Freigabe",
+                  "accepted": [
+                    "offen",
+                    "noch offen"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Übergabezeit",
+                  "accepted": [
+                    "13:00",
+                    "13 Uhr",
+                    "13:00 Uhr"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "20 Teile wurden bereits ___. (prüfen)",
+                  "accepted": [
+                    "geprüft"
+                  ]
+                },
+                {
+                  "prompt": "Die Ursache ___ Abweichung ist unbekannt. (die, Genitiv)",
+                  "accepted": [
+                    "der"
+                  ]
+                },
+                {
+                  "prompt": "Wir warten ___ die Freigabe. (auf/mit)",
+                  "accepted": [
+                    "auf"
+                  ]
+                },
+                {
+                  "prompt": "Der Auftrag, ___ noch offen ist, heißt W-73. (Relativpronomen)",
+                  "accepted": [
+                    "der"
+                  ]
+                },
+                {
+                  "prompt": "Vier Teile müssen noch geprüft ___. (werden/sein)",
+                  "accepted": [
+                    "werden"
+                  ]
+                },
+                {
+                  "prompt": "Die Lieferung ist für 15 Uhr ___. (planen)",
+                  "accepted": [
+                    "geplant"
+                  ]
+                },
+                {
+                  "prompt": "Ich melde die Abweichung, ___ sie dokumentiert wurde. (nachdem/bevor)",
+                  "accepted": [
+                    "nachdem"
+                  ]
+                },
+                {
+                  "prompt": "___ Sie den Bericht ergänzen? (können, höflich)",
+                  "accepted": [
+                    "Könnten"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: deviation",
+                  "accepted": [
+                    "Abweichung",
+                    "die Abweichung"
+                  ]
+                },
+                {
+                  "prompt": "Wir informieren die nächste Schicht ___ den Stand. (über/seit)",
+                  "accepted": [
+                    "über"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "engineering-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Ein Kollege bittet Sie, die offene Freigabe als bestätigt einzutragen, damit der Bericht fertig aussieht.",
+              "options": [
+                "Ich trage die Freigabe als bestätigt ein.",
+                "Ich lösche die Abweichung aus dem Bericht.",
+                "Ich dokumentiere die Freigabe als offen und kläre den Status mit der zuständigen Person."
+              ],
+              "correct": 2,
+              "explanation": "Ich dokumentiere die Freigabe als offen und kläre den Status mit der zuständigen Person."
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "engineering-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Schreiben Sie eine Schichtübergabe (70–100 Wörter) an Frau Seidel mit Auftragsdaten, Prüfstand, Abweichung, Lieferplanung und offenen Punkten. Treffen Sie keine technische Entscheidung.",
+              "situation": "Werkstattbericht W-73: 24 Teile sind erfasst. Um 10:20 Uhr waren 20 Teile geprüft, vier Prüfungen sind offen. Bei Teil 17 wurde eine Maßabweichung dokumentiert; die Ursache ist unbekannt. Die Lieferung ist für 15:00 Uhr geplant, die Freigabe ist noch offen. Schichtübergabe an Frau Seidel um 13:00 Uhr.",
+              "model": "Hallo Frau Seidel, zum Auftrag W-73 sind insgesamt 24 Teile erfasst. Um 10:20 Uhr waren 20 Teile geprüft; vier Prüfungen stehen noch aus. Bei Teil 17 wurde eine Maßabweichung dokumentiert. Die Ursache ist bisher nicht bekannt. Die Lieferung ist für 15 Uhr geplant, jedoch liegt noch keine Freigabe vor. Bitte übernehmen Sie diese offenen Punkte bei der Schichtübergabe um 13 Uhr und stimmen Sie den weiteren Status mit der zuständigen Person ab.",
+              "checklist": [
+                "Auftrag und Gesamtzahl",
+                "20 geprüft, vier offen",
+                "Teil 17 und unbekannte Ursache",
+                "Lieferzeit nur geplant, Freigabe offen",
+                "Übergabezeit und sachliche Weitergabe"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "business-de",
@@ -29517,7 +30219,242 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "business-final-v1",
+        "title": "Büro – Angebot, Termin und Kundenanfrage – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (B1–C1). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "business-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: Sachbearbeiter/in. Gesprächspartner/in: Kunde Herr Brandt.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in",
+                "partner": "Kunde Herr Brandt",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich beziehe mich auf Ihr Angebot A-190.",
+                    "hint": "Begrüßen Sie den Kunden und fragen Sie nach seinem Anliegen.",
+                    "criterion": "Anrede, Angebotsbezug und Rückfrage"
+                  },
+                  {
+                    "prompt": "Wir benötigen statt 30 nun 45 Ordner.",
+                    "hint": "Bestätigen Sie die neue Menge und erklären Sie, dass ein aktualisiertes Angebot nötig ist.",
+                    "criterion": "Mengenänderung und Angebotsstatus"
+                  },
+                  {
+                    "prompt": "Können Sie mir den alten Stückpreis garantieren?",
+                    "hint": "Erklären Sie, dass der Preis noch geprüft wird und Sie nichts verbindlich zusagen können.",
+                    "criterion": "Keine unbestätigte Preiszusage"
+                  },
+                  {
+                    "prompt": "Wann bekomme ich eine Rückmeldung?",
+                    "hint": "Nennen Sie Donnerstag, 12 Uhr, als vereinbarten Rückmeldetermin.",
+                    "criterion": "Rückmeldetermin eindeutig nennen"
+                  },
+                  {
+                    "prompt": "Gut. Bitte schicken Sie auch die voraussichtliche Lieferzeit mit.",
+                    "hint": "Bestätigen Sie die Anfrage, unterscheiden Sie die noch offene Lieferzeit vom Rückmeldetermin.",
+                    "criterion": "Lieferzeit offen und Rückmeldung bestätigen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Anrede, Angebotsbezug und Rückfrage",
+                "Mengenänderung und Angebotsstatus",
+                "Keine unbestätigte Preiszusage",
+                "Rückmeldetermin eindeutig nennen",
+                "Lieferzeit offen und Rückmeldung bestätigen"
+              ],
+              "model": "Begrüßen Sie den Kunden und fragen Sie nach seinem Anliegen. Bestätigen Sie die neue Menge und erklären Sie, dass ein aktualisiertes Angebot nötig ist. Erklären Sie, dass der Preis noch geprüft wird und Sie nichts verbindlich zusagen können. Nennen Sie Donnerstag, 12 Uhr, als vereinbarten Rückmeldetermin. Bestätigen Sie die Anfrage, unterscheiden Sie die noch offene Lieferzeit vom Rückmeldetermin."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "business-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Aktennotiz A-190: Herr Brandt änderte am Dienstag die angefragte Menge von 30 auf 45 Ordner. Der bisherige Stückpreis beträgt 4,20 Euro; ein Preis für die neue Menge ist noch nicht bestätigt. Die Lieferzeit muss ebenfalls geklärt werden. Frau Malik prüft die Angaben. Rückmeldung an Herrn Brandt bis Donnerstag, 12:00 Uhr.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Angebot",
+                  "accepted": [
+                    "A-190"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Kunde",
+                  "accepted": [
+                    "Herr Brandt",
+                    "Brandt"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Neue Menge",
+                  "accepted": [
+                    "45"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Bisheriger Stückpreis",
+                  "accepted": [
+                    "4,20",
+                    "4,20 Euro",
+                    "4,20 €"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Neuer Preis",
+                  "accepted": [
+                    "nicht bestätigt",
+                    "offen",
+                    "noch nicht bestätigt"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Frau Malik",
+                    "Malik"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Rückmeldung",
+                  "accepted": [
+                    "Donnerstag 12 Uhr",
+                    "Donnerstag, 12:00 Uhr",
+                    "Donnerstag 12:00"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Wir bitten Sie ___ ein aktualisiertes Angebot. (um/über)",
+                  "accepted": [
+                    "um"
+                  ]
+                },
+                {
+                  "prompt": "Die Menge wurde von 30 ___ 45 erhöht. (auf/um)",
+                  "accepted": [
+                    "auf"
+                  ]
+                },
+                {
+                  "prompt": "Der Kunde fragt, ___ der Preis gleich bleibt. (ob/weil)",
+                  "accepted": [
+                    "ob"
+                  ]
+                },
+                {
+                  "prompt": "Das Angebot muss überarbeitet ___. (werden/sein)",
+                  "accepted": [
+                    "werden"
+                  ]
+                },
+                {
+                  "prompt": "Wir melden uns, ___ wir die Angaben geprüft haben. (sobald/trotzdem)",
+                  "accepted": [
+                    "sobald"
+                  ]
+                },
+                {
+                  "prompt": "___ der höheren Menge ist der Preis neu zu prüfen. (wegen/seit)",
+                  "accepted": [
+                    "Wegen"
+                  ]
+                },
+                {
+                  "prompt": "Der Kunde teilte mit, er ___ 45 Ordner. (benötigen, Konjunktiv I)",
+                  "accepted": [
+                    "benötige"
+                  ]
+                },
+                {
+                  "prompt": "Ich sende Ihnen das aktualisierte Angebot, ___ die Lieferzeit feststeht. (sobald/obwohl)",
+                  "accepted": [
+                    "sobald"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: quotation (commercial)",
+                  "accepted": [
+                    "Angebot",
+                    "das Angebot"
+                  ]
+                },
+                {
+                  "prompt": "Wir danken Ihnen ___ Ihre Anfrage. (für/mit)",
+                  "accepted": [
+                    "für"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "business-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Herr Brandt bittet um eine verbindliche Preisbestätigung, während Frau Malik noch prüft.",
+              "options": [
+                "Ich bestätige den bisherigen Preis unverändert.",
+                "Ich verstehe Ihre Anfrage. Wir prüfen den Preis und melden uns bis Donnerstag um 12 Uhr mit dem aktuellen Stand.",
+                "Ich bestätige die Lieferung für morgen."
+              ],
+              "correct": 1,
+              "explanation": "Ich verstehe Ihre Anfrage. Wir prüfen den Preis und melden uns bis Donnerstag um 12 Uhr mit dem aktuellen Stand."
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "business-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Verfassen Sie eine formelle E-Mail (80–110 Wörter) an Herrn Brandt. Bestätigen Sie die Änderung, erklären Sie den Prüfstatus und nennen Sie den Rückmeldetermin.",
+              "situation": "Aktennotiz A-190: Herr Brandt änderte am Dienstag die angefragte Menge von 30 auf 45 Ordner. Der bisherige Stückpreis beträgt 4,20 Euro; ein Preis für die neue Menge ist noch nicht bestätigt. Die Lieferzeit muss ebenfalls geklärt werden. Frau Malik prüft die Angaben. Rückmeldung an Herrn Brandt bis Donnerstag, 12:00 Uhr.",
+              "model": "Sehr geehrter Herr Brandt,\nvielen Dank für Ihre Nachricht zu unserem Angebot A-190. Wir haben Ihre Mengenänderung von 30 auf 45 Ordner aufgenommen. Der bisherige Stückpreis beträgt 4,20 Euro; für die geänderte Menge können wir Ihnen den Preis derzeit noch nicht verbindlich bestätigen. Unsere Kollegin Frau Malik prüft sowohl den aktualisierten Preis als auch die voraussichtliche Lieferzeit. Sie erhalten spätestens am Donnerstag um 12 Uhr eine Rückmeldung zum aktuellen Stand. Wir danken Ihnen für Ihre Geduld und stehen für Rückfragen gerne zur Verfügung.\nMit freundlichen Grüßen",
+              "checklist": [
+                "Formelle Anrede und Angebotsnummer",
+                "Alte und neue Menge",
+                "Bisheriger Preis, neuer Preis nicht bestätigt",
+                "Lieferzeit offen und zuständige Kollegin",
+                "Rückmeldetermin und professioneller Abschluss"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "logistics-de",
@@ -35575,7 +36512,240 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "logistics-final-v1",
+        "title": "Logistik – Lieferabweichung und Lagerübergabe – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (A2–B1). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "logistics-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: Lagermitarbeiter/in. Gesprächspartner/in: Disponent Herr Yilmaz.",
+              "speaking": {
+                "version": 1,
+                "learner": "Lagermitarbeiter/in",
+                "partner": "Disponent Herr Yilmaz",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen. Ist die Lieferung L-206 angekommen?",
+                    "hint": "Bestätigen Sie die Ankunft um 09:10 Uhr.",
+                    "criterion": "Liefernummer und Ankunftszeit"
+                  },
+                  {
+                    "prompt": "Laut Lieferschein sollen es 18 Kartons sein. Wie viele sind da?",
+                    "hint": "Melden Sie, dass 16 Kartons gezählt wurden.",
+                    "criterion": "Soll- und Istmenge unterscheiden"
+                  },
+                  {
+                    "prompt": "Fehlen also zwei Kartons?",
+                    "hint": "Bestätigen Sie die Differenz und erklären Sie, dass der Grund noch unbekannt ist.",
+                    "criterion": "Differenz korrekt und Ursache offen"
+                  },
+                  {
+                    "prompt": "Gibt es sichtbare Schäden?",
+                    "hint": "Melden Sie einen eingedrückten Karton, ohne etwas über den Inhalt zu behaupten.",
+                    "criterion": "Sichtbaren Zustand sachlich beschreiben"
+                  },
+                  {
+                    "prompt": "Wann bekomme ich den Bericht?",
+                    "hint": "Bestätigen Sie die Weitergabe des Vermerks bis 10:30 Uhr.",
+                    "criterion": "Bericht und Uhrzeit bestätigen"
+                  }
+                ]
+              },
+              "checklist": [
+                "Liefernummer und Ankunftszeit",
+                "Soll- und Istmenge unterscheiden",
+                "Differenz korrekt und Ursache offen",
+                "Sichtbaren Zustand sachlich beschreiben",
+                "Bericht und Uhrzeit bestätigen"
+              ],
+              "model": "Bestätigen Sie die Ankunft um 09:10 Uhr. Melden Sie, dass 16 Kartons gezählt wurden. Bestätigen Sie die Differenz und erklären Sie, dass der Grund noch unbekannt ist. Melden Sie einen eingedrückten Karton, ohne etwas über den Inhalt zu behaupten. Bestätigen Sie die Weitergabe des Vermerks bis 10:30 Uhr."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "logistics-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Wareneingang L-206: Ankunft 09:10 Uhr. Laut Lieferschein sind 18 Kartons angekündigt, gezählt wurden 16. Die Ursache der Differenz ist unbekannt. Ein Karton ist außen eingedrückt; sein Inhalt wurde noch nicht geprüft. Frau Neumann dokumentiert die Abweichung. Der Vermerk geht bis 10:30 Uhr an Herrn Yilmaz.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Liefernummer",
+                  "accepted": [
+                    "L-206"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Ankunft",
+                  "accepted": [
+                    "09:10",
+                    "09:10 Uhr",
+                    "9:10 Uhr"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Sollmenge",
+                  "accepted": [
+                    "18"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Istmenge",
+                  "accepted": [
+                    "16"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Differenz",
+                  "accepted": [
+                    "2",
+                    "zwei"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Äußerer Schaden",
+                  "accepted": [
+                    "eingedrückter Karton",
+                    "ein eingedrückter Karton",
+                    "Karton eingedrückt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Vermerk bis",
+                  "accepted": [
+                    "10:30",
+                    "10:30 Uhr"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Die Lieferung ist um 09:10 Uhr ___. (ankommen)",
+                  "accepted": [
+                    "angekommen"
+                  ]
+                },
+                {
+                  "prompt": "Es fehlen ___ Kartons. (2 ausgeschrieben)",
+                  "accepted": [
+                    "zwei"
+                  ]
+                },
+                {
+                  "prompt": "Ein Karton ist ___. (eingedrückt/verspätet)",
+                  "accepted": [
+                    "eingedrückt"
+                  ]
+                },
+                {
+                  "prompt": "Wir vergleichen die Menge ___ dem Lieferschein. (mit/auf)",
+                  "accepted": [
+                    "mit"
+                  ]
+                },
+                {
+                  "prompt": "Die Ursache ___ Differenz ist unbekannt. (die, Genitiv)",
+                  "accepted": [
+                    "der"
+                  ]
+                },
+                {
+                  "prompt": "Der Inhalt wurde noch nicht ___. (prüfen)",
+                  "accepted": [
+                    "geprüft"
+                  ]
+                },
+                {
+                  "prompt": "Ich informiere Sie, ___ der Bericht fertig ist. (wenn/obwohl)",
+                  "accepted": [
+                    "wenn"
+                  ]
+                },
+                {
+                  "prompt": "Der Vermerk geht ___ Herrn Yilmaz. (an/seit)",
+                  "accepted": [
+                    "an"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: delivery note",
+                  "accepted": [
+                    "Lieferschein",
+                    "der Lieferschein"
+                  ]
+                },
+                {
+                  "prompt": "Wir warten ___ eine Rückmeldung. (auf/über)",
+                  "accepted": [
+                    "auf"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "logistics-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Ein Fahrer möchte, dass Sie 18 Kartons als tatsächlich gezählt eintragen, obwohl nur 16 da sind.",
+              "options": [
+                "Ich dokumentiere 16 gezählte Kartons und die Differenz zum Lieferschein.",
+                "Ich trage 18 ein, damit alles stimmt.",
+                "Ich schreibe, dass die zwei Kartons gestohlen wurden."
+              ],
+              "correct": 0,
+              "explanation": "Ich dokumentiere 16 gezählte Kartons und die Differenz zum Lieferschein."
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "logistics-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Schreiben Sie einen Wareneingangsvermerk (60–85 Wörter) für Herrn Yilmaz. Nennen Sie Zeit, Mengen, Schaden, ungeklärte Angaben und Weitergabe.",
+              "situation": "Wareneingang L-206: Ankunft 09:10 Uhr. Laut Lieferschein sind 18 Kartons angekündigt, gezählt wurden 16. Die Ursache der Differenz ist unbekannt. Ein Karton ist außen eingedrückt; sein Inhalt wurde noch nicht geprüft. Frau Neumann dokumentiert die Abweichung. Der Vermerk geht bis 10:30 Uhr an Herrn Yilmaz.",
+              "model": "Die Lieferung L-206 ist um 09:10 Uhr angekommen. Laut Lieferschein sollten 18 Kartons geliefert werden. Bei der Zählung wurden 16 Kartons festgestellt. Zwei Kartons fehlen; der Grund ist noch nicht bekannt. Ein Karton ist außen eingedrückt, sein Inhalt wurde noch nicht geprüft. Frau Neumann dokumentiert die Abweichung. Der Vermerk wird bis 10:30 Uhr an Herrn Yilmaz weitergegeben. Die offenen Angaben müssen noch geklärt werden.",
+              "checklist": [
+                "Liefernummer und Ankunft",
+                "18 angekündigt, 16 gezählt, zwei Differenz",
+                "Ursache unbekannt",
+                "Äußerer Schaden und Inhalt ungeprüft",
+                "Zuständigkeit und Weitergabezeit"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ausbildung-de",
@@ -41620,7 +42790,244 @@
             }
           ]
         }
-      ]
+      ],
+      "finalAssessment": {
+        "id": "ausbildung-final-v1",
+        "title": "Ausbildung – Berufsschule und Arbeitsplanung – Abschlussaufgabe",
+        "description": "Untimed professional German assessment (A2–B1). Fictional workplace cases. Five sections, 20 points each. Objective answers and one combined AI language review of speaking and writing. Pass mark: 60/100. This is a language assessment, not an official professional qualification.",
+        "sections": [
+          {
+            "id": "speaking",
+            "label": "Speaking",
+            "task": {
+              "id": "ausbildung-final-speaking",
+              "type": "speaking",
+              "title": "Berufsgespräch – KI-Sprechen",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
+              "situation": "Fiktive Übung. Ihre Rolle: Auszubildende/r. Gesprächspartner/in: Ausbilderin Frau Roth.",
+              "speaking": {
+                "version": 1,
+                "learner": "Auszubildende/r",
+                "partner": "Ausbilderin Frau Roth",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen. Wie läuft Ihre Lernaufgabe für diese Woche?",
+                    "hint": "Begrüßen Sie die Ausbilderin und erklären Sie, dass die Dokumentation fast fertig ist.",
+                    "criterion": "Höfliche Begrüßung und Arbeitsstand"
+                  },
+                  {
+                    "prompt": "Was fehlt noch?",
+                    "hint": "Erklären Sie, dass zwei Einträge im Berichtsheft fehlen.",
+                    "criterion": "Offene Einträge nennen"
+                  },
+                  {
+                    "prompt": "Wann haben Sie Berufsschule?",
+                    "hint": "Nennen Sie Mittwoch von 08 bis 13 Uhr.",
+                    "criterion": "Schultermin korrekt mitteilen"
+                  },
+                  {
+                    "prompt": "Wir können die Aufgabe am Donnerstag um 10 Uhr besprechen.",
+                    "hint": "Bestätigen Sie den Termin und fragen Sie, ob Sie das Berichtsheft mitbringen sollen.",
+                    "criterion": "Termin bestätigen und höfliche Rückfrage"
+                  },
+                  {
+                    "prompt": "Ja, bitte. Geben Sie mir vorher Bescheid, wenn Sie Hilfe brauchen.",
+                    "hint": "Bedanken Sie sich und erklären Sie, dass Sie sich bei Fragen bis Dienstag melden.",
+                    "criterion": "Dank und vereinbarte Rückmeldung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Begrüßung und Arbeitsstand",
+                "Offene Einträge nennen",
+                "Schultermin korrekt mitteilen",
+                "Termin bestätigen und höfliche Rückfrage",
+                "Dank und vereinbarte Rückmeldung"
+              ],
+              "model": "Begrüßen Sie die Ausbilderin und erklären Sie, dass die Dokumentation fast fertig ist. Erklären Sie, dass zwei Einträge im Berichtsheft fehlen. Nennen Sie Mittwoch von 08 bis 13 Uhr. Bestätigen Sie den Termin und fragen Sie, ob Sie das Berichtsheft mitbringen sollen. Bedanken Sie sich und erklären Sie, dass Sie sich bei Fragen bis Dienstag melden."
+            }
+          },
+          {
+            "id": "reading",
+            "label": "Reading",
+            "task": {
+              "id": "ausbildung-final-reading",
+              "type": "form",
+              "title": "Arbeitsdokument verstehen",
+              "instruction": "Lesen Sie den fiktiven Vermerk und übertragen Sie die Angaben genau auf Deutsch.",
+              "situation": "Ausbildungsnotiz: Alex Stein bearbeitet die Lernaufgabe zur Arbeitsdokumentation. Zwei Einträge im Berichtsheft fehlen. Berufsschule: Mittwoch, 08:00–13:00 Uhr. Gespräch mit Frau Roth: Donnerstag, 10:00 Uhr; Berichtsheft mitbringen. Bei Fragen meldet sich Alex bis Dienstag. Die endgültige Bewertung der Aufgabe steht noch aus.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auszubildende/r",
+                  "accepted": [
+                    "Alex Stein",
+                    "Alex"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Aufgabe",
+                  "accepted": [
+                    "Arbeitsdokumentation"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Fehlende Einträge",
+                  "accepted": [
+                    "2",
+                    "zwei"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Berufsschultag",
+                  "accepted": [
+                    "Mittwoch"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Schulzeit",
+                  "accepted": [
+                    "08:00–13:00",
+                    "08:00-13:00",
+                    "8 bis 13 Uhr",
+                    "08:00 bis 13:00 Uhr"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Besprechung",
+                  "accepted": [
+                    "Donnerstag 10 Uhr",
+                    "Donnerstag, 10:00 Uhr",
+                    "Donnerstag 10:00"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Mitbringen",
+                  "accepted": [
+                    "Berichtsheft",
+                    "das Berichtsheft"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "grammar",
+            "label": "Grammar & vocabulary",
+            "grammar": {
+              "title": "Grammatik und Wortschatz im Berufsalltag",
+              "items": [
+                {
+                  "prompt": "Ich muss zwei Einträge ___. (ergänzen)",
+                  "accepted": [
+                    "ergänzen"
+                  ]
+                },
+                {
+                  "prompt": "Am Mittwoch ___ ich Berufsschule. (haben)",
+                  "accepted": [
+                    "habe"
+                  ]
+                },
+                {
+                  "prompt": "Die Schule dauert von 8 ___ 13 Uhr. (bis/seit)",
+                  "accepted": [
+                    "bis"
+                  ]
+                },
+                {
+                  "prompt": "___ ich das Berichtsheft mitbringen? (sollen)",
+                  "accepted": [
+                    "Soll"
+                  ]
+                },
+                {
+                  "prompt": "Ich melde mich, ___ ich Fragen habe. (wenn/obwohl)",
+                  "accepted": [
+                    "wenn"
+                  ]
+                },
+                {
+                  "prompt": "Wir treffen uns ___ Donnerstag. (am/im)",
+                  "accepted": [
+                    "am"
+                  ]
+                },
+                {
+                  "prompt": "Die Aufgabe ist noch nicht ___. (bewerten)",
+                  "accepted": [
+                    "bewertet"
+                  ]
+                },
+                {
+                  "prompt": "Ich danke Ihnen ___ Ihre Hilfe. (für/mit)",
+                  "accepted": [
+                    "für"
+                  ]
+                },
+                {
+                  "prompt": "Übersetzen Sie: training record",
+                  "accepted": [
+                    "Berichtsheft",
+                    "das Berichtsheft",
+                    "Ausbildungsnachweis",
+                    "der Ausbildungsnachweis"
+                  ]
+                },
+                {
+                  "prompt": "Ich habe die Aufgabe noch nicht ganz ___. (abschließen)",
+                  "accepted": [
+                    "abgeschlossen"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "communication",
+            "label": "Workplace communication",
+            "task": {
+              "id": "ausbildung-final-communication",
+              "type": "choice",
+              "title": "Professionell reagieren",
+              "instruction": "Wählen Sie die passende berufliche Antwort.",
+              "situation": "Sie verstehen eine Arbeitsaufgabe nicht und möchten Fehler vermeiden.",
+              "options": [
+                "Ich tue so, als hätte ich alles verstanden.",
+                "Ich warte bis zur Bewertung und sage nichts.",
+                "Entschuldigung, könnten Sie mir bitte den unklaren Teil noch einmal erklären?"
+              ],
+              "correct": 2,
+              "explanation": "Entschuldigung, könnten Sie mir bitte den unklaren Teil noch einmal erklären?"
+            }
+          },
+          {
+            "id": "writing",
+            "label": "Written documentation",
+            "task": {
+              "id": "ausbildung-final-writing",
+              "type": "text",
+              "title": "Beruflich schreiben",
+              "instruction": "Schreiben Sie eine kurze formelle Nachricht (60–85 Wörter) an Frau Roth. Erklären Sie Ihren Arbeitsstand, den Schultermin, die Besprechung und wann Sie sich bei Fragen melden.",
+              "situation": "Ausbildungsnotiz: Alex Stein bearbeitet die Lernaufgabe zur Arbeitsdokumentation. Zwei Einträge im Berichtsheft fehlen. Berufsschule: Mittwoch, 08:00–13:00 Uhr. Gespräch mit Frau Roth: Donnerstag, 10:00 Uhr; Berichtsheft mitbringen. Bei Fragen meldet sich Alex bis Dienstag. Die endgültige Bewertung der Aufgabe steht noch aus.",
+              "model": "Guten Tag Frau Roth,\nmeine Lernaufgabe zur Arbeitsdokumentation ist fast fertig. Im Berichtsheft fehlen noch zwei Einträge. Am Mittwoch habe ich von 8 bis 13 Uhr Berufsschule. Den Besprechungstermin am Donnerstag um 10 Uhr bestätige ich gerne. Ich bringe mein Berichtsheft mit, damit wir die offenen Punkte besprechen können. Falls ich vorher Fragen habe, melde ich mich bis Dienstag bei Ihnen. Vielen Dank für Ihre Unterstützung.\nMit freundlichen Grüßen\nAlex Stein",
+              "checklist": [
+                "Höfliche Anrede und Arbeitsstand",
+                "Zwei fehlende Einträge",
+                "Berufsschultermin",
+                "Donnerstag 10 Uhr und Berichtsheft",
+                "Rückfrage bis Dienstag und passender Abschluss"
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }
