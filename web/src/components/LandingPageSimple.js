@@ -6,6 +6,7 @@ import academyProfile from "../data/publicAcademyProfile.json";
 import VisitorQuestionHelper from "./VisitorQuestionHelper";
 import FalowenHomepageCarousel from "./FalowenHomepageCarousel";
 import HomepageStartPaths from "./HomepageStartPaths";
+import ProfessionalMarketingSection, {professionalMarketingNav} from "./ProfessionalMarketingSection";
 import "./LandingPageMarketing.css";
 
 const COPY = {
@@ -48,7 +49,7 @@ const COPY = {
     contact: "Questions? Chat with us on WhatsApp",
     featureCopy: {},
     metaTitle: "Falowen | Learn German and Swahili Online",
-    metaDescription: "Learn German in Ghana with Falowen: German classes in Accra or online, A1–C2 courses and exam practice, plus Swahili courses on the Falowen app.",
+    metaDescription: "Learn German A1–C2 in Ghana or online with Falowen: live classes, exam practice, professional German courses and Kiswahili.",
   },
   de: {
     language: "Sprache", login: "Anmelden", signup: "Registrieren", returning: "Schon registriert?",
@@ -93,7 +94,7 @@ const COPY = {
       self: ["Lerne in deinem Tempo", "Lerne selbstständig mit Arbeitsheften, Unterrichtsaufzeichnungen, KI-Übungen und Unterstützung.", "Selbstständig starten"],
     },
     metaTitle: "Falowen | Deutsch und Kiswahili online lernen",
-    metaDescription: "Lerne Deutsch von A1 bis C2 mit Live-Kursen und Prüfungstraining oder starte mit dem Online-Kursbuch Kiswahili A1.",
+    metaDescription: "Lerne Deutsch A1–C2 mit Live-Kursen, Prüfungstraining und Berufsdeutsch oder starte mit Kiswahili A1.",
   },
   fr: {
     language: "Langue", login: "Se connecter", signup: "S'inscrire", returning: "Déjà inscrit ?",
@@ -138,7 +139,7 @@ const COPY = {
       self: ["Apprenez à votre rythme", "Étudiez en autonomie avec des cahiers, cours enregistrés, exercices avec IA et aide humaine.", "Étudier en autonomie"],
     },
     metaTitle: "Falowen | Apprendre l’allemand et le swahili en ligne",
-    metaDescription: "Apprenez l’allemand du niveau A1 au C2 avec des cours en direct et des exercices d’examen, ou commencez le swahili avec le cahier A1 en ligne.",
+    metaDescription: "Apprenez l’allemand A1–C2 avec des cours en direct, des exercices d’examen et l’allemand professionnel, ou commencez le kiswahili A1.",
   },
 };
 
@@ -200,7 +201,7 @@ COPY.sw = { ...COPY.en, ...{
   "footerGoetheLevels": "Maandalizi ya Goethe kwa kila kiwango",
   "contact": "Una maswali? Wasiliana nasi kupitia WhatsApp",
   "metaTitle": "Falowen | Jifunze Kijerumani na Kiswahili Mtandaoni",
-  "metaDescription": "Jifunze Kijerumani A1–C2 katika madarasa ya moja kwa moja au anza Kiswahili kwa kitabu cha A1 mtandaoni."
+  "metaDescription": "Jifunze Kijerumani A1–C2, mazoezi ya mitihani na Kijerumani cha kazi, au anza Kiswahili A1."
 } };
 
 const TEACH_COPY = {
@@ -367,6 +368,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
           </a>
           <div className="falowen-home-nav-links">
             <a href="/classes">{copy.navClasses}</a>
+            <a href="/professional-german">{professionalMarketingNav(language)}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
             <a href="/books">{copy.navBooks}</a>
@@ -388,6 +390,8 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
         <FalowenHomepageCarousel language={language} classroomImage={academyProfile.classroomImage} onSignUp={signup} />
 
         <HomepageStartPaths language={language} onSignUp={signup} />
+
+        <ProfessionalMarketingSection language={language} />
 
         <MeetOurTeam team={academyProfile.team} language={language} />
 
