@@ -6,12 +6,46 @@ on:
       - "functions/**"
       - ".github/workflows/deploy-functions.yml"
       - ".github/workflows/firebase-api-verify.yml"
+      - "tests/selective-firebase-release.test.cjs"
+      - "scripts/generateFunctionMarkingTasks.mjs"
+      - "scripts/generateAssessmentTaskRegistry.mjs"
+      - "scripts/patchResubmissionReviewGate.mjs"
+      - "scripts/verifyAdminMarkingFeed.mjs"
+      - "web/src/data/*Writing*.js"
+      - "web/src/data/*Mock*.js"
+      - "web/src/data/c1Exam*.js"
+      - "web/src/data/speakingDictionary.js"
+      - "web/src/data/writingLetters.js"
+      - "web/src/data/writingExamPrompts.js"
+      - "web/src/data/a1ExamHorenSample*.js"
+      - "web/src/components/A1Day20LetterWritingWorkbookPage.js"
+      - "web/src/components/*Mock*.jsx"
+      - "web/src/components/AssignmentSubmissionPage.js"
+      - "firebase.json"
+      - ".firebaserc"
   push:
     branches: [main]
     paths:
       - "functions/**"
       - ".github/workflows/deploy-functions.yml"
       - ".github/workflows/firebase-api-verify.yml"
+      - "tests/selective-firebase-release.test.cjs"
+      - "scripts/generateFunctionMarkingTasks.mjs"
+      - "scripts/generateAssessmentTaskRegistry.mjs"
+      - "scripts/patchResubmissionReviewGate.mjs"
+      - "scripts/verifyAdminMarkingFeed.mjs"
+      - "web/src/data/*Writing*.js"
+      - "web/src/data/*Mock*.js"
+      - "web/src/data/c1Exam*.js"
+      - "web/src/data/speakingDictionary.js"
+      - "web/src/data/writingLetters.js"
+      - "web/src/data/writingExamPrompts.js"
+      - "web/src/data/a1ExamHorenSample*.js"
+      - "web/src/components/A1Day20LetterWritingWorkbookPage.js"
+      - "web/src/components/*Mock*.jsx"
+      - "web/src/components/AssignmentSubmissionPage.js"
+      - "firebase.json"
+      - ".firebaserc"
 
 permissions:
   contents: read
@@ -30,6 +64,15 @@ jobs:
       - name: Install Firebase function dependencies
         working-directory: functions
         run: npm install --no-audit --no-fund --loglevel=error
+      - name: Verify selective deployment policy
+        run: node --test tests/selective-firebase-release.test.cjs
+
+      - name: Test registration and professional course backend
+        working-directory: functions
+        run: |
+          node --test __tests__/signupDuplicateReview.test.js __tests__/signupNetworkReview.test.js
+          npx --no-install jest --runInBand functionz/professionalCommerce.test.js functionz/professionalMarking.test.js functionz/professionalWelcome.test.js
+
       - name: Verify Firebase exports without deploying
         working-directory: functions
         run: |

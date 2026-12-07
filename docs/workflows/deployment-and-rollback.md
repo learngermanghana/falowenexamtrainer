@@ -15,6 +15,39 @@ Reviewed: 2026-11-01.
 4. Merge only when intended. Check the deployment SHA, status and actual live endpoint response before claiming success.
 5. For affected cross-repo payloads (Admin marking, course records), validate learner and Admin deployments independently.
 
+## Selective automatic Firebase API releases
+
+The existing learner API release workflow (`.github/workflows/deploy-functions.yml`)
+runs automatically on pushes to `main` that change production files under
+`functions/`, Firebase configuration, or the explicitly listed canonical
+assessment inputs/generators that are packaged into the backend. Test-only,
+documentation-only, ordinary frontend-only, and workflow-only changes do not
+start an API release. Firestore-only changes continue through the separate
+shared rules workflow. If a new canonical assessment input is added, update
+the release path filter and its policy test.
+
+The automatic job tests the current main snapshot before any deployment,
+composes the shared Student + Admin Firestore rules, retains the existing
+explicit Firebase function target list (including the maintained account and
+student functions), and verifies API health and Paystack policy. No retired
+trigger is restored. The existing API capacity limits (1 CPU, concurrency 20,
+maximum 2 instances) stay unchanged. Book-payment activation remains a
+separately approved manual-release action. Releases are serialized; a running
+API release is not cancelled by a newer push, and queued jobs check out the
+latest main snapshot so replacing a pending job does not omit earlier backend
+changes. The actual deployed revision is recorded in the workflow summary.
+CI verification on PRs never deploys.
+
+For an emergency pause, set the GitHub repository Actions variable
+`FALOWEN_AUTO_BACKEND_DEPLOY_DISABLED` to `true`. Delete it or set it to
+`false` to resume automatic releases. A maintainer can still run the existing
+workflow manually from `main` during the pause. When a release fails, inspect
+the failing step and diagnostic artifact; start a new main run after fixing
+the problem. Avoid manually rerunning stale deployments or starting overlapping
+releases. Confirm the released revision and relevant live endpoints before
+claiming a feature works. This configuration does not change the Admin backend's
+separate deployment policy.
+
 ## Verify a release during a lesson
 
 Open German A1 Day 1 in Campus before publishing a preview update. With the lecture playing, switch tabs, return, and reconnect. The lecture should stay open and continue from its current position. Campus and the Swahili course preview suppress automatic update reloads, including the daily refresh. A learner can open a fresh tab or reload manually to pick up the release.
