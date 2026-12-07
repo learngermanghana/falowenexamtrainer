@@ -22,6 +22,7 @@ import {
   getStandardWritingConfig,
 } from "../data/standardLessonJourney";
 import { getAdvancedWritingPhase } from "../data/advancedWritingProgression";
+import { getC1Phase2Lesson } from "../data/c1Phase2Lessons";
 import { styles } from "../styles";
 
 const fieldLabel = { display: "flex", gap: 9, alignItems: "center", fontWeight: 800 };
@@ -98,12 +99,18 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
   const assignmentId = canonicalLesson?.submission?.assignmentId;
   const canSubmit = Boolean(canonicalLesson?.submission?.enabled && assignmentId);
   const isDay2 = Number(lesson.day) === 2;
+  const directWriting = Number(lesson.day) === 4 ? getC1Phase2Lesson(lesson.day) : null;
+  const directWritingConfig = directWriting ? {
+    level: "C1", day: 4, taskType: "Formelle E-Mail", title: directWriting.title,
+    topic: [directWriting.instruction, ...directWriting.prompts].join("\n"),
+    targetWords: 120, questions: [],
+  } : null;
   const fullEssay = getAdvancedWritingPhase(lesson.level, lesson.day) === "full-essay";
   const effectiveWritingComplete = fullEssay ? progress.aiWritingDone : writing.complete;
   const finishRequirements = [
     { key: "learn", label: "answer all Learn knowledge questions correctly", complete: progress.learnDone },
     { key: "speak", label: "complete a speaking practice", complete: progress.speakDone },
-    { key: "write", label: fullEssay ? "use AI Analyse / Mark My Letter and review the corrections" : isDay2 ? "complete your German Stellungnahme" : "complete the guided writing questions", complete: effectiveWritingComplete },
+    { key: "write", label: fullEssay ? "use AI Analyse / Mark My Letter and review the corrections" : directWriting ? "complete your formal message" : isDay2 ? "complete your German Stellungnahme" : "complete the guided writing questions", complete: effectiveWritingComplete },
   ];
   const missingRequirements = finishRequirements.filter((item) => !item.complete);
   const finishReady = missingRequirements.length === 0;
@@ -162,16 +169,16 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         <label style={fieldLabel}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label>
       </Section> : null}
 
-      {active === "write" ? <Section title="Guided writing builder">
-        <C1AcademicExamPractice day={lesson.day} tab="write" />
-        <WritingCheatSheetTabs level="C1" day={lesson.day}>
+      {active === "write" ? <Section title={directWriting ? "Schreiben" : "Guided writing builder"}>
+        <C1AcademicExamPractice day={lesson.day} tab="write" directWriting={Boolean(directWriting)} />
+        {directWriting ? <GuidedWritingWorkspace compact config={directWritingConfig} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} /> : <WritingCheatSheetTabs level="C1" day={lesson.day}>
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={fieldLabel}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} />I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
           </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
-        </WritingCheatSheetTabs>
+        </WritingCheatSheetTabs>}
       </Section> : null}
 
       {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${lesson.day}`} /> : null}
@@ -180,7 +187,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 10 }}>
           <ProgressCard label="Learn" complete={progress.learnDone} detail="All multiple-choice knowledge questions answered correctly" />
           <ProgressCard label="Speak" complete={progress.speakDone} detail="Speaking practice completed" />
-          <ProgressCard label="Write" complete={effectiveWritingComplete} detail={fullEssay ? "AI analysis reviewed and errors improved" : `${writing.completedQuestions}/${writing.totalQuestions} questions · ${writing.wordCount} final words`} />
+          <ProgressCard label="Write" complete={effectiveWritingComplete} detail={fullEssay ? "AI analysis reviewed and errors improved" : directWriting ? `${writing.wordCount} words · formal message` : `${writing.completedQuestions}/${writing.totalQuestions} questions · ${writing.wordCount} final words`} />
         </div>
         {!finishReady ? <NoteBox tone="amber"><strong>Mark complete is blocked because:</strong><ul style={{ margin: "6px 0 0", paddingLeft: 20 }}>{missingRequirements.map((item) => <li key={item.key}>{item.label}</li>)}</ul></NoteBox> : null}
         {progress.completed ? <NoteBox tone="green"><strong>Completed.</strong> This lesson is saved as complete on this device.</NoteBox> : null}
