@@ -60,3 +60,22 @@ test("a review changes only its schedule and rejects a stale review from another
   await expect(reviewReferenceEntry(user, current, true)).rejects.toThrow("changed on another device");
   expect(stale.update).not.toHaveBeenCalled();
 });
+
+
+test("latest marked attempt replaces older summary even with a lower score and preserves personal notes", async () => {
+  const previous = { ...entry, sourceMarkedAt: 1000, sourceAttemptId: "old", personalNotes: "Remember this", revision: { step: 3, dueAt: 5000 } };
+  const tx = transactionWith(previous);
+  const newer = { ...entry, sourceMarkedAt: 2000, sourceAttemptId: "new", materials: { ...entry.materials, phrases: ["Neue Redemittel"] } };
+  expect(await saveReferenceEntry(user, newer)).toBe("updated");
+  expect(tx.set.mock.calls[0][1]).toMatchObject({ sourceMarkedAt: 2000, sourceAttemptId: "new", personalNotes: "Remember this", revision: { step: 0 } });
+  const stale = transactionWith({ ...newer, revision: { step: 0, dueAt: 5000 } });
+  expect(await saveReferenceEntry(user, { ...entry, sourceMarkedAt: 1000, sourceAttemptId: "old" })).toBe("already up to date");
+  expect(stale.set).not.toHaveBeenCalled();
+});
+
+test("new source with identical revision content preserves the existing review schedule", async () => {
+  const revision = { step: 2, dueAt: 5000 };
+  const tx = transactionWith({ ...entry, sourceMarkedAt: 1000, sourceAttemptId: "a", revision });
+  expect(await saveReferenceEntry(user, { ...entry, sourceMarkedAt: 2000, sourceAttemptId: "b" })).toBe("updated");
+  expect(tx.set.mock.calls[0][1]).toMatchObject({ sourceMarkedAt: 2000, revision });
+});
