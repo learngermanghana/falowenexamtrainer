@@ -1,13 +1,13 @@
 const {releasePolicy,effectiveEnrollment,canReadCourse,ownerPreview}=require("./professionalCommerce");
-test("unpaid, legacy previews, expired or unverified grants never unlock lessons",()=>{for(const record of [{status:"preview"},{status:"payment_required"},{status:"paid",expiresAtMs:20}]){expect(effectiveEnrollment({courseId:"healthcare-de",...record},11).status).toBe("payment_required");}expect(effectiveEnrollment({courseId:"healthcare-de",status:"paid",expiresAtMs:20,reference:"12345678-1234-1234-1234-123456789abc"},11).status).toBe("paid");expect(effectiveEnrollment({courseId:"it-de",status:"interest"},11).status).toBe("interest");expect(effectiveEnrollment({courseId:"healthcare-de",status:"paid",expiresAtMs:10,reference:"12345678-1234-1234-1234-123456789abc"},11).status).toBe("expired");});
+test("unpaid, legacy previews, expired or unverified grants never unlock lessons",()=>{for(const record of [{status:"preview"},{status:"payment_required"},{status:"paid",expiresAtMs:20}]){expect(effectiveEnrollment({courseId:"healthcare-de",...record},11).status).toBe("payment_required");}expect(effectiveEnrollment({courseId:"healthcare-de",status:"paid",expiresAtMs:20,reference:"12345678-1234-1234-1234-123456789abc"},11).status).toBe("paid");expect(effectiveEnrollment({courseId:"it-de",status:"interest"},11).status).toBe("payment_required");expect(effectiveEnrollment({courseId:"healthcare-de",status:"paid",expiresAtMs:10,reference:"12345678-1234-1234-1234-123456789abc"},11).status).toBe("expired");});
 
 
 test("paid lesson access requires matching uid, course and unexpired verified grant",()=>{const grant={uid:"u",courseId:"healthcare-de",status:"paid",expiresAtMs:20,reference:"12345678-1234-1234-1234-123456789abc"};expect(canReadCourse(grant,"u","healthcare-de",10)).toBe(true);expect(canReadCourse(grant,"other","healthcare-de",10)).toBe(false);expect(canReadCourse(grant,"u","it-de",10)).toBe(false);expect(canReadCourse(grant,"u","healthcare-de",20)).toBe(false);expect(canReadCourse({...grant,status:"payment_required"},"u","healthcare-de",10)).toBe(false);});
 test("owner preview requires verified owner identity",()=>{expect(ownerPreview({email:"moxflex@gmail.com",email_verified:true})).toBe(true);expect(ownerPreview({email:"moxflex@gmail.com",email_verified:false})).toBe(false);expect(ownerPreview({email:"other@example.com",email_verified:true})).toBe(false);});
 
 const {processProfessionalWebhook}=require("./professionalCommerce");
-function commerceFixture(){
- const ref="12345678-1234-1234-1234-123456789abc",uid="student",courseId="healthcare-de";
+function commerceFixture(courseId="healthcare-de"){
+ const ref="12345678-1234-1234-1234-123456789abc",uid="student";
  const orders="professionalOrders/"+ref,enrollment="professionalEnrollments/"+uid+"/courses/"+courseId;
  const records=new Map([[orders,{reference:ref,uid,courseId,email:"student@example.com",amount:49900,currency:"GHS",status:"pending"}]]);
  const document=path=>({path,collection:name=>collection(path+"/"+name)});
@@ -44,6 +44,17 @@ test("a second confirmed charge during active access is recorded for review inst
 
 const healthcare=require("./professionalContent.json").courses.find(c=>c.id==="healthcare-de");
 test("Healthcare can launch with two recorded lessons and complete written chapters",()=>{expect(releasePolicy("healthcare-de")).toEqual({publishedChapters:12,preparedChapters:12,priceGhs:499,purchaseAvailable:true});expect(releasePolicy("healthcare-de",{purchaseEnabled:false})).toMatchObject({publishedChapters:12,purchaseAvailable:false});expect(releasePolicy("healthcare-de",{contentReviewed:false}).publishedChapters).toBe(0);expect(releasePolicy("healthcare-de",{publicationEnabled:false}).publishedChapters).toBe(0);});
-test("all industries retain fixed price, only Healthcare is purchasable",()=>{for(const id of ["healthcare-de","hospitality-de","it-de","engineering-de","business-de","logistics-de","ausbildung-de"]){expect(releasePolicy(id,{priceGhs:1,purchaseEnabled:true}).priceGhs).toBe(499);expect(releasePolicy(id,{purchaseEnabled:true,contentReviewed:true}).purchaseAvailable).toBe(id==="healthcare-de");}});
+test("all seven industries retain fixed price and allow paid access",()=>{for(const id of ["healthcare-de","hospitality-de","it-de","engineering-de","business-de","logistics-de","ausbildung-de"]){expect(releasePolicy(id,{priceGhs:1,purchaseEnabled:true}).priceGhs).toBe(499);expect(releasePolicy(id,{purchaseEnabled:true,contentReviewed:true}).purchaseAvailable).toBe(true);}});
 test("launch blocks missing initial media, incomplete written content or assessment",()=>{for(const mutate of [c=>c.chapters.pop(),c=>{c.chapters[0].lecture.url="";},c=>{c.chapters[1].tasks[0].speaking.turns=[];},c=>{c.chapters[2].tasks[0].situation="";},c=>{c.chapters[3].lecture.notes=[];},c=>{c.chapters[5].tasks.pop();},c=>{delete c.finalAssessment;}]){const copy=JSON.parse(JSON.stringify(healthcare));mutate(copy);expect(releasePolicy("healthcare-de",{purchaseEnabled:true},copy).purchaseAvailable).toBe(false);}});
 test("optional later videos do not change enrollment readiness",()=>{const copy=JSON.parse(JSON.stringify(healthcare));copy.chapters[2].lecture.url="https://example.com/lecture";expect(releasePolicy("healthcare-de",{},copy).purchaseAvailable).toBe(true);});
+
+test.each(["healthcare-de","hospitality-de","it-de","engineering-de","business-de","logistics-de","ausbildung-de"])("payment for %s grants only that industry",async id=>{
+ const {admin,data,records,enrollment}=commerceFixture(id);
+ expect(await processProfessionalWebhook({admin,data:{...data,metadata:{...data.metadata,courseId:"unknown-de"}}})).toEqual({status:"rejected"});
+ expect(await processProfessionalWebhook({admin,data})).toEqual({status:"synced"});
+ const grant=records.get(enrollment);
+ expect(canReadCourse(grant,"student",id,Date.parse(data.paid_at))).toBe(true);
+ expect(canReadCourse(grant,"student",id==="it-de"?"hospitality-de":"it-de",Date.parse(data.paid_at))).toBe(false);
+ expect(await processProfessionalWebhook({admin,data})).toEqual({status:"duplicate"});
+ expect(releasePolicy(id,{purchaseEnabled:false}).purchaseAvailable).toBe(false);
+});
