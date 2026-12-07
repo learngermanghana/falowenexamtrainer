@@ -1,5 +1,6 @@
 "use strict";
 const {randomUUID}=require("crypto");
+const {sendProfessionalWelcome}=require("./professionalWelcome");
 const PRODUCT="professional_course";
 const IDS=["healthcare-de","hospitality-de","it-de","engineering-de","business-de","logistics-de","ausbildung-de"];
 const LIVE="healthcare-de";
@@ -69,6 +70,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const pairs=await Promise.all(IDS.map(async id=>[id,await policy(db,id),effectiveEnrollment((await enrolled(db,user.uid,id).get()).data())]));
   return res.json({courses:Object.fromEntries(pairs.map(([id,p])=>[id,p])),enrollments:Object.fromEntries(pairs.filter(x=>x[2]).map(([id,,e])=>[id,e]))});
  }));
+ require("./professionalAdmin").registerProfessionalAdminRoutes(app,{admin,wrap,courseFor,IDS,effectiveEnrollment,sendProfessionalWelcome});
  const authorizeProfessional=async(user,id)=>validId(id)&&owns(await profile(user),user)&&(await policy(db,id)).publishedChapters>0&&canReadCourse((await enrolled(db,user.uid,id).get()).data(),user.uid,id);
  require("./professionalMarking").registerProfessionalMarking(app,{db,wrap,courseFor,enrolled,canReadCourse,chat:(...args)=>require("./openaiClient").createChatCompletion(...args),authorize:authorizeProfessional});
  require("./professionalSpeech").registerProfessionalSpeech(app,{db,wrap,courseFor,authorize:async(user,id)=>ownerPreview(user)||await authorizeProfessional(user,id)});
@@ -106,7 +108,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
    if(order.authorizationUrl){const url=new URL(order.authorizationUrl);if(url.origin==="https://checkout.paystack.com")return res.json({authorizationUrl:url.href,reference:order.reference});}
    return res.status(409).json({error:"A checkout is already being prepared. Use Check payment status or contact support if it cannot be recovered."});
   }
-  const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET,"Content-Type":"application/json"},body:JSON.stringify({email,currency:"GHS",amount,reference,callback_url:"https://www.falowen.app/campus/professional?paymentReturn=1&courseId="+encodeURIComponent(id),metadata:{productType:PRODUCT,uid:user.uid,courseId:id}})});
+  const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET,"Content-Type":"application/json"},body:JSON.stringify({email,currency:"GHS",amount,reference,callback_url:"https://www.falowen.app/campus/professional/checkout?paymentReturn=1&courseId="+encodeURIComponent(id),metadata:{productType:PRODUCT,uid:user.uid,courseId:id}})});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok||!payload.status||payload.data?.reference!==reference||!payload.data?.authorization_url)return res.status(502).json({error:"Could not confirm checkout creation. Check payment status before retrying."});
   const url=new URL(payload.data.authorization_url);
@@ -123,13 +125,14 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const order=(await orderRef(db,reference).get()).data();
   if(!order||order.uid!==user.uid||order.courseId!==id)return res.status(403).json({error:"Payment reference does not belong to this enrollment."});
   if(order.status==="duplicate_charge_review")return res.json({status:"review_required"});
-  if(order.status==="paid"){const grant=(await enrolled(db,user.uid,id).get()).data();return res.json({status:canReadCourse(grant,user.uid,id)?"paid":"expired"});}
+  if(order.status==="paid"){const grant=(await enrolled(db,user.uid,id).get()).data();const active=canReadCourse(grant,user.uid,id);if(active&&order.welcomeStatus==="pending")await sendProfessionalWelcome({admin,reference,courseFor}).catch(()=>{});return res.json({status:active?"paid":"expired"});}
   if(!process.env.PAYSTACK_SECRET)return res.status(503).json({error:"Payment verification temporarily unavailable."});
   const response=await fetch("https://api.paystack.co/transaction/verify/"+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET}});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok||!payload.status||payload.data?.reference!==reference)return res.json({status:"pending"});
   if(payload.data.status!=="success")return res.json({status:"pending"});
   const result=await processProfessionalWebhook({admin,data:payload.data});
+  if(result.status==="synced"||result.status==="duplicate")await sendProfessionalWelcome({admin,reference,courseFor}).catch(()=>{});
   return res.json({status:["synced","duplicate"].includes(result.status)?"paid":result.status==="duplicate_charge_review"?"review_required":"pending"});
  }));
 
@@ -151,7 +154,7 @@ async function processProfessionalWebhook({admin,data}){
   if(canReadCourse(old,order.uid,order.courseId,paidAt)&&old.reference!==ref){tx.update(orderRef,{status:"duplicate_charge_review",paidAtMs:paidAt});return {status:"duplicate_charge_review"};}
   const expiresAtMs=paidAt+YEAR;
   tx.set(e,{uid:order.uid,courseId:order.courseId,status:"paid",expiresAtMs,reference:ref,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
-  tx.update(orderRef,{status:"paid",paidAtMs:paidAt,expiresAtMs});
+  tx.update(orderRef,{status:"paid",paidAtMs:paidAt,expiresAtMs,welcomeStatus:"pending"});
   return {status:"synced"};
  });
 }

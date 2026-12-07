@@ -23,3 +23,10 @@ export function parseProfessionalPage(path,course,preview=false){
  const match=/^day-([1-9]\d*)$/.exec(suffix),index=match?Number(match[1])-1:-1;
  return Number.isSafeInteger(index)&&index>=0&&index<(course?.chapters?.length||0)?{view:"lesson",chapterIndex:index}:{view:"not-found",chapterIndex:0};
 }
+
+export const professionalCheckoutPath=id=>PROFESSIONAL_HOME+"/checkout?courseId="+encodeURIComponent(id);
+export function paidProfessionalDestination(course,status,now=Date.now()){
+ if(!course)return "";
+ const enrollment=status?.enrollments?.[course.id],policy=status?.courses?.[course.id];
+ return enrollment?.status==="paid"&&Number.isFinite(enrollment.expiresAtMs)&&enrollment.expiresAtMs>now&&policy?.publishedChapters>0?professionalPagePath(course,"home"):"";
+}
