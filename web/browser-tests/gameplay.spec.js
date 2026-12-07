@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { enterGame } from "./enter-game.js";
 
 async function openGame(page, context, id) {
   await context.route("**/*", route => {
@@ -8,6 +9,7 @@ async function openGame(page, context, id) {
   await page.goto("/browser-tests/audit.html");
   await page.waitForFunction(() => window.gameAudit);
   await page.evaluate(game => window.gameAudit.open(game), id);
+  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id);
 }
 
 async function walk(page, selector, click) {
@@ -47,7 +49,6 @@ test("parcel delivery walks to the requested door without scrolling to feedback"
 
 test("map avatar walks along the road and reduced motion skips travel", async ({ page, context }) => {
   await openGame(page, context, "A1-11");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   const left = page.getByRole("button", { name: "Links", exact: true });
   await left.scrollIntoViewIfNeeded();
   await walk(page, ".city-walker", () => left.click());
@@ -101,7 +102,6 @@ test("C1 Day 3 has four focused screens and no expandable panels or text inputs"
 
 test("station dialogue sends the learner to the timetable", async ({ page, context }) => {
   await openGame(page, context, "A1-8");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   await page.locator(".city-dialogue .city-option").filter({ hasText: /nach Berlin/ }).first().click();
   const next = page.getByRole("button", { name: "Fahrplan öffnen" });
   await next.scrollIntoViewIfNeeded();
@@ -144,9 +144,19 @@ test("the park dog walks to the next landmark after the case answer", async ({ p
 
 test("the room clue moves the avatar to the lamp", async ({ page, context }) => {
   await openGame(page, context, "A1-6");
-  const lamp = page.getByRole("button", { name: "Lampe, rot" });
-  await lamp.scrollIntoViewIfNeeded();
+  const room = page.locator(".a1-scene-room");
+  const lamp = room.getByRole("button", { name: "Lampe, rot" });
+  const actor = room.locator(".game-motion-position");
+  // The story header makes the room taller than the old standalone game.
+  // Bring the whole scene into view, not just the target button, before
+  // recording motion. Otherwise the avatar can start below the viewport.
+  await room.scrollIntoViewIfNeeded();
+  await actor.scrollIntoViewIfNeeded();
+  await expect(actor).toBeInViewport({ ratio: 1 });
+  await expect(lamp).toBeInViewport({ ratio: 1 });
   await walk(page, ".a1-scene-room .game-motion-position", () => lamp.click());
+  await expect(lamp).toHaveAttribute("data-found", "true");
+  await expect(page.getByRole("button", { name: "Next round" })).toBeFocused();
 });
 
 test("the visual room game moves to the selected key", async ({ page, context }) => {
@@ -267,10 +277,6 @@ async function dragToDestination(page, target) {
 
 test("A1 supermarket entrance accepts drag and opens the shop", async ({ page, context }) => {
   await openGame(page, context, "A1-3");
-  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
-  await page.getByRole("button", { name: "5 Euro", exact: true }).click();
-  await page.getByRole("button", { name: "Weiter zur Mission" }).click();
-  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
   await dragToDestination(page, page.getByRole("button", { name: /Supermarkt betreten/ }));
   await expect(page.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeVisible();
 });

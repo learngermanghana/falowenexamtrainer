@@ -41,7 +41,7 @@ import {
 } from "../utils/devicePushTokens";
 import { getBackendUrl } from "../services/backendUrl";
 import { createOrResumeSignupAccount } from "../lib/signupAuthRecovery";
-import { checkSignupDuplicate } from "../lib/signupDuplicateCheck";
+import { checkSignupDuplicate, canDeferSignupVerification } from "../lib/signupDuplicateCheck";
 import { areSameContactNumber } from "../lib/signupContactValidation";
 import { canonicalEmail, canonicalName, canonicalPhone } from "../lib/signupIdentity";
 import { isUniversityInvitationOpen, resolveUniversityInvitation } from "../lib/universityInvitations";
@@ -629,10 +629,12 @@ export const AuthProvider = ({ children }) => {
         error.code = "auth/emergency-contact-matches-student";
         throw error;
       }
-      // Fail closed before making a new Firebase Auth user, so an alternate email
-      // cannot silently create another student profile using the same phone.
+      // Duplicate identities remain blocked. Temporary verification failures
+      // can save an authenticated application, never an active trial.
       let signupTrialPermit = "";
+      let pendingVerification = false;
       if (!["exam_preparation","professional_german"].includes(profile.courseType)) {
+        try {
         const check = await checkSignupDuplicate({
           name: profile.name || profile.firstName || "",
           email: normalizedEmail,
@@ -641,6 +643,10 @@ export const AuthProvider = ({ children }) => {
           ...(!universityInvitation ? { program, browserId: deviceId, studentCode: profile.studentCode || "" } : {}),
         });
         if (!universityInvitation) signupTrialPermit = check;
+        } catch (error) {
+          if (universityInvitation || !canDeferSignupVerification(error)) throw error;
+          pendingVerification = true;
+        }
       }
       // A previous attempt may have created Firebase Auth successfully but failed
       // before writing students/{studentCode}. Only the correct existing password
@@ -788,6 +794,51 @@ export const AuthProvider = ({ children }) => {
         payload.studentcode = studentCode;
       }
 
+      if (!universityInvitation) {
+        const pendingRef = doc(db, "pendingSignupApplications", credential.user.uid);
+        try {
+          const existingPending = await getDocFromServer(pendingRef).catch(error => {
+            // Rules must be released before the fallback. Ordinary permitted signup
+            // can still run on an older rules release.
+            if (!pendingVerification && error.code === "permission-denied") return null;
+            throw error;
+          });
+          if (existingPending?.exists() && existingPending.data().status !== "approved") {
+            const rejected = existingPending.data().status === "rejected";
+            await signOut(auth);
+            if (rejected) {
+              const error = new Error("Your registration needs admissions assistance. Contact info@falowen.app.");
+              error.code = "auth/duplicate-review-required";
+              throw error;
+            }
+            return { studentCode: existingPending.data().studentCode, pendingVerification: true };
+          }
+          if (pendingVerification) {
+            const draftKeys = ["name","firstName","middleName","lastName","certificateNameConfirmed","level","className","phone","location","countryCode","country","program","additionalProgrammeInterest","preferredInterfaceLanguage","address","emergencyContactPhone","tuitionFee","balanceDue","paystackLink","paymentIntentAmount"];
+            const draft = Object.fromEntries(draftKeys.map(key => [key, payload[key]]));
+            await runTransaction(db, async tx => {
+              const existing = await tx.get(pendingRef);
+              if (existing.exists()) {
+                if (existing.data().status !== "pending") throw new Error("Registration has already been reviewed.");
+                return;
+              }
+              tx.set(pendingRef, { uid: credential.user.uid, email: normalizedEmail, studentCode: studentId, status: "pending", profile: draft, createdAt: serverTimestamp() });
+            });
+            if (credential.user.email && !credential.user.emailVerified) {
+              await sendEmailVerification(credential.user, getActionCodeSettings()).catch(() => {});
+            }
+            await signOut(auth);
+            return { studentCode: studentId, pendingVerification: true };
+          }
+        } catch (error) {
+          await signOut(auth).catch(() => {});
+          if (error.code === "auth/duplicate-review-required") throw error;
+          const incomplete = new Error("We could not save your pending registration. Retry with the same email and password or contact admissions.");
+          incomplete.code = "auth/profile-creation-incomplete";
+          throw incomplete;
+        }
+      }
+
       try {
         // Use a create-only transaction: a previously issued student code must not
         // be silently reassigned when two signups happen to choose the same code.
@@ -909,6 +960,15 @@ export const AuthProvider = ({ children }) => {
           profileOverride ||
           (await fetchStudentProfileByUid(credential.user.uid)) ||
           (await fetchStudentProfileByEmail(normalizedEmail));
+        if (!profile) {
+          const application = await getDoc(doc(db, "pendingSignupApplications", credential.user.uid)).catch(() => null);
+          if (application?.exists() && application.data().status !== "approved") {
+            await signOut(auth).catch(() => {});
+            throw new LoginDiagnosticError(application.data().status === "pending"
+              ? "Your registration has been received and is awaiting verification. Your seven-day trial has not started."
+              : "Please contact admissions at info@falowen.app about your registration.", { code: "auth/registration-pending" });
+          }
+        }
         const accessBlockReason = getStudentAccessBlockReason(profile,await hasIndependentContracts(profile,credential.user));
         if (accessBlockReason) {
           await signOut(auth).catch((error) => console.warn("Failed to sign out blocked login", error));

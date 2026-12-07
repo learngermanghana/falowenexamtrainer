@@ -111,8 +111,7 @@ test("names and shared emergency contacts never create duplicate decisions", asy
 test("public review endpoint returns only a generic response without student details", async () => {
   let handler;
   const app = { post(path, fn) {
-    assert.equal(path, "/auth/signup-duplicate-check");
-    handler = fn;
+    if (path === "/auth/signup-duplicate-check") handler = fn;
   } };
   const records = [{ id: "secret-student-code", name: "Private Person", phone: "0241234567", email: "private@example.com" }];
   registerSignupDuplicateReviewRoutes(app, { admin: { firestore: () => fakeDb(records) } });
@@ -131,11 +130,22 @@ test("public review endpoint returns only a generic response without student det
 
  test("verification failure returns a safe support reference without exposing backend details", async () => {
   let handler;
-  registerSignupDuplicateReviewRoutes({post(path,fn){handler=fn;}}, {admin:{firestore(){throw Object.assign(new Error("private database detail"),{code:14});}}});
+  registerSignupDuplicateReviewRoutes({post(path,fn){if(path==="/auth/signup-duplicate-check")handler=fn;}}, {admin:{firestore(){throw Object.assign(new Error("private database detail"),{code:14});}}});
   const response={set(){},status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
   await handler({headers:{"x-forwarded-for":"203.0.113.42"},body:applicant},response);
   assert.equal(response.statusCode,503);
   assert.equal(response.body.code,"CHECK_UNAVAILABLE");
   assert.match(response.body.reference,/^[a-f0-9-]{36}$/);
   assert.doesNotMatch(JSON.stringify(response.body),/private database detail|ama.new@example.com/);
+});
+
+ test("pending approval requires an administrator before database access", async () => {
+  let handler;
+  registerSignupDuplicateReviewRoutes({post(path,fn){if(path==="/auth/pending-signup-review")handler=fn;}}, {admin:{
+    auth(){return {verifyIdToken:async()=>({uid:"learner",role:"student"})}},
+    firestore(){throw new Error("must not touch database")}
+  }});
+  const response={set(){},status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
+  await handler({headers:{authorization:"Bearer test"},body:{uid:"student",decision:"approved"}},response);
+  assert.equal(response.statusCode,403);
 });

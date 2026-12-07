@@ -13,11 +13,17 @@ service cloud.firestore {
       return exists(access) ? get(access).data.examOnly == true : request.auth.token.get('examOnly', false) == true;
     }
 
+    function pendingSignupReview() {
+      let application = /databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid);
+      return exists(application) && get(application).data.status != 'approved';
+    }
+
     function courseUser() {
       return signedIn() && !isExamOnly() && (
-        isStaff() ||
-        !exists(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)) ||
-        get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)).data.get('courseAccessAllowed', false) == true
+        isStaff() || (!pendingSignupReview() && (
+          !exists(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)) ||
+          get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid)).data.get('courseAccessAllowed', false) == true
+        ))
       );
     }
 
@@ -319,11 +325,15 @@ service cloud.firestore {
           resource.data.uid == request.auth.uid);
       allow list: if courseUser() && resource.data.uid == request.auth.uid &&
         resource.data.language == 'german' && resource.data.level == 'C1' && request.query.limit <= 28;
-      allow create: if courseUser() &&
-        (request.resource.data.get('recovered', false) == true || canWriteCourseWork(request.resource.data, false)) &&
+      // canWriteCourseWork already checks courseUser. Avoid repeating those
+      // document lookups and rule expressions on the same write.
+      allow create: if
+        ((request.resource.data.get('recovered', false) == true && courseUser()) ||
+          canWriteCourseWork(request.resource.data, false)) &&
         validReferenceBankEntry(request.resource.data, entryId);
-      allow update: if courseUser() &&
-        (canWriteCourseWork(request.resource.data, false) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'personalNotes', 'updatedAt'])) &&
+      allow update: if
+        (canWriteCourseWork(request.resource.data, false) ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision', 'personalNotes', 'updatedAt']) && courseUser())) &&
         resource.data.uid == request.auth.uid && validReferenceBankEntry(request.resource.data, entryId) &&
         request.resource.data.get('sourceMarkedAt', 0) >= resource.data.get('sourceMarkedAt', 0);
     }
@@ -451,6 +461,31 @@ service cloud.firestore {
       );
     }
 
+    match /pendingSignupApplications/{uid} {
+      allow get: if isOwner(uid) || signupReviewAdmin();
+      allow list: if signupReviewAdmin();
+      allow create: if isOwner(uid) && !isExamOnly()
+        && request.resource.data.keys().hasOnly(['uid','email','studentCode','status','profile','createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.studentCode is string
+        && request.resource.data.studentCode.matches('^[a-zA-Z0-9_-]{1,180}$')
+        && request.resource.data.profile is map
+        && request.resource.data.profile.keys().hasOnly(['name','firstName','middleName','lastName','certificateNameConfirmed','level','className','phone','location','countryCode','country','program','additionalProgrammeInterest','preferredInterfaceLanguage','address','emergencyContactPhone','tuitionFee','balanceDue','paystackLink','paymentIntentAmount'])
+        && request.resource.data.profile.program in ['german','swahili']
+        && request.resource.data.profile.name is string
+        && request.resource.data.profile.name.size() <= 180
+        && request.resource.data.profile.phone is string
+        && request.resource.data.profile.phone.size() <= 50
+        && request.resource.data.profile.emergencyContactPhone is string
+        && request.resource.data.profile.emergencyContactPhone.size() <= 50
+        && !exists(/databases/$(database)/documents/students/$(uid))
+        && !exists(/databases/$(database)/documents/students/$(request.resource.data.studentCode));
+      allow update, delete: if false;
+    }
+
     match /signupDiagnostics/{reference} {
       allow read: if signupReviewAdmin();
       allow write: if false;
@@ -495,6 +530,8 @@ service cloud.firestore {
       allow read: if courseUser() || (request.auth != null && (studentId == request.auth.uid || resource.data.uid == request.auth.uid || resource.data.email == request.auth.token.email));
       allow create: if signedIn() && (isStaff() || (!isExamOnly() && request.resource.data.get('courseType', 'full_course') == 'full_course' && !request.resource.data.keys().hasAny(['accountDeletionStatus', 'notificationsPausedForDeletion', 'systemDeletionTest', 'accountType', 'courseEnrollmentPreserved', 'secondaryProgram', 'coursePlacements', 'courseDiscount', 'courseCheckoutStartedAt'])
         && request.resource.data.get('uid', '') == request.auth.uid
+        && (!existsAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)) ||
+          getAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)).data.status == 'approved')
         && validSignupTrialPermit(studentId)
         && request.resource.data.get('role', 'student') == 'student'
         && request.resource.data.get('isTutor', false) == false

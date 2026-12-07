@@ -28,6 +28,11 @@ async function loadSalt(db) {
   }
   return saltPromise;
 }
+async function getSignupNetworkReviewRef(db,{email,phoneIdentity,program}) {
+  const key = await loadSalt(db);
+  const identity = hash(key,"application:"+program+":"+String(email || "").trim().toLowerCase()+":"+phoneIdentity);
+  return db.collection("signupRegistrationReviews").doc(identity);
+}
 async function reviewSignupNetwork({db,application,program,browserId,ip,studentCode,now=Date.now(),salt,emailIdentity,phoneIdentity}) {
   if (!["german","swahili"].includes(program)) throw new Error("invalid_program");
   const email = application.email.trim().toLowerCase();
@@ -72,7 +77,7 @@ async function reviewSignupNetwork({db,application,program,browserId,ip,studentC
         expiresAt:new Date(now+90*DAY),
       },{merge:true});
     }
-    if (hold) return {hold:true};
+    if (hold) return {hold:true, status};
     // A reservation avoids racing two signups in the same browser. An abandoned
     // signup can produce a review flag; admins can approve legitimate cases.
     for (const [ref,snap,days] of [[browserRef,browserSnap,90],[ipRef,ipSnap,1]]) {
@@ -85,4 +90,4 @@ async function reviewSignupNetwork({db,application,program,browserId,ip,studentC
     return {hold:false,permit};
   });
 }
-module.exports={reviewSignupNetwork,observedSignupIp};
+module.exports={reviewSignupNetwork,observedSignupIp,getSignupNetworkReviewRef};

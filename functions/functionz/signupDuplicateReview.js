@@ -1,6 +1,6 @@
 "use strict";
 const { randomUUID } = require("node:crypto");
-const { reviewSignupNetwork, observedSignupIp } = require("./signupNetworkReview");
+const { reviewSignupNetwork, observedSignupIp, getSignupNetworkReviewRef } = require("./signupNetworkReview");
 
 // Public registration review: compare private student records on the server.
 // Never return matched names, emails, phone numbers, codes, or record counts.
@@ -81,7 +81,7 @@ function matchesExisting(application, student) {
   return Boolean((email && studentEmail === email) || (primary && studentPhone === primary));
 }
 
-async function findProbableDuplicate(db, rawApplication) {
+async function findProbableDuplicate(db, rawApplication, transaction = null) {
   const application = validatedApplication(rawApplication);
   if (!application) throw new Error("invalid_signup_identity");
   const students = db.collection("students");
@@ -105,7 +105,7 @@ async function findProbableDuplicate(db, rawApplication) {
     }
     return false;
   };
-  for (const snapshot of await Promise.all(directQueries.map(query => query.get()))) {
+  for (const snapshot of await Promise.all(directQueries.map(query => transaction ? transaction.get(query) : query.get()))) {
     if (checkSnapshot(snapshot)) return true;
   }
 
@@ -125,6 +125,86 @@ function allowedRequest(req) {
 }
 
 function registerSignupDuplicateReviewRoutes(app, { admin }) {
+  app.post("/auth/pending-signup-review", async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    let reviewer;
+    try {
+      reviewer = await admin.auth().verifyIdToken(String(req.headers.authorization || "").replace(/^Bearer /i, ""));
+      if (!(reviewer.admin === true || reviewer.role === "admin" ||
+          (reviewer.email_verified === true && reviewer.email === "moxflex@gmail.com"))) return res.status(403).json({error:"Admin access required."});
+    } catch { return res.status(401).json({error:"Sign in as an administrator."}); }
+    const uid = String(req.body?.uid || "");
+    const decision = req.body?.decision;
+    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(uid) || !["approved","rejected"].includes(decision)) return res.status(422).json({error:"Invalid decision."});
+    const db = admin.firestore();
+    const ref = db.collection("pendingSignupApplications").doc(uid);
+    try {
+      const authUser = decision === "approved" ? await admin.auth().getUser(uid) : null;
+      // Resolve the existing browser review outside the transaction. If it
+      // cannot be checked, approval remains safely pending.
+      const initial = (await ref.get()).data();
+      const networkRef = initial?.profile && validatedApplication({...initial.profile,email:initial.email})
+        ? await getSignupNetworkReviewRef(db,{email:initial.email,phoneIdentity:canonicalPhone(initial.profile.phone),program:initial.profile.program})
+        : null;
+      const outcome = await db.runTransaction(async tx => {
+        const snapshot = await tx.get(ref);
+        const row = snapshot.data();
+        if (!row || row.status !== "pending") return {status:409,error:"This registration is no longer pending."};
+
+        const network = networkRef ? await tx.get(networkRef) : null;
+        if (decision === "rejected") {
+          if (network?.data()?.status === "pending") tx.update(networkRef,{status:"rejected",reviewedAt:new Date(),reviewedBy:reviewer.uid});
+          tx.set(ref,{uid,studentCode:row.studentCode,status:"rejected",reviewedAt:new Date(),reviewedBy:reviewer.uid});
+          return {status:200};
+        }
+        if (network?.data()?.status === "rejected") return {status:409,error:"An earlier browser review rejected this registration. Contact admissions support."};
+        const draft = row.profile || {};
+        const email = String(row.email || "").toLowerCase();
+        const input = {...draft,email};
+        if (row.uid !== uid || authUser.disabled || authUser.email?.toLowerCase() !== email ||
+            !validatedApplication(input) || !["german","swahili"].includes(draft.program) ||
+            !["A1","A2","B1","B2","C1","C2"].includes(draft.level) ||
+            !/^[a-zA-Z0-9_-]{1,180}$/.test(row.studentCode || "")) return {status:422,error:"Verify the applicant's account and course details."};
+        const studentRef = db.collection("students").doc(row.studentCode);
+        const existingCode = await tx.get(studentRef);
+        const existingUid = await tx.get(db.collection("students").where("uid","==",uid).limit(1));
+        if (existingCode.exists || !existingUid.empty || await findProbableDuplicate(db,input,tx)) return {status:409,error:"An existing student identity was found. Resolve the duplicate before approving."};
+        // Copy only admissions fields; security, payment and trial state are server-owned.
+        const text = (key,max=180) => String(draft[key] || "").trim().slice(0,max);
+
+        const now = new Date();
+        const end = new Date(now.getTime()+7*86400000);
+        const purge = new Date(end.getTime()+30*86400000);
+        const tuition = draft.program === "german" ? req.body?.tuitionFee : null;
+        if (draft.program === "german" && (typeof tuition !== "number" || !Number.isFinite(tuition) || tuition <= 0 || tuition > 100000)) return {status:422,error:"Confirm the correct German tuition before approving."};
+        const name = text("name");
+        const phone = text("phone",50);
+        const emergency = text("emergencyContactPhone",50);
+        tx.create(studentRef,{
+          uid,studentCode:row.studentCode,studentcode:row.studentCode,email,authEmail:email,
+          name,fullName:name,firstName:text("firstName"),middleName:text("middleName"),lastName:text("lastName"),
+          certificateNameConfirmed:draft.certificateNameConfirmed === true,
+          emailIdentity:canonicalEmail(email),nameIdentity:canonicalName(name),phoneIdentity:canonicalPhone(phone),
+          emergencyContactPhoneIdentity:canonicalPhone(emergency),phone,emergencyContactPhone:emergency,
+          role:"student",courseType:"full_course",program:draft.program,level:draft.level,className:text("className"),
+          address:text("address",500),location:text("location"),country:text("country"),countryCode:text("countryCode",4),
+          additionalProgrammeInterest:["german","swahili"].includes(draft.additionalProgrammeInterest) && draft.additionalProgrammeInterest !== draft.program ? draft.additionalProgrammeInterest : "",
+          preferredInterfaceLanguage:["en","de","fr","sw"].includes(draft.preferredInterfaceLanguage) ? draft.preferredInterfaceLanguage : "en",
+          status:"pending",paymentStatus:"pending",initialPaymentAmount:0,tuitionFee:tuition,balanceDue:tuition,
+          paystackLink:"",paymentIntentAmount:null,contractStart:"",contractEnd:"",contractTermMonths:0,
+          trialStatus:"active",trialStartedAt:now,trialUsedAt:now,trialEndsAt:end,trialPurgeAt:purge,
+          joined_at:now.toISOString(),updated_at:now,syncedToSheets:false,about:""
+        });
+        if (network?.data()?.status === "pending") tx.update(networkRef,{status:"approved",reviewedAt:now,reviewedBy:reviewer.uid});
+        tx.set(ref,{uid,studentCode:row.studentCode,status:"approved",reviewedAt:now,reviewedBy:reviewer.uid});
+        return {status:200};
+      });
+      return res.status(outcome.status).json(outcome.error ? {error:outcome.error} : {ok:true});
+    } catch(error) {
+      console.warn("pending_signup_review_failed", String(error?.code || "unknown"));
+      return res.status(503).json({error:"Verification could not be completed. Registration remains pending."});
+    }
+  });
   app.post("/auth/signup-duplicate-check", async (req, res) => {
     res.set("Cache-Control", "no-store");
     const reference = randomUUID();
@@ -171,6 +251,7 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
         emailIdentity: canonicalEmail(req.body.email), phoneIdentity: canonicalPhone(req.body.phone),
         ip: observedSignupIp(req),
       });
+      if (network.hold && network.status === "pending") return res.status(202).json({ code: "NETWORK_REVIEW_PENDING" });
       if (network.hold) return fail(409, "REVIEW_REQUIRED", REVIEW_MESSAGE, "NETWORK_REVIEW_HOLD");
       return res.status(200).json({ code: "CLEAR", permit: network.permit });
     } catch (error) {
