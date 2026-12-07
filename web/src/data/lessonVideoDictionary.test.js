@@ -202,3 +202,14 @@ test("removes duplicate videos and preserves chapter ordering", () => {
    expect(resources).toEqual(expect.arrayContaining([expect.objectContaining({ key: "a1-day10-possessive-articles-ai-video", chapter: "6", url: "https://youtu.be/m8FnTId0xpI" })]));
    expect(resources.some(resource => resource.url.includes("7h0XURhtGFg"))).toBe(false);
  });
+
+
+test("A1 Day 20 chapter 12.3 uses the revised letter-writing AI lecture and preserves the teacher lecture", () => {
+  const resources = getLessonVideoResources("A1", 20, { day: 20, chapter: "12.3" });
+  expect(resources).toEqual(expect.arrayContaining([
+    expect.objectContaining({ chapter: "12.3", url: "https://youtu.be/mgfauvqhoCI" }),
+    expect.objectContaining({ key: "a1-day20-letter-writing-ai-video", chapter: "12.3", url: "https://youtu.be/gDV9-YFbzpI" }),
+  ]));
+  expect(resources.filter(resource => resource.url === "https://youtu.be/gDV9-YFbzpI")).toHaveLength(1);
+  expect(resources.some(resource => resource.url.includes("mTwDMOAEMTU"))).toBe(false);
+});
