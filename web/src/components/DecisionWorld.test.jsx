@@ -148,3 +148,22 @@ test("C1 lifelong learning game distinguishes completion rate from causes",()=>{
  expect(container.querySelectorAll("button")).toHaveLength(1);
  expect(readGameStars("sweep",id)).toBe(1);
  });
+
+test.each(Array.from({length:28},(_,i)=>i+1))("B2 day %i is three tap-only rounds and one result screen",day=>{
+ const id="B2:"+day,world=getDecisionWorld(id);
+ expect(world.rounds).toHaveLength(3);
+ const {container}=render(<DecisionWorld id={id} storageKey="b2-sweep"/>);
+ for(let i=0;i<3;i++){
+  expect(container.querySelector("details,textarea,input,select")).toBeNull();
+  expect(screen.getByText("Seite "+(i+1)+"/4")).toBeVisible();
+  fireEvent.click(screen.getByRole("button",{name:world.rounds[i].choices[0][0]}));
+  fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
+  expect(container.querySelectorAll("button")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button",{name:i===2?"Bilanz ansehen":"Weiter"}));
+ }
+ expect(screen.getByText("Seite 4/4")).toBeVisible();
+ expect(screen.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeVisible();
+ expect(container.querySelector("details,textarea,input,select")).toBeNull();
+ expect(container.querySelectorAll("button")).toHaveLength(1);
+ expect(readGameStars("b2-sweep",id)).toBe(1);
+});

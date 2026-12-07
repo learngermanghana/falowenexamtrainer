@@ -174,12 +174,23 @@ test("planning dialogue changes expression on retry without moving to the next s
   await expect(npc).toHaveAttribute("data-expression", "retry");
 });
 
-test("scenario feedback walks to completion and shows the happy expression", async ({ page, context }) => {
+test("B2 Day 22 confirms three decisions and walks to completion", async ({ page, context }) => {
   await openGame(page, context, "B2:22");
-  const answer = page.getByRole("button", { name: /Könnten Sie mir bis Freitag mitteilen/ });
-  await answer.scrollIntoViewIfNeeded();
-  await walk(page, ".advanced-scene-view .game-motion-position", () => answer.click());
-  await expect(page.locator(".advanced-game-scene .avatar-art")).toHaveAttribute("data-expression", "happy");
+  const game=page.locator("[data-b2-focused]");
+  const answer=game.getByRole("button", {name:/Könnten Sie mir bis Freitag mitteilen/});
+  await answer.click();
+  await walk(page, ".advanced-scene-view .game-motion-position", () => game.getByRole("button",{name:"Antwort bestätigen"}).click());
+  await expect(game.getByRole("button",{name:"Weiter",exact:true})).toBeVisible();
+  await game.getByRole("button",{name:"Weiter",exact:true}).click();
+  for(const action of ["Weiter","Bilanz ansehen"]){
+    await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
+    await game.getByRole("button",{name:"Antwort bestätigen"}).click();
+    await expect(game.getByRole("button")).toHaveCount(1);
+    await game.getByRole("button",{name:action,exact:true}).click();
+  }
+  await expect(game.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeVisible();
+  await expect(page.locator(".advanced-game-scene .avatar-art")).toHaveAttribute("data-expression","happy");
+  await expect(game.locator("details,textarea,input,select")).toHaveCount(0);
 });
 
 test("world mission walks to the information counter", async ({ page, context }) => {
@@ -267,7 +278,6 @@ test("A1 supermarket entrance accepts drag and opens the shop", async ({ page, c
 for (const [id, target, feedback] of [
   ["A2:1", /^Leon/, /Auftrag erfüllt/],
   ["B1:4", /^Wohnung A:/, /730 € Warmmiete/],
-  ["B2:4", /^3\.000 € monatlich/, /konkreter Weg/],
 ]) {
   test(id + " dragging to a destination uses the normal gameplay result", async ({ page, context }) => {
     await openGame(page, context, id);
@@ -296,3 +306,13 @@ test("A2 railway accepts keyboard platform selection", async ({ page, context })
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toHaveText("Du bist eingestiegen.");
 });
+
+ test("B2 career decision supports keyboard tap and one confirm action",async ({page,context})=>{
+ await openGame(page,context,"B2:4");
+ const game=page.locator("[data-b2-focused]");
+ await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
+ await game.getByRole("button",{name:"Antwort bestätigen"}).focus();
+ await page.keyboard.press("Enter");
+ await expect(game.getByRole("status",{name:"Folge deiner Entscheidung"})).toBeFocused();
+ await expect(game.getByRole("button",{name:"Weiter"})).toBeVisible();
+ });

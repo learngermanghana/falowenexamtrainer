@@ -68,7 +68,7 @@ export function decisionTotals(choices, count) {
 }
 
 export default function DecisionWorld({ id, storageKey, world = getDecisionWorld(id), language = "de" }) {
-  if (language === "de" && id.startsWith("C1:") && world) return <C1FocusedGame key={id+":"+storageKey} id={id} storageKey={storageKey} world={world}/>;
+  if (language === "de" && /^(B2|C1):/.test(id) && world) return <C1FocusedGame key={id+":"+storageKey} id={id} storageKey={storageKey} world={world}/>;
   return <LegacyDecisionWorld key={id+":"+storageKey} id={id} storageKey={storageKey} world={world} language={language}/>;
 }
 
