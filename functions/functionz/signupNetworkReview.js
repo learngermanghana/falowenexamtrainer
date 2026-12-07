@@ -72,7 +72,7 @@ async function reviewSignupNetwork({db,application,program,browserId,ip,studentC
         expiresAt:new Date(now+90*DAY),
       },{merge:true});
     }
-    if (hold) return {hold:true};
+    if (hold) return {hold:true, status};
     // A reservation avoids racing two signups in the same browser. An abandoned
     // signup can produce a review flag; admins can approve legitimate cases.
     for (const [ref,snap,days] of [[browserRef,browserSnap,90],[ipRef,ipSnap,1]]) {

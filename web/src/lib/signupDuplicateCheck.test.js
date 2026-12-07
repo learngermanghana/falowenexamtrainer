@@ -1,4 +1,4 @@
-import { checkSignupDuplicate } from "./signupDuplicateCheck";
+import { checkSignupDuplicate, canDeferSignupVerification } from "./signupDuplicateCheck";
 
 describe("fail-closed registration duplicate check", () => {
   const applicant = {
@@ -72,4 +72,11 @@ test("a full-course trial needs a server-issued permit", async () => {
     await expect(checkSignupDuplicate({})).rejects.toMatchObject({message:expect.stringContaining(reference)});
     await expect(checkSignupDuplicate({})).rejects.not.toThrow("private backend detail");
   } finally { global.fetch = oldFetch; }
+});
+
+ test.each(["REQUEST_FAILED","INVALID_RESPONSE","MISSING_PERMIT","HTTP_503","NETWORK_REVIEW_PENDING"])("allows only a pending application after %s", reason => {
+  expect(canDeferSignupVerification({code:"auth/duplicate-check-unavailable",signupReason:reason})).toBe(true);
+});
+ test.each(["HTTP_422","HTTP_429","REVIEW_REQUIRED"])("does not defer %s", reason => {
+  expect(canDeferSignupVerification({code:"auth/duplicate-check-unavailable",signupReason:reason})).toBe(false);
 });

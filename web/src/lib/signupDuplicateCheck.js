@@ -11,6 +11,10 @@ const registrationError = (code, message, result, reason) => {
   return error;
 };
 
+export function canDeferSignupVerification(error) {
+  return error?.code === "auth/duplicate-check-unavailable" && /^(REQUEST_FAILED|INVALID_RESPONSE|MISSING_PERMIT|NETWORK_REVIEW_PENDING|HTTP_5\d\d)$/.test(error.signupReason || "");
+}
+
 export async function checkSignupDuplicate({ name, email, phone, emergencyContactPhone, program, browserId, studentCode }) {
   let response;
   try {
@@ -30,6 +34,9 @@ export async function checkSignupDuplicate({ name, email, phone, emergencyContac
   }
 
   const result = await Promise.resolve().then(() => response.json()).catch(() => null);
+  if (response.status === 202 && result?.code === "NETWORK_REVIEW_PENDING") {
+    throw registrationError("auth/duplicate-check-unavailable", "Registration requires a manual review.", result, "NETWORK_REVIEW_PENDING");
+  }
   if (response.status === 409) {
     throw registrationError("auth/duplicate-review-required", REVIEW_MESSAGE, result, "REVIEW_REQUIRED");
   }
@@ -46,7 +53,7 @@ export async function checkSignupDuplicate({ name, email, phone, emergencyContac
   }
   if (program) {
     if (!/^[a-f0-9]{48}$/.test(result.permit || "")) {
-      throw registrationError("auth/duplicate-check-unavailable", UNAVAILABLE_MESSAGE);
+      throw registrationError("auth/duplicate-check-unavailable", UNAVAILABLE_MESSAGE, result, "MISSING_PERMIT");
     }
     return result.permit;
   }

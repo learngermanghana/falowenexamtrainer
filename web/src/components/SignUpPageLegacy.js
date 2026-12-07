@@ -565,6 +565,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         contractEnd: "",
         contractTermMonths: 0,
       });
+      if (signupReceipt?.pendingVerification) {
+        const pendingMessage = "Registration received. Your details are saved and admissions will review them. Your seven-day trial will begin after approval. You do not need to register again.";
+        setMessage(pendingMessage);
+        showToast(pendingMessage, "success");
+        return;
+      }
       // Send the lead only AFTER the Auth account and student profile were both
       // confirmed. A failed attempt stays a draft, not a registered student.
       try {
