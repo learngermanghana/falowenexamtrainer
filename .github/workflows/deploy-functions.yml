@@ -1,16 +1,63 @@
 name: Deploy Falowen Exam Trainer API
 
-# Deployment is deliberately manual: merging a PR must not publish backend code
-# or unexpectedly consume Firebase/Cloud Run resources. Verification runs in CI.
+# Automatic production releases are limited to backend runtime and canonical
+# assessment inputs. UI-only, test-only and documentation changes do not deploy.
+# Set FALOWEN_AUTO_BACKEND_DEPLOY_DISABLED=true to pause automatic releases;
+# workflow_dispatch on main remains available for recovery.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "!functions/**/__tests__/**"
+      - "!functions/**/tests/**"
+      - "!functions/**/__mocks__/**"
+      - "!functions/**/*.test.*"
+      - "!functions/**/*.spec.*"
+      - "!functions/**/jest.config.*"
+      - "!functions/**/docs/**"
+      - "!functions/**/*.md"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/generateFunctionMarkingTasks.mjs"
+      - "scripts/generateAssessmentTaskRegistry.mjs"
+      - "scripts/patchResubmissionReviewGate.mjs"
+      - "scripts/verifyAdminMarkingFeed.mjs"
+      - "web/src/data/a2GoetheWritingTasks.js"
+      - "web/src/data/b1WritingTasks.js"
+      - "web/src/data/writingLetters.js"
+      - "web/src/data/writingExamPrompts.js"
+      - "web/src/data/examWritingWorkspace.js"
+      - "web/src/data/c1ExamDiscussionTasks.js"
+      - "web/src/data/c1ExamFormalEmailTasks.js"
+      - "web/src/data/speakingDictionary.js"
+      - "web/src/data/a1FinalMockWritingTask.js"
+      - "web/src/data/a2Mock2Schreiben.js"
+      - "web/src/data/a2Mock2Speaking.js"
+      - "web/src/data/a1FinalMock2Data.js"
+      - "web/src/data/a1FinalMock3Data.js"
+      - "web/src/data/a1ExamHorenSample2.js"
+      - "web/src/data/a1ExamHorenSample3.js"
+      - "web/src/data/b1FinalMockData.js"
+      - "web/src/data/b2FinalMockData.js"
+      - "web/src/components/A1Day20LetterWritingWorkbookPage.js"
+      - "web/src/components/A1GoetheWritingMockPreview.jsx"
+      - "web/src/components/A1GoetheSpeakingMockPreview.jsx"
+      - "web/src/components/A2GoetheWritingMockPreview.jsx"
+      - "web/src/components/A2FinalMockSpeaking.jsx"
+      - "web/src/components/AssignmentSubmissionPage.js"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: falowenexamtrainer-firebase-api
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FALOWEN_AUTO_BACKEND_DEPLOY_DISABLED != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -25,6 +72,16 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          # A queued run may replace an earlier pending run. Test and deploy the
+          # latest main snapshot rather than publishing an obsolete revision.
+          ref: main
+          persist-credentials: false
+
+      - name: Record release revision
+        run: |
+          git rev-parse HEAD
+          echo "Firebase release revision: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -46,9 +103,14 @@ jobs:
       - name: Apply resubmission review gate
         run: node scripts/patchResubmissionReviewGate.mjs
 
+      - name: Verify selective deployment policy
+        run: node --test tests/selective-firebase-release.test.cjs
+
       - name: Validate committed functions source
         working-directory: functions
         run: |
+          node --test __tests__/signupDuplicateReview.test.js __tests__/signupNetworkReview.test.js
+          npx --no-install jest --runInBand functionz/professionalCommerce.test.js functionz/professionalMarking.test.js functionz/professionalWelcome.test.js
           node --test __tests__/enrollmentCleanupProtection.test.cjs
           npx --no-install jest --runInBand functionz/tests/mockCommerce.test.js functionz/tests/entitlementService.test.js
           node --test functionz/tests/verifiedTutorSpeaking.test.cjs __tests__/accountDeletion.test.cjs __tests__/deletionNotifications.test.cjs functionz/tests/a1TutorCardsBundle.test.cjs functionz/tests/b1Day25ClassAudio.test.js functionz/tests/a2Day18BankAudio.test.js functionz/tests/a2Day20ReklamationAudio.test.js
@@ -119,7 +181,7 @@ jobs:
 
       - name: Activate verified A1 book checkout after API deployment
         # Book commerce is a separate release. Deploying unrelated exam mocks must not activate sales.
-        if: ${{ vars.FALOWEN_BOOK_PAYMENTS_RELEASE_APPROVED == 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && vars.FALOWEN_BOOK_PAYMENTS_RELEASE_APPROVED == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
