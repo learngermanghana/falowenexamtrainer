@@ -5,6 +5,14 @@ import { isReferenceEntry } from "../lib/referenceBank";
 import { saveReferenceEntry } from "../services/referenceBank";
 import { styles } from "../styles";
 
+function referenceSaveMessage(error) {
+  return error?.code === "permission-denied"
+    ? "Active German C1 course access is required to save this entry."
+    : error?.code === "unavailable"
+      ? "Reconnect to save this entry."
+      : error?.message || "Could not save this entry. Try again.";
+}
+
 function SaveReferenceBankAction({ entry, user, pendingSave }) {
   const [state, setState] = useState({ busy: false, saved: false, message: "" });
 
@@ -14,11 +22,7 @@ function SaveReferenceBankAction({ entry, user, pendingSave }) {
       const result = await saveReferenceEntry(user, entry);
       setState({ busy: false, saved: true, message: `Reference Bank entry ${result}.` });
     } catch (error) {
-      const message = error.code === "permission-denied"
-        ? "Active German C1 course access is required to save this entry."
-        : error.code === "unavailable"
-          ? "Reconnect to save this entry."
-          : error.message || "Could not save this entry. Try again.";
+      const message = referenceSaveMessage(error);
       setState({ busy: false, saved: false, message });
     }
   }, [entry, user]);
@@ -30,7 +34,7 @@ function SaveReferenceBankAction({ entry, user, pendingSave }) {
     pendingSave.then(result => {
       if (active) setState({ busy: false, saved: true, message: `Reference Bank entry ${result}.` });
     }, error => {
-      if (active) setState({ busy: false, saved: false, message: error.message || "Could not save revision. Try again." });
+      if (active) setState({ busy: false, saved: false, message: referenceSaveMessage(error) });
     });
     return () => { active = false; };
   }, [pendingSave, save]);
