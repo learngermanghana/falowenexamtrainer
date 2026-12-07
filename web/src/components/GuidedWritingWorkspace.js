@@ -1,6 +1,7 @@
 import { C1_FORMAL_EMAIL_TEMPLATE, C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
-import { referenceRequest } from "../lib/referenceBank";
+import { referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
+import { saveReferenceEntry } from "../services/referenceBank";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
@@ -557,9 +558,12 @@ export default function GuidedWritingWorkspace({
         analysisUpdatedAt: new Date().toISOString(),
       }));
       setWritingHistory((old) => dedupeAttempts([historyRecord, ...old]));
-      if (data.referenceMaterials) setReferenceResult({
-        uid: userId, entry: data.referenceMaterials, draft, key: historyRecord.createdAt,
-      });
+      const referenceEntry = referenceRequest({ user, level: config.level, day: lessonDay, program: studentProfile?.program }) ? referenceFromMarkedAttempt(historyRecord) : null;
+      if (userId && referenceEntry) {
+        const pendingSave = saveReferenceEntry(user, referenceEntry);
+        pendingSave.catch(() => {}); // UI retry and history sync recover a failed write.
+        setReferenceResult({ uid: userId, entry: referenceEntry, draft, key: historyRecord.id, pendingSave });
+      }
       await saveWritingAttempt({
         userId,
         studentCode,

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { B2_WRITE_DAYS } from "../data/b2WritingTasks";
 import { styles } from "../styles";
 import { InfoBox } from "./ui";
 import { useTimedAssignment } from "./SharedTimedAssignment";
@@ -2851,6 +2852,15 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
         {automaticSubmissionId ? <AutomaticMarkingStatus result={automaticResult} delayed={automaticResultDelayed} /> : null}
 
+        {hasSelectedAssignment && (isSelectedLocked || confirmationLocked) && Number(selectedDayNumber) >= 1 && Number(selectedDayNumber) <= 28 &&
+          (selectedAssignmentLevel === "C1" || (selectedAssignmentLevel === "B2" && B2_WRITE_DAYS.includes(Number(selectedDayNumber)))) && (
+          <div style={{ ...styles.helperCard, display: "grid", gap: 8 }}>
+            <strong>Continue practising</strong>
+            <p style={{ margin: 0 }}>Your official submission stays unchanged. Write and analyse a new practice text without changing your recorded grade.</p>
+            <Link style={{ ...styles.secondaryButton, width: "fit-content" }} to={`/campus/course/lesson/${selectedAssignmentLevel}/${Number(selectedDayNumber)}?view=write`}>Practise again</Link>
+            {selectedAssignmentLevel === "C1" && <Link to="/campus/course?referenceBank=1">Open Reference Bank</Link>}
+          </div>
+        )}
         <form style={{ display: "grid", gap: 12 }} onSubmit={handleSubmit}>
           {isWorkbookSubmissionContext ? (
             <div
