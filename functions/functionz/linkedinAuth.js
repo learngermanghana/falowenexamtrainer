@@ -7,7 +7,7 @@ const digest = s => crypto.createHash("sha256").update(s).digest("hex");
 const random = () => crypto.randomBytes(32).toString("base64url");
 const equal = (a,b) => typeof a === "string" && typeof b === "string" && Buffer.byteLength(a) === Buffer.byteLength(b) && crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
 const config = () => {
-  if (process.env.LINKEDIN_LOGIN_ENABLED !== "true" || !process.env.LINKEDIN_CLIENT_ID || !process.env.LINKEDIN_CLIENT_SECRET || process.env.LINKEDIN_REDIRECT_URI !== REDIRECT) return null;
+  if (!process.env.LINKEDIN_CLIENT_ID || !process.env.LINKEDIN_CLIENT_SECRET || (process.env.LINKEDIN_REDIRECT_URI || REDIRECT) !== REDIRECT) return null;
   return { id: process.env.LINKEDIN_CLIENT_ID, secret: process.env.LINKEDIN_CLIENT_SECRET };
 };
 const sign = (value, secret) => crypto.createHmac("sha256",secret).update("falowen-linkedin-v1:"+value).digest("base64url");
