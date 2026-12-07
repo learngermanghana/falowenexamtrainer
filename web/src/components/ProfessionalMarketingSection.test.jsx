@@ -10,7 +10,7 @@ test("homepage exposes seven dedicated professional course links and a catalogue
  for(const c of marketing.courses){
   expect(screen.getByText(c.label).closest("a")).toHaveAttribute("href","/professional-german/"+c.slug);
  }
- expect(screen.getByText("Planned price: GH₵499 per course")).toBeInTheDocument();
+ expect(screen.getByText("Price: GH₵499 per course")).toBeInTheDocument();
  expect(screen.queryByRole("button",{name:/pay/i})).not.toBeInTheDocument();
 });
 

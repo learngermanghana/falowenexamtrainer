@@ -273,8 +273,10 @@ describe("three-step signup", () => {
     mockSignup.mockResolvedValueOnce({studentCode:"professional"});
     render(<SignUpPage />); await fillAccount();
     await userEvent.click(screen.getByRole("button",{name:/Continue to your learning/}));
-    await userEvent.click(screen.getByRole("radio", { name: "Professional German (B1–B2)" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Professional German (A2–C1)" }));
     expect(screen.getByLabelText("Professional course")).toHaveValue("healthcare-de");
+    await userEvent.selectOptions(screen.getByLabelText("Professional course"), "it-de");
+    expect(screen.getByLabelText("Professional course")).toHaveValue("it-de");
     expect(screen.getByText(/Full verified payment is required before learning/)).toBeInTheDocument();
     expect(screen.getByText("GH₵499")).toBeInTheDocument();
     expect(screen.queryByRole("button",{name:/A1 Test Class|Pay full fee now/})).toBeNull();
@@ -282,14 +284,14 @@ describe("three-step signup", () => {
     expect(screen.queryByLabelText("Emergency contact phone")).toBeNull();
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(screen.getByRole("button",{name:"Create professional account"}));
-    await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"healthcare-de"}));
+    await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"it-de"}));
   });
   it("shows three mutually exclusive course cards and explains level-specific enrolment", async () => {
     render(<SignUpPage />); await fillAccount();
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
     const language = screen.getByRole("radio", { name: "Language Courses (A1–C2)" });
     const exams = screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" });
-    const professional = screen.getByRole("radio", { name: "Professional German (B1–B2)" });
+    const professional = screen.getByRole("radio", { name: "Professional German (A2–C1)" });
     await userEvent.click(language);
     expect(language).toBeChecked();
     expect(screen.getByText("Tuition and enrolment apply to your selected level.")).toBeVisible();
@@ -309,6 +311,15 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
     expect(screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" })).toBeChecked();
     expect(screen.getByLabelText("German exam level")).toHaveValue("C2");
+  });
+  it("honors the requested industry over an older saved application", async () => {
+    window.localStorage.setItem("falowen:public-application-draft", JSON.stringify({ courseType: "full_course", professionalCourseId: "healthcare-de" }));
+    window.history.replaceState({}, "", "/signup?professionalCourseId=it-de");
+    render(<SignUpPage />);
+    await fillAccount();
+    await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
+    expect(screen.getByRole("radio", { name: "Professional German (A2–C1)" })).toBeChecked();
+    expect(screen.getByLabelText("Professional course")).toHaveValue("it-de");
   });
   it("requires course type and class on step two", async () => {
     render(<SignUpPage />); await fillAccount();
