@@ -25,5 +25,6 @@ test("A1 and B2 cover every configured teaching day without duplicating lessons"
  expect([...new Set(a1.map(card => card.day))]).toEqual(Array.from({ length: 22 }, (_, index) => index + 1));
  expect(a1.filter(card => card.day === 16)).toHaveLength(2);
  expect(b2.map(card => card.day)).toEqual(Array.from({ length: 28 }, (_, index) => index + 1));
- expect(b2.filter(card => getDecisionWorld(card.id))).toHaveLength(20);
+ expect(b2.filter(card => getDecisionWorld(card.id))).toHaveLength(28);
+ expect(b2.every(card=>!card.practice)).toBe(true);
 });
