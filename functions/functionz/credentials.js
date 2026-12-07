@@ -28,6 +28,7 @@ async function publishCredential(db, uid, course, { consent, studentName } = {})
     const deletion = (await tx.get(db.collection("accountDeletionRequests").doc(uid))).data();
     if (["pending", "processing", "completed"].includes(deletion?.status)) throw new Error("Account deletion blocks publication");
     const previous = (await tx.get(index)).data();
+    if (previous?.academicRevoked) throw new Error("Credential academically revoked");
     if (previous && validId(previous.id)) {
       const existing = (await tx.get(db.collection(COLLECTION).doc(previous.id))).data();
       if (existing && existing.ownerUid === uid && existing.published === true) return publicView(previous.id, existing);
@@ -60,7 +61,38 @@ async function revokeCredential(db, uid, id) {
   });
 }
 
+async function academicallyRevoke(db, id, actorUid) {
+  if (!validId(id)) return false;
+  return db.runTransaction(async tx => {
+    const ref = db.collection(COLLECTION).doc(id);
+    const record = (await tx.get(ref)).data();
+    if (!record) return false;
+    const index = db.collection(INDEX).doc(ownerKey(record.ownerUid, record.courseId));
+    const current = (await tx.get(index)).data();
+    const currentRef = current?.id && validId(current.id) && current.id !== id ? db.collection(COLLECTION).doc(current.id) : null;
+    const currentRecord = currentRef ? (await tx.get(currentRef)).data() : null;
+    const update = { published: false, studentName: null, academicRevokedAt: new Date().toISOString(), academicRevokedBy: actorUid };
+    tx.update(ref, update);
+    if (currentRecord?.ownerUid === record.ownerUid && currentRecord.courseId === record.courseId) tx.update(currentRef, update);
+    tx.set(index, { id: current?.id || id, ownerUid: record.ownerUid, academicRevoked: true });
+    return true;
+  });
+}
+
 function registerCredentialRoutes(app, { requireAuthenticatedUser, getFirestoreSafe }) {
+  app.post("/admin/credentials/:id/revoke", async (req,res) => {
+    res.set("Cache-Control","private, no-store");
+    try {
+      const user = await requireAuthenticatedUser(req,res,{allowGuest:false});
+      if (!user) return;
+      if (!(user.admin === true || user.role === "admin")) return res.status(403).json({error:"Administrator permission required."});
+      if (req.body?.confirmation !== "REVOKE") return res.status(400).json({error:"Explicit revocation confirmation required."});
+      const db = getFirestoreSafe();
+      if (!db) return res.status(503).json({error:"Credential service unavailable."});
+      if (!await academicallyRevoke(db,req.params.id,user.uid)) return res.status(404).json({error:"Credential not found."});
+      return res.json({ok:true});
+    } catch { return res.status(503).json({error:"Credential service unavailable."}); }
+  });
   app.get("/credentials/:id", async (req, res) => {
     res.set("Cache-Control", "no-store");
     res.set("X-Robots-Tag", "noindex, nofollow, noarchive");
@@ -102,4 +134,4 @@ function registerCredentialRoutes(app, { requireAuthenticatedUser, getFirestoreS
   });
 }
 
-module.exports = { publishCredential, getOwnedCredential, revokeCredential, registerCredentialRoutes, germanCourse, publicView };
+module.exports = { academicallyRevoke, publishCredential, getOwnedCredential, revokeCredential, registerCredentialRoutes, germanCourse, publicView };
