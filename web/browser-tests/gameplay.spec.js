@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { enterMission } from "./enter-mission.js";
 
-async function openGame(page, context, id) {
+async function openGame(page, context, id, { story = false } = {}) {
   await context.route("**/*", route => {
     const url = new URL(route.request().url());
     return url.hostname === "127.0.0.1" ? route.continue() : route.abort();
@@ -8,6 +9,7 @@ async function openGame(page, context, id) {
   await page.goto("/browser-tests/audit.html");
   await page.waitForFunction(() => window.gameAudit);
   await page.evaluate(game => window.gameAudit.open(game), id);
+  if (!story) await enterMission(page,id);
 }
 
 async function walk(page, selector, click) {
@@ -47,7 +49,6 @@ test("parcel delivery walks to the requested door without scrolling to feedback"
 
 test("map avatar walks along the road and reduced motion skips travel", async ({ page, context }) => {
   await openGame(page, context, "A1-11");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   const left = page.getByRole("button", { name: "Links", exact: true });
   await left.scrollIntoViewIfNeeded();
   await walk(page, ".city-walker", () => left.click());
@@ -111,7 +112,6 @@ test("C1 Day 3 keeps decisions and completion accessible with the dossier and re
 
 test("station dialogue sends the learner to the timetable", async ({ page, context }) => {
   await openGame(page, context, "A1-8");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   await page.locator(".city-dialogue .city-option").filter({ hasText: /nach Berlin/ }).first().click();
   const next = page.getByRole("button", { name: "Fahrplan öffnen" });
   await next.scrollIntoViewIfNeeded();
@@ -265,7 +265,7 @@ async function dragToDestination(page, target) {
 }
 
 test("A1 supermarket entrance accepts drag and opens the shop", async ({ page, context }) => {
-  await openGame(page, context, "A1-3");
+  await openGame(page, context, "A1-3", {story:true});
   await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
   await page.getByRole("button", { name: "5 Euro", exact: true }).click();
   await page.getByRole("button", { name: "Weiter zur Mission" }).click();
@@ -303,4 +303,34 @@ test("A2 railway accepts keyboard platform selection", async ({ page, context })
   await page.getByRole("button", { name: "Gleis 2", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toHaveText("Du bist eingestiegen.");
+});
+
+
+test("Sokoni Day 10 completes shopping, bargaining, payment and replay", async ({page,context}) => {
+  await openGame(page,context,"sw:A1:10");
+  const market=page.locator(".sw-immersive");
+  await expect(market.getByText("SOKONI",{exact:true})).toHaveCount(1);
+  await market.getByRole("button",{name:"Kagua kikapu"}).click();
+  await expect(market.getByText("Kagua idadi ya bidhaa kwenye orodha.")).toBeVisible();
+  const orange=market.getByRole("button",{name:"Ongeza machungwa",exact:true});
+  const greens=market.getByRole("button",{name:"Ongeza mafungu ya mchicha",exact:true});
+  await orange.click();
+  await expect(market.locator(".advanced-scene-view .game-motion-position")).toHaveCSS("left",/px/);
+  for(let i=0;i<3;i++)await orange.click();
+  for(let i=0;i<2;i++)await market.getByRole("button",{name:"Ongeza maparachichi"}).click();
+  for(let i=0;i<4;i++)await greens.click();
+  await expect(market.locator(".advanced-scene-view .game-motion-position")).toHaveAttribute("style",/left: 69%/);
+  await market.getByRole("button",{name:"Kagua kikapu"}).click();
+  await market.getByRole("button",{name:"Sitakulipa!"}).click();
+  await expect(market.getByText("Omba punguzo kwa heshima.")).toBeVisible();
+  await market.getByRole("button",{name:"Unaweza kupunguza bei kidogo, tafadhali?"}).click();
+  await market.getByRole("spinbutton").fill("8000");
+  await market.getByRole("button",{name:"Lipa",exact:true}).click();
+  await expect(market.getByText("Kagua jumla ya bili.")).toBeVisible();
+  await market.getByRole("spinbutton").fill("7500");
+  await market.getByRole("button",{name:"Lipa",exact:true}).click();
+  await expect(market.getByRole("heading",{name:"Hongera! Umelipa."})).toBeVisible();
+  await expect(market.getByText(/Risiti: 7,500 TSh/)).toBeVisible();
+  await market.getByRole("button",{name:"Cheza tena"}).click();
+  await expect(market.getByRole("button",{name:"Kagua kikapu"})).toBeVisible();
 });
