@@ -13,6 +13,7 @@ export function isStrongDecision(round, choice) {
  return strength(choice)===maximum;
 }
 export default function C1FocusedGame({id,world,storageKey}) {
+ const level=id.split(":")[0];
  const [step,setStep]=useState(0);
  const [selected,setSelected]=useState(null);
  const [confirmed,setConfirmed]=useState(false);
@@ -41,13 +42,13 @@ export default function C1FocusedGame({id,world,storageKey}) {
    playAdvance(step+1===world.rounds.length);
    setHistory(old=>[...old,selected]);setSelected(null);setConfirmed(false);setStep(old=>old+1);
  }
- return <section className="world-mission decision-world c1-focused-game" data-c1-focused="true" data-screen={done?"results":step+1} aria-label={world.title} lang="de">
+ return <section className="world-mission decision-world c1-focused-game" data-c1-focused={level==="C1"?"true":undefined} data-b2-focused={level==="B2"?"true":undefined} data-advanced-focused="true" data-screen={done?"results":step+1} aria-label={world.title} lang="de">
    <header>
-     <div className="c1-focus-meta"><small>C1 · Tag {id.split(":")[1]}</small><small>Seite {step+1}/{world.rounds.length+1}</small></div>
+     <div className="c1-focus-meta"><small>{level} · Tag {id.split(":")[1]}</small><small>Seite {step+1}/{world.rounds.length+1}</small></div>
      <h2>{world.title}</h2>
      <GameProgress label="Spielrunde" value={step} max={world.rounds.length}/>
    </header>
-   <AdvancedGameScene kind={world.scene||sceneKind(id+" "+world.title)} level="C1" step={step} total={world.rounds.length} phase={done?"done":confirmed?"selected":"ready"}/>
+   <AdvancedGameScene kind={world.scene||sceneKind(id+" "+world.title)} level={level} step={step} total={world.rounds.length} phase={done?"done":confirmed?"selected":"ready"}/>
    {done?<div className="c1-focus-result">
      <h3 ref={heading} tabIndex={-1}>Mission abgeschlossen!</h3>
      <GameStars stars={1}/>
@@ -60,7 +61,7 @@ export default function C1FocusedGame({id,world,storageKey}) {
      <h3 ref={heading} tabIndex={-1}>{round.title}</h3>
      {step===0&&<p>{world.intro}</p>}
      {step===0&&world.objective&&<p>{world.objective}</p>}
-     {!confirmed&&world.evidence?.length>0&&<div className="c1-focus-evidence"><strong>Fallakte</strong><ul>{world.evidence.map(item=><li key={item}>{item}</li>)}</ul></div>}
+     {!confirmed&&world.evidence?.length>0&&<div className="c1-focus-evidence"><strong>Fallakte</strong><ul>{world.evidence.filter(item=>step!==0||item!==world.intro).map(item=><li key={item}>{item}</li>)}</ul></div>}
      <p className="c1-focus-question">{round.prompt}</p>
      {!confirmed?<div className="decision-options c1-focus-choices" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button key={choice[0]} type="button" aria-pressed={selected===choice} onClick={()=>setSelected(choice)}>{choice[0]}</button>)}</div>
      :<div className="c1-focus-feedback" role="status" aria-label="Folge deiner Entscheidung" ref={feedback} tabIndex={-1}>
