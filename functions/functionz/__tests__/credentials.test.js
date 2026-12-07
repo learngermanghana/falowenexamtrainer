@@ -1,4 +1,4 @@
-const { publishCredential, getOwnedCredential, revokeCredential, registerCredentialRoutes } = require("../credentials");
+const { academicallyRevoke, publishCredential, getOwnedCredential, revokeCredential, registerCredentialRoutes } = require("../credentials");
 
 function database() {
   const rows = new Map();
@@ -41,4 +41,26 @@ test("public verification hides owner identity, escapes HTML and stops after wit
   const revoked=response();
   await routes["/credentials/:id"](request,revoked);
   expect(revoked.code).toBe(404);
+});
+
+test("academic revocation disables replacement credentials and future publication", async () => {
+  const db=database();
+  const first=await publishCredential(db,"uid-a",course,{consent:true});
+  await revokeCredential(db,"uid-a",first.id);
+  const replacement=await publishCredential(db,"uid-a",course,{consent:true});
+  expect(await academicallyRevoke(db,first.id,"admin-uid")).toBe(true);
+  expect(await getOwnedCredential(db,"uid-a",course.courseId)).toBeNull();
+  await expect(publishCredential(db,"uid-a",course,{consent:true})).rejects.toThrow(/revoked/i);
+  expect(replacement.id).not.toBe(first.id);
+});
+test("pending deletion blocks new publication and hides existing verification", async()=>{
+  const db=database();
+  const record=await publishCredential(db,"uid-a",course,{consent:true});
+  await db.runTransaction(async tx=>tx.set(db.collection("accountDeletionRequests").doc("uid-a"),{status:"pending"}));
+  await expect(publishCredential(db,"uid-a",course,{consent:true})).rejects.toThrow(/deletion/i);
+  const routes={};
+  registerCredentialRoutes({get:(path,fn)=>routes[path]=fn,post:()=>{}},{getFirestoreSafe:()=>db});
+  const res={code:200,set:()=>{},status(code){this.code=code;return this;},send(body){this.body=body;return this;}};
+  await routes["/credentials/:id"]({params:{id:record.id}},res);
+  expect(res.code).toBe(404);
 });
