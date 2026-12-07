@@ -110,6 +110,35 @@ export function dailyRevisionEntries(entries, now = Date.now()) {
     .sort((a,b) => a.revision.dueAt - b.revision.dueAt || a.day - b.day).slice(0,3);
 }
 
+export function markedAttemptTime(attempt) {
+  const value = attempt?.createdAt || attempt?.submissionDate;
+  const millis = typeof value?.toMillis === "function" ? value.toMillis()
+    : typeof value === "number" ? value : Date.parse(value || "");
+  return Number.isFinite(millis) && millis > 0 ? Math.floor(millis) : 0;
+}
+
+export function referenceFromMarkedAttempt(attempt) {
+  const sourceMarkedAt = markedAttemptTime(attempt);
+  if (!sourceMarkedAt || String(attempt?.level || attempt?.courseLevel).toUpperCase() !== "C1") return null;
+  const entry = recoverReferenceAttempt(attempt);
+  if (!entry || Number(attempt.day) !== entry.day) return null;
+  return { ...entry, sourceMarkedAt, sourceAttemptId: String(attempt.id || sourceMarkedAt).slice(0, 120) };
+}
+
+export function latestMarkedReferenceEntries(attempts) {
+  const byDay = new Map();
+  [...attempts].sort((a, b) => markedAttemptTime(b) - markedAttemptTime(a) || String(b.id || "").localeCompare(String(a.id || ""))).forEach(attempt => {
+    const day = Number(attempt?.day);
+    if (byDay.has(day)) return;
+    if (String(attempt?.level || attempt?.courseLevel).toUpperCase() !== "C1" ||
+        !markedAttemptTime(attempt) ||
+        !(attempt.referenceMaterials || attempt.structuredFeedback || attempt.feedback || attempt.score != null)) return;
+    // Do not fall back to an older attempt if the newest marked work lacks usable material.
+    byDay.set(day, referenceFromMarkedAttempt(attempt));
+  });
+  return [...byDay.values()].filter(Boolean);
+}
+
 // Recovery is deliberately extractive: never invent arguments or alter marks.
 export function recoverReferenceAttempt(attempt) {
   if (isReferenceEntry(attempt?.referenceMaterials)) return attempt.referenceMaterials;
