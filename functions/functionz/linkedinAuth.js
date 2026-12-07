@@ -44,17 +44,30 @@ async function subjectFromCode(code, state, cfg) {
   return digest(cfg.id+":"+claims.sub);
 }
 const blocked = d => ["pending","processing","completed"].includes(d?.status);
+const ACTIVE = new Set(["active","paid","partial","pending","enrolled","registered","ongoing","current","trial_active","trial_expired"]);
+const BLOCKED_PAYMENT = new Set(["failed","overdue","rejected","cancelled","canceled"]);
+function allowsStudentLogin(profile, independentContracts, now=Date.now()) {
+  const status=String(profile.status||"").trim().toLowerCase();
+  if(status&&!ACTIVE.has(status))return false;
+  if(independentContracts)return true;
+  const raw=profile.contractEnd;
+  const end=raw?.toMillis?.() ?? (raw instanceof Date || typeof raw==="string" || typeof raw==="number" ? new Date(raw).getTime():NaN);
+  if(Number.isFinite(end)&&end<=now)return false;
+  return !BLOCKED_PAYMENT.has(String(profile.paymentStatus||"").trim().toLowerCase());
+}
 async function eligibleStudent(db,admin,uid) {
   const user=await admin.auth().getUser(uid);
-  if(user.disabled||!user.emailVerified||user.customClaims?.admin||user.customClaims?.staff||["admin","staff","tutor"].includes(user.customClaims?.role)) throw Error("Account unavailable");
+  if(user.disabled||!user.emailVerified||["moxflex@gmail.com","staff@falowen.app"].includes(String(user.email||"").toLowerCase())||user.customClaims?.admin||user.customClaims?.staff||["admin","staff","tutor"].includes(user.customClaims?.role)) throw Error("Account unavailable");
   if(blocked((await db.collection("accountDeletionRequests").doc(uid).get()).data())) throw Error("Account unavailable");
   const direct=await db.collection("students").doc(uid).get();
   const matches=await db.collection("students").where("uid","==",uid).limit(2).get();
   const candidates=new Map(matches.docs.map(doc=>[doc.id,doc.data()]));
   if(direct.exists) candidates.set(direct.id,direct.data());
   if(candidates.size!==1) throw Error("Account unavailable");
-  const profile=[...candidates.values()][0];
-  if((profile.uid&&profile.uid!==uid)||(profile.role&&String(profile.role).toLowerCase()!=="student")||String(profile.email||profile.authEmail||"").toLowerCase()!==String(user.email||"").toLowerCase()||["blocked","suspended","disabled","deleted","inactive"].includes(String(profile.status||"").toLowerCase())) throw Error("Account unavailable");
+  const [profileId,profile]=[...candidates.entries()][0];
+  if((profile.uid&&profile.uid!==uid)||(profile.role&&String(profile.role).toLowerCase()!=="student")||String(profile.email||profile.authEmail||"").toLowerCase()!==String(user.email||"").toLowerCase()) throw Error("Account unavailable");
+  const independent=profile.uid===uid && !(await db.collection("students").doc(profileId).collection("levelEnrollments").limit(1).get()).empty;
+  if(!allowsStudentLogin(profile,independent))throw Error("Account unavailable");
   return user;
 }
 const recent = user => user?.email_verified===true && Number.isFinite(user.auth_time) && Date.now()/1000-user.auth_time<300 && user.auth_time<=Date.now()/1000+60;
@@ -142,4 +155,4 @@ function registerLinkedInRoutes(app,{admin,requireAuthenticatedUser,getFirestore
     }catch{return res.status(503).json({error:"LinkedIn disconnect unavailable."});}
   });
 }
-module.exports={registerLinkedInRoutes,makeState,readState};
+module.exports={registerLinkedInRoutes,makeState,readState,allowsStudentLogin};
