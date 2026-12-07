@@ -1575,7 +1575,7 @@ const WritingPage = ({
         },
         context: isExamMode ? "exam-room" : "course",
       });
-      if (isCourseMode && userId && referenceDay) {
+      if (isCourseMode && referenceRequest({ user, level, day: referenceDay, program: studentProfile?.program })) {
         const referenceEntry = referenceFromMarkedAttempt(historyRecord);
         if (referenceEntry) {
           const pendingSave = saveReferenceEntry(user, referenceEntry);
@@ -1738,6 +1738,7 @@ const WritingPage = ({
       return;
     }
 
+    const improvedDraft = revisedDraftText.trim();
     setImprovedLoading(true);
     setError("");
 
@@ -1746,7 +1747,7 @@ const WritingPage = ({
       const data = await markLetterWithAI({
         taskId: selectedLetter?.id,
         taskContext: selectedLetter ? { situation: selectedLetter.situation, whatToInclude: selectedLetter.whatToInclude || [] } : undefined,
-        text: revisedDraftText.trim(),
+        text: improvedDraft,
         level,
         studentName,
         idToken,
@@ -1754,6 +1755,7 @@ const WritingPage = ({
         submissionContext: isExamMode
           ? "exam-room-improved"
           : "course-improved",
+        referenceBank: isCourseMode ? referenceRequest({ user, level, day: referenceDay, program: studentProfile?.program, writingPrompt: referenceWritingPrompt || selectedLetter?.situation }) : undefined,
         promptType: derivePromptMeta(selectedLetter || {}).type || "letter",
       });
       setImprovedFeedback(data.feedback);
@@ -1764,6 +1766,22 @@ const WritingPage = ({
       setImprovedSimpleFeedback(data?.simplifiedFeedback || null);
       setImprovedStructuredFeedback(data?.structuredFeedback || data || null);
       setFeedbackTrend(data?.trend || null);
+      if (isCourseMode && referenceRequest({ user, level, day: referenceDay, program: studentProfile?.program })) {
+        const historyRecord = buildWritingHistoryRecord({ userId, studentCode, level, day: referenceDay,
+          lessonId: writingContext?.lessonId || selectedLetterId || "course-writing-custom",
+          workbookId: writingContext?.workbookId || selectedLetterId || "course-writing-custom",
+          taskId: writingContext?.writingTaskId || selectedLetterId || "custom",
+          taskTitle: writingContext?.taskTitle || selectedLetter?.letter || "Improved writing",
+          text: improvedDraft, data, context: "course-improved" });
+        setWritingHistory(prev => [...prev, historyRecord]);
+        saveWritingAttempt({ userId, studentCode, mode: progressMode, attempt: historyRecord });
+        const entry = referenceFromMarkedAttempt(historyRecord);
+        if (entry) {
+          const pendingSave = saveReferenceEntry(user, entry);
+          pendingSave.catch(() => {});
+          setReferenceResult({ uid: userId, entry, draft: improvedDraft, key: historyRecord.id, pendingSave });
+        }
+      }
     } catch (err) {
       const msg =
         err?.response?.data?.error ||
@@ -2711,6 +2729,7 @@ const WritingPage = ({
                 structuredFeedback={improvedStructuredFeedback}
                 trend={feedbackTrend}
               />
+              {referenceResult?.draft === revisedDraftText.trim() && <SaveReferenceBankButton result={referenceResult} day={referenceDay} />}
               <details style={{ marginTop: 10 }}>
                 <summary style={{ cursor: "pointer", fontWeight: 700 }}>
                   Previous AI feedback
