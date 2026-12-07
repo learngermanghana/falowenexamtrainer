@@ -740,6 +740,7 @@ const AccountSettings = () => {
         <p style={{ ...styles.helperText, margin: 0 }}>
           {t("accountOverview.biographyNotice")}
         </p>
+        <LinkedInAccountPanel user={user} />
       </section>
       ) : null}
 
@@ -933,7 +934,7 @@ const AccountSettings = () => {
       </section>
       ) : null}
 
-      {activeTab === "documents" ? <><StudentDocumentsPanel user={user} studentProfile={studentProfile} /><LinkedInAccountPanel user={user} /></> : null}
+      {activeTab === "documents" ? <StudentDocumentsPanel user={user} studentProfile={studentProfile} /> : null}
 
       {activeTab === "deleteAccount" ? <AccountDeletionCard /> : null}
       {activeTab === "upgrade" && <section style={styles.card}><h2 style={styles.sectionTitle}>Professional German</h2><p>Study industry-specific German independently alongside your current course.</p><Link to="/campus/professional">Explore professional courses</Link></section>}
