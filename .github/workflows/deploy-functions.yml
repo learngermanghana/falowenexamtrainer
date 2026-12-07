@@ -80,11 +80,25 @@ jobs:
         with:
           project_id: '${{ env.FIREBASE_PROJECT_ID }}'
 
+      - name: Fetch Admin rules for the shared Firestore project
+        uses: actions/checkout@v4
+        with:
+          repository: learngermanghana/falowenadmin
+          ref: main
+          path: .firestore-admin-source
+          persist-credentials: false
+
+      - name: Verify rule composition and assemble the deployment bundle
+        shell: bash
+        run: |
+          node --test tests/compose-firestore-rules.test.cjs
+          node scripts/composeFirestoreRules.cjs firestore.rules .firestore-admin-source/firestore.rules > "$RUNNER_TEMP/falowen-firestore.rules"
+
       - name: Verify account deletion rules deployment permissions
         run: |
           gcloud auth list --filter=status:ACTIVE --format='value(account)'
           node scripts/checkDeletionDeploymentPermissions.cjs
-          node scripts/deployFirestoreRules.cjs
+          node scripts/deployFirestoreRules.cjs "$RUNNER_TEMP/falowen-firestore.rules"
 
       - name: Verify shared speaking score sync consumer before deploying its producer
         run: |
