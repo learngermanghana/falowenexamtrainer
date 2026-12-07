@@ -213,7 +213,8 @@ const restoreDraft = (form, draft) => {
   setControlValue(findLevelSelect(form), draft.level);
   setControlValue(form.querySelector("#class-selection"), draft.className);
   setControlValue(form.querySelector("#initial-payment-amount"), draft.paymentOption);
-  setControlValue(form.elements.namedItem("courseType"), draft.courseType);
+  // The course-type cards use native radios. The controlled initialDraft
+  // already restores the selection; never write a value to a RadioNodeList.
 };
 
 const classNameFromQuery = () => {

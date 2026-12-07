@@ -7,7 +7,7 @@ import SignUpPage from "../components/SignUpPage";
 const mockSignup = jest.fn();
 
 jest.mock("../context/ExamContext", () => ({
-  ALLOWED_LEVELS: ["A1", "A2", "B1", "B2", "C1"],
+  ALLOWED_LEVELS: ["A1", "A2", "B1", "B2", "C1", "C2"],
 }));
 
 jest.mock("../context/AuthContext", () => ({
@@ -69,7 +69,7 @@ const fillAccount = async () => {
 };
 const advanceLearning = async () => {
   await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
-  await userEvent.selectOptions(screen.getByLabelText("Course type"), "full_course");
+  await userEvent.click(screen.getByRole("radio", { name: "Language Courses (A1–C2)" }));
   await userEvent.click(await screen.findByRole("button", { name: /A1 Test Class/ }));
   await userEvent.click(screen.getByRole("button", { name: /Continue to contact details/ }));
 };
@@ -99,7 +99,7 @@ describe("three-step signup", () => {
     await advanceLearning();
     expect(screen.getByText(/Step 3 of 3/)).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Back", exact: true }));
-    expect(screen.getByLabelText("Course type")).toHaveValue("full_course");
+    expect(screen.getByRole("radio", { name: "Language Courses (A1–C2)" })).toBeChecked();
     await userEvent.click(screen.getByRole("button", { name: "Back", exact: true }));
     expect(screen.getByLabelText("First name (given name)")).toHaveValue("Test");
     expect(screen.getByLabelText("Surname / family name")).toHaveValue("Learner");
@@ -237,7 +237,7 @@ describe("three-step signup", () => {
     render(<SignUpPage />);
     await fillAccount();
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
-    await userEvent.selectOptions(screen.getByLabelText("Course type"), "full_course");
+    await userEvent.click(screen.getByRole("radio", { name: "Language Courses (A1–C2)" }));
     const language = screen.getByRole("combobox", { name: /Which language/ });
     expect(language).toHaveValue("german");
     await userEvent.click(screen.getByRole("button", { name: /Pay full fee now/ }));
@@ -257,7 +257,7 @@ describe("three-step signup", () => {
     render(<SignUpPage />);
     await fillAccount();
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
-    await userEvent.selectOptions(screen.getByLabelText("Course type"), "exam_preparation");
+    await userEvent.click(screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" }));
     await userEvent.selectOptions(screen.getByLabelText("German exam level"), "C2");
     expect(screen.queryByRole("button", { name: /Pay full fee now|A1 Test Class/ })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: /Continue to contact details/ }));
@@ -273,7 +273,7 @@ describe("three-step signup", () => {
     mockSignup.mockResolvedValueOnce({studentCode:"professional"});
     render(<SignUpPage />); await fillAccount();
     await userEvent.click(screen.getByRole("button",{name:/Continue to your learning/}));
-    await userEvent.selectOptions(screen.getByLabelText("Course type"),"professional_german");
+    await userEvent.click(screen.getByRole("radio", { name: "Professional German (B1–B2)" }));
     expect(screen.getByLabelText("Professional course")).toHaveValue("healthcare-de");
     expect(screen.getByText(/Full verified payment is required before learning/)).toBeInTheDocument();
     expect(screen.getByText("GH₵499")).toBeInTheDocument();
@@ -283,6 +283,32 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(screen.getByRole("button",{name:"Create professional account"}));
     await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"healthcare-de"}));
+  });
+  it("shows three mutually exclusive course cards and explains level-specific enrolment", async () => {
+    render(<SignUpPage />); await fillAccount();
+    await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
+    const language = screen.getByRole("radio", { name: "Language Courses (A1–C2)" });
+    const exams = screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" });
+    const professional = screen.getByRole("radio", { name: "Professional German (B1–B2)" });
+    await userEvent.click(language);
+    expect(language).toBeChecked();
+    expect(screen.getByText("Tuition and enrolment apply to your selected level.")).toBeVisible();
+    expect(screen.getByRole("option", { name: "C2" })).toBeInTheDocument();
+    await userEvent.click(exams);
+    expect(exams).toBeChecked();
+    expect(language).not.toBeChecked();
+    expect(screen.queryByText("Tuition and enrolment apply to your selected level.")).toBeNull();
+    await userEvent.click(professional);
+    expect(professional).toBeChecked();
+    expect(exams).not.toBeChecked();
+  });
+  it("restores an existing application course selection", async () => {
+    window.localStorage.setItem("falowen:public-application-draft", JSON.stringify({ courseType: "exam_preparation", examLevel: "C2" }));
+    render(<SignUpPage />);
+    await fillAccount();
+    await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
+    expect(screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" })).toBeChecked();
+    expect(screen.getByLabelText("German exam level")).toHaveValue("C2");
   });
   it("requires course type and class on step two", async () => {
     render(<SignUpPage />); await fillAccount();

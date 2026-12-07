@@ -19,6 +19,7 @@ import PasswordGuidance from "./PasswordGuidance";
 import { formatCurrency } from "../lib/formatters";
 import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
 import ProfessionalPrice from "./ProfessionalPrice";
+import "./SignupCourseChoices.css";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { resolveUniversityInvitation } from "../lib/universityInvitations";
 import {
@@ -33,6 +34,24 @@ import { getCountryName, isValidCountryCode } from "../data/countries";
 import CountryCombobox from "./CountryCombobox";
 import { getCountryDialCode, getNationalPhonePlaceholder, phoneToE164, formatNationalPhone } from "../data/phoneCountries";
 import { suggestEmailCorrection } from "../lib/signupEmailHints";
+
+const COURSE_CHOICES = [
+  {
+    value: "full_course",
+    title: "Language Courses (A1–C2)",
+    description: "Learn German from A1 to C2 or Kiswahili at available levels. Choose your language and level, attend classes where available, and complete assignments.",
+  },
+  {
+    value: "exam_preparation",
+    title: "German Exam Preparation (A1–C2)",
+    description: "Prepare for your German examination with mock exams and targeted practice.",
+  },
+  {
+    value: "professional_german",
+    title: "Professional German (B1–B2)",
+    description: "Learn German for your career through industry-specific, self-paced courses.",
+  },
+];
 
 const MIN_INITIAL_PAYMENT = 2000;
 
@@ -846,18 +865,31 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             </div>
           ) : null}
           {courseDiscount && <p style={styles.helperText}>{t("signupDetails.offerTuition")} <strong>{formatMoney(courseDiscount.total)}</strong> ({t("signupDetails.discountOff", { amount: formatMoney(courseDiscount.discount) })}). {t("signupDetails.offerContinue")}</p>}
-          <label htmlFor="signup-courseType" style={styles.label}>Course type</label>
-          <select id="signup-courseType" name="courseType" required value={courseType}
-            disabled={Boolean(universityInvitation || courseDiscount)}
-            ref={(element) => { fieldRefs.current.courseType = element; }}
-            onChange={(event) => { setCourseType(event.target.value); setFieldErrors({}); setAuthError(""); }}
-            style={styles.select}>
-            <option value="">Choose a course type</option>
-            <option value="full_course">Full course</option>
-            <option value="exam_preparation">Exam preparation</option>
-            <option value="professional_german">Professional German</option>
-          </select>
-          {fieldErrors.courseType && <p style={styles.fieldError}>{fieldErrors.courseType}</p>}
+          <fieldset className="signup-course-choices" disabled={Boolean(universityInvitation || courseDiscount)} aria-invalid={Boolean(fieldErrors.courseType)} aria-describedby={fieldErrors.courseType ? "signup-course-type-error" : undefined}>
+            <legend style={styles.label}>What would you like to study?</legend>
+            {COURSE_CHOICES.map(({ value, title, description }, index) => (
+              <label key={value} className="signup-course-choice" data-selected={courseType === value}>
+                <input
+                  type="radio"
+                  name="courseType"
+                  id={`signup-courseType-${value}`}
+                  value={value}
+                  checked={courseType === value}
+                  required
+                  aria-labelledby={`signup-course-title-${value}`}
+                  aria-describedby={`signup-course-description-${value}`}
+                  ref={index === 0 ? (element) => { fieldRefs.current.courseType = element; } : undefined}
+                  onChange={(event) => { setCourseType(event.target.value); setFieldErrors({}); setAuthError(""); }}
+                />
+                <span className="signup-course-choice-copy">
+                  <strong id={`signup-course-title-${value}`}>{title}</strong>
+                  <span id={`signup-course-description-${value}`}>{description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          {fieldErrors.courseType && <p id="signup-course-type-error" style={styles.fieldError}>{fieldErrors.courseType}</p>}
+          {courseType === "full_course" && !universityInvitation && <p style={styles.helperText}>Tuition and enrolment apply to your selected level.</p>}
           {professional ? <>
             <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
             <select id="signup-professionalCourse" value="healthcare-de" onChange={()=>{}} style={styles.select}>
