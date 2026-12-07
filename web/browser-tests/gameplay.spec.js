@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { enterGame } from "./enter-game.js";
 
 async function openGame(page, context, id) {
   await context.route("**/*", route => {
@@ -8,6 +9,7 @@ async function openGame(page, context, id) {
   await page.goto("/browser-tests/audit.html");
   await page.waitForFunction(() => window.gameAudit);
   await page.evaluate(game => window.gameAudit.open(game), id);
+  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id);
 }
 
 async function walk(page, selector, click) {
@@ -47,7 +49,6 @@ test("parcel delivery walks to the requested door without scrolling to feedback"
 
 test("map avatar walks along the road and reduced motion skips travel", async ({ page, context }) => {
   await openGame(page, context, "A1-11");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   const left = page.getByRole("button", { name: "Links", exact: true });
   await left.scrollIntoViewIfNeeded();
   await walk(page, ".city-walker", () => left.click());
@@ -111,7 +112,6 @@ test("C1 Day 3 keeps decisions and completion accessible with the dossier and re
 
 test("station dialogue sends the learner to the timetable", async ({ page, context }) => {
   await openGame(page, context, "A1-8");
-  await page.getByRole("button", { name: "Abenteuer starten" }).click();
   await page.locator(".city-dialogue .city-option").filter({ hasText: /nach Berlin/ }).first().click();
   const next = page.getByRole("button", { name: "Fahrplan öffnen" });
   await next.scrollIntoViewIfNeeded();
@@ -266,10 +266,6 @@ async function dragToDestination(page, target) {
 
 test("A1 supermarket entrance accepts drag and opens the shop", async ({ page, context }) => {
   await openGame(page, context, "A1-3");
-  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
-  await page.getByRole("button", { name: "5 Euro", exact: true }).click();
-  await page.getByRole("button", { name: "Weiter zur Mission" }).click();
-  await page.getByRole("button", { name: "Abenteuer starten", exact: true }).click();
   await dragToDestination(page, page.getByRole("button", { name: /Supermarkt betreten/ }));
   await expect(page.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeVisible();
 });
