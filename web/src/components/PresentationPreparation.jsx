@@ -64,8 +64,7 @@ function PreparationEditor({ user, level, day }) {
         </select>
       </label>}
       <h3 style={{ margin: 0 }}>{data.task.prompt}</h3>
-      <GuidedPresentationFields level={level} questions={data.task.questions||[]} points={data.task.points} answers={answers} onChange={setAnswers} disabled={busy} starters={level==="A2"&&day!==22?A2_PRESENTATION_CARDS[day]?.branches.map(b=>b.starter):[]}/>
-      {legacy&&<details><summary>Earlier saved script (reference only)</summary><p>Convert this into short notes. Your original is preserved and will not be displayed during speaking.</p><p style={{whiteSpace:"pre-wrap"}}>{legacy}</p></details>}
+      <GuidedPresentationFields level={level} questions={data.task.questions||[]} points={data.task.points} answers={answers} onChange={setAnswers} disabled={busy} legacy={legacy} starters={level==="A2"&&day!==22?A2_PRESENTATION_CARDS[day]?.branches.map(b=>b.starter):[]}/>
       <button type="button" onClick={save} disabled={busy || !valid || !dirty}>{busy ? "Saving…" : "Save speaking notes"}</button>
       <p role="status" style={{ margin: 0 }}>{dirty ? "Unsaved changes" : data.notes ? "Saved. Your teacher can display your speaking notes." : "No speaking notes saved yet."}</p>
       <button type="button" disabled={busy} onClick={() => { if (!dirty || window.confirm("Close without saving your changes?")) { setOpen(false); setData(null); setAnswers([]);setSavedAnswers([]);setLegacy(""); setError(""); } }}>Close preparation</button>
