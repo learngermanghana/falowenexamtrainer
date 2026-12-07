@@ -61,3 +61,11 @@ test('course finder and public professional information are generated', () => {
  assert.ok(read('professional-healthcare.html').includes('Check current enrolment availability'));
  assert.ok(read('german-a1.html').includes('Is this level right for you?'));
 });
+
+test('class discovery reuses public brochure data and filters without another request', () => {
+ const classes=readFileSync(root+'web/public/classes/class-figma-landing.js','utf8');
+ assert.ok(classes.includes('FalowenClassBrochureData'));
+ assert.ok(classes.includes('Learning format'));
+ assert.ok(classes.includes('catalogSource!=="firestore"'));
+ assert.ok(classes.includes('View curriculum'));
+});
