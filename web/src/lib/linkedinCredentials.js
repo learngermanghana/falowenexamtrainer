@@ -2,19 +2,20 @@
 // send student information to LinkedIn without the student's action.
 export const LINKEDIN_ISSUER = "Learn Language Education Academy";
 
-export function linkedinCertificationUrl({ level, credentialUrl, credentialId, issuedAt } = {}) {
+export function linkedinCertificationUrl({ level, courseTitle, credentialUrl, credentialId, issuedAt } = {}) {
   const normalizedLevel = String(level || "").trim().toUpperCase();
-  if (!["A1", "A2", "B1"].includes(normalizedLevel)) return "";
+  const title = String(courseTitle || "").trim();
+  if (!title && !["A1", "A2", "B1", "B2", "C1", "C2"].includes(normalizedLevel)) return "";
   const params = new URLSearchParams({
     startTask: "CERTIFICATION_NAME",
-    name: `German Language – ${normalizedLevel}`,
+    name: title || `German Language – ${normalizedLevel}`,
     organizationName: LINKEDIN_ISSUER,
   });
   if (credentialId) params.set("certId", String(credentialId));
   if (credentialUrl) {
     try {
       const verified = new URL(credentialUrl);
-      if (verified.protocol === "https:" && /(^|\\.)falowen\\.app$/.test(verified.hostname)) {
+      if (verified.protocol === "https:" && /(^|\.)falowen\.app$/.test(verified.hostname)) {
         params.set("certUrl", verified.toString());
       }
     } catch { /* no public credential URL yet */ }
@@ -32,7 +33,7 @@ export function linkedinCertificationUrl({ level, credentialUrl, credentialId, i
 export function linkedinShareUrl(publicCredentialUrl) {
   try {
     const url = new URL(publicCredentialUrl);
-    if (url.protocol !== "https:" || !/(^|\\.)falowen\\.app$/.test(url.hostname)) return "";
+    if (url.protocol !== "https:" || !/(^|\.)falowen\.app$/.test(url.hostname)) return "";
     return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url.toString())}`;
   } catch {
     return "";

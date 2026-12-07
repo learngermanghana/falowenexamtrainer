@@ -10,6 +10,7 @@ import {getBackendUrl} from "../services/backendUrl";
 import { managedUpgradeState, verifiedLevelBalance } from "../utils/levelUpgradeBilling";
 import MyCoursesPanel from "./MyCoursesPanel";
 import StudentDocumentsPanel from "./StudentDocumentsPanel";
+import LinkedInAccountPanel from "./LinkedInAccountPanel";
 import AdditionalProgrammeRequest from "./AdditionalProgrammeRequest";
 import ClassParticipationCard from "./ClassParticipationCard";
 import { isPaymentsEnabled } from "../lib/featureFlags";
@@ -932,7 +933,7 @@ const AccountSettings = () => {
       </section>
       ) : null}
 
-      {activeTab === "documents" ? <StudentDocumentsPanel user={user} studentProfile={studentProfile} /> : null}
+      {activeTab === "documents" ? <><StudentDocumentsPanel user={user} studentProfile={studentProfile} /><LinkedInAccountPanel user={user} /></> : null}
 
       {activeTab === "deleteAccount" ? <AccountDeletionCard /> : null}
       {activeTab === "upgrade" && <section style={styles.card}><h2 style={styles.sectionTitle}>Professional German</h2><p>Study industry-specific German independently alongside your current course.</p><Link to="/campus/professional">Explore professional courses</Link></section>}

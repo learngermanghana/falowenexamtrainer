@@ -58,3 +58,23 @@ test("unverified learners cannot download documents without completing verificat
   expect(screen.getAllByRole("button", {name:/download/i})).toHaveLength(6);
   screen.getAllByRole("button", {name:/download/i}).forEach(button => expect(button).toBeDisabled());
  });
+
+test("publishing requires consent and uses server-issued credential metadata", async () => {
+  const originalFetch = global.fetch;
+  global.fetch = jest.fn().mockResolvedValue({ok:true,json:async()=>({credential:{
+    verified:true,id:"abc",courseTitle:"German Language – A1",publicUrl:"https://falowen.app/api/credentials/abc"
+  }})});
+  try {
+    render(<StudentDocumentsPanel user={{uid:"learner",emailVerified:true,getIdToken:jest.fn().mockResolvedValue("token")}} studentProfile={{level:"A1",verifiedCredentials:{german:{A1:{verified:true,publicUrl:"https://falowen.app/fake"}}}}}/>);
+    expect(screen.queryByRole("link",{name:"Add certificate to LinkedIn"})).not.toBeInTheDocument();
+    const publish=screen.getByRole("button",{name:"Verify & publish certificate link"});
+    expect(publish).toBeDisabled();
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(publish);
+    expect(await screen.findByRole("link",{name:"Add certificate to LinkedIn"})).toBeInTheDocument();
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({level:"A1",publishCredential:true});
+    global.fetch.mockResolvedValue({ok:true,json:async()=>({ok:true})});
+    fireEvent.click(screen.getByRole("button",{name:"Withdraw public sharing"}));
+    await waitFor(()=>expect(screen.queryByRole("link",{name:"Add certificate to LinkedIn"})).not.toBeInTheDocument());
+  } finally { global.fetch=originalFetch; }
+});
