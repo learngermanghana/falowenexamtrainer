@@ -1,6 +1,7 @@
 import { getBackendUrl } from "./backendUrl";
 // No extra Vercel flag is required. The API fails closed if LinkedIn credentials are missing.
-export const linkedinEnabled = typeof window !== "undefined" && window.location.origin === "https://falowen.app";
+const allowedOrigins = new Set(["https://falowen.app","https://www.falowen.app"]);
+export const linkedinEnabled = typeof window !== "undefined" && allowedOrigins.has(window.location.origin);
 const hex = bytes => Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
 async function request(path,method,user,body) {
   const token=user?await user.getIdToken(true):null;
@@ -12,7 +13,7 @@ async function request(path,method,user,body) {
 export const linkedInStatus=user=>request("status","GET",user);
 export const disconnectLinkedIn=user=>request("disconnect","POST",user,{});
 export async function authorizeLinkedIn(mode,user) {
-  if(!linkedinEnabled||window.location.origin!=="https://falowen.app")throw Error("LinkedIn sign-in is unavailable on this site.");
+  if(!linkedinEnabled||!allowedOrigins.has(window.location.origin))throw Error("LinkedIn sign-in is unavailable on this site.");
   const popup=window.open("","_blank","popup,width=560,height=740");
   if(!popup)throw Error("Allow pop-ups for Falowen and try again.");
   let dispose=()=>{};
@@ -24,7 +25,7 @@ export async function authorizeLinkedIn(mode,user) {
     if(authorization.origin!=="https://www.linkedin.com"||authorization.pathname!=="/oauth/v2/authorization")throw Error("Invalid authorization destination.");
     const result=await new Promise((resolve,reject)=>{
       const listener=event=>{
-        if(event.origin!==window.location.origin||event.source!==popup||event.data?.type!=="falowen-linkedin"||event.data.state!==start.state)return;
+        if(!allowedOrigins.has(event.origin)||event.source!==popup||event.data?.type!=="falowen-linkedin"||event.data.state!==start.state)return;
         if(event.data.error||!event.data.code)reject(Error("LinkedIn authorization cancelled."));
         else resolve(event.data);
       };
