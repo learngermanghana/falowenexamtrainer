@@ -8216,6 +8216,504 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch07",
+          "title": "Housekeeping und Zimmerstatus",
+          "english": "Housekeeping and room status",
+          "objectives": [
+            "Interpret Zimmerstatus H-27 · Frühschicht.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Zimmerstatus H-27 · Frühschicht",
+            "scenario": "Zimmer 212 wurde gereinigt, aber die abschließende Kontrolle steht noch aus. Zimmer 215 ist laut Housekeeping freigegeben. Ein anreisender Gast wartet auf Zimmer 212. Stimmen Sie die Zimmerstatus mit Frau Demir ab und geben Sie eine sachliche Rückmeldung, ohne eine unbestätigte Freigabe zu versprechen.",
+            "outcome": "Eine korrekte Zimmerübersicht und eine kurze Übergabe zwischen Rezeption und Housekeeping."
+          },
+          "lecture": {
+            "title": "Housekeeping und Zimmerstatus",
+            "url": "",
+            "notes": [
+              "Room status words describe different stages: belegt, frei, gereinigt, kontrolliert and freigegeben. A cleaned room is not necessarily ready for check-in; use the confirmed status.",
+              "The Zustandspassiv uses sein + past participle: Das Zimmer ist gereinigt. The Vorgangspassiv uses werden + past participle: Das Zimmer wird kontrolliert. The two forms communicate state versus ongoing action.",
+              "Use noch nicht and bereits to distinguish pending and completed steps. Ask Wann können wir mit einer Rückmeldung rechnen? rather than promising a time that has not been agreed.",
+              "When communicating between reception and housekeeping, use room numbers and operational status only. Avoid recording private guest details that are unnecessary for the handover."
+            ],
+            "workplaceDocument": {
+              "title": "Zimmerstatus H-27 · Frühschicht",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Referenz",
+                  "H-27"
+                ],
+                [
+                  "Zimmer 212",
+                  "gereinigt"
+                ],
+                [
+                  "Kontrolle 212",
+                  "ausstehend"
+                ],
+                [
+                  "Zimmer 215",
+                  "freigegeben"
+                ],
+                [
+                  "Anreise Zimmer 212",
+                  "Gast wartet"
+                ],
+                [
+                  "Rückmeldung",
+                  "Frau Demir"
+                ],
+                [
+                  "Freigabe 212",
+                  "nicht bestätigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Demir · Housekeeping",
+                "line": "Guten Morgen, hier ist das Housekeeping. Welche Zimmer möchten Sie abgleichen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in an der Rezeption",
+                "line": "Guten Morgen! Es geht um H-27, die Zimmer 212 und 215."
+              },
+              {
+                "speaker": "Frau Demir · Housekeeping",
+                "line": "Zimmer 212 ist bereits gereinigt."
+              },
+              {
+                "speaker": "Mitarbeiter/in an der Rezeption",
+                "line": "Danke. Ist die abschließende Kontrolle für Zimmer 212 schon erfolgt?"
+              },
+              {
+                "speaker": "Frau Demir · Housekeeping",
+                "line": "Nein, sie steht noch aus. Zimmer 215 ist dagegen freigegeben."
+              },
+              {
+                "speaker": "Mitarbeiter/in an der Rezeption",
+                "line": "Zimmer 212 ist gereinigt, aber noch nicht kontrolliert. Zimmer 215 ist freigegeben."
+              },
+              {
+                "speaker": "Frau Demir · Housekeeping",
+                "line": "Wartet bereits ein Gast auf Zimmer 212?"
+              },
+              {
+                "speaker": "Mitarbeiter/in an der Rezeption",
+                "line": "Ja, der Gast wartet. Könnten Sie uns bitte informieren, sobald die Kontrolle abgeschlossen ist?"
+              },
+              {
+                "speaker": "Frau Demir · Housekeeping",
+                "line": "Natürlich, wir melden uns nach der Kontrolle."
+              },
+              {
+                "speaker": "Mitarbeiter/in an der Rezeption",
+                "line": "Vielen Dank. Ich vermerke die ausstehende Kontrolle und warte auf die bestätigte Freigabe."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "State and process passive",
+              "rule": "sein + Partizip II for state; werden + Partizip II for process",
+              "structure": "sein + Partizip II for state; werden + Partizip II for process",
+              "examples": [
+                "Zimmer 212 ist gereinigt.",
+                "Zimmer 212 wird kontrolliert."
+              ],
+              "contrast": "Zimmer 212 ist gereinigt. / Zimmer 212 wird kontrolliert.",
+              "mistake": "Das Zimmer ist kontrollieren.",
+              "correction": "Das Zimmer wird kontrolliert.",
+              "practice": "Explain the difference between cleaning, inspection and release."
+            },
+            {
+              "title": "Temporal conditions",
+              "rule": "sobald + verb-final; erst wenn + verb-final",
+              "structure": "sobald + verb-final; erst wenn + verb-final",
+              "examples": [
+                "Sobald die Kontrolle abgeschlossen ist, melden wir uns."
+              ],
+              "contrast": "Sobald die Kontrolle abgeschlossen ist, melden wir uns.",
+              "mistake": "Sobald ist die Kontrolle abgeschlossen, melden wir uns.",
+              "correction": "Sobald die Kontrolle abgeschlossen ist, melden wir uns.",
+              "practice": "Describe the condition for giving a confirmed room status."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Zimmerstatus",
+              "room status"
+            ],
+            [
+              "die Zimmerfreigabe",
+              "room release"
+            ],
+            [
+              "die Reinigung",
+              "cleaning"
+            ],
+            [
+              "die Kontrolle",
+              "inspection"
+            ],
+            [
+              "das Housekeeping",
+              "housekeeping"
+            ],
+            [
+              "die Rezeption",
+              "reception"
+            ],
+            [
+              "das Zimmer",
+              "room"
+            ],
+            [
+              "die Anreise",
+              "arrival"
+            ],
+            [
+              "die Abreise",
+              "departure"
+            ],
+            [
+              "die Schicht",
+              "shift"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Zimmernummer",
+              "room number"
+            ],
+            [
+              "die Wartezeit",
+              "waiting time"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "der Gast",
+              "guest"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Zustand",
+              "condition"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Zimmerstatus": {
+              "forms": "die Zimmerstatus",
+              "example": "Bitte aktualisieren Sie den Zimmerstatus."
+            },
+            "die Zimmerfreigabe": {
+              "forms": "die Zimmerfreigaben",
+              "example": "Die Zimmerfreigabe steht noch aus."
+            },
+            "die Reinigung": {
+              "forms": "die Reinigungen",
+              "example": "Die Reinigung ist abgeschlossen."
+            },
+            "die Kontrolle": {
+              "forms": "die Kontrollen",
+              "example": "Die Kontrolle ist noch ausstehend."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch07-task01",
+              "type": "speaking",
+              "title": "Housekeeping und Zimmerstatus – KI-Sprechen",
+              "format": "Zimmerstatus H-27 · Frühschicht",
+              "situation": "Ihre Rolle: Mitarbeiter/in an der Rezeption. Zimmer 212 wurde gereinigt, aber die abschließende Kontrolle steht noch aus. Zimmer 215 ist laut Housekeeping freigegeben. Ein anreisender Gast wartet auf Zimmer 212. Stimmen Sie die Zimmerstatus mit Frau Demir ab und geben Sie eine sachliche Rückmeldung, ohne eine unbestätigte Freigabe zu versprechen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in an der Rezeption",
+                "partner": "Frau Demir · Housekeeping",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, hier ist das Housekeeping. Welche Zimmer möchten Sie abgleichen?",
+                    "hint": "Nennen Sie Referenz H-27 und Zimmer 212 und 215.",
+                    "criterion": "Referenz und Zimmernummern"
+                  },
+                  {
+                    "prompt": "Zimmer 212 ist bereits gereinigt.",
+                    "hint": "Fragen Sie nach der abschließenden Kontrolle.",
+                    "criterion": "Kontrolle erfragen"
+                  },
+                  {
+                    "prompt": "Nein, sie steht noch aus. Zimmer 215 ist dagegen freigegeben.",
+                    "hint": "Fassen Sie beide unterschiedlichen Status zusammen.",
+                    "criterion": "Status korrekt unterscheiden"
+                  },
+                  {
+                    "prompt": "Wartet bereits ein Gast auf Zimmer 212?",
+                    "hint": "Bestätigen Sie das und bitten Sie um eine Rückmeldung.",
+                    "criterion": "Wartender Gast und Rückfrage"
+                  },
+                  {
+                    "prompt": "Natürlich, wir melden uns nach der Kontrolle.",
+                    "hint": "Bestätigen Sie, dass Sie keine Freigabe vorwegnehmen.",
+                    "criterion": "Keine voreilige Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Zimmernummern",
+                "Kontrolle erfragen",
+                "Status korrekt unterscheiden",
+                "Wartender Gast und Rückfrage",
+                "Keine voreilige Freigabe"
+              ],
+              "model": "Guten Morgen! Es geht um H-27, die Zimmer 212 und 215. Danke. Ist die abschließende Kontrolle für Zimmer 212 schon erfolgt? Zimmer 212 ist gereinigt, aber noch nicht kontrolliert. Zimmer 215 ist freigegeben. Ja, der Gast wartet. Könnten Sie uns bitte informieren, sobald die Kontrolle abgeschlossen ist? Vielen Dank. Ich vermerke die ausstehende Kontrolle und warte auf die bestätigte Freigabe.",
+              "grammar": {
+                "title": "State and process passive",
+                "items": [
+                  {
+                    "prompt": "Zimmer 212 ist bereits ___. (reinigen)",
+                    "accepted": [
+                      "gereinigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zimmer wird ___. (kontrollieren)",
+                    "accepted": [
+                      "kontrolliert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch07-task02",
+              "type": "text",
+              "title": "Zimmerstatus für die Rezeption",
+              "format": "Berufliche Kurzantwort",
+              "situation": "212 gereinigt, Kontrolle offen; 215 freigegeben.",
+              "instruction": "Write two sentences distinguishing the room statuses and the open step.",
+              "model": "Zimmer 212 ist gereinigt, aber die Kontrolle steht noch aus. Zimmer 215 ist bereits freigegeben.",
+              "checklist": [
+                "Both room numbers",
+                "Correct status",
+                "Pending inspection"
+              ],
+              "grammar": {
+                "title": "Temporal conditions",
+                "items": [
+                  {
+                    "prompt": "Sobald die Kontrolle abgeschlossen ___, melden wir uns. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast wartet ___ sein Zimmer. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Zimmer 215 wurde ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch07-task03",
+              "type": "choice",
+              "title": "Gast wartet",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zimmer 212 wurde gereinigt; die Freigabe fehlt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige dem Gast, dass Zimmer 212 bezugsfertig ist.",
+                "Ich erkläre, dass die Kontrolle noch aussteht, und melde mich nach bestätigter Freigabe.",
+                "Ich trage Zimmer 212 ohne Rückmeldung als freigegeben ein."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "State and process passive",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob das Zimmer verfügbar ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Übersicht. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie uns bitte ___? (informieren)",
+                    "accepted": [
+                      "informieren"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch07-task04",
+              "type": "form",
+              "title": "Zimmerstatus H-27 · Frühschicht",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: H-27\nZimmer 212: gereinigt\nKontrolle 212: ausstehend\nZimmer 215: freigegeben\nAnreise Zimmer 212: Gast wartet\nRückmeldung: Frau Demir\nFreigabe 212: nicht bestätigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "H-27"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zimmer 212",
+                  "accepted": [
+                    "gereinigt"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Kontrolle 212",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Zimmer 215",
+                  "accepted": [
+                    "freigegeben"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Anreise Zimmer 212",
+                  "accepted": [
+                    "Gast wartet"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rückmeldung",
+                  "accepted": [
+                    "Frau Demir"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Freigabe 212",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Temporal conditions",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ eine Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Kontrolle wurde noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zimmer ist noch nicht bezugs___. (fertig)",
+                    "accepted": [
+                      "fertig"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch07-task05",
+              "type": "text",
+              "title": "Schichtübergabe H-27",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: H-27\nZimmer 212: gereinigt\nKontrolle 212: ausstehend\nZimmer 215: freigegeben\nAnreise Zimmer 212: Gast wartet\nRückmeldung: Frau Demir\nFreigabe 212: nicht bestätigt",
+              "instruction": "Write 50–70 words with reference, both room statuses, waiting arrival, pending inspection and Housekeeping contact.",
+              "model": "Bei der Zimmerabstimmung H-27 wurde bestätigt, dass Zimmer 212 gereinigt ist. Die abschließende Kontrolle und Freigabe stehen jedoch noch aus. Der anreisende Gast wartet auf dieses Zimmer. Zimmer 215 wurde bereits freigegeben. Frau Demir vom Housekeeping meldet sich nach der Kontrolle. Bitte informieren Sie den Gast erst nach der bestätigten Freigabe über die Verfügbarkeit seines Zimmers.",
+              "checklist": [
+                "Reference and both rooms",
+                "Waiting guest",
+                "Pending inspection",
+                "Contact and next step"
+              ],
+              "grammar": {
+                "title": "State and process passive",
+                "items": [
+                  {
+                    "prompt": "Der Status wird im System ___. (vermerken)",
+                    "accepted": [
+                      "vermerkt"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Hilfe. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Erst wenn die Freigabe ___, informieren wir den Gast. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -11218,6 +11716,518 @@
                     "prompt": "Die Angaben werden im Antrag ___. (dokumentieren)",
                     "accepted": [
                       "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch07",
+          "title": "Störungen und Eskalation",
+          "english": "Incident reporting and escalation",
+          "objectives": [
+            "Interpret Störungsmeldung INC-74 · internes Lernportal.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Störungsmeldung INC-74 · internes Lernportal",
+            "scenario": "Seit 10:20 Uhr melden drei Mitarbeitende, dass sie das interne Lernportal nicht öffnen können. Andere Anwendungen wurden noch nicht geprüft. Die Ursache ist unbekannt, eine Behebung wurde nicht bestätigt. Dokumentieren Sie den bekannten Umfang und eskalieren Sie die Meldung an die zuständige IT-Teamleitung. Es geht um Sprachpraxis, nicht um eine technische Störungsbehebung.",
+            "outcome": "Ein faktenbasierter Incident-Bericht mit klarer Eskalation und vereinbartem Statusupdate."
+          },
+          "lecture": {
+            "title": "Störungen und Eskalation",
+            "url": "",
+            "notes": [
+              "An incident report should separate observed symptoms, reported scope, unknown causes and next communication. Drei gemeldete Betroffene does not mean that only three people are affected.",
+              "Use seit + present tense for an ongoing incident: Seit 10:20 Uhr melden Mitarbeitende eine Störung. Use Perfekt or Präteritum for a completed report.",
+              "Use weder … noch or noch nicht to describe what is not established, and ob clauses to formulate questions without assuming facts. Avoid assigning blame or inventing a cause.",
+              "Escalation means informing the responsible team with available facts. In this fictional exercise the next update is agreed for 11 Uhr, not a promise of resolution. Technical access or recovery decisions belong to authorized staff."
+            ],
+            "workplaceDocument": {
+              "title": "Störungsmeldung INC-74 · internes Lernportal",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Incident",
+                  "INC-74"
+                ],
+                [
+                  "Anwendung",
+                  "internes Lernportal"
+                ],
+                [
+                  "Erste Meldung",
+                  "10:20 Uhr"
+                ],
+                [
+                  "Betroffene",
+                  "3 gemeldete Mitarbeitende"
+                ],
+                [
+                  "Symptom",
+                  "Portal lässt sich nicht öffnen"
+                ],
+                [
+                  "Weitere Anwendungen",
+                  "nicht geprüft"
+                ],
+                [
+                  "Ursache",
+                  "unbekannt"
+                ],
+                [
+                  "Nächstes Statusupdate",
+                  "11 Uhr · vereinbart"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Malik · Teamleitung IT",
+                "line": "Welche Störung melden Sie?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Ich melde INC-74 für das interne Lernportal."
+              },
+              {
+                "speaker": "Herr Malik · Teamleitung IT",
+                "line": "Seit wann liegen Meldungen vor?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Seit 10:20 Uhr melden Mitarbeitende, dass sich das Portal nicht öffnen lässt."
+              },
+              {
+                "speaker": "Herr Malik · Teamleitung IT",
+                "line": "Wie viele Personen sind betroffen?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Bislang liegen Meldungen von drei Mitarbeitenden vor. Der tatsächliche Umfang ist noch nicht bekannt."
+              },
+              {
+                "speaker": "Herr Malik · Teamleitung IT",
+                "line": "Sind weitere Anwendungen betroffen oder ist die Ursache bekannt?"
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Weitere Anwendungen wurden noch nicht geprüft. Die Ursache ist unbekannt."
+              },
+              {
+                "speaker": "Herr Malik · Teamleitung IT",
+                "line": "Bitte geben Sie um 11 Uhr ein Statusupdate."
+              },
+              {
+                "speaker": "IT-Supportmitarbeiter/in",
+                "line": "Ich leite die Angaben an die IT-Teamleitung weiter und gebe um elf Uhr ein Statusupdate. Eine Behebung ist noch nicht bestätigt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Reporting ongoing and completed events",
+              "rule": "seit + present tense; wurde + Partizip II for completed report",
+              "structure": "seit + present tense; wurde + Partizip II for completed report",
+              "examples": [
+                "Seit 10:20 Uhr besteht eine gemeldete Störung.",
+                "Die Meldung wurde erfasst."
+              ],
+              "contrast": "Seit 10:20 Uhr besteht eine gemeldete Störung. / Die Meldung wurde erfasst.",
+              "mistake": "Seit 10:20 Uhr bestand die Störung. (ongoing case)",
+              "correction": "Seit 10:20 Uhr besteht die Störung.",
+              "practice": "Report when an ongoing issue was first noticed."
+            },
+            {
+              "title": "Indirect questions and uncertainty",
+              "rule": "ob + subject + verb-final; noch nicht + participle",
+              "structure": "ob + subject + verb-final; noch nicht + participle",
+              "examples": [
+                "Wir prüfen, ob weitere Anwendungen betroffen sind."
+              ],
+              "contrast": "Wir prüfen, ob weitere Anwendungen betroffen sind.",
+              "mistake": "Wir prüfen, ob sind weitere Anwendungen betroffen.",
+              "correction": "Wir prüfen, ob weitere Anwendungen betroffen sind.",
+              "practice": "Ask about scope and cause without inventing either."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Störung",
+              "incident"
+            ],
+            [
+              "die Eskalation",
+              "escalation"
+            ],
+            [
+              "das Symptom",
+              "symptom"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "die Störungsmeldung",
+              "incident report"
+            ],
+            [
+              "der Vorfall",
+              "incident"
+            ],
+            [
+              "die Anwendung",
+              "application"
+            ],
+            [
+              "der Umfang",
+              "scope"
+            ],
+            [
+              "der Ausfall",
+              "outage"
+            ],
+            [
+              "die Betroffenen",
+              "affected people"
+            ],
+            [
+              "die Erreichbarkeit",
+              "accessibility"
+            ],
+            [
+              "das Statusupdate",
+              "status update"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Prüfung",
+              "investigation"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Weiterleitung",
+              "forwarding"
+            ],
+            [
+              "die Behebung",
+              "resolution"
+            ],
+            [
+              "der Zeitstempel",
+              "timestamp"
+            ],
+            [
+              "der Bericht",
+              "report"
+            ],
+            [
+              "die Teamleitung",
+              "team lead"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Störung": {
+              "forms": "die Störungen",
+              "example": "Drei Mitarbeitende melden eine Störung."
+            },
+            "die Eskalation": {
+              "forms": "die Eskalationen",
+              "example": "Die Eskalation geht an die IT-Teamleitung."
+            },
+            "das Symptom": {
+              "forms": "die Symptome",
+              "example": "Das gemeldete Symptom ist dokumentiert."
+            },
+            "die Ursache": {
+              "forms": "die Ursachen",
+              "example": "Die Ursache ist noch unbekannt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch07-task01",
+              "type": "speaking",
+              "title": "Störungen und Eskalation – KI-Sprechen",
+              "format": "Störungsmeldung INC-74 · internes Lernportal",
+              "situation": "Ihre Rolle: IT-Supportmitarbeiter/in. Seit 10:20 Uhr melden drei Mitarbeitende, dass sie das interne Lernportal nicht öffnen können. Andere Anwendungen wurden noch nicht geprüft. Die Ursache ist unbekannt, eine Behebung wurde nicht bestätigt. Dokumentieren Sie den bekannten Umfang und eskalieren Sie die Meldung an die zuständige IT-Teamleitung. Es geht um Sprachpraxis, nicht um eine technische Störungsbehebung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Supportmitarbeiter/in",
+                "partner": "Herr Malik · Teamleitung IT",
+                "turns": [
+                  {
+                    "prompt": "Welche Störung melden Sie?",
+                    "hint": "Nennen Sie INC-74 und das betroffene Lernportal.",
+                    "criterion": "Referenz und Anwendung"
+                  },
+                  {
+                    "prompt": "Seit wann liegen Meldungen vor?",
+                    "hint": "Nennen Sie 10:20 Uhr und das gemeldete Symptom.",
+                    "criterion": "Zeitpunkt und Symptom"
+                  },
+                  {
+                    "prompt": "Wie viele Personen sind betroffen?",
+                    "hint": "Nennen Sie drei gemeldete Betroffene, ohne den Gesamtumfang zu behaupten.",
+                    "criterion": "Gemeldeter Umfang"
+                  },
+                  {
+                    "prompt": "Sind weitere Anwendungen betroffen oder ist die Ursache bekannt?",
+                    "hint": "Erklären Sie die offenen Punkte.",
+                    "criterion": "Unbekannte Fakten klarstellen"
+                  },
+                  {
+                    "prompt": "Bitte geben Sie um 11 Uhr ein Statusupdate.",
+                    "hint": "Bestätigen Sie Eskalation und Zeit, ohne eine Behebung zu versprechen.",
+                    "criterion": "Eskalation und Statuszeit"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Anwendung",
+                "Zeitpunkt und Symptom",
+                "Gemeldeter Umfang",
+                "Unbekannte Fakten klarstellen",
+                "Eskalation und Statuszeit"
+              ],
+              "model": "Ich melde INC-74 für das interne Lernportal. Seit 10:20 Uhr melden Mitarbeitende, dass sich das Portal nicht öffnen lässt. Bislang liegen Meldungen von drei Mitarbeitenden vor. Der tatsächliche Umfang ist noch nicht bekannt. Weitere Anwendungen wurden noch nicht geprüft. Die Ursache ist unbekannt. Ich leite die Angaben an die IT-Teamleitung weiter und gebe um elf Uhr ein Statusupdate. Eine Behebung ist noch nicht bestätigt.",
+              "grammar": {
+                "title": "Reporting ongoing and completed events",
+                "items": [
+                  {
+                    "prompt": "Seit 10:20 Uhr ___ Meldungen vor. (liegen)",
+                    "accepted": [
+                      "liegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Störung wurde ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  },
+                  {
+                    "prompt": "Drei Mitarbeitende haben das Problem ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch07-task02",
+              "type": "text",
+              "title": "Kurzmeldung an die IT-Teamleitung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "INC-74: drei Meldungen seit 10:20 Uhr, Portal lässt sich nicht öffnen, Ursache unbekannt.",
+              "instruction": "Write three concise sentences separating reported facts and unknown cause.",
+              "model": "Seit 10:20 Uhr liegen zu INC-74 drei Meldungen vor. Das interne Lernportal lässt sich laut den Betroffenen nicht öffnen. Die Ursache und der tatsächliche Umfang sind noch unbekannt.",
+              "checklist": [
+                "Reference and time",
+                "Reported scope and symptom",
+                "Uncertainty"
+              ],
+              "grammar": {
+                "title": "Indirect questions and uncertainty",
+                "items": [
+                  {
+                    "prompt": "Wir prüfen, ob weitere Anwendungen betroffen ___. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache ist noch ___. (unbekannt)",
+                    "accepted": [
+                      "unbekannt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Meldung wird an die Teamleitung ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch07-task03",
+              "type": "choice",
+              "title": "Statusupdate oder Behebung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Statusupdate ist für 11 Uhr vereinbart; eine Behebung ist nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche die Behebung bis elf Uhr.",
+                "Ich melde die bekannten Fakten und vereinbare das Statusupdate für elf Uhr.",
+                "Ich erkläre die Ursache ohne Prüfung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Reporting ongoing and completed events",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ bestätigte Informationen. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Behebung wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Statusupdate ist ___ elf Uhr vereinbart. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch07-task04",
+              "type": "form",
+              "title": "Störungsmeldung INC-74 · internes Lernportal",
+              "format": "Arbeitsdokument",
+              "situation": "Incident: INC-74\nAnwendung: internes Lernportal\nErste Meldung: 10:20 Uhr\nBetroffene: 3 gemeldete Mitarbeitende\nSymptom: Portal lässt sich nicht öffnen\nWeitere Anwendungen: nicht geprüft\nUrsache: unbekannt\nNächstes Statusupdate: 11 Uhr · vereinbart",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Incident",
+                  "accepted": [
+                    "INC-74"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anwendung",
+                  "accepted": [
+                    "internes Lernportal"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Erste Meldung",
+                  "accepted": [
+                    "10:20 Uhr",
+                    "10:20"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Betroffene",
+                  "accepted": [
+                    "3 gemeldete Mitarbeitende"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Symptom",
+                  "accepted": [
+                    "Portal lässt sich nicht öffnen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Weitere Anwendungen",
+                  "accepted": [
+                    "nicht geprüft"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Ursache",
+                  "accepted": [
+                    "unbekannt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Nächstes Statusupdate",
+                  "accepted": [
+                    "11 Uhr · vereinbart",
+                    "11 · vereinbart"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Indirect questions and uncertainty",
+                "items": [
+                  {
+                    "prompt": "Die Meldung betrifft ___ interne Lernportal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob der Umfang bekannt ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Weitere Anwendungen wurden noch nicht ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch07-task05",
+              "type": "text",
+              "title": "Incident-Eskalation INC-74",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Incident: INC-74\nAnwendung: internes Lernportal\nErste Meldung: 10:20 Uhr\nBetroffene: 3 gemeldete Mitarbeitende\nSymptom: Portal lässt sich nicht öffnen\nWeitere Anwendungen: nicht geprüft\nUrsache: unbekannt\nNächstes Statusupdate: 11 Uhr · vereinbart",
+              "instruction": "Write 70–90 words for the IT team lead: application, time, reported affected people, symptom, unknown scope and cause, other applications not checked, next update.",
+              "model": "Zum Incident INC-74 liegen seit 10:20 Uhr drei Meldungen von Mitarbeitenden vor. Laut den Meldungen lässt sich das interne Lernportal nicht öffnen. Ob weitere Personen oder Anwendungen betroffen sind, wurde noch nicht geprüft. Die Ursache ist derzeit unbekannt; eine Behebung wurde nicht bestätigt. Die vorliegenden Angaben werden an die zuständige IT-Teamleitung eskaliert. Für elf Uhr ist ein Statusupdate vereinbart. Dabei werden die bestätigten Erkenntnisse und weiterhin offenen Punkte mitgeteilt.",
+              "checklist": [
+                "Reference and application",
+                "Time and reported symptom",
+                "Reported affected people",
+                "Unknown scope/cause",
+                "Escalation and next update"
+              ],
+              "grammar": {
+                "title": "Reporting ongoing and completed events",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Bericht. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald neue Informationen ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Störung an die zuständige Stelle. (melden)",
+                    "accepted": [
+                      "melden"
                     ]
                   }
                 ]
@@ -14227,6 +15237,506 @@
                   },
                   {
                     "prompt": "Ich bitte ___ Klärung. (um/bei)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch07",
+          "title": "Wartungsberichte verstehen",
+          "english": "Understanding maintenance reports",
+          "objectives": [
+            "Interpret Wartungsbericht WB-42 · Übungsanlage.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Wartungsbericht WB-42 · Übungsanlage",
+            "scenario": "Ein fiktiver Wartungsbericht für die Übungsanlage A-17 enthält einen dokumentierten Sichtkontrolltermin am 12. August. Die Sichtkontrolle wurde erfasst, ein Folgetermin zur fachlichen Prüfung am 15. August ist vorgesehen. Eine Betriebsfreigabe ist nicht dokumentiert. Lesen Sie den Bericht, klären Sie die offenen Angaben und formulieren Sie eine Übergabe. Es werden keine praktischen Wartungsarbeiten ausgeführt.",
+            "outcome": "Ein verständlicher Wartungsstatus mit erledigter Dokumentation, geplantem Folgetermin und ungeklärter Betriebsfreigabe."
+          },
+          "lecture": {
+            "title": "Wartungsberichte verstehen",
+            "url": "",
+            "notes": [
+              "A maintenance report distinguishes scheduled activities, recorded observations, performed actions and approval. A completed entry does not by itself prove operational suitability.",
+              "Use past passive for documented activities: Die Sichtkontrolle wurde erfasst. Use vorgesehen or geplant for a future review and noch nicht dokumentiert for a missing record.",
+              "Participles can function as adjectives: die beschädigte Kennzeichnung, der dokumentierte Termin. Their endings follow ordinary adjective declension.",
+              "Read the report reference, asset identifier, dates and responsible contact precisely. This fictional language exercise is not maintenance instruction, risk assessment or authorization to operate equipment."
+            ],
+            "workplaceDocument": {
+              "title": "Wartungsbericht WB-42 · Übungsanlage",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Bericht",
+                  "WB-42"
+                ],
+                [
+                  "Anlage",
+                  "A-17"
+                ],
+                [
+                  "Sichtkontrolle",
+                  "12. August · dokumentiert"
+                ],
+                [
+                  "Beobachtung",
+                  "Kennzeichnung beschädigt"
+                ],
+                [
+                  "Folgetermin",
+                  "15. August · vorgesehen"
+                ],
+                [
+                  "Betriebsfreigabe",
+                  "nicht dokumentiert"
+                ],
+                [
+                  "Zuständig",
+                  "Frau Roth"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Roth · Wartungskoordination",
+                "line": "Welchen Wartungsbericht lesen Sie?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Ich lese den Wartungsbericht WB-42 für Anlage A-17."
+              },
+              {
+                "speaker": "Frau Roth · Wartungskoordination",
+                "line": "Wann wurde die Sichtkontrolle dokumentiert?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Die Sichtkontrolle wurde am 12. August dokumentiert."
+              },
+              {
+                "speaker": "Frau Roth · Wartungskoordination",
+                "line": "Welche Beobachtung wurde festgehalten?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Im Bericht ist eine beschädigte Kennzeichnung vermerkt."
+              },
+              {
+                "speaker": "Frau Roth · Wartungskoordination",
+                "line": "Wann ist die fachliche Prüfung vorgesehen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Ein Folgetermin zur fachlichen Prüfung ist für den 15. August vorgesehen."
+              },
+              {
+                "speaker": "Frau Roth · Wartungskoordination",
+                "line": "Ist die Anlage laut Bericht zum Betrieb freigegeben?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Eine Betriebsfreigabe ist nicht dokumentiert. Ich kläre den offenen Status mit Ihnen als zuständiger Wartungskoordination."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Documented action and planned follow-up",
+              "rule": "wurde + Partizip II; ist + vorgesehen",
+              "structure": "wurde + Partizip II; ist + vorgesehen",
+              "examples": [
+                "Die Sichtkontrolle wurde dokumentiert.",
+                "Ein Folgetermin ist vorgesehen."
+              ],
+              "contrast": "Die Sichtkontrolle wurde dokumentiert. / Ein Folgetermin ist vorgesehen.",
+              "mistake": "Die Sichtkontrolle wurde dokumentieren.",
+              "correction": "Die Sichtkontrolle wurde dokumentiert.",
+              "practice": "Distinguish a recorded activity from a planned one."
+            },
+            {
+              "title": "Participles as adjectives",
+              "rule": "Partizip II + adjective ending according to article and case",
+              "structure": "Partizip II + adjective ending according to article and case",
+              "examples": [
+                "die beschädigte Kennzeichnung",
+                "der dokumentierte Termin"
+              ],
+              "contrast": "die beschädigte Kennzeichnung / der dokumentierte Termin",
+              "mistake": "die beschädigt Kennzeichnung",
+              "correction": "die beschädigte Kennzeichnung",
+              "practice": "Describe a recorded observation without adding a technical conclusion."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Wartungsbericht",
+              "maintenance report"
+            ],
+            [
+              "die Sichtkontrolle",
+              "visual inspection"
+            ],
+            [
+              "der Folgetermin",
+              "follow-up appointment"
+            ],
+            [
+              "die Kennzeichnung",
+              "marking"
+            ],
+            [
+              "die Wartung",
+              "maintenance"
+            ],
+            [
+              "die Anlage",
+              "equipment"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "der Bericht",
+              "report"
+            ],
+            [
+              "die Betriebsfreigabe",
+              "operating approval"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "der Zustand",
+              "condition"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Wartungsbericht": {
+              "forms": "die Wartungsberichte",
+              "example": "Der Wartungsbericht trägt die Nummer WB-42."
+            },
+            "die Sichtkontrolle": {
+              "forms": "die Sichtkontrollen",
+              "example": "Die Sichtkontrolle wurde dokumentiert."
+            },
+            "der Folgetermin": {
+              "forms": "die Folgetermine",
+              "example": "Ein Folgetermin ist vorgesehen."
+            },
+            "die Kennzeichnung": {
+              "forms": "die Kennzeichnungen",
+              "example": "Die Kennzeichnung ist beschädigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch07-task01",
+              "type": "speaking",
+              "title": "Wartungsberichte verstehen – KI-Sprechen",
+              "format": "Wartungsbericht WB-42 · Übungsanlage",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Werkstattdokumentation. Ein fiktiver Wartungsbericht für die Übungsanlage A-17 enthält einen dokumentierten Sichtkontrolltermin am 12. August. Die Sichtkontrolle wurde erfasst, ein Folgetermin zur fachlichen Prüfung am 15. August ist vorgesehen. Eine Betriebsfreigabe ist nicht dokumentiert. Lesen Sie den Bericht, klären Sie die offenen Angaben und formulieren Sie eine Übergabe. Es werden keine praktischen Wartungsarbeiten ausgeführt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Werkstattdokumentation",
+                "partner": "Frau Roth · Wartungskoordination",
+                "turns": [
+                  {
+                    "prompt": "Welchen Wartungsbericht lesen Sie?",
+                    "hint": "Nennen Sie WB-42 und Anlage A-17.",
+                    "criterion": "Bericht und Anlage"
+                  },
+                  {
+                    "prompt": "Wann wurde die Sichtkontrolle dokumentiert?",
+                    "hint": "Nennen Sie den 12. August.",
+                    "criterion": "Datum und Status"
+                  },
+                  {
+                    "prompt": "Welche Beobachtung wurde festgehalten?",
+                    "hint": "Nennen Sie die beschädigte Kennzeichnung.",
+                    "criterion": "Beobachtung"
+                  },
+                  {
+                    "prompt": "Wann ist die fachliche Prüfung vorgesehen?",
+                    "hint": "Nennen Sie den 15. August als geplanten Termin.",
+                    "criterion": "Folgetermin als geplant"
+                  },
+                  {
+                    "prompt": "Ist die Anlage laut Bericht zum Betrieb freigegeben?",
+                    "hint": "Erklären Sie, dass keine Betriebsfreigabe dokumentiert ist, und verweisen Sie an Frau Roth.",
+                    "criterion": "Keine erfundene Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Bericht und Anlage",
+                "Datum und Status",
+                "Beobachtung",
+                "Folgetermin als geplant",
+                "Keine erfundene Freigabe"
+              ],
+              "model": "Ich lese den Wartungsbericht WB-42 für Anlage A-17. Die Sichtkontrolle wurde am 12. August dokumentiert. Im Bericht ist eine beschädigte Kennzeichnung vermerkt. Ein Folgetermin zur fachlichen Prüfung ist für den 15. August vorgesehen. Eine Betriebsfreigabe ist nicht dokumentiert. Ich kläre den offenen Status mit Ihnen als zuständiger Wartungskoordination.",
+              "grammar": {
+                "title": "Documented action and planned follow-up",
+                "items": [
+                  {
+                    "prompt": "Die Sichtkontrolle wurde ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Kennzeichnung ist ___. (beschädigen)",
+                    "accepted": [
+                      "beschädigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein Folgetermin ist ___. (vorsehen)",
+                    "accepted": [
+                      "vorgesehen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch07-task02",
+              "type": "text",
+              "title": "Wartungsstatus zusammenfassen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "A-17: Sichtkontrolle 12. August dokumentiert, Folgetermin 15. August geplant, Betriebsfreigabe nicht dokumentiert.",
+              "instruction": "Write three short sentences distinguishing the three statuses.",
+              "model": "Die Sichtkontrolle an Anlage A-17 wurde am 12. August dokumentiert. Ein Folgetermin ist für den 15. August vorgesehen. Eine Betriebsfreigabe ist nicht dokumentiert.",
+              "checklist": [
+                "Asset and inspection",
+                "Planned follow-up",
+                "Missing approval"
+              ],
+              "grammar": {
+                "title": "Participles as adjectives",
+                "items": [
+                  {
+                    "prompt": "Die beschädigt___ Kennzeichnung ist vermerkt. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Der dokumentiert___ Termin steht im Bericht. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Betriebsfreigabe ist nicht ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch07-task03",
+              "type": "choice",
+              "title": "Freigabestatus lesen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Wartungsbericht dokumentiert eine Beobachtung, aber keine Betriebsfreigabe.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich leite den offenen Freigabestatus an die zuständige Wartungskoordination weiter.",
+                "Ich erkläre die Anlage ohne weitere Prüfung für freigegeben.",
+                "Ich ändere die Beobachtung im Bericht."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Documented action and planned follow-up",
+                "items": [
+                  {
+                    "prompt": "Der Bericht betrifft ___ Anlage A-17. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sichtkontrolle wurde ___ 12. August erfasst. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Folgetermin ist ___ den 15. August vorgesehen. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch07-task04",
+              "type": "form",
+              "title": "Wartungsbericht WB-42 · Übungsanlage",
+              "format": "Arbeitsdokument",
+              "situation": "Bericht: WB-42\nAnlage: A-17\nSichtkontrolle: 12. August · dokumentiert\nBeobachtung: Kennzeichnung beschädigt\nFolgetermin: 15. August · vorgesehen\nBetriebsfreigabe: nicht dokumentiert\nZuständig: Frau Roth",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Bericht",
+                  "accepted": [
+                    "WB-42"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anlage",
+                  "accepted": [
+                    "A-17"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Sichtkontrolle",
+                  "accepted": [
+                    "12. August · dokumentiert"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Beobachtung",
+                  "accepted": [
+                    "Kennzeichnung beschädigt"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Folgetermin",
+                  "accepted": [
+                    "15. August · vorgesehen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Betriebsfreigabe",
+                  "accepted": [
+                    "nicht dokumentiert"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Frau Roth"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Participles as adjectives",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Bericht. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Frau Roth ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch07-task05",
+              "type": "text",
+              "title": "Übergabevermerk WB-42",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Bericht: WB-42\nAnlage: A-17\nSichtkontrolle: 12. August · dokumentiert\nBeobachtung: Kennzeichnung beschädigt\nFolgetermin: 15. August · vorgesehen\nBetriebsfreigabe: nicht dokumentiert\nZuständig: Frau Roth",
+              "instruction": "Write 50–75 words: report, asset, documented date and observation, planned review, missing approval and responsible contact.",
+              "model": "Der Wartungsbericht WB-42 betrifft die Übungsanlage A-17. Die Sichtkontrolle vom 12. August wurde dokumentiert. Als Beobachtung ist eine beschädigte Kennzeichnung festgehalten. Ein Folgetermin zur fachlichen Prüfung ist für den 15. August vorgesehen. Eine Betriebsfreigabe ist im Bericht nicht dokumentiert. Frau Roth ist für die Wartungskoordination zuständig. Bitte klären Sie mit ihr die noch offenen Angaben, ohne den Freigabestatus vorwegzunehmen.",
+              "checklist": [
+                "Report and asset",
+                "Inspection and observation",
+                "Planned follow-up",
+                "Missing approval",
+                "Contact"
+              ],
+              "grammar": {
+                "title": "Documented action and planned follow-up",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Prüfung erfolgt ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Der offene Punkt wird ___. (vermerken)",
+                    "accepted": [
+                      "vermerkt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
                     "accepted": [
                       "um"
                     ]
@@ -17270,6 +18780,516 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch07",
+          "title": "Kundenbeschwerden bearbeiten",
+          "english": "Handling customer complaints",
+          "objectives": [
+            "Interpret Reklamation K-117 · Bürolieferung.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Reklamation K-117 · Bürolieferung",
+            "scenario": "Herr Lange meldet, dass bei der Bestellung B-88 nur 18 statt 20 Ordner angekommen sind. Der Kunde bittet um Nachlieferung der zwei fehlenden Ordner. Der Versand hat den Sachverhalt noch nicht geprüft; eine Nachlieferung ist nicht bestätigt. Nehmen Sie die Reklamation auf und formulieren Sie eine professionelle Rückmeldung.",
+            "outcome": "Eine kundenorientierte Reklamationsantwort und eine interne Klärungsanfrage ohne unbestätigte Zusage."
+          },
+          "lecture": {
+            "title": "Kundenbeschwerden bearbeiten",
+            "url": "",
+            "notes": [
+              "A professional complaint response acknowledges the concern without assigning blame or admitting an unverified cause. Thank the customer for the information and express regret for the inconvenience.",
+              "Use laut + dative or nach Angaben des Kunden to attribute reported facts. The reported quantity is 18; two are missing compared with the ordered quantity, but the cause remains unverified.",
+              "Use Konjunktiv II for requests: Könnten Sie uns die Bestellnummer bestätigen? Use sobald for the next communication: Sobald uns die Rückmeldung vorliegt, informieren wir Sie.",
+              "At B2–C1 aim for precise, empathetic business writing. Do not promise a refund, replacement, compensation or legal outcome unless authorization is confirmed."
+            ],
+            "workplaceDocument": {
+              "title": "Reklamation K-117 · Bürolieferung",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Reklamation",
+                  "K-117"
+                ],
+                [
+                  "Bestellung",
+                  "B-88"
+                ],
+                [
+                  "Kunde",
+                  "Herr Lange"
+                ],
+                [
+                  "Bestellt",
+                  "20 Ordner"
+                ],
+                [
+                  "Angekommen laut Kunde",
+                  "18 Ordner"
+                ],
+                [
+                  "Differenz",
+                  "2 Ordner"
+                ],
+                [
+                  "Kundenwunsch",
+                  "Nachlieferung"
+                ],
+                [
+                  "Versandprüfung",
+                  "ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Lange · Geschäftskunde",
+                "line": "Guten Tag. Bei unserer Bestellung fehlen zwei Ordner."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Kundenservice",
+                "line": "Guten Tag, Herr Lange. Vielen Dank für Ihren Hinweis. Könnten Sie uns die Bestellnummer nennen?"
+              },
+              {
+                "speaker": "Herr Lange · Geschäftskunde",
+                "line": "Die Nummer lautet B-88. Wir haben 20 Ordner bestellt."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Kundenservice",
+                "line": "Wie viele Ordner sind laut Ihrer Prüfung angekommen?"
+              },
+              {
+                "speaker": "Herr Lange · Geschäftskunde",
+                "line": "Nur 18 Stück."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Kundenservice",
+                "line": "Laut Ihrer Meldung sind 18 statt 20 Ordner angekommen. Es fehlen demnach zwei Stück."
+              },
+              {
+                "speaker": "Herr Lange · Geschäftskunde",
+                "line": "Bitte liefern Sie die zwei Ordner nach."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Kundenservice",
+                "line": "Ich nehme Ihren Nachlieferungswunsch auf. Der Versand muss die Angaben noch prüfen."
+              },
+              {
+                "speaker": "Herr Lange · Geschäftskunde",
+                "line": "Wann bekomme ich eine Antwort?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Kundenservice",
+                "line": "Sobald uns die bestätigte Rückmeldung des Versands vorliegt, informieren wir Sie über das weitere Vorgehen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Attribution and comparison",
+              "rule": "laut + dative/genitive; statt + genitive or common quantified expressions",
+              "structure": "laut + dative/genitive; statt + genitive or common quantified expressions",
+              "examples": [
+                "Laut dem Kunden sind 18 statt 20 Ordner angekommen."
+              ],
+              "contrast": "Laut dem Kunden sind 18 statt 20 Ordner angekommen.",
+              "mistake": "Laut der Kunde sind 18 Ordner angekommen.",
+              "correction": "Laut dem Kunden sind 18 Ordner angekommen.",
+              "practice": "Report the complaint as the customer's account."
+            },
+            {
+              "title": "Polite requests and next steps",
+              "rule": "könnten + infinitive; sobald + verb-final",
+              "structure": "könnten + infinitive; sobald + verb-final",
+              "examples": [
+                "Könnten Sie uns die Bestellnummer bestätigen?",
+                "Sobald uns die Antwort vorliegt, melden wir uns."
+              ],
+              "contrast": "Könnten Sie uns die Bestellnummer bestätigen? / Sobald uns die Antwort vorliegt, melden wir uns.",
+              "mistake": "Sobald uns liegt die Antwort vor, melden wir uns.",
+              "correction": "Sobald uns die Antwort vorliegt, melden wir uns.",
+              "practice": "Request clarification and describe a conditional follow-up."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Reklamation",
+              "complaint"
+            ],
+            [
+              "die Nachlieferung",
+              "supplementary delivery"
+            ],
+            [
+              "die Fehlmenge",
+              "shortfall"
+            ],
+            [
+              "die Bestellnummer",
+              "order number"
+            ],
+            [
+              "der Kundenservice",
+              "customer service"
+            ],
+            [
+              "der Geschäftskunde",
+              "business customer"
+            ],
+            [
+              "die Lieferung",
+              "delivery"
+            ],
+            [
+              "der Ordner",
+              "binder"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "die Bestellung",
+              "order"
+            ],
+            [
+              "der Versand",
+              "dispatch"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Prüfung",
+              "investigation"
+            ],
+            [
+              "die Entschuldigung",
+              "apology"
+            ],
+            [
+              "die Unannehmlichkeit",
+              "inconvenience"
+            ],
+            [
+              "die Klärung",
+              "clarification"
+            ],
+            [
+              "die Zusage",
+              "promise"
+            ],
+            [
+              "die Ersatzlieferung",
+              "replacement delivery"
+            ],
+            [
+              "die Angabe",
+              "information"
+            ],
+            [
+              "der Vorgang",
+              "case"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Reklamation": {
+              "forms": "die Reklamationen",
+              "example": "Die Reklamation betrifft Bestellung B-88."
+            },
+            "die Nachlieferung": {
+              "forms": "die Nachlieferungen",
+              "example": "Eine Nachlieferung wurde noch nicht bestätigt."
+            },
+            "die Fehlmenge": {
+              "forms": "die Fehlmengen",
+              "example": "Die gemeldete Fehlmenge beträgt zwei Ordner."
+            },
+            "die Bestellnummer": {
+              "forms": "die Bestellnummern",
+              "example": "Bitte nennen Sie uns Ihre Bestellnummer."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch07-task01",
+              "type": "speaking",
+              "title": "Kundenbeschwerden bearbeiten – KI-Sprechen",
+              "format": "Reklamation K-117 · Bürolieferung",
+              "situation": "Ihre Rolle: Sachbearbeiter/in Kundenservice. Herr Lange meldet, dass bei der Bestellung B-88 nur 18 statt 20 Ordner angekommen sind. Der Kunde bittet um Nachlieferung der zwei fehlenden Ordner. Der Versand hat den Sachverhalt noch nicht geprüft; eine Nachlieferung ist nicht bestätigt. Nehmen Sie die Reklamation auf und formulieren Sie eine professionelle Rückmeldung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in Kundenservice",
+                "partner": "Herr Lange · Geschäftskunde",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag. Bei unserer Bestellung fehlen zwei Ordner.",
+                    "hint": "Begrüßen Sie den Kunden, bedanken Sie sich für den Hinweis und fragen Sie nach der Bestellnummer.",
+                    "criterion": "Empathie und Referenz"
+                  },
+                  {
+                    "prompt": "Die Nummer lautet B-88. Wir haben 20 Ordner bestellt.",
+                    "hint": "Fragen Sie nach der erhaltenen Menge.",
+                    "criterion": "Erhaltene Menge erfragen"
+                  },
+                  {
+                    "prompt": "Nur 18 Stück.",
+                    "hint": "Fassen Sie die gemeldete Differenz zusammen.",
+                    "criterion": "Gemeldete Fehlmenge"
+                  },
+                  {
+                    "prompt": "Bitte liefern Sie die zwei Ordner nach.",
+                    "hint": "Erklären Sie, dass die Versandprüfung noch aussteht.",
+                    "criterion": "Wunsch ohne Zusage"
+                  },
+                  {
+                    "prompt": "Wann bekomme ich eine Antwort?",
+                    "hint": "Sagen Sie eine Rückmeldung nach der Prüfung zu, nicht einen erfundenen Liefertermin.",
+                    "criterion": "Bedingter nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Empathie und Referenz",
+                "Erhaltene Menge erfragen",
+                "Gemeldete Fehlmenge",
+                "Wunsch ohne Zusage",
+                "Bedingter nächster Schritt"
+              ],
+              "model": "Guten Tag, Herr Lange. Vielen Dank für Ihren Hinweis. Könnten Sie uns die Bestellnummer nennen? Wie viele Ordner sind laut Ihrer Prüfung angekommen? Laut Ihrer Meldung sind 18 statt 20 Ordner angekommen. Es fehlen demnach zwei Stück. Ich nehme Ihren Nachlieferungswunsch auf. Der Versand muss die Angaben noch prüfen. Sobald uns die bestätigte Rückmeldung des Versands vorliegt, informieren wir Sie über das weitere Vorgehen.",
+              "grammar": {
+                "title": "Attribution and comparison",
+                "items": [
+                  {
+                    "prompt": "Laut ___ Kunden sind 18 Ordner angekommen. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Es fehlen zwei ___. (Ordner, Plural)",
+                    "accepted": [
+                      "Ordner"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Ihre Bestellnummer. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch07-task02",
+              "type": "text",
+              "title": "Interne Klärungsanfrage",
+              "format": "Berufliche Kurzantwort",
+              "situation": "K-117/B-88: laut Kunde 18 statt 20 Ordner angekommen; Nachlieferung gewünscht.",
+              "instruction": "Write a concise internal request to dispatch, attributing the reported figures and asking for clarification.",
+              "model": "Zu K-117 meldet der Kunde, dass bei Bestellung B-88 nur 18 statt 20 Ordner angekommen sind. Er bittet um Nachlieferung von zwei Stück. Bitte prüfen Sie den Vorgang und geben Sie uns eine Rückmeldung.",
+              "checklist": [
+                "Both references",
+                "Attributed discrepancy",
+                "Requested action"
+              ],
+              "grammar": {
+                "title": "Polite requests and next steps",
+                "items": [
+                  {
+                    "prompt": "Könnten Sie uns die Nummer ___? (nennen)",
+                    "accepted": [
+                      "nennen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Reklamation wurde ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald uns die Antwort ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch07-task03",
+              "type": "choice",
+              "title": "Nachlieferung nicht bestätigt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Kunde wünscht eine Nachlieferung; die Versandprüfung steht aus.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche verbindlich eine Nachlieferung morgen.",
+                "Ich lehne die Reklamation ohne Prüfung ab.",
+                "Ich nehme den Wunsch auf und informiere den Kunden nach bestätigter Klärung."
+              ],
+              "correct": 2,
+              "grammar": {
+                "title": "Attribution and comparison",
+                "items": [
+                  {
+                    "prompt": "Die Versandprüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Nachlieferung ist nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bedauern die entstandenen ___. (Unannehmlichkeit, Plural)",
+                    "accepted": [
+                      "Unannehmlichkeiten"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch07-task04",
+              "type": "form",
+              "title": "Reklamation K-117 · Bürolieferung",
+              "format": "Arbeitsdokument",
+              "situation": "Reklamation: K-117\nBestellung: B-88\nKunde: Herr Lange\nBestellt: 20 Ordner\nAngekommen laut Kunde: 18 Ordner\nDifferenz: 2 Ordner\nKundenwunsch: Nachlieferung\nVersandprüfung: ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Reklamation",
+                  "accepted": [
+                    "K-117"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bestellung",
+                  "accepted": [
+                    "B-88"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Kunde",
+                  "accepted": [
+                    "Herr Lange"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Bestellt",
+                  "accepted": [
+                    "20 Ordner"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Angekommen laut Kunde",
+                  "accepted": [
+                    "18 Ordner"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Differenz",
+                  "accepted": [
+                    "2 Ordner"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Kundenwunsch",
+                  "accepted": [
+                    "Nachlieferung"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Versandprüfung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Polite requests and next steps",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihren Hinweis. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Meldung bezieht sich ___ B-88. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Kunde bittet um ___ Nachlieferung. (ein, feminin Akkusativ)",
+                    "accepted": [
+                      "eine"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch07-task05",
+              "type": "text",
+              "title": "Reklamationsantwort K-117",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Reklamation: K-117\nBestellung: B-88\nKunde: Herr Lange\nBestellt: 20 Ordner\nAngekommen laut Kunde: 18 Ordner\nDifferenz: 2 Ordner\nKundenwunsch: Nachlieferung\nVersandprüfung: ausstehend",
+              "instruction": "Write 75–95 words: acknowledge the complaint, reference and reported quantity, regret inconvenience, pending dispatch review, customer's requested supplementary delivery and next response. No promise of a particular remedy.",
+              "model": "Sehr geehrter Herr Lange, vielen Dank für Ihren Hinweis zu Ihrer Bestellung B-88. Unter der Reklamationsnummer K-117 haben wir erfasst, dass laut Ihrer Meldung nur 18 statt der bestellten 20 Ordner angekommen sind. Wir bedauern die dadurch entstandenen Unannehmlichkeiten. Ihren Wunsch nach einer Nachlieferung von zwei Ordnern haben wir aufgenommen. Die Prüfung durch den Versand steht derzeit noch aus. Sobald uns eine bestätigte Rückmeldung vorliegt, informieren wir Sie über das weitere Vorgehen. Vielen Dank für Ihre Geduld. Mit freundlichen Grüßen",
+              "checklist": [
+                "Formal empathetic register",
+                "References and quantities",
+                "Attribution",
+                "Pending review and requested remedy",
+                "No unconfirmed promise"
+              ],
+              "grammar": {
+                "title": "Attribution and comparison",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung des Versands. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache wurde noch nicht ___. (klären)",
+                    "accepted": [
+                      "geklärt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ Sie über das weitere Vorgehen. (informieren)",
+                    "accepted": [
+                      "informieren"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -20280,6 +22300,505 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch07",
+          "title": "Retouren bearbeiten",
+          "english": "Handling returns",
+          "objectives": [
+            "Interpret Retourenbeleg RT-36 · Wareneingang.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Retourenbeleg RT-36 · Wareneingang",
+            "scenario": "Zur Rücksendung RT-36 gehören drei Kartons aus Auftrag 724. Bei der Annahme wurden drei Kartons erfasst; ein Karton weist laut Annahmeprotokoll eine eingedrückte Ecke auf. Der Inhalt wurde noch nicht geprüft. Erfassen Sie Rücksendung und Beobachtung und klären Sie die ausstehende Prüfung, ohne eine Gutschrift oder Schadensentscheidung zu versprechen.",
+            "outcome": "Ein korrekter Retourenvermerk mit bestätigter Annahme, äußerer Beobachtung und offenem Prüfstatus."
+          },
+          "lecture": {
+            "title": "Retouren bearbeiten",
+            "url": "",
+            "notes": [
+              "Retoure means a returned shipment. Annahme records receipt; Prüfung records inspection; Gutschrift is a credit note. These stages must not be confused.",
+              "Describe visible conditions neutrally: Eine Ecke ist eingedrückt. Bei einem Karton wurde eine eingedrückte Ecke festgestellt. Do not infer the condition of the contents.",
+              "Use possessive and genitive expressions to link records: die Nummer des Ursprungsauftrags. Use bei + dative for observations among packages.",
+              "Record expected and received quantities separately. A matching package count does not establish that contents are correct. This fictional lesson teaches communication, not return policies or actual handling procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Retourenbeleg RT-36 · Wareneingang",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Retoure",
+                  "RT-36"
+                ],
+                [
+                  "Ursprungsauftrag",
+                  "724"
+                ],
+                [
+                  "Erwartet",
+                  "3 Kartons"
+                ],
+                [
+                  "Erfasst",
+                  "3 Kartons"
+                ],
+                [
+                  "Äußere Beobachtung",
+                  "1 Karton mit eingedrückter Ecke"
+                ],
+                [
+                  "Inhaltsprüfung",
+                  "ausstehend"
+                ],
+                [
+                  "Gutschrift",
+                  "nicht bestätigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau König · Retourenkoordination",
+                "line": "Welche Retoure wurde angenommen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Retourenannahme",
+                "line": "Es handelt sich um Retoure RT-36 aus Auftrag 724."
+              },
+              {
+                "speaker": "Frau König · Retourenkoordination",
+                "line": "Wie viele Kartons wurden erwartet und erfasst?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Retourenannahme",
+                "line": "Drei Kartons wurden erwartet, und drei Kartons wurden erfasst."
+              },
+              {
+                "speaker": "Frau König · Retourenkoordination",
+                "line": "Welche äußere Beobachtung steht im Protokoll?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Retourenannahme",
+                "line": "Bei einem Karton wurde eine eingedrückte Ecke festgestellt."
+              },
+              {
+                "speaker": "Frau König · Retourenkoordination",
+                "line": "Wurde der Inhalt schon geprüft?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Retourenannahme",
+                "line": "Nein, die Inhaltsprüfung steht noch aus."
+              },
+              {
+                "speaker": "Frau König · Retourenkoordination",
+                "line": "Kann eine Gutschrift bestätigt werden?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Retourenannahme",
+                "line": "Eine Gutschrift wurde noch nicht bestätigt. Ich gebe den Vermerk zur Klärung an die Retourenkoordination weiter."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Dative after bei and genitive links",
+              "rule": "bei + dative; des + masculine/neuter genitive",
+              "structure": "bei + dative; des + masculine/neuter genitive",
+              "examples": [
+                "Bei einem Karton wurde eine eingedrückte Ecke festgestellt.",
+                "Die Nummer des Auftrags lautet 724."
+              ],
+              "contrast": "Bei einem Karton wurde eine eingedrückte Ecke festgestellt. / Die Nummer des Auftrags lautet 724.",
+              "mistake": "Bei einen Karton wurde eine Ecke festgestellt.",
+              "correction": "Bei einem Karton wurde eine Ecke festgestellt.",
+              "practice": "Describe a recorded external observation."
+            },
+            {
+              "title": "Past passive and open status",
+              "rule": "wurden + Partizip II; steht aus / ist nicht bestätigt",
+              "structure": "wurden + Partizip II; steht aus / ist nicht bestätigt",
+              "examples": [
+                "Drei Kartons wurden erfasst.",
+                "Die Inhaltsprüfung steht aus."
+              ],
+              "contrast": "Drei Kartons wurden erfasst. / Die Inhaltsprüfung steht aus.",
+              "mistake": "Drei Kartons wurden erfassen.",
+              "correction": "Drei Kartons wurden erfasst.",
+              "practice": "Distinguish receipt from inspection and credit approval."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Retoure",
+              "return shipment"
+            ],
+            [
+              "der Retourenbeleg",
+              "return receipt"
+            ],
+            [
+              "die Inhaltsprüfung",
+              "contents inspection"
+            ],
+            [
+              "die Gutschrift",
+              "credit note"
+            ],
+            [
+              "die Rücksendung",
+              "return shipment"
+            ],
+            [
+              "der Ursprungsauftrag",
+              "original order"
+            ],
+            [
+              "die Annahme",
+              "receipt"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Ecke",
+              "corner"
+            ],
+            [
+              "die Verpackung",
+              "packaging"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Inhalt",
+              "contents"
+            ],
+            [
+              "der Wareneingang",
+              "incoming goods"
+            ],
+            [
+              "die Prüfung",
+              "inspection"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "die Retourenkoordination",
+              "returns coordination"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Retoure": {
+              "forms": "die Retouren",
+              "example": "Die Retoure trägt die Nummer RT-36."
+            },
+            "der Retourenbeleg": {
+              "forms": "die Retourenbelege",
+              "example": "Der Retourenbeleg wurde erfasst."
+            },
+            "die Inhaltsprüfung": {
+              "forms": "die Inhaltsprüfungen",
+              "example": "Die Inhaltsprüfung steht noch aus."
+            },
+            "die Gutschrift": {
+              "forms": "die Gutschriften",
+              "example": "Eine Gutschrift ist nicht bestätigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch07-task01",
+              "type": "speaking",
+              "title": "Retouren bearbeiten – KI-Sprechen",
+              "format": "Retourenbeleg RT-36 · Wareneingang",
+              "situation": "Ihre Rolle: Mitarbeiter/in Retourenannahme. Zur Rücksendung RT-36 gehören drei Kartons aus Auftrag 724. Bei der Annahme wurden drei Kartons erfasst; ein Karton weist laut Annahmeprotokoll eine eingedrückte Ecke auf. Der Inhalt wurde noch nicht geprüft. Erfassen Sie Rücksendung und Beobachtung und klären Sie die ausstehende Prüfung, ohne eine Gutschrift oder Schadensentscheidung zu versprechen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in Retourenannahme",
+                "partner": "Frau König · Retourenkoordination",
+                "turns": [
+                  {
+                    "prompt": "Welche Retoure wurde angenommen?",
+                    "hint": "Nennen Sie RT-36 und Ursprungsauftrag 724.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Wie viele Kartons wurden erwartet und erfasst?",
+                    "hint": "Nennen Sie beide Mengen.",
+                    "criterion": "Soll- und Istmenge"
+                  },
+                  {
+                    "prompt": "Welche äußere Beobachtung steht im Protokoll?",
+                    "hint": "Beschreiben Sie die eingedrückte Ecke bei einem Karton.",
+                    "criterion": "Äußere Beobachtung"
+                  },
+                  {
+                    "prompt": "Wurde der Inhalt schon geprüft?",
+                    "hint": "Verneinen Sie und nennen Sie den offenen Status.",
+                    "criterion": "Keine erfundene Inhaltsprüfung"
+                  },
+                  {
+                    "prompt": "Kann eine Gutschrift bestätigt werden?",
+                    "hint": "Erklären Sie, dass keine Gutschrift bestätigt ist und eine Klärung erforderlich bleibt.",
+                    "criterion": "Keine erfundene Gutschrift"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Soll- und Istmenge",
+                "Äußere Beobachtung",
+                "Keine erfundene Inhaltsprüfung",
+                "Keine erfundene Gutschrift"
+              ],
+              "model": "Es handelt sich um Retoure RT-36 aus Auftrag 724. Drei Kartons wurden erwartet, und drei Kartons wurden erfasst. Bei einem Karton wurde eine eingedrückte Ecke festgestellt. Nein, die Inhaltsprüfung steht noch aus. Eine Gutschrift wurde noch nicht bestätigt. Ich gebe den Vermerk zur Klärung an die Retourenkoordination weiter.",
+              "grammar": {
+                "title": "Dative after bei and genitive links",
+                "items": [
+                  {
+                    "prompt": "Bei ___ Karton wurde eine Ecke festgestellt. (ein, Dativ)",
+                    "accepted": [
+                      "einem"
+                    ]
+                  },
+                  {
+                    "prompt": "Drei Kartons wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Nummer ___ Auftrags lautet 724. (der, Genitiv)",
+                    "accepted": [
+                      "des"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch07-task02",
+              "type": "text",
+              "title": "Retourenstatus melden",
+              "format": "Berufliche Kurzantwort",
+              "situation": "RT-36: drei erwartet und erfasst; ein Karton mit eingedrückter Ecke; Inhalt ungeprüft.",
+              "instruction": "Write three sentences recording quantities, observation and pending inspection.",
+              "model": "Drei Kartons wurden erwartet und erfasst. Bei einem Karton wurde eine eingedrückte Ecke festgestellt. Die Inhaltsprüfung steht noch aus.",
+              "checklist": [
+                "Both quantities",
+                "External observation",
+                "Pending inspection"
+              ],
+              "grammar": {
+                "title": "Past passive and open status",
+                "items": [
+                  {
+                    "prompt": "Die Inhaltsprüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Gutschrift wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ecke ist ___. (eindrücken)",
+                    "accepted": [
+                      "eingedrückt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch07-task03",
+              "type": "choice",
+              "title": "Inhalt unbekannt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Karton hat eine eingedrückte Ecke; der Inhalt wurde nicht geprüft.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich dokumentiere die äußere Beobachtung und vermerke die ausstehende Inhaltsprüfung.",
+                "Ich behaupte, dass der Inhalt beschädigt ist.",
+                "Ich bestätige eine Gutschrift ohne Klärung."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Dative after bei and genitive links",
+                "items": [
+                  {
+                    "prompt": "Der Vermerk wird ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Retoure gehört ___ Auftrag 724. (zu + dem)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch07-task04",
+              "type": "form",
+              "title": "Retourenbeleg RT-36 · Wareneingang",
+              "format": "Arbeitsdokument",
+              "situation": "Retoure: RT-36\nUrsprungsauftrag: 724\nErwartet: 3 Kartons\nErfasst: 3 Kartons\nÄußere Beobachtung: 1 Karton mit eingedrückter Ecke\nInhaltsprüfung: ausstehend\nGutschrift: nicht bestätigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Retoure",
+                  "accepted": [
+                    "RT-36"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Ursprungsauftrag",
+                  "accepted": [
+                    "724"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Erwartet",
+                  "accepted": [
+                    "3 Kartons"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Erfasst",
+                  "accepted": [
+                    "3 Kartons"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Äußere Beobachtung",
+                  "accepted": [
+                    "1 Karton mit eingedrückter Ecke"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Inhaltsprüfung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gutschrift",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Past passive and open status",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Protokoll. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Es wurden drei ___ erwartet. (Karton, Plural)",
+                    "accepted": [
+                      "Kartons"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Inhalt wurde noch nicht ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch07-task05",
+              "type": "text",
+              "title": "Retourenvermerk RT-36",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Retoure: RT-36\nUrsprungsauftrag: 724\nErwartet: 3 Kartons\nErfasst: 3 Kartons\nÄußere Beobachtung: 1 Karton mit eingedrückter Ecke\nInhaltsprüfung: ausstehend\nGutschrift: nicht bestätigt",
+              "instruction": "Write 45–70 words with return and original order, quantities, observed condition, pending contents inspection and unconfirmed credit.",
+              "model": "Die Retoure RT-36 gehört zum Ursprungsauftrag 724. Bei der Annahme wurden die erwarteten drei Kartons erfasst. Bei einem Karton wurde laut Protokoll eine eingedrückte Ecke festgestellt. Der Inhalt wurde noch nicht geprüft. Eine Gutschrift ist bisher nicht bestätigt. Der Vermerk wird an die Retourenkoordination weitergegeben, damit die offenen Angaben geklärt werden können.",
+              "checklist": [
+                "References",
+                "Expected and received counts",
+                "External observation",
+                "Pending inspection and credit"
+              ],
+              "grammar": {
+                "title": "Dative after bei and genitive links",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Beobachtung betrifft ___ Karton. (ein, Akkusativ)",
+                    "accepted": [
+                      "einen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -23267,6 +25786,506 @@
                     "prompt": "Die Übersicht ist noch nicht ___. (fertig)",
                     "accepted": [
                       "fertig"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch07",
+          "title": "Berichtsheft und Ausbildungsnachweis",
+          "english": "Training record and apprenticeship diary",
+          "objectives": [
+            "Interpret Ausbildungsnachweis AN-07 · Beispielwoche.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Ausbildungsnachweis AN-07 · Beispielwoche",
+            "scenario": "Alex erstellt einen fiktiven Ausbildungsnachweis. Am Montag wurden drei Besprechungsunterlagen geordnet; am Dienstag wurden vier interne Rückmeldungen gesammelt; am Mittwoch fand Berufsschule zum Thema geschäftliche E-Mails statt. Der Entwurf soll am Freitag bis 11 Uhr zur Rückmeldung vorliegen. Schreiben Sie einen ehrlichen Rückblick und nennen Sie ein Lernziel für die nächste Woche.",
+            "outcome": "Ein strukturierter, selbst verfasster Wochenrückblick mit tatsächlich beschriebenen Aufgaben und einem Lernziel."
+          },
+          "lecture": {
+            "title": "Berichtsheft und Ausbildungsnachweis",
+            "url": "",
+            "notes": [
+              "A Berichtsheft or Ausbildungsnachweis describes actual training activities and what the learner learned. This fictional example illustrates language practice; real format and submission requirements depend on the training arrangement.",
+              "Use Perfekt for a personal retrospective: Ich habe Unterlagen geordnet. Ich habe Rückmeldungen gesammelt. Use Präteritum for sein and haben when natural: Am Mittwoch war ich in der Berufsschule.",
+              "Use am Montag, am Dienstag and am Mittwoch to organise events. For learning goals, use Ich möchte … verbessern or Ich werde … üben.",
+              "Write in your own words and distinguish completed activities from plans. Do not invent hours, tasks, supervisor approval or official signatures. Ask your trainer about unclear requirements."
+            ],
+            "workplaceDocument": {
+              "title": "Ausbildungsnachweis AN-07 · Beispielwoche",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Nachweis",
+                  "AN-07"
+                ],
+                [
+                  "Montag",
+                  "3 Besprechungsunterlagen geordnet"
+                ],
+                [
+                  "Dienstag",
+                  "4 interne Rückmeldungen gesammelt"
+                ],
+                [
+                  "Mittwoch",
+                  "Berufsschule · geschäftliche E-Mails"
+                ],
+                [
+                  "Entwurf abgeben",
+                  "Freitag, 11 Uhr"
+                ],
+                [
+                  "Rückmeldung",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Status",
+                  "Entwurf"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, was haben Sie am Montag gemacht?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Am Montag habe ich drei Besprechungsunterlagen geordnet."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Und welche Aufgabe hatten Sie am Dienstag?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Am Dienstag habe ich vier interne Rückmeldungen gesammelt."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Was war das Thema in der Berufsschule?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Am Mittwoch war ich in der Berufsschule. Das Thema waren geschäftliche E-Mails."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Was möchten Sie nächste Woche verbessern?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Nächste Woche möchte ich formelle E-Mails klarer schreiben und die richtige Anrede üben."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Bitte legen Sie mir Ihren Entwurf bis Freitag um elf Uhr vor."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank, Frau Hoffmann. Ich lege Ihnen meinen selbst geschriebenen Entwurf bis Freitag um elf Uhr vor."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Perfekt and past forms",
+              "rule": "haben + Partizip II; war for sein",
+              "structure": "haben + Partizip II; war for sein",
+              "examples": [
+                "Ich habe Unterlagen geordnet.",
+                "Am Mittwoch war ich in der Berufsschule."
+              ],
+              "contrast": "Ich habe Unterlagen geordnet. / Am Mittwoch war ich in der Berufsschule.",
+              "mistake": "Ich habe Unterlagen ordnen.",
+              "correction": "Ich habe Unterlagen geordnet.",
+              "practice": "Describe completed training tasks in the first person."
+            },
+            {
+              "title": "Learning goals and time order",
+              "rule": "am + weekday; möchte + infinitive; nächstes/nächste",
+              "structure": "am + weekday; möchte + infinitive; nächstes/nächste",
+              "examples": [
+                "Am Dienstag habe ich Rückmeldungen gesammelt.",
+                "Nächste Woche möchte ich E-Mails üben."
+              ],
+              "contrast": "Am Dienstag habe ich Rückmeldungen gesammelt. / Nächste Woche möchte ich E-Mails üben.",
+              "mistake": "Am Dienstag ich habe Rückmeldungen gesammelt.",
+              "correction": "Am Dienstag habe ich Rückmeldungen gesammelt.",
+              "practice": "Organise a weekly record and add one future learning goal."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Ausbildungsnachweis",
+              "training record"
+            ],
+            [
+              "das Berichtsheft",
+              "training diary"
+            ],
+            [
+              "der Wochenrückblick",
+              "weekly review"
+            ],
+            [
+              "das Lernziel",
+              "learning goal"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Berufsschule",
+              "vocational school"
+            ],
+            [
+              "die Tätigkeit",
+              "activity"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Unterlage",
+              "document"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "die Abgabe",
+              "submission"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "die Verbesserung",
+              "improvement"
+            ],
+            [
+              "die Erfahrung",
+              "experience"
+            ],
+            [
+              "die Wiederholung",
+              "revision"
+            ],
+            [
+              "die Übung",
+              "exercise"
+            ],
+            [
+              "der Nachweis",
+              "record"
+            ],
+            [
+              "die Woche",
+              "week"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Ausbildungsnachweis": {
+              "forms": "die Ausbildungsnachweise",
+              "example": "Ich erstelle meinen Ausbildungsnachweis."
+            },
+            "das Berichtsheft": {
+              "forms": "die Berichtshefte",
+              "example": "Ich schreibe mein Berichtsheft selbst."
+            },
+            "der Wochenrückblick": {
+              "forms": "die Wochenrückblicke",
+              "example": "Der Wochenrückblick enthält meine Aufgaben."
+            },
+            "das Lernziel": {
+              "forms": "die Lernziele",
+              "example": "Mein Lernziel ist eine klare E-Mail."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch07-task01",
+              "type": "speaking",
+              "title": "Berichtsheft und Ausbildungsnachweis – KI-Sprechen",
+              "format": "Ausbildungsnachweis AN-07 · Beispielwoche",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex erstellt einen fiktiven Ausbildungsnachweis. Am Montag wurden drei Besprechungsunterlagen geordnet; am Dienstag wurden vier interne Rückmeldungen gesammelt; am Mittwoch fand Berufsschule zum Thema geschäftliche E-Mails statt. Der Entwurf soll am Freitag bis 11 Uhr zur Rückmeldung vorliegen. Schreiben Sie einen ehrlichen Rückblick und nennen Sie ein Lernziel für die nächste Woche.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, was haben Sie am Montag gemacht?",
+                    "hint": "Beschreiben Sie die drei geordneten Unterlagen im Perfekt.",
+                    "criterion": "Montagsaufgabe"
+                  },
+                  {
+                    "prompt": "Und welche Aufgabe hatten Sie am Dienstag?",
+                    "hint": "Nennen Sie die vier gesammelten Rückmeldungen.",
+                    "criterion": "Dienstagsaufgabe"
+                  },
+                  {
+                    "prompt": "Was war das Thema in der Berufsschule?",
+                    "hint": "Nennen Sie Mittwoch und geschäftliche E-Mails.",
+                    "criterion": "Schulthema"
+                  },
+                  {
+                    "prompt": "Was möchten Sie nächste Woche verbessern?",
+                    "hint": "Nennen Sie ein eigenes Lernziel zur E-Mail-Kommunikation.",
+                    "criterion": "Persönliches Lernziel"
+                  },
+                  {
+                    "prompt": "Bitte legen Sie mir Ihren Entwurf bis Freitag um elf Uhr vor.",
+                    "hint": "Bestätigen Sie die Frist und dass es sich um Ihren eigenen Entwurf handelt.",
+                    "criterion": "Frist und selbstständiges Arbeiten"
+                  }
+                ]
+              },
+              "checklist": [
+                "Montagsaufgabe",
+                "Dienstagsaufgabe",
+                "Schulthema",
+                "Persönliches Lernziel",
+                "Frist und selbstständiges Arbeiten"
+              ],
+              "model": "Am Montag habe ich drei Besprechungsunterlagen geordnet. Am Dienstag habe ich vier interne Rückmeldungen gesammelt. Am Mittwoch war ich in der Berufsschule. Das Thema waren geschäftliche E-Mails. Nächste Woche möchte ich formelle E-Mails klarer schreiben und die richtige Anrede üben. Vielen Dank, Frau Hoffmann. Ich lege Ihnen meinen selbst geschriebenen Entwurf bis Freitag um elf Uhr vor.",
+              "grammar": {
+                "title": "Perfekt and past forms",
+                "items": [
+                  {
+                    "prompt": "Ich habe drei Unterlagen ___. (ordnen)",
+                    "accepted": [
+                      "geordnet"
+                    ]
+                  },
+                  {
+                    "prompt": "Am Dienstag habe ich Rückmeldungen ___. (sammeln)",
+                    "accepted": [
+                      "gesammelt"
+                    ]
+                  },
+                  {
+                    "prompt": "Am Mittwoch ___ ich in der Berufsschule. (sein, Präteritum)",
+                    "accepted": [
+                      "war"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch07-task02",
+              "type": "text",
+              "title": "Tätigkeiten im Perfekt",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Montag: 3 Unterlagen ordnen; Dienstag: 4 Rückmeldungen sammeln.",
+              "instruction": "Write two first-person sentences in Perfekt with the days and quantities.",
+              "model": "Am Montag habe ich drei Unterlagen geordnet. Am Dienstag habe ich vier Rückmeldungen gesammelt.",
+              "checklist": [
+                "Both days and quantities",
+                "Perfekt"
+              ],
+              "grammar": {
+                "title": "Learning goals and time order",
+                "items": [
+                  {
+                    "prompt": "Ich möchte formelle E-Mails ___. (üben)",
+                    "accepted": [
+                      "üben"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Entwurf soll ___ elf Uhr vorliegen. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abgabe ist ___ Freitag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch07-task03",
+              "type": "choice",
+              "title": "Ehrlicher Nachweis",
+              "format": "Berufliche Entscheidung",
+              "situation": "Alex ist bei einer Angabe im Nachweis unsicher.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erfinde eine Tätigkeit, damit der Nachweis länger wird.",
+                "Ich frage Frau Hoffmann nach der richtigen Angabe und schreibe nur bestätigte Tätigkeiten auf.",
+                "Ich trage eine Unterschrift ein, die ich nicht erhalten habe."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Perfekt and past forms",
+                "items": [
+                  {
+                    "prompt": "Ich lege ___ Entwurf Frau Hoffmann vor. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich habe die Aufgabe selbst ___. (schreiben)",
+                    "accepted": [
+                      "geschrieben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch07-task04",
+              "type": "form",
+              "title": "Ausbildungsnachweis AN-07 · Beispielwoche",
+              "format": "Arbeitsdokument",
+              "situation": "Nachweis: AN-07\nMontag: 3 Besprechungsunterlagen geordnet\nDienstag: 4 interne Rückmeldungen gesammelt\nMittwoch: Berufsschule · geschäftliche E-Mails\nEntwurf abgeben: Freitag, 11 Uhr\nRückmeldung: Frau Hoffmann\nStatus: Entwurf",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Nachweis",
+                  "accepted": [
+                    "AN-07"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Montag",
+                  "accepted": [
+                    "3 Besprechungsunterlagen geordnet"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Dienstag",
+                  "accepted": [
+                    "4 interne Rückmeldungen gesammelt"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Mittwoch",
+                  "accepted": [
+                    "Berufsschule · geschäftliche E-Mails"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Entwurf abgeben",
+                  "accepted": [
+                    "Freitag, 11 Uhr",
+                    "Freitag, 11"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rückmeldung",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Entwurf"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Learning goals and time order",
+                "items": [
+                  {
+                    "prompt": "Nächste Woche ___ ich die Anrede verbessern. (möchten)",
+                    "accepted": [
+                      "möchte"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Nachweis ist noch ein ___. (Entwurf)",
+                    "accepted": [
+                      "Entwurf"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich habe vier Rückmeldungen ___. (sammeln)",
+                    "accepted": [
+                      "gesammelt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch07-task05",
+              "type": "text",
+              "title": "Wochenrückblick AN-07",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Nachweis: AN-07\nMontag: 3 Besprechungsunterlagen geordnet\nDienstag: 4 interne Rückmeldungen gesammelt\nMittwoch: Berufsschule · geschäftliche E-Mails\nEntwurf abgeben: Freitag, 11 Uhr\nRückmeldung: Frau Hoffmann\nStatus: Entwurf",
+              "instruction": "Write 55–75 words in first person using Monday and Tuesday tasks, Wednesday school topic, Friday submission, draft status and one personal learning goal.",
+              "model": "Diese Woche habe ich am Montag drei Besprechungsunterlagen geordnet. Am Dienstag habe ich vier interne Rückmeldungen gesammelt. Am Mittwoch war ich in der Berufsschule und habe geschäftliche E-Mails geübt. Mein Ausbildungsnachweis AN-07 liegt als Entwurf vor. Ich gebe ihn Frau Hoffmann am Freitag bis elf Uhr zur Rückmeldung. Nächste Woche möchte ich formelle E-Mails noch klarer schreiben.",
+              "checklist": [
+                "Three days and activities",
+                "Correct quantities",
+                "Draft and deadline",
+                "Personal learning goal",
+                "First-person past tense"
+              ],
+              "grammar": {
+                "title": "Perfekt and past forms",
+                "items": [
+                  {
+                    "prompt": "Das Thema in der Schule ___ geschäftliche E-Mails. (sein, Präteritum, Plural)",
+                    "accepted": [
+                      "waren"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Hilfe. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich ___ meine Tätigkeiten im Nachweis. (beschreiben)",
+                    "accepted": [
+                      "beschreibe"
                     ]
                   }
                 ]
