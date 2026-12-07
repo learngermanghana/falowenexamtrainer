@@ -71,12 +71,9 @@ test("C1 topic deep link returns to the selected level library",async()=>{
  mount("/campus/games?level=C1&day=17");
  expect(screen.getByRole("link", {name:"Back to lesson"})).toHaveAttribute("href", "/campus/course/lesson/C1/17");
  expect(await screen.findByRole("heading",{name:"Scham am Fluss"})).toBeVisible();
- const summary = screen.getByText("How to play · English");
- const help = summary.closest("details");
- expect(help).not.toHaveAttribute("open");
- fireEvent.click(summary);
- expect(help).toHaveAttribute("open");
- expect(within(help).getByText("Bilanz ansehen")).toHaveAttribute("lang", "de");
+ expect(screen.queryByText("How to play · English")).toBeNull();
+ expect(screen.queryByText("Spieleinstellungen")).toBeNull();
+ expect(screen.getByRole("button",{name:"Antwort bestätigen"})).toBeDisabled();
  click(/All chapter games/);
  expect(screen.getByRole("button",{name:"C1"})).toHaveAttribute("aria-pressed","true");
 });
