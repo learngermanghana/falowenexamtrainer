@@ -367,6 +367,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
             </span>
           </a>
           <div className="falowen-home-nav-links">
+            <a href="/courses/">{{en:"Courses",de:"Kurse",fr:"Cours",sw:"Kozi"}[language] || "Courses"}</a>
             <a href="/classes">{copy.navClasses}</a>
             <a href="/professional-german">{professionalMarketingNav(language)}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
@@ -389,6 +390,10 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
         <FalowenHomepageCarousel language={language} classroomImage={academyProfile.classroomImage} onSignUp={signup} />
 
+        <section className="falowen-home-course-discovery" aria-label="Course discovery">
+          <h2>{{en:"Find the right course for you",de:"Finde den passenden Kurs",fr:"Trouvez le cours adapté",sw:"Tafuta kozi inayokufaa"}[language]}</h2>
+          <div><a href="/courses/german">{{en:"German A1–C2",de:"Deutsch A1–C2",fr:"Allemand A1–C2",sw:"Kijerumani A1–C2"}[language]}</a><a href="/courses/swahili">Kiswahili</a><a href="/courses/find-your-course">{{en:"Find my course",de:"Meinen Kurs finden",fr:"Trouver mon cours",sw:"Tafuta kozi yangu"}[language]}</a></div>
+        </section>
         <HomepageStartPaths language={language} onSignUp={signup} />
 
         <ProfessionalMarketingSection language={language} />

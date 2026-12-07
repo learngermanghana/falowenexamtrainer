@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { courseSchedules } from "../src/data/courseSchedule.js";
+import { writeDiscoveryPages } from "./public-course-discovery.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../public");
@@ -99,7 +100,7 @@ const buildDayAnswer = (level, group) => {
 };
 
 const style = `
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f5f8ff}*{box-sizing:border-box}body{margin:0}a{color:#164fd6}.wrap{max-width:1080px;margin:auto;padding:28px 18px 56px}.hero{background:linear-gradient(135deg,#0c43c7,#2d83ff);color:white;border-radius:22px;padding:30px;box-shadow:0 18px 45px rgba(18,67,170,.2)}.hero h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.5rem)}.hero p{max-width:780px;line-height:1.65;margin:0}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.nav a,.cta{display:inline-block;text-decoration:none;background:#fff;border:1px solid #c9d8fb;border-radius:999px;padding:10px 14px;font-weight:800}.cta{background:#1454dc;color:#fff;border-color:#1454dc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.card{background:#fff;border:1px solid #dce5f7;border-radius:16px;padding:17px;box-shadow:0 8px 22px rgba(30,64,175,.06)}.card h2,.card h3{margin:0 0 8px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.tag{background:#edf4ff;color:#1747a5;border-radius:999px;padding:4px 8px;font-size:.82rem;font-weight:750}.lesson{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}.day{font-weight:900;color:#164fd6}.muted{color:#5d6678;line-height:1.55}.footer{margin-top:30px;color:#687083;font-size:.92rem}.count{font-weight:800}.levels{margin-top:20px}.lessons{display:grid;gap:11px;margin-top:18px}.qa{margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb}.qa-question{font-weight:800;color:#172033}.qa-answer{margin:4px 0 0;color:#4b5563;line-height:1.55}@media(max-width:560px){.hero{padding:22px}.lesson{grid-template-columns:1fr}.day{margin-bottom:-5px}}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f8f8f2}*{box-sizing:border-box}body{margin:0}a{color:#245b48}.wrap{max-width:1080px;margin:auto;padding:28px 18px 56px}.hero{background:linear-gradient(135deg,#143e34,#245b48);color:white;border-radius:22px;padding:30px;box-shadow:0 18px 45px rgba(18,67,170,.2)}.hero h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.5rem)}.hero p{max-width:780px;line-height:1.65;margin:0}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.nav a,.cta{display:inline-block;text-decoration:none;background:#fff;border:1px solid #c9d8fb;border-radius:999px;padding:10px 14px;font-weight:800}.cta{background:#245b48;color:#fff;border-color:#245b48}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.card{background:#fff;border:1px solid #d8e0d5;border-radius:16px;padding:17px;box-shadow:0 8px 22px rgba(30,64,175,.06)}.card h2,.card h3{margin:0 0 8px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.tag{background:#edf4ff;color:#1747a5;border-radius:999px;padding:4px 8px;font-size:.82rem;font-weight:750}.lesson{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}.day{font-weight:900;color:#245b48}.muted{color:#5d6678;line-height:1.55}.footer{margin-top:30px;color:#687083;font-size:.92rem}.count{font-weight:800}.levels{margin-top:20px}.lessons{display:grid;gap:11px;margin-top:18px}.qa{margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb}.qa-question{font-weight:800;color:#172033}.qa-answer{margin:4px 0 0;color:#4b5563;line-height:1.55}@media(max-width:560px){.hero{padding:22px}.lesson{grid-template-columns:1fr}.day{margin-bottom:-5px}}
 `;
 
 const documentShell = ({ title, description, canonical, body, jsonLd }) => `<!doctype html>
@@ -145,6 +146,7 @@ if (c2Days.length !== 28 || c2Days[0] !== 1 || c2Days[c2Days.length - 1] !== 28)
 
 const catalogue = catalogueWithEmptyLevels.filter((level) => level.lessons.length);
 
+const levelGoals = {A1:"Introduce yourself, ask simple questions and understand everyday expressions.",A2:"Handle familiar routines and straightforward exchanges.",B1:"Communicate independently and express opinions.",B2:"Discuss more complex topics with greater fluency.",C1:"Use German for demanding academic and professional situations.",C2:"Refine nuanced comprehension and expression."};
 const levelLinks = catalogue.map((level) => `<a href="/courses/${level.slug}.html">${escapeHtml(level.label)}</a>`).join("");
 
 for (const level of catalogue) {
@@ -223,6 +225,7 @@ for (const level of catalogue) {
       <p>${escapeHtml(description)}</p>
     </section>
     <nav class="nav"><a href="/courses/">All levels</a>${levelLinks}<a href="/falowen-course-schedules.md">AI schedule reference</a><a class="cta" href="/signup?program=german">Join Falowen</a></nav>
+    <section class="card"><h2>Is this level right for you?</h2><p>${escapeHtml(levelGoals[level.key])}</p><p>Confirm your starting level. Current fees, dates and available learning formats are shown in the existing class brochure.</p><nav class="nav"><a href="/placement-test">Free placement test</a><a href="/classes/">View class dates and fees</a><a href="/courses/find-your-course">Find my course</a><a href="/goethe-${level.key.toLowerCase()}-preparation">Exam preparation</a></nav></section>
     <p class="count">${dayGroups.length} course days · ${level.lessons.length} public lesson titles</p>
     <section class="lessons" aria-label="${escapeHtml(level.label)} lesson titles">${dayHtml}</section>
     <footer class="footer">Only course titles, chapters and grammar themes are public. Workbooks, answers, videos, assignments and student information remain protected inside Falowen.</footer>
@@ -230,22 +233,7 @@ for (const level of catalogue) {
   await fs.writeFile(path.join(coursesDir, `${level.slug}.html`), documentShell({ title: `${level.label} Course Schedule | Falowen`, description, canonical, body, jsonLd }), "utf8");
 }
 
-const indexDescription = "Explore Falowen public German A1–C2 course schedules. View the exact day-by-day lesson titles, chapters and grammar themes without accessing protected course content.";
-const indexJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Falowen public course catalogue",
-  numberOfItems: catalogue.length,
-  itemListElement: catalogue.map((level, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: `${level.label} Course Schedule`,
-    url: `${baseUrl}/courses/${level.slug}.html`,
-  })),
-};
-const levelCards = catalogue.map((level) => `<article class="card"><h2>${escapeHtml(level.label)}</h2><p class="muted">${level.lessons.length} lesson titles with public chapter and grammar-topic information.</p><a class="cta" href="/courses/${level.slug}.html">View ${escapeHtml(level.label)} schedule</a></article>`).join("");
-const indexBody = `<main class="wrap"><section class="hero"><p>Falowen Learning Hub</p><h1>Public Course Catalogue</h1><p>${escapeHtml(indexDescription)}</p></section><nav class="nav">${levelLinks}<a href="/falowen-course-schedules.md">AI schedule reference</a><a class="cta" href="/signup?program=german">Join Falowen</a></nav><section class="grid levels">${levelCards}</section><footer class="footer">This catalogue intentionally publishes only curriculum names and structure. Protected learning content is not included.</footer></main>`;
-await fs.writeFile(path.join(coursesDir, "index.html"), documentShell({ title: "German A1–C2 Course Schedules | Falowen", description: indexDescription, canonical: `${baseUrl}/courses/`, body: indexBody, jsonLd: indexJsonLd }), "utf8");
+const discoveryUrls = await writeDiscoveryPages({ coursesDir, catalogue, baseUrl });
 
 const publicJson = {
   provider: "Falowen",
@@ -303,7 +291,7 @@ await fs.writeFile(
   "utf8"
 );
 
-const urls = [`${baseUrl}/courses/`, ...catalogue.map((level) => `${baseUrl}/courses/${level.slug}.html`), `${baseUrl}/course-catalogue.json`, `${baseUrl}/falowen-course-schedules.md`];
+const urls = [...discoveryUrls, ...catalogue.map((level) => `${baseUrl}/courses/${level.slug}.html`), `${baseUrl}/course-catalogue.json`, `${baseUrl}/falowen-course-schedules.md`];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc><changefreq>weekly</changefreq><priority>${url.endsWith("/courses/") ? "0.9" : "0.8"}</priority></url>`).join("\n")}\n</urlset>\n`;
 await fs.writeFile(path.join(publicDir, "sitemap-courses.xml"), sitemap, "utf8");
 

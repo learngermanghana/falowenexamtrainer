@@ -72,6 +72,8 @@
     promoCopy.appendChild(heroTitle);
     addText(promoCopy, "p", "figma-class-promo-description",
       "Compare German class brochures and see when the next Swahili classes start.");
+    var catalogueLink = addText(promoCopy, "a", "figma-class-brand-name", "Explore all courses →");
+    catalogueLink.href = "/courses/";
     promo.appendChild(promoCopy);
 
     var content = element("div", "figma-class-main");
@@ -173,6 +175,52 @@
       });
     });
 
+    // Reuse the already-loaded published class catalogue; never fetch private records.
+    var discovery=element("section","figma-class-select-panel public-class-discovery");
+    addText(discovery,"h2","","Find an upcoming class");
+    var controls=element("div","public-class-filters");
+    function filterSelect(label,choices) {
+      var wrap=element("label","",label),field=element("select","");
+      choices.forEach(function(choice){var option=element("option","",choice[1]);option.value=choice[0];field.appendChild(option);});
+      wrap.appendChild(field);controls.appendChild(wrap);return field;
+    }
+    var languageFilter=filterSelect("Language",[["all","All languages"],["german","German"],["swahili","Kiswahili"]]);
+    var formatFilter=filterSelect("Learning format",[["all","All formats"],["online","Online"],["in-person","In person"],["self","Self-learning"]]);
+    discovery.appendChild(controls);
+    var cards=element("div","public-class-cards"),notice=addText(discovery,"p","","");notice.setAttribute("role","status");discovery.appendChild(cards);
+    function renderDiscovery() {
+      var data=window.FalowenClassBrochureData||{};
+      var rows=[...(data.classes||[]).map(c=>({course:c,language:"german"})),...(data.swahiliClasses||[]).map(c=>({course:c,language:"swahili"}))];
+      cards.replaceChildren();
+      var displayed=0;
+      rows.forEach(function(row){
+        var c=row.course,self=c.availability==="always"||c.isSelfLearning,pending=c.availability==="enquiry",mode=String(c.format||"").toLowerCase();
+        if(c.publicVisible===false||c.registrationOpen===false)return;
+        if(!self&&!pending&&data.catalogSource!=="firestore")return;
+        if(languageFilter.value!=="all"&&languageFilter.value!==row.language)return;
+        var hybrid=/hybrid/.test(mode);
+        if(formatFilter.value==="self"&&!self)return;
+        if(formatFilter.value==="online"&&(self||!(/online|virtual|zoom/.test(mode)||hybrid)))return;
+        if(formatFilter.value==="in-person"&&(self||!(/in.person|physical|classroom|onsite|on.site/.test(mode)||hybrid)))return;
+        var item=element("article","public-class-card");
+        addText(item,"p","public-class-kicker",(row.language==="german"?"German":"Kiswahili")+" · "+(c.level||""));
+        addText(item,"h3","",c.title||c.name||"Class");
+        addText(item,"p","",courseDetails(c).dates);
+        if(c.format)addText(item,"p","",c.format);
+        if(!pending&&Array.isArray(c.meetingDays)&&c.meetingDays.length)addText(item,"p","",c.meetingDays.map(s=>[s.day,s.startTime,s.endTime].filter(Boolean).join(" ")).join(" · ")+(c.timezone?" ("+c.timezone+")":""));
+        if(!pending&&Number(c.tuitionGhs)>0)addText(item,"p","public-class-fee","GHS "+Number(c.tuitionGhs).toLocaleString("en-GH"));
+        var action=addText(item,"a","public-class-action",pending?"Enquire about next intake":row.language==="swahili"?"Enquire about class":"View brochure & registration");
+        if(row.language==="swahili")action.href="https://wa.me/233241113054?text="+encodeURIComponent("Hello Falowen, I would like to enquire about "+(c.title||"Kiswahili")+".");
+        else action.href="/classes/?class="+encodeURIComponent(c.slug||c.id||c.title)+"&open=1";
+        if(row.language==="german"&&/^(A1|A2|B1|B2|C1|C2)$/.test(c.level||"")){var curriculum=addText(item,"a","","View curriculum");curriculum.href="/courses/german-"+c.level.toLowerCase()+".html";}
+        cards.appendChild(item);displayed++;
+      });
+      notice.textContent=(data.catalogSource==="fallback"?"Live dates are temporarily unavailable. ":"")+(displayed?displayed+" class options":"No matching classes. Try another filter.");
+    }
+    languageFilter.addEventListener("change",renderDiscovery);formatFilter.addEventListener("change",renderDiscovery);
+    window.addEventListener("falowen:brochure-rendered",renderDiscovery);
+    renderDiscovery();
+    content.appendChild(discovery);
     content.appendChild(card);
     var after = element("p", "figma-class-bottom-note");
     after.appendChild(document.createTextNode("Not sure where to start? "));

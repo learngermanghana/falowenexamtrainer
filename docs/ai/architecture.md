@@ -257,3 +257,13 @@ The platform animation audit uses the registered learner game dispatcher and Adm
 See the [per-game animation coverage](../game-animation-audit.md) for the registry, fixes and browser results.
 
 Games, workbooks and confirmation toasts use the shared browser feedback synthesizer. The existing game mute setting also controls workbook typing and confirmation cues. Trusted activation and page lifecycle recovery are described in the [sound and confirmation feedback audit](../sound-feedback-audit.md).
+
+### Public course discovery
+
+`/courses/` is the static public catalogue generated during `web` class sync by `web/scripts/public-course-discovery.mjs` and the existing curriculum generator. German A1–C2 retain their existing indexed `.html` curriculum URLs; nested level aliases redirect to them. The seven professional landing pages read only public metadata from `professionalIndustries.js`, not owner preview content or live access status. `/classes/` remains the existing Admin-backed registration and timetable flow, including its legacy self-learning options. Kiswahili A1 links to the public preview; private university cohorts remain excluded. The catalogue makes no new backend, payment, authentication, or deployment requirements.
+
+The course catalogue includes a browser-local course finder and illustrative learning pathways. German level pages link to the existing placement test and current class fees. Professional detail pages distinguish interest-only industries from Healthcare, whose live availability is checked in Campus. Public media links do not unlock protected lessons.
+
+Existing public class brochure data drives language and delivery-mode cards without additional API requests. Fallback live dates are not presented as confirmed. The existing public funnel helper records course discovery interactions and carries campaign attribution; it does not submit leads or change payments.
+
+Canonical professional landing pages are `/professional-german` and its seven industry pages, using the allowlisted `professionalMarketing.json` registry. `/courses/professional` aliases permanently redirect to these pages to avoid duplicate indexing. The existing professional generator owns introductory videos, price guidance and enrolment links.

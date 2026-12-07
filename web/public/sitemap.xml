@@ -280,4 +280,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://www.falowen.app/courses/german</loc></url>
+  <url><loc>https://www.falowen.app/courses/swahili</loc></url>
+  <url><loc>https://www.falowen.app/courses/find-your-course</loc></url>
 </urlset>

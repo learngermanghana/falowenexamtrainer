@@ -64,6 +64,7 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
   it("provides German Music links and usable English, German and French navigation",async()=>{
     renderHome();
     const nav=within(screen.getByRole("navigation",{name:"Falowen"}));
+    expect(nav.getByRole("link",{name:"Courses"})).toHaveAttribute("href","/courses/");
     expect(nav.getByRole("link",{name:"Music"})).toHaveAttribute("href","https://music.falowen.app/");
     fireEvent.change(screen.getByRole("combobox",{name:"Language"}),{target:{value:"de"}});
     await waitFor(()=>expect(nav.getByRole("link",{name:"Kommende Kurse"})).toHaveAttribute("href","/classes"));

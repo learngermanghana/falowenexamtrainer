@@ -28,3 +28,27 @@ test('homepage serves current HTML and cannot offer French signup', () => {
   assert.match(landing, /const signup = \(\) => onSignUp\?\.\(\);/);
   assert.doesNotMatch(landing, /program=french|program:\s*["']french["']/);
 });
+
+test('course discovery links to canonical professional pages and course finder', () => {
+ execFileSync(process.execPath,['web/scripts/generate-public-course-catalogue-safe.mjs'],{cwd:root});
+ const read=file=>readFileSync(root+'web/public/courses/'+file,'utf8');
+ const home=read('index.html');
+ const config=JSON.parse(readFileSync(root+'vercel.json','utf8'));
+ for(const slug of ['healthcare','hospitality','it','engineering','business','logistics','ausbildung']){
+  assert.ok(home.includes('/professional-german/'+slug));
+  assert.ok(config.routes.some(r=>r.src==='/courses/professional/'+slug+'/?'&&r.headers.Location==='/professional-german/'+slug));
+ }
+ assert.ok(home.includes('/courses/swahili'));
+ assert.ok(home.includes('/courses/german-a1.html'));
+ assert.ok(home.includes('/classes/'));
+ assert.ok(home.includes('id="course-search"'));
+ assert.ok(read('find-your-course.html').includes('id="course-quiz"'));
+ assert.ok(read('german-a1.html').includes('Is this level right for you?'));
+ const sitemap=readFileSync(root+'web/public/sitemap-courses.xml','utf8');
+ assert.ok(sitemap.includes('/courses/find-your-course'));
+ assert.ok(!sitemap.includes('/courses/professional/'));
+ const classes=readFileSync(root+'web/public/classes/class-figma-landing.js','utf8');
+ assert.ok(classes.includes('FalowenClassBrochureData'));
+ assert.ok(classes.includes('Learning format'));
+ assert.ok(classes.includes('View curriculum'));
+});
