@@ -1,0 +1,21 @@
+.city-games .c1-focused-game,.c1-focused-game{box-sizing:border-box;display:grid;gap:12px;max-width:760px;width:100%;margin-inline:auto;padding:clamp(10px,2vw,20px);border:1px solid #dbe4ed;border-radius:18px;background:var(--game-surface,#fff);color:#14283b}
+.c1-focused-game header{display:grid;gap:6px}
+.c1-focused-game h2,.c1-focused-game h3,.c1-focused-game p{margin:0}
+.c1-focus-meta{display:flex;justify-content:space-between;gap:8px}
+.c1-focused-game .advanced-game-scene{position:static;width:100%;max-width:440px;margin:0 auto}
+.c1-focus-task,.c1-focus-result{display:grid;gap:10px}
+.c1-focus-evidence{padding:10px 12px;border:1px solid #dbe4ed;border-radius:12px;background:#f3f7fb;font-size:.92rem}
+.c1-focus-evidence ul{padding-left:20px;margin:6px 0 0;display:grid;gap:4px}
+.c1-focus-question{font-weight:750}
+.c1-focused-game .c1-focus-choices{display:grid;gap:8px;grid-template-columns:1fr}
+.c1-focused-game .c1-focus-choices button{min-height:48px;width:100%;text-align:start;white-space:normal;line-height:1.4;background:#fff;color:#14283b;border:2px solid #cbd5e1;border-radius:12px;padding:10px 14px}
+.c1-focused-game .c1-focus-choices button[aria-pressed=true]{background:#eaf2ff;border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}
+.c1-focused-game .c1-focus-primary{width:100%;min-height:48px;background:#164a77;color:#fff;border-radius:12px;font-weight:750}
+.c1-focused-game .c1-focus-primary:disabled{opacity:.5;cursor:not-allowed}
+.c1-focus-feedback{display:grid;gap:8px;padding:12px;background:#eef6f4;border-radius:12px;border:1px solid #b4d5ca}
+.c1-focus-result{text-align:center;padding:12px;justify-items:center}
+.c1-focus-score{font-size:1.5rem;font-weight:800}
+.c1-focused-game :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+@media(max-width:480px){.city-games .c1-focused-game,.c1-focused-game{gap:8px;padding:10px}.c1-focused-game .advanced-game-scene{max-width:300px}.c1-focus-evidence{font-size:.85rem}.c1-focus-task{gap:8px}}
+
+.c1-focus-recap{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.c1-focus-recap li{border:1px solid #dbe4ed;border-radius:8px;padding:4px 8px;font-size:.85rem}

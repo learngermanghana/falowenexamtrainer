@@ -73,7 +73,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy})
  const completion = {identity,storageKey,studyPath,onBackToStudy,next:nextCurriculumGame(level,identity)};
  return (
    <GameSoundFrame className="curriculum-game-player city-games" level={topic?.level || (chapter ? "A1" : null)} day={chapter?.day || topic?.day} streamlined={["A2", "B1", "B2", "C1"].includes(level)} key={storageKey + ":" + identity}>
-     <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>
+     {level !== "C1" && <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>}
      <GameLoadBoundary>
        <GameCompletionContext.Provider value={completion}>
          <Suspense fallback={<p role="status">Loading game…</p>}>{episode?<StoryAdventure series={A1_STORY_SERIES} episode={episode} characters={storyCatalog.characters}>{game}</StoryAdventure>:game}</Suspense>
