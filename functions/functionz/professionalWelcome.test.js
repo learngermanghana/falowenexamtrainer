@@ -20,7 +20,7 @@ test("invalid reference never reads or sends",async()=>{
 
 test("verified welcome uses the same id on retries and does not send when already delivered",async()=>{
  const reference="12345678-1234-1234-1234-123456789abc",uid="learner",courseId="it-de";
- const order={uid,courseId,email:"learner@example.com",status:"paid",welcomeStatus:"pending"};
+ const order={uid,courseId,email:"learner@example.com",status:"paid",welcomeStatus:"pending",currency:"GHS",amount:49900,paidAtMs:Date.now()-1000};
  const grant={uid,courseId,reference,status:"paid",expiresAtMs:Date.now()+86400000};
  const data={"professionalOrders/"+reference:order,"professionalEnrollments/"+uid+"/courses/"+courseId:grant};
  const doc=path=>({path,get:async()=>({data:()=>data[path]}),collection:name=>collection(path+"/"+name)});
@@ -30,11 +30,17 @@ test("verified welcome uses the same id on retries and does not send when alread
  const admin={firestore,auth:()=>({getUser:async()=>({email:order.email})})};
  const courseFor=()=>({id:courseId,title:"Deutsch für IT-Berufe"});
  const fetchImpl=jest.fn().mockResolvedValueOnce({ok:false,json:async()=>({ok:false})}).mockResolvedValueOnce({ok:true,json:async()=>({ok:true,sent:true})});
- const env={PROFESSIONAL_MAILER_URL:"https://script.google.com/macros/s/example/exec",PROFESSIONAL_MAILER_TOKEN:"test"};
+ const env={LEVEL_ENROLLMENT_SYNC_URL:"https://script.google.com/macros/s/example/exec",LEVEL_ENROLLMENT_SYNC_SECRET:"test"};
  const args={admin,reference,courseFor,fetchImpl,env};
  expect(await sendProfessionalWelcome(args)).toBe("failed");
  expect(await sendProfessionalWelcome(args)).toBe("sent");
  expect(await sendProfessionalWelcome(args)).toBe("sent");
  expect(fetchImpl).toHaveBeenCalledTimes(2);
  expect(JSON.parse(fetchImpl.mock.calls[0][1].body).id).toBe(JSON.parse(fetchImpl.mock.calls[1][1].body).id);
+ const payload=JSON.parse(fetchImpl.mock.calls[1][1].body);
+ expect(payload.action).toBe("professionalWelcome");
+ expect(payload.secret).toBe(env.LEVEL_ENROLLMENT_SYNC_SECRET);
+ expect(payload).not.toHaveProperty("token");
+ expect(fetchImpl.mock.calls[1][0]).toBe(env.LEVEL_ENROLLMENT_SYNC_URL);
+ expect(payload.enrolment).toEqual({reference,uid,courseId,status:"paid",currency:"GHS",amountMinor:49900,paidAtMs:order.paidAtMs,expiresAtMs:grant.expiresAtMs});
 });
