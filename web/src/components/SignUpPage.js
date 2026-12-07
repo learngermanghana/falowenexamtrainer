@@ -190,6 +190,7 @@ const readFormDraft = (form) => ({
   countryCode: form.elements.namedItem("countryCode")?.value || "",
   examLevel: form.elements.namedItem("examLevel")?.value || "",
   courseType: form.elements.namedItem("courseType")?.value || "",
+  professionalCourseId: form.elements.namedItem("professionalCourseId")?.value || "",
   emergencyContactPhone: form.querySelector('[autocomplete="tel-national"]')?.value || "",
   level: findLevelSelect(form)?.value || "",
   className: form.querySelector("#class-selection")?.value || "",

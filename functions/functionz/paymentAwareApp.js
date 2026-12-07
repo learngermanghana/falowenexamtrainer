@@ -516,6 +516,7 @@ app.post("/paystack/webhook", async (req, res) => {
 
     if(data?.metadata?.productType === "professional_course") {
       const result = await require("./professionalCommerce").processProfessionalWebhook({admin,data});
+      if(result.status==="synced"||result.status==="duplicate")await require("./professionalWelcome").sendProfessionalWelcome({admin,reference:data.reference,courseFor:id=>require("./professionalContent.json").courses.find(c=>c.id===id)}).catch(()=>{});
       return res.status(result.status === "rejected" ? 202 : 200).json(result);
     }
     // Mock purchases NEVER flow through the tuition balance/contract updater.

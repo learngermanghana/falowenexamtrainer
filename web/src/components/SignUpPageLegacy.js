@@ -164,9 +164,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [countryCode, setCountryCode] = useState(initialDraft?.countryCode || "");
   const [address, setAddress] = useState(initialDraft?.address || "");
   const [requestedProfessional] = useState(()=>{const id=typeof window==="undefined"?"":new URLSearchParams(window.location.search).get("professionalCourseId");return professionalCatalogue.some(c=>c.id===id)?id:"";});
-  const [professionalCourseId,setProfessionalCourseId]=useState(()=>professionalCatalogue.some(c=>c.id===(initialDraft?.professionalCourseId||requestedProfessional))?(initialDraft?.professionalCourseId||requestedProfessional):"healthcare-de");
+  const [professionalCourseId,setProfessionalCourseId]=useState(()=>professionalCatalogue.some(c=>c.id===(requestedProfessional||initialDraft?.professionalCourseId))?(requestedProfessional||initialDraft?.professionalCourseId):"healthcare-de");
   const chosenProfessional=professionalCatalogue.find(c=>c.id===professionalCourseId);
-  const [selectedCourseType, setCourseType] = useState(initialDraft?.courseType || (requestedProfessional?"professional_german":""));
+  const [selectedCourseType, setCourseType] = useState(requestedProfessional?"professional_german":(initialDraft?.courseType||""));
   const courseType = universityInvitation || courseDiscount ? "full_course" : selectedCourseType;
   const [examLevel, setExamLevel] = useState(initialDraft?.examLevel || requestedSignup.level || "A1");
   const professional = courseType === "professional_german";
@@ -513,7 +513,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       if (professional) {
         const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId });
         onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
-        window.location.assign("/campus/professional?courseId="+encodeURIComponent(professionalCourseId));
+        window.location.assign("/campus/professional/checkout?courseId="+encodeURIComponent(professionalCourseId));
         return;
       }
       if (examPreparation) {
@@ -896,7 +896,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {courseType === "full_course" && !universityInvitation && <p style={styles.helperText}>Tuition and enrolment apply to your selected level.</p>}
           {professional ? <>
             <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
-            <select id="signup-professionalCourse" value={professionalCourseId} onChange={e=>setProfessionalCourseId(e.target.value)} style={styles.select}>
+            <select id="signup-professionalCourse" name="professionalCourseId" value={professionalCourseId} onChange={e=>setProfessionalCourseId(e.target.value)} style={styles.select}>
               {professionalCatalogue.map(c=><option key={c.id} value={c.id}>{c.title} · {c.level}</option>)}
             </select>
             <ProfessionalPrice quote={fxQuote} /><p>{chosenProfessional?.preparedChapters} chapter(s) currently prepared, with workplace language, grammar, vocabulary and guided speaking. A final language assessment unlocks after passing all twelve chapters. Language practice only.</p>

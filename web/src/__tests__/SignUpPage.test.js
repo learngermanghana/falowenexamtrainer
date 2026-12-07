@@ -275,7 +275,7 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("button",{name:/Continue to your learning/}));
     await userEvent.click(screen.getByRole("radio", { name: "Professional German (A2–C1)" }));
     expect(screen.getByLabelText("Professional course")).toHaveValue("healthcare-de");
-    await userEvent.selectOptions(screen.getByLabelText("Professional course"),"it-de");
+    await userEvent.selectOptions(screen.getByLabelText("Professional course"), "it-de");
     expect(screen.getByLabelText("Professional course")).toHaveValue("it-de");
     expect(screen.getByText(/Full verified payment is required before learning/)).toBeInTheDocument();
     expect(screen.getByText("GH₵499")).toBeInTheDocument();
@@ -311,6 +311,15 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
     expect(screen.getByRole("radio", { name: "German Exam Preparation (A1–C2)" })).toBeChecked();
     expect(screen.getByLabelText("German exam level")).toHaveValue("C2");
+  });
+  it("honors the requested industry over an older saved application", async () => {
+    window.localStorage.setItem("falowen:public-application-draft", JSON.stringify({ courseType: "full_course", professionalCourseId: "healthcare-de" }));
+    window.history.replaceState({}, "", "/signup?professionalCourseId=it-de");
+    render(<SignUpPage />);
+    await fillAccount();
+    await userEvent.click(screen.getByRole("button", { name: /Continue to your learning/ }));
+    expect(screen.getByRole("radio", { name: "Professional German (A2–C1)" })).toBeChecked();
+    expect(screen.getByLabelText("Professional course")).toHaveValue("it-de");
   });
   it("requires course type and class on step two", async () => {
     render(<SignUpPage />); await fillAccount();
