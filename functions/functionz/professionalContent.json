@@ -7703,6 +7703,519 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch06",
+          "title": "Zimmerservice und Sonderwünsche",
+          "english": "Room service and special requests",
+          "objectives": [
+            "Interpret Serviceauftrag Z-42 · Zimmer 407.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Serviceauftrag Z-42 · Zimmer 407",
+            "scenario": "Frau Keller bestellt für Zimmer 407 ein vegetarisches Sandwich und eine Flasche Wasser. Sie möchte die Lieferung um 19:15 Uhr und ein zusätzliches Kissen. Die Küche hat die gewünschte Lieferzeit noch nicht bestätigt; ein Kissen ist verfügbar. Erfassen Sie die Bestellung, erklären Sie den Unterschied zwischen Wunsch und Zusage und schreiben Sie eine Serviceübergabe.",
+            "outcome": "Ein vollständiger Serviceauftrag mit bestätigtem Kissen und offener Lieferzeit."
+          },
+          "lecture": {
+            "title": "Zimmerservice und Sonderwünsche",
+            "url": "",
+            "notes": [
+              "Room service calls need a room number, ordered items, requested time and any extra request. Repeat the details before ending the conversation.",
+              "Use adjective endings to describe items: ein vegetarisches Sandwich, eine zusätzliche Decke, einen kleinen Salat. The article and case determine the ending.",
+              "Use indirekte Fragen with ob when a request is not confirmed: Ich prüfe, ob die Lieferung um 19:15 Uhr möglich ist. Wäre es möglich …? is a polite way to ask.",
+              "Distinguish verfügbar, gewünscht and bestätigt. A requested time is not a delivery guarantee. Record food-related questions separately and obtain verified kitchen information before making claims."
+            ],
+            "workplaceDocument": {
+              "title": "Serviceauftrag Z-42 · Zimmer 407",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Auftrag",
+                  "Z-42"
+                ],
+                [
+                  "Zimmer",
+                  "407"
+                ],
+                [
+                  "Gast",
+                  "Frau Keller"
+                ],
+                [
+                  "Speise",
+                  "vegetarisches Sandwich"
+                ],
+                [
+                  "Getränk",
+                  "eine Flasche Wasser"
+                ],
+                [
+                  "Lieferwunsch",
+                  "19:15 Uhr"
+                ],
+                [
+                  "Zusatzwunsch",
+                  "ein Kissen · verfügbar"
+                ],
+                [
+                  "Lieferzeit",
+                  "Bestätigung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Keller · Hotelgast",
+                "line": "Guten Abend, hier ist Frau Keller aus Zimmer 407. Ich möchte etwas bestellen."
+              },
+              {
+                "speaker": "Mitarbeiter/in im Zimmerservice",
+                "line": "Guten Abend, Frau Keller. Was darf ich Ihnen auf Zimmer 407 bringen?"
+              },
+              {
+                "speaker": "Frau Keller · Hotelgast",
+                "line": "Ein vegetarisches Sandwich und eine Flasche Wasser, bitte."
+              },
+              {
+                "speaker": "Mitarbeiter/in im Zimmerservice",
+                "line": "Ein vegetarisches Sandwich und eine Flasche Wasser, sehr gern."
+              },
+              {
+                "speaker": "Frau Keller · Hotelgast",
+                "line": "Können Sie das um 19:15 Uhr bringen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in im Zimmerservice",
+                "line": "Ich prüfe gern, ob die Lieferung um 19:15 Uhr möglich ist. Die Zeit ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Frau Keller · Hotelgast",
+                "line": "Ich hätte außerdem gern ein zusätzliches Kissen."
+              },
+              {
+                "speaker": "Mitarbeiter/in im Zimmerservice",
+                "line": "Ein zusätzliches Kissen ist verfügbar. Ich nehme den Wunsch auf."
+              },
+              {
+                "speaker": "Frau Keller · Hotelgast",
+                "line": "Vielen Dank. Geben Sie mir bitte Bescheid."
+              },
+              {
+                "speaker": "Mitarbeiter/in im Zimmerservice",
+                "line": "Ich habe Sandwich, Wasser und ein Kissen für Zimmer 407 notiert. Ich melde mich, sobald die Küche die Lieferzeit bestätigt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Adjective endings after indefinite articles",
+              "rule": "ein + neuter -es; eine + feminine -e; einen + masculine accusative -en",
+              "structure": "ein + neuter -es; eine + feminine -e; einen + masculine accusative -en",
+              "examples": [
+                "ein vegetarisches Sandwich",
+                "eine zusätzliche Decke",
+                "einen kleinen Salat"
+              ],
+              "contrast": "ein vegetarisches Sandwich / eine zusätzliche Decke / einen kleinen Salat",
+              "mistake": "ein vegetarisch Sandwich",
+              "correction": "ein vegetarisches Sandwich",
+              "practice": "Confirm two items and one extra request."
+            },
+            {
+              "title": "Indirect questions and polite alternatives",
+              "rule": "ob + subject + verb-final; wäre + adjective; könnten + infinitive",
+              "structure": "ob + subject + verb-final; wäre + adjective; könnten + infinitive",
+              "examples": [
+                "Ich prüfe, ob die Lieferung möglich ist.",
+                "Wäre eine spätere Lieferung möglich?"
+              ],
+              "contrast": "Ich prüfe, ob die Lieferung möglich ist. / Wäre eine spätere Lieferung möglich?",
+              "mistake": "Ich prüfe, ob ist die Lieferung möglich.",
+              "correction": "Ich prüfe, ob die Lieferung möglich ist.",
+              "practice": "Clarify whether the requested delivery time can be confirmed."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Zimmerservice",
+              "room service"
+            ],
+            [
+              "das Sandwich",
+              "sandwich"
+            ],
+            [
+              "das Kissen",
+              "pillow"
+            ],
+            [
+              "die Lieferzeit",
+              "delivery time"
+            ],
+            [
+              "der Zusatzwunsch",
+              "extra request"
+            ],
+            [
+              "die Decke",
+              "blanket"
+            ],
+            [
+              "das Handtuch",
+              "towel"
+            ],
+            [
+              "die Flasche",
+              "bottle"
+            ],
+            [
+              "die Bestellung",
+              "order"
+            ],
+            [
+              "der Serviceauftrag",
+              "service request"
+            ],
+            [
+              "die Zimmernummer",
+              "room number"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Küche",
+              "kitchen"
+            ],
+            [
+              "das Tablett",
+              "tray"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Lieferung",
+              "delivery"
+            ],
+            [
+              "die Alternative",
+              "alternative"
+            ],
+            [
+              "die Auskunft",
+              "information"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Zimmerservice": {
+              "forms": "meist Singular",
+              "example": "Guten Abend, hier ist der Zimmerservice."
+            },
+            "das Sandwich": {
+              "forms": "die Sandwiches",
+              "example": "Der Gast bestellt ein vegetarisches Sandwich."
+            },
+            "das Kissen": {
+              "forms": "die Kissen",
+              "example": "Ein zusätzliches Kissen ist verfügbar."
+            },
+            "die Lieferzeit": {
+              "forms": "die Lieferzeiten",
+              "example": "Die Lieferzeit ist noch nicht bestätigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch06-task01",
+              "type": "speaking",
+              "title": "Zimmerservice und Sonderwünsche – KI-Sprechen",
+              "format": "Serviceauftrag Z-42 · Zimmer 407",
+              "situation": "Ihre Rolle: Mitarbeiter/in im Zimmerservice. Frau Keller bestellt für Zimmer 407 ein vegetarisches Sandwich und eine Flasche Wasser. Sie möchte die Lieferung um 19:15 Uhr und ein zusätzliches Kissen. Die Küche hat die gewünschte Lieferzeit noch nicht bestätigt; ein Kissen ist verfügbar. Erfassen Sie die Bestellung, erklären Sie den Unterschied zwischen Wunsch und Zusage und schreiben Sie eine Serviceübergabe.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in im Zimmerservice",
+                "partner": "Frau Keller · Hotelgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend, hier ist Frau Keller aus Zimmer 407. Ich möchte etwas bestellen.",
+                    "hint": "Begrüßen Sie den Gast und fragen Sie nach der Bestellung.",
+                    "criterion": "Begrüßung und Zimmernummer"
+                  },
+                  {
+                    "prompt": "Ein vegetarisches Sandwich und eine Flasche Wasser, bitte.",
+                    "hint": "Wiederholen Sie die Bestellung.",
+                    "criterion": "Speise und Getränk"
+                  },
+                  {
+                    "prompt": "Können Sie das um 19:15 Uhr bringen?",
+                    "hint": "Erklären Sie, dass die Küche die Zeit noch bestätigen muss.",
+                    "criterion": "Gewünschte Zeit ohne Zusage"
+                  },
+                  {
+                    "prompt": "Ich hätte außerdem gern ein zusätzliches Kissen.",
+                    "hint": "Bestätigen Sie, dass ein Kissen verfügbar ist.",
+                    "criterion": "Bestätigter Zusatzwunsch"
+                  },
+                  {
+                    "prompt": "Vielen Dank. Geben Sie mir bitte Bescheid.",
+                    "hint": "Fassen Sie die Bestellung zusammen und kündigen Sie eine Rückmeldung zur Zeit an.",
+                    "criterion": "Zusammenfassung und Rückmeldung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Zimmernummer",
+                "Speise und Getränk",
+                "Gewünschte Zeit ohne Zusage",
+                "Bestätigter Zusatzwunsch",
+                "Zusammenfassung und Rückmeldung"
+              ],
+              "model": "Guten Abend, Frau Keller. Was darf ich Ihnen auf Zimmer 407 bringen? Ein vegetarisches Sandwich und eine Flasche Wasser, sehr gern. Ich prüfe gern, ob die Lieferung um 19:15 Uhr möglich ist. Die Zeit ist noch nicht bestätigt. Ein zusätzliches Kissen ist verfügbar. Ich nehme den Wunsch auf. Ich habe Sandwich, Wasser und ein Kissen für Zimmer 407 notiert. Ich melde mich, sobald die Küche die Lieferzeit bestätigt.",
+              "grammar": {
+                "title": "Adjective endings after indefinite articles",
+                "items": [
+                  {
+                    "prompt": "Ich hätte gern ein vegetarisch___ Sandwich. (Adjektivendung)",
+                    "accepted": [
+                      "es"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast möchte eine zusätzlich___ Decke. (Adjektivendung)",
+                    "accepted": [
+                      "e"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bringen einen klein___ Salat. (Adjektivendung)",
+                    "accepted": [
+                      "en"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch06-task02",
+              "type": "text",
+              "title": "Lieferwunsch an die Küche",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Zimmer 407, vegetarisches Sandwich und Wasser; Wunschzeit 19:15 Uhr, noch unbestätigt.",
+              "instruction": "Write a short request asking the kitchen to confirm the requested time.",
+              "model": "Könnt ihr bitte bestätigen, ob das vegetarische Sandwich für Zimmer 407 um 19:15 Uhr geliefert werden kann? Die gewünschte Zeit ist noch offen.",
+              "checklist": [
+                "Room and item",
+                "Requested time",
+                "Request confirmation"
+              ],
+              "grammar": {
+                "title": "Indirect questions and polite alternatives",
+                "items": [
+                  {
+                    "prompt": "Ich prüfe, ob die Lieferung möglich ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die gewünschte Zeit ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Uhrzeit ___? (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch06-task03",
+              "type": "choice",
+              "title": "Wunsch oder Zusage",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kissen ist verfügbar, aber die Küche hat 19:15 Uhr noch nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verspreche die Lieferung um 19:15 Uhr.",
+                "Ich bestätige die Verfügbarkeit des Kissens und kläre die Lieferzeit.",
+                "Ich streiche die Bestellung ohne Rückfrage."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Adjective endings after indefinite articles",
+                "items": [
+                  {
+                    "prompt": "Der Gast bittet ___ ein Kissen. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Kissen ist ___. (verfügbar)",
+                    "accepted": [
+                      "verfügbar"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bestellung geht ___ Zimmer 407. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch06-task04",
+              "type": "form",
+              "title": "Serviceauftrag Z-42 · Zimmer 407",
+              "format": "Arbeitsdokument",
+              "situation": "Auftrag: Z-42\nZimmer: 407\nGast: Frau Keller\nSpeise: vegetarisches Sandwich\nGetränk: eine Flasche Wasser\nLieferwunsch: 19:15 Uhr\nZusatzwunsch: ein Kissen · verfügbar\nLieferzeit: Bestätigung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "Z-42"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zimmer",
+                  "accepted": [
+                    "407"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Keller"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Speise",
+                  "accepted": [
+                    "vegetarisches Sandwich"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Getränk",
+                  "accepted": [
+                    "eine Flasche Wasser"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Lieferwunsch",
+                  "accepted": [
+                    "19:15 Uhr",
+                    "19:15"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Zusatzwunsch",
+                  "accepted": [
+                    "ein Kissen · verfügbar"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Lieferzeit",
+                  "accepted": [
+                    "Bestätigung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Indirect questions and polite alternatives",
+                "items": [
+                  {
+                    "prompt": "Der Gast bestellt eine Flasche ___. (Wasser)",
+                    "accepted": [
+                      "Wasser"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Auskunft der Küche. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Geduld. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch06-task05",
+              "type": "text",
+              "title": "Zimmerservice-Übergabe Z-42",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Auftrag: Z-42\nZimmer: 407\nGast: Frau Keller\nSpeise: vegetarisches Sandwich\nGetränk: eine Flasche Wasser\nLieferwunsch: 19:15 Uhr\nZusatzwunsch: ein Kissen · verfügbar\nLieferzeit: Bestätigung ausstehend",
+              "instruction": "Write 50–70 words: reference, room, guest, food and drink, requested time, available pillow and pending time confirmation.",
+              "model": "Zum Serviceauftrag Z-42 für Frau Keller in Zimmer 407 wurden ein vegetarisches Sandwich und eine Flasche Wasser bestellt. Der gewünschte Lieferzeitpunkt ist 19:15 Uhr. Die Küche hat diese Uhrzeit noch nicht bestätigt. Ein zusätzliches Kissen ist verfügbar und wurde als Zusatzwunsch notiert. Bitte klären Sie die Lieferzeit mit der Küche und informieren Sie den Gast.",
+              "checklist": [
+                "Reference and room",
+                "Food and drink",
+                "Requested time",
+                "Available pillow",
+                "Pending confirmation"
+              ],
+              "grammar": {
+                "title": "Adjective endings after indefinite articles",
+                "items": [
+                  {
+                    "prompt": "Sobald die Antwort ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein Zusatzwunsch wurde ___. (notieren)",
+                    "accepted": [
+                      "notiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Lieferung soll ___ 19:15 Uhr erfolgen. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -10194,6 +10707,517 @@
                     "prompt": "Wir ___ die Bildschirmbeschreibung überarbeiten. (sollen)",
                     "accepted": [
                       "sollen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch06",
+          "title": "Softwareänderungen und Updates",
+          "english": "Software changes and updates",
+          "objectives": [
+            "Interpret Änderungsantrag CH-26 · Schulungsportal.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Änderungsantrag CH-26 · Schulungsportal",
+            "scenario": "Ein fiktiver Änderungsantrag betrifft die neue Version eines internen Schulungsportals. Die Version 2.4 wurde im Testsystem bereitgestellt. Der Funktionstest ist abgeschlossen, die fachliche Freigabe steht aus. Ein Wartungsfenster am Freitag von 17 bis 18 Uhr ist vorgeschlagen, aber noch nicht bestätigt. Koordinieren Sie die Kommunikation, ohne selbst eine Produktivänderung auszuführen.",
+            "outcome": "Ein verständlicher Änderungsstatus und eine sachliche Vorabinformation mit offenem Freigabestatus."
+          },
+          "lecture": {
+            "title": "Softwareänderungen und Updates",
+            "url": "",
+            "notes": [
+              "Distinguish bereitgestellt (made available), getestet (tested), freigegeben (approved) and veröffentlicht (released). A completed test does not automatically establish production approval.",
+              "Use passive constructions to report a sequence: Die Version wurde im Testsystem bereitgestellt. Sie wird fachlich geprüft. State the environment explicitly.",
+              "With erst wenn, sobald and sofern, the finite verb is placed at the end of the subordinate clause. These conjunctions help express prerequisites without implying approval.",
+              "A user notice should explain the affected application and proposed time, clearly label uncertainties and avoid guaranteed downtime or unsupported impact claims. This exercise assesses communication, not technical deployment."
+            ],
+            "workplaceDocument": {
+              "title": "Änderungsantrag CH-26 · Schulungsportal",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Änderung",
+                  "CH-26"
+                ],
+                [
+                  "Anwendung",
+                  "Schulungsportal"
+                ],
+                [
+                  "Version",
+                  "2.4"
+                ],
+                [
+                  "Testsystem",
+                  "bereitgestellt"
+                ],
+                [
+                  "Funktionstest",
+                  "abgeschlossen"
+                ],
+                [
+                  "Fachliche Freigabe",
+                  "ausstehend"
+                ],
+                [
+                  "Wartungsfenster",
+                  "Freitag, 17–18 Uhr · Vorschlag"
+                ],
+                [
+                  "Produktivstatus",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Neumann · Anwendungsbetreuung",
+                "line": "Welche Änderung koordinieren Sie?"
+              },
+              {
+                "speaker": "IT-Koordinationsmitarbeiter/in",
+                "line": "Ich koordiniere CH-26 für das Schulungsportal, Version 2.4."
+              },
+              {
+                "speaker": "Frau Neumann · Anwendungsbetreuung",
+                "line": "Wo wurde die Version bereitgestellt?"
+              },
+              {
+                "speaker": "IT-Koordinationsmitarbeiter/in",
+                "line": "Version 2.4 wurde im Testsystem bereitgestellt. Der Funktionstest ist abgeschlossen."
+              },
+              {
+                "speaker": "Frau Neumann · Anwendungsbetreuung",
+                "line": "Liegt die fachliche Freigabe schon vor?"
+              },
+              {
+                "speaker": "IT-Koordinationsmitarbeiter/in",
+                "line": "Nein, der Test ist abgeschlossen, aber die fachliche Freigabe steht noch aus."
+              },
+              {
+                "speaker": "Frau Neumann · Anwendungsbetreuung",
+                "line": "Freitag von 17 bis 18 Uhr wäre ein mögliches Wartungsfenster."
+              },
+              {
+                "speaker": "IT-Koordinationsmitarbeiter/in",
+                "line": "Ich vermerke Freitag von 17 bis 18 Uhr als vorgeschlagenes, noch nicht bestätigtes Wartungsfenster."
+              },
+              {
+                "speaker": "Frau Neumann · Anwendungsbetreuung",
+                "line": "Wann informieren wir die Nutzer verbindlich?"
+              },
+              {
+                "speaker": "IT-Koordinationsmitarbeiter/in",
+                "line": "Erst wenn die Freigabe und der Termin bestätigt sind, können wir eine verbindliche Ankündigung abstimmen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Passive and status distinctions",
+              "rule": "wurde + Partizip II (past action); ist + Partizip II (state)",
+              "structure": "wurde + Partizip II (past action); ist + Partizip II (state)",
+              "examples": [
+                "Die Version wurde bereitgestellt.",
+                "Der Funktionstest ist abgeschlossen."
+              ],
+              "contrast": "Die Version wurde bereitgestellt. / Der Funktionstest ist abgeschlossen.",
+              "mistake": "Die Version wurde bereitstellen.",
+              "correction": "Die Version wurde bereitgestellt.",
+              "practice": "Describe what happened and the current state."
+            },
+            {
+              "title": "Conditional prerequisites",
+              "rule": "erst wenn / sofern / sobald + verb-final",
+              "structure": "erst wenn / sofern / sobald + verb-final",
+              "examples": [
+                "Erst wenn die Freigabe vorliegt, kann der Termin bestätigt werden."
+              ],
+              "contrast": "Erst wenn die Freigabe vorliegt, kann der Termin bestätigt werden.",
+              "mistake": "Erst wenn die Freigabe liegt vor, bestätigen wir den Termin.",
+              "correction": "Erst wenn die Freigabe vorliegt, bestätigen wir den Termin.",
+              "practice": "Explain the prerequisite for confirming a maintenance window."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Änderungsantrag",
+              "change request"
+            ],
+            [
+              "das Wartungsfenster",
+              "maintenance window"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Funktionstest",
+              "functional test"
+            ],
+            [
+              "die Anwendung",
+              "application"
+            ],
+            [
+              "die Version",
+              "version"
+            ],
+            [
+              "die Bereitstellung",
+              "provisioning"
+            ],
+            [
+              "das Testsystem",
+              "test environment"
+            ],
+            [
+              "das Produktivsystem",
+              "production environment"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "die Aktualisierung",
+              "update"
+            ],
+            [
+              "der Vorschlag",
+              "proposal"
+            ],
+            [
+              "die Voraussetzung",
+              "prerequisite"
+            ],
+            [
+              "die Auswirkung",
+              "impact"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Ankündigung",
+              "announcement"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Anwendungsbetreuung",
+              "application support"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Änderungsantrag": {
+              "forms": "die Änderungsanträge",
+              "example": "Der Änderungsantrag trägt die Nummer CH-26."
+            },
+            "das Wartungsfenster": {
+              "forms": "die Wartungsfenster",
+              "example": "Das Wartungsfenster ist noch ein Vorschlag."
+            },
+            "die Freigabe": {
+              "forms": "die Freigaben",
+              "example": "Die fachliche Freigabe steht aus."
+            },
+            "der Funktionstest": {
+              "forms": "die Funktionstests",
+              "example": "Der Funktionstest ist abgeschlossen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch06-task01",
+              "type": "speaking",
+              "title": "Softwareänderungen und Updates – KI-Sprechen",
+              "format": "Änderungsantrag CH-26 · Schulungsportal",
+              "situation": "Ihre Rolle: IT-Koordinationsmitarbeiter/in. Ein fiktiver Änderungsantrag betrifft die neue Version eines internen Schulungsportals. Die Version 2.4 wurde im Testsystem bereitgestellt. Der Funktionstest ist abgeschlossen, die fachliche Freigabe steht aus. Ein Wartungsfenster am Freitag von 17 bis 18 Uhr ist vorgeschlagen, aber noch nicht bestätigt. Koordinieren Sie die Kommunikation, ohne selbst eine Produktivänderung auszuführen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Koordinationsmitarbeiter/in",
+                "partner": "Frau Neumann · Anwendungsbetreuung",
+                "turns": [
+                  {
+                    "prompt": "Welche Änderung koordinieren Sie?",
+                    "hint": "Nennen Sie CH-26, Anwendung und Version.",
+                    "criterion": "Referenz, Anwendung, Version"
+                  },
+                  {
+                    "prompt": "Wo wurde die Version bereitgestellt?",
+                    "hint": "Nennen Sie das Testsystem und den Teststatus.",
+                    "criterion": "Testumgebung und Status"
+                  },
+                  {
+                    "prompt": "Liegt die fachliche Freigabe schon vor?",
+                    "hint": "Verneinen Sie und unterscheiden Sie Test und Freigabe.",
+                    "criterion": "Keine falsche Freigabe"
+                  },
+                  {
+                    "prompt": "Freitag von 17 bis 18 Uhr wäre ein mögliches Wartungsfenster.",
+                    "hint": "Bestätigen Sie, dass es ein Vorschlag ist.",
+                    "criterion": "Zeitfenster korrekt"
+                  },
+                  {
+                    "prompt": "Wann informieren wir die Nutzer verbindlich?",
+                    "hint": "Nennen Sie die Voraussetzung ohne eigenständige Produktiventscheidung.",
+                    "criterion": "Bedingung und keine eigenmächtige Entscheidung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz, Anwendung, Version",
+                "Testumgebung und Status",
+                "Keine falsche Freigabe",
+                "Zeitfenster korrekt",
+                "Bedingung und keine eigenmächtige Entscheidung"
+              ],
+              "model": "Ich koordiniere CH-26 für das Schulungsportal, Version 2.4. Version 2.4 wurde im Testsystem bereitgestellt. Der Funktionstest ist abgeschlossen. Nein, der Test ist abgeschlossen, aber die fachliche Freigabe steht noch aus. Ich vermerke Freitag von 17 bis 18 Uhr als vorgeschlagenes, noch nicht bestätigtes Wartungsfenster. Erst wenn die Freigabe und der Termin bestätigt sind, können wir eine verbindliche Ankündigung abstimmen.",
+              "grammar": {
+                "title": "Passive and status distinctions",
+                "items": [
+                  {
+                    "prompt": "Die Version wurde im Testsystem ___. (bereitstellen)",
+                    "accepted": [
+                      "bereitgestellt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Funktionstest ist ___. (abschließen)",
+                    "accepted": [
+                      "abgeschlossen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch06-task02",
+              "type": "text",
+              "title": "Statuszeilen formulieren",
+              "format": "Berufliche Kurzantwort",
+              "situation": "CH-26: Version 2.4 im Testsystem, Test abgeschlossen, fachliche Freigabe fehlt.",
+              "instruction": "Write three concise status lines distinguishing completed testing from pending approval.",
+              "model": "Version 2.4 wurde im Testsystem bereitgestellt. Der Funktionstest ist abgeschlossen. Die fachliche Freigabe steht noch aus.",
+              "checklist": [
+                "Version and environment",
+                "Completed test",
+                "Pending approval"
+              ],
+              "grammar": {
+                "title": "Conditional prerequisites",
+                "items": [
+                  {
+                    "prompt": "Erst wenn die Freigabe ___, bestätigen wir den Termin. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Wartungsfenster ist für Freitag ___. (vorschlagen)",
+                    "accepted": [
+                      "vorgeschlagen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Produktivänderung ist nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch06-task03",
+              "type": "choice",
+              "title": "Wartungsfenster ankündigen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Freitag 17–18 Uhr ist vorgeschlagen; eine Freigabe liegt nicht vor.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde die Produktivänderung als abgeschlossen.",
+                "Ich kennzeichne das Zeitfenster als Vorschlag und warte auf die bestätigte Freigabe.",
+                "Ich garantiere, dass keine Ausfälle auftreten."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Passive and status distinctions",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die fachliche Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Änderung betrifft ___ Schulungsportal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald der Termin bestätigt ___, informieren wir die Nutzer. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch06-task04",
+              "type": "form",
+              "title": "Änderungsantrag CH-26 · Schulungsportal",
+              "format": "Arbeitsdokument",
+              "situation": "Änderung: CH-26\nAnwendung: Schulungsportal\nVersion: 2.4\nTestsystem: bereitgestellt\nFunktionstest: abgeschlossen\nFachliche Freigabe: ausstehend\nWartungsfenster: Freitag, 17–18 Uhr · Vorschlag\nProduktivstatus: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Änderung",
+                  "accepted": [
+                    "CH-26"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anwendung",
+                  "accepted": [
+                    "Schulungsportal"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Version",
+                  "accepted": [
+                    "2.4"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Testsystem",
+                  "accepted": [
+                    "bereitgestellt"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Funktionstest",
+                  "accepted": [
+                    "abgeschlossen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Fachliche Freigabe",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Wartungsfenster",
+                  "accepted": [
+                    "Freitag, 17–18 Uhr · Vorschlag",
+                    "Freitag, 17–18 · Vorschlag"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Produktivstatus",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Conditional prerequisites",
+                "items": [
+                  {
+                    "prompt": "Das Zeitfenster reicht ___ 17 bis 18 Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Version liegt in ___ Testsystem vor. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir müssen den Termin noch ___. (abstimmen)",
+                    "accepted": [
+                      "abstimmen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch06-task05",
+              "type": "text",
+              "title": "Vorabinformation CH-26",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Änderung: CH-26\nAnwendung: Schulungsportal\nVersion: 2.4\nTestsystem: bereitgestellt\nFunktionstest: abgeschlossen\nFachliche Freigabe: ausstehend\nWartungsfenster: Freitag, 17–18 Uhr · Vorschlag\nProduktivstatus: nicht freigegeben",
+              "instruction": "Write 65–85 words: application, version, completed test, pending approval, proposed Friday window and confirmation requirement. Do not invent effects.",
+              "model": "Zum Änderungsantrag CH-26 liegt Version 2.4 des Schulungsportals im Testsystem vor. Der Funktionstest wurde abgeschlossen; die fachliche Freigabe steht jedoch noch aus. Als mögliches Wartungsfenster wurde Freitag von 17 bis 18 Uhr vorgeschlagen. Der Termin und eine Produktivänderung sind noch nicht freigegeben. Erst wenn die zuständigen Personen die Freigabe und den Termin bestätigt haben, kann eine verbindliche Nutzerinformation abgestimmt werden.",
+              "checklist": [
+                "Reference and application",
+                "Version and test status",
+                "Pending approval",
+                "Proposed window",
+                "Conditional confirmation"
+              ],
+              "grammar": {
+                "title": "Passive and status distinctions",
+                "items": [
+                  {
+                    "prompt": "Eine Freigabe wurde nicht ___. (erteilen)",
+                    "accepted": [
+                      "erteilt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden im Antrag ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
                     ]
                   }
                 ]
@@ -12694,6 +13718,517 @@
                     "prompt": "Die Bewertung bleibt ___. (offen)",
                     "accepted": [
                       "offen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch06",
+          "title": "Werkzeug- und Materialbedarf",
+          "english": "Tool and material requirements",
+          "objectives": [
+            "Interpret Bedarfsmeldung M-63 · Werkstatt.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Bedarfsmeldung M-63 · Werkstatt",
+            "scenario": "Für einen fiktiven Werkstattauftrag wurden acht Schutzabdeckungen und vier Messschieber angefragt. Sechs Schutzabdeckungen und vier Messschieber sind laut Bestand vorhanden. Die fehlenden zwei Schutzabdeckungen wurden noch nicht nachbestellt. Erfassen Sie den Bedarf, unterscheiden Sie Soll und Ist und fragen Sie die zuständige Materialkoordination nach dem weiteren Vorgehen. Keine praktische Gerätebedienung ist erforderlich.",
+            "outcome": "Eine sachliche Bedarfsmeldung mit Stückzahlen, Fehlmenge und offener Nachbestellung."
+          },
+          "lecture": {
+            "title": "Werkzeug- und Materialbedarf",
+            "url": "",
+            "notes": [
+              "Bedarf is the quantity required; Bestand is the recorded stock; Fehlmenge is the difference. Read and repeat the unit and item name to avoid confusion.",
+              "Use benötigen with an accusative object: Wir benötigen acht Schutzabdeckungen. Use fehlen with the missing item as the subject: Zwei Abdeckungen fehlen.",
+              "Use genug, ausreichend and nicht ausreichend to communicate quantities. Do not infer that an alternative tool or material is suitable just because it is available.",
+              "A written Bedarfsmeldung should identify the order, requirement, stock, shortfall and responsible contact. A Bedarfsmeldung is not a confirmed purchase. Real technical selection and safety decisions belong to qualified staff."
+            ],
+            "workplaceDocument": {
+              "title": "Bedarfsmeldung M-63 · Werkstatt",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Referenz",
+                  "M-63"
+                ],
+                [
+                  "Auftrag",
+                  "W-18"
+                ],
+                [
+                  "Schutzabdeckungen · Bedarf",
+                  "8 Stück"
+                ],
+                [
+                  "Schutzabdeckungen · Bestand",
+                  "6 Stück"
+                ],
+                [
+                  "Fehlmenge",
+                  "2 Stück"
+                ],
+                [
+                  "Messschieber · Bedarf und Bestand",
+                  "4 Stück"
+                ],
+                [
+                  "Nachbestellung",
+                  "nicht bestätigt"
+                ],
+                [
+                  "Zuständig",
+                  "Herr Vogel"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Vogel · Materialkoordination",
+                "line": "Welche Bedarfsmeldung liegt vor?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattorganisation",
+                "line": "Es handelt sich um die Bedarfsmeldung M-63 für Auftrag W-18."
+              },
+              {
+                "speaker": "Herr Vogel · Materialkoordination",
+                "line": "Wie viele Schutzabdeckungen werden benötigt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattorganisation",
+                "line": "Wir benötigen acht Schutzabdeckungen. Sechs sind laut Liste vorhanden."
+              },
+              {
+                "speaker": "Herr Vogel · Materialkoordination",
+                "line": "Wie hoch ist die Fehlmenge?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattorganisation",
+                "line": "Zwei Schutzabdeckungen fehlen."
+              },
+              {
+                "speaker": "Herr Vogel · Materialkoordination",
+                "line": "Und die Messschieber?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattorganisation",
+                "line": "Vier Messschieber werden benötigt und vier sind im Bestand erfasst."
+              },
+              {
+                "speaker": "Herr Vogel · Materialkoordination",
+                "line": "Ist eine Nachbestellung schon bestätigt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattorganisation",
+                "line": "Nein, die Nachbestellung ist noch nicht bestätigt. Könnten Sie den weiteren Bedarf bitte klären?"
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Accusative and plural quantities",
+              "rule": "benötigen + accusative; plural nouns after numbers",
+              "structure": "benötigen + accusative; plural nouns after numbers",
+              "examples": [
+                "Wir benötigen acht Schutzabdeckungen.",
+                "Wir haben vier Messschieber."
+              ],
+              "contrast": "Wir benötigen acht Schutzabdeckungen. / Wir haben vier Messschieber.",
+              "mistake": "Wir benötigen acht Schutzabdeckung.",
+              "correction": "Wir benötigen acht Schutzabdeckungen.",
+              "practice": "State required quantities."
+            },
+            {
+              "title": "Missing quantities and indirect requests",
+              "rule": "fehlen agrees with missing subject; ob + verb-final",
+              "structure": "fehlen agrees with missing subject; ob + verb-final",
+              "examples": [
+                "Zwei Abdeckungen fehlen.",
+                "Ich frage, ob eine Nachbestellung vorgesehen ist."
+              ],
+              "contrast": "Zwei Abdeckungen fehlen. / Ich frage, ob eine Nachbestellung vorgesehen ist.",
+              "mistake": "Zwei Abdeckungen fehlt.",
+              "correction": "Zwei Abdeckungen fehlen.",
+              "practice": "Report a shortfall and request clarification."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Bedarfsmeldung",
+              "requirement notice"
+            ],
+            [
+              "die Fehlmenge",
+              "shortfall"
+            ],
+            [
+              "der Messschieber",
+              "caliper"
+            ],
+            [
+              "die Schutzabdeckung",
+              "protective cover"
+            ],
+            [
+              "der Bedarf",
+              "requirement"
+            ],
+            [
+              "der Bestand",
+              "stock"
+            ],
+            [
+              "die Nachbestellung",
+              "reorder"
+            ],
+            [
+              "das Werkzeug",
+              "tool"
+            ],
+            [
+              "das Material",
+              "material"
+            ],
+            [
+              "die Stückzahl",
+              "quantity"
+            ],
+            [
+              "der Auftrag",
+              "work order"
+            ],
+            [
+              "die Bestandsliste",
+              "inventory list"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Materialkoordination",
+              "materials coordination"
+            ],
+            [
+              "die Differenz",
+              "difference"
+            ],
+            [
+              "die Beschaffung",
+              "procurement"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Bedarfsmeldung": {
+              "forms": "die Bedarfsmeldungen",
+              "example": "Die Bedarfsmeldung betrifft Auftrag W-18."
+            },
+            "die Fehlmenge": {
+              "forms": "die Fehlmengen",
+              "example": "Die Fehlmenge beträgt zwei Stück."
+            },
+            "der Messschieber": {
+              "forms": "die Messschieber",
+              "example": "Vier Messschieber sind im Bestand erfasst."
+            },
+            "die Schutzabdeckung": {
+              "forms": "die Schutzabdeckungen",
+              "example": "Zwei Schutzabdeckungen fehlen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch06-task01",
+              "type": "speaking",
+              "title": "Werkzeug- und Materialbedarf – KI-Sprechen",
+              "format": "Bedarfsmeldung M-63 · Werkstatt",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Werkstattorganisation. Für einen fiktiven Werkstattauftrag wurden acht Schutzabdeckungen und vier Messschieber angefragt. Sechs Schutzabdeckungen und vier Messschieber sind laut Bestand vorhanden. Die fehlenden zwei Schutzabdeckungen wurden noch nicht nachbestellt. Erfassen Sie den Bedarf, unterscheiden Sie Soll und Ist und fragen Sie die zuständige Materialkoordination nach dem weiteren Vorgehen. Keine praktische Gerätebedienung ist erforderlich.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Werkstattorganisation",
+                "partner": "Herr Vogel · Materialkoordination",
+                "turns": [
+                  {
+                    "prompt": "Welche Bedarfsmeldung liegt vor?",
+                    "hint": "Nennen Sie M-63 und Auftrag W-18.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Wie viele Schutzabdeckungen werden benötigt?",
+                    "hint": "Nennen Sie acht Stück und den Bestand.",
+                    "criterion": "Bedarf und Bestand"
+                  },
+                  {
+                    "prompt": "Wie hoch ist die Fehlmenge?",
+                    "hint": "Berechnen Sie die fehlenden zwei Stück.",
+                    "criterion": "Fehlmenge"
+                  },
+                  {
+                    "prompt": "Und die Messschieber?",
+                    "hint": "Vergleichen Sie Bedarf und Bestand.",
+                    "criterion": "Zweite Position"
+                  },
+                  {
+                    "prompt": "Ist eine Nachbestellung schon bestätigt?",
+                    "hint": "Verneinen Sie und bitten Sie Herrn Vogel um Klärung.",
+                    "criterion": "Offener Status und Rückfrage"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Bedarf und Bestand",
+                "Fehlmenge",
+                "Zweite Position",
+                "Offener Status und Rückfrage"
+              ],
+              "model": "Es handelt sich um die Bedarfsmeldung M-63 für Auftrag W-18. Wir benötigen acht Schutzabdeckungen. Sechs sind laut Liste vorhanden. Zwei Schutzabdeckungen fehlen. Vier Messschieber werden benötigt und vier sind im Bestand erfasst. Nein, die Nachbestellung ist noch nicht bestätigt. Könnten Sie den weiteren Bedarf bitte klären?",
+              "grammar": {
+                "title": "Accusative and plural quantities",
+                "items": [
+                  {
+                    "prompt": "Wir ___ acht Schutzabdeckungen. (benötigen)",
+                    "accepted": [
+                      "benötigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Schutzabdeckungen ___. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Fehlmenge ___ zwei Stück. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch06-task02",
+              "type": "text",
+              "title": "Fehlmenge melden",
+              "format": "Berufliche Kurzantwort",
+              "situation": "8 Schutzabdeckungen benötigt, 6 vorhanden; 4 Messschieber benötigt und vorhanden.",
+              "instruction": "Write two sentences comparing requirement and stock for both items.",
+              "model": "Von acht benötigten Schutzabdeckungen sind sechs vorhanden; zwei fehlen. Der Bedarf an vier Messschiebern ist laut Bestand gedeckt.",
+              "checklist": [
+                "Correct shortfall",
+                "Second item",
+                "Neutral statement"
+              ],
+              "grammar": {
+                "title": "Missing quantities and indirect requests",
+                "items": [
+                  {
+                    "prompt": "Vier Messschieber sind im Bestand ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Nachbestellung ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob eine Bestellung vorgesehen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch06-task03",
+              "type": "choice",
+              "title": "Nicht bestätigte Nachbestellung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei Abdeckungen fehlen; eine Nachbestellung ist nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige, dass die Teile bereits bestellt sind.",
+                "Ich melde den Fehlbestand an die Materialkoordination und frage nach dem weiteren Vorgehen.",
+                "Ich erfinde eine alternative technische Lösung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Accusative and plural quantities",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Liste. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Meldung betrifft ___ Auftrag W-18. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch06-task04",
+              "type": "form",
+              "title": "Bedarfsmeldung M-63 · Werkstatt",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: M-63\nAuftrag: W-18\nSchutzabdeckungen · Bedarf: 8 Stück\nSchutzabdeckungen · Bestand: 6 Stück\nFehlmenge: 2 Stück\nMessschieber · Bedarf und Bestand: 4 Stück\nNachbestellung: nicht bestätigt\nZuständig: Herr Vogel",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "M-63"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "W-18"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Schutzabdeckungen · Bedarf",
+                  "accepted": [
+                    "8 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Schutzabdeckungen · Bestand",
+                  "accepted": [
+                    "6 Stück"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Fehlmenge",
+                  "accepted": [
+                    "2 Stück"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Messschieber · Bedarf und Bestand",
+                  "accepted": [
+                    "4 Stück"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Nachbestellung",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Herr Vogel"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Missing quantities and indirect requests",
+                "items": [
+                  {
+                    "prompt": "Der Bedarf an Messschiebern ist laut Liste ___. (decken)",
+                    "accepted": [
+                      "gedeckt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir benötigen acht ___. (Schutzabdeckung, Plural)",
+                    "accepted": [
+                      "Schutzabdeckungen"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Bestand reicht nicht ___. (aus/an)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch06-task05",
+              "type": "text",
+              "title": "Materialbedarf M-63",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: M-63\nAuftrag: W-18\nSchutzabdeckungen · Bedarf: 8 Stück\nSchutzabdeckungen · Bestand: 6 Stück\nFehlmenge: 2 Stück\nMessschieber · Bedarf und Bestand: 4 Stück\nNachbestellung: nicht bestätigt\nZuständig: Herr Vogel",
+              "instruction": "Write 50–70 words: reference, order, both items, quantities, missing two covers, pending reorder and contact.",
+              "model": "Die Bedarfsmeldung M-63 betrifft den Auftrag W-18. Acht Schutzabdeckungen werden benötigt; laut Bestand sind sechs Stück vorhanden. Die Fehlmenge beträgt zwei Stück. Vier Messschieber werden benötigt und sind vollständig im Bestand erfasst. Eine Nachbestellung der fehlenden Abdeckungen ist noch nicht bestätigt. Herr Vogel wird gebeten, den weiteren Materialbedarf und den offenen Bestellstatus zu klären.",
+              "checklist": [
+                "Reference and order",
+                "Both items and quantities",
+                "Shortfall",
+                "Pending reorder",
+                "Responsible contact"
+              ],
+              "grammar": {
+                "title": "Accusative and plural quantities",
+                "items": [
+                  {
+                    "prompt": "Die Fehlmenge wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Herr Vogel ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ Klärung. (um/bei)",
+                    "accepted": [
+                      "um"
                     ]
                   }
                 ]
@@ -15214,6 +16749,527 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch06",
+          "title": "Rechnungen und Rückfragen",
+          "english": "Invoices and enquiries",
+          "objectives": [
+            "Interpret Rechnungsprüfung R-305 · Büromaterial.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Rechnungsprüfung R-305 · Büromaterial",
+            "scenario": "Eine fiktive Rechnung R-305 nennt 20 Ordner zu je 6 Euro und 12 Euro Versand. Der ausgewiesene Gesamtbetrag beträgt 142 Euro. Die dokumentierte Summe der Positionen beträgt 132 Euro. Es sind keine weiteren Gebühren oder Steuerangaben genannt. Prüfen Sie die Angaben sprachlich, fragen Sie höflich nach der Differenz und dokumentieren Sie die offene Klärung ohne eine Zahlung zu bestätigen.",
+            "outcome": "Eine formelle Rechnungsrückfrage und ein interner Vermerk mit nachvollziehbarer Differenz."
+          },
+          "lecture": {
+            "title": "Rechnungen und Rückfragen",
+            "url": "",
+            "notes": [
+              "Rechnungsbetrag is the amount stated on an invoice. Summieren Sie die vorliegenden Positionen: 20 × 6 Euro + 12 Euro = 132 Euro. The displayed total is 142 Euro, a difference of 10 Euro. Do not assume what caused it.",
+              "Use auf etwas hinweisen + accusative: Wir möchten auf eine Differenz hinweisen. Um Klärung bitten is more neutral than accusing the supplier of an error.",
+              "With obwohl and während, the finite verb stands at the end. Use hingegen or jedoch in concise contrast statements: Die Summe beträgt 132 Euro; ausgewiesen sind jedoch 142 Euro.",
+              "A professional enquiry identifies the invoice, observed difference and requested explanation. Do not invent tax treatment, declare the invoice invalid, approve payment or impose legal deadlines."
+            ],
+            "workplaceDocument": {
+              "title": "Rechnungsprüfung R-305 · Büromaterial",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Rechnung",
+                  "R-305"
+                ],
+                [
+                  "Artikel",
+                  "Ordner"
+                ],
+                [
+                  "Menge",
+                  "20 Stück"
+                ],
+                [
+                  "Einzelpreis",
+                  "6 €"
+                ],
+                [
+                  "Versand",
+                  "12 €"
+                ],
+                [
+                  "Summe der Positionen",
+                  "132 €"
+                ],
+                [
+                  "Ausgewiesener Gesamtbetrag",
+                  "142 €"
+                ],
+                [
+                  "Differenz",
+                  "10 €"
+                ],
+                [
+                  "Status",
+                  "Klärung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Winter · Lieferantin",
+                "line": "Guten Tag, zu welcher Rechnung haben Sie eine Frage?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Buchhaltung",
+                "line": "Guten Tag. Es geht um R-305: 20 Ordner zu je sechs Euro und zwölf Euro Versand."
+              },
+              {
+                "speaker": "Frau Winter · Lieferantin",
+                "line": "Welchen Betrag haben Sie aus den Positionen errechnet?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Buchhaltung",
+                "line": "Die vorliegenden Positionen ergeben zusammen 132 Euro."
+              },
+              {
+                "speaker": "Frau Winter · Lieferantin",
+                "line": "Auf der Rechnung stehen 142 Euro. Wie groß ist die Differenz?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Buchhaltung",
+                "line": "Der ausgewiesene Gesamtbetrag liegt um zehn Euro über der Summe der Positionen."
+              },
+              {
+                "speaker": "Frau Winter · Lieferantin",
+                "line": "Ich muss prüfen, ob eine weitere Position fehlt."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Buchhaltung",
+                "line": "Könnten Sie uns bitte eine Erläuterung oder eine vollständige Aufstellung zusenden?"
+              },
+              {
+                "speaker": "Frau Winter · Lieferantin",
+                "line": "Ist die Rechnung bereits zur Zahlung freigegeben?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Buchhaltung",
+                "line": "Nein, die Klärung steht noch aus. Eine Zahlungsfreigabe wurde nicht bestätigt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Formal requests and verb-preposition combinations",
+              "rule": "hinweisen auf + accusative; bitten um + accusative",
+              "structure": "hinweisen auf + accusative; bitten um + accusative",
+              "examples": [
+                "Wir möchten auf eine Differenz hinweisen.",
+                "Wir bitten um Klärung."
+              ],
+              "contrast": "Wir möchten auf eine Differenz hinweisen. / Wir bitten um Klärung.",
+              "mistake": "Wir möchten über eine Differenz hinweisen.",
+              "correction": "Wir möchten auf eine Differenz hinweisen.",
+              "practice": "Write a neutral opening to a billing enquiry."
+            },
+            {
+              "title": "Contrast and reported figures",
+              "rule": "während + verb-final; jedoch for contrast; ausgewiesen sein",
+              "structure": "während + verb-final; jedoch for contrast; ausgewiesen sein",
+              "examples": [
+                "Während die Positionen 132 Euro ergeben, sind 142 Euro ausgewiesen."
+              ],
+              "contrast": "Während die Positionen 132 Euro ergeben, sind 142 Euro ausgewiesen.",
+              "mistake": "Während die Positionen ergeben 132 Euro, sind 142 Euro ausgewiesen.",
+              "correction": "Während die Positionen 132 Euro ergeben, sind 142 Euro ausgewiesen.",
+              "practice": "State the discrepancy without assuming its cause."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Rechnung",
+              "invoice"
+            ],
+            [
+              "der Rechnungsbetrag",
+              "invoice amount"
+            ],
+            [
+              "die Differenz",
+              "difference"
+            ],
+            [
+              "die Rechnungsposition",
+              "invoice line"
+            ],
+            [
+              "der Einzelpreis",
+              "unit price"
+            ],
+            [
+              "die Versandkosten",
+              "shipping costs"
+            ],
+            [
+              "der Gesamtbetrag",
+              "total amount"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Ordner",
+              "binder"
+            ],
+            [
+              "die Buchhaltung",
+              "accounting"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Klärung",
+              "clarification"
+            ],
+            [
+              "die Aufstellung",
+              "breakdown"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "die Zahlung",
+              "payment"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Erläuterung",
+              "explanation"
+            ],
+            [
+              "der Lieferant",
+              "supplier"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Rechnung": {
+              "forms": "die Rechnungen",
+              "example": "Die Rechnung trägt die Nummer R-305."
+            },
+            "der Rechnungsbetrag": {
+              "forms": "die Rechnungsbeträge",
+              "example": "Der ausgewiesene Rechnungsbetrag beträgt 142 Euro."
+            },
+            "die Differenz": {
+              "forms": "die Differenzen",
+              "example": "Die Differenz beträgt zehn Euro."
+            },
+            "die Rechnungsposition": {
+              "forms": "die Rechnungspositionen",
+              "example": "Wir prüfen die Rechnungspositionen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch06-task01",
+              "type": "speaking",
+              "title": "Rechnungen und Rückfragen – KI-Sprechen",
+              "format": "Rechnungsprüfung R-305 · Büromaterial",
+              "situation": "Ihre Rolle: Sachbearbeiter/in Buchhaltung. Eine fiktive Rechnung R-305 nennt 20 Ordner zu je 6 Euro und 12 Euro Versand. Der ausgewiesene Gesamtbetrag beträgt 142 Euro. Die dokumentierte Summe der Positionen beträgt 132 Euro. Es sind keine weiteren Gebühren oder Steuerangaben genannt. Prüfen Sie die Angaben sprachlich, fragen Sie höflich nach der Differenz und dokumentieren Sie die offene Klärung ohne eine Zahlung zu bestätigen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in Buchhaltung",
+                "partner": "Frau Winter · Lieferantin",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, zu welcher Rechnung haben Sie eine Frage?",
+                    "hint": "Nennen Sie R-305 und die Rechnungspositionen.",
+                    "criterion": "Referenz und Positionen"
+                  },
+                  {
+                    "prompt": "Welchen Betrag haben Sie aus den Positionen errechnet?",
+                    "hint": "Nennen Sie 132 Euro.",
+                    "criterion": "Berechnete Summe"
+                  },
+                  {
+                    "prompt": "Auf der Rechnung stehen 142 Euro. Wie groß ist die Differenz?",
+                    "hint": "Nennen Sie zehn Euro sachlich.",
+                    "criterion": "Differenz korrekt"
+                  },
+                  {
+                    "prompt": "Ich muss prüfen, ob eine weitere Position fehlt.",
+                    "hint": "Bitten Sie um eine nachvollziehbare Erläuterung.",
+                    "criterion": "Formelle Rückfrage"
+                  },
+                  {
+                    "prompt": "Ist die Rechnung bereits zur Zahlung freigegeben?",
+                    "hint": "Verneinen Sie und nennen Sie die offene Prüfung.",
+                    "criterion": "Keine falsche Zahlungszusage"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Positionen",
+                "Berechnete Summe",
+                "Differenz korrekt",
+                "Formelle Rückfrage",
+                "Keine falsche Zahlungszusage"
+              ],
+              "model": "Guten Tag. Es geht um R-305: 20 Ordner zu je sechs Euro und zwölf Euro Versand. Die vorliegenden Positionen ergeben zusammen 132 Euro. Der ausgewiesene Gesamtbetrag liegt um zehn Euro über der Summe der Positionen. Könnten Sie uns bitte eine Erläuterung oder eine vollständige Aufstellung zusenden? Nein, die Klärung steht noch aus. Eine Zahlungsfreigabe wurde nicht bestätigt.",
+              "grammar": {
+                "title": "Formal requests and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Wir möchten ___ eine Differenz hinweisen. (auf/über)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gesamtbetrag ___ 142 Euro. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch06-task02",
+              "type": "text",
+              "title": "Rechnungsdifferenz beschreiben",
+              "format": "Berufliche Kurzantwort",
+              "situation": "20 × 6 Euro + 12 Euro Versand; ausgewiesen 142 Euro.",
+              "instruction": "Write two concise sentences showing the stated and calculated totals and the difference.",
+              "model": "Die vorliegenden Positionen ergeben 132 Euro einschließlich Versand. Der ausgewiesene Gesamtbetrag von 142 Euro liegt um zehn Euro darüber.",
+              "checklist": [
+                "Correct calculated amount",
+                "Displayed total",
+                "Difference"
+              ],
+              "grammar": {
+                "title": "Contrast and reported figures",
+                "items": [
+                  {
+                    "prompt": "Die Positionen ergeben 132 ___. (Euro)",
+                    "accepted": [
+                      "Euro"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Differenz ___ zehn Euro. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Während die Summe 132 Euro ___, sind 142 Euro ausgewiesen. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch06-task03",
+              "type": "choice",
+              "title": "Ursache unbekannt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Summe weicht um zehn Euro ab; eine Erläuterung fehlt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich behaupte, die Differenz sei eine bestimmte Steuer.",
+                "Ich bitte um eine Aufstellung und vermerke die Klärung als ausstehend.",
+                "Ich bestätige die Zahlung ohne Prüfung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Formal requests and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Die Rechnung wurde noch nicht zur Zahlung ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie uns eine Erläuterung ___? (zusenden)",
+                    "accepted": [
+                      "zusenden"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Versandkosten sind in ___ Summe enthalten. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch06-task04",
+              "type": "form",
+              "title": "Rechnungsprüfung R-305 · Büromaterial",
+              "format": "Arbeitsdokument",
+              "situation": "Rechnung: R-305\nArtikel: Ordner\nMenge: 20 Stück\nEinzelpreis: 6 €\nVersand: 12 €\nSumme der Positionen: 132 €\nAusgewiesener Gesamtbetrag: 142 €\nDifferenz: 10 €\nStatus: Klärung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Rechnung",
+                  "accepted": [
+                    "R-305"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Artikel",
+                  "accepted": [
+                    "Ordner"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Menge",
+                  "accepted": [
+                    "20 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Einzelpreis",
+                  "accepted": [
+                    "6 €"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Versand",
+                  "accepted": [
+                    "12 €"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Summe der Positionen",
+                  "accepted": [
+                    "132 €"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Ausgewiesener Gesamtbetrag",
+                  "accepted": [
+                    "142 €"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Differenz",
+                  "accepted": [
+                    "10 €"
+                  ]
+                },
+                {
+                  "id": "f8",
+                  "label": "Status",
+                  "accepted": [
+                    "Klärung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Contrast and reported figures",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ Ihre Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Betrag ist auf der Rechnung ___. (ausweisen)",
+                    "accepted": [
+                      "ausgewiesen"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine zusätzliche Gebühr wurde nicht ___. (angeben)",
+                    "accepted": [
+                      "angegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch06-task05",
+              "type": "text",
+              "title": "Formelle Rechnungsrückfrage R-305",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Rechnung: R-305\nArtikel: Ordner\nMenge: 20 Stück\nEinzelpreis: 6 €\nVersand: 12 €\nSumme der Positionen: 132 €\nAusgewiesener Gesamtbetrag: 142 €\nDifferenz: 10 €\nStatus: Klärung ausstehend",
+              "instruction": "Write 75–95 words: invoice, quantity, unit price, shipping, calculated and displayed totals, difference, request for explanation, no payment confirmation.",
+              "model": "Sehr geehrte Frau Winter, bei der Prüfung Ihrer Rechnung R-305 ist uns eine Differenz aufgefallen. Die aufgeführten 20 Ordner zu je sechs Euro sowie zwölf Euro Versandkosten ergeben zusammen 132 Euro. Als Gesamtbetrag sind jedoch 142 Euro ausgewiesen. Wir möchten daher auf die Differenz von zehn Euro hinweisen. Könnten Sie uns bitte eine nachvollziehbare Erläuterung oder eine vollständige Aufstellung der Rechnungspositionen zusenden? Die interne Prüfung ist noch nicht abgeschlossen. Vielen Dank für Ihre Unterstützung. Mit freundlichen Grüßen",
+              "checklist": [
+                "Formal register",
+                "Invoice and figures",
+                "Correct difference",
+                "Request explanation",
+                "No payment confirmation"
+              ],
+              "grammar": {
+                "title": "Formal requests and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Die Prüfung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Unterstützung. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Erläuterung ___, prüfen wir die Angaben erneut. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -17721,6 +19777,509 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch06",
+          "title": "Liefertermine abstimmen",
+          "english": "Coordinating delivery dates",
+          "objectives": [
+            "Interpret Liefertermin L-71 · Terminänderung.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Liefertermin L-71 · Terminänderung",
+            "scenario": "Für Auftrag L-71 ist die Zustellung von sechs Kartons am Donnerstag zwischen 10 und 12 Uhr geplant. Der Empfänger kann erst ab 14 Uhr Waren annehmen. Die Disposition hat Freitag zwischen 09 und 11 Uhr als mögliche Alternative genannt; dieser Termin ist noch nicht bestätigt. Klären Sie die Zeiten und bitten Sie um eine bestätigte Alternative.",
+            "outcome": "Eine klare Terminrückfrage mit ursprünglichem Zeitfenster, Empfängerverfügbarkeit und vorgeschlagener Alternative."
+          },
+          "lecture": {
+            "title": "Liefertermine abstimmen",
+            "url": "",
+            "notes": [
+              "A delivery time window is a Zeitraum or Zeitfenster. Ab 14 Uhr means from 14:00 onward, not necessarily exactly at 14:00.",
+              "Use verschieben for rescheduling and vorverlegen for moving earlier. Offer a concrete alternative only as a proposal until coordination confirms it.",
+              "With wenn or falls, put the finite verb last: Falls der Freitagstermin möglich ist, bitten wir um Bestätigung. Use könnten for polite alternatives.",
+              "Record both the original appointment and proposed new appointment, plus the recipient's availability. Do not mark delivery as completed or the alternative as booked until confirmed."
+            ],
+            "workplaceDocument": {
+              "title": "Liefertermin L-71 · Terminänderung",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Auftrag",
+                  "L-71"
+                ],
+                [
+                  "Menge",
+                  "6 Kartons"
+                ],
+                [
+                  "Bisheriger Termin",
+                  "Donnerstag, 10–12 Uhr"
+                ],
+                [
+                  "Empfänger verfügbar",
+                  "Donnerstag, ab 14 Uhr"
+                ],
+                [
+                  "Alternative",
+                  "Freitag, 09–11 Uhr · Vorschlag"
+                ],
+                [
+                  "Zustellung",
+                  "nicht erfolgt"
+                ],
+                [
+                  "Status",
+                  "Terminbestätigung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Brandt · Warenempfänger",
+                "line": "Guten Tag, es geht um die Lieferung L-71. Wann ist sie geplant?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Lieferkoordination",
+                "line": "Guten Tag. Sechs Kartons sind für Donnerstag zwischen 10 und 12 Uhr vorgesehen."
+              },
+              {
+                "speaker": "Herr Brandt · Warenempfänger",
+                "line": "Wir können die Ware am Donnerstag erst ab 14 Uhr annehmen."
+              },
+              {
+                "speaker": "Mitarbeiter/in Lieferkoordination",
+                "line": "Sie sind am Donnerstag erst ab 14 Uhr verfügbar. Das bisherige Zeitfenster passt daher nicht."
+              },
+              {
+                "speaker": "Herr Brandt · Warenempfänger",
+                "line": "Gibt es einen anderen Termin?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Lieferkoordination",
+                "line": "Die Disposition hat Freitag zwischen neun und elf Uhr als mögliche Alternative genannt."
+              },
+              {
+                "speaker": "Herr Brandt · Warenempfänger",
+                "line": "Freitagvormittag wäre für uns möglich."
+              },
+              {
+                "speaker": "Mitarbeiter/in Lieferkoordination",
+                "line": "Vielen Dank. Ich kläre den Vorschlag mit der Disposition; die Terminbestätigung steht noch aus."
+              },
+              {
+                "speaker": "Herr Brandt · Warenempfänger",
+                "line": "Geben Sie uns dann bitte Bescheid."
+              },
+              {
+                "speaker": "Mitarbeiter/in Lieferkoordination",
+                "line": "Ich habe Donnerstag ab 14 Uhr und Freitag von neun bis elf Uhr als mögliche Alternative notiert. Wir melden uns nach der Bestätigung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Time prepositions and ranges",
+              "rule": "am + weekday; ab + starting point; zwischen … und …",
+              "structure": "am + weekday; ab + starting point; zwischen … und …",
+              "examples": [
+                "Der Empfänger ist ab 14 Uhr verfügbar.",
+                "Die Zustellung ist zwischen 10 und 12 Uhr geplant."
+              ],
+              "contrast": "Der Empfänger ist ab 14 Uhr verfügbar. / Die Zustellung ist zwischen 10 und 12 Uhr geplant.",
+              "mistake": "Der Empfänger ist seit 14 Uhr verfügbar. (future starting point)",
+              "correction": "Der Empfänger ist ab 14 Uhr verfügbar.",
+              "practice": "State the original window and availability."
+            },
+            {
+              "title": "Polite rescheduling and conditions",
+              "rule": "könnten + infinitive; falls + verb-final",
+              "structure": "könnten + infinitive; falls + verb-final",
+              "examples": [
+                "Könnten wir den Termin verschieben?",
+                "Falls Freitag möglich ist, bitten wir um Bestätigung."
+              ],
+              "contrast": "Könnten wir den Termin verschieben? / Falls Freitag möglich ist, bitten wir um Bestätigung.",
+              "mistake": "Falls Freitag ist möglich, bitten wir um Bestätigung.",
+              "correction": "Falls Freitag möglich ist, bitten wir um Bestätigung.",
+              "practice": "Propose an alternative without promising it."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Zeitfenster",
+              "time window"
+            ],
+            [
+              "der Liefertermin",
+              "delivery appointment"
+            ],
+            [
+              "der Ersatztermin",
+              "alternative appointment"
+            ],
+            [
+              "die Terminbestätigung",
+              "appointment confirmation"
+            ],
+            [
+              "die Zustellung",
+              "delivery"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "die Warenannahme",
+              "goods receipt"
+            ],
+            [
+              "die Disposition",
+              "dispatch coordination"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Verschiebung",
+              "rescheduling"
+            ],
+            [
+              "der Vorschlag",
+              "proposal"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Absprache",
+              "arrangement"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Zeitfenster": {
+              "forms": "die Zeitfenster",
+              "example": "Das bisherige Zeitfenster ist Donnerstagvormittag."
+            },
+            "der Liefertermin": {
+              "forms": "die Liefertermine",
+              "example": "Der Liefertermin muss abgestimmt werden."
+            },
+            "der Ersatztermin": {
+              "forms": "die Ersatztermine",
+              "example": "Freitag ist ein möglicher Ersatztermin."
+            },
+            "die Terminbestätigung": {
+              "forms": "die Terminbestätigungen",
+              "example": "Die Terminbestätigung steht noch aus."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch06-task01",
+              "type": "speaking",
+              "title": "Liefertermine abstimmen – KI-Sprechen",
+              "format": "Liefertermin L-71 · Terminänderung",
+              "situation": "Ihre Rolle: Mitarbeiter/in Lieferkoordination. Für Auftrag L-71 ist die Zustellung von sechs Kartons am Donnerstag zwischen 10 und 12 Uhr geplant. Der Empfänger kann erst ab 14 Uhr Waren annehmen. Die Disposition hat Freitag zwischen 09 und 11 Uhr als mögliche Alternative genannt; dieser Termin ist noch nicht bestätigt. Klären Sie die Zeiten und bitten Sie um eine bestätigte Alternative.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in Lieferkoordination",
+                "partner": "Herr Brandt · Warenempfänger",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, es geht um die Lieferung L-71. Wann ist sie geplant?",
+                    "hint": "Nennen Sie sechs Kartons und Donnerstag 10–12 Uhr.",
+                    "criterion": "Referenz, Menge und Zeitfenster"
+                  },
+                  {
+                    "prompt": "Wir können die Ware am Donnerstag erst ab 14 Uhr annehmen.",
+                    "hint": "Wiederholen Sie die Verfügbarkeit und erklären Sie den Konflikt.",
+                    "criterion": "Verfügbarkeit und Konflikt"
+                  },
+                  {
+                    "prompt": "Gibt es einen anderen Termin?",
+                    "hint": "Nennen Sie Freitag 09–11 Uhr als Vorschlag.",
+                    "criterion": "Alternative als Vorschlag"
+                  },
+                  {
+                    "prompt": "Freitagvormittag wäre für uns möglich.",
+                    "hint": "Bitten Sie um Bestätigung und erklären Sie den offenen Status.",
+                    "criterion": "Keine falsche Zusage"
+                  },
+                  {
+                    "prompt": "Geben Sie uns dann bitte Bescheid.",
+                    "hint": "Fassen Sie zusammen und kündigen Sie eine bestätigte Rückmeldung an.",
+                    "criterion": "Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz, Menge und Zeitfenster",
+                "Verfügbarkeit und Konflikt",
+                "Alternative als Vorschlag",
+                "Keine falsche Zusage",
+                "Zusammenfassung"
+              ],
+              "model": "Guten Tag. Sechs Kartons sind für Donnerstag zwischen 10 und 12 Uhr vorgesehen. Sie sind am Donnerstag erst ab 14 Uhr verfügbar. Das bisherige Zeitfenster passt daher nicht. Die Disposition hat Freitag zwischen neun und elf Uhr als mögliche Alternative genannt. Vielen Dank. Ich kläre den Vorschlag mit der Disposition; die Terminbestätigung steht noch aus. Ich habe Donnerstag ab 14 Uhr und Freitag von neun bis elf Uhr als mögliche Alternative notiert. Wir melden uns nach der Bestätigung.",
+              "grammar": {
+                "title": "Time prepositions and ranges",
+                "items": [
+                  {
+                    "prompt": "Der Empfänger ist ___ 14 Uhr verfügbar. (ab/seit)",
+                    "accepted": [
+                      "ab"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zustellung ist ___ Donnerstag geplant. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zeitfenster liegt ___ zehn und zwölf Uhr. (zwischen/seit)",
+                    "accepted": [
+                      "zwischen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch06-task02",
+              "type": "text",
+              "title": "Alternative vorschlagen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Donnerstag 10–12 Uhr nicht passend; Empfänger ab 14 Uhr verfügbar; Freitag 09–11 Uhr vorgeschlagen.",
+              "instruction": "Write two or three sentences explaining the conflict and asking whether the proposed alternative is possible.",
+              "model": "Das bisherige Zeitfenster am Donnerstag von zehn bis zwölf Uhr passt nicht, da Sie erst ab 14 Uhr verfügbar sind. Wäre Freitag zwischen neun und elf Uhr für Sie möglich? Der Termin muss noch bestätigt werden.",
+              "checklist": [
+                "Original window and conflict",
+                "Alternative",
+                "Pending confirmation"
+              ],
+              "grammar": {
+                "title": "Polite rescheduling and conditions",
+                "items": [
+                  {
+                    "prompt": "Wir möchten den Termin ___. (verschieben)",
+                    "accepted": [
+                      "verschieben"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten wir Freitag ___? (vorschlagen)",
+                    "accepted": [
+                      "vorschlagen"
+                    ]
+                  },
+                  {
+                    "prompt": "Falls Freitag möglich ___, bitten wir um Bestätigung. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch06-task03",
+              "type": "choice",
+              "title": "Termin noch offen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Empfänger akzeptiert den Vorschlag, die Disposition hat ihn aber nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich markiere die Zustellung als erfolgt.",
+                "Ich vermerke die mögliche Alternative und warte auf die Bestätigung der Disposition.",
+                "Ich gebe einen bestätigten Termin aus."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Time prepositions and ranges",
+                "items": [
+                  {
+                    "prompt": "Der Termin ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Disposition. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Lieferung besteht ___ sechs Kartons. (aus/mit)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch06-task04",
+              "type": "form",
+              "title": "Liefertermin L-71 · Terminänderung",
+              "format": "Arbeitsdokument",
+              "situation": "Auftrag: L-71\nMenge: 6 Kartons\nBisheriger Termin: Donnerstag, 10–12 Uhr\nEmpfänger verfügbar: Donnerstag, ab 14 Uhr\nAlternative: Freitag, 09–11 Uhr · Vorschlag\nZustellung: nicht erfolgt\nStatus: Terminbestätigung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "L-71"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Menge",
+                  "accepted": [
+                    "6 Kartons"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Bisheriger Termin",
+                  "accepted": [
+                    "Donnerstag, 10–12 Uhr",
+                    "Donnerstag, 10–12"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Empfänger verfügbar",
+                  "accepted": [
+                    "Donnerstag, ab 14 Uhr",
+                    "Donnerstag, ab 14"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Alternative",
+                  "accepted": [
+                    "Freitag, 09–11 Uhr · Vorschlag",
+                    "Freitag, 09–11 · Vorschlag"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zustellung",
+                  "accepted": [
+                    "nicht erfolgt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Terminbestätigung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Polite rescheduling and conditions",
+                "items": [
+                  {
+                    "prompt": "Der Empfänger kann die Ware erst später ___. (annehmen)",
+                    "accepted": [
+                      "annehmen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Alternative wurde ___. (vorschlagen)",
+                    "accepted": [
+                      "vorgeschlagen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zustellung hat noch nicht ___. (stattfinden)",
+                    "accepted": [
+                      "stattgefunden"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch06-task05",
+              "type": "text",
+              "title": "Terminvermerk L-71",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Auftrag: L-71\nMenge: 6 Kartons\nBisheriger Termin: Donnerstag, 10–12 Uhr\nEmpfänger verfügbar: Donnerstag, ab 14 Uhr\nAlternative: Freitag, 09–11 Uhr · Vorschlag\nZustellung: nicht erfolgt\nStatus: Terminbestätigung ausstehend",
+              "instruction": "Write 45–65 words: order, six cartons, original time, recipient availability, Friday proposal, pending confirmation.",
+              "model": "Für Auftrag L-71 sind sechs Kartons zur Zustellung vorgesehen. Der bisherige Termin am Donnerstag zwischen zehn und zwölf Uhr passt nicht, da der Empfänger erst ab 14 Uhr Waren annehmen kann. Freitag zwischen neun und elf Uhr wurde als Alternative vorgeschlagen. Die Bestätigung der Disposition steht noch aus. Eine Zustellung wurde bisher nicht dokumentiert.",
+              "checklist": [
+                "Reference and quantity",
+                "Original window",
+                "Availability",
+                "Alternative pending",
+                "No false completion"
+              ],
+              "grammar": {
+                "title": "Time prepositions and ranges",
+                "items": [
+                  {
+                    "prompt": "Ich bitte ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald der Termin ___, informieren wir Sie. (feststehen)",
+                    "accepted": [
+                      "feststeht"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (notieren)",
+                    "accepted": [
+                      "notiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -20207,6 +22766,507 @@
                     "prompt": "Sobald die Prüfung abgeschlossen ___, frage ich nach dem nächsten Schritt. (sein)",
                     "accepted": [
                       "ist"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch06",
+          "title": "Kommunikation im Team",
+          "english": "Communicating within a team",
+          "objectives": [
+            "Interpret Teamaufgabe T-06 · Büroorganisation.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Teamaufgabe T-06 · Büroorganisation",
+            "scenario": "Alex und die Kollegin Lea bearbeiten eine fiktive Büroaufgabe. Alex sammelt vier Rückmeldungen für eine interne Besprechung. Zwei Antworten sind eingegangen, zwei fehlen. Lea erstellt die Übersicht, sobald alle Angaben vorliegen. Die Übergabe ist für 15 Uhr geplant. Berichten Sie ehrlich über den Stand, bitten Sie bei Bedarf um Hilfe und vereinbaren Sie den nächsten Schritt.",
+            "outcome": "Eine kurze Teamnachricht mit Aufgabenverteilung, tatsächlichem Fortschritt und offenen Rückmeldungen."
+          },
+          "lecture": {
+            "title": "Kommunikation im Team",
+            "url": "",
+            "notes": [
+              "In many workplaces colleagues use du, while formal contacts use Sie. Follow the team's agreed form of address; this fictional dialogue uses du between colleagues.",
+              "Use schon, erst and noch to express progress: Zwei Antworten sind schon eingegangen. Zwei fehlen noch. Avoid saying fertig when work is still open.",
+              "Use weil to explain why a task is delayed and sobald to describe the next step. In subordinate clauses the finite verb is last.",
+              "A helpful team update gives the task, completed work, remaining work and next action. Ask for support respectfully: Kannst du mir kurz helfen? Do not hide missing information or claim another colleague completed their task."
+            ],
+            "workplaceDocument": {
+              "title": "Teamaufgabe T-06 · Büroorganisation",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Teamaufgabe",
+                  "T-06"
+                ],
+                [
+                  "Alex",
+                  "vier Rückmeldungen sammeln"
+                ],
+                [
+                  "Eingegangen",
+                  "2 Rückmeldungen"
+                ],
+                [
+                  "Offen",
+                  "2 Rückmeldungen"
+                ],
+                [
+                  "Lea",
+                  "Übersicht erstellen"
+                ],
+                [
+                  "Übergabe",
+                  "15 Uhr · geplant"
+                ],
+                [
+                  "Status",
+                  "in Bearbeitung"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Lea · Kollegin",
+                "line": "Hallo Alex, wie läuft unsere Teamaufgabe T-06?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Hallo Lea! Ich sammle vier Rückmeldungen für die Besprechung."
+              },
+              {
+                "speaker": "Lea · Kollegin",
+                "line": "Wie viele Antworten hast du schon bekommen?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Zwei Antworten sind schon eingegangen. Zwei fehlen noch."
+              },
+              {
+                "speaker": "Lea · Kollegin",
+                "line": "Ich brauche alle Angaben für die Übersicht."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich warte noch auf zwei Antworten. Kannst du mir bei der Rückfrage kurz helfen?"
+              },
+              {
+                "speaker": "Lea · Kollegin",
+                "line": "Natürlich. Sobald alles da ist, erstelle ich die Übersicht."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Danke! Du erstellst dann die Übersicht. Die Übergabe ist für 15 Uhr geplant."
+              },
+              {
+                "speaker": "Lea · Kollegin",
+                "line": "Sag mir bitte Bescheid, wenn die Antworten da sind."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Klar, ich informiere dich, sobald die beiden Rückmeldungen vorliegen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Du requests and pronouns",
+              "rule": "kannst du + infinitive; mir (dative), mich (accusative)",
+              "structure": "kannst du + infinitive; mir (dative), mich (accusative)",
+              "examples": [
+                "Kannst du mir kurz helfen?",
+                "Informierst du mich, sobald du etwas weißt?"
+              ],
+              "contrast": "Kannst du mir kurz helfen? / Informierst du mich, sobald du etwas weißt?",
+              "mistake": "Kannst du mich kurz helfen?",
+              "correction": "Kannst du mir kurz helfen?",
+              "practice": "Ask a colleague for specific support."
+            },
+            {
+              "title": "Progress and time clauses",
+              "rule": "schon / noch; sobald + verb-final",
+              "structure": "schon / noch; sobald + verb-final",
+              "examples": [
+                "Zwei Antworten sind schon da.",
+                "Sobald alle Angaben vorliegen, erstelle ich die Übersicht."
+              ],
+              "contrast": "Zwei Antworten sind schon da. / Sobald alle Angaben vorliegen, erstelle ich die Übersicht.",
+              "mistake": "Sobald liegen alle Angaben vor, erstelle ich die Übersicht.",
+              "correction": "Sobald alle Angaben vorliegen, erstelle ich die Übersicht.",
+              "practice": "Explain what is still missing and the next step."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Zusammenarbeit",
+              "teamwork"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Aufgabenverteilung",
+              "division of tasks"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Kollegin",
+              "colleague"
+            ],
+            [
+              "der Kollege",
+              "colleague"
+            ],
+            [
+              "die Übersicht",
+              "overview"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ],
+            [
+              "der Fortschritt",
+              "progress"
+            ],
+            [
+              "der Arbeitsstand",
+              "work status"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Antwort",
+              "reply"
+            ],
+            [
+              "die Absprache",
+              "agreement"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Information",
+              "information"
+            ],
+            [
+              "die Teamnachricht",
+              "team message"
+            ],
+            [
+              "die Hilfe",
+              "help"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Zusammenarbeit": {
+              "forms": "meist Singular",
+              "example": "Die Zusammenarbeit im Team ist wichtig."
+            },
+            "die Rückmeldung": {
+              "forms": "die Rückmeldungen",
+              "example": "Zwei Rückmeldungen fehlen noch."
+            },
+            "die Aufgabenverteilung": {
+              "forms": "die Aufgabenverteilungen",
+              "example": "Wir klären die Aufgabenverteilung."
+            },
+            "die Übergabe": {
+              "forms": "die Übergaben",
+              "example": "Die Übergabe ist für 15 Uhr geplant."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch06-task01",
+              "type": "speaking",
+              "title": "Kommunikation im Team – KI-Sprechen",
+              "format": "Teamaufgabe T-06 · Büroorganisation",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex und die Kollegin Lea bearbeiten eine fiktive Büroaufgabe. Alex sammelt vier Rückmeldungen für eine interne Besprechung. Zwei Antworten sind eingegangen, zwei fehlen. Lea erstellt die Übersicht, sobald alle Angaben vorliegen. Die Übergabe ist für 15 Uhr geplant. Berichten Sie ehrlich über den Stand, bitten Sie bei Bedarf um Hilfe und vereinbaren Sie den nächsten Schritt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Lea · Kollegin",
+                "turns": [
+                  {
+                    "prompt": "Hallo Alex, wie läuft unsere Teamaufgabe T-06?",
+                    "hint": "Begrüße Lea und nenne deine Aufgabe.",
+                    "criterion": "Begrüßung und Aufgabe"
+                  },
+                  {
+                    "prompt": "Wie viele Antworten hast du schon bekommen?",
+                    "hint": "Nenne zwei eingegangene und zwei fehlende Antworten.",
+                    "criterion": "Tatsächlicher Fortschritt"
+                  },
+                  {
+                    "prompt": "Ich brauche alle Angaben für die Übersicht.",
+                    "hint": "Erkläre den offenen Stand und bitte bei Bedarf um Hilfe.",
+                    "criterion": "Offene Angaben und Bitte"
+                  },
+                  {
+                    "prompt": "Natürlich. Sobald alles da ist, erstelle ich die Übersicht.",
+                    "hint": "Bestätige die Aufgabenverteilung und die geplante Übergabe.",
+                    "criterion": "Rollen und Zeit"
+                  },
+                  {
+                    "prompt": "Sag mir bitte Bescheid, wenn die Antworten da sind.",
+                    "hint": "Versprich eine Rückmeldung, nicht die Fertigstellung.",
+                    "criterion": "Nächster Schritt ohne falsche Fertigmeldung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Aufgabe",
+                "Tatsächlicher Fortschritt",
+                "Offene Angaben und Bitte",
+                "Rollen und Zeit",
+                "Nächster Schritt ohne falsche Fertigmeldung"
+              ],
+              "model": "Hallo Lea! Ich sammle vier Rückmeldungen für die Besprechung. Zwei Antworten sind schon eingegangen. Zwei fehlen noch. Ich warte noch auf zwei Antworten. Kannst du mir bei der Rückfrage kurz helfen? Danke! Du erstellst dann die Übersicht. Die Übergabe ist für 15 Uhr geplant. Klar, ich informiere dich, sobald die beiden Rückmeldungen vorliegen.",
+              "grammar": {
+                "title": "Du requests and pronouns",
+                "items": [
+                  {
+                    "prompt": "Kannst du ___ kurz helfen? (ich, Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Antworten sind schon ___. (eingehen)",
+                    "accepted": [
+                      "eingegangen"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Rückmeldungen ___ noch. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch06-task02",
+              "type": "text",
+              "title": "Um Hilfe bitten",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Zwei von vier Antworten sind da; zwei fehlen noch.",
+              "instruction": "Write two or three informal sentences updating Lea and asking for help with the outstanding replies.",
+              "model": "Hallo Lea, zwei Rückmeldungen sind schon eingegangen, zwei fehlen noch. Kannst du mir bei der Rückfrage kurz helfen? Ich informiere dich, sobald alle Angaben vorliegen.",
+              "checklist": [
+                "Completed and missing quantities",
+                "Du register",
+                "Specific request"
+              ],
+              "grammar": {
+                "title": "Progress and time clauses",
+                "items": [
+                  {
+                    "prompt": "Sobald alle Angaben ___, informiere ich dich. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Lea ___ die Übersicht. (erstellen)",
+                    "accepted": [
+                      "erstellt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Übergabe ist ___ 15 Uhr geplant. (für/seit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch06-task03",
+              "type": "choice",
+              "title": "Ehrlicher Arbeitsstand",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei Antworten fehlen, die Übergabe ist für 15 Uhr geplant.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich schreibe, dass alle vier Antworten vorliegen.",
+                "Ich informiere Lea über die fehlenden Antworten und vereinbare eine Rückmeldung.",
+                "Ich markiere Leas Übersicht als fertig."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Du requests and pronouns",
+                "items": [
+                  {
+                    "prompt": "Ich melde ___ bei dir. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  },
+                  {
+                    "prompt": "Kannst du mir die Aufgabe ___? (erklären)",
+                    "accepted": [
+                      "erklären"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich warte ___ zwei Antworten. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch06-task04",
+              "type": "form",
+              "title": "Teamaufgabe T-06 · Büroorganisation",
+              "format": "Arbeitsdokument",
+              "situation": "Teamaufgabe: T-06\nAlex: vier Rückmeldungen sammeln\nEingegangen: 2 Rückmeldungen\nOffen: 2 Rückmeldungen\nLea: Übersicht erstellen\nÜbergabe: 15 Uhr · geplant\nStatus: in Bearbeitung",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Teamaufgabe",
+                  "accepted": [
+                    "T-06"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Alex",
+                  "accepted": [
+                    "vier Rückmeldungen sammeln"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Eingegangen",
+                  "accepted": [
+                    "2 Rückmeldungen"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Offen",
+                  "accepted": [
+                    "2 Rückmeldungen"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Lea",
+                  "accepted": [
+                    "Übersicht erstellen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Übergabe",
+                  "accepted": [
+                    "15 Uhr · geplant",
+                    "15 · geplant"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "in Bearbeitung"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Progress and time clauses",
+                "items": [
+                  {
+                    "prompt": "Die Aufgabe ist in ___. (Bearbeitung)",
+                    "accepted": [
+                      "Bearbeitung"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich informiere ___. (du, Akkusativ)",
+                    "accepted": [
+                      "dich"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Aufgaben im Team. (verteilen)",
+                    "accepted": [
+                      "verteilen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch06-task05",
+              "type": "text",
+              "title": "Teamnachricht T-06",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Teamaufgabe: T-06\nAlex: vier Rückmeldungen sammeln\nEingegangen: 2 Rückmeldungen\nOffen: 2 Rückmeldungen\nLea: Übersicht erstellen\nÜbergabe: 15 Uhr · geplant\nStatus: in Bearbeitung",
+              "instruction": "Write 45–65 words in the du register: your task, two received and two missing replies, Lea's responsibility, planned handover and next step.",
+              "model": "Hallo Lea, zu unserer Teamaufgabe T-06 soll ich vier Rückmeldungen sammeln. Zwei Antworten sind schon eingegangen, zwei fehlen noch. Sobald alle Angaben vorliegen, kannst du die Übersicht erstellen. Die Übergabe ist für 15 Uhr geplant. Ich melde mich bei dir, wenn die fehlenden Antworten da sind. Kannst du mir bei Bedarf kurz helfen? Danke!",
+              "checklist": [
+                "Reference and own task",
+                "Correct progress",
+                "Lea's task",
+                "Planned time",
+                "Informal register"
+              ],
+              "grammar": {
+                "title": "Du requests and pronouns",
+                "items": [
+                  {
+                    "prompt": "Ich brauche noch zwei ___. (Rückmeldung, Plural)",
+                    "accepted": [
+                      "Rückmeldungen"
+                    ]
+                  },
+                  {
+                    "prompt": "Danke ___ deine Hilfe. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Übersicht ist noch nicht ___. (fertig)",
+                    "accepted": [
+                      "fertig"
                     ]
                   }
                 ]
