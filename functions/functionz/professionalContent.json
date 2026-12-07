@@ -34,10 +34,62 @@
             "url": "https://youtu.be/XT8qJ61Jq_E",
             "youtubeId": "XT8qJ61Jq_E",
             "notes": [
-              "Introduce yourself and request registration details politely.",
-              "Extract and confirm personal and insurance information.",
-              "Clarify incomplete documents without making clinical decisions.",
-              "Transfer information accurately into a written record."
+              "Start the conversation with Sie and a clear reason for each request. Könnten Sie …? is courteous without sounding uncertain.",
+              "Nachreichen means to provide something later. Schreiben Sie: Die Telefonnummer wird nachgereicht. Do not treat it as already supplied.",
+              "Separate confirmed information from missing information. The admission note is a factual record, not a diagnosis.",
+              "Bei der AOK versichert uses bei + dative. Zur stationären Aufnahme combines zu + der. In a handover, say what is known and what remains open."
+            ],
+            "workplaceDocument": {
+              "title": "Aufnahmebogen · Fall Weber",
+              "kind": "record",
+              "rows": [
+                [
+                  "Name",
+                  "Thomas Weber"
+                ],
+                [
+                  "Aufnahme",
+                  "Geplant bei Dr. Hoffmann"
+                ],
+                [
+                  "Geburtsdatum / Geburtsort",
+                  "14.03.1978 · Köln"
+                ],
+                [
+                  "Krankenkasse",
+                  "AOK"
+                ],
+                [
+                  "Notfallkontakt",
+                  "Sabine Weber (Ehefrau)"
+                ],
+                [
+                  "Telefonnummer",
+                  "Wird nachgereicht"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Anmeldung",
+                "line": "Guten Tag, wie kann ich Ihnen helfen?"
+              },
+              {
+                "speaker": "Patient",
+                "line": "Ich habe einen Termin zur stationären Aufnahme."
+              },
+              {
+                "speaker": "Anmeldung",
+                "line": "Könnten Sie mir bitte Ihre Versichertenkarte zeigen?"
+              },
+              {
+                "speaker": "Patient",
+                "line": "Die habe ich dabei. Die Nummer meiner Frau reiche ich nach."
+              },
+              {
+                "speaker": "Anmeldung",
+                "line": "Vielen Dank. Ich vermerke das und kläre die nächsten Schritte mit dem zuständigen Team."
+              }
             ]
           },
           "grammar": [
@@ -49,7 +101,12 @@
                 "Würden Sie bitte das Formular unterschreiben?",
                 "Könnten Sie die Karte vorlegen?",
                 "Ich würde gern Ihre Angaben überprüfen."
-              ]
+              ],
+              "structure": "Könnten/Würden + subject + other information + infinitive",
+              "contrast": "Können Sie Ihren Namen nennen? → Könnten Sie Ihren Namen nennen?",
+              "mistake": "Könnten Sie bitte nennen Ihren Namen?",
+              "correction": "Könnten Sie bitte Ihren Namen nennen?",
+              "practice": "Use a polite request when a patient has not yet supplied a document."
             },
             {
               "title": "Indirect questions",
@@ -59,7 +116,12 @@
                 "Könnten Sie mir sagen, wo Sie wohnen?",
                 "Darf ich fragen, wann Ihr Termin ist?",
                 "Ich möchte wissen, wer Sie begleitet."
-              ]
+              ],
+              "structure": "Question introduction + ob/question word + subject + finite verb at the end",
+              "contrast": "Wo wohnen Sie? → Darf ich fragen, wo Sie wohnen?",
+              "mistake": "Darf ich fragen, wo wohnen Sie?",
+              "correction": "Darf ich fragen, wo Sie wohnen?",
+              "practice": "Use ob for an insurance yes/no question and wo for an address."
             }
           ],
           "vocabulary": [
@@ -213,7 +275,8 @@
                 "Fehlende Telefonnummer höflich klären",
                 "Angaben korrekt zusammenfassen, keine medizinische Entscheidung"
               ],
-              "model": "Begrüßen Sie den Patienten und fragen Sie nach seinem Namen und Geburtsdatum. Fragen Sie nach seinem Geburtsort und seiner Krankenkasse. Fragen Sie nach dem Notfallkontakt. Bitten Sie höflich darum, die Telefonnummer nachzureichen. Fassen Sie die Angaben kurz zusammen und erklären Sie, dass Sie die nächsten Schritte mit dem zuständigen Team klären."
+              "model": "Begrüßen Sie den Patienten und fragen Sie nach seinem Namen und Geburtsdatum. Fragen Sie nach seinem Geburtsort und seiner Krankenkasse. Fragen Sie nach dem Notfallkontakt. Bitten Sie höflich darum, die Telefonnummer nachzureichen. Fassen Sie die Angaben kurz zusammen und erklären Sie, dass Sie die nächsten Schritte mit dem zuständigen Team klären.",
+              "format": "Aufnahmegespräch"
             },
             {
               "type": "text",
@@ -249,7 +312,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Versicherungs-Rückfrage"
             },
             {
               "type": "choice",
@@ -287,7 +351,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Kommunikationsentscheidung"
             },
             {
               "type": "form",
@@ -371,7 +436,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Stationsaushang"
             },
             {
               "type": "text",
@@ -408,9 +474,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Aufnahmevermerk"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Aufnahmebüro",
+            "scenario": "Sie arbeiten heute an der Anmeldung. Thomas Weber kommt zur geplanten stationären Aufnahme. Erfassen Sie bestätigte Angaben, klären Sie fehlende Informationen und übergeben Sie den Fall an das zuständige Team.",
+            "outcome": "Aufnahmevermerk mit bestätigten Angaben; fehlende Telefonnummer als offen kennzeichnen."
+          },
+          "vocabularyExamples": {
+            "die Krankenkasse": {
+              "forms": "die Krankenkassen",
+              "example": "Bei welcher Krankenkasse sind Sie versichert?"
+            },
+            "die Versichertenkarte": {
+              "forms": "die Versichertenkarten",
+              "example": "Könnten Sie bitte Ihre Versichertenkarte vorlegen?"
+            },
+            "der Notfallkontakt": {
+              "forms": "die Notfallkontakte",
+              "example": "Der Notfallkontakt ist noch nicht vollständig erfasst."
+            },
+            "das Geburtsdatum": {
+              "forms": "die Geburtsdaten",
+              "example": "Wie lautet Ihr Geburtsdatum?"
+            },
+            "die Angabe": {
+              "forms": "die Angaben",
+              "example": "Ich überprüfe Ihre Angaben."
+            },
+            "die Rückfrage": {
+              "forms": "die Rückfragen",
+              "example": "Bei Rückfragen wenden Sie sich bitte an das zuständige Team."
+            }
+          }
         },
         {
           "id": "anamnese",
@@ -5138,10 +5236,62 @@
             "url": "https://youtu.be/GRS64aa4tZQ",
             "youtubeId": "GRS64aa4tZQ",
             "notes": [
-              "Welcome guests using Sie.",
-              "Confirm dates and preferences.",
-              "Offer help without promising unavailable services.",
-              "Document reservations."
+              "In guest service, acknowledge the request first: Sehr gern / Das tut mir leid. Then explain what is confirmed and offer a realistic alternative.",
+              "Ab 15 Uhr means from 15:00 onward, not exactly at 15:00. Von … bis describes a service window.",
+              "A quiet room or company invoice may be requested without being guaranteed. Say Ich prüfe das gern instead of promising it.",
+              "In a confirmation email, keep arrival, departure, rate, included services and check-in clear. Use a formal greeting and closing."
+            ],
+            "workplaceDocument": {
+              "title": "Reservierungsübersicht · Herr Müller",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Zimmer",
+                  "Einzelzimmer"
+                ],
+                [
+                  "Anreise",
+                  "12. Oktober"
+                ],
+                [
+                  "Abreise",
+                  "15. Oktober"
+                ],
+                [
+                  "Preis",
+                  "90 € pro Nacht"
+                ],
+                [
+                  "Inklusive",
+                  "Frühstück, WLAN"
+                ],
+                [
+                  "Check-in",
+                  "Ab 15 Uhr"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Gast",
+                "line": "Guten Tag. Ich bin schon um elf Uhr angekommen."
+              },
+              {
+                "speaker": "Rezeption",
+                "line": "Herzlich willkommen! Haben Sie eine Reservierung?"
+              },
+              {
+                "speaker": "Gast",
+                "line": "Ja, auf den Namen Müller. Kann ich schon aufs Zimmer?"
+              },
+              {
+                "speaker": "Rezeption",
+                "line": "Der Check-in ist ab 15 Uhr möglich. Wir können Ihr Gepäck gern aufbewahren."
+              },
+              {
+                "speaker": "Gast",
+                "line": "Vielen Dank. Wann gibt es Frühstück?"
+              }
             ]
           },
           "grammar": [
@@ -5153,7 +5303,12 @@
                 "Könnten Sie kurz warten?",
                 "Würden Sie bitte hier unterschreiben?",
                 "Zeigen Sie mir bitte Ihre Bestätigung."
-              ]
+              ],
+              "structure": "Formal Sie + plural verb; könnten/würden + infinitive",
+              "contrast": "Warten Sie kurz. → Könnten Sie bitte kurz warten?",
+              "mistake": "Könnten Sie bitte warten kurz?",
+              "correction": "Könnten Sie bitte kurz warten?",
+              "practice": "Practise a courteous request for a reservation confirmation."
             },
             {
               "title": "Time and reasons",
@@ -5163,7 +5318,12 @@
                 "Wir sind von sechs bis zehn Uhr da.",
                 "Der Check-in ist ab 15 Uhr möglich.",
                 "Das Zimmer ist noch nicht fertig, deshalb bitte ich Sie um Geduld."
-              ]
+              ],
+              "structure": "um + exact time; ab + starting time; von … bis + interval",
+              "contrast": "Frühstück: 06:30–10:30 → Das Frühstück gibt es von 6:30 bis 10:30 Uhr.",
+              "mistake": "Der Check-in ist von 15 Uhr möglich.",
+              "correction": "Der Check-in ist ab 15 Uhr möglich.",
+              "practice": "Explain a service schedule without promising early access."
             }
           ],
           "vocabulary": [
@@ -5317,7 +5477,8 @@
                 "Rechnungswunsch",
                 "Zusammenfassung ohne ungesicherte Zusage"
               ],
-              "model": "Begrüßen Sie den Gast und fragen Sie nach seinem Namen und der Buchung. Fragen Sie nach Anreise und Abreise. Fragen Sie nach besonderen Zimmerwünschen. Erfragen Sie die gewünschte Rechnungsadresse oder den Rechnungsempfänger. Bestätigen Sie die Angaben und erklären Sie, dass Sie die Verfügbarkeit prüfen."
+              "model": "Begrüßen Sie den Gast und fragen Sie nach seinem Namen und der Buchung. Fragen Sie nach Anreise und Abreise. Fragen Sie nach besonderen Zimmerwünschen. Erfragen Sie die gewünschte Rechnungsadresse oder den Rechnungsempfänger. Bestätigen Sie die Angaben und erklären Sie, dass Sie die Verfügbarkeit prüfen.",
+              "format": "Check-in am Empfang"
             },
             {
               "type": "text",
@@ -5353,7 +5514,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Serviceantwort"
             },
             {
               "type": "choice",
@@ -5390,7 +5552,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Beschwerde am Empfang"
             },
             {
               "type": "form",
@@ -5467,7 +5630,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Hotel-Serviceübersicht"
             },
             {
               "type": "text",
@@ -5504,9 +5668,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Buchungsbestätigung"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Rezeption · Frühschicht",
+            "scenario": "Sie betreuen Herrn Müller, einen Geschäftsreisenden mit Einzelzimmerbuchung. Er kommt früh an und hat besondere Wünsche. Prüfen Sie Angaben, erklären Sie die Hotelzeiten und bestätigen Sie ausschließlich gesicherte Leistungen.",
+            "outcome": "Eine freundliche Buchungsbestätigung mit korrekten Zeiten und Leistungen."
+          },
+          "vocabularyExamples": {
+            "die Reservierung": {
+              "forms": "die Reservierungen",
+              "example": "Auf welchen Namen lautet die Reservierung?"
+            },
+            "die Anreise": {
+              "forms": "die Anreisen",
+              "example": "Wann ist Ihre Anreise geplant?"
+            },
+            "die Abreise": {
+              "forms": "die Abreisen",
+              "example": "Die Abreise ist am 15. Oktober."
+            },
+            "die Rechnung": {
+              "forms": "die Rechnungen",
+              "example": "Auf wen soll die Rechnung ausgestellt werden?"
+            },
+            "die Verfügbarkeit": {
+              "forms": "die Verfügbarkeiten",
+              "example": "Ich prüfe die Verfügbarkeit."
+            },
+            "die Gepäckaufbewahrung": {
+              "forms": "meist Singular",
+              "example": "Die Gepäckaufbewahrung ist an der Rezeption."
+            }
+          }
         }
       ]
     },
@@ -5534,10 +5730,62 @@
             "url": "https://youtu.be/avm_9EcTDiA",
             "youtubeId": "avm_9EcTDiA",
             "notes": [
-              "Extract issue details.",
-              "Ask clarifying questions.",
-              "Report and escalate incidents within assigned responsibilities.",
-              "Document confirmed resolutions."
+              "A symptom is not a diagnosis. Use laut Anwenderin or gemeldet to identify an unverified report. Do not interpret an error code as a confirmed cause.",
+              "Use seit for an ongoing problem: Seit heute Morgen tritt der Fehler auf. Bei welchem Vorgang? asks for the trigger.",
+              "The passive is useful in ticket documentation because the action is more important than the actor: Das Ticket wird geprüft.",
+              "Distinguish a planned action from a completed action: wird geprüft versus wurde geprüft. A resolution summary must rely on confirmed test results."
+            ],
+            "workplaceDocument": {
+              "title": "Helpdesk · Ticket 218",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Anwenderin",
+                  "Sabine Becker · Buchhaltung"
+                ],
+                [
+                  "Gemeldetes Problem",
+                  "E-Mail-Anhang lässt sich nicht öffnen"
+                ],
+                [
+                  "Seit wann",
+                  "Heute Morgen"
+                ],
+                [
+                  "Fehlermeldung",
+                  "Code 404 (gemeldet)"
+                ],
+                [
+                  "Versuch",
+                  "Neustart ohne Erfolg"
+                ],
+                [
+                  "Bearbeitung",
+                  "Prüfung durch zuständiges IT-Team"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Support",
+                "line": "Guten Tag, IT-Support. Wie kann ich Ihnen helfen?"
+              },
+              {
+                "speaker": "Anwenderin",
+                "line": "Mein E-Mail-Programm stürzt beim Öffnen eines Anhangs ab."
+              },
+              {
+                "speaker": "Support",
+                "line": "Können Sie mir sagen, seit wann der Fehler auftritt?"
+              },
+              {
+                "speaker": "Anwenderin",
+                "line": "Seit heute Morgen. Ein Neustart hat nicht geholfen."
+              },
+              {
+                "speaker": "Support",
+                "line": "Ich erfasse die Störung und leite das Ticket zur Prüfung weiter."
+              }
             ]
           },
           "grammar": [
@@ -5549,7 +5797,12 @@
                 "Wissen Sie, ob die Verbindung besteht?",
                 "Ich möchte wissen, welche Meldung erscheint.",
                 "Könnten Sie erklären, was passiert?"
-              ]
+              ],
+              "structure": "Question introduction + question word/ob + subject + finite verb",
+              "contrast": "Wann tritt der Fehler auf? → Können Sie sagen, wann der Fehler auftritt?",
+              "mistake": "Können Sie sagen, wann tritt der Fehler auf?",
+              "correction": "Können Sie sagen, wann der Fehler auftritt?",
+              "practice": "Ask for the trigger, onset and exact error message."
             },
             {
               "title": "Passive and time clauses",
@@ -5559,7 +5812,12 @@
                 "Die Meldungen werden gesammelt.",
                 "Nachdem der Test beendet war, wurde das Ergebnis notiert.",
                 "Bevor wir etwas ändern, klären wir die Freigabe."
-              ]
+              ],
+              "structure": "werden + past participle; bevor/nachdem clauses put the finite verb last",
+              "contrast": "Das IT-Team prüft das Ticket. → Das Ticket wird geprüft.",
+              "mistake": "Das Ticket wird prüfen.",
+              "correction": "Das Ticket wird geprüft.",
+              "practice": "Describe a pending action without claiming it has been completed."
             }
           ],
           "vocabulary": [
@@ -5713,7 +5971,8 @@
                 "Bisherige Maßnahmen",
                 "Präzise Zusammenfassung, Weiterleitung oder Prüfung"
               ],
-              "model": "Begrüßen Sie die Nutzerin und fragen Sie nach Name und Abteilung. Fragen Sie, seit wann und bei welcher Aktion das Problem auftritt. Fragen Sie nach der Fehlermeldung. Fragen Sie nach bereits versuchten Maßnahmen. Fassen Sie das Ticket zusammen und erklären Sie die nächsten Supportschritte ohne eine Lösung zu versprechen."
+              "model": "Begrüßen Sie die Nutzerin und fragen Sie nach Name und Abteilung. Fragen Sie, seit wann und bei welcher Aktion das Problem auftritt. Fragen Sie nach der Fehlermeldung. Fragen Sie nach bereits versuchten Maßnahmen. Fassen Sie das Ticket zusammen und erklären Sie die nächsten Supportschritte ohne eine Lösung zu versprechen.",
+              "format": "Helpdesk-Supportanruf"
             },
             {
               "type": "text",
@@ -5749,7 +6008,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Rückfragen zur Störung"
             },
             {
               "type": "choice",
@@ -5786,7 +6046,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Eskalationsentscheidung"
             },
             {
               "type": "form",
@@ -5865,7 +6126,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "IT-Migrationsprotokoll · Transferfall"
             },
             {
               "type": "text",
@@ -5902,9 +6164,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Ticketabschluss"
             }
-          ]
+          ],
+          "mission": {
+            "title": "IT-Service-Desk",
+            "scenario": "Sabine Becker aus der Buchhaltung meldet einen Absturz beim Öffnen eines E-Mail-Anhangs. Sammeln Sie die Fakten, stellen Sie gezielte Rückfragen und unterscheiden Sie gemeldete Symptome, bestätigte Ursachen und erledigte Maßnahmen. Weitere Tickets in der Schicht dienen dem Transfer.",
+            "outcome": "Eine nachvollziehbare Ticketdokumentation; nur vom zuständigen IT-Team bestätigte Ergebnisse als Lösung melden."
+          },
+          "vocabularyExamples": {
+            "die Fehlermeldung": {
+              "forms": "die Fehlermeldungen",
+              "example": "Welche Fehlermeldung erscheint?"
+            },
+            "der Anhang": {
+              "forms": "die Anhänge",
+              "example": "Der Anhang lässt sich nicht öffnen."
+            },
+            "die Störung": {
+              "forms": "die Störungen",
+              "example": "Seit wann besteht die Störung?"
+            },
+            "der Neustart": {
+              "forms": "die Neustarts",
+              "example": "Ein Neustart hat nicht geholfen."
+            },
+            "die Freigabe": {
+              "forms": "die Freigaben",
+              "example": "Die Freigabe steht noch aus."
+            },
+            "die Weiterleitung": {
+              "forms": "die Weiterleitungen",
+              "example": "Die Weiterleitung an das zuständige Team ist vermerkt."
+            }
+          }
         }
       ]
     },
@@ -5932,10 +6226,62 @@
             "url": "https://youtu.be/5oUvVOLrZHM",
             "youtubeId": "5oUvVOLrZHM",
             "notes": [
-              "Understand supervisor messages.",
-              "Clarify instructions and authorization.",
-              "Report warning messages without operating equipment independently.",
-              "Transfer work order information."
+              "Müssen expresses obligation; dürfen refers to permission. Nicht dürfen means not permitted, whereas nicht müssen means not necessary.",
+              "Use clear confirmation language: Habe ich richtig verstanden, dass die Freigabe noch aussteht?",
+              "Auftragsnummer, Menge and Frist make a report traceable. Do not confuse an instruction with a completed action.",
+              "Record the status using factual expressions: Unterlagen geprüft; Rückmeldung ausstehend. Report warnings to the responsible person. This lesson does not teach equipment operation."
+            ],
+            "workplaceDocument": {
+              "title": "Arbeitsauftrag W-204",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Halle",
+                  "3"
+                ],
+                [
+                  "Bauteil",
+                  "Dichtung"
+                ],
+                [
+                  "Menge",
+                  "12 Stück"
+                ],
+                [
+                  "Zuständig",
+                  "Teamleitung Frau Klein"
+                ],
+                [
+                  "Frist",
+                  "14 Uhr"
+                ],
+                [
+                  "Status",
+                  "Freigabe ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Teamleitung",
+                "line": "Heute besprechen wir Ihren ersten Auftrag."
+              },
+              {
+                "speaker": "Mitarbeiter",
+                "line": "Wer ist für die Freigabe zuständig?"
+              },
+              {
+                "speaker": "Teamleitung",
+                "line": "Die Freigabe erfolgt durch die Teamleitung."
+              },
+              {
+                "speaker": "Mitarbeiter",
+                "line": "Bis wann soll der Arbeitsstand dokumentiert sein?"
+              },
+              {
+                "speaker": "Teamleitung",
+                "line": "Bis 14 Uhr. Bitte melden Sie offene Fragen."
+              }
             ]
           },
           "grammar": [
@@ -5947,7 +6293,12 @@
                 "Sie dürfen den Bereich nicht betreten.",
                 "Lesen Sie bitte den Auftrag.",
                 "Fragen Sie bei Unklarheiten nach."
-              ]
+              ],
+              "structure": "Modal verb in position 2 + infinitive at the end; formal imperative: verb + Sie",
+              "contrast": "Sie müssen die Hinweise lesen. / Lesen Sie bitte die Hinweise.",
+              "mistake": "Sie müssen lesen die Hinweise.",
+              "correction": "Sie müssen die Hinweise lesen.",
+              "practice": "Clarify a responsibility using müssen or dürfen."
             },
             {
               "title": "Negation, dative and past",
@@ -5957,7 +6308,12 @@
                 "Es gibt keine Rückmeldung.",
                 "Der Auftrag kommt von der Teamleitung.",
                 "Wir haben die Angaben notiert."
-              ]
+              ],
+              "structure": "kein + noun; nicht for other negation; mit/nach/aus/von + dative",
+              "contrast": "Es gibt eine Freigabe. → Es gibt keine Freigabe.",
+              "mistake": "Wir haben nicht Freigabe.",
+              "correction": "Wir haben keine Freigabe.",
+              "practice": "Distinguish missing permission from a completed document."
             }
           ],
           "vocabulary": [
@@ -6111,7 +6467,8 @@
                 "Freigabe und Dokumentation",
                 "Fakten bestätigen, keine unbefugte Bedienung"
               ],
-              "model": "Begrüßen Sie die Teamleitung und fragen Sie nach der Einweisung. Fragen Sie nach der vorgesehenen Schutzausrüstung. Fragen Sie nach Bauteilen, Halle und Frist. Fragen Sie nach Freigabe und Dokumentation. Bestätigen Sie den Auftrag und erklären Sie, dass Sie vor Beginn die Freigabe abwarten."
+              "model": "Begrüßen Sie die Teamleitung und fragen Sie nach der Einweisung. Fragen Sie nach der vorgesehenen Schutzausrüstung. Fragen Sie nach Bauteilen, Halle und Frist. Fragen Sie nach Freigabe und Dokumentation. Bestätigen Sie den Auftrag und erklären Sie, dass Sie vor Beginn die Freigabe abwarten.",
+              "format": "Auftragsbesprechung"
             },
             {
               "type": "text",
@@ -6147,7 +6504,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Einweisungs-Rückfragen"
             },
             {
               "type": "choice",
@@ -6184,7 +6542,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Warnmeldung"
             },
             {
               "type": "form",
@@ -6272,7 +6631,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Arbeitsauftrag W-204"
             },
             {
               "type": "text",
@@ -6309,9 +6669,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Arbeitsstand"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Werkstatt · Auftragsbesprechung",
+            "scenario": "Sie sind neu in der Werkstatt. Die Teamleitung bespricht Auftrag W-204. Klären Sie Zuständigkeit, Frist und Freigabestatus und dokumentieren Sie den Arbeitsstand. Es geht um Sprache, nicht um Maschinenbedienung.",
+            "outcome": "Ein sachlicher Arbeitsstand mit klarer Kennzeichnung der ausstehenden Freigabe."
+          },
+          "vocabularyExamples": {
+            "der Auftrag": {
+              "forms": "die Aufträge",
+              "example": "Die Auftragsnummer lautet W-204."
+            },
+            "das Bauteil": {
+              "forms": "die Bauteile",
+              "example": "Welche Bauteile sind vorgesehen?"
+            },
+            "die Freigabe": {
+              "forms": "die Freigaben",
+              "example": "Die Freigabe steht noch aus."
+            },
+            "die Einweisung": {
+              "forms": "die Einweisungen",
+              "example": "Wer führt die Einweisung durch?"
+            },
+            "das Prüfprotokoll": {
+              "forms": "die Prüfprotokolle",
+              "example": "Die Angaben gehören ins Prüfprotokoll."
+            },
+            "die Warnleuchte": {
+              "forms": "die Warnleuchten",
+              "example": "Ich melde die Warnleuchte der zuständigen Person."
+            }
+          }
         }
       ]
     },
@@ -6339,10 +6731,62 @@
             "url": "https://youtu.be/-G0R8J84hz8",
             "youtubeId": "-G0R8J84hz8",
             "notes": [
-              "Record appointment requests.",
-              "Negotiate alternative dates.",
-              "Communicate agenda changes.",
-              "Draft formal requests."
+              "A Terminanfrage is a request, not a confirmed appointment. Clearly distinguish vorschlagen, abstimmen and bestätigen.",
+              "Use aufgrund + genitive for a concise formal reason; obwohl signals contrast and falls introduces a condition.",
+              "A formal email should state the purpose early, give dates or quantities precisely and close with a clear request for a reply.",
+              "At B1–C1 practise both a plain professional sentence and a more formal alternative. Avoid unnecessary bureaucratic wording."
+            ],
+            "workplaceDocument": {
+              "title": "Terminanfrage · Marketingverband",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Anfragende",
+                  "Frau Dr. Weber"
+                ],
+                [
+                  "Gesprächspartner",
+                  "Herr Schneider"
+                ],
+                [
+                  "Wunschtermin",
+                  "18. November · 10:30"
+                ],
+                [
+                  "Themen",
+                  "Budget, Werbekampagne"
+                ],
+                [
+                  "Alternative",
+                  "20. November · 11:00"
+                ],
+                [
+                  "Status",
+                  "Verfügbarkeit klären"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Anruferin",
+                "line": "Guten Tag, ich möchte einen Termin mit Herrn Schneider vereinbaren."
+              },
+              {
+                "speaker": "Büro",
+                "line": "Darf ich fragen, von welcher Organisation Sie anrufen?"
+              },
+              {
+                "speaker": "Anruferin",
+                "line": "Vom Marketingverband. Es geht um das neue Budget."
+              },
+              {
+                "speaker": "Büro",
+                "line": "Aufgrund eines anderen Termins ist Herr Schneider am 18. November verhindert. Wäre der 20. November möglich?"
+              },
+              {
+                "speaker": "Anruferin",
+                "line": "Bitte schicken Sie mir den Vorschlag per E-Mail."
+              }
             ]
           },
           "grammar": [
@@ -6354,7 +6798,12 @@
                 "Obwohl der Termin ausfällt, bleibt die Tagesordnung bestehen.",
                 "Falls Sie Zeit haben, melden Sie sich bitte.",
                 "Der Termin entfällt, deshalb informieren wir das Team."
-              ]
+              ],
+              "structure": "aufgrund/während + genitive; obwohl/falls + verb-final clause",
+              "contrast": "Der Termin fällt aus. Deshalb informieren wir das Team.",
+              "mistake": "Obwohl der Termin fällt aus, informieren wir das Team.",
+              "correction": "Obwohl der Termin ausfällt, informieren wir das Team.",
+              "practice": "Explain an appointment conflict and propose an alternative."
             },
             {
               "title": "Formal relative clauses",
@@ -6364,7 +6813,12 @@
                 "Das ist die Sitzung, über die wir sprechen.",
                 "Wir bitten um Rückmeldung.",
                 "Wir nehmen Kontakt mit dem Lieferanten auf."
-              ]
+              ],
+              "structure": "Preposition + relative pronoun in required case; finite verb at end",
+              "contrast": "Das ist die Sitzung. Wir sprechen über die Sitzung. → Das ist die Sitzung, über die wir sprechen.",
+              "mistake": "Das ist der Termin, an den ich teilnehme.",
+              "correction": "Das ist der Termin, an dem ich teilnehme.",
+              "practice": "Refer precisely to the meeting in formal correspondence."
             }
           ],
           "vocabulary": [
@@ -6518,7 +6972,8 @@
                 "Gesprächsthemen",
                 "Zusammenfassung, Bestätigung nicht vortäuschen"
               ],
-              "model": "Begrüßen Sie die Anruferin und fragen Sie nach Name und Organisation. Fragen Sie, mit wem sie sprechen möchte. Fragen Sie nach Datum und Uhrzeit. Fragen Sie nach den Gesprächsthemen. Fassen Sie die Anfrage zusammen und erklären Sie, dass Sie die Verfügbarkeit prüfen."
+              "model": "Begrüßen Sie die Anruferin und fragen Sie nach Name und Organisation. Fragen Sie, mit wem sie sprechen möchte. Fragen Sie nach Datum und Uhrzeit. Fragen Sie nach den Gesprächsthemen. Fassen Sie die Anfrage zusammen und erklären Sie, dass Sie die Verfügbarkeit prüfen.",
+              "format": "Telefonische Terminanfrage"
             },
             {
               "type": "text",
@@ -6555,7 +7010,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Ersatztermin per E-Mail"
             },
             {
               "type": "choice",
@@ -6592,7 +7048,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Sitzungskoordination"
             },
             {
               "type": "form",
@@ -6673,7 +7130,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Tagesordnung"
             },
             {
               "type": "text",
@@ -6711,9 +7169,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Lieferantenanfrage · Transferfall"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Büro · Terminkoordination",
+            "scenario": "Frau Dr. Weber möchte mit Herrn Schneider über Budget und Kampagne sprechen. Prüfen Sie die Verfügbarkeit, schlagen Sie einen Ersatztermin vor und koordinieren Sie die Sitzungsinformationen. Eine separate Lieferantenanfrage prüft den Transfer.",
+            "outcome": "Eine präzise professionelle Terminabstimmung und eine formelle schriftliche Anfrage."
+          },
+          "vocabularyExamples": {
+            "die Tagesordnung": {
+              "forms": "die Tagesordnungen",
+              "example": "Die Tagesordnung bleibt bestehen."
+            },
+            "der Termin": {
+              "forms": "die Termine",
+              "example": "Wir möchten einen Termin vereinbaren."
+            },
+            "die Verschiebung": {
+              "forms": "die Verschiebungen",
+              "example": "Vielen Dank für Ihr Verständnis für die Verschiebung."
+            },
+            "der Kostenvoranschlag": {
+              "forms": "die Kostenvoranschläge",
+              "example": "Wir bitten um einen Kostenvoranschlag."
+            },
+            "die Frist": {
+              "forms": "die Fristen",
+              "example": "Bitte beachten Sie die Frist."
+            },
+            "die Rückmeldung": {
+              "forms": "die Rückmeldungen",
+              "example": "Wir bitten um Rückmeldung bis Freitag."
+            }
+          }
         }
       ]
     },
@@ -6741,10 +7231,66 @@
             "url": "https://youtu.be/mWZTjkh7Ajc",
             "youtubeId": "mWZTjkh7Ajc",
             "notes": [
-              "Record delivery details.",
-              "Clarify missing items.",
-              "Report visible discrepancies to the responsible team.",
-              "Read and document delivery notes."
+              "Distinguish Sollmenge (expected quantity) from Istmenge (actual quantity). Missing items and visible damage are separate discrepancies.",
+              "Use wo? with dative for location: auf der Palette. Use wohin? with accusative for destination: auf die Palette.",
+              "Describe condition with sein + participle: Der Karton ist beschädigt. A report of external damage does not prove damage inside.",
+              "Use the exact reference number in written communication. Ask the responsible team or supplier about next steps rather than inventing an acceptance decision."
+            ],
+            "workplaceDocument": {
+              "title": "Warenannahme · Sendung TL-884",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Spedition",
+                  "Schulze"
+                ],
+                [
+                  "Empfänger",
+                  "TransLog"
+                ],
+                [
+                  "Ware",
+                  "Ersatzteile"
+                ],
+                [
+                  "Menge",
+                  "12 Paletten"
+                ],
+                [
+                  "Betroffen",
+                  "Palette 3 · zwei Kartons"
+                ],
+                [
+                  "Sichtbarer Zustand",
+                  "Eingedrückt"
+                ],
+                [
+                  "Inhalt",
+                  "Noch nicht geprüft"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Fahrer",
+                "line": "Guten Morgen, ich habe zwölf Paletten Ersatzteile für TransLog."
+              },
+              {
+                "speaker": "Warenannahme",
+                "line": "Wie lautet die Nummer der Sendung?"
+              },
+              {
+                "speaker": "Fahrer",
+                "line": "TL-884. Zwei Kartons auf Palette 3 sind eingedrückt."
+              },
+              {
+                "speaker": "Warenannahme",
+                "line": "Ich dokumentiere den sichtbaren Schaden. Der Inhalt wurde noch nicht geprüft."
+              },
+              {
+                "speaker": "Fahrer",
+                "line": "An wen soll ich mich wenden?"
+              }
             ]
           },
           "grammar": [
@@ -6756,7 +7302,12 @@
                 "Der Fahrer stellt die Kartons auf die Palette.",
                 "Die Ware liegt im Lager.",
                 "Die Ware kommt ins Lager."
-              ]
+              ],
+              "structure": "wo? + dative; wohin? + accusative with two-way prepositions",
+              "contrast": "Die Ware liegt im Lager. / Die Ware kommt ins Lager.",
+              "mistake": "Die Kartons stehen auf die Palette.",
+              "correction": "Die Kartons stehen auf der Palette.",
+              "practice": "Describe where the affected carton is located."
             },
             {
               "title": "State and reasons",
@@ -6766,7 +7317,12 @@
                 "Die Siegel sind geöffnet.",
                 "Ich melde den Schaden, weil zwei Kartons beschädigt sind.",
                 "Wir stellen fest, dass zwei Kartons fehlen."
-              ]
+              ],
+              "structure": "sein + past participle for state; weil/dass + verb at end",
+              "contrast": "Der Karton ist beschädigt. → Ich melde, dass der Karton beschädigt ist.",
+              "mistake": "Ich melde, dass der Karton ist beschädigt.",
+              "correction": "Ich melde, dass der Karton beschädigt ist.",
+              "practice": "Explain the visible discrepancy without claiming the contents were inspected."
             }
           ],
           "vocabulary": [
@@ -6920,7 +7476,8 @@
                 "Schaden klären",
                 "Sachliche Dokumentation ohne erfundene Prüfung"
               ],
-              "model": "Begrüßen Sie den Fahrer und fragen Sie nach Spedition und Empfänger. Fragen Sie nach Art und Menge der Ware. Fragen Sie nach der Frachtbriefnummer. Fragen Sie nach der betroffenen Palette und dem sichtbaren Schaden. Fassen Sie den Sachverhalt zusammen und erklären Sie, dass Sie den sichtbaren Schaden dokumentieren."
+              "model": "Begrüßen Sie den Fahrer und fragen Sie nach Spedition und Empfänger. Fragen Sie nach Art und Menge der Ware. Fragen Sie nach der Frachtbriefnummer. Fragen Sie nach der betroffenen Palette und dem sichtbaren Schaden. Fassen Sie den Sachverhalt zusammen und erklären Sie, dass Sie den sichtbaren Schaden dokumentieren.",
+              "format": "Warenannahmegespräch"
             },
             {
               "type": "text",
@@ -6956,7 +7513,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Mengendifferenz · Transferfall"
             },
             {
               "type": "choice",
@@ -6993,7 +7551,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Schadensentscheidung"
             },
             {
               "type": "form",
@@ -7080,7 +7639,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Frachtbrief · Transferfall"
             },
             {
               "type": "text",
@@ -7117,9 +7677,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Schadensmeldung TL-884"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Warenannahme · Schichtbeginn",
+            "scenario": "Die Spedition Schulze liefert zwölf Paletten Ersatzteile für TransLog. Zwei Kartons auf Palette 3 sind sichtbar eingedrückt. Klären Sie Lieferdaten, dokumentieren Sie die Abweichung und melden Sie bestätigte Fakten. Ein zweiter Lieferfall prüft fehlende Mengen.",
+            "outcome": "Eine Schadensmeldung mit Sendungsnummer, sichtbarem Schaden und offenen Prüfpunkten."
+          },
+          "vocabularyExamples": {
+            "der Lieferschein": {
+              "forms": "die Lieferscheine",
+              "example": "Die Menge stimmt nicht mit dem Lieferschein überein."
+            },
+            "die Palette": {
+              "forms": "die Paletten",
+              "example": "Zwei Kartons stehen auf Palette 3."
+            },
+            "der Karton": {
+              "forms": "die Kartons",
+              "example": "Zwei Kartons sind eingedrückt."
+            },
+            "die Abweichung": {
+              "forms": "die Abweichungen",
+              "example": "Ich dokumentiere die Abweichung."
+            },
+            "die Sendung": {
+              "forms": "die Sendungen",
+              "example": "Die Sendung ist noch nicht vollständig geprüft."
+            },
+            "der Vermerk": {
+              "forms": "die Vermerke",
+              "example": "Bitte ergänzen Sie einen Vermerk."
+            }
+          }
         }
       ]
     },
@@ -7147,10 +7739,58 @@
             "url": "https://youtu.be/Sr_iJjnOKc8",
             "youtubeId": "Sr_iJjnOKc8",
             "notes": [
-              "Introduce yourself in writing.",
-              "Understand schedules and roles.",
-              "Clarify conflicts respectfully.",
-              "Write a workplace absence message."
+              "Introduce yourself with Ich heiße … and Ich mache eine Ausbildung als/im … . Ich stelle mich vor uses the reflexive pronoun mich.",
+              "Separate the prefix in a main clause: Ich fange um acht Uhr an. In an infinitive after müssen, it stays together: Ich muss um acht Uhr anfangen.",
+              "Am introduces days, um clock times, von … bis time ranges. Berufsschule is part of the fictional weekly plan, not a free day.",
+              "If you are absent, inform the designated contact, report confirmed facts and say when you will provide an update. Do not invent a diagnosis or certificate."
+            ],
+            "workplaceDocument": {
+              "title": "Mein erster Wochenplan",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Montag–Mittwoch",
+                  "08:00–16:30 Uhr"
+                ],
+                [
+                  "Donnerstag",
+                  "Berufsschule"
+                ],
+                [
+                  "Freitag",
+                  "08:00–14:00 Uhr"
+                ],
+                [
+                  "Ansprechpartnerin",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Ausbildungsbereich",
+                  "Büromanagement"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann",
+                "line": "Guten Morgen! Willkommen im Team. Wie heißen Sie?"
+              },
+              {
+                "speaker": "Alex",
+                "line": "Guten Morgen, ich heiße Alex und mache eine Ausbildung im Büromanagement."
+              },
+              {
+                "speaker": "Frau Hoffmann",
+                "line": "Wir fangen um acht Uhr an. Am Donnerstag ist Berufsschule."
+              },
+              {
+                "speaker": "Alex",
+                "line": "Vielen Dank. An wen kann ich mich bei Fragen wenden?"
+              },
+              {
+                "speaker": "Frau Hoffmann",
+                "line": "Sie können sich gern an mich wenden."
+              }
             ]
           },
           "grammar": [
@@ -7162,7 +7802,12 @@
                 "Sie freut sich auf die Arbeit.",
                 "Können Sie sich vorstellen?",
                 "Ich notiere mir den Termin."
-              ]
+              ],
+              "structure": "ich → mich/mir; du → dich/dir; er/sie/Sie → sich",
+              "contrast": "Ich stelle mich vor. / Ich notiere mir den Termin.",
+              "mistake": "Ich stelle mir vor. (introducing yourself)",
+              "correction": "Ich stelle mich vor.",
+              "practice": "Introduce yourself and say what you want to learn."
             },
             {
               "title": "Separable verbs and time",
@@ -7172,7 +7817,12 @@
                 "Wir lernen das Team kennen.",
                 "Am Donnerstag ist Berufsschule.",
                 "Ich arbeite von acht bis sechzehn Uhr."
-              ]
+              ],
+              "structure": "Finite verb in position 2; separable prefix at the end; am/um/von … bis",
+              "contrast": "Ich fange um acht Uhr an.",
+              "mistake": "Ich anfange um acht Uhr.",
+              "correction": "Ich fange um acht Uhr an.",
+              "practice": "Ask when work starts and when vocational school takes place."
             }
           ],
           "vocabulary": [
@@ -7261,7 +7911,7 @@
             {
               "type": "speaking",
               "title": "Erster Arbeitstag – KI-Sprechen",
-              "situation": "Ihre Rolle: Mitarbeiter/in im Ausbildungsteam. Gesprächspartner: Auszubildende Sarah Neumann. Fiktive Übung.",
+              "situation": "Ihre Rolle: Alex, neue/r Auszubildende/r im Büromanagement. Gesprächspartnerin: Frau Hoffmann, Ausbilderin. Fiktive Übung.",
               "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die vorgegebenen Gesprächsbeiträge, nehmen Sie Ihre Antworten auf und bestätigen Sie die Transkripte.",
               "id": "ausbildung-ch01-task01",
               "grammar": {
@@ -7288,45 +7938,46 @@
                 ]
               },
               "speaking": {
-                "version": 1,
-                "learner": "Mitarbeiter/in im Ausbildungsteam",
-                "partner": "Auszubildende Sarah Neumann",
+                "version": 2,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
                 "turns": [
                   {
-                    "prompt": "Guten Tag! Ich bin heute zum ersten Mal hier.",
-                    "hint": "Begrüßen Sie die neue Kollegin und fragen Sie nach ihrem Namen.",
-                    "criterion": "Begrüßung und Name"
+                    "prompt": "Guten Morgen! Willkommen bei uns. Stellen Sie sich bitte kurz vor.",
+                    "hint": "Begrüßen Sie Frau Hoffmann. Nennen Sie Ihren Namen und Ihren Ausbildungsberuf.",
+                    "criterion": "Höfliche Begrüßung, eigener Name und Ausbildungsberuf"
                   },
                   {
-                    "prompt": "Ich heiße Sarah Neumann.",
-                    "hint": "Fragen Sie nach Ausbildungsberuf und Bereich.",
-                    "criterion": "Ausbildungsberuf"
+                    "prompt": "Schön, dass Sie da sind, Alex. Was möchten Sie bei uns lernen?",
+                    "hint": "Sagen Sie, dass Sie Terminplanung und Kundenkommunikation lernen möchten.",
+                    "criterion": "Zwei persönliche Lernziele nennen"
                   },
                   {
-                    "prompt": "Ich mache eine Ausbildung im Büromanagement.",
-                    "hint": "Fragen Sie nach Arbeitsbeginn und Ansprechpartnerin.",
-                    "criterion": "Arbeitsbeginn und Kontakt"
+                    "prompt": "Wir arbeiten montags bis mittwochs von acht bis sechzehn Uhr dreißig.",
+                    "hint": "Bestätigen Sie die Zeiten und fragen Sie nach dem Donnerstag.",
+                    "criterion": "Arbeitszeiten verstehen, nach Donnerstag fragen"
                   },
                   {
-                    "prompt": "Ich beginne um acht Uhr. Meine Ansprechpartnerin ist Frau Hoffmann.",
-                    "hint": "Fragen Sie, welche Abteilungen sie heute kennenlernt.",
-                    "criterion": "Abteilungen erfragen"
+                    "prompt": "Am Donnerstag ist Berufsschule. Am Freitag arbeiten Sie von acht bis vierzehn Uhr.",
+                    "hint": "Fassen Sie den Wochenplan kurz zusammen und fragen Sie nach Ihrer Ansprechpartnerin.",
+                    "criterion": "Berufsschule, Freitag und Kontakt klären"
                   },
                   {
-                    "prompt": "Personal und Buchhaltung. Ich freue mich auf die Zusammenarbeit!",
-                    "hint": "Bestätigen Sie die Angaben, wünschen Sie einen guten Start und bieten Sie Hilfe an.",
-                    "criterion": "Freundliche Zusammenfassung und Abschluss"
+                    "prompt": "Bei Fragen können Sie sich gern an mich wenden. Haben Sie noch etwas auf dem Herzen?",
+                    "hint": "Bedanken Sie sich und fragen Sie, was Ihre erste Aufgabe ist.",
+                    "criterion": "Höflicher Dank und Rückfrage zur ersten Aufgabe"
                   }
                 ]
               },
               "checklist": [
-                "Begrüßung und Name",
-                "Ausbildungsberuf",
-                "Arbeitsbeginn und Kontakt",
-                "Abteilungen erfragen",
-                "Freundliche Zusammenfassung und Abschluss"
+                "Höfliche Begrüßung, eigener Name und Ausbildungsberuf",
+                "Zwei persönliche Lernziele nennen",
+                "Arbeitszeiten verstehen, nach Donnerstag fragen",
+                "Berufsschule, Freitag und Kontakt klären",
+                "Höflicher Dank und Rückfrage zur ersten Aufgabe"
               ],
-              "model": "Begrüßen Sie die neue Kollegin und fragen Sie nach ihrem Namen. Fragen Sie nach Ausbildungsberuf und Bereich. Fragen Sie nach Arbeitsbeginn und Ansprechpartnerin. Fragen Sie, welche Abteilungen sie heute kennenlernt. Bestätigen Sie die Angaben, wünschen Sie einen guten Start und bieten Sie Hilfe an."
+              "model": "Guten Morgen, Frau Hoffmann. Ich heiße Alex und mache eine Ausbildung im Büromanagement. Ich möchte lernen, wie man Termine plant und mit Kunden kommuniziert. Von Montag bis Mittwoch arbeite ich von acht bis sechzehn Uhr dreißig. Wie sieht mein Donnerstag aus? Am Donnerstag habe ich Berufsschule und am Freitag arbeite ich von acht bis vierzehn Uhr. An wen kann ich mich bei Fragen wenden? Vielen Dank. Was ist meine erste Aufgabe?",
+              "format": "Mein erstes Gespräch"
             },
             {
               "type": "text",
@@ -7362,7 +8013,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Persönliche Vorstellung"
             },
             {
               "type": "choice",
@@ -7399,7 +8051,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Dienstplan-Konflikt"
             },
             {
               "type": "form",
@@ -7483,7 +8136,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Mein Wochenplan"
             },
             {
               "type": "text",
@@ -7520,9 +8174,41 @@
                     ]
                   }
                 ]
-              }
+              },
+              "format": "Abwesenheitsnachricht"
             }
-          ]
+          ],
+          "mission": {
+            "title": "Ausbildungsbetrieb · Mein erster Tag",
+            "scenario": "Sie sind Alex, neu in der Ausbildung im Büromanagement. Frau Hoffmann begrüßt Sie. Stellen Sie sich vor, klären Sie Arbeitszeiten und Berufsschule und lernen Sie, wie Sie bei Unsicherheit oder Abwesenheit professionell kommunizieren.",
+            "outcome": "Eine persönliche Vorstellung, ein verstandener Dienstplan und eine klare Abwesenheitsnachricht."
+          },
+          "vocabularyExamples": {
+            "die Auszubildende": {
+              "forms": "die Auszubildenden",
+              "example": "Ich bin die neue Auszubildende."
+            },
+            "der Auszubildende": {
+              "forms": "die Auszubildenden",
+              "example": "Der Auszubildende stellt sich vor."
+            },
+            "der Dienstplan": {
+              "forms": "die Dienstpläne",
+              "example": "Der Dienstplan gilt für diese Woche."
+            },
+            "die Berufsschule": {
+              "forms": "die Berufsschulen",
+              "example": "Am Donnerstag habe ich Berufsschule."
+            },
+            "die Ansprechpartnerin": {
+              "forms": "die Ansprechpartnerinnen",
+              "example": "Wer ist meine Ansprechpartnerin?"
+            },
+            "die Krankmeldung": {
+              "forms": "die Krankmeldungen",
+              "example": "Ich sende meine Krankmeldung an die zuständige Person."
+            }
+          }
         }
       ]
     }

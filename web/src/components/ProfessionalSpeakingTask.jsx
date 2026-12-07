@@ -7,7 +7,9 @@ import {speakingReady} from "../data/professionalHealthcare";
 const base64=blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(blob);});
 export default function ProfessionalSpeakingTask({task,courseId,answer,onAnswer,onReview,reviewed,disabled=false}){
  const {idToken}=useAuth();
- const turns=Array.isArray(answer?.turns)?answer.turns:[];
+ const version=task.speaking.version||1;
+ const outdated=version>1&&Array.isArray(answer?.turns)&&answer.turns.length>0&&answer.version!==version;
+ const turns=!outdated&&Array.isArray(answer?.turns)?answer.turns:[];
  const index=Math.min(turns.length,task.speaking.turns.length);
  const turn=task.speaking.turns[index];
  const [recording,setRecording]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[pending,setPending]=useState(null),[blob,setBlob]=useState(null),[url,setUrl]=useState("");
@@ -35,16 +37,16 @@ export default function ProfessionalSpeakingTask({task,courseId,answer,onAnswer,
   if(disabled||!blob||!turn||inFlight.current)return;
   if(blob.size>350000){setError("Recording is too large. Record a shorter answer.");return;}
   inFlight.current=true;setBusy(true);setError("");
-  try{const response=await fetch(getBackendUrl()+"/professional/speech-transcribe",{method:"POST",headers:{Authorization:"Bearer "+idToken,"Content-Type":"application/json"},body:JSON.stringify({courseId,taskId:task.id,turn:index,mime:blob.type.split(";")[0],audio:await base64(blob)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||"Transcription unavailable.");if(alive.current)setPending(data);}catch(e){if(alive.current)setError(e.message);}finally{inFlight.current=false;if(alive.current)setBusy(false);}
+  try{const response=await fetch(getBackendUrl()+"/professional/speech-transcribe",{method:"POST",headers:{Authorization:"Bearer "+idToken,"Content-Type":"application/json"},body:JSON.stringify({courseId,taskId:task.id,version,turn:index,mime:blob.type.split(";")[0],audio:await base64(blob)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||"Transcription unavailable.");if(alive.current)setPending(data);}catch(e){if(alive.current)setError(e.message);}finally{inFlight.current=false;if(alive.current)setBusy(false);}
  }
- function confirm(){if(disabled||!pending)return;onAnswer({turns:[...turns,{receipt:pending.receipt,transcript:pending.transcript}]});setPending(null);setBlob(null);}
- return <section aria-label={task.title}><p className="professional-kicker">Part A — Workplace Situation · KI-Sprechen</p><h2>{task.title}</h2><p>{task.situation}</p><p>{task.instruction}</p><p>Gesprächspartner: {task.speaking.partner} · {index}/{task.speaking.turns.length} Antworten bestätigt</p>
+ function confirm(){if(disabled||!pending)return;onAnswer({version,turns:[...turns,{receipt:pending.receipt,transcript:pending.transcript}]});setPending(null);setBlob(null);}
+ return <section aria-label={task.title}><p className="professional-kicker">Part A — Workplace Situation · KI-Sprechen</p><h2>{task.title}</h2><p>{task.situation}</p><p>{task.instruction}</p><p>Ihre Rolle: {task.speaking.learner}</p>{outdated&&<p role="status">This conversation now uses a new learner role. Record the revised turns; your other chapter answers are unchanged.</p>}<p>Gesprächspartner: {task.speaking.partner} · {index}/{task.speaking.turns.length} Antworten bestätigt</p>
  {turns.map((t,i)=><div key={i} className="professional-feedback"><strong>{task.speaking.partner}</strong><p lang="de">{task.speaking.turns[i]?.prompt}</p><strong>Ihre Antwort</strong><p lang="de">{t.transcript}</p></div>)}
  {turn&&<><blockquote lang="de">{turn.prompt}</blockquote><p lang="de">{turn.hint}</p><button type="button" disabled={recording||busy} onClick={listen}>Listen · Anhören</button><SpeakingRecorder recording={recording} stream={stream.current} disabled={disabled||busy} onRecord={record} onStop={stop}/><p>Record up to 40 seconds per response. Partner speech is device-generated.</p>
  {url&&<audio controls src={url} aria-label="My recording"/>}{blob&&!pending&&<button type="button" disabled={disabled||recording||busy||!idToken} onClick={transcribe}>{busy?"Transcribing…":"Transcribe recording"}</button>}
  {pending&&<div className="professional-feedback"><strong>Review your transcript</strong><p lang="de">{pending.transcript}</p><button type="button" disabled={disabled} onClick={confirm}>Confirm and continue</button><button type="button" disabled={disabled} onClick={()=>{setPending(null);setBlob(null);}}>Record again</button></div>}</>}
  {error&&<p role="alert">{error} Your confirmed answers are retained.</p>}
  {speakingReady(task,answer)&&<><p role="status">Conversation complete. AI language feedback is included in the full chapter submission for graded access.</p><button type="button" disabled={disabled||reviewed} onClick={onReview}>{reviewed?"Reviewed":"Complete speaking practice"}</button></>}
- {!disabled&&turns.length>0&&<button type="button" disabled={recording||busy} onClick={()=>{if(window.confirm("Restart this conversation?")){onAnswer({turns:[]});setBlob(null);setPending(null);setError("");}}}>Restart conversation</button>}
+ {!disabled&&turns.length>0&&<button type="button" disabled={recording||busy} onClick={()=>{if(window.confirm("Restart this conversation?")){onAnswer({version,turns:[]});setBlob(null);setPending(null);setError("");}}}>Restart conversation</button>}
  </section>;
 }
