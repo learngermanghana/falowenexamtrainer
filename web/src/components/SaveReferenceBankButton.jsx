@@ -5,7 +5,7 @@ import { isReferenceEntry } from "../lib/referenceBank";
 import { saveReferenceEntry } from "../services/referenceBank";
 import { styles } from "../styles";
 
-function SaveReferenceBankAction({ entry, user }) {
+function SaveReferenceBankAction({ entry, user, pendingSave }) {
   const [state, setState] = useState({ busy: false, saved: false, message: "" });
 
   const save = useCallback(async () => {
@@ -23,7 +23,17 @@ function SaveReferenceBankAction({ entry, user }) {
     }
   }, [entry, user]);
 
-  useEffect(() => { save(); }, [save]); // Retry remains available if automatic saving fails.
+  useEffect(() => {
+    if (!pendingSave) { save(); return; }
+    let active = true;
+    setState({ busy: true, saved: false, message: "" });
+    pendingSave.then(result => {
+      if (active) setState({ busy: false, saved: true, message: `Reference Bank entry ${result}.` });
+    }, error => {
+      if (active) setState({ busy: false, saved: false, message: error.message || "Could not save revision. Try again." });
+    });
+    return () => { active = false; };
+  }, [pendingSave, save]);
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
       {state.saved
@@ -39,5 +49,5 @@ function SaveReferenceBankAction({ entry, user }) {
 export default function SaveReferenceBankButton({ result, day }) {
   const { user } = useAuth();
   if (!user?.uid || user.uid !== result?.uid || result.entry?.day !== day || !isReferenceEntry(result.entry)) return null;
-  return <SaveReferenceBankAction key={result.key} entry={result.entry} user={user} />;
+  return <SaveReferenceBankAction key={result.key} entry={result.entry} user={user} pendingSave={result.pendingSave} />;
 }
