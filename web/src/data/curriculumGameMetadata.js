@@ -1,3 +1,4 @@
+import {C1_FINAL_WORLDS} from "./c1FinalWorlds";
 import {B2_DEBATE_WORLDS} from "./b2DebateWorlds";
 import {DECISION_WORLDS,RIVER_WORLDS} from "./decisionWorlds";
 import {RIVER_ROUNDS} from "./topicGames";
@@ -17,6 +18,7 @@ export function readWorldBest(storageKey,id){
 }
 export function getDecisionWorld(id){
  if(DECISION_WORLDS[id])return DECISION_WORLDS[id];
+ if(C1_FINAL_WORLDS[id])return C1_FINAL_WORLDS[id];
  if(B2_DEBATE_WORLDS[id])return B2_DEBATE_WORLDS[id];
  if(!RIVER_WORLDS.includes(id))return null;
  const level=id.split(":")[0];
