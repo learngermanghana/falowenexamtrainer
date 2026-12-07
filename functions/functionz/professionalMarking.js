@@ -82,10 +82,13 @@ function registerProfessionalMarking(app,{db,wrap,authorize,authorizePreview=()=
   const prepared=prepare(unit,body);await validateSpeechReceipts(db,user.uid,id,unit,body);
   const root=courseRef(db,user.uid,id),ref=root.collection("preview").doc("marking"),token=randomUUID(),now=Date.now();
   await db.runTransaction(async tx=>{
-   const old=(await tx.get(ref)).data()||{};
+   const [snap,deleted]=await Promise.all([tx.get(ref),tx.get(db.collection("accountDeletionRequests").doc(user.uid))]);
+   if(["pending","processing","completed"].includes(deleted.data()?.status))fail("Account access unavailable.",403);
+   const old=snap.data()||{},day=new Date(now).toISOString().slice(0,10),count=old.day===day?Number(old.count||0):0;
+   if(count>=10)fail("Daily owner preview marking limit reached.",429);
    if(old.pending?.until>now)fail("Preview marking is already running.",409);
    if(old.lastStartedAt&&now-old.lastStartedAt<COOLDOWN)fail("Please review the preview before trying again.",429);
-   tx.set(ref,{pending:{token,until:now+LEASE},lastStartedAt:now},{merge:true});
+   tx.set(ref,{pending:{token,until:now+LEASE},lastStartedAt:now,day,count:count+1},{merge:true});
   });
   try{
    const graded=await mark(prepared,chat);

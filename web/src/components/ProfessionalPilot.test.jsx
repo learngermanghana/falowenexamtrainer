@@ -39,3 +39,17 @@ test("Healthcare Day 1 exposes one combined AI assignment without mandatory gram
  fireEvent.click(screen.getByRole("button",{name:"Grammar",exact:true}));
  expect(screen.getByText("Optional applied grammar practice")).toBeInTheDocument();
 });
+
+test("complete workplace assignment submits one request without optional grammar answers",async()=>{
+ const course=require("../../../functions/functionz/professionalContent.json").courses.find(c=>c.id==="healthcare-de");
+ const ch=course.chapters[0],uid="complete-workplace";
+ const answers=Object.fromEntries(ch.tasks.map(t=>[t.id,t.type==="speaking"?{turns:t.speaking.turns.map(turn=>({transcript:turn.hint,receipt:"a".repeat(64)}))}:t.model]));
+ localStorage.setItem("falowen:professional-preview:v2:"+[uid,course.id,ch.id].map(encodeURIComponent).join(":"),JSON.stringify({answers}));
+ const req=jest.fn().mockResolvedValue({result:{unitId:ch.id,score:80,passed:true,number:1,parts:[]}});
+ render(<ProfessionalChapter uid={uid} course={course} chapterIndex={0} setChapterIndex={jest.fn()} previewMarkingRequest={req}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Review & mark with AI"}));
+ fireEvent.click(screen.getByRole("button",{name:"Test AI marking (owner only)"}));
+ expect(req).toHaveBeenCalledTimes(1);
+ expect(req).toHaveBeenCalledWith("/professional/preview-mark-chapter",{courseId:course.id,unitId:ch.id,answers,grammarAnswers:{}});
+ expect(await screen.findByRole("heading",{name:"Preview passed"})).toBeInTheDocument();
+});

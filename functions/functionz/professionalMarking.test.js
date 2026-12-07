@@ -6,7 +6,7 @@ test("every chapter uses a single request for all writing and correct models sum
 test("final uses the same one-call workflow",async()=>{const unit=getUnit(course,course.finalAssessment.id),p=prepare(unit,answer(unit));const chat=jest.fn(async()=>JSON.stringify({items:p.written.map(w=>({id:w.id,content:5,language:3,register:2,feedback:"Good",example:w.model}))}));expect((await mark(p,chat)).score).toBe(100);expect(chat).toHaveBeenCalledTimes(1);});
 test("reject missing answers and malformed AI marks",async()=>{const unit=getUnit(course,course.chapters[0].id);expect(()=>prepare(unit,{})).toThrow();const p=prepare(unit,answer(unit));await expect(mark(p,async()=>JSON.stringify({items:[]}))).rejects.toThrow();});
 
-function routeFixture({passing=true,providerError=false}={}){
+function routeFixture({passing=true,providerError=false,owner=false}={}){
  const {registerProfessionalMarking}=require("./professionalMarking");
  const records=new Map(),routes=new Map();let time=1000000;
  const doc=path=>({path,collection:name=>collection(path+"/"+name),get:async()=>snapshot(path)});
@@ -20,9 +20,9 @@ function routeFixture({passing=true,providerError=false}={}){
  const root="professionalMarking/"+createHash("sha256").update(JSON.stringify(["u",course.id])).digest("hex");
  for(const s of unit.sections){if(s.task?.type==="speaking")body.answers[s.id].turns.forEach((t,i)=>records.set(root+"/speechReceipts/"+t.receipt,{uid:"u",taskId:s.task.id,turn:i,status:"complete",transcript:t.transcript}));}
  const chat=jest.fn(async(_,options)=>{if(providerError)throw Error("provider unavailable");return JSON.stringify({items:prepare(unit,body).written.map(v=>({id:v.id,content:passing?5:0,language:passing?3:0,register:passing?2:0,feedback:"Feedback",example:v.model}))});});
- registerProfessionalMarking(app,{db,wrap:h=>(req,res)=>h(req,res,{uid:"u"}),authorize:async()=>true,courseFor:()=>course,enrolled:()=>doc("grant"),canReadCourse:()=>true,chat});
+ registerProfessionalMarking(app,{db,wrap:h=>(req,res)=>h(req,res,{uid:"u"}),authorize:async()=>true,authorizePreview:()=>owner,courseFor:()=>course,enrolled:()=>doc("grant"),canReadCourse:()=>true,chat});
  const clock=jest.spyOn(Date,"now").mockImplementation(()=>time);
- async function submit(value=body){const res={statusCode:200,status(n){this.statusCode=n;return this;},json(value){this.value=value;return this;}};await routes.get("/professional/mark-chapter")({body:value},res);return res;}
+ async function submit(value=body,path="/professional/mark-chapter"){const res={statusCode:200,status(n){this.statusCode=n;return this;},json(value){this.value=value;return this;}};await routes.get(path)({body:value},res);return res;}
  return {body,chat,submit,records,advance:()=>{time+=31000;},restore:()=>clock.mockRestore(),enableProvider:()=>{providerError=false;}};
 }
 test("passed submissions cannot consume another AI call even with modified answers",async()=>{const f=routeFixture();try{const first=await f.submit();expect(first.value.result.score).toBe(100);f.body.answers[course.chapters[0].tasks[1].id]="different";f.advance();const second=await f.submit();expect(second.value.reused).toBe(true);expect(second.value.result.number).toBe(1);expect(f.chat).toHaveBeenCalledTimes(1);}finally{f.restore();}});
@@ -42,4 +42,17 @@ test("Healthcare Day 1 assesses five workplace responses without requiring pract
  const p=prepare(unit,body);expect(p.written).toHaveLength(5);
  const chat=jest.fn(async()=>JSON.stringify({items:p.written.map(w=>({id:w.id,content:5,language:3,register:2,feedback:"Good",example:w.model}))}));
  expect((await mark(p,chat)).score).toBe(100);expect(chat).toHaveBeenCalledTimes(1);
+});
+
+test("owner preview returns real feedback but never writes official grades, and rejects non-owner access",async()=>{
+ const regular=routeFixture();try{expect((await regular.submit(regular.body,"/professional/preview-mark-chapter")).statusCode).toBe(403);expect(regular.chat).not.toHaveBeenCalled();}finally{regular.restore();}
+ const owner=routeFixture({owner:true});try{
+  const first=await owner.submit(owner.body,"/professional/preview-mark-chapter");
+  expect(first.value.result.preview).toBe(true);expect(first.value.result.score).toBe(100);
+  expect(owner.chat).toHaveBeenCalledTimes(1);
+  expect([...owner.records.keys()].some(k=>k.includes("/units/"))).toBe(false);
+  expect([...owner.records.values()].some(v=>v.results)).toBe(false);
+  expect((await owner.submit(owner.body,"/professional/preview-mark-chapter")).statusCode).toBe(429);
+  expect(owner.chat).toHaveBeenCalledTimes(1);
+ }finally{owner.restore();}
 });
