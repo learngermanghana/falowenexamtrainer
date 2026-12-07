@@ -3,6 +3,7 @@
 // Students may download their own academic and enrollment documents. Browser requests never provide a student code or email;
 // those identities come from the Firebase ID token and trusted student record.
 // Academic and registration documents use separate Apps Script deployments.
+const { publishCredential, registerCredentialRoutes, germanCourse } = require("./credentials");
 const ACADEMIC_TYPES = new Set(["transcript", "certificate"]);
 const REGISTRATION_TYPES = new Set(["enrollment", "agreement", "receipt", "residence"]);
 const DOCUMENT_LEVELS = new Set(["A1", "A2", "B1"]);
@@ -41,6 +42,7 @@ function isTrustedAppsScriptUrl(raw) {
 function registerStudentDocumentRoutes(app, {
   requireAuthenticatedUser, getFirestoreSafe, findAuthedStudentProfile, enforceUserQuota,
 }) {
+  registerCredentialRoutes(app, { requireAuthenticatedUser, getFirestoreSafe });
   app.post("/students/me/documents/:kind", async (req, res) => {
     res.set("Cache-Control", "private, no-store, max-age=0");
     res.set("X-Content-Type-Options", "nosniff");
@@ -51,6 +53,7 @@ function registerStudentDocumentRoutes(app, {
       return res.status(400).json({ error: "Choose a supported document and course level." });
     }
 
+    if (req.body?.publishCredential === true && kind !== "certificate") return res.status(400).json({error:"Only official certificates can be published."});
     try {
       const authenticated = await requireAuthenticatedUser(req, res, { allowGuest: false });
       if (!authenticated) return;
@@ -134,6 +137,14 @@ function registerStudentDocumentRoutes(app, {
       const pdf = Buffer.from(result.data_base64, "base64");
       if (!pdf.length || pdf.length > MAX_PDF_BYTES || pdf.subarray(0, 4).toString() !== "%PDF") {
         return res.status(502).json({ error: "The document service returned an invalid PDF." });
+      }
+
+      if (kind === "certificate" && req.body?.publishCredential === true) {
+        const credential = await publishCredential(database, authenticated.uid, germanCourse(level), {
+          consent: true,
+          studentName: result.student_name || result.studentName,
+        });
+        return res.status(201).json({ credential });
       }
 
       const fileName = String(result.file_name || `Falowen_${kind}_${level}.pdf`)
