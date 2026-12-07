@@ -825,6 +825,38 @@
       }
     },
     {
+      "src": "/professional-german/?",
+      "dest": "/__seo/professional-german.html"
+    },
+    {
+      "src": "/professional-german/healthcare/?",
+      "dest": "/__seo/professional-german-healthcare.html"
+    },
+    {
+      "src": "/professional-german/hospitality/?",
+      "dest": "/__seo/professional-german-hospitality.html"
+    },
+    {
+      "src": "/professional-german/it/?",
+      "dest": "/__seo/professional-german-it.html"
+    },
+    {
+      "src": "/professional-german/engineering/?",
+      "dest": "/__seo/professional-german-engineering.html"
+    },
+    {
+      "src": "/professional-german/business/?",
+      "dest": "/__seo/professional-german-business.html"
+    },
+    {
+      "src": "/professional-german/logistics/?",
+      "dest": "/__seo/professional-german-logistics.html"
+    },
+    {
+      "src": "/professional-german/ausbildung/?",
+      "dest": "/__seo/professional-german-ausbildung.html"
+    },
+    {
       "src": "/goethe-a1-preparation/?",
       "dest": "/__seo/goethe-a1-preparation.html"
     },
