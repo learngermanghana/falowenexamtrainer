@@ -11,7 +11,10 @@ describe("LinkedIn credential links", () => {
     expect(url.searchParams.get("certUrl")).toBe("https://falowen.app/verify/CERT-123");
   });
   test("rejects unsupported levels and unsafe share URLs", () => {
-    expect(linkedinCertificationUrl({ level: "C1" })).toBe("");
+    expect(linkedinCertificationUrl({ level: "unknown" })).toBe("");
+    expect(new URL(linkedinCertificationUrl({ level: "C1" })).searchParams.get("name")).toBe("German Language – C1");
+    expect(new URL(linkedinCertificationUrl({ courseTitle: "Kiswahili B2" })).searchParams.get("name")).toBe("Kiswahili B2");
+    expect(new URL(linkedinCertificationUrl({ courseTitle: "Deutsch für IT-Berufe" })).searchParams.get("name")).toBe("Deutsch für IT-Berufe");
     expect(linkedinShareUrl("https://example.org/credential")).toBe("");
     expect(linkedinShareUrl("javascript:alert(1)")).toBe("");
     expect(linkedinShareUrl("https://falowen.app.evil.org/verify/1")).toBe("");
