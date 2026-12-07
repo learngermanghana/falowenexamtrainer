@@ -25,6 +25,8 @@ async function publishCredential(db, uid, course, { consent, studentName } = {})
   if (consent !== true || !uid || !course?.programmeId || !course?.courseId || !course?.courseTitle) throw new Error("Invalid credential publication");
   const index = db.collection(INDEX).doc(ownerKey(uid, course.courseId));
   return db.runTransaction(async tx => {
+    const deletion = (await tx.get(db.collection("accountDeletionRequests").doc(uid))).data();
+    if (["pending", "processing", "completed"].includes(deletion?.status)) throw new Error("Account deletion blocks publication");
     const previous = (await tx.get(index)).data();
     if (previous && validId(previous.id)) {
       const existing = (await tx.get(db.collection(COLLECTION).doc(previous.id))).data();
@@ -35,7 +37,7 @@ async function publishCredential(db, uid, course, { consent, studentName } = {})
       courseTitle: course.courseTitle, level: course.level || null, verifiedAt: new Date().toISOString(),
       published: true, ...(typeof studentName === "string" && studentName.trim() ? { studentName: studentName.trim().slice(0, 200) } : {}) };
     tx.create(db.collection(COLLECTION).doc(id), record);
-    tx.set(index, { id });
+    tx.set(index, { id, ownerUid: uid });
     return publicView(id, record);
   });
 }
@@ -70,6 +72,8 @@ function registerCredentialRoutes(app, { requireAuthenticatedUser, getFirestoreS
       if (!validId(req.params.id)) return res.status(404).send("Credential not found.");
       const record = (await db.collection(COLLECTION).doc(req.params.id).get()).data();
       if (!record || record.published !== true) return res.status(404).send("Credential not found or sharing withdrawn.");
+      const deletion = (await db.collection("accountDeletionRequests").doc(record.ownerUid).get()).data();
+      if (["pending", "processing", "completed"].includes(deletion?.status)) return res.status(404).send("Credential not found or sharing withdrawn.");
       const view = publicView(req.params.id, record);
       res.set("Content-Type", "text/html; charset=utf-8");
       return res.send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Falowen credential verification</title></head><body style="font:16px system-ui;max-width:640px;margin:48px auto;padding:24px"><h1>Falowen · Verified credential</h1><p>Course completion verified by '+escape(view.issuer)+'</p><h2>'+escape(view.courseTitle)+'</h2><p>'+ (view.studentName ? "Certificate holder: "+escape(view.studentName) : "Holder name is not independently supplied by the certificate issuer.") +'</p><p>Verified on: '+escape(view.verifiedAt.slice(0,10))+'</p><p>Credential ID: '+escape(view.id)+'</p><p>Institution-issued course completion credential; not an external examination certificate.</p></body></html>');
