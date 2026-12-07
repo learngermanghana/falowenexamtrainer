@@ -16,7 +16,7 @@ if (/^\/courses(?:\/|$)/.test(window.location.pathname)) {
     const anchor=event.target.closest?.('a[href]');if(!anchor)return;
     const url=new URL(anchor.href,window.location.origin);
     if(url.origin!==window.location.origin)return;
-    if(/^\/(courses|classes|campus\/professional|placement-test|signup|book-appointment)(?:\/|$)/.test(url.pathname)) {
+    if(/^\/(courses|professional-german|classes|campus\/professional|placement-test|signup|book-appointment)(?:\/|$)/.test(url.pathname)) {
       trackPublicFunnelEvent('course_catalogue_click',{destination:url.pathname});
       const current=new URLSearchParams(window.location.search);
       for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(current.has(key)&&!url.searchParams.has(key))url.searchParams.set(key,current.get(key));

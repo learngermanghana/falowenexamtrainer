@@ -825,6 +825,38 @@
       }
     },
     {
+      "src": "/professional-german/?",
+      "dest": "/__seo/professional-german.html"
+    },
+    {
+      "src": "/professional-german/healthcare/?",
+      "dest": "/__seo/professional-german-healthcare.html"
+    },
+    {
+      "src": "/professional-german/hospitality/?",
+      "dest": "/__seo/professional-german-hospitality.html"
+    },
+    {
+      "src": "/professional-german/it/?",
+      "dest": "/__seo/professional-german-it.html"
+    },
+    {
+      "src": "/professional-german/engineering/?",
+      "dest": "/__seo/professional-german-engineering.html"
+    },
+    {
+      "src": "/professional-german/business/?",
+      "dest": "/__seo/professional-german-business.html"
+    },
+    {
+      "src": "/professional-german/logistics/?",
+      "dest": "/__seo/professional-german-logistics.html"
+    },
+    {
+      "src": "/professional-german/ausbildung/?",
+      "dest": "/__seo/professional-german-ausbildung.html"
+    },
+    {
       "src": "/goethe-a1-preparation/?",
       "dest": "/__seo/goethe-a1-preparation.html"
     },
@@ -967,8 +999,22 @@
       "dest": "/courses/german.html"
     },
     {
+      "src": "/courses/german\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german"
+      }
+    },
+    {
       "src": "/courses/swahili/?",
       "dest": "/courses/swahili.html"
+    },
+    {
+      "src": "/courses/swahili\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/swahili"
+      }
     },
     {
       "src": "/courses/find-your-course/?",
@@ -980,14 +1026,6 @@
       "headers": {
         "Location": "/courses/find-your-course"
       }
-    },
-    {
-      "src": "/courses/professional/?",
-      "dest": "/courses/professional.html"
-    },
-    {
-      "src": "/courses/professional/(healthcare|hospitality|it|engineering|business|logistics|ausbildung)/?",
-      "dest": "/courses/professional-$1.html"
     },
     {
       "src": "/courses/german/a1/?",
@@ -1032,73 +1070,115 @@
       }
     },
     {
-      "src": "/courses/german\\.html",
+      "src": "/courses/professional/?",
       "status": 308,
       "headers": {
-        "Location": "/courses/german"
-      }
-    },
-    {
-      "src": "/courses/swahili\\.html",
-      "status": 308,
-      "headers": {
-        "Location": "/courses/swahili"
+        "Location": "/professional-german"
       }
     },
     {
       "src": "/courses/professional\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional"
+        "Location": "/professional-german"
+      }
+    },
+    {
+      "src": "/courses/professional/healthcare/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/healthcare"
       }
     },
     {
       "src": "/courses/professional-healthcare\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/healthcare"
+        "Location": "/professional-german/healthcare"
+      }
+    },
+    {
+      "src": "/courses/professional/hospitality/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/hospitality"
       }
     },
     {
       "src": "/courses/professional-hospitality\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/hospitality"
+        "Location": "/professional-german/hospitality"
+      }
+    },
+    {
+      "src": "/courses/professional/it/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/it"
       }
     },
     {
       "src": "/courses/professional-it\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/it"
+        "Location": "/professional-german/it"
+      }
+    },
+    {
+      "src": "/courses/professional/engineering/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/engineering"
       }
     },
     {
       "src": "/courses/professional-engineering\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/engineering"
+        "Location": "/professional-german/engineering"
+      }
+    },
+    {
+      "src": "/courses/professional/business/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/business"
       }
     },
     {
       "src": "/courses/professional-business\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/business"
+        "Location": "/professional-german/business"
+      }
+    },
+    {
+      "src": "/courses/professional/logistics/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/logistics"
       }
     },
     {
       "src": "/courses/professional-logistics\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/logistics"
+        "Location": "/professional-german/logistics"
+      }
+    },
+    {
+      "src": "/courses/professional/ausbildung/?",
+      "status": 308,
+      "headers": {
+        "Location": "/professional-german/ausbildung"
       }
     },
     {
       "src": "/courses/professional-ausbildung\\.html",
       "status": 308,
       "headers": {
-        "Location": "/courses/professional/ausbildung"
+        "Location": "/professional-german/ausbildung"
       }
     },
     {

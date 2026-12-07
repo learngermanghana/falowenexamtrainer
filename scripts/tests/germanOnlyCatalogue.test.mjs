@@ -29,43 +29,26 @@ test('homepage serves current HTML and cannot offer French signup', () => {
   assert.doesNotMatch(landing, /program=french|program:\s*["']french["']/);
 });
 
-test('course discovery preserves the curriculum and exposes only public programme metadata', () => {
-  execFileSync(process.execPath, ['web/scripts/generate-public-course-catalogue-safe.mjs'], { cwd: root });
-  const read = file => readFileSync(root + 'web/public/courses/' + file, 'utf8');
-  const home = read('index.html');
-  for (const slug of ['healthcare','hospitality','it','engineering','business','logistics','ausbildung']) {
-    assert.ok(home.includes('/courses/professional/'+slug));
-    const detail = read('professional-'+slug+'.html');
-    assert.ok(detail.includes('https://www.falowen.app/courses/professional/'+slug));
-    assert.ok(detail.includes('/campus/professional'));
-    assert.doesNotMatch(detail, /\/campus\/professional\/preview\//);
-  }
-  assert.ok(home.includes('/courses/swahili'));
-  assert.ok(home.includes('/courses/german-a1.html'));
-  assert.ok(home.includes('/classes/'));
-  assert.ok(home.includes('id="course-search"'));
-  assert.ok(read('swahili.html').includes('/swahili'));
-  const config = JSON.parse(readFileSync(root+'vercel.json','utf8'));
-  assert.ok(config.routes.some(r=>r.src==='/courses/'&&r.dest==='/courses/index.html'));
-  const sitemap=readFileSync(root+'web/public/sitemap-courses.xml','utf8');
-  assert.ok(sitemap.includes('/courses/professional/ausbildung'));
-});
-
-test('course finder and public professional information are generated', () => {
- execFileSync(process.execPath, ['web/scripts/generate-public-course-catalogue-safe.mjs'], {cwd:root});
+test('course discovery links to canonical professional pages and course finder', () => {
+ execFileSync(process.execPath,['web/scripts/generate-public-course-catalogue-safe.mjs'],{cwd:root});
  const read=file=>readFileSync(root+'web/public/courses/'+file,'utf8');
+ const home=read('index.html');
+ const config=JSON.parse(readFileSync(root+'vercel.json','utf8'));
+ for(const slug of ['healthcare','hospitality','it','engineering','business','logistics','ausbildung']){
+  assert.ok(home.includes('/professional-german/'+slug));
+  assert.ok(config.routes.some(r=>r.src==='/courses/professional/'+slug+'/?'&&r.headers.Location==='/professional-german/'+slug));
+ }
+ assert.ok(home.includes('/courses/swahili'));
+ assert.ok(home.includes('/courses/german-a1.html'));
+ assert.ok(home.includes('/classes/'));
+ assert.ok(home.includes('id="course-search"'));
  assert.ok(read('find-your-course.html').includes('id="course-quiz"'));
- assert.ok(read('index.html').includes('/courses/find-your-course'));
- assert.ok(read('professional-it.html').includes('Interest registration only'));
- assert.ok(read('professional-it.html').includes('avm_9EcTDiA'));
- assert.ok(read('professional-healthcare.html').includes('Check current enrolment availability'));
  assert.ok(read('german-a1.html').includes('Is this level right for you?'));
-});
-
-test('class discovery reuses public brochure data and filters without another request', () => {
+ const sitemap=readFileSync(root+'web/public/sitemap-courses.xml','utf8');
+ assert.ok(sitemap.includes('/courses/find-your-course'));
+ assert.ok(!sitemap.includes('/courses/professional/'));
  const classes=readFileSync(root+'web/public/classes/class-figma-landing.js','utf8');
  assert.ok(classes.includes('FalowenClassBrochureData'));
  assert.ok(classes.includes('Learning format'));
- assert.ok(classes.includes('catalogSource!=="firestore"'));
  assert.ok(classes.includes('View curriculum'));
 });

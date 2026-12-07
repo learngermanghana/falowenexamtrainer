@@ -265,3 +265,5 @@ Games, workbooks and confirmation toasts use the shared browser feedback synthes
 The course catalogue includes a browser-local course finder and illustrative learning pathways. German level pages link to the existing placement test and current class fees. Professional detail pages distinguish interest-only industries from Healthcare, whose live availability is checked in Campus. Public media links do not unlock protected lessons.
 
 Existing public class brochure data drives language and delivery-mode cards without additional API requests. Fallback live dates are not presented as confirmed. The existing public funnel helper records course discovery interactions and carries campaign attribution; it does not submit leads or change payments.
+
+Canonical professional landing pages are `/professional-german` and its seven industry pages, using the allowlisted `professionalMarketing.json` registry. `/courses/professional` aliases permanently redirect to these pages to avoid duplicate indexing. The existing professional generator owns introductory videos, price guidance and enrolment links.
