@@ -971,6 +971,17 @@
       "dest": "/courses/swahili.html"
     },
     {
+      "src": "/courses/find-your-course/?",
+      "dest": "/courses/find-your-course.html"
+    },
+    {
+      "src": "/courses/find-your-course\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/find-your-course"
+      }
+    },
+    {
       "src": "/courses/professional/?",
       "dest": "/courses/professional.html"
     },

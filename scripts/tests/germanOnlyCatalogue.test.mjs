@@ -50,3 +50,14 @@ test('course discovery preserves the curriculum and exposes only public programm
   const sitemap=readFileSync(root+'web/public/sitemap-courses.xml','utf8');
   assert.ok(sitemap.includes('/courses/professional/ausbildung'));
 });
+
+test('course finder and public professional information are generated', () => {
+ execFileSync(process.execPath, ['web/scripts/generate-public-course-catalogue-safe.mjs'], {cwd:root});
+ const read=file=>readFileSync(root+'web/public/courses/'+file,'utf8');
+ assert.ok(read('find-your-course.html').includes('id="course-quiz"'));
+ assert.ok(read('index.html').includes('/courses/find-your-course'));
+ assert.ok(read('professional-it.html').includes('Interest registration only'));
+ assert.ok(read('professional-it.html').includes('avm_9EcTDiA'));
+ assert.ok(read('professional-healthcare.html').includes('Check current enrolment availability'));
+ assert.ok(read('german-a1.html').includes('Is this level right for you?'));
+});
