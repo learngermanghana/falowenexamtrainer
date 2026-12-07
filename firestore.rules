@@ -139,6 +139,9 @@ service cloud.firestore {
     }
 
     // Server-owned grant records remain private.
+    // Credentials are created and read exclusively through authenticated server routes.
+    match /falowenPublicCredentials/{id} { allow read, write: if false; }
+    match /falowenCredentialOwners/{id} { allow read, write: if false; }
     match /courseSubmissionAccess/{uid} {
       allow read, write: if false;
     }
