@@ -7204,6 +7204,505 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch05",
+          "title": "Service im Restaurant",
+          "english": "Restaurant service",
+          "objectives": [
+            "Interpret Bestellbon R-52 · Tisch 6.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Bestellbon R-52 · Tisch 6",
+            "scenario": "Sie bedienen Tisch 6. Frau Aydin bestellt eine Gemüsesuppe und Mineralwasser. Sie fragt nach Milch in der Suppe. Die Küche hat die Zutaten noch nicht bestätigt. Nehmen Sie die Bestellung auf, erklären Sie den offenen Punkt und geben Sie eine klare Rückfrage an die Küche weiter.",
+            "outcome": "Ein korrekter Bestellbon und eine höfliche Rückmeldung ohne unbelegte Aussage zu Zutaten."
+          },
+          "lecture": {
+            "title": "Service im Restaurant",
+            "url": "",
+            "notes": [
+              "Use Was darf ich Ihnen bringen? to invite an order. Möchten Sie …? offers a choice; Ich hätte gern … is a polite order. Repeat the order before forwarding it.",
+              "Use the accusative for ordered items: einen Salat, eine Suppe, ein Wasser. Mit takes the dative; ohne takes the accusative.",
+              "Ask the kitchen for verified ingredient information. Do not infer that a dish is free of an allergen because of its name. Say Ich kläre das mit der Küche and await confirmation.",
+              "A service note should distinguish the ordered items and an unresolved ingredient question. Do not present the questioned dish as confirmed suitable for a guest."
+            ],
+            "workplaceDocument": {
+              "title": "Bestellbon R-52 · Tisch 6",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Bestellnummer",
+                  "R-52"
+                ],
+                [
+                  "Tisch",
+                  "6"
+                ],
+                [
+                  "Gast",
+                  "Frau Aydin"
+                ],
+                [
+                  "Speise",
+                  "Gemüsesuppe"
+                ],
+                [
+                  "Getränk",
+                  "Mineralwasser"
+                ],
+                [
+                  "Zutatenfrage",
+                  "Milch in der Suppe"
+                ],
+                [
+                  "Status",
+                  "Rückmeldung der Küche ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Aydin · Restaurantgast",
+                "line": "Guten Abend, könnten Sie mir die Speisekarte bringen?"
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Guten Abend! Sehr gern, hier ist unsere Speisekarte."
+              },
+              {
+                "speaker": "Frau Aydin · Restaurantgast",
+                "line": "Ich hätte gern eine Gemüsesuppe und ein Mineralwasser."
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Eine Gemüsesuppe und ein Mineralwasser, sehr gern."
+              },
+              {
+                "speaker": "Frau Aydin · Restaurantgast",
+                "line": "Enthält die Suppe Milch?"
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Das kann ich noch nicht sicher sagen. Ich frage bei der Küche nach."
+              },
+              {
+                "speaker": "Frau Aydin · Restaurantgast",
+                "line": "Können Sie mich informieren, bevor ich die Suppe bekomme?"
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Natürlich. Ich kläre, ob die Suppe Milch enthält, und informiere Sie vor dem Servieren."
+              },
+              {
+                "speaker": "Frau Aydin · Restaurantgast",
+                "line": "Vielen Dank."
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Ich habe Tisch 6, die Suppe und das Wasser notiert. Die Zutatenfrage ist noch offen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Polite service requests",
+              "rule": "hätte gern + accusative; möchte + accusative",
+              "structure": "hätte gern + accusative; möchte + accusative",
+              "examples": [
+                "Ich hätte gern eine Suppe.",
+                "Möchten Sie einen Salat?"
+              ],
+              "contrast": "Ich hätte gern eine Suppe. / Möchten Sie einen Salat?",
+              "mistake": "Ich hätte gern einer Suppe.",
+              "correction": "Ich hätte gern eine Suppe.",
+              "practice": "Take a food and drink order politely."
+            },
+            {
+              "title": "Prepositions and ingredient questions",
+              "rule": "mit + dative; ohne + accusative; ob + verb-final",
+              "structure": "mit + dative; ohne + accusative; ob + verb-final",
+              "examples": [
+                "Ist die Suppe mit Milch?",
+                "Ich frage, ob die Suppe Milch enthält."
+              ],
+              "contrast": "Ist die Suppe mit Milch? / Ich frage, ob die Suppe Milch enthält.",
+              "mistake": "Ich frage, ob enthält die Suppe Milch.",
+              "correction": "Ich frage, ob die Suppe Milch enthält.",
+              "practice": "Request confirmed ingredient information."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Bestellung",
+              "order"
+            ],
+            [
+              "die Zutat",
+              "ingredient"
+            ],
+            [
+              "die Gemüsesuppe",
+              "vegetable soup"
+            ],
+            [
+              "die Speisekarte",
+              "menu"
+            ],
+            [
+              "das Mineralwasser",
+              "mineral water"
+            ],
+            [
+              "der Bestellbon",
+              "order slip"
+            ],
+            [
+              "das Getränk",
+              "drink"
+            ],
+            [
+              "die Speise",
+              "dish"
+            ],
+            [
+              "der Tisch",
+              "table"
+            ],
+            [
+              "die Servicekraft",
+              "server"
+            ],
+            [
+              "die Küche",
+              "kitchen"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Milch",
+              "milk"
+            ],
+            [
+              "das Gericht",
+              "dish"
+            ],
+            [
+              "die Beilage",
+              "side dish"
+            ],
+            [
+              "die Empfehlung",
+              "recommendation"
+            ],
+            [
+              "die Unverträglichkeit",
+              "intolerance"
+            ],
+            [
+              "die Auskunft",
+              "information"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Rechnung",
+              "bill"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Bestellung": {
+              "forms": "die Bestellungen",
+              "example": "Ich nehme Ihre Bestellung auf."
+            },
+            "die Zutat": {
+              "forms": "die Zutaten",
+              "example": "Ich frage nach den Zutaten."
+            },
+            "die Gemüsesuppe": {
+              "forms": "die Gemüsesuppen",
+              "example": "Die Gemüsesuppe steht auf der Karte."
+            },
+            "die Speisekarte": {
+              "forms": "die Speisekarten",
+              "example": "Hier ist unsere Speisekarte."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch05-task01",
+              "type": "speaking",
+              "title": "Service im Restaurant – KI-Sprechen",
+              "format": "Bestellbon R-52 · Tisch 6",
+              "situation": "Ihre Rolle: Servicekraft. Sie bedienen Tisch 6. Frau Aydin bestellt eine Gemüsesuppe und Mineralwasser. Sie fragt nach Milch in der Suppe. Die Küche hat die Zutaten noch nicht bestätigt. Nehmen Sie die Bestellung auf, erklären Sie den offenen Punkt und geben Sie eine klare Rückfrage an die Küche weiter.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Servicekraft",
+                "partner": "Frau Aydin · Restaurantgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend, könnten Sie mir die Speisekarte bringen?",
+                    "hint": "Begrüßen Sie den Gast und bieten Sie die Karte an.",
+                    "criterion": "Begrüßung und Angebot"
+                  },
+                  {
+                    "prompt": "Ich hätte gern eine Gemüsesuppe und ein Mineralwasser.",
+                    "hint": "Wiederholen Sie die Bestellung.",
+                    "criterion": "Speise und Getränk"
+                  },
+                  {
+                    "prompt": "Enthält die Suppe Milch?",
+                    "hint": "Erklären Sie, dass die Zutaten noch nicht bestätigt sind.",
+                    "criterion": "Keine unbelegte Auskunft"
+                  },
+                  {
+                    "prompt": "Können Sie mich informieren, bevor ich die Suppe bekomme?",
+                    "hint": "Bestätigen Sie die Rückfrage.",
+                    "criterion": "Rückmeldung vor dem Servieren"
+                  },
+                  {
+                    "prompt": "Vielen Dank.",
+                    "hint": "Fassen Sie Bestellung und offenen Punkt zusammen.",
+                    "criterion": "Vollständige Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Angebot",
+                "Speise und Getränk",
+                "Keine unbelegte Auskunft",
+                "Rückmeldung vor dem Servieren",
+                "Vollständige Zusammenfassung"
+              ],
+              "model": "Guten Abend! Sehr gern, hier ist unsere Speisekarte. Eine Gemüsesuppe und ein Mineralwasser, sehr gern. Das kann ich noch nicht sicher sagen. Ich frage bei der Küche nach. Natürlich. Ich kläre, ob die Suppe Milch enthält, und informiere Sie vor dem Servieren. Ich habe Tisch 6, die Suppe und das Wasser notiert. Die Zutatenfrage ist noch offen.",
+              "grammar": {
+                "title": "Polite service requests",
+                "items": [
+                  {
+                    "prompt": "Ich hätte gern ___ Suppe. (eine/einer)",
+                    "accepted": [
+                      "eine"
+                    ]
+                  },
+                  {
+                    "prompt": "Möchten Sie ___ Salat? (ein, Akkusativ)",
+                    "accepted": [
+                      "einen"
+                    ]
+                  },
+                  {
+                    "prompt": "Was darf ich Ihnen ___? (bringen)",
+                    "accepted": [
+                      "bringen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch05-task02",
+              "type": "text",
+              "title": "Rückfrage an die Küche",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Tisch 6 fragt, ob die Gemüsesuppe Milch enthält. Keine bestätigte Zutatenliste.",
+              "instruction": "Write a short question to the kitchen including table number and ingredient.",
+              "model": "Könnt ihr bitte für Tisch 6 prüfen, ob die Gemüsesuppe Milch enthält? Der Gast wartet auf eine bestätigte Auskunft.",
+              "checklist": [
+                "Table and dish",
+                "Ingredient",
+                "Await confirmation"
+              ],
+              "grammar": {
+                "title": "Prepositions and ingredient questions",
+                "items": [
+                  {
+                    "prompt": "Ich nehme die Bestellung ___. (auf/an)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast bestellt ___ Mineralwasser. (ein, Akkusativ)",
+                    "accepted": [
+                      "ein"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Suppe Milch ___. (enthalten)",
+                    "accepted": [
+                      "enthält"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch05-task03",
+              "type": "choice",
+              "title": "Zutaten nicht bestätigt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Gast fragt nach Milch; die Küche hat noch nicht geantwortet.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Die Suppe enthält sicher keine Milch.",
+                "Ich warte auf die bestätigte Auskunft der Küche und informiere den Gast.",
+                "Ich serviere die Suppe ohne Rückfrage."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Polite service requests",
+                "items": [
+                  {
+                    "prompt": "Das Gericht ist mit ___ Beilage. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast fragt nach ___ Zutaten. (die, Plural Dativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Auskunft ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch05-task04",
+              "type": "form",
+              "title": "Bestellbon R-52 · Tisch 6",
+              "format": "Arbeitsdokument",
+              "situation": "Bestellnummer: R-52\nTisch: 6\nGast: Frau Aydin\nSpeise: Gemüsesuppe\nGetränk: Mineralwasser\nZutatenfrage: Milch in der Suppe\nStatus: Rückmeldung der Küche ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Bestellnummer",
+                  "accepted": [
+                    "R-52"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Tisch",
+                  "accepted": [
+                    "6"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Aydin"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Speise",
+                  "accepted": [
+                    "Gemüsesuppe"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Getränk",
+                  "accepted": [
+                    "Mineralwasser"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zutatenfrage",
+                  "accepted": [
+                    "Milch in der Suppe"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Rückmeldung der Küche ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Prepositions and ingredient questions",
+                "items": [
+                  {
+                    "prompt": "Wir warten ___ die Küche. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Zutaten ___? (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich informiere ___ Gast. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch05-task05",
+              "type": "text",
+              "title": "Serviceübergabe R-52",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Bestellnummer: R-52\nTisch: 6\nGast: Frau Aydin\nSpeise: Gemüsesuppe\nGetränk: Mineralwasser\nZutatenfrage: Milch in der Suppe\nStatus: Rückmeldung der Küche ausstehend",
+              "instruction": "Write 45–65 words: reference, table, guest order, ingredient question, pending confirmation and next step.",
+              "model": "Für Tisch 6 wurde unter R-52 eine Gemüsesuppe und ein Mineralwasser bestellt. Frau Aydin möchte wissen, ob die Suppe Milch enthält. Eine bestätigte Auskunft der Küche liegt noch nicht vor. Bitte klären Sie die Zutatenfrage mit der Küche und informieren Sie den Gast vor dem Servieren der Suppe.",
+              "checklist": [
+                "Order reference and table",
+                "Both ordered items",
+                "Ingredient question",
+                "Pending confirmation and next step"
+              ],
+              "grammar": {
+                "title": "Polite service requests",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Geduld. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Antwort ___, melde ich mich. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bestellung wurde ___. (notieren)",
+                    "accepted": [
+                      "notiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -9197,6 +9696,504 @@
                     "prompt": "Die Rückmeldung erfolgt ___ Donnerstag. (am/um)",
                     "accepted": [
                       "am"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch05",
+          "title": "Technische Dokumentation",
+          "english": "Technical documentation",
+          "objectives": [
+            "Interpret Dokumentationsreview D-58 · Benutzerhandbuch.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Dokumentationsreview D-58 · Benutzerhandbuch",
+            "scenario": "Sie überarbeiten die Anleitung für ein internes Schulungsportal. Die Version 1.2 wurde als Entwurf gespeichert. Eine veraltete Bildschirmbeschreibung soll korrigiert werden. Die fachliche Freigabe steht aus. Klären Sie die Änderung, dokumentieren Sie die Version und kennzeichnen Sie den Entwurf korrekt.",
+            "outcome": "Ein nachvollziehbarer Änderungsvermerk und eine Anfrage zur fachlichen Prüfung."
+          },
+          "lecture": {
+            "title": "Technische Dokumentation",
+            "url": "",
+            "notes": [
+              "Technical documentation should identify audience, purpose, scope, version and approval status. A draft is not a released manual.",
+              "Use nominalisations to make concise headings: aktualisieren → die Aktualisierung; prüfen → die Prüfung. In full sentences prefer clear verbs if they are easier to understand.",
+              "Use passive forms when the document is the focus: Die Beschreibung wurde überarbeitet. Der Entwurf wird geprüft. Use precise qualifiers for planned and completed changes.",
+              "Use relative clauses to identify the relevant section: Der Abschnitt, der die Profilübersicht beschreibt, wird aktualisiert. Do not fabricate UI behavior or imply that a draft has been approved."
+            ],
+            "workplaceDocument": {
+              "title": "Dokumentationsreview D-58 · Benutzerhandbuch",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Dokument",
+                  "D-58"
+                ],
+                [
+                  "Produkt",
+                  "Schulungsportal"
+                ],
+                [
+                  "Version",
+                  "1.2"
+                ],
+                [
+                  "Abschnitt",
+                  "Profilübersicht"
+                ],
+                [
+                  "Änderung",
+                  "Bildschirmbeschreibung aktualisieren"
+                ],
+                [
+                  "Reviewer",
+                  "Herr Novak"
+                ],
+                [
+                  "Status",
+                  "Entwurf · Freigabe ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Novak · Reviewer",
+                "line": "Guten Morgen, welches Dokument bearbeiten Sie?"
+              },
+              {
+                "speaker": "IT-Dokumentationsmitarbeiter/in",
+                "line": "Ich bearbeite das Benutzerhandbuch D-58 für das Schulungsportal."
+              },
+              {
+                "speaker": "Herr Novak · Reviewer",
+                "line": "Welche Version liegt vor?"
+              },
+              {
+                "speaker": "IT-Dokumentationsmitarbeiter/in",
+                "line": "Version 1.2 liegt als Entwurf vor."
+              },
+              {
+                "speaker": "Herr Novak · Reviewer",
+                "line": "Welcher Abschnitt muss überarbeitet werden?"
+              },
+              {
+                "speaker": "IT-Dokumentationsmitarbeiter/in",
+                "line": "Der Abschnitt, der die Profilübersicht beschreibt, enthält eine veraltete Bildschirmbeschreibung."
+              },
+              {
+                "speaker": "Herr Novak · Reviewer",
+                "line": "Ist die neue Beschreibung bereits fachlich freigegeben?"
+              },
+              {
+                "speaker": "IT-Dokumentationsmitarbeiter/in",
+                "line": "Nein, die Freigabe steht noch aus. Könnten Sie die aktualisierte Beschreibung prüfen?"
+              },
+              {
+                "speaker": "Herr Novak · Reviewer",
+                "line": "Wie dokumentieren Sie den nächsten Schritt?"
+              },
+              {
+                "speaker": "IT-Dokumentationsmitarbeiter/in",
+                "line": "Ich ergänze den Änderungsvermerk und vermerke Ihre ausstehende Prüfung. Die Version bleibt ein Entwurf."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Nominalisation and passive",
+              "rule": "die Aktualisierung / die Prüfung; werden + Partizip II",
+              "structure": "die Aktualisierung / die Prüfung; werden + Partizip II",
+              "examples": [
+                "Die Beschreibung wird aktualisiert.",
+                "Die Aktualisierung steht aus."
+              ],
+              "contrast": "Die Beschreibung wird aktualisiert. / Die Aktualisierung steht aus.",
+              "mistake": "Die Beschreibung wird aktualisieren.",
+              "correction": "Die Beschreibung wird aktualisiert.",
+              "practice": "Write a status line for a planned documentation change."
+            },
+            {
+              "title": "Relative clauses",
+              "rule": "relative pronoun agrees with antecedent; case determined by clause; verb-final",
+              "structure": "relative pronoun agrees with antecedent; case determined by clause; verb-final",
+              "examples": [
+                "Der Abschnitt, der die Profilübersicht beschreibt, wird geprüft."
+              ],
+              "contrast": "Der Abschnitt, der die Profilübersicht beschreibt, wird geprüft.",
+              "mistake": "Der Abschnitt, der beschreibt die Profilübersicht, wird geprüft.",
+              "correction": "Der Abschnitt, der die Profilübersicht beschreibt, wird geprüft.",
+              "practice": "Identify the relevant section unambiguously."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Benutzerhandbuch",
+              "user manual"
+            ],
+            [
+              "die Bildschirmbeschreibung",
+              "screen description"
+            ],
+            [
+              "der Änderungsvermerk",
+              "change note"
+            ],
+            [
+              "die Version",
+              "version"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "der Abschnitt",
+              "section"
+            ],
+            [
+              "die Zielgruppe",
+              "target audience"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Aktualisierung",
+              "update"
+            ],
+            [
+              "die Beschreibung",
+              "description"
+            ],
+            [
+              "die Profilübersicht",
+              "profile overview"
+            ],
+            [
+              "die Anleitung",
+              "guide"
+            ],
+            [
+              "der Hinweis",
+              "note"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "die Überarbeitung",
+              "revision"
+            ],
+            [
+              "der Stand",
+              "status"
+            ],
+            [
+              "die Veröffentlichung",
+              "publication"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Benutzerhandbuch": {
+              "forms": "die Benutzerhandbücher",
+              "example": "Das Benutzerhandbuch wird überarbeitet."
+            },
+            "die Bildschirmbeschreibung": {
+              "forms": "die Bildschirmbeschreibungen",
+              "example": "Die Bildschirmbeschreibung ist veraltet."
+            },
+            "der Änderungsvermerk": {
+              "forms": "die Änderungsvermerke",
+              "example": "Ich ergänze einen Änderungsvermerk."
+            },
+            "die Version": {
+              "forms": "die Versionen",
+              "example": "Version 1.2 ist ein Entwurf."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch05-task01",
+              "type": "speaking",
+              "title": "Technische Dokumentation – KI-Sprechen",
+              "format": "Dokumentationsreview D-58 · Benutzerhandbuch",
+              "situation": "Ihre Rolle: IT-Dokumentationsmitarbeiter/in. Sie überarbeiten die Anleitung für ein internes Schulungsportal. Die Version 1.2 wurde als Entwurf gespeichert. Eine veraltete Bildschirmbeschreibung soll korrigiert werden. Die fachliche Freigabe steht aus. Klären Sie die Änderung, dokumentieren Sie die Version und kennzeichnen Sie den Entwurf korrekt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Dokumentationsmitarbeiter/in",
+                "partner": "Herr Novak · Reviewer",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, welches Dokument bearbeiten Sie?",
+                    "hint": "Nennen Sie D-58 und das Produkt.",
+                    "criterion": "Dokument und Produkt"
+                  },
+                  {
+                    "prompt": "Welche Version liegt vor?",
+                    "hint": "Nennen Sie Version 1.2 und ihren Entwurfsstatus.",
+                    "criterion": "Version und Entwurf"
+                  },
+                  {
+                    "prompt": "Welcher Abschnitt muss überarbeitet werden?",
+                    "hint": "Nennen Sie die Profilübersicht und die Bildschirmbeschreibung.",
+                    "criterion": "Abschnitt und Änderung"
+                  },
+                  {
+                    "prompt": "Ist die neue Beschreibung bereits fachlich freigegeben?",
+                    "hint": "Verneinen Sie und bitten Sie um Prüfung.",
+                    "criterion": "Keine falsche Freigabe"
+                  },
+                  {
+                    "prompt": "Wie dokumentieren Sie den nächsten Schritt?",
+                    "hint": "Nennen Sie Änderungsvermerk, Reviewer und Status.",
+                    "criterion": "Nächster Schritt und Status"
+                  }
+                ]
+              },
+              "checklist": [
+                "Dokument und Produkt",
+                "Version und Entwurf",
+                "Abschnitt und Änderung",
+                "Keine falsche Freigabe",
+                "Nächster Schritt und Status"
+              ],
+              "model": "Ich bearbeite das Benutzerhandbuch D-58 für das Schulungsportal. Version 1.2 liegt als Entwurf vor. Der Abschnitt, der die Profilübersicht beschreibt, enthält eine veraltete Bildschirmbeschreibung. Nein, die Freigabe steht noch aus. Könnten Sie die aktualisierte Beschreibung prüfen? Ich ergänze den Änderungsvermerk und vermerke Ihre ausstehende Prüfung. Die Version bleibt ein Entwurf.",
+              "grammar": {
+                "title": "Nominalisation and passive",
+                "items": [
+                  {
+                    "prompt": "Die Beschreibung wird ___. (aktualisieren)",
+                    "accepted": [
+                      "aktualisiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Abschnitt, ___ die Profilübersicht beschreibt, wird geprüft. (Relativpronomen)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch05-task02",
+              "type": "text",
+              "title": "Änderung präzise beschreiben",
+              "format": "Berufliche Kurzantwort",
+              "situation": "D-58, Profilübersicht: Bildschirmbeschreibung veraltet.",
+              "instruction": "Write a change note identifying the section with a relative clause and the required change.",
+              "model": "Der Abschnitt, der die Profilübersicht beschreibt, enthält eine veraltete Bildschirmbeschreibung. Die Beschreibung soll aktualisiert und fachlich geprüft werden.",
+              "checklist": [
+                "Relative clause",
+                "Required change",
+                "Review"
+              ],
+              "grammar": {
+                "title": "Relative clauses",
+                "items": [
+                  {
+                    "prompt": "Die Version liegt als ___ vor. (Entwurf)",
+                    "accepted": [
+                      "Entwurf"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ eine Prüfung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Aktualisierung wurde noch nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch05-task03",
+              "type": "choice",
+              "title": "Entwurf veröffentlichen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Version 1.2 wurde gespeichert, aber die fachliche Freigabe fehlt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich veröffentliche die Version als freigegeben.",
+                "Ich kennzeichne Version 1.2 als Entwurf und bitte um Prüfung.",
+                "Ich entferne die Versionsnummer."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Nominalisation and passive",
+                "items": [
+                  {
+                    "prompt": "Das Dokument gehört ___ Schulungsportal. (zu + dem)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anleitung, ___ wir bearbeiten, ist veraltet. (Relativpronomen)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Angaben ___? (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch05-task04",
+              "type": "form",
+              "title": "Dokumentationsreview D-58 · Benutzerhandbuch",
+              "format": "Arbeitsdokument",
+              "situation": "Dokument: D-58\nProdukt: Schulungsportal\nVersion: 1.2\nAbschnitt: Profilübersicht\nÄnderung: Bildschirmbeschreibung aktualisieren\nReviewer: Herr Novak\nStatus: Entwurf · Freigabe ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Dokument",
+                  "accepted": [
+                    "D-58"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Produkt",
+                  "accepted": [
+                    "Schulungsportal"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Version",
+                  "accepted": [
+                    "1.2"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abschnitt",
+                  "accepted": [
+                    "Profilübersicht"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Änderung",
+                  "accepted": [
+                    "Bildschirmbeschreibung aktualisieren"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Reviewer",
+                  "accepted": [
+                    "Herr Novak"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Entwurf · Freigabe ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Relative clauses",
+                "items": [
+                  {
+                    "prompt": "Die Änderung wird im Vermerk ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ Ihre Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Freigabe ___, informieren wir das Team. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch05-task05",
+              "type": "text",
+              "title": "Dokumentationsreview anfordern",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Dokument: D-58\nProdukt: Schulungsportal\nVersion: 1.2\nAbschnitt: Profilübersicht\nÄnderung: Bildschirmbeschreibung aktualisieren\nReviewer: Herr Novak\nStatus: Entwurf · Freigabe ausstehend",
+              "instruction": "Write 60–80 words for D-58: product, version, affected section, required change, reviewer and pending approval.",
+              "model": "Guten Tag, Herr Novak, zum Benutzerhandbuch D-58 für das Schulungsportal liegt Version 1.2 als Entwurf vor. Der Abschnitt zur Profilübersicht enthält eine veraltete Bildschirmbeschreibung. Diese Beschreibung soll aktualisiert und der Änderungsvermerk ergänzt werden. Könnten Sie bitte die fachliche Richtigkeit der neuen Beschreibung prüfen? Die Freigabe steht noch aus. Bis zur bestätigten Prüfung bleibt die Version als Entwurf gekennzeichnet. Vielen Dank für Ihre Rückmeldung.",
+              "checklist": [
+                "Document and version",
+                "Section and required change",
+                "Review request",
+                "Draft status"
+              ],
+              "grammar": {
+                "title": "Nominalisation and passive",
+                "items": [
+                  {
+                    "prompt": "Der Entwurf wurde ___. (speichern)",
+                    "accepted": [
+                      "gespeichert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Version ist noch nicht zur Veröffentlichung ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Bildschirmbeschreibung überarbeiten. (sollen)",
+                    "accepted": [
+                      "sollen"
                     ]
                   }
                 ]
@@ -11206,6 +12203,503 @@
               }
             }
           ]
+        },
+        {
+          "id": "engineering-ch05",
+          "title": "Qualitätskontrolle und Prüfberichte",
+          "english": "Quality control and inspection reports",
+          "objectives": [
+            "Interpret Prüfbericht Q-92 · Übungslos.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Prüfbericht Q-92 · Übungslos",
+            "scenario": "Ein fiktiver Prüfbericht dokumentiert zwölf Gehäuse. Bei zwei Gehäusen wurden sichtbare Kratzer erfasst. Die Bewertung ist noch nicht abgeschlossen. Beschreiben Sie die dokumentierten Beobachtungen, trennen Sie sie von der ausstehenden Entscheidung und erstellen Sie eine sachliche Meldung.",
+            "outcome": "Ein sprachlich präziser Prüfbericht mit Beobachtungen und offenem Bewertungsstatus."
+          },
+          "lecture": {
+            "title": "Qualitätskontrolle und Prüfberichte",
+            "url": "",
+            "notes": [
+              "A report separates observation (what was recorded), evaluation (what the responsible team concludes) and decision (what is approved). Do not label a component defective or acceptable without an authorized assessment.",
+              "Use the past passive for documented events: Bei zwei Gehäusen wurden Kratzer festgestellt. The present passive describes an ongoing action: Die Beobachtung wird geprüft.",
+              "Use bei + dative to locate an observation among items. Quantities and batch numbers make reports traceable; do not add unrecorded measurements.",
+              "This is a fictional language exercise, not a quality-control procedure. Refer any real technical assessment to qualified staff and approved processes."
+            ],
+            "workplaceDocument": {
+              "title": "Prüfbericht Q-92 · Übungslos",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Bericht",
+                  "Q-92"
+                ],
+                [
+                  "Los",
+                  "L-11"
+                ],
+                [
+                  "Bauteil",
+                  "Gehäuse"
+                ],
+                [
+                  "Dokumentierte Menge",
+                  "12 Stück"
+                ],
+                [
+                  "Beobachtung",
+                  "2 Gehäuse mit sichtbaren Kratzern"
+                ],
+                [
+                  "Bewertung",
+                  "ausstehend"
+                ],
+                [
+                  "Zuständig",
+                  "Frau Meier"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Meier · Qualitätskoordination",
+                "line": "Welchen Bericht haben Sie vorliegen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Dokumentation",
+                "line": "Ich habe den Prüfbericht Q-92 für Los L-11 vorliegen."
+              },
+              {
+                "speaker": "Frau Meier · Qualitätskoordination",
+                "line": "Wie viele Gehäuse wurden dokumentiert?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Dokumentation",
+                "line": "Zwölf Gehäuse wurden dokumentiert."
+              },
+              {
+                "speaker": "Frau Meier · Qualitätskoordination",
+                "line": "Was wurde an den Gehäusen beobachtet?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Dokumentation",
+                "line": "Bei zwei Gehäusen wurden sichtbare Kratzer festgestellt."
+              },
+              {
+                "speaker": "Frau Meier · Qualitätskoordination",
+                "line": "Ist die Bewertung abgeschlossen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Dokumentation",
+                "line": "Nein, die Bewertung steht noch aus."
+              },
+              {
+                "speaker": "Frau Meier · Qualitätskoordination",
+                "line": "Wie geht die Meldung weiter?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Dokumentation",
+                "line": "Ich leite die Beobachtung an Frau Meier zur Qualitätskoordination weiter und vermerke die ausstehende Bewertung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Past passive for observations",
+              "rule": "wurde/wurden + Partizip II",
+              "structure": "wurde/wurden + Partizip II",
+              "examples": [
+                "Bei zwei Gehäusen wurden Kratzer festgestellt."
+              ],
+              "contrast": "Bei zwei Gehäusen wurden Kratzer festgestellt.",
+              "mistake": "Bei zwei Gehäusen wurden Kratzer feststellen.",
+              "correction": "Bei zwei Gehäusen wurden Kratzer festgestellt.",
+              "practice": "Report a documented observation without adding a conclusion."
+            },
+            {
+              "title": "Concessive clauses",
+              "rule": "obwohl + verb-final; trotzdem + verb-second",
+              "structure": "obwohl + verb-final; trotzdem + verb-second",
+              "examples": [
+                "Obwohl Kratzer festgestellt wurden, ist die Bewertung noch offen."
+              ],
+              "contrast": "Obwohl Kratzer festgestellt wurden, ist die Bewertung noch offen.",
+              "mistake": "Obwohl wurden Kratzer festgestellt, ist die Bewertung offen.",
+              "correction": "Obwohl Kratzer festgestellt wurden, ist die Bewertung offen.",
+              "practice": "Distinguish observation from pending evaluation."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Prüfbericht",
+              "inspection report"
+            ],
+            [
+              "der Kratzer",
+              "scratch"
+            ],
+            [
+              "das Los",
+              "batch"
+            ],
+            [
+              "die Bewertung",
+              "evaluation"
+            ],
+            [
+              "die Qualitätskontrolle",
+              "quality control"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "die Abweichung",
+              "deviation"
+            ],
+            [
+              "das Gehäuse",
+              "housing"
+            ],
+            [
+              "die Oberfläche",
+              "surface"
+            ],
+            [
+              "die Stückzahl",
+              "quantity"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Befund",
+              "finding"
+            ],
+            [
+              "die Entscheidung",
+              "decision"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Zustand",
+              "condition"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Prüfbericht": {
+              "forms": "die Prüfberichte",
+              "example": "Der Prüfbericht enthält die Beobachtung."
+            },
+            "der Kratzer": {
+              "forms": "die Kratzer",
+              "example": "Bei zwei Gehäusen wurden Kratzer festgestellt."
+            },
+            "das Los": {
+              "forms": "die Lose",
+              "example": "Die Beobachtung betrifft Los L-11."
+            },
+            "die Bewertung": {
+              "forms": "die Bewertungen",
+              "example": "Die Bewertung steht noch aus."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch05-task01",
+              "type": "speaking",
+              "title": "Qualitätskontrolle und Prüfberichte – KI-Sprechen",
+              "format": "Prüfbericht Q-92 · Übungslos",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Dokumentation. Ein fiktiver Prüfbericht dokumentiert zwölf Gehäuse. Bei zwei Gehäusen wurden sichtbare Kratzer erfasst. Die Bewertung ist noch nicht abgeschlossen. Beschreiben Sie die dokumentierten Beobachtungen, trennen Sie sie von der ausstehenden Entscheidung und erstellen Sie eine sachliche Meldung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Dokumentation",
+                "partner": "Frau Meier · Qualitätskoordination",
+                "turns": [
+                  {
+                    "prompt": "Welchen Bericht haben Sie vorliegen?",
+                    "hint": "Nennen Sie Bericht und Los.",
+                    "criterion": "Bericht und Los"
+                  },
+                  {
+                    "prompt": "Wie viele Gehäuse wurden dokumentiert?",
+                    "hint": "Nennen Sie die dokumentierte Menge.",
+                    "criterion": "Menge"
+                  },
+                  {
+                    "prompt": "Was wurde an den Gehäusen beobachtet?",
+                    "hint": "Nennen Sie die zwei Gehäuse mit sichtbaren Kratzern.",
+                    "criterion": "Beobachtung"
+                  },
+                  {
+                    "prompt": "Ist die Bewertung abgeschlossen?",
+                    "hint": "Verneinen Sie und nennen Sie den offenen Status.",
+                    "criterion": "Keine erfundene Bewertung"
+                  },
+                  {
+                    "prompt": "Wie geht die Meldung weiter?",
+                    "hint": "Nennen Sie Frau Meier und den nächsten dokumentierten Schritt.",
+                    "criterion": "Zuständigkeit und Status"
+                  }
+                ]
+              },
+              "checklist": [
+                "Bericht und Los",
+                "Menge",
+                "Beobachtung",
+                "Keine erfundene Bewertung",
+                "Zuständigkeit und Status"
+              ],
+              "model": "Ich habe den Prüfbericht Q-92 für Los L-11 vorliegen. Zwölf Gehäuse wurden dokumentiert. Bei zwei Gehäusen wurden sichtbare Kratzer festgestellt. Nein, die Bewertung steht noch aus. Ich leite die Beobachtung an Frau Meier zur Qualitätskoordination weiter und vermerke die ausstehende Bewertung.",
+              "grammar": {
+                "title": "Past passive for observations",
+                "items": [
+                  {
+                    "prompt": "Bei zwei Gehäusen ___ Kratzer festgestellt. (werden, Präteritum)",
+                    "accepted": [
+                      "wurden"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Bericht wurde ___. (erstellen)",
+                    "accepted": [
+                      "erstellt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bewertung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch05-task02",
+              "type": "text",
+              "title": "Beobachtung formulieren",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Los L-11: 12 Gehäuse, 2 mit sichtbaren Kratzern.",
+              "instruction": "Write two factual passive sentences recording the quantity and observation.",
+              "model": "Zwölf Gehäuse wurden dokumentiert. Bei zwei Gehäusen wurden sichtbare Kratzer festgestellt.",
+              "checklist": [
+                "Correct quantities",
+                "Passive",
+                "Neutral observation"
+              ],
+              "grammar": {
+                "title": "Concessive clauses",
+                "items": [
+                  {
+                    "prompt": "Die Beobachtung betrifft ___ Los L-11. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Obwohl Kratzer festgestellt ___, bleibt die Bewertung offen. (werden, Präteritum)",
+                    "accepted": [
+                      "wurden"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Bericht. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch05-task03",
+              "type": "choice",
+              "title": "Bewertung ausstehend",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Bericht enthält Kratzer, aber keine bestätigte Qualitätsentscheidung.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erteile eine Freigabe.",
+                "Ich ändere die dokumentierte Menge.",
+                "Ich dokumentiere die Beobachtung und verweise auf die ausstehende Bewertung."
+              ],
+              "correct": 2,
+              "grammar": {
+                "title": "Past passive for observations",
+                "items": [
+                  {
+                    "prompt": "Die Beobachtung wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Bewertung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Frau Meier ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch05-task04",
+              "type": "form",
+              "title": "Prüfbericht Q-92 · Übungslos",
+              "format": "Arbeitsdokument",
+              "situation": "Bericht: Q-92\nLos: L-11\nBauteil: Gehäuse\nDokumentierte Menge: 12 Stück\nBeobachtung: 2 Gehäuse mit sichtbaren Kratzern\nBewertung: ausstehend\nZuständig: Frau Meier",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Bericht",
+                  "accepted": [
+                    "Q-92"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Los",
+                  "accepted": [
+                    "L-11"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Bauteil",
+                  "accepted": [
+                    "Gehäuse"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Dokumentierte Menge",
+                  "accepted": [
+                    "12 Stück"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Beobachtung",
+                  "accepted": [
+                    "2 Gehäuse mit sichtbaren Kratzern"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Bewertung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Frau Meier"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Concessive clauses",
+                "items": [
+                  {
+                    "prompt": "Zwölf Gehäuse wurden ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Bei ___ Gehäusen wurden Kratzer festgestellt. (zwei)",
+                    "accepted": [
+                      "zwei"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Freigabe ist nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch05-task05",
+              "type": "text",
+              "title": "Sachlicher Prüfbericht Q-92",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Bericht: Q-92\nLos: L-11\nBauteil: Gehäuse\nDokumentierte Menge: 12 Stück\nBeobachtung: 2 Gehäuse mit sichtbaren Kratzern\nBewertung: ausstehend\nZuständig: Frau Meier",
+              "instruction": "Write 50–70 words: report, batch, component, quantity, observation, pending evaluation and responsible contact.",
+              "model": "Der Prüfbericht Q-92 betrifft Los L-11 mit zwölf dokumentierten Gehäusen. Bei zwei Gehäusen wurden sichtbare Kratzer festgestellt. Weitere technische Bewertungen wurden noch nicht bestätigt. Die Beobachtungen werden daher ohne zusätzliche Schlussfolgerung im Bericht festgehalten. Frau Meier ist für die Qualitätskoordination zuständig. Die Meldung wird an sie weitergegeben; die Bewertung steht noch aus.",
+              "checklist": [
+                "Report and batch",
+                "Quantity and observation",
+                "No invented evaluation",
+                "Responsible contact"
+              ],
+              "grammar": {
+                "title": "Past passive for observations",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Meldung wird an Frau Meier ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bewertung bleibt ___. (offen)",
+                    "accepted": [
+                      "offen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -13204,6 +14698,516 @@
                     "prompt": "Die Sitzung wurde ___. (beenden)",
                     "accepted": [
                       "beendet"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "business-ch05",
+          "title": "Angebote und Bestellungen",
+          "english": "Quotations and orders",
+          "objectives": [
+            "Interpret Angebot A-76 · Büromaterial.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Angebot A-76 · Büromaterial",
+            "scenario": "Ein Lieferant bietet 30 Notizbücher zu je 4 Euro an. Hinzu kommen 10 Euro Versand. Das Angebot ist bis 20. Juli gültig, der Liefertermin wurde noch nicht bestätigt. Prüfen Sie die Angaben, klären Sie den Liefertermin und unterscheiden Sie Angebot und verbindliche Bestellung.",
+            "outcome": "Eine präzise Angebotsrückfrage und eine interne Zusammenfassung ohne unbeauftragte Bestellung."
+          },
+          "lecture": {
+            "title": "Angebote und Bestellungen",
+            "url": "",
+            "notes": [
+              "An Angebot states proposed terms; a Bestellung communicates a purchase order. In this fictional case you have no authorization to place the order. Ask for confirmation before promising anything.",
+              "Je Stück expresses unit price. In this example 30 × 4 Euro plus 10 Euro shipping is 130 Euro. No tax information is supplied: do not invent a tax treatment.",
+              "Use sofern or falls to state a condition, and Konjunktiv II to phrase an enquiry: Könnten Sie uns mitteilen, bis wann …?",
+              "An internal comparison should identify total, validity, missing delivery date and next action. At B2–C1 use concise contrast: Während der Preis feststeht, bleibt der Liefertermin offen."
+            ],
+            "workplaceDocument": {
+              "title": "Angebot A-76 · Büromaterial",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Angebotsnummer",
+                  "A-76"
+                ],
+                [
+                  "Artikel",
+                  "Notizbuch"
+                ],
+                [
+                  "Menge",
+                  "30 Stück"
+                ],
+                [
+                  "Einzelpreis",
+                  "4 €"
+                ],
+                [
+                  "Versandkosten",
+                  "10 €"
+                ],
+                [
+                  "Summe laut Angebot",
+                  "130 €"
+                ],
+                [
+                  "Gültig bis",
+                  "20. Juli"
+                ],
+                [
+                  "Liefertermin",
+                  "nicht bestätigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Wagner · Lieferant",
+                "line": "Guten Tag, Sie haben unser Angebot A-76 erhalten?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Einkauf",
+                "line": "Ja, vielen Dank. Das Angebot betrifft 30 Notizbücher."
+              },
+              {
+                "speaker": "Herr Wagner · Lieferant",
+                "line": "Der Einzelpreis beträgt vier Euro."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Einkauf",
+                "line": "Könnten Sie die Versandkosten bestätigen?"
+              },
+              {
+                "speaker": "Herr Wagner · Lieferant",
+                "line": "Zehn Euro. Der Gesamtbetrag beträgt 130 Euro."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Einkauf",
+                "line": "Vielen Dank, also 130 Euro laut Angebot. Bis wann ist es gültig?"
+              },
+              {
+                "speaker": "Herr Wagner · Lieferant",
+                "line": "Bis zum 20. Juli. Einen Liefertermin kann ich noch nicht nennen."
+              },
+              {
+                "speaker": "Sachbearbeiter/in Einkauf",
+                "line": "Könnten Sie uns den Liefertermin schriftlich bestätigen, sobald er feststeht?"
+              },
+              {
+                "speaker": "Herr Wagner · Lieferant",
+                "line": "Möchten Sie die Bestellung gleich auslösen?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Einkauf",
+                "line": "Nein, wir prüfen das Angebot intern. Eine Bestellung wurde noch nicht freigegeben."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Conditions and formal enquiries",
+              "rule": "falls / sofern + verb-final; könnten + infinitive",
+              "structure": "falls / sofern + verb-final; könnten + infinitive",
+              "examples": [
+                "Falls der Liefertermin feststeht, bitten wir um Bestätigung."
+              ],
+              "contrast": "Falls der Liefertermin feststeht, bitten wir um Bestätigung.",
+              "mistake": "Falls der Liefertermin steht fest, bitten wir um Bestätigung.",
+              "correction": "Falls der Liefertermin feststeht, bitten wir um Bestätigung.",
+              "practice": "Request confirmation before a purchase decision."
+            },
+            {
+              "title": "Price expressions and contrast",
+              "rule": "je + unit; zuzüglich + genitive; während + verb-final",
+              "structure": "je + unit; zuzüglich + genitive; während + verb-final",
+              "examples": [
+                "Der Preis beträgt 4 Euro je Stück, zuzüglich der Versandkosten.",
+                "Während der Preis feststeht, bleibt der Liefertermin offen."
+              ],
+              "contrast": "Der Preis beträgt 4 Euro je Stück, zuzüglich der Versandkosten. / Während der Preis feststeht, bleibt der Liefertermin offen.",
+              "mistake": "Während der Preis steht fest, bleibt der Termin offen.",
+              "correction": "Während der Preis feststeht, bleibt der Termin offen.",
+              "practice": "Summarise confirmed and missing quotation terms."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Angebot",
+              "quotation"
+            ],
+            [
+              "der Einzelpreis",
+              "unit price"
+            ],
+            [
+              "die Versandkosten",
+              "shipping costs"
+            ],
+            [
+              "die Bestellung",
+              "purchase order"
+            ],
+            [
+              "die Angebotsnummer",
+              "quotation number"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Artikel",
+              "item"
+            ],
+            [
+              "der Gesamtbetrag",
+              "total amount"
+            ],
+            [
+              "die Gültigkeit",
+              "validity"
+            ],
+            [
+              "der Liefertermin",
+              "delivery date"
+            ],
+            [
+              "die Kondition",
+              "term"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Einkauf",
+              "purchasing"
+            ],
+            [
+              "der Lieferant",
+              "supplier"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "die Entscheidung",
+              "decision"
+            ],
+            [
+              "die Zahlungsbedingung",
+              "payment term"
+            ],
+            [
+              "der Angebotsvergleich",
+              "quotation comparison"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Angebot": {
+              "forms": "die Angebote",
+              "example": "Das Angebot ist bis 20. Juli gültig."
+            },
+            "der Einzelpreis": {
+              "forms": "die Einzelpreise",
+              "example": "Der Einzelpreis beträgt vier Euro."
+            },
+            "die Versandkosten": {
+              "forms": "Plural",
+              "example": "Die Versandkosten betragen zehn Euro."
+            },
+            "die Bestellung": {
+              "forms": "die Bestellungen",
+              "example": "Eine Bestellung wurde noch nicht ausgelöst."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch05-task01",
+              "type": "speaking",
+              "title": "Angebote und Bestellungen – KI-Sprechen",
+              "format": "Angebot A-76 · Büromaterial",
+              "situation": "Ihre Rolle: Sachbearbeiter/in Einkauf. Ein Lieferant bietet 30 Notizbücher zu je 4 Euro an. Hinzu kommen 10 Euro Versand. Das Angebot ist bis 20. Juli gültig, der Liefertermin wurde noch nicht bestätigt. Prüfen Sie die Angaben, klären Sie den Liefertermin und unterscheiden Sie Angebot und verbindliche Bestellung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in Einkauf",
+                "partner": "Herr Wagner · Lieferant",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, Sie haben unser Angebot A-76 erhalten?",
+                    "hint": "Bestätigen Sie den Eingang und nennen Sie den Artikel.",
+                    "criterion": "Referenz und Artikel"
+                  },
+                  {
+                    "prompt": "Der Einzelpreis beträgt vier Euro.",
+                    "hint": "Fragen Sie nach den Versandkosten.",
+                    "criterion": "Versandkosten erfragen"
+                  },
+                  {
+                    "prompt": "Zehn Euro. Der Gesamtbetrag beträgt 130 Euro.",
+                    "hint": "Wiederholen Sie die Summe und fragen Sie nach der Gültigkeit.",
+                    "criterion": "Summe und Gültigkeit"
+                  },
+                  {
+                    "prompt": "Bis zum 20. Juli. Einen Liefertermin kann ich noch nicht nennen.",
+                    "hint": "Bitten Sie um schriftliche Bestätigung des Liefertermins.",
+                    "criterion": "Liefertermin offen"
+                  },
+                  {
+                    "prompt": "Möchten Sie die Bestellung gleich auslösen?",
+                    "hint": "Erklären Sie, dass zunächst eine interne Entscheidung erforderlich ist.",
+                    "criterion": "Keine unbeauftragte Bestellung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Artikel",
+                "Versandkosten erfragen",
+                "Summe und Gültigkeit",
+                "Liefertermin offen",
+                "Keine unbeauftragte Bestellung"
+              ],
+              "model": "Ja, vielen Dank. Das Angebot betrifft 30 Notizbücher. Könnten Sie die Versandkosten bestätigen? Vielen Dank, also 130 Euro laut Angebot. Bis wann ist es gültig? Könnten Sie uns den Liefertermin schriftlich bestätigen, sobald er feststeht? Nein, wir prüfen das Angebot intern. Eine Bestellung wurde noch nicht freigegeben.",
+              "grammar": {
+                "title": "Conditions and formal enquiries",
+                "items": [
+                  {
+                    "prompt": "Der Preis beträgt vier Euro ___ Stück. (je/bei)",
+                    "accepted": [
+                      "je"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gesamtbetrag ___ 130 Euro. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Angebot ist ___ 20. Juli gültig. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch05-task02",
+              "type": "text",
+              "title": "Angebotsdaten zusammenfassen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "30 Notizbücher zu je 4 Euro, 10 Euro Versand, Liefertermin offen.",
+              "instruction": "Write two sentences stating the quoted total and contrasting the missing delivery date.",
+              "model": "Der Gesamtbetrag laut Angebot beträgt 130 Euro einschließlich Versand. Während der Preis feststeht, ist der Liefertermin noch nicht bestätigt.",
+              "checklist": [
+                "Correct total",
+                "Delivery pending",
+                "Contrast"
+              ],
+              "grammar": {
+                "title": "Price expressions and contrast",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ Bestätigung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Falls der Liefertermin ___, informieren Sie uns. (feststehen)",
+                    "accepted": [
+                      "feststeht"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Bestellung wurde noch nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch05-task03",
+              "type": "choice",
+              "title": "Verbindliche Bestellung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Lieferant bittet um sofortige Bestellung. Sie haben nur den Auftrag, Angebote zu vergleichen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestelle sofort verbindlich.",
+                "Ich erkläre, dass das Angebot zunächst intern geprüft wird.",
+                "Ich bestätige eine Zahlung."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Conditions and formal enquiries",
+                "items": [
+                  {
+                    "prompt": "Wir benötigen 30 ___. (Notizbuch, Plural)",
+                    "accepted": [
+                      "Notizbücher"
+                    ]
+                  },
+                  {
+                    "prompt": "Während der Preis feststeht, ___ der Termin offen. (bleiben)",
+                    "accepted": [
+                      "bleibt"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Versandkosten ___? (bestätigen)",
+                    "accepted": [
+                      "bestätigen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch05-task04",
+              "type": "form",
+              "title": "Angebot A-76 · Büromaterial",
+              "format": "Arbeitsdokument",
+              "situation": "Angebotsnummer: A-76\nArtikel: Notizbuch\nMenge: 30 Stück\nEinzelpreis: 4 €\nVersandkosten: 10 €\nSumme laut Angebot: 130 €\nGültig bis: 20. Juli\nLiefertermin: nicht bestätigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Angebotsnummer",
+                  "accepted": [
+                    "A-76"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Artikel",
+                  "accepted": [
+                    "Notizbuch"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Menge",
+                  "accepted": [
+                    "30 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Einzelpreis",
+                  "accepted": [
+                    "4 €"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Versandkosten",
+                  "accepted": [
+                    "10 €"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Summe laut Angebot",
+                  "accepted": [
+                    "130 €"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gültig bis",
+                  "accepted": [
+                    "20. Juli"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Liefertermin",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Price expressions and contrast",
+                "items": [
+                  {
+                    "prompt": "Der Betrag versteht sich zuzüglich ___ Versandkosten. (die, Genitiv Plural)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anfrage bezieht sich ___ A-76. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Entscheidung liegt bei ___ Einkauf. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch05-task05",
+              "type": "text",
+              "title": "Interne Angebotsübersicht A-76",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Angebotsnummer: A-76\nArtikel: Notizbuch\nMenge: 30 Stück\nEinzelpreis: 4 €\nVersandkosten: 10 €\nSumme laut Angebot: 130 €\nGültig bis: 20. Juli\nLiefertermin: nicht bestätigt",
+              "instruction": "Write 70–90 words summarising reference, article, quantity, unit price, shipping, quoted total, validity and pending delivery date. State that no order is authorized.",
+              "model": "Zum Angebot A-76 liegen folgende Konditionen vor: Der Lieferant bietet 30 Notizbücher zu einem Einzelpreis von vier Euro an. Zuzüglich zehn Euro Versandkosten ergibt sich laut Angebot ein Gesamtbetrag von 130 Euro. Das Angebot ist bis zum 20. Juli gültig. Während die genannten Preise vorliegen, wurde der Liefertermin noch nicht bestätigt. Wir bitten um eine schriftliche Rückmeldung zum Liefertermin und prüfen anschließend das Angebot intern. Eine verbindliche Bestellung wurde bisher nicht freigegeben.",
+              "checklist": [
+                "Reference and quantities",
+                "Unit price and total",
+                "Validity",
+                "Pending delivery",
+                "No order"
+              ],
+              "grammar": {
+                "title": "Conditions and formal enquiries",
+                "items": [
+                  {
+                    "prompt": "Sobald die Auskunft ___, prüfen wir das Angebot. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir haben noch ___ Bestellung ausgelöst. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Angebot wird intern ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
                     ]
                   }
                 ]
@@ -15217,6 +17221,506 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch05",
+          "title": "Transportaufträge verstehen",
+          "english": "Understanding transport orders",
+          "objectives": [
+            "Interpret Transportauftrag T-45 · Lieferung Nord.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Transportauftrag T-45 · Lieferung Nord",
+            "scenario": "Für den fiktiven Transportauftrag T-45 sind fünf Kartons von Kassel nach Hannover vorgesehen. Die Abholung ist für Dienstag um 09 Uhr geplant, die Zustellung für 14–16 Uhr. Der Empfänger hat das Zeitfenster noch nicht bestätigt. Klären Sie die Daten und melden Sie den offenen Punkt.",
+            "outcome": "Ein klarer Transportvermerk mit Abholort, Ziel, Menge und unbestätigtem Zeitfenster."
+          },
+          "lecture": {
+            "title": "Transportaufträge verstehen",
+            "url": "",
+            "notes": [
+              "A transport order describes a planned movement. Abholung means pickup and Zustellung means delivery; neither is completed merely because it is scheduled.",
+              "Use von + city for origin, nach + city for destination, bei + person or company for a location associated with someone. Repeat the places and times clearly.",
+              "Use am for weekdays, um for a clock time and zwischen … und … or von … bis … for time windows.",
+              "A dispatch update should give the reference, package count, planned pickup/delivery and open confirmation. This lesson teaches communication, not routing, load securing or legal transport procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Transportauftrag T-45 · Lieferung Nord",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Auftrag",
+                  "T-45"
+                ],
+                [
+                  "Abholort",
+                  "Kassel"
+                ],
+                [
+                  "Zielort",
+                  "Hannover"
+                ],
+                [
+                  "Packstücke",
+                  "5 Kartons"
+                ],
+                [
+                  "Abholung",
+                  "Dienstag, 09 Uhr · geplant"
+                ],
+                [
+                  "Zustellung",
+                  "Dienstag, 14–16 Uhr · geplant"
+                ],
+                [
+                  "Empfängerbestätigung",
+                  "ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Yilmaz · Transportkoordination",
+                "line": "Welchen Transportauftrag bearbeiten Sie?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Ich bearbeite den Transportauftrag T-45."
+              },
+              {
+                "speaker": "Herr Yilmaz · Transportkoordination",
+                "line": "Wo beginnt und endet der Transport?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Die Sendung geht von Kassel nach Hannover."
+              },
+              {
+                "speaker": "Herr Yilmaz · Transportkoordination",
+                "line": "Wie viele Packstücke sind vorgesehen?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Fünf Kartons sind vorgesehen."
+              },
+              {
+                "speaker": "Herr Yilmaz · Transportkoordination",
+                "line": "Wann sind Abholung und Zustellung geplant?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Die Abholung ist Dienstag um neun Uhr geplant, die Zustellung zwischen 14 und 16 Uhr."
+              },
+              {
+                "speaker": "Herr Yilmaz · Transportkoordination",
+                "line": "Hat der Empfänger das Zeitfenster bestätigt?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Nein, die Bestätigung steht noch aus. Ich kläre das Zeitfenster mit der Transportkoordination."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Origin and destination",
+              "rule": "von + city; nach + city",
+              "structure": "von + city; nach + city",
+              "examples": [
+                "Die Sendung geht von Kassel nach Hannover."
+              ],
+              "contrast": "Die Sendung geht von Kassel nach Hannover.",
+              "mistake": "Die Sendung geht von Kassel in Hannover.",
+              "correction": "Die Sendung geht von Kassel nach Hannover.",
+              "practice": "State both locations."
+            },
+            {
+              "title": "Planned times",
+              "rule": "am + day; um + time; zwischen … und …",
+              "structure": "am + day; um + time; zwischen … und …",
+              "examples": [
+                "Die Abholung ist am Dienstag um neun Uhr geplant.",
+                "Die Zustellung ist zwischen 14 und 16 Uhr geplant."
+              ],
+              "contrast": "Die Abholung ist am Dienstag um neun Uhr geplant. / Die Zustellung ist zwischen 14 und 16 Uhr geplant.",
+              "mistake": "Die Abholung ist um Dienstag geplant.",
+              "correction": "Die Abholung ist am Dienstag geplant.",
+              "practice": "Describe the scheduled time window without claiming completion."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Transportauftrag",
+              "transport order"
+            ],
+            [
+              "der Abholort",
+              "pickup location"
+            ],
+            [
+              "die Zustellung",
+              "delivery"
+            ],
+            [
+              "das Zeitfenster",
+              "time window"
+            ],
+            [
+              "der Zielort",
+              "destination"
+            ],
+            [
+              "die Abholung",
+              "pickup"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "die Sendung",
+              "shipment"
+            ],
+            [
+              "das Packstück",
+              "package"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Disposition",
+              "dispatch coordination"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "der Fahrer",
+              "driver"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Transportkoordination",
+              "transport coordination"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Transportauftrag": {
+              "forms": "die Transportaufträge",
+              "example": "Der Transportauftrag trägt die Nummer T-45."
+            },
+            "der Abholort": {
+              "forms": "die Abholorte",
+              "example": "Der Abholort ist Kassel."
+            },
+            "die Zustellung": {
+              "forms": "die Zustellungen",
+              "example": "Die Zustellung ist für Dienstag geplant."
+            },
+            "das Zeitfenster": {
+              "forms": "die Zeitfenster",
+              "example": "Das Zeitfenster ist noch nicht bestätigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch05-task01",
+              "type": "speaking",
+              "title": "Transportaufträge verstehen – KI-Sprechen",
+              "format": "Transportauftrag T-45 · Lieferung Nord",
+              "situation": "Ihre Rolle: Dispositionsmitarbeiter/in. Für den fiktiven Transportauftrag T-45 sind fünf Kartons von Kassel nach Hannover vorgesehen. Die Abholung ist für Dienstag um 09 Uhr geplant, die Zustellung für 14–16 Uhr. Der Empfänger hat das Zeitfenster noch nicht bestätigt. Klären Sie die Daten und melden Sie den offenen Punkt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Dispositionsmitarbeiter/in",
+                "partner": "Herr Yilmaz · Transportkoordination",
+                "turns": [
+                  {
+                    "prompt": "Welchen Transportauftrag bearbeiten Sie?",
+                    "hint": "Nennen Sie die Nummer.",
+                    "criterion": "Auftragsnummer"
+                  },
+                  {
+                    "prompt": "Wo beginnt und endet der Transport?",
+                    "hint": "Nennen Sie Kassel und Hannover.",
+                    "criterion": "Abholort und Ziel"
+                  },
+                  {
+                    "prompt": "Wie viele Packstücke sind vorgesehen?",
+                    "hint": "Nennen Sie fünf Kartons.",
+                    "criterion": "Menge"
+                  },
+                  {
+                    "prompt": "Wann sind Abholung und Zustellung geplant?",
+                    "hint": "Nennen Sie Dienstag 09 Uhr und 14–16 Uhr.",
+                    "criterion": "Beide Zeiten"
+                  },
+                  {
+                    "prompt": "Hat der Empfänger das Zeitfenster bestätigt?",
+                    "hint": "Verneinen Sie und nennen Sie die nächste Rückfrage.",
+                    "criterion": "Offene Bestätigung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Auftragsnummer",
+                "Abholort und Ziel",
+                "Menge",
+                "Beide Zeiten",
+                "Offene Bestätigung"
+              ],
+              "model": "Ich bearbeite den Transportauftrag T-45. Die Sendung geht von Kassel nach Hannover. Fünf Kartons sind vorgesehen. Die Abholung ist Dienstag um neun Uhr geplant, die Zustellung zwischen 14 und 16 Uhr. Nein, die Bestätigung steht noch aus. Ich kläre das Zeitfenster mit der Transportkoordination.",
+              "grammar": {
+                "title": "Origin and destination",
+                "items": [
+                  {
+                    "prompt": "Die Sendung geht ___ Kassel nach Hannover. (von/bei)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Ziel ist Hannover. Wir fahren ___ Hannover. (nach/bei)",
+                    "accepted": [
+                      "nach"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung ist ___ Dienstag geplant. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch05-task02",
+              "type": "text",
+              "title": "Transportdaten bestätigen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Kassel → Hannover; 5 Kartons; Abholung Dienstag 09 Uhr.",
+              "instruction": "Write two sentences confirming the route, packages and planned pickup.",
+              "model": "Fünf Kartons sollen von Kassel nach Hannover transportiert werden. Die Abholung ist am Dienstag um neun Uhr geplant.",
+              "checklist": [
+                "Locations",
+                "Quantity",
+                "Planned pickup"
+              ],
+              "grammar": {
+                "title": "Planned times",
+                "items": [
+                  {
+                    "prompt": "Sie ist ___ neun Uhr geplant. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zustellung ist ___ 14 und 16 Uhr geplant. (zwischen/seit)",
+                    "accepted": [
+                      "zwischen"
+                    ]
+                  },
+                  {
+                    "prompt": "Fünf Kartons sind ___. (vorgesehen)",
+                    "accepted": [
+                      "vorgesehen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch05-task03",
+              "type": "choice",
+              "title": "Unbestätigtes Zeitfenster",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Zustellung ist 14–16 Uhr geplant, der Empfänger hat nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde die Zustellung als abgeschlossen.",
+                "Ich kennzeichne das Zeitfenster als geplant und die Bestätigung als ausstehend.",
+                "Ich erfinde eine neue Uhrzeit."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Origin and destination",
+                "items": [
+                  {
+                    "prompt": "Die Bestätigung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ den Empfänger. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Auftrag wurde ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch05-task04",
+              "type": "form",
+              "title": "Transportauftrag T-45 · Lieferung Nord",
+              "format": "Arbeitsdokument",
+              "situation": "Auftrag: T-45\nAbholort: Kassel\nZielort: Hannover\nPackstücke: 5 Kartons\nAbholung: Dienstag, 09 Uhr · geplant\nZustellung: Dienstag, 14–16 Uhr · geplant\nEmpfängerbestätigung: ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "T-45"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Abholort",
+                  "accepted": [
+                    "Kassel"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Zielort",
+                  "accepted": [
+                    "Hannover"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Packstücke",
+                  "accepted": [
+                    "5 Kartons"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Abholung",
+                  "accepted": [
+                    "Dienstag, 09 Uhr · geplant",
+                    "Dienstag, 09 · geplant"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zustellung",
+                  "accepted": [
+                    "Dienstag, 14–16 Uhr · geplant",
+                    "Dienstag, 14–16 · geplant"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Empfängerbestätigung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Planned times",
+                "items": [
+                  {
+                    "prompt": "Die Daten stehen in ___ Transportauftrag. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Sendung besteht ___ fünf Kartons. (aus/mit)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zeitfenster ist nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch05-task05",
+              "type": "text",
+              "title": "Transportvermerk T-45",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Auftrag: T-45\nAbholort: Kassel\nZielort: Hannover\nPackstücke: 5 Kartons\nAbholung: Dienstag, 09 Uhr · geplant\nZustellung: Dienstag, 14–16 Uhr · geplant\nEmpfängerbestätigung: ausstehend",
+              "instruction": "Write 45–65 words: reference, origin, destination, packages, planned pickup and delivery times, pending confirmation.",
+              "model": "Für Transportauftrag T-45 sind fünf Kartons von Kassel nach Hannover vorgesehen. Die Abholung ist am Dienstag um neun Uhr geplant. Die Zustellung soll am selben Tag zwischen 14 und 16 Uhr erfolgen. Der Empfänger hat das Zeitfenster noch nicht bestätigt. Die Rückfrage ist offen; eine erfolgte Zustellung wurde nicht dokumentiert.",
+              "checklist": [
+                "Reference and locations",
+                "Quantity",
+                "Both planned times",
+                "Pending confirmation"
+              ],
+              "grammar": {
+                "title": "Origin and destination",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob der Empfänger antworten ___. (können)",
+                    "accepted": [
+                      "kann"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung hat noch nicht ___. (stattfinden)",
+                    "accepted": [
+                      "stattgefunden"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -17203,6 +19707,506 @@
                     "prompt": "Die Aufgabe wurde noch nicht ___. (abgeben)",
                     "accepted": [
                       "abgegeben"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch05",
+          "title": "Arbeitsanweisungen verstehen",
+          "english": "Understanding workplace instructions",
+          "objectives": [
+            "Interpret Arbeitsauftrag A-05 · Büroorganisation.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Arbeitsauftrag A-05 · Büroorganisation",
+            "scenario": "Alex erhält die fiktive Aufgabe, drei Besprechungsunterlagen zu ordnen und einen Entwurf für die Teilnehmerliste zu erstellen. Die Liste soll bis 11 Uhr zur Prüfung vorliegen. Eine Weitergabe an Teilnehmende ist noch nicht freigegeben. Fragen Sie nach unklaren Angaben und bestätigen Sie die Reihenfolge.",
+            "outcome": "Eine persönliche Rückbestätigung und ein kurzer Bericht über den Arbeitsstand."
+          },
+          "lecture": {
+            "title": "Arbeitsanweisungen verstehen",
+            "url": "",
+            "notes": [
+              "Instructions often use the formal imperative: Ordnen Sie bitte die Unterlagen. Repeat them in your own words using ich soll or ich muss to show understanding.",
+              "Use zuerst, danach and zum Schluss to describe a sequence. When a sentence begins with danach, the finite verb comes next: Danach erstelle ich die Liste.",
+              "Ask for clarification with Habe ich richtig verstanden, dass …? or Können Sie mir bitte zeigen, …? Do not pretend to understand unclear instructions.",
+              "Distinguish einen Entwurf erstellen from eine Liste versenden. In this fictional office case the trainer must review the draft before sharing. Report only completed work and ask before forwarding."
+            ],
+            "workplaceDocument": {
+              "title": "Arbeitsauftrag A-05 · Büroorganisation",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Auftrag",
+                  "A-05"
+                ],
+                [
+                  "Unterlagen",
+                  "3 Besprechungsunterlagen"
+                ],
+                [
+                  "Erste Aufgabe",
+                  "Unterlagen ordnen"
+                ],
+                [
+                  "Zweite Aufgabe",
+                  "Teilnehmerliste entwerfen"
+                ],
+                [
+                  "Frist",
+                  "11 Uhr"
+                ],
+                [
+                  "Prüfung",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Weitergabe",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, heute haben Sie den Arbeitsauftrag A-05."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Was soll ich zuerst machen, Frau Hoffmann?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Ordnen Sie bitte die drei Besprechungsunterlagen."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Zuerst soll ich die drei Unterlagen ordnen. Was soll ich danach machen?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Danach erstellen Sie einen Entwurf der Teilnehmerliste."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Bis wann soll die Liste vorliegen, und wer prüft sie?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Bis elf Uhr. Ich prüfe sie, bevor sie weitergegeben wird."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich lege Ihnen den Entwurf bis elf Uhr vor und gebe ihn noch nicht weiter."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Gut. Haben Sie den Auftrag verstanden?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ja. Zuerst ordne ich die Unterlagen, danach erstelle ich die Liste. Bis elf Uhr lege ich sie Ihnen zur Prüfung vor."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Formal imperative and modal verbs",
+              "rule": "verb + Sie; sollen + infinitive",
+              "structure": "verb + Sie; sollen + infinitive",
+              "examples": [
+                "Ordnen Sie die Unterlagen.",
+                "Ich soll die Unterlagen ordnen."
+              ],
+              "contrast": "Ordnen Sie die Unterlagen. / Ich soll die Unterlagen ordnen.",
+              "mistake": "Ich soll ordne die Unterlagen.",
+              "correction": "Ich soll die Unterlagen ordnen.",
+              "practice": "Repeat an instruction in your own words."
+            },
+            {
+              "title": "Sequencing and indirect confirmation",
+              "rule": "zuerst/danach + verb + subject; dass + verb-final",
+              "structure": "zuerst/danach + verb + subject; dass + verb-final",
+              "examples": [
+                "Zuerst ordne ich die Unterlagen.",
+                "Habe ich richtig verstanden, dass die Liste bis elf Uhr vorliegen soll?"
+              ],
+              "contrast": "Zuerst ordne ich die Unterlagen. / Habe ich richtig verstanden, dass die Liste bis elf Uhr vorliegen soll?",
+              "mistake": "Danach ich erstelle die Liste.",
+              "correction": "Danach erstelle ich die Liste.",
+              "practice": "Confirm order and deadline."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Arbeitsanweisung",
+              "work instruction"
+            ],
+            [
+              "die Unterlage",
+              "document"
+            ],
+            [
+              "die Teilnehmerliste",
+              "participant list"
+            ],
+            [
+              "die Reihenfolge",
+              "sequence"
+            ],
+            [
+              "der Arbeitsauftrag",
+              "work task"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Weitergabe",
+              "sharing"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "die Anweisung",
+              "instruction"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "der Arbeitsstand",
+              "work status"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Verantwortung",
+              "responsibility"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Arbeitsanweisung": {
+              "forms": "die Arbeitsanweisungen",
+              "example": "Ich lese die Arbeitsanweisung."
+            },
+            "die Unterlage": {
+              "forms": "die Unterlagen",
+              "example": "Ich soll die Unterlagen ordnen."
+            },
+            "die Teilnehmerliste": {
+              "forms": "die Teilnehmerlisten",
+              "example": "Die Teilnehmerliste ist ein Entwurf."
+            },
+            "die Reihenfolge": {
+              "forms": "die Reihenfolgen",
+              "example": "Ich frage nach der richtigen Reihenfolge."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch05-task01",
+              "type": "speaking",
+              "title": "Arbeitsanweisungen verstehen – KI-Sprechen",
+              "format": "Arbeitsauftrag A-05 · Büroorganisation",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex erhält die fiktive Aufgabe, drei Besprechungsunterlagen zu ordnen und einen Entwurf für die Teilnehmerliste zu erstellen. Die Liste soll bis 11 Uhr zur Prüfung vorliegen. Eine Weitergabe an Teilnehmende ist noch nicht freigegeben. Fragen Sie nach unklaren Angaben und bestätigen Sie die Reihenfolge.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, heute haben Sie den Arbeitsauftrag A-05.",
+                    "hint": "Fragen Sie nach der ersten Aufgabe.",
+                    "criterion": "Höfliche Rückfrage"
+                  },
+                  {
+                    "prompt": "Ordnen Sie bitte die drei Besprechungsunterlagen.",
+                    "hint": "Bestätigen Sie die erste Aufgabe und fragen Sie nach dem nächsten Schritt.",
+                    "criterion": "Erste Aufgabe und Reihenfolge"
+                  },
+                  {
+                    "prompt": "Danach erstellen Sie einen Entwurf der Teilnehmerliste.",
+                    "hint": "Fragen Sie nach der Frist und wer prüft.",
+                    "criterion": "Frist und Prüfung"
+                  },
+                  {
+                    "prompt": "Bis elf Uhr. Ich prüfe sie, bevor sie weitergegeben wird.",
+                    "hint": "Bestätigen Sie die Frist und den Freigabestatus.",
+                    "criterion": "Frist und keine Weitergabe"
+                  },
+                  {
+                    "prompt": "Gut. Haben Sie den Auftrag verstanden?",
+                    "hint": "Fassen Sie die beiden Aufgaben und die Prüfung zusammen.",
+                    "criterion": "Vollständige Rückbestätigung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Rückfrage",
+                "Erste Aufgabe und Reihenfolge",
+                "Frist und Prüfung",
+                "Frist und keine Weitergabe",
+                "Vollständige Rückbestätigung"
+              ],
+              "model": "Was soll ich zuerst machen, Frau Hoffmann? Zuerst soll ich die drei Unterlagen ordnen. Was soll ich danach machen? Bis wann soll die Liste vorliegen, und wer prüft sie? Ich lege Ihnen den Entwurf bis elf Uhr vor und gebe ihn noch nicht weiter. Ja. Zuerst ordne ich die Unterlagen, danach erstelle ich die Liste. Bis elf Uhr lege ich sie Ihnen zur Prüfung vor.",
+              "grammar": {
+                "title": "Formal imperative and modal verbs",
+                "items": [
+                  {
+                    "prompt": "Ich ___ zuerst die Unterlagen ordnen. (sollen)",
+                    "accepted": [
+                      "soll"
+                    ]
+                  },
+                  {
+                    "prompt": "Ordnen ___ bitte die Unterlagen. (formelle Anrede)",
+                    "accepted": [
+                      "Sie"
+                    ]
+                  },
+                  {
+                    "prompt": "Danach ___ ich die Liste. (erstellen)",
+                    "accepted": [
+                      "erstelle"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch05-task02",
+              "type": "text",
+              "title": "Anweisung rückbestätigen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Drei Unterlagen ordnen, Teilnehmerliste entwerfen, Prüfung bis 11 Uhr.",
+              "instruction": "Write three first-person sentences using zuerst and danach.",
+              "model": "Zuerst ordne ich die drei Unterlagen. Danach erstelle ich einen Entwurf der Teilnehmerliste. Bis elf Uhr lege ich ihn Frau Hoffmann zur Prüfung vor.",
+              "checklist": [
+                "Sequence",
+                "Both tasks",
+                "Deadline"
+              ],
+              "grammar": {
+                "title": "Sequencing and indirect confirmation",
+                "items": [
+                  {
+                    "prompt": "Ich muss den Entwurf ___. (prüfen lassen)",
+                    "accepted": [
+                      "prüfen lassen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Liste soll ___ elf Uhr vorliegen. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  },
+                  {
+                    "prompt": "Habe ich verstanden, dass ich die Liste erstellen ___? (sollen)",
+                    "accepted": [
+                      "soll"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch05-task03",
+              "type": "choice",
+              "title": "Freigabe fehlt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Teilnehmerliste ist ein Entwurf und noch nicht zur Weitergabe freigegeben.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich sende den Entwurf sofort an alle Teilnehmenden.",
+                "Ich lege den Entwurf der Ausbilderin zur Prüfung vor und warte auf die Freigabe.",
+                "Ich melde die Aufgabe als versandt."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Formal imperative and modal verbs",
+                "items": [
+                  {
+                    "prompt": "Die Weitergabe ist noch nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage ___, wenn ich etwas nicht verstehe. (nach/aus)",
+                    "accepted": [
+                      "nach"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich lege ___ Entwurf vor. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch05-task04",
+              "type": "form",
+              "title": "Arbeitsauftrag A-05 · Büroorganisation",
+              "format": "Arbeitsdokument",
+              "situation": "Auftrag: A-05\nUnterlagen: 3 Besprechungsunterlagen\nErste Aufgabe: Unterlagen ordnen\nZweite Aufgabe: Teilnehmerliste entwerfen\nFrist: 11 Uhr\nPrüfung: Frau Hoffmann\nWeitergabe: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "A-05"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Unterlagen",
+                  "accepted": [
+                    "3 Besprechungsunterlagen"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Erste Aufgabe",
+                  "accepted": [
+                    "Unterlagen ordnen"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Zweite Aufgabe",
+                  "accepted": [
+                    "Teilnehmerliste entwerfen"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Frist",
+                  "accepted": [
+                    "11 Uhr",
+                    "11"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Prüfung",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Weitergabe",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Sequencing and indirect confirmation",
+                "items": [
+                  {
+                    "prompt": "Zuerst ___ ich die Unterlagen. (ordnen)",
+                    "accepted": [
+                      "ordne"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich warte ___ die Freigabe. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Frau Hoffmann ___ die Liste. (prüfen)",
+                    "accepted": [
+                      "prüft"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch05-task05",
+              "type": "text",
+              "title": "Persönlicher Arbeitsplan A-05",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Auftrag: A-05\nUnterlagen: 3 Besprechungsunterlagen\nErste Aufgabe: Unterlagen ordnen\nZweite Aufgabe: Teilnehmerliste entwerfen\nFrist: 11 Uhr\nPrüfung: Frau Hoffmann\nWeitergabe: nicht freigegeben",
+              "instruction": "Write 45–65 words in first person: reference, first and second tasks, deadline, reviewer, no sharing before approval.",
+              "model": "Für den Arbeitsauftrag A-05 soll ich zuerst drei Besprechungsunterlagen ordnen. Danach erstelle ich einen Entwurf der Teilnehmerliste. Bis elf Uhr lege ich den Entwurf Frau Hoffmann zur Prüfung vor. Die Weitergabe ist noch nicht freigegeben. Wenn ich eine Angabe nicht verstehe, frage ich nach und warte auf die bestätigte Anweisung.",
+              "checklist": [
+                "Reference and sequence",
+                "Deadline and reviewer",
+                "No unauthorized sharing",
+                "First person"
+              ],
+              "grammar": {
+                "title": "Formal imperative and modal verbs",
+                "items": [
+                  {
+                    "prompt": "Könnten Sie mir die Aufgabe ___? (erklären)",
+                    "accepted": [
+                      "erklären"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Hilfe. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Prüfung abgeschlossen ___, frage ich nach dem nächsten Schritt. (sein)",
+                    "accepted": [
+                      "ist"
                     ]
                   }
                 ]
