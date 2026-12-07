@@ -25,12 +25,23 @@ export async function saveReferenceEntry(user, entry, { onlyIfMissing = false } 
   return runTransaction(db, async transaction => {
     const previous = (await transaction.get(ref)).data();
     if (previous && onlyIfMissing) return "already saved";
-    if (previous && materialsFingerprint(previous) === materialsFingerprint(entry)) return "already saved";
+    const sourceMarkedAt = entry.sourceMarkedAt || 0;
+    const previousMarkedAt = previous?.sourceMarkedAt || 0;
+    const sameMaterials = previous && materialsFingerprint(previous) === materialsFingerprint(entry);
+    if (previousMarkedAt && (!sourceMarkedAt || sourceMarkedAt < previousMarkedAt ||
+        (sourceMarkedAt === previousMarkedAt && String(entry.sourceAttemptId || "") < String(previous.sourceAttemptId || "")))) return "already up to date";
+    if (previousMarkedAt && sourceMarkedAt === previousMarkedAt && entry.sourceAttemptId === previous.sourceAttemptId && !previous.recovered) return "already saved";
+    if (sameMaterials && (!sourceMarkedAt || (sourceMarkedAt === previousMarkedAt && entry.sourceAttemptId === previous.sourceAttemptId))) return "already saved";
+    // Legacy full summaries have no source timestamp. Do not replace them with an
+    // undated or older extractive fallback if the original attempt is unknown.
+    if (previous && !previousMarkedAt && !previous.recovered && entry.recovered && !sameMaterials &&
+        sourceMarkedAt <= (previous.updatedAt?.toMillis?.() || 0)) return "already saved";
     const { day, assignmentKey, topic, materials, version, language, level } = entry;
     transaction.set(ref, {
       uid: user.uid, day, assignmentKey, topic, materials, version, language, level,
       ...(entry.recovered === true ? { recovered: true } : {}),
-      revision: initialRevision(),
+      ...(sourceMarkedAt ? { sourceMarkedAt, sourceAttemptId: entry.sourceAttemptId } : {}),
+      revision: sameMaterials && previous.revision ? previous.revision : initialRevision(),
       ...(typeof previous?.personalNotes === 'string' ? { personalNotes: previous.personalNotes } : {}),
       updatedAt: serverTimestamp(),
     });
