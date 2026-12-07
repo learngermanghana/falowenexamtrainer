@@ -5200,7 +5200,8 @@
           ],
           "lecture": {
             "title": "Der Check-in im Hotel",
-            "url": "",
+            "url": "https://youtu.be/GRS64aa4tZQ",
+            "youtubeId": "GRS64aa4tZQ",
             "notes": [
               "Welcome guests using Sie.",
               "Confirm dates and preferences.",
@@ -5615,7 +5616,8 @@
           ],
           "lecture": {
             "title": "Indirekte Fragen und Ticket-Dokumentation",
-            "url": "",
+            "url": "https://youtu.be/avm_9EcTDiA",
+            "youtubeId": "avm_9EcTDiA",
             "notes": [
               "Extract issue details.",
               "Ask clarifying questions.",
