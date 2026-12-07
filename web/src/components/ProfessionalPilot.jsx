@@ -62,7 +62,7 @@ export default function ProfessionalPilot({uid,user}) {
   const course=courses.find(c=>professionalSlug(c)===slug);
   if(!courses.length)return <p role={error?"alert":"status"}>{error||"Checking owner preview access…"}</p>;
   if(!course)return <section className="professional-pilot" role="alert"><h1>Preview course not found</h1><button onClick={()=>navigate(professionalPagePath(courses[0],"home",0,true))}>Open Healthcare preview</button></section>;
-  return <><section className="professional-pilot" aria-label="Professional course catalogue"><h1>Falowen Professional German</h1><p>Developer preview · additional chapters and media in development</p><div className="professional-fields">{courses.map(c=><button key={c.id} type="button" aria-pressed={course.id===c.id} onClick={()=>navigate(professionalPagePath(c,"home",0,true))}>{c.title} · {c.level} · {c.chapters.length} chapter(s)</button>)}</div></section><ProfessionalWorkspace key={course.id} uid={uid} course={course} preview ChapterComponent={ProfessionalChapter} TaskComponent={TaskSlide} GrammarComponent={GrammarSlide}/></>;
+  return <ProfessionalWorkspace key={course.id} uid={uid} course={course} preview previewCourses={courses} ChapterComponent={ProfessionalChapter} TaskComponent={TaskSlide} GrammarComponent={GrammarSlide}/>;
 }
 export function ProfessionalChapter({uid,course,chapterIndex,setChapterIndex,production=false,embedded=false,onProgressChange,markingRequest,markingPending,markedResult,onMarked}) {
   const chapter=course.chapters[chapterIndex],key=professionalDraftKey(uid,course.id,chapter.id);
