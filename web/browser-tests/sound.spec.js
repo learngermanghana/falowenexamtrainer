@@ -27,11 +27,23 @@ test("game object, correct, retry and completion cues share one live audio outpu
   await playAndMeasure(page, info, "Correct answer", 2);
   await playAndMeasure(page, info, "Incorrect answer", 1);
   await playAndMeasure(page, info, "Finish mission", 4);
-  const started = await signal(page);
-  await page.getByRole("button", { name: "Pick an object" }).click();
-  expect((await signal(page)).starts).toBe(started.starts);
-  expect(started.contexts).toBe(1);
-  expect(started.cancellations).toBeGreaterThan(0);
+  expect((await signal(page)).contexts).toBe(1);
+});
+
+test("higher-priority game feedback interrupts a live cue and rejects a lower-priority cue", async ({ page }, info) => {
+  // Unlock and measure native audio first. Wait for that cue to finish so
+  // the sequence starts from a known idle state on every browser.
+  await playAndMeasure(page, info, "Pick an object", 2);
+  await expect.poll(() => page.evaluate(() => window.audioEvidence.activeOscillators)).toBe(0);
+  const previous = await signal(page);
+  // A single trusted gesture dispatches the three cues synchronously:
+  // select (2 notes), complete (4 notes), select (must be suppressed).
+  // Unlike separate taps, this cannot miss the overlap on slow WebKit CI.
+  await playAndMeasure(page, info, "Interrupt and protect completion cue", 6);
+  const current = await signal(page);
+  expect(current.starts - previous.starts).toBe(6);
+  expect(current.cancellations - previous.cancellations).toBe(2);
+  expect(current.contexts).toBe(1);
 });
 
 test("returning from a suspended context recovers without recreating it", async ({ page }, info) => {

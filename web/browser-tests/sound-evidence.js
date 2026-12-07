@@ -4,7 +4,7 @@ export async function instrumentAudio(context) {
   await context.addInitScript(() => {
     const NativeContext = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!NativeContext) return;
-    const evidence = { contexts: 0, starts: 0, cancellations: 0, peak: 0 };
+    const evidence = { contexts: 0, starts: 0, cancellations: 0, peak: 0, activeOscillators: 0 };
     globalThis.audioEvidence = evidence;
     globalThis.AudioContext = class extends NativeContext {
       constructor() {
@@ -35,7 +35,13 @@ export async function instrumentAudio(context) {
         const oscillator = super.createOscillator();
         const start = oscillator.start.bind(oscillator);
         const stop = oscillator.stop.bind(oscillator);
-        oscillator.start = (...args) => { evidence.starts++; return start(...args); };
+        oscillator.start = (...args) => {
+          const result = start(...args);
+          evidence.starts++;
+          evidence.activeOscillators++;
+          oscillator.addEventListener("ended", () => { evidence.activeOscillators--; }, { once: true });
+          return result;
+        };
         oscillator.stop = (...args) => {
           if (!args.length) evidence.cancellations++;
           return stop(...args);

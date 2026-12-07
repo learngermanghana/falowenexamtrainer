@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { ToastProvider, useToast } from "../src/context/ToastContext";
 import { LessonActivityNavigation } from "../src/components/LessonActivityNavigation";
 import GameSoundFrame from "../src/components/GameSoundFrame";
-import { playAdvance, playAnswer } from "../src/components/gameAudio";
+import { playAdvance, playAnswer, playGameSound } from "../src/components/gameAudio";
 
 history.replaceState(null, "", "/campus/course/feedback-audit");
 const element = React.createElement;
@@ -24,6 +24,11 @@ function Fixture() {
       button("Correct answer", () => playAnswer(true)),
       button("Incorrect answer", () => playAnswer(false)),
       button("Finish mission", () => playAdvance(true)),
+      button("Interrupt and protect completion cue", () => {
+        playGameSound("select");
+        playAdvance(true);
+        playGameSound("select");
+      }),
     ),
   );
 }
