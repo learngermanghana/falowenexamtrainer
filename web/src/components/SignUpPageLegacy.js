@@ -19,6 +19,7 @@ import PasswordGuidance from "./PasswordGuidance";
 import { formatCurrency } from "../lib/formatters";
 import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
 import ProfessionalPrice from "./ProfessionalPrice";
+import {professionalCatalogue} from "../data/professionalIndustries";
 import "./SignupCourseChoices.css";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { resolveUniversityInvitation } from "../lib/universityInvitations";
@@ -48,7 +49,7 @@ const COURSE_CHOICES = [
   },
   {
     value: "professional_german",
-    title: "Professional German (B1–B2)",
+    title: "Professional German (A2–C1)",
     description: "Learn German for your career through industry-specific, self-paced courses.",
   },
 ];
@@ -162,7 +163,10 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [location, setLocation] = useState(initialDraft?.location || "");
   const [countryCode, setCountryCode] = useState(initialDraft?.countryCode || "");
   const [address, setAddress] = useState(initialDraft?.address || "");
-  const [selectedCourseType, setCourseType] = useState(initialDraft?.courseType || "");
+  const [requestedProfessional] = useState(()=>{const id=typeof window==="undefined"?"":new URLSearchParams(window.location.search).get("professionalCourseId");return professionalCatalogue.some(c=>c.id===id)?id:"";});
+  const [professionalCourseId,setProfessionalCourseId]=useState(()=>professionalCatalogue.some(c=>c.id===(initialDraft?.professionalCourseId||requestedProfessional))?(initialDraft?.professionalCourseId||requestedProfessional):"healthcare-de");
+  const chosenProfessional=professionalCatalogue.find(c=>c.id===professionalCourseId);
+  const [selectedCourseType, setCourseType] = useState(initialDraft?.courseType || (requestedProfessional?"professional_german":""));
   const courseType = universityInvitation || courseDiscount ? "full_course" : selectedCourseType;
   const [examLevel, setExamLevel] = useState(initialDraft?.examLevel || requestedSignup.level || "A1");
   const professional = courseType === "professional_german";
@@ -507,9 +511,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     setLoading(true);
     try {
       if (professional) {
-        const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId: "healthcare-de" });
+        const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId });
         onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
-        window.location.assign("/campus/professional");
+        window.location.assign("/campus/professional?courseId="+encodeURIComponent(professionalCourseId));
         return;
       }
       if (examPreparation) {
@@ -892,17 +896,11 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {courseType === "full_course" && !universityInvitation && <p style={styles.helperText}>Tuition and enrolment apply to your selected level.</p>}
           {professional ? <>
             <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
-            <select id="signup-professionalCourse" value="healthcare-de" onChange={()=>{}} style={styles.select}>
-              <option value="healthcare-de">Healthcare · B1–B2 · Paid self-learning</option>
-              <option disabled>Hospitality &amp; Gastronomy · Coming soon</option>
-              <option disabled>Information Technology · Coming soon</option>
-              <option disabled>Engineering &amp; Technical Trades · Coming soon</option>
-              <option disabled>Business &amp; Administration · Coming soon</option>
-              <option disabled>Logistics &amp; Transport · Coming soon</option>
-              <option disabled>Beruf &amp; Ausbildung · Coming soon</option>
+            <select id="signup-professionalCourse" value={professionalCourseId} onChange={e=>setProfessionalCourseId(e.target.value)} style={styles.select}>
+              {professionalCatalogue.map(c=><option key={c.id} value={c.id}>{c.title} · {c.level}</option>)}
             </select>
-            <ProfessionalPrice quote={fxQuote} /><p>12 chapters with video and written lessons, grammar, vocabulary, listening practice and practical workplace documents such as emails, SMS, forms and reports. Language practice only; not a medical qualification.</p>
-            <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout is not yet available; you can register your interest now.</p>
+            <ProfessionalPrice quote={fxQuote} /><p>{chosenProfessional?.preparedChapters} chapter(s) currently prepared, with workplace language, grammar, vocabulary and guided speaking. {professionalCourseId!=="healthcare-de"?"This course is still developing; further lessons and the final assessment are not yet complete.":""} Language practice only.</p>
+            <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout and current availability are confirmed in the professional campus.</p>
           </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
             <select id="signup-examLevel" name="examLevel" required value={examLevel}
@@ -1315,7 +1313,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {step === 3 ? <>
           <section aria-label="Registration review" style={{ border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, display: "grid", gap: 8 }}>
             <strong>Review your registration</strong>
-            <span>{name} · {professional ? "Professional German · Healthcare B1–B2" : `${isSwahili ? "Kiswahili" : "German"} · ${examPreparation ? examLevel : selectedLevel}`}</span>
+            <span>{name} · {professional ? "Professional German · "+chosenProfessional?.title+" "+chosenProfessional?.level : `${isSwahili ? "Kiswahili" : "German"} · ${examPreparation ? examLevel : selectedLevel}`}</span>
             {!independentCourse && !isSwahili && <span>Class: {classSelectionValid ? selectedClass : "Not selected"}</span>}
             {professional && <><ProfessionalPrice quote={fxQuote} /><span>Paid self-learning · No free trial · Access locked until payment is verified</span></>}
             {!independentCourse && <span>{universityInvitation ? "Complimentary registration" : paymentOption === "trial" ? "7-day free trial · No payment today" : `Selected payment: ${formatMoney(initialPaymentAmount)}`}</span>}

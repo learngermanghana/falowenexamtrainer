@@ -13,18 +13,21 @@ const isReference=ref=>typeof ref==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]
 const ownerPreview=user=>user?.email_verified===true&&String(user.email||"").trim().toLowerCase()==="moxflex@gmail.com";
 const enrolled=(db,uid,id)=>db.collection("professionalEnrollments").doc(uid).collection("courses").doc(id);
 const validId=id=>IDS.includes(id);
-// Owner-approved Healthcare launch: two recorded chapters, complete written material and final assessment.
+// Owner-approved staged sales for all seven industries; Healthcare retains its existing full-course gate.
 // Explicit server-side false settings still permit pausing sales or withdrawing publication.
 function releasePolicy(id,config={},course=courseFor(id)){
  const prepared=course?.chapters?.length||0;
  const complete=Boolean(course&&course.syllabus?.length>=2&&prepared===course.syllabus.length&&course.chapters.every((ch,index)=>ch.title===course.syllabus[index]&&ch.lecture?.notes?.length>0&&ch.grammar?.length>0&&ch.vocabulary?.length>0&&ch.tasks?.length===5&&ch.tasks.every(t=>t.grammar?.items?.length===3&&(t.type==="speaking"?t.speaking?.turns?.length===5&&t.speaking.turns.every(s=>s.prompt&&s.hint&&s.criterion):t.type==="form"?t.fields?.length>0:t.type==="text"?Boolean(t.model&&t.checklist?.length):t.type==="choice"?Number.isInteger(t.correct)&&t.correct>=0&&t.correct<t.options?.length:false))&&(index<2?Boolean(ch.lecture?.url&&(ch.tasks[0]?.type==="speaking"||ch.tasks[0]?.audioUrl)):Boolean(ch.tasks[0]?.type==="speaking"||ch.tasks[0]?.audioUrl||(!ch.tasks[0]?.audio&&ch.tasks[0]?.situation&&ch.tasks[0]?.format))))&&course.finalAssessment?.sections?.length===5);
- const published=id===LIVE&&complete&&config.contentReviewed!==false&&config.publicationEnabled!==false;
+ // Healthcare retains its complete-course readiness checks. Other industries
+ // sell access to the authored chapters as an explicitly developing course.
+ const stagedReady=Boolean(course&&prepared>0&&course.chapters.every((ch,index)=>ch.title===course.syllabus[index]&&ch.lecture?.notes?.length>0&&ch.grammar?.length>0&&ch.vocabulary?.length>0&&ch.tasks?.length===5&&ch.tasks.every(t=>t.grammar?.items?.length===3&&(t.type==="speaking"?t.speaking?.turns?.length===5&&t.speaking.turns.every(s=>s.prompt&&s.hint&&s.criterion):t.type==="form"?t.fields?.length>0:t.type==="text"?Boolean(t.model&&t.checklist?.length):t.type==="choice"?Number.isInteger(t.correct)&&t.correct>=0&&t.correct<t.options?.length:false))&&(index!==0||Boolean(ch.lecture?.url))));
+ const published=validId(id)&&(id===LIVE?complete:stagedReady)&&config.contentReviewed!==false&&config.publicationEnabled!==false;
  const purchaseAvailable=published&&config.purchaseEnabled!==false;
  return {publishedChapters:published?prepared:0,preparedChapters:prepared,priceGhs:STANDARD_PRICE_GHS,purchaseAvailable};
 }
 async function policy(db,id){return releasePolicy(id,id===LIVE?(await db.collection("professionalCourseSettings").doc(id).get()).data()||{}:{}); }
 function canReadCourse(data,uid,id,now=Date.now()){return data?.uid===uid&&data.courseId===id&&effectiveEnrollment(data,now)?.status==="paid";}
-function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const verified=data.courseId===LIVE&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&isReference(data.reference);const paid=verified&&data.expiresAtMs>now;return {status:paid?"paid":verified?"expired":data.courseId===LIVE?"payment_required":"interest",expiresAtMs:verified?data.expiresAtMs:null};}
+function effectiveEnrollment(data,now=Date.now()){if(!data)return null;const verified=validId(data.courseId)&&data.status==="paid"&&Number.isFinite(data.expiresAtMs)&&isReference(data.reference);const paid=verified&&data.expiresAtMs>now;return {status:paid?"paid":verified?"expired":"payment_required",expiresAtMs:verified?data.expiresAtMs:null};}
 function owns(match,user){return match?.snap?.exists&&match.snap.data()?.uid===user.uid&&match.snap.data()?.role==="student"&&!["archived","deleted","inactive","withdrawn"].includes(String(match.snap.data()?.status||"").toLowerCase());}
 function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOrEmail}){
  const db=admin.firestore();
@@ -32,7 +35,8 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
  const profile=async(user)=>findStudentByCodeOrEmail({uid:user.uid,email:user.email});
  app.post("/professional/register",wrap(async(req,res,user)=>{
   const name=String(req.body?.name||"").trim();
-  if(req.body?.courseId!==LIVE||name.length<3||name.length>150)return res.status(400).json({error:"Choose the available Healthcare course and enter your full name."});
+  const id=req.body?.courseId;
+  if(!validId(id)||name.length<3||name.length>150)return res.status(400).json({error:"Choose a professional course and enter your full name."});
   if(user.admin||user.staff||["admin","staff","tutor"].includes(user.role))return res.status(403).json({error:"Use your existing Falowen account."});
   const existing=await profile(user);
   if(existing)return res.status(409).json({error:"Existing account found. Sign in instead."});
@@ -43,7 +47,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   // Use the existing restricted account policy; no regular-course or exam trial is created.
   batch.create(db.collection("students").doc(user.uid),{uid:user.uid,studentCode:user.uid,name,fullName:name,email:user.email.toLowerCase(),authEmail:user.email.toLowerCase(),role:"student",accountType:"exam_only",courseType:"professional_german",level:"B1",program:"german",className:"",status:"registered",paymentStatus:"pending",trialStatus:"not_applicable",onboardingCompleted:true,createdAt:stamp,updated_at:stamp});
   batch.set(db.collection("courseAccountAccess").doc(user.uid),{examOnly:true,canRestoreCourse:false});
-  batch.create(enrolled(db,user.uid,LIVE),{uid:user.uid,courseId:LIVE,status:"payment_required",createdAt:stamp});
+  batch.create(enrolled(db,user.uid,id),{uid:user.uid,courseId:id,status:"payment_required",createdAt:stamp});
   await batch.commit();
   await admin.auth().setCustomUserClaims(user.uid,{...claims,examOnly:true}).catch(()=>{});
   return res.status(201).json({ok:true});
@@ -72,7 +76,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
   const id=req.body?.courseId;
   if(!validId(id))return res.status(400).json({error:"Unknown course."});
   if(!owns(await profile(user),user))return res.status(403).json({error:"Finish Falowen registration first."});
-  await db.runTransaction(async tx=>{const ref=enrolled(db,user.uid,id);if(!(await tx.get(ref)).exists)tx.create(ref,{uid:user.uid,courseId:id,status:id===LIVE?"payment_required":"interest",createdAt:admin.firestore.FieldValue.serverTimestamp()});});
+  await db.runTransaction(async tx=>{const ref=enrolled(db,user.uid,id);if(!(await tx.get(ref)).exists)tx.create(ref,{uid:user.uid,courseId:id,status:"payment_required",createdAt:admin.firestore.FieldValue.serverTimestamp()});});
   return res.json({ok:true});
  }));
  app.post("/professional/checkout",wrap(async(req,res,user)=>{
@@ -102,7 +106,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
    if(order.authorizationUrl){const url=new URL(order.authorizationUrl);if(url.origin==="https://checkout.paystack.com")return res.json({authorizationUrl:url.href,reference:order.reference});}
    return res.status(409).json({error:"A checkout is already being prepared. Use Check payment status or contact support if it cannot be recovered."});
   }
-  const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET,"Content-Type":"application/json"},body:JSON.stringify({email,currency:"GHS",amount,reference,callback_url:"https://www.falowen.app/campus/professional?paymentReturn=1",metadata:{productType:PRODUCT,uid:user.uid,courseId:id}})});
+  const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+process.env.PAYSTACK_SECRET,"Content-Type":"application/json"},body:JSON.stringify({email,currency:"GHS",amount,reference,callback_url:"https://www.falowen.app/campus/professional?paymentReturn=1&courseId="+encodeURIComponent(id),metadata:{productType:PRODUCT,uid:user.uid,courseId:id}})});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok||!payload.status||payload.data?.reference!==reference||!payload.data?.authorization_url)return res.status(502).json({error:"Could not confirm checkout creation. Check payment status before retrying."});
   const url=new URL(payload.data.authorization_url);
@@ -135,7 +139,7 @@ async function processProfessionalWebhook({admin,data}){
  const db=admin.firestore();
  return db.runTransaction(async tx=>{
   const orderRef=db.collection("professionalOrders").doc(ref),order=(await tx.get(orderRef)).data();
-  if(!order||order.courseId!==LIVE||order.amount!==STANDARD_PRICE_GHS*100||!["initializing","pending","paid","duplicate_charge_review"].includes(order.status)||data.metadata?.productType!==PRODUCT||order.uid!==data.metadata?.uid||order.courseId!==data.metadata?.courseId||order.amount!==Number(data.amount)||order.currency!=="GHS"||data.currency!=="GHS"||data.status!=="success"||order.email!==String(data.customer?.email||"").toLowerCase())return {status:"rejected"};
+  if(!order||!validId(order.courseId)||order.amount!==STANDARD_PRICE_GHS*100||!["initializing","pending","paid","duplicate_charge_review"].includes(order.status)||data.metadata?.productType!==PRODUCT||order.uid!==data.metadata?.uid||order.courseId!==data.metadata?.courseId||order.amount!==Number(data.amount)||order.currency!=="GHS"||data.currency!=="GHS"||data.status!=="success"||order.email!==String(data.customer?.email||"").toLowerCase())return {status:"rejected"};
   if(order.status==="paid")return {status:"duplicate"};
   if(order.status==="duplicate_charge_review")return {status:"duplicate_charge_review"};
   const paidAt=Date.parse(data.paid_at||data.paidAt||"");if(!Number.isFinite(paidAt))return {status:"rejected"};

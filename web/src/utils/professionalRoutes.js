@@ -9,13 +9,13 @@ export const previewCourseSlug=path=>{const value=trimPath(path);if(value===PROF
 const PAGE_SEGMENTS={book:"course",dictionary:"dictionary",progress:"progress",assessment:"assessment",account:"account"};
 export function professionalPagePath(course,view="home",chapterIndex=0,preview=false){
  const base=(preview?PROFESSIONAL_PREVIEW:PROFESSIONAL_HOME)+"/"+professionalSlug(course);
- if(view==="home")return preview?base:PROFESSIONAL_HOME;
+ if(view==="home")return preview?base:base+"/home";
  if(view==="lesson")return base+"/day-"+(chapterIndex+1);
  return base+"/"+(PAGE_SEGMENTS[view]||"course");
 }
 export function parseProfessionalPage(path,course,preview=false){
  const value=trimPath(path),base=(preview?PROFESSIONAL_PREVIEW:PROFESSIONAL_HOME)+"/"+professionalSlug(course);
- if(value===base||(!preview&&value===PROFESSIONAL_HOME)||(preview&&professionalSlug(course)==="healthcare"&&(value===PROFESSIONAL_HOME+"/healthcare"||value===PROFESSIONAL_PREVIEW)))return {view:"home",chapterIndex:0};
+ if(value===base||(!preview&&value===base+"/home")||(!preview&&value===PROFESSIONAL_HOME)||(preview&&professionalSlug(course)==="healthcare"&&(value===PROFESSIONAL_HOME+"/healthcare"||value===PROFESSIONAL_PREVIEW)))return {view:"home",chapterIndex:0};
  if(!value.startsWith(base+"/"))return {view:"not-found",chapterIndex:0};
  const suffix=value.slice(base.length+1);
  const page=Object.keys(PAGE_SEGMENTS).find(key=>PAGE_SEGMENTS[key]===suffix);
