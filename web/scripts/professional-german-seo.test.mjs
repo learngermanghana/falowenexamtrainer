@@ -63,7 +63,8 @@ test("build generates eight indexable pages with real routes, canonical URLs and
    assert.ok(!html.includes("/campus/professional/preview"));
    assert.ok(!html.includes("checkout.paystack.com"));
    assert.ok(html.includes('/signup?program=german&amp;professionalCourseId='+c.id));
-   if(c.id!=="healthcare-de")assert.ok(html.includes("final assessment is in development"));
+   assert.ok(html.includes("A final language assessment unlocks after passing all twelve chapters."));
+   assert.equal(privateCourses.find(p=>p.id===c.id).finalAssessment.sections.length,5);
 
   }
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
