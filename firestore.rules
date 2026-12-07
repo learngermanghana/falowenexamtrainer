@@ -142,6 +142,7 @@ service cloud.firestore {
     // Credentials are created and read exclusively through authenticated server routes.
     match /falowenPublicCredentials/{id} { allow read, write: if false; }
     match /falowenCredentialOwners/{id} { allow read, write: if false; }
+    match /falowenLinkedInIdentities/{id} { allow read, write: if false; }
     match /courseSubmissionAccess/{uid} {
       allow read, write: if false;
     }
