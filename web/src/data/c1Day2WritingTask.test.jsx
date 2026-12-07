@@ -6,6 +6,7 @@ import { getStandardWritingConfig } from "./standardLessonJourney";
 import { C1_DAY2_WRITING_CONTEXT, C1_DAY2_WRITING_POINTS, C1_DAY2_WRITING_TITLE } from "./c1Day2WritingTask";
 import WritingTaskPrompt from "../components/WritingTaskPrompt";
 import C1AcademicExamPractice from "../components/C1AcademicExamPractice";
+import { getC1DirectWritingConfig, getC1DirectWritingTask } from "../components/C1DirectWriting";
 import { getC1Phase2Lesson } from "./c1Phase2Lessons";
 import GuidedWritingWorkspace from "../components/GuidedWritingWorkspace";
 import C1SpeakGrammarGuide from "../components/C1SpeakGrammarGuide";
@@ -72,4 +73,18 @@ test("Day 4 direct exam task has four points and one blank formal editor without
   expect(screen.getByText(/Target: about 120/)).toBeTruthy();
   expect(screen.getByRole("button", { name: "Analyse my text" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Muster und Selbstcheck anzeigen" })).toBeTruthy();
+});
+
+
+test("All seven C1 academic writing days use one task with the matching format and target", () => {
+  const days = Array.from({ length: 28 }, (_, index) => index + 1);
+  expect(days.filter(day => getC1DirectWritingTask(day))).toEqual([4, 8, 12, 16, 20, 24, 28]);
+  days.filter(day => getC1DirectWritingTask(day)).forEach(day => {
+    const task = getC1DirectWritingTask(day);
+    const config = getC1DirectWritingConfig(day);
+    expect(task.prompts).toHaveLength(4);
+    expect(config.targetWords).toBe(task.part === 2 ? 120 : 230);
+    expect(config.taskType).toBe(task.part === 2 ? "Formelle E-Mail" : "Forumsbeitrag / Stellungnahme");
+    task.prompts.forEach(point => expect(config.topic).toContain(point));
+  });
 });
