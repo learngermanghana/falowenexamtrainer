@@ -13,3 +13,16 @@ test("professional chapter opens in Lecture and has exactly three sections",()=>
  fireEvent.click(screen.getByRole("button",{name:"Task"}));
  expect(screen.getByText("Write an answer")).toBeInTheDocument();
 });
+
+test("enriched IT lesson renders the workplace document, dialogue and grammar support without new tabs",()=>{
+ const course=require("../../../functions/functionz/professionalContent.json").courses.find(c=>c.id==="it-de");
+ render(<ProfessionalChapter uid="content-preview-user" course={course} chapterIndex={0} setChapterIndex={jest.fn()} production/>);
+ expect(screen.getByRole("heading",{name:"IT-Service-Desk"})).toBeInTheDocument();
+ expect(screen.getByRole("heading",{name:"Helpdesk · Ticket 218"})).toBeInTheDocument();
+ expect(screen.getByRole("heading",{name:/Model conversation/})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Grammar",exact:true}));
+ expect(screen.getAllByText("Sentence pattern:").length).toBeGreaterThan(0);
+ expect(screen.getAllByText("Common mistake:").length).toBeGreaterThan(0);
+ expect(screen.getAllByRole("button",{name:"Pronounce die Fehlermeldung"}).length).toBeGreaterThan(0);
+ expect(screen.getByRole("navigation",{name:"Professional lesson sections"}).querySelectorAll("button")).toHaveLength(3);
+});
