@@ -1,5 +1,8 @@
 // AuthGate.js
 import AppBackButton from "./navigation/AppBackButton";
+import { signInWithCustomToken } from "firebase/auth";
+import { auth } from "../firebase";
+import { authorizeLinkedIn, linkedinEnabled } from "../services/linkedinAuth";
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { styles } from "../styles";
@@ -425,6 +428,16 @@ const AuthGate = ({ onBack, onSwitchToSignup, initialMode = "login" }) => {
     }
   };
 
+  const handleLinkedInLogin = async () => {
+    setGoogleLoading(true); setMessage(""); setAuthError(""); setRecoveryAction(null);
+    try {
+      const result = await authorizeLinkedIn("login");
+      if (!result.customToken || !auth) throw Error("LinkedIn login unavailable.");
+      await signInWithCustomToken(auth, result.customToken);
+    } catch (error) { setAuthError(error.message || "Use your existing Falowen login."); }
+    finally { setGoogleLoading(false); }
+  };
+
   const toggleMode = () => {
     setMode((prev) => (prev === "login" ? "signup" : "login"));
     setAuthError("");
@@ -675,6 +688,7 @@ const AuthGate = ({ onBack, onSwitchToSignup, initialMode = "login" }) => {
             <p style={{ margin: 0, fontSize: 12, color: "#6b7280", textAlign: "center" }}>
               {t("authUi.googleLimit")}
             </p>
+            {linkedinEnabled && <button type="button" onClick={handleLinkedInLogin} disabled={loading || googleLoading} style={{...styles.secondaryButton,width:"100%",justifyContent:"center",color:"#0a66c2"}}>Continue with LinkedIn</button>}
           </div>
         )}
 

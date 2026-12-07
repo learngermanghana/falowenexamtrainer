@@ -10,6 +10,7 @@ import {getBackendUrl} from "../services/backendUrl";
 import { managedUpgradeState, verifiedLevelBalance } from "../utils/levelUpgradeBilling";
 import MyCoursesPanel from "./MyCoursesPanel";
 import StudentDocumentsPanel from "./StudentDocumentsPanel";
+import LinkedInAccountPanel from "./LinkedInAccountPanel";
 import AdditionalProgrammeRequest from "./AdditionalProgrammeRequest";
 import ClassParticipationCard from "./ClassParticipationCard";
 import { isPaymentsEnabled } from "../lib/featureFlags";
@@ -739,6 +740,7 @@ const AccountSettings = () => {
         <p style={{ ...styles.helperText, margin: 0 }}>
           {t("accountOverview.biographyNotice")}
         </p>
+        <LinkedInAccountPanel user={user} />
       </section>
       ) : null}
 

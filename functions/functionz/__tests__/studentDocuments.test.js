@@ -13,9 +13,9 @@ const makeHandler = ({ authenticated = { uid: "uid-1", email: "Student@Example.c
   student = { studentCode: "STU123", email: "student@example.com" }, allowed = true } = {}) => {
   let handler;
   registerStudentDocumentRoutes({
+    get: () => {},
     post: (path, fn) => {
-      expect(path).toBe("/students/me/documents/:kind");
-      handler = fn;
+      if (path === "/students/me/documents/:kind") handler = fn;
     },
   }, {
     requireAuthenticatedUser: async () => authenticated,

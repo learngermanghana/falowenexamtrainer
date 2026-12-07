@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { getBackendUrl } from "../services/backendUrl";
 import { getActionCodeSettings, reload, sendEmailVerification } from "../firebase";
+import { linkedinCertificationUrl, linkedinShareUrl } from "../lib/linkedinCredentials";
 
 const LEVELS = ["A1", "A2", "B1"];
+const secondaryButton = { border: "1px solid #cbd5e1", borderRadius: 9, background: "#fff", color: "#334155", padding: "10px 14px", fontWeight: 650, cursor: "pointer" };
+const linkedInButton = { ...secondaryButton, borderColor: "#0a66c2", color: "#0a66c2", textDecoration: "none", textAlign: "center", display: "block" };
 
 const REGISTRATION_DOCUMENTS = {
   enrollment: "Enrollment letter",
@@ -40,11 +43,76 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
   const [verifiedEmail, setVerifiedEmail] = useState(Boolean(user?.emailVerified));
   const [verificationBusy, setVerificationBusy] = useState("");
   const [verificationNotice, setVerificationNotice] = useState("");
+  const [credentialState, setCredentialState] = useState(null);
+  const [consent, setConsent] = useState(false);
+  const [showConsent, setShowConsent] = useState(false);
+  const [eligibleKey, setEligibleKey] = useState("");
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [lookup, setLookup] = useState(null);
+  const [retryLookup, setRetryLookup] = useState(0);
+  const courseId = "german-" + level.toLowerCase();
+  const identityKey = user?.uid ? user.uid + ":" + courseId : "";
+  const canDownload = Boolean(user && verifiedEmail && !trialReason);
+  const lookupStatus = lookup?.key === identityKey ? lookup.status : "loading";
+  const certificateRecord = credentialState?.uid === user?.uid && credentialState?.courseId === courseId ? credentialState.record : null;
+  const publicCredentialUrl = certificateRecord?.verified === true ? certificateRecord.publicUrl : "";
+  const credentialUrl = publicCredentialUrl ? linkedinCertificationUrl({ level, courseTitle: certificateRecord.courseTitle, credentialUrl: publicCredentialUrl, credentialId: certificateRecord.id }) : "";
+  const shareUrl = publicCredentialUrl ? linkedinShareUrl(publicCredentialUrl) : "";
+
+  // One automatic lookup per selected course; no polling and no technical check button.
+  useEffect(() => {
+    let cancelled = false;
+    if (!user?.uid || typeof user.getIdToken !== "function") return undefined;
+    const controller = new AbortController();
+    setLookup({ key: identityKey, status: "loading" });
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch(getBackendUrl() + "/students/me/credentials/" + encodeURIComponent(courseId), {
+          headers: { Authorization: "Bearer " + token }, signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Could not load sharing status.");
+        const data = await response.json();
+        if (!cancelled) {
+          setCredentialState({ uid: user.uid, courseId, record: data.credential || null });
+          setLookup({ key: identityKey, status: "ready" });
+        }
+      } catch {
+        if (!cancelled) setLookup({ key: identityKey, status: "error" });
+      }
+    })();
+    return () => { cancelled = true; controller.abort(); };
+  }, [user, courseId, identityKey, retryLookup]);
+
+  async function manageCredential(action) {
+    if (busy || !user || verificationBusy || (action === "publish" && (!consent || !showConsent || !canDownload || eligibleKey !== identityKey)) || (action === "revoke" && !certificateRecord?.id)) return;
+    setBusy(action); setError(""); setNotice("");
+    try {
+      const token = await user.getIdToken(true);
+      const path = action === "publish" ? "/students/me/documents/certificate" :
+        "/students/me/credentials/" + encodeURIComponent(certificateRecord.id) + "/revoke";
+      const response = await fetch(getBackendUrl() + path, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        ...(action === "publish" ? { body: JSON.stringify({ level, publishCredential: true }) } : {}),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Credential request failed.");
+      setCredentialState({ uid: user.uid, courseId, record: action === "revoke" ? null : data.credential });
+      setLookup({ key: identityKey, status: "ready" });
+      setConsent(false); setShowConsent(false);
+      if (action === "revoke") setEligibleKey("");
+      setNotice(action === "revoke" ? "Public sharing withdrawn." : "Your certificate is ready to add to LinkedIn.");
+    } catch (err) { setError(err.message || "Credential request failed."); }
+    finally { setBusy(""); }
+  }
 
   useEffect(() => {
     setVerifiedEmail(Boolean(user?.emailVerified));
     setVerificationNotice("");
   }, [user?.uid, user?.emailVerified]);
+
+  useEffect(() => { setEligibleKey(""); setShowConsent(false); setConsent(false); }, [user?.uid]);
 
   async function resendVerificationEmail() {
     if (!user?.email || verificationBusy || verifiedEmail) return;
@@ -126,6 +194,7 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
         document.body.appendChild(anchor);
         anchor.click();
         anchor.remove();
+        if (kind === "certificate") setEligibleKey(identityKey);
         setNotice(registrationLabel ? `${registrationLabel} is ready to download.` : `Your ${level} ${kind === "certificate" ? "certificate" : "score transcript"} has been prepared for download.`);
       } finally {
         window.setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -159,10 +228,10 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
             We send a verification link by email; no SMS is required.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <button type="button" onClick={resendVerificationEmail} disabled={Boolean(verificationBusy) || Boolean(busy)}>
+            <button type="button" onClick={resendVerificationEmail} disabled={Boolean(verificationBusy) || Boolean(busy)} style={secondaryButton}>
               {verificationBusy === "send" ? "Sending…" : "Send verification email"}
             </button>
-            <button type="button" onClick={refreshEmailVerification} disabled={Boolean(verificationBusy) || Boolean(busy)}>
+            <button type="button" onClick={refreshEmailVerification} disabled={Boolean(verificationBusy) || Boolean(busy)} style={secondaryButton}>
               {verificationBusy === "refresh" ? "Checking…" : "I've verified my email — check again"}
             </button>
           </div>
@@ -175,52 +244,70 @@ export default function StudentDocumentsPanel({ user, studentProfile }) {
       <label style={{ display: "grid", gap: 6, maxWidth: 280, fontSize: 14, fontWeight: 650 }}>
         German course level
         <select aria-label="German course level" value={level} disabled={Boolean(busy)}
-          onChange={(event) => { setLevel(event.target.value); setError(""); setNotice(""); }}
+          onChange={(event) => { setLevel(event.target.value); setConsent(false); setShowConsent(false); setError(""); setNotice(""); }}
           style={{ border: "1px solid #cbd5e1", background: "#fff", borderRadius: 9, padding: 10, fontSize: 14 }}>
           {LEVELS.map((item) => <option key={item} value={item}>{item} German</option>)}
         </select>
       </label>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
-        <article style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
-          <strong>Score transcript</strong>
-          <p style={{ margin: 0, color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>
-            A PDF of your verified scores for the selected course. Available as soon as results are recorded.
-            Unfinished work appears as incomplete.
-          </p>
-          <button type="button" disabled={Boolean(busy) || Boolean(verificationBusy) || !user || !verifiedEmail || Boolean(trialReason)} onClick={() => download("transcript")}
-            style={{ border: "1px solid #3158e7", borderRadius: 9, background: "#eef2ff", color: "#244cda", padding: 11, cursor: "pointer", fontWeight: 700 }}>
-            {busy === "transcript" ? "Preparing transcript…" : "Download transcript PDF"}
-          </button>
-        </article>
+      <article style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
+        <strong>Certificate of completion</strong>
+        <p style={{ margin: 0, color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>
+          Available after all required marked tasks and the official final assessment have passed verification.
+        </p>
+        <button type="button" disabled={Boolean(busy) || Boolean(verificationBusy) || !canDownload} onClick={() => download("certificate")}
+          style={{ ...secondaryButton, borderColor: "#3158e7", background: "#3158e7", color: "#fff" }}>
+          {busy === "certificate" ? "Checking eligibility…" : "Download certificate"}
+        </button>
+        {credentialUrl && lookupStatus === "ready" ? (
+          <>
+            {canDownload && <a href={credentialUrl} target="_blank" rel="noopener noreferrer" style={linkedInButton}>Add to LinkedIn</a>}
+            <details style={{ fontSize: 13, color: "#475569" }}>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>Sharing settings</summary>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10, paddingTop: 12 }}>
+                <a href={publicCredentialUrl} target="_blank" rel="noopener noreferrer">View verification page</a>
+                {shareUrl && canDownload && <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>}
+                <button type="button" style={secondaryButton} disabled={Boolean(busy)} onClick={() => manageCredential("revoke")}>Withdraw public sharing</button>
+              </div>
+            </details>
+          </>
+        ) : canDownload && eligibleKey === identityKey && lookupStatus !== "loading" ? (
+          showConsent ? (
+            <div style={{ background: "#f8fafc", borderRadius: 9, padding: 12, display: "grid", gap: 10 }}>
+              <label style={{ fontSize: 13, lineHeight: 1.5 }}>
+                <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> I agree to make my course title, credential ID, verification date and certificate holder name (if supplied by the issuer) public to anyone with the link. I can withdraw sharing later.
+              </label>
+              <button type="button" style={linkedInButton} disabled={Boolean(busy) || !consent} onClick={() => manageCredential("publish")}>{busy === "publish" ? "Verifying…" : "Verify & publish certificate link"}</button>
+              <button type="button" style={secondaryButton} disabled={Boolean(busy)} onClick={() => { setShowConsent(false); setConsent(false); }}>Cancel</button>
+            </div>
+          ) : <button type="button" style={linkedInButton} disabled={Boolean(busy)} onClick={() => setShowConsent(true)}>Add to LinkedIn</button>
+        ) : canDownload ? (
+          <p style={{ margin: 0, fontSize: 12, color: "#64748b" }}>Download your certificate to add it to LinkedIn.</p>
+        ) : null}
+        {lookupStatus === "error" && <p style={{ margin: 0, fontSize: 12, color: "#64748b" }}>Sharing status unavailable. <button type="button" style={{ ...secondaryButton, padding: "4px 8px" }} disabled={Boolean(busy)} onClick={() => setRetryLookup(n => n + 1)}>Retry</button></p>}
+      </article>
 
-        <article style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
-          <strong>Certificate of completion</strong>
-          <p style={{ margin: 0, color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>
-            The signed course certificate is available only after every required marked task
-            and the official final assessment have passed verification.
-          </p>
-          <button type="button" disabled={Boolean(busy) || Boolean(verificationBusy) || !user || !verifiedEmail || Boolean(trialReason)} onClick={() => download("certificate")}
-            style={{ border: "1px solid #3158e7", borderRadius: 9, background: "#3158e7", color: "#fff", padding: 11, cursor: "pointer", fontWeight: 700 }}>
-            {busy === "certificate" ? "Checking eligibility…" : "Check & download certificate"}
-          </button>
-        </article>
-      </div>
+      <article style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
+        <strong>Score transcript</strong>
+        <button type="button" disabled={Boolean(busy) || Boolean(verificationBusy) || !canDownload} onClick={() => download("transcript")} style={secondaryButton}>
+          {busy === "transcript" ? "Preparing transcript…" : "Download transcript PDF"}
+        </button>
+      </article>
 
-      <p style={{ margin: 0, color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>
-        Academic downloads cover German A1–B1. Kiswahili documents require their own
-        approved certificate template. If an expected score is missing, contact your tutor.
-      </p>
-      <section aria-label="Enrollment and payment documents" style={{ display: "grid", gap: 10 }}>
-        <h3 style={{ margin: 0 }}>Enrollment and payment documents</h3>
-        <p style={{ margin: 0 }}>These documents use your registered student record. Receipts and residence letters are available once issued to your registered email by Student Docs. For online payment receipts, open <a href="/campus/account?tab=billing">Billing history</a>.</p>
-        {Object.entries(REGISTRATION_DOCUMENTS).map(([kind, label]) => (
-          <button type="button" key={kind} disabled={Boolean(busy) || Boolean(verificationBusy) || !user || !verifiedEmail || Boolean(trialReason)}
-            onClick={() => download(kind)}>
-            {busy === kind ? "Preparing PDF…" : `Download ${label.toLowerCase()} PDF`}
-          </button>
-        ))}
+      <section aria-label="Enrollment and payment documents" style={{ border: "1px solid #dbe4ef", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
+        <button type="button" aria-expanded={registrationOpen} aria-controls="registration-document-actions" onClick={() => setRegistrationOpen(open => !open)} style={{ ...secondaryButton, border: 0, padding: 0, textAlign: "left", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          Enrollment and payment documents <span aria-hidden="true">{registrationOpen ? "⌃" : "⌄"}</span>
+        </button>
+        {registrationOpen && <div id="registration-document-actions" style={{ display: "grid", gap: 8 }}>
+          <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>For online payment receipts, open <a href="/campus/account?tab=billing">Billing history</a>.</p>
+          {Object.entries(REGISTRATION_DOCUMENTS).map(([kind, label]) => (
+            <button type="button" key={kind} disabled={Boolean(busy) || Boolean(verificationBusy) || !canDownload} onClick={() => download(kind)} style={secondaryButton}>
+              {busy === kind ? "Preparing PDF…" : `Download ${label.toLowerCase()} PDF`}
+            </button>
+          ))}
+        </div>}
       </section>
+      <p style={{ margin: 0, color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>Academic downloads currently cover German A1–B1. Contact your tutor for missing scores or other course documents.</p>
       {notice ? <p role="status" style={{ color: "#166534", margin: 0 }}>{notice}</p> : null}
     </section>
   );

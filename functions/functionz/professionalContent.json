@@ -5135,14 +5135,14 @@
           ],
           "lecture": {
             "title": "Der Check-in im Hotel",
-            "url": "https://www.youtube.com/watch?v=GRS64aa4tZQ",
+            "url": "https://youtu.be/GRS64aa4tZQ",
+            "youtubeId": "GRS64aa4tZQ",
             "notes": [
               "Welcome guests using Sie.",
               "Confirm dates and preferences.",
               "Offer help without promising unavailable services.",
               "Document reservations."
-            ],
-            "youtubeId": "GRS64aa4tZQ"
+            ]
           },
           "grammar": [
             {
@@ -5531,7 +5531,8 @@
           ],
           "lecture": {
             "title": "Indirekte Fragen und Ticket-Dokumentation",
-            "url": "",
+            "url": "https://youtu.be/avm_9EcTDiA",
+            "youtubeId": "avm_9EcTDiA",
             "notes": [
               "Extract issue details.",
               "Ask clarifying questions.",
