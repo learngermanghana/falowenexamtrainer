@@ -10236,6 +10236,506 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch11",
+          "title": "Schichtübergabe",
+          "english": "Hotel shift handover",
+          "objectives": [
+            "Interpret Rezeptionsübergabe RH-11 · Hotel Lindenhof.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Rezeptionsübergabe RH-11 · Hotel Lindenhof",
+            "scenario": "Übergeben Sie drei laufende Vorgänge: Zimmer 108 ist abgereist, die Rechnung ist bezahlt; Zimmer 306 erwartet einen Gast um 18 Uhr, die Reservierung ist bestätigt; bei Zimmer 402 wurde ein zusätzliches Handtuch angefragt, die Lieferung ist noch nicht bestätigt. Halten Sie die Status auseinander und klären Sie den nächsten Schritt.",
+            "outcome": "Eine verständliche, nach Zimmern geordnete Schichtübergabe."
+          },
+          "lecture": {
+            "title": "Schichtübergabe",
+            "url": "",
+            "notes": [
+              "Start with the room number and the current status, not the guest's private details. Repeat the room number before moving to another case.",
+              "Use bereits and noch to contrast completed and outstanding matters. Abgereist means departed; erwartet means expected. An expected arrival is not a completed check-in.",
+              "Use state passive for an existing status (Die Rechnung ist bezahlt) and process passive for an action (Die Anfrage wird geprüft).",
+              "Close a handover with the precise action the next shift needs to clarify. For these fictional cases, only the listed statuses are confirmed."
+            ],
+            "workplaceDocument": {
+              "title": "Rezeptionsübergabe RH-11 · Hotel Lindenhof",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Übergabe",
+                  "RH-11"
+                ],
+                [
+                  "Zimmer 108",
+                  "abgereist"
+                ],
+                [
+                  "Rechnung 108",
+                  "bezahlt"
+                ],
+                [
+                  "Zimmer 306",
+                  "Reservierung bestätigt"
+                ],
+                [
+                  "Anreise 306",
+                  "18 Uhr · erwartet"
+                ],
+                [
+                  "Zimmer 402",
+                  "zusätzliches Handtuch angefragt"
+                ],
+                [
+                  "Lieferung 402",
+                  "nicht bestätigt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Özdemir · Spätschicht",
+                "line": "Welche Übergabe haben Sie heute?"
+              },
+              {
+                "speaker": "Rezeptionist/in der Frühschicht",
+                "line": "Die Übergabe RH-11 betrifft die Zimmer 108, 306 und 402."
+              },
+              {
+                "speaker": "Herr Özdemir · Spätschicht",
+                "line": "Was ist mit Zimmer 108?"
+              },
+              {
+                "speaker": "Rezeptionist/in der Frühschicht",
+                "line": "Der Gast aus Zimmer 108 ist abgereist. Die Rechnung ist bezahlt."
+              },
+              {
+                "speaker": "Herr Özdemir · Spätschicht",
+                "line": "Wann erwarten wir den Gast für Zimmer 306?"
+              },
+              {
+                "speaker": "Rezeptionist/in der Frühschicht",
+                "line": "Die Reservierung ist bestätigt. Der Gast wird um 18 Uhr erwartet."
+              },
+              {
+                "speaker": "Herr Özdemir · Spätschicht",
+                "line": "Gibt es noch einen offenen Servicewunsch?"
+              },
+              {
+                "speaker": "Rezeptionist/in der Frühschicht",
+                "line": "Zimmer 402 hat ein zusätzliches Handtuch angefragt. Die Lieferung ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Herr Özdemir · Spätschicht",
+                "line": "Was soll ich in der Spätschicht klären?"
+              },
+              {
+                "speaker": "Rezeptionist/in der Frühschicht",
+                "line": "Bitte klären Sie die Lieferung für Zimmer 402 und aktualisieren Sie den Vermerk nach der Bestätigung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "State passive and completed actions",
+              "rule": "sein + Partizip II; Perfekt with sein for departure",
+              "structure": "sein + Partizip II; Perfekt with sein for departure",
+              "examples": [
+                "Die Rechnung ist bezahlt.",
+                "Der Gast ist abgereist."
+              ],
+              "contrast": "Die Rechnung ist bezahlt. / Der Gast ist abgereist.",
+              "mistake": "Der Gast hat abgereist.",
+              "correction": "Der Gast ist abgereist.",
+              "practice": "Distinguish a completed departure and a paid invoice."
+            },
+            {
+              "title": "Contrast and outstanding tasks",
+              "rule": "bereits / noch; während + verb-final",
+              "structure": "bereits / noch; während + verb-final",
+              "examples": [
+                "Während Zimmer 108 bereits abgereist ist, wird der Gast für Zimmer 306 erst erwartet."
+              ],
+              "contrast": "Während Zimmer 108 bereits abgereist ist, wird der Gast für Zimmer 306 erst erwartet.",
+              "mistake": "Während ist der Gast abgereist, wird der andere erwartet.",
+              "correction": "Während der Gast abgereist ist, wird der andere erwartet.",
+              "practice": "Contrast a completed task with an expected arrival."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Schichtübergabe",
+              "shift handover"
+            ],
+            [
+              "die Abreise",
+              "departure"
+            ],
+            [
+              "die Ankunft",
+              "arrival"
+            ],
+            [
+              "der Zusatzwunsch",
+              "extra request"
+            ],
+            [
+              "die Reservierung",
+              "reservation"
+            ],
+            [
+              "die Rezeption",
+              "reception"
+            ],
+            [
+              "die Rechnung",
+              "invoice"
+            ],
+            [
+              "die Zahlung",
+              "payment"
+            ],
+            [
+              "das Handtuch",
+              "towel"
+            ],
+            [
+              "die Lieferung",
+              "delivery"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "der Gast",
+              "guest"
+            ],
+            [
+              "die Zimmernummer",
+              "room number"
+            ],
+            [
+              "die Frühschicht",
+              "early shift"
+            ],
+            [
+              "die Spätschicht",
+              "late shift"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Schichtübergabe": {
+              "forms": "die Schichtübergaben",
+              "example": "Die Schichtübergabe beginnt um 15 Uhr."
+            },
+            "die Abreise": {
+              "forms": "die Abreisen",
+              "example": "Die Abreise aus Zimmer 108 ist erfolgt."
+            },
+            "die Ankunft": {
+              "forms": "die Ankünfte",
+              "example": "Die Ankunft ist für 18 Uhr erwartet."
+            },
+            "der Zusatzwunsch": {
+              "forms": "die Zusatzwünsche",
+              "example": "Der Zusatzwunsch betrifft ein Handtuch."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch11-task01",
+              "type": "speaking",
+              "title": "Schichtübergabe – KI-Sprechen",
+              "format": "Rezeptionsübergabe RH-11 · Hotel Lindenhof",
+              "situation": "Ihre Rolle: Rezeptionist/in der Frühschicht. Übergeben Sie drei laufende Vorgänge: Zimmer 108 ist abgereist, die Rechnung ist bezahlt; Zimmer 306 erwartet einen Gast um 18 Uhr, die Reservierung ist bestätigt; bei Zimmer 402 wurde ein zusätzliches Handtuch angefragt, die Lieferung ist noch nicht bestätigt. Halten Sie die Status auseinander und klären Sie den nächsten Schritt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in der Frühschicht",
+                "partner": "Herr Özdemir · Spätschicht",
+                "turns": [
+                  {
+                    "prompt": "Welche Übergabe haben Sie heute?",
+                    "hint": "Nennen Sie RH-11 und die drei Zimmer.",
+                    "criterion": "Referenz und Zimmer"
+                  },
+                  {
+                    "prompt": "Was ist mit Zimmer 108?",
+                    "hint": "Nennen Sie Abreise und bezahlte Rechnung.",
+                    "criterion": "Abreise und Zahlung"
+                  },
+                  {
+                    "prompt": "Wann erwarten wir den Gast für Zimmer 306?",
+                    "hint": "Nennen Sie bestätigte Reservierung und erwartete Zeit.",
+                    "criterion": "Reservierung und Zeit"
+                  },
+                  {
+                    "prompt": "Gibt es noch einen offenen Servicewunsch?",
+                    "hint": "Nennen Sie Zimmer 402 und das zusätzliche Handtuch.",
+                    "criterion": "Offener Wunsch"
+                  },
+                  {
+                    "prompt": "Was soll ich in der Spätschicht klären?",
+                    "hint": "Bitten Sie um Rückmeldung zur Lieferung, ohne sie als erledigt zu melden.",
+                    "criterion": "Konkreter nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Zimmer",
+                "Abreise und Zahlung",
+                "Reservierung und Zeit",
+                "Offener Wunsch",
+                "Konkreter nächster Schritt"
+              ],
+              "model": "Die Übergabe RH-11 betrifft die Zimmer 108, 306 und 402. Der Gast aus Zimmer 108 ist abgereist. Die Rechnung ist bezahlt. Die Reservierung ist bestätigt. Der Gast wird um 18 Uhr erwartet. Zimmer 402 hat ein zusätzliches Handtuch angefragt. Die Lieferung ist noch nicht bestätigt. Bitte klären Sie die Lieferung für Zimmer 402 und aktualisieren Sie den Vermerk nach der Bestätigung.",
+              "grammar": {
+                "title": "State passive and completed actions",
+                "items": [
+                  {
+                    "prompt": "Der Gast ist bereits ___. (abreisen)",
+                    "accepted": [
+                      "abgereist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rechnung ist ___. (bezahlen)",
+                    "accepted": [
+                      "bezahlt"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Reservierung wurde ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch11-task02",
+              "type": "text",
+              "title": "Drei Zimmer kurz übergeben",
+              "format": "Berufliche Kurzantwort",
+              "situation": "108 abgereist und bezahlt; 306 Anreise 18 Uhr erwartet; 402 Handtuchlieferung offen.",
+              "instruction": "Write three separate sentences, one per room, with the exact status.",
+              "model": "Der Gast aus Zimmer 108 ist abgereist; die Rechnung ist bezahlt. Für Zimmer 306 wird der Gast um 18 Uhr erwartet. Bei Zimmer 402 steht die Bestätigung der Handtuchlieferung noch aus.",
+              "checklist": [
+                "Three correct room numbers",
+                "Completed vs expected status",
+                "Open service request"
+              ],
+              "grammar": {
+                "title": "Contrast and outstanding tasks",
+                "items": [
+                  {
+                    "prompt": "Der Gast wird ___ 18 Uhr erwartet. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Lieferung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch11-task03",
+              "type": "choice",
+              "title": "Offener Servicewunsch",
+              "format": "Berufliche Entscheidung",
+              "situation": "Für Zimmer 402 wurde ein Handtuch angefragt. Es gibt keine Lieferbestätigung.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich markiere den Wunsch als erledigt.",
+                "Ich übergebe die Anfrage mit offenem Status an die Spätschicht.",
+                "Ich vermerke, dass der Gast abgereist ist."
+              ],
+              "correct": 1,
+              "explanation": "A request is not proof of completed service.",
+              "grammar": {
+                "title": "State passive and completed actions",
+                "items": [
+                  {
+                    "prompt": "Die Spätschicht erhält ___ Übergabe. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Handtuch wurde ___. (anfragen)",
+                    "accepted": [
+                      "angefragt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Vermerk betrifft ___ Zimmer 402. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch11-task04",
+              "type": "form",
+              "title": "Rezeptionsübergabe RH-11 · Hotel Lindenhof",
+              "format": "Arbeitsdokument",
+              "situation": "Übergabe: RH-11\nZimmer 108: abgereist\nRechnung 108: bezahlt\nZimmer 306: Reservierung bestätigt\nAnreise 306: 18 Uhr · erwartet\nZimmer 402: zusätzliches Handtuch angefragt\nLieferung 402: nicht bestätigt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Übergabe",
+                  "accepted": [
+                    "RH-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Zimmer 108",
+                  "accepted": [
+                    "abgereist"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Rechnung 108",
+                  "accepted": [
+                    "bezahlt"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Zimmer 306",
+                  "accepted": [
+                    "Reservierung bestätigt"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Anreise 306",
+                  "accepted": [
+                    "18 Uhr · erwartet",
+                    "18 · erwartet"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zimmer 402",
+                  "accepted": [
+                    "zusätzliches Handtuch angefragt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Lieferung 402",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Contrast and outstanding tasks",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Lieferung erfolgt ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zahlung wurde im System ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Übersicht. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch11-task05",
+              "type": "text",
+              "title": "Schichtprotokoll RH-11",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Übergabe: RH-11\nZimmer 108: abgereist\nRechnung 108: bezahlt\nZimmer 306: Reservierung bestätigt\nAnreise 306: 18 Uhr · erwartet\nZimmer 402: zusätzliches Handtuch angefragt\nLieferung 402: nicht bestätigt",
+              "instruction": "Write 50–70 words for the next shift, including the three rooms, payment, reservation, expected arrival and pending delivery.",
+              "model": "Die Rezeptionsübergabe RH-11 umfasst drei Zimmer. Der Gast aus Zimmer 108 ist abgereist und die Rechnung ist bezahlt. Die Reservierung für Zimmer 306 ist bestätigt; die Anreise wird um 18 Uhr erwartet. Für Zimmer 402 wurde ein zusätzliches Handtuch angefragt. Eine Lieferbestätigung liegt noch nicht vor. Bitte klären Sie diesen Wunsch in der Spätschicht und dokumentieren Sie die Rückmeldung.",
+              "checklist": [
+                "Reference and all rooms",
+                "Accurate payment and reservation",
+                "Expected arrival",
+                "Pending delivery and follow-up"
+              ],
+              "grammar": {
+                "title": "State passive and completed actions",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Übergabe beginnt ___ Nachmittag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald die Antwort ___, informieren wir den Gast. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -15250,6 +15750,517 @@
                     "prompt": "Ein Liefertermin steht noch nicht ___. (fest/aus)",
                     "accepted": [
                       "fest"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch11",
+          "title": "Technische Präsentationen",
+          "english": "Technical presentations",
+          "objectives": [
+            "Interpret Kurzpräsentation TP-11 · internes Hilfecenter.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Kurzpräsentation TP-11 · internes Hilfecenter",
+            "scenario": "Präsentieren Sie den Entwurf eines internen Hilfecenters. Im fiktiven Probelauf wurden zehn Suchaufgaben bearbeitet; bei acht wurde der gesuchte Artikel gefunden. Zwei blieben ohne Treffer. Die Fachabteilung hat die Veröffentlichung noch nicht freigegeben. Stellen Sie Ziel, Beispiel, Ergebnis, Einschränkung und nächsten Schritt verständlich dar.",
+            "outcome": "Eine strukturierte technische Kurzpräsentation für ein nichttechnisches Publikum."
+          },
+          "lecture": {
+            "title": "Technische Präsentationen",
+            "url": "",
+            "notes": [
+              "Structure a technical talk with Ziel, Vorgehen, Ergebnis, Einschränkung and Ausblick. Signpost with zunächst, anschließend and abschließend.",
+              "Explain terms in plain German: Ein Suchbegriff ist das Wort, nach dem eine Person sucht. Do not imply that the audience knows technical terminology.",
+              "Eight of ten tasks equal 80 percent in this fictional trial. That does not establish an 80 percent success rate for all future users. Name the small test sample and the two remaining tasks.",
+              "Close with the next step and answer questions with confirmed information. The planned review of search terms is not a publication commitment."
+            ],
+            "workplaceDocument": {
+              "title": "Kurzpräsentation TP-11 · internes Hilfecenter",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Präsentation",
+                  "TP-11"
+                ],
+                [
+                  "Produkt",
+                  "internes Hilfecenter"
+                ],
+                [
+                  "Ziel",
+                  "Hilfeartikel leichter finden"
+                ],
+                [
+                  "Suchaufgaben",
+                  "10"
+                ],
+                [
+                  "Artikel gefunden",
+                  "8"
+                ],
+                [
+                  "Ohne Treffer",
+                  "2"
+                ],
+                [
+                  "Freigabe",
+                  "ausstehend"
+                ],
+                [
+                  "Nächster Schritt",
+                  "Suchbegriffe prüfen"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Richter · Fachabteilung",
+                "line": "Worum geht es in Ihrer Präsentation?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Heute stelle ich das interne Hilfecenter vor. Ziel ist es, Hilfeartikel leichter zu finden."
+              },
+              {
+                "speaker": "Frau Richter · Fachabteilung",
+                "line": "Wie wurde der Entwurf erprobt?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Im Probelauf wurden zehn Suchaufgaben bearbeitet."
+              },
+              {
+                "speaker": "Frau Richter · Fachabteilung",
+                "line": "Welche Ergebnisse liegen vor?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Bei acht Aufgaben wurde der gesuchte Artikel gefunden. Zwei Aufgaben blieben ohne Treffer."
+              },
+              {
+                "speaker": "Frau Richter · Fachabteilung",
+                "line": "Können wir daraus auf alle Nutzer schließen?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Nein. Die zehn Aufgaben bilden nur einen kleinen Probelauf; daraus lässt sich kein allgemeiner Erfolgswert ableiten."
+              },
+              {
+                "speaker": "Frau Richter · Fachabteilung",
+                "line": "Was ist der nächste Schritt?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Abschließend prüfen wir die Suchbegriffe. Die Freigabe der Fachabteilung steht noch aus."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Presentation signposts and inversion",
+              "rule": "zunächst / anschließend / abschließend + finite verb + subject",
+              "structure": "zunächst / anschließend / abschließend + finite verb + subject",
+              "examples": [
+                "Zunächst erläutere ich das Ziel.",
+                "Anschließend stelle ich die Ergebnisse vor."
+              ],
+              "contrast": "Zunächst erläutere ich das Ziel. / Anschließend stelle ich die Ergebnisse vor.",
+              "mistake": "Zunächst ich erläutere das Ziel.",
+              "correction": "Zunächst erläutere ich das Ziel.",
+              "practice": "Introduce and connect three parts of a presentation."
+            },
+            {
+              "title": "Relative clauses and qualified results",
+              "rule": "relative clause verb-final; im Probelauf / laut Test",
+              "structure": "relative clause verb-final; im Probelauf / laut Test",
+              "examples": [
+                "Die Artikel, die im Test gefunden wurden, gehören zum Hilfecenter."
+              ],
+              "contrast": "Die Artikel, die im Test gefunden wurden, gehören zum Hilfecenter.",
+              "mistake": "Die Artikel, die wurden im Test gefunden, gehören zum Hilfecenter.",
+              "correction": "Die Artikel, die im Test gefunden wurden, gehören zum Hilfecenter.",
+              "practice": "Explain what the test results do and do not show."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Kurzpräsentation",
+              "short presentation"
+            ],
+            [
+              "der Suchbegriff",
+              "search term"
+            ],
+            [
+              "der Treffer",
+              "search result"
+            ],
+            [
+              "der Probelauf",
+              "trial run"
+            ],
+            [
+              "das Hilfecenter",
+              "help centre"
+            ],
+            [
+              "der Hilfeartikel",
+              "help article"
+            ],
+            [
+              "die Suchaufgabe",
+              "search task"
+            ],
+            [
+              "das Ergebnis",
+              "result"
+            ],
+            [
+              "die Einschränkung",
+              "limitation"
+            ],
+            [
+              "die Stichprobe",
+              "sample"
+            ],
+            [
+              "die Auswertung",
+              "analysis"
+            ],
+            [
+              "die Zielsetzung",
+              "objective"
+            ],
+            [
+              "die Fachabteilung",
+              "department"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Veröffentlichung",
+              "publication"
+            ],
+            [
+              "der Ausblick",
+              "outlook"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "die Übersicht",
+              "overview"
+            ],
+            [
+              "die Darstellung",
+              "presentation"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Kurzpräsentation": {
+              "forms": "die Kurzpräsentationen",
+              "example": "Die Kurzpräsentation dauert zwei Minuten."
+            },
+            "der Suchbegriff": {
+              "forms": "die Suchbegriffe",
+              "example": "Wir prüfen die Suchbegriffe."
+            },
+            "der Treffer": {
+              "forms": "die Treffer",
+              "example": "Zwei Aufgaben blieben ohne Treffer."
+            },
+            "der Probelauf": {
+              "forms": "die Probeläufe",
+              "example": "Im Probelauf wurden zehn Aufgaben bearbeitet."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch11-task01",
+              "type": "speaking",
+              "title": "Technische Präsentationen – KI-Sprechen",
+              "format": "Kurzpräsentation TP-11 · internes Hilfecenter",
+              "situation": "Ihre Rolle: IT-Projektmitarbeiter/in. Präsentieren Sie den Entwurf eines internen Hilfecenters. Im fiktiven Probelauf wurden zehn Suchaufgaben bearbeitet; bei acht wurde der gesuchte Artikel gefunden. Zwei blieben ohne Treffer. Die Fachabteilung hat die Veröffentlichung noch nicht freigegeben. Stellen Sie Ziel, Beispiel, Ergebnis, Einschränkung und nächsten Schritt verständlich dar.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Projektmitarbeiter/in",
+                "partner": "Frau Richter · Fachabteilung",
+                "turns": [
+                  {
+                    "prompt": "Worum geht es in Ihrer Präsentation?",
+                    "hint": "Stellen Sie Ziel und Produkt vor.",
+                    "criterion": "Einleitung und Ziel"
+                  },
+                  {
+                    "prompt": "Wie wurde der Entwurf erprobt?",
+                    "hint": "Nennen Sie zehn Suchaufgaben im Probelauf.",
+                    "criterion": "Testumfang"
+                  },
+                  {
+                    "prompt": "Welche Ergebnisse liegen vor?",
+                    "hint": "Nennen Sie acht Trefferaufgaben und zwei ohne Treffer.",
+                    "criterion": "Ergebnis exakt"
+                  },
+                  {
+                    "prompt": "Können wir daraus auf alle Nutzer schließen?",
+                    "hint": "Erklären Sie die Begrenzung des Probelaufs.",
+                    "criterion": "Einschränkung"
+                  },
+                  {
+                    "prompt": "Was ist der nächste Schritt?",
+                    "hint": "Nennen Sie die Prüfung der Suchbegriffe und die ausstehende Freigabe.",
+                    "criterion": "Ausblick und Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Einleitung und Ziel",
+                "Testumfang",
+                "Ergebnis exakt",
+                "Einschränkung",
+                "Ausblick und Freigabe"
+              ],
+              "model": "Heute stelle ich das interne Hilfecenter vor. Ziel ist es, Hilfeartikel leichter zu finden. Im Probelauf wurden zehn Suchaufgaben bearbeitet. Bei acht Aufgaben wurde der gesuchte Artikel gefunden. Zwei Aufgaben blieben ohne Treffer. Nein. Die zehn Aufgaben bilden nur einen kleinen Probelauf; daraus lässt sich kein allgemeiner Erfolgswert ableiten. Abschließend prüfen wir die Suchbegriffe. Die Freigabe der Fachabteilung steht noch aus.",
+              "grammar": {
+                "title": "Presentation signposts and inversion",
+                "items": [
+                  {
+                    "prompt": "Zunächst ___ ich das Ziel. (erläutern)",
+                    "accepted": [
+                      "erläutere"
+                    ]
+                  },
+                  {
+                    "prompt": "Anschließend stelle ich die Ergebnisse ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Zehn Suchaufgaben wurden ___. (bearbeiten)",
+                    "accepted": [
+                      "bearbeitet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch11-task02",
+              "type": "text",
+              "title": "Präsentation eröffnen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "TP-11: internes Hilfecenter, Ziel Hilfeartikel leichter finden, zehn Suchaufgaben.",
+              "instruction": "Write three sentences introducing the objective, test and transition to results.",
+              "model": "Heute stelle ich das interne Hilfecenter vor. Zunächst erläutere ich das Ziel: Hilfeartikel sollen leichter gefunden werden. Anschließend präsentiere ich die Ergebnisse des Probelaufs mit zehn Suchaufgaben.",
+              "checklist": [
+                "Objective",
+                "Test scope",
+                "Clear signposts"
+              ],
+              "grammar": {
+                "title": "Relative clauses and qualified results",
+                "items": [
+                  {
+                    "prompt": "Bei acht Aufgaben wurde der Artikel ___. (finden)",
+                    "accepted": [
+                      "gefunden"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Aufgaben blieben ___ Treffer. (ohne/mit)",
+                    "accepted": [
+                      "ohne"
+                    ]
+                  },
+                  {
+                    "prompt": "Acht von zehn entsprechen 80 ___. (Prozent)",
+                    "accepted": [
+                      "Prozent"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch11-task03",
+              "type": "choice",
+              "title": "Ergebnis korrekt einordnen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Bei acht von zehn Testaufgaben wurde der gesuchte Artikel gefunden.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich garantiere, dass künftig 80 Prozent aller Nutzer erfolgreich sind.",
+                "Ich beschreibe acht von zehn Aufgaben als Ergebnis dieses Probelaufs und nenne die Einschränkung.",
+                "Ich melde das Hilfecenter als veröffentlicht."
+              ],
+              "correct": 1,
+              "explanation": "The recorded result applies to this small trial, not all future users.",
+              "grammar": {
+                "title": "Presentation signposts and inversion",
+                "items": [
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Artikel, ___ im Test gefunden wurde, ist verfügbar. (Relativpronomen)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch11-task04",
+              "type": "form",
+              "title": "Kurzpräsentation TP-11 · internes Hilfecenter",
+              "format": "Arbeitsdokument",
+              "situation": "Präsentation: TP-11\nProdukt: internes Hilfecenter\nZiel: Hilfeartikel leichter finden\nSuchaufgaben: 10\nArtikel gefunden: 8\nOhne Treffer: 2\nFreigabe: ausstehend\nNächster Schritt: Suchbegriffe prüfen",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Präsentation",
+                  "accepted": [
+                    "TP-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Produkt",
+                  "accepted": [
+                    "internes Hilfecenter"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Ziel",
+                  "accepted": [
+                    "Hilfeartikel leichter finden"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Suchaufgaben",
+                  "accepted": [
+                    "10"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Artikel gefunden",
+                  "accepted": [
+                    "8"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Ohne Treffer",
+                  "accepted": [
+                    "2"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Freigabe",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Nächster Schritt",
+                  "accepted": [
+                    "Suchbegriffe prüfen"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Relative clauses and qualified results",
+                "items": [
+                  {
+                    "prompt": "Die Aussage gilt nur ___ diesen Probelauf. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir prüfen ___ Suchbegriffe. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Aufgrund ___ kleinen Stichprobe bleibt die Aussage begrenzt. (die, Genitiv)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch11-task05",
+              "type": "text",
+              "title": "Sprechmanuskript TP-11",
+              "format": "Sprechmanuskript",
+              "situation": "Präsentation: TP-11\nProdukt: internes Hilfecenter\nZiel: Hilfeartikel leichter finden\nSuchaufgaben: 10\nArtikel gefunden: 8\nOhne Treffer: 2\nFreigabe: ausstehend\nNächster Schritt: Suchbegriffe prüfen",
+              "instruction": "Write 75–95 words as a short presentation: introduction, goal, test scope, results, limitation, next step and pending release approval.",
+              "model": "Guten Tag, heute stelle ich den Entwurf unseres internen Hilfecenters vor. Ziel ist es, Hilfeartikel leichter zu finden. Zunächst wurden im Probelauf zehn Suchaufgaben bearbeitet. Bei acht Aufgaben wurde der gesuchte Artikel gefunden; zwei blieben ohne Treffer. Das entspricht in diesem Probelauf 80 Prozent. Aufgrund der kleinen Zahl von Aufgaben lässt sich daraus kein allgemeiner Erfolgswert ableiten. Als nächsten Schritt prüfen wir die Suchbegriffe der beiden offenen Aufgaben. Die Freigabe durch die Fachabteilung steht noch aus. Vielen Dank für Ihre Aufmerksamkeit.",
+              "checklist": [
+                "Presentation opening and signposts",
+                "Goal and test count",
+                "Accurate result",
+                "Limitation",
+                "Next step and approval"
+              ],
+              "grammar": {
+                "title": "Presentation signposts and inversion",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Aufmerksamkeit. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Veröffentlichung wurde nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Abschließend ___ ich den nächsten Schritt. (nennen)",
+                    "accepted": [
+                      "nenne"
                     ]
                   }
                 ]
@@ -20292,6 +21303,506 @@
                     "prompt": "Die offenen Angaben werden ___. (weiterleiten)",
                     "accepted": [
                       "weitergeleitet"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch11",
+          "title": "Technische Besprechungen",
+          "english": "Technical meetings",
+          "objectives": [
+            "Interpret Besprechungsprotokoll TB-11 · Zeichnungsabgleich.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Besprechungsprotokoll TB-11 · Zeichnungsabgleich",
+            "scenario": "Im fiktiven technischen Meeting zu Auftrag W-71 liegen zwei Zeichnungsstände vor. Revision C ist eingereicht; Revision B ist der zuletzt dokumentierte freigegebene Stand. Die Koordination soll die Unterschiede prüfen. Für Montag um 10 Uhr ist eine Folgebesprechung vereinbart. Dokumentieren Sie die Diskussion, ohne selbst eine technische Freigabe zu erteilen.",
+            "outcome": "Ein präzises Ergebnisprotokoll mit Zeichnungsständen, Zuständigkeit und Folgetermin."
+          },
+          "lecture": {
+            "title": "Technische Besprechungen",
+            "url": "",
+            "notes": [
+              "Technical meetings require exact document references. A later revision number is not proof of approval; record the current documented approval separately from newly submitted material.",
+              "Use whereas constructions with während or hingegen to compare the two revisions. Use indirect questions to clarify which document is authorised.",
+              "In minutes, separate observations, decisions and open actions. Es wurde vereinbart, die Unterschiede zu prüfen reports an agreed task, not its result.",
+              "This is a fictional language exercise about documentation. Real drawing use, tolerances, equipment operations and technical release decisions belong to authorised personnel."
+            ],
+            "workplaceDocument": {
+              "title": "Besprechungsprotokoll TB-11 · Zeichnungsabgleich",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Protokoll",
+                  "TB-11"
+                ],
+                [
+                  "Auftrag",
+                  "W-71"
+                ],
+                [
+                  "Revision B",
+                  "zuletzt dokumentiert freigegeben"
+                ],
+                [
+                  "Revision C",
+                  "eingereicht, nicht freigegeben"
+                ],
+                [
+                  "Aufgabe",
+                  "Unterschiede prüfen"
+                ],
+                [
+                  "Zuständig",
+                  "Herr Beck"
+                ],
+                [
+                  "Folgetermin",
+                  "Montag, 10 Uhr"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Beck · technische Koordination",
+                "line": "Welchen Auftrag besprechen wir?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Wir besprechen W-71 unter der Protokollnummer TB-11."
+              },
+              {
+                "speaker": "Herr Beck · technische Koordination",
+                "line": "Welche Zeichnungsstände liegen vor?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Revision B ist der zuletzt dokumentierte freigegebene Stand. Revision C wurde eingereicht, aber nicht freigegeben."
+              },
+              {
+                "speaker": "Herr Beck · technische Koordination",
+                "line": "Welche Aufgabe ist vereinbart?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Es wurde vereinbart, die Unterschiede zwischen beiden Revisionen zu prüfen."
+              },
+              {
+                "speaker": "Herr Beck · technische Koordination",
+                "line": "Wer übernimmt die Klärung?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Herr Beck ist für die technische Koordination und die Klärung zuständig."
+              },
+              {
+                "speaker": "Herr Beck · technische Koordination",
+                "line": "Wann besprechen wir die Rückmeldung?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Auftragsdokumentation",
+                "line": "Die Folgebesprechung ist am Montag um zehn Uhr. Die Freigabe von Revision C steht noch aus."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Contrast and document references",
+              "rule": "während + verb-final; hingegen in main clause",
+              "structure": "während + verb-final; hingegen in main clause",
+              "examples": [
+                "Während Revision B freigegeben ist, wurde Revision C nur eingereicht."
+              ],
+              "contrast": "Während Revision B freigegeben ist, wurde Revision C nur eingereicht.",
+              "mistake": "Während Revision B ist freigegeben, wurde C eingereicht.",
+              "correction": "Während Revision B freigegeben ist, wurde C eingereicht.",
+              "practice": "Compare the documented status of both revisions."
+            },
+            {
+              "title": "Meeting decisions with zu-infinitive",
+              "rule": "vereinbaren / beschließen + zu + infinitive",
+              "structure": "vereinbaren / beschließen + zu + infinitive",
+              "examples": [
+                "Es wurde vereinbart, die Unterschiede zu prüfen."
+              ],
+              "contrast": "Es wurde vereinbart, die Unterschiede zu prüfen.",
+              "mistake": "Es wurde vereinbart, die Unterschiede prüfen.",
+              "correction": "Es wurde vereinbart, die Unterschiede zu prüfen.",
+              "practice": "Record an agreed review action without stating a result."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Zeichnungsstand",
+              "drawing version"
+            ],
+            [
+              "das Ergebnisprotokoll",
+              "minutes of decisions"
+            ],
+            [
+              "die Folgebesprechung",
+              "follow-up meeting"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Revision",
+              "revision"
+            ],
+            [
+              "die Zeichnung",
+              "drawing"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "der Auftrag",
+              "work order"
+            ],
+            [
+              "der Unterschied",
+              "difference"
+            ],
+            [
+              "der Abgleich",
+              "comparison"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ],
+            [
+              "der Beschluss",
+              "decision"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Koordination",
+              "coordination"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "der Folgetermin",
+              "follow-up appointment"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Zeichnungsstand": {
+              "forms": "die Zeichnungsstände",
+              "example": "Zwei Zeichnungsstände liegen vor."
+            },
+            "das Ergebnisprotokoll": {
+              "forms": "die Ergebnisprotokolle",
+              "example": "Das Ergebnisprotokoll nennt die offenen Aufgaben."
+            },
+            "die Folgebesprechung": {
+              "forms": "die Folgebesprechungen",
+              "example": "Die Folgebesprechung ist Montag."
+            },
+            "die Zuständigkeit": {
+              "forms": "die Zuständigkeiten",
+              "example": "Die Zuständigkeit liegt bei Herrn Beck."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch11-task01",
+              "type": "speaking",
+              "title": "Technische Besprechungen – KI-Sprechen",
+              "format": "Besprechungsprotokoll TB-11 · Zeichnungsabgleich",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Auftragsdokumentation. Im fiktiven technischen Meeting zu Auftrag W-71 liegen zwei Zeichnungsstände vor. Revision C ist eingereicht; Revision B ist der zuletzt dokumentierte freigegebene Stand. Die Koordination soll die Unterschiede prüfen. Für Montag um 10 Uhr ist eine Folgebesprechung vereinbart. Dokumentieren Sie die Diskussion, ohne selbst eine technische Freigabe zu erteilen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Auftragsdokumentation",
+                "partner": "Herr Beck · technische Koordination",
+                "turns": [
+                  {
+                    "prompt": "Welchen Auftrag besprechen wir?",
+                    "hint": "Nennen Sie TB-11 und W-71.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Welche Zeichnungsstände liegen vor?",
+                    "hint": "Nennen Sie B und C mit unterschiedlichem Status.",
+                    "criterion": "Beide Revisionen"
+                  },
+                  {
+                    "prompt": "Welche Aufgabe ist vereinbart?",
+                    "hint": "Nennen Sie die Prüfung der Unterschiede.",
+                    "criterion": "Vereinbarte Aufgabe"
+                  },
+                  {
+                    "prompt": "Wer übernimmt die Klärung?",
+                    "hint": "Nennen Sie Herrn Beck.",
+                    "criterion": "Zuständigkeit"
+                  },
+                  {
+                    "prompt": "Wann besprechen wir die Rückmeldung?",
+                    "hint": "Nennen Sie Montag 10 Uhr und fassen Sie den offenen Status zusammen.",
+                    "criterion": "Folgetermin und keine Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Beide Revisionen",
+                "Vereinbarte Aufgabe",
+                "Zuständigkeit",
+                "Folgetermin und keine Freigabe"
+              ],
+              "model": "Wir besprechen W-71 unter der Protokollnummer TB-11. Revision B ist der zuletzt dokumentierte freigegebene Stand. Revision C wurde eingereicht, aber nicht freigegeben. Es wurde vereinbart, die Unterschiede zwischen beiden Revisionen zu prüfen. Herr Beck ist für die technische Koordination und die Klärung zuständig. Die Folgebesprechung ist am Montag um zehn Uhr. Die Freigabe von Revision C steht noch aus.",
+              "grammar": {
+                "title": "Contrast and document references",
+                "items": [
+                  {
+                    "prompt": "Revision C wurde ___. (einreichen)",
+                    "accepted": [
+                      "eingereicht"
+                    ]
+                  },
+                  {
+                    "prompt": "Revision B ist der zuletzt dokumentierte freigegebene ___. (Stand)",
+                    "accepted": [
+                      "Stand"
+                    ]
+                  },
+                  {
+                    "prompt": "Es wurde vereinbart, die Unterschiede zu ___. (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch11-task02",
+              "type": "text",
+              "title": "Beschluss und offene Frage",
+              "format": "Berufliche Kurzantwort",
+              "situation": "W-71: Revision B freigegeben dokumentiert; Revision C eingereicht; Unterschiede prüfen.",
+              "instruction": "Write three sentences for the meeting minutes, distinguishing both revisions and the agreed review.",
+              "model": "Revision B ist der zuletzt dokumentierte freigegebene Stand. Revision C wurde eingereicht, ist aber noch nicht freigegeben. Es wurde vereinbart, die Unterschiede zu prüfen.",
+              "checklist": [
+                "Correct revision statuses",
+                "Agreed review",
+                "No technical conclusion"
+              ],
+              "grammar": {
+                "title": "Meeting decisions with zu-infinitive",
+                "items": [
+                  {
+                    "prompt": "Während Revision B freigegeben ___, bleibt C offen. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Freigabe steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Termin ist ___ Montag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch11-task03",
+              "type": "choice",
+              "title": "Neuere Revision",
+              "format": "Berufliche Entscheidung",
+              "situation": "Revision C ist neuer, aber nicht freigegeben.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erkläre Revision C automatisch für freigegeben.",
+                "Ich dokumentiere beide Stände und überlasse die Klärung der technischen Koordination.",
+                "Ich lösche den bisherigen Freigabevermerk."
+              ],
+              "correct": 1,
+              "explanation": "A submitted revision does not automatically replace the documented approval.",
+              "grammar": {
+                "title": "Contrast and document references",
+                "items": [
+                  {
+                    "prompt": "Die Besprechung beginnt ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Herr Beck ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch11-task04",
+              "type": "form",
+              "title": "Besprechungsprotokoll TB-11 · Zeichnungsabgleich",
+              "format": "Arbeitsdokument",
+              "situation": "Protokoll: TB-11\nAuftrag: W-71\nRevision B: zuletzt dokumentiert freigegeben\nRevision C: eingereicht, nicht freigegeben\nAufgabe: Unterschiede prüfen\nZuständig: Herr Beck\nFolgetermin: Montag, 10 Uhr",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Protokoll",
+                  "accepted": [
+                    "TB-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "W-71"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Revision B",
+                  "accepted": [
+                    "zuletzt dokumentiert freigegeben"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Revision C",
+                  "accepted": [
+                    "eingereicht, nicht freigegeben"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Aufgabe",
+                  "accepted": [
+                    "Unterschiede prüfen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Zuständig",
+                  "accepted": [
+                    "Herr Beck"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Folgetermin",
+                  "accepted": [
+                    "Montag, 10 Uhr",
+                    "Montag, 10"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Meeting decisions with zu-infinitive",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Protokoll. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Besprechung betrifft ___ Auftrag W-71. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Entscheidung wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch11-task05",
+              "type": "text",
+              "title": "Ergebnisprotokoll TB-11",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Protokoll: TB-11\nAuftrag: W-71\nRevision B: zuletzt dokumentiert freigegeben\nRevision C: eingereicht, nicht freigegeben\nAufgabe: Unterschiede prüfen\nZuständig: Herr Beck\nFolgetermin: Montag, 10 Uhr",
+              "instruction": "Write 55–80 words: both references, both revision statuses, agreed review, responsible contact and follow-up meeting. Do not grant technical approval.",
+              "model": "Das Ergebnisprotokoll TB-11 betrifft Auftrag W-71. Revision B ist der zuletzt dokumentierte freigegebene Zeichnungsstand. Revision C wurde eingereicht, ist jedoch noch nicht freigegeben. In der Besprechung wurde vereinbart, die Unterschiede zwischen beiden Revisionen zu prüfen. Herr Beck übernimmt die technische Koordination der offenen Fragen. Die Folgebesprechung findet am Montag um zehn Uhr statt. Eine Freigabe von Revision C wurde nicht beschlossen.",
+              "checklist": [
+                "Reference and revisions",
+                "Accurate statuses",
+                "Agreed action",
+                "Contact and date",
+                "No invented approval"
+              ],
+              "grammar": {
+                "title": "Contrast and document references",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Prüfung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Unterschiede werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
                     ]
                   }
                 ]
@@ -25375,6 +26886,517 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch11",
+          "title": "Präsentationen und Projektstatus",
+          "english": "Presentations and project status",
+          "objectives": [
+            "Interpret Projektpräsentation PP-11 · Büroorganisation.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Projektpräsentation PP-11 · Büroorganisation",
+            "scenario": "Präsentieren Sie den Stand eines fiktiven Projekts zur Einführung einer digitalen Terminübersicht. Von fünf Arbeitspaketen sind drei abgeschlossen, eines ist in Bearbeitung, eines wartet auf Rückmeldung. Der Entwurf der Übersicht liegt vor. Der nächste Prüftermin ist Dienstag um 11 Uhr. Erläutern Sie den Fortschritt, beantworten Sie kritische Fragen und kennzeichnen Sie den offenen Punkt.",
+            "outcome": "Eine klare Kurzpräsentation mit sachlichem Status, Einschränkung und nächstem Entscheidungspunkt."
+          },
+          "lecture": {
+            "title": "Präsentationen und Projektstatus",
+            "url": "",
+            "notes": [
+              "For management presentations, start with the main message, then give selected evidence and the decision or review needed. Use a concise opening and clear transitions.",
+              "Three of five work packages are complete. That is 60 percent by count, not necessarily 60 percent of the required effort or cost. State the basis of the figure.",
+              "At B2–C1, use zwar … jedoch and hinsichtlich to qualify status. Distinguish a draft from a finished product and a review meeting from a release date.",
+              "Answer critical questions with reference to the available facts. Say Dazu liegen derzeit keine belastbaren Angaben vor when a question cannot be answered from the report."
+            ],
+            "workplaceDocument": {
+              "title": "Projektpräsentation PP-11 · Büroorganisation",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Projekt",
+                  "PP-11"
+                ],
+                [
+                  "Ziel",
+                  "digitale Terminübersicht"
+                ],
+                [
+                  "Arbeitspakete",
+                  "5"
+                ],
+                [
+                  "Abgeschlossen",
+                  "3"
+                ],
+                [
+                  "In Bearbeitung",
+                  "1"
+                ],
+                [
+                  "Rückmeldung offen",
+                  "1"
+                ],
+                [
+                  "Entwurf",
+                  "liegt vor"
+                ],
+                [
+                  "Prüftermin",
+                  "Dienstag, 11 Uhr"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Santos · Geschäftsleitung",
+                "line": "Bitte stellen Sie das Projektziel kurz vor."
+              },
+              {
+                "speaker": "Projektassistent/in",
+                "line": "PP-11 dient der Einführung einer digitalen Terminübersicht. Heute erläutere ich den aktuellen Stand."
+              },
+              {
+                "speaker": "Frau Santos · Geschäftsleitung",
+                "line": "Wie viele Arbeitspakete sind abgeschlossen?"
+              },
+              {
+                "speaker": "Projektassistent/in",
+                "line": "Drei von fünf sind abgeschlossen. Eines ist in Bearbeitung, eines wartet auf Rückmeldung."
+              },
+              {
+                "speaker": "Frau Santos · Geschäftsleitung",
+                "line": "Bedeutet das, dass 60 Prozent der gesamten Arbeit erledigt sind?"
+              },
+              {
+                "speaker": "Projektassistent/in",
+                "line": "60 Prozent der Arbeitspakete sind nach Anzahl abgeschlossen. Zum tatsächlichen Gesamtaufwand liegen keine Angaben vor."
+              },
+              {
+                "speaker": "Frau Santos · Geschäftsleitung",
+                "line": "Ist die Terminübersicht bereits fertig?"
+              },
+              {
+                "speaker": "Projektassistent/in",
+                "line": "Der Entwurf liegt vor, das Projekt ist jedoch noch nicht abgeschlossen."
+              },
+              {
+                "speaker": "Frau Santos · Geschäftsleitung",
+                "line": "Wann folgt die nächste Entscheidung?"
+              },
+              {
+                "speaker": "Projektassistent/in",
+                "line": "Der nächste Prüftermin ist Dienstag um elf Uhr. Dabei soll auch die noch offene Rückmeldung besprochen werden."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Structured presentation language",
+              "rule": "zunächst / hinsichtlich + Genitiv / abschließend",
+              "structure": "zunächst / hinsichtlich + Genitiv / abschließend",
+              "examples": [
+                "Hinsichtlich des Projektstands liegen drei abgeschlossene Arbeitspakete vor."
+              ],
+              "contrast": "Hinsichtlich des Projektstands liegen drei abgeschlossene Arbeitspakete vor.",
+              "mistake": "Hinsichtlich den Projektstand liegen drei Pakete vor.",
+              "correction": "Hinsichtlich des Projektstands liegen drei abgeschlossene Arbeitspakete vor.",
+              "practice": "Introduce the status and its evidence."
+            },
+            {
+              "title": "Concessive and qualified statements",
+              "rule": "zwar … jedoch; obwohl + verb-final",
+              "structure": "zwar … jedoch; obwohl + verb-final",
+              "examples": [
+                "Der Entwurf liegt zwar vor, jedoch ist das Projekt noch nicht abgeschlossen."
+              ],
+              "contrast": "Der Entwurf liegt zwar vor, jedoch ist das Projekt noch nicht abgeschlossen.",
+              "mistake": "Obwohl der Entwurf liegt vor, ist das Projekt offen.",
+              "correction": "Obwohl der Entwurf vorliegt, ist das Projekt noch nicht abgeschlossen.",
+              "practice": "Explain why a visible milestone does not imply completion."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Arbeitspaket",
+              "work package"
+            ],
+            [
+              "der Projektstand",
+              "project status"
+            ],
+            [
+              "der Entscheidungspunkt",
+              "decision point"
+            ],
+            [
+              "die Geschäftsleitung",
+              "management"
+            ],
+            [
+              "die Terminübersicht",
+              "appointment overview"
+            ],
+            [
+              "die Präsentation",
+              "presentation"
+            ],
+            [
+              "die Zielsetzung",
+              "objective"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "der Fortschritt",
+              "progress"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "der Aufwand",
+              "effort"
+            ],
+            [
+              "die Bearbeitung",
+              "processing"
+            ],
+            [
+              "die Einschränkung",
+              "limitation"
+            ],
+            [
+              "die Kennzahl",
+              "metric"
+            ],
+            [
+              "die Grundlage",
+              "basis"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "der Prüftermin",
+              "review meeting"
+            ],
+            [
+              "der Ausblick",
+              "outlook"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "die Zusammenfassung",
+              "summary"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Arbeitspaket": {
+              "forms": "die Arbeitspakete",
+              "example": "Drei Arbeitspakete sind abgeschlossen."
+            },
+            "der Projektstand": {
+              "forms": "die Projektstände",
+              "example": "Der Projektstand wird vorgestellt."
+            },
+            "der Entscheidungspunkt": {
+              "forms": "die Entscheidungspunkte",
+              "example": "Der nächste Entscheidungspunkt ist die Prüfung."
+            },
+            "die Geschäftsleitung": {
+              "forms": "die Geschäftsleitungen",
+              "example": "Die Geschäftsleitung erhält den Bericht."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch11-task01",
+              "type": "speaking",
+              "title": "Präsentationen und Projektstatus – KI-Sprechen",
+              "format": "Projektpräsentation PP-11 · Büroorganisation",
+              "situation": "Ihre Rolle: Projektassistent/in. Präsentieren Sie den Stand eines fiktiven Projekts zur Einführung einer digitalen Terminübersicht. Von fünf Arbeitspaketen sind drei abgeschlossen, eines ist in Bearbeitung, eines wartet auf Rückmeldung. Der Entwurf der Übersicht liegt vor. Der nächste Prüftermin ist Dienstag um 11 Uhr. Erläutern Sie den Fortschritt, beantworten Sie kritische Fragen und kennzeichnen Sie den offenen Punkt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Projektassistent/in",
+                "partner": "Frau Santos · Geschäftsleitung",
+                "turns": [
+                  {
+                    "prompt": "Bitte stellen Sie das Projektziel kurz vor.",
+                    "hint": "Nennen Sie PP-11 und die digitale Terminübersicht.",
+                    "criterion": "Einleitung und Ziel"
+                  },
+                  {
+                    "prompt": "Wie viele Arbeitspakete sind abgeschlossen?",
+                    "hint": "Nennen Sie drei von fünf und die übrigen Status.",
+                    "criterion": "Alle Status"
+                  },
+                  {
+                    "prompt": "Bedeutet das, dass 60 Prozent der gesamten Arbeit erledigt sind?",
+                    "hint": "Unterscheiden Sie Paketanzahl und Aufwand.",
+                    "criterion": "Korrekte Einschränkung"
+                  },
+                  {
+                    "prompt": "Ist die Terminübersicht bereits fertig?",
+                    "hint": "Nennen Sie den vorliegenden Entwurf, nicht eine Freigabe.",
+                    "criterion": "Entwurf und Gesamtstatus"
+                  },
+                  {
+                    "prompt": "Wann folgt die nächste Entscheidung?",
+                    "hint": "Nennen Sie Dienstag 11 Uhr als Prüftermin und den offenen Rückmeldepunkt.",
+                    "criterion": "Nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Einleitung und Ziel",
+                "Alle Status",
+                "Korrekte Einschränkung",
+                "Entwurf und Gesamtstatus",
+                "Nächster Schritt"
+              ],
+              "model": "PP-11 dient der Einführung einer digitalen Terminübersicht. Heute erläutere ich den aktuellen Stand. Drei von fünf sind abgeschlossen. Eines ist in Bearbeitung, eines wartet auf Rückmeldung. 60 Prozent der Arbeitspakete sind nach Anzahl abgeschlossen. Zum tatsächlichen Gesamtaufwand liegen keine Angaben vor. Der Entwurf liegt vor, das Projekt ist jedoch noch nicht abgeschlossen. Der nächste Prüftermin ist Dienstag um elf Uhr. Dabei soll auch die noch offene Rückmeldung besprochen werden.",
+              "grammar": {
+                "title": "Structured presentation language",
+                "items": [
+                  {
+                    "prompt": "Drei Arbeitspakete sind ___. (abschließen)",
+                    "accepted": [
+                      "abgeschlossen"
+                    ]
+                  },
+                  {
+                    "prompt": "Eines ist in ___. (Bearbeitung)",
+                    "accepted": [
+                      "Bearbeitung"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein Paket wartet ___ Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch11-task02",
+              "type": "text",
+              "title": "Management-Zusammenfassung",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Drei von fünf Paketen abgeschlossen; eines in Arbeit, eines wartet; Entwurf vorhanden.",
+              "instruction": "Write three concise sentences with the counts, the percentage by count and a qualification about effort.",
+              "model": "Drei von fünf Arbeitspaketen sind abgeschlossen, eines ist in Bearbeitung und eines wartet auf Rückmeldung. Nach Anzahl entspricht dies 60 Prozent abgeschlossener Pakete. Der Anteil am tatsächlichen Gesamtaufwand ist nicht bekannt.",
+              "checklist": [
+                "All statuses",
+                "Correct percentage by count",
+                "Effort qualification"
+              ],
+              "grammar": {
+                "title": "Concessive and qualified statements",
+                "items": [
+                  {
+                    "prompt": "Drei von fünf entsprechen 60 ___. (Prozent)",
+                    "accepted": [
+                      "Prozent"
+                    ]
+                  },
+                  {
+                    "prompt": "Hinsichtlich ___ Projektstands liegen drei fertige Pakete vor. (der, Genitiv)",
+                    "accepted": [
+                      "des"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Entwurf liegt zwar vor, ___ ist das Projekt nicht abgeschlossen. (jedoch/denn)",
+                    "accepted": [
+                      "jedoch"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch11-task03",
+              "type": "choice",
+              "title": "Projektfortschritt bewerten",
+              "format": "Berufliche Entscheidung",
+              "situation": "Drei von fünf Arbeitspaketen sind abgeschlossen; Aufwand je Paket unbekannt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige, dass genau 60 Prozent des Budgets verbraucht sind.",
+                "Ich berichte 60 Prozent nach Paketanzahl und kennzeichne den Gesamtaufwand als unbekannt.",
+                "Ich melde das Projekt als abgeschlossen."
+              ],
+              "correct": 1,
+              "explanation": "The count of work packages does not establish their relative effort or cost.",
+              "grammar": {
+                "title": "Structured presentation language",
+                "items": [
+                  {
+                    "prompt": "Obwohl der Entwurf ___, bleibt das Projekt offen. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Prüftermin ist ___ Dienstag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Prüfung beginnt ___ elf Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch11-task04",
+              "type": "form",
+              "title": "Projektpräsentation PP-11 · Büroorganisation",
+              "format": "Arbeitsdokument",
+              "situation": "Projekt: PP-11\nZiel: digitale Terminübersicht\nArbeitspakete: 5\nAbgeschlossen: 3\nIn Bearbeitung: 1\nRückmeldung offen: 1\nEntwurf: liegt vor\nPrüftermin: Dienstag, 11 Uhr",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Projekt",
+                  "accepted": [
+                    "PP-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Ziel",
+                  "accepted": [
+                    "digitale Terminübersicht"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Arbeitspakete",
+                  "accepted": [
+                    "5"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abgeschlossen",
+                  "accepted": [
+                    "3"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "In Bearbeitung",
+                  "accepted": [
+                    "1"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rückmeldung offen",
+                  "accepted": [
+                    "1"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Entwurf",
+                  "accepted": [
+                    "liegt vor"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Prüftermin",
+                  "accepted": [
+                    "Dienstag, 11 Uhr",
+                    "Dienstag, 11"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Concessive and qualified statements",
+                "items": [
+                  {
+                    "prompt": "Die Freigabe wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Zunächst ___ ich das Ziel. (erläutern)",
+                    "accepted": [
+                      "erläutere"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben stehen in ___ Übersicht. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch11-task05",
+              "type": "text",
+              "title": "Kurzpräsentation PP-11",
+              "format": "Sprechmanuskript",
+              "situation": "Projekt: PP-11\nZiel: digitale Terminübersicht\nArbeitspakete: 5\nAbgeschlossen: 3\nIn Bearbeitung: 1\nRückmeldung offen: 1\nEntwurf: liegt vor\nPrüftermin: Dienstag, 11 Uhr",
+              "instruction": "Write 85–105 words as a management presentation: goal, exact statuses, percentage limitation, available draft, review time and next step.",
+              "model": "Guten Tag, ich stelle den Stand des Projekts PP-11 zur Einführung einer digitalen Terminübersicht vor. Von fünf Arbeitspaketen sind drei abgeschlossen, eines befindet sich in Bearbeitung und eines wartet auf eine Rückmeldung. Damit sind 60 Prozent der Arbeitspakete nach Anzahl abgeschlossen; über den Anteil am Gesamtaufwand lässt sich daraus keine Aussage treffen. Der Entwurf der Terminübersicht liegt zwar vor, das Projekt ist jedoch noch nicht abgeschlossen. Beim nächsten Prüftermin am Dienstag um elf Uhr sollen der Entwurf und die offene Rückmeldung besprochen werden. Eine endgültige Freigabe wurde bislang nicht bestätigt.",
+              "checklist": [
+                "Introduction and objective",
+                "Exact status counts",
+                "Qualified percentage",
+                "Draft status",
+                "Review and next step"
+              ],
+              "grammar": {
+                "title": "Structured presentation language",
+                "items": [
+                  {
+                    "prompt": "Zum Gesamtaufwand liegen keine Angaben ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Abschließend ___ ich den nächsten Schritt. (nennen)",
+                    "accepted": [
+                      "nenne"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -30406,6 +32428,509 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch11",
+          "title": "Kunden- und Speditionskontakt",
+          "english": "Customer and carrier communication",
+          "objectives": [
+            "Interpret Transportstatus TK-11 · Auftrag 875.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Transportstatus TK-11 · Auftrag 875",
+            "scenario": "Der Kunde fragt nach fünf Kartons zu Auftrag 875. Laut fiktivem Speditionsvermerk wurden sie am Montag um 08 Uhr abgeholt. Das vereinbarte Zustellfenster am Dienstag von 10 bis 12 Uhr kann laut Spedition nicht eingehalten werden. Mittwoch von 14 bis 16 Uhr wurde vorgeschlagen, der Empfänger hat noch nicht bestätigt. Klären Sie den Transportstatus mit der Spedition und informieren Sie den Kunden.",
+            "outcome": "Eine sachliche Kundenmitteilung mit bestätigter Abholung, gemeldeter Verzögerung und offenem Ersatztermin."
+          },
+          "lecture": {
+            "title": "Kunden- und Speditionskontakt",
+            "url": "",
+            "notes": [
+              "Keep the shipment identifier in every carrier and customer message. Attribute transport updates to the carrier instead of assuming you observed the event personally.",
+              "Use leider and bedauerlicherweise for a courteous delay notice. Give the confirmed old time and the proposed alternative without guaranteeing a delivery date.",
+              "Use laut + dative, and indirect questions with ob. Can the consignee accept the new window? Ask and wait for confirmation.",
+              "A completed pickup is not a completed delivery. This case practises status communication only; routing and operational decisions remain with the responsible transport team."
+            ],
+            "workplaceDocument": {
+              "title": "Transportstatus TK-11 · Auftrag 875",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Vorgang",
+                  "TK-11"
+                ],
+                [
+                  "Auftrag",
+                  "875"
+                ],
+                [
+                  "Menge",
+                  "5 Kartons"
+                ],
+                [
+                  "Abholung",
+                  "Montag, 08 Uhr · erfolgt"
+                ],
+                [
+                  "Bisheriges Zustellfenster",
+                  "Dienstag, 10–12 Uhr"
+                ],
+                [
+                  "Neuer Vorschlag",
+                  "Mittwoch, 14–16 Uhr"
+                ],
+                [
+                  "Empfängerbestätigung",
+                  "ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Acar · Spedition",
+                "line": "Guten Tag, Sie fragen nach Auftrag 875?"
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Guten Tag. Ja, TK-11 betrifft fünf Kartons zu Auftrag 875."
+              },
+              {
+                "speaker": "Frau Acar · Spedition",
+                "line": "Die Kartons wurden am Montag um acht Uhr abgeholt."
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Vielen Dank. Laut Ihrer Meldung erfolgte die Abholung am Montag um acht Uhr."
+              },
+              {
+                "speaker": "Frau Acar · Spedition",
+                "line": "Das Zustellfenster Dienstag von zehn bis zwölf Uhr kann nicht eingehalten werden."
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Ich vermerke, dass das bisherige Zustellfenster nicht eingehalten werden kann. Welche Alternative schlagen Sie vor?"
+              },
+              {
+                "speaker": "Frau Acar · Spedition",
+                "line": "Mittwoch von 14 bis 16 Uhr wäre möglich."
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Ist das Zeitfenster am Mittwoch von 14 bis 16 Uhr bereits vom Empfänger bestätigt?"
+              },
+              {
+                "speaker": "Frau Acar · Spedition",
+                "line": "Nein, die Bestätigung steht noch aus."
+              },
+              {
+                "speaker": "Dispositionsmitarbeiter/in",
+                "line": "Ich informiere den Kunden über die erfolgte Abholung und die Verzögerung. Mittwoch bleibt ein Vorschlag, bis die Bestätigung vorliegt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Attribution and reported status",
+              "rule": "laut + Dativ; Perfekt / passive",
+              "structure": "laut + Dativ; Perfekt / passive",
+              "examples": [
+                "Laut der Spedition wurden die Kartons abgeholt."
+              ],
+              "contrast": "Laut der Spedition wurden die Kartons abgeholt.",
+              "mistake": "Laut die Spedition wurden die Kartons abgeholt.",
+              "correction": "Laut der Spedition wurden die Kartons abgeholt.",
+              "practice": "Attribute the confirmed pickup and reported delay."
+            },
+            {
+              "title": "Polite alternatives and indirect questions",
+              "rule": "wäre + adjective; ob + verb-final",
+              "structure": "wäre + adjective; ob + verb-final",
+              "examples": [
+                "Wäre Mittwoch für Sie möglich?",
+                "Ich frage, ob der Empfänger den Termin akzeptiert."
+              ],
+              "contrast": "Wäre Mittwoch für Sie möglich? / Ich frage, ob der Empfänger den Termin akzeptiert.",
+              "mistake": "Ich frage, ob akzeptiert der Empfänger den Termin.",
+              "correction": "Ich frage, ob der Empfänger den Termin akzeptiert.",
+              "practice": "Clarify an alternative window."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Spedition",
+              "carrier"
+            ],
+            [
+              "das Zustellfenster",
+              "delivery window"
+            ],
+            [
+              "die Verzögerung",
+              "delay"
+            ],
+            [
+              "der Ersatztermin",
+              "alternative appointment"
+            ],
+            [
+              "der Transportstatus",
+              "transport status"
+            ],
+            [
+              "die Abholung",
+              "pickup"
+            ],
+            [
+              "die Zustellung",
+              "delivery"
+            ],
+            [
+              "der Empfänger",
+              "recipient"
+            ],
+            [
+              "der Kunde",
+              "customer"
+            ],
+            [
+              "die Kundenmitteilung",
+              "customer notice"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "der Vorschlag",
+              "proposal"
+            ],
+            [
+              "die Disposition",
+              "dispatch coordination"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "das Zeitfenster",
+              "time window"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Spedition": {
+              "forms": "die Speditionen",
+              "example": "Die Spedition meldet eine Verzögerung."
+            },
+            "das Zustellfenster": {
+              "forms": "die Zustellfenster",
+              "example": "Das Zustellfenster muss neu abgestimmt werden."
+            },
+            "die Verzögerung": {
+              "forms": "die Verzögerungen",
+              "example": "Wir informieren den Kunden über die Verzögerung."
+            },
+            "der Ersatztermin": {
+              "forms": "die Ersatztermine",
+              "example": "Der Ersatztermin wurde vorgeschlagen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch11-task01",
+              "type": "speaking",
+              "title": "Kunden- und Speditionskontakt – KI-Sprechen",
+              "format": "Transportstatus TK-11 · Auftrag 875",
+              "situation": "Ihre Rolle: Dispositionsmitarbeiter/in. Der Kunde fragt nach fünf Kartons zu Auftrag 875. Laut fiktivem Speditionsvermerk wurden sie am Montag um 08 Uhr abgeholt. Das vereinbarte Zustellfenster am Dienstag von 10 bis 12 Uhr kann laut Spedition nicht eingehalten werden. Mittwoch von 14 bis 16 Uhr wurde vorgeschlagen, der Empfänger hat noch nicht bestätigt. Klären Sie den Transportstatus mit der Spedition und informieren Sie den Kunden.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Dispositionsmitarbeiter/in",
+                "partner": "Frau Acar · Spedition",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, Sie fragen nach Auftrag 875?",
+                    "hint": "Nennen Sie TK-11 und fünf Kartons.",
+                    "criterion": "Referenzen und Menge"
+                  },
+                  {
+                    "prompt": "Die Kartons wurden am Montag um acht Uhr abgeholt.",
+                    "hint": "Wiederholen Sie die bestätigte Abholung.",
+                    "criterion": "Abholung mit Quelle"
+                  },
+                  {
+                    "prompt": "Das Zustellfenster Dienstag von zehn bis zwölf Uhr kann nicht eingehalten werden.",
+                    "hint": "Bestätigen Sie den gemeldeten Ausfall des Zeitfensters und fragen Sie nach einer Alternative.",
+                    "criterion": "Verzögerung und Rückfrage"
+                  },
+                  {
+                    "prompt": "Mittwoch von 14 bis 16 Uhr wäre möglich.",
+                    "hint": "Fragen Sie, ob der Empfänger bereits bestätigt hat.",
+                    "criterion": "Vorschlag und Bestätigung"
+                  },
+                  {
+                    "prompt": "Nein, die Bestätigung steht noch aus.",
+                    "hint": "Fassen Sie die Kundeninformation mit offenem Ersatztermin zusammen.",
+                    "criterion": "Korrekte Mitteilung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen und Menge",
+                "Abholung mit Quelle",
+                "Verzögerung und Rückfrage",
+                "Vorschlag und Bestätigung",
+                "Korrekte Mitteilung"
+              ],
+              "model": "Guten Tag. Ja, TK-11 betrifft fünf Kartons zu Auftrag 875. Vielen Dank. Laut Ihrer Meldung erfolgte die Abholung am Montag um acht Uhr. Ich vermerke, dass das bisherige Zustellfenster nicht eingehalten werden kann. Welche Alternative schlagen Sie vor? Ist das Zeitfenster am Mittwoch von 14 bis 16 Uhr bereits vom Empfänger bestätigt? Ich informiere den Kunden über die erfolgte Abholung und die Verzögerung. Mittwoch bleibt ein Vorschlag, bis die Bestätigung vorliegt.",
+              "grammar": {
+                "title": "Attribution and reported status",
+                "items": [
+                  {
+                    "prompt": "Laut ___ Spedition wurden die Kartons abgeholt. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abholung ist am Montag ___. (erfolgen)",
+                    "accepted": [
+                      "erfolgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Das bisherige Zeitfenster kann nicht eingehalten ___. (werden)",
+                    "accepted": [
+                      "werden"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch11-task02",
+              "type": "text",
+              "title": "Kundenupdate schreiben",
+              "format": "Berufliche Kurzantwort",
+              "situation": "875: Abholung Montag 08 Uhr erfolgt, Dienstag 10–12 nicht möglich, Mittwoch 14–16 vorgeschlagen.",
+              "instruction": "Write three sentences communicating the status and tentative alternative politely.",
+              "model": "Laut Spedition wurden die fünf Kartons am Montag um acht Uhr abgeholt. Leider kann das Zustellfenster am Dienstag zwischen zehn und zwölf Uhr nicht eingehalten werden. Mittwoch von 14 bis 16 Uhr wurde vorgeschlagen; die Bestätigung steht noch aus.",
+              "checklist": [
+                "Pickup and count",
+                "Original window",
+                "Proposed window and uncertainty"
+              ],
+              "grammar": {
+                "title": "Polite alternatives and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Mittwoch wurde als Alternative ___. (vorschlagen)",
+                    "accepted": [
+                      "vorgeschlagen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob der Empfänger den Termin ___. (akzeptieren)",
+                    "accepted": [
+                      "akzeptiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bestätigung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch11-task03",
+              "type": "choice",
+              "title": "Ersatztermin offen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der Spediteur schlägt Mittwoch vor; der Empfänger hat nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich bestätige dem Kunden die Zustellung am Mittwoch verbindlich.",
+                "Ich kennzeichne Mittwoch als Vorschlag und bitte um Bestätigung.",
+                "Ich melde die fünf Kartons als zugestellt."
+              ],
+              "correct": 1,
+              "explanation": "A proposed time window remains unconfirmed until the relevant confirmation is received.",
+              "grammar": {
+                "title": "Attribution and reported status",
+                "items": [
+                  {
+                    "prompt": "Die Abholung erfolgte ___ acht Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Zeitfenster reicht ___ 14 bis 16 Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch11-task04",
+              "type": "form",
+              "title": "Transportstatus TK-11 · Auftrag 875",
+              "format": "Arbeitsdokument",
+              "situation": "Vorgang: TK-11\nAuftrag: 875\nMenge: 5 Kartons\nAbholung: Montag, 08 Uhr · erfolgt\nBisheriges Zustellfenster: Dienstag, 10–12 Uhr\nNeuer Vorschlag: Mittwoch, 14–16 Uhr\nEmpfängerbestätigung: ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vorgang",
+                  "accepted": [
+                    "TK-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "875"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Menge",
+                  "accepted": [
+                    "5 Kartons"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abholung",
+                  "accepted": [
+                    "Montag, 08 Uhr · erfolgt",
+                    "Montag, 08 · erfolgt"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Bisheriges Zustellfenster",
+                  "accepted": [
+                    "Dienstag, 10–12 Uhr",
+                    "Dienstag, 10–12"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Neuer Vorschlag",
+                  "accepted": [
+                    "Mittwoch, 14–16 Uhr",
+                    "Mittwoch, 14–16"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Empfängerbestätigung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Polite alternatives and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Die Anfrage betrifft ___ Auftrag 875. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihr Verständnis. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Zustellung wurde noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch11-task05",
+              "type": "text",
+              "title": "Kundenmitteilung TK-11",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Vorgang: TK-11\nAuftrag: 875\nMenge: 5 Kartons\nAbholung: Montag, 08 Uhr · erfolgt\nBisheriges Zustellfenster: Dienstag, 10–12 Uhr\nNeuer Vorschlag: Mittwoch, 14–16 Uhr\nEmpfängerbestätigung: ausstehend",
+              "instruction": "Write 50–75 words: reference, quantity, confirmed pickup, missed original window, proposed alternative, pending recipient confirmation and polite next step.",
+              "model": "Guten Tag, zu Auftrag 875 mit der Referenz TK-11 wurden laut Spedition fünf Kartons am Montag um acht Uhr abgeholt. Leider kann das bisherige Zustellfenster am Dienstag zwischen zehn und zwölf Uhr nicht eingehalten werden. Als Alternative wurde Mittwoch von 14 bis 16 Uhr vorgeschlagen. Die Bestätigung des Empfängers steht noch aus. Sobald der Termin abgestimmt ist, informieren wir Sie. Vielen Dank für Ihr Verständnis.",
+              "checklist": [
+                "References and quantity",
+                "Attributed pickup",
+                "Original and proposed window",
+                "Pending confirmation",
+                "Polite follow-up"
+              ],
+              "grammar": {
+                "title": "Attribution and reported status",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ eine Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald der Termin ___, informieren wir Sie. (feststehen)",
+                    "accepted": [
+                      "feststeht"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden im Vermerk ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -35409,6 +37934,517 @@
                     "prompt": "Das Missverständnis wurde noch nicht ___. (klären)",
                     "accepted": [
                       "geklärt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch11",
+          "title": "Berufliche Entwicklung",
+          "english": "Career development",
+          "objectives": [
+            "Interpret Entwicklungsgespräch EG-11 · Lernziele.",
+            "Communicate key information in a structured professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Produce a clear workplace report or personal plan."
+          ],
+          "mission": {
+            "title": "Entwicklungsgespräch EG-11 · Lernziele",
+            "scenario": "Alex möchte sicherer in der Kundenkommunikation werden. Im fiktiven Entwicklungsgespräch sind zwei Stärken dokumentiert: zuverlässige Terminnotizen und höfliche Begrüßung. Als Lernziel soll Alex in den nächsten vier Wochen drei Übungsgespräche vorbereiten und mit Frau Hoffmann besprechen. Ein Rückblick ist für den 20. November vereinbart. Fragen Sie nach Unterstützung und formulieren Sie Ihren eigenen Entwicklungsplan.",
+            "outcome": "Ein persönlicher Entwicklungsplan mit konkretem Ziel, Übungsaufgaben und vereinbartem Rückblick."
+          },
+          "lecture": {
+            "title": "Berufliche Entwicklung",
+            "url": "",
+            "notes": [
+              "Career development conversations focus on strengths, learning needs and concrete next steps. Use Ich kann bereits … and Ich möchte noch … to distinguish present ability and future goal.",
+              "Make goals specific and measurable: three practice conversations in four weeks. An improvement goal is not a promise of promotion, qualification or employment.",
+              "Use um … zu when the same person performs both actions: Ich übe Gespräche, um sicherer zu werden. Use damit if the subject changes.",
+              "Ask the trainer for feedback on your own work and agree a review date. The example is a fictional training plan, not a legal or employment guarantee."
+            ],
+            "workplaceDocument": {
+              "title": "Entwicklungsgespräch EG-11 · Lernziele",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Gespräch",
+                  "EG-11"
+                ],
+                [
+                  "Stärke 1",
+                  "zuverlässige Terminnotizen"
+                ],
+                [
+                  "Stärke 2",
+                  "höfliche Begrüßung"
+                ],
+                [
+                  "Lernziel",
+                  "sicherere Kundenkommunikation"
+                ],
+                [
+                  "Zeitraum",
+                  "vier Wochen"
+                ],
+                [
+                  "Übung",
+                  "3 Übungsgespräche vorbereiten"
+                ],
+                [
+                  "Unterstützung",
+                  "Frau Hoffmann"
+                ],
+                [
+                  "Rückblick",
+                  "20. November"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, welche Stärken haben Sie in letzter Zeit gezeigt?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich mache zuverlässige Terminnotizen und begrüße Kunden höflich."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Was möchten Sie beruflich verbessern?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich möchte in der Kundenkommunikation sicherer werden."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wie können Sie das in den nächsten vier Wochen üben?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich möchte in den nächsten vier Wochen drei Übungsgespräche vorbereiten."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Welche Unterstützung wünschen Sie sich?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Könnten Sie die Gespräche mit mir besprechen, damit ich meine Formulierungen verbessern kann?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Am 20. November besprechen wir Ihren Fortschritt."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank. Ich bereite drei Gespräche selbst vor und bespreche meinen Fortschritt am 20. November mit Ihnen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Goals and purpose",
+              "rule": "möchte + infinitive; um … zu + infinitive",
+              "structure": "möchte + infinitive; um … zu + infinitive",
+              "examples": [
+                "Ich möchte sicherer sprechen.",
+                "Ich übe, um sicherer zu werden."
+              ],
+              "contrast": "Ich möchte sicherer sprechen. / Ich übe, um sicherer zu werden.",
+              "mistake": "Ich übe, um ich sicherer werde.",
+              "correction": "Ich übe, um sicherer zu werden.",
+              "practice": "Explain a career learning goal and its purpose."
+            },
+            {
+              "title": "Future plans and time phrases",
+              "rule": "werden + infinitive; in + Dativ; innerhalb + Genitiv",
+              "structure": "werden + infinitive; in + Dativ; innerhalb + Genitiv",
+              "examples": [
+                "In vier Wochen werde ich meine Übungen besprechen."
+              ],
+              "contrast": "In vier Wochen werde ich meine Übungen besprechen.",
+              "mistake": "In vier Wochen ich werde meine Übungen besprechen.",
+              "correction": "In vier Wochen werde ich meine Übungen besprechen.",
+              "practice": "State a practice plan and review date."
+            }
+          ],
+          "vocabulary": [
+            [
+              "das Entwicklungsgespräch",
+              "development meeting"
+            ],
+            [
+              "das Lernziel",
+              "learning goal"
+            ],
+            [
+              "das Übungsgespräch",
+              "practice conversation"
+            ],
+            [
+              "die Stärke",
+              "strength"
+            ],
+            [
+              "die Kundenkommunikation",
+              "customer communication"
+            ],
+            [
+              "die Entwicklung",
+              "development"
+            ],
+            [
+              "die Fähigkeit",
+              "skill"
+            ],
+            [
+              "die Terminnotiz",
+              "appointment note"
+            ],
+            [
+              "die Begrüßung",
+              "greeting"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "der Rückblick",
+              "review"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "der Zeitraum",
+              "period"
+            ],
+            [
+              "der Entwicklungsplan",
+              "development plan"
+            ],
+            [
+              "die Verbesserung",
+              "improvement"
+            ],
+            [
+              "die Vorbereitung",
+              "preparation"
+            ],
+            [
+              "die Erfahrung",
+              "experience"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ]
+          ],
+          "vocabularyExamples": {
+            "das Entwicklungsgespräch": {
+              "forms": "die Entwicklungsgespräche",
+              "example": "Ich bereite das Entwicklungsgespräch vor."
+            },
+            "das Lernziel": {
+              "forms": "die Lernziele",
+              "example": "Mein Lernziel ist sichere Kundenkommunikation."
+            },
+            "das Übungsgespräch": {
+              "forms": "die Übungsgespräche",
+              "example": "Ich bereite drei Übungsgespräche vor."
+            },
+            "die Stärke": {
+              "forms": "die Stärken",
+              "example": "Eine meiner Stärken ist die höfliche Begrüßung."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch11-task01",
+              "type": "speaking",
+              "title": "Berufliche Entwicklung – KI-Sprechen",
+              "format": "Entwicklungsgespräch EG-11 · Lernziele",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex möchte sicherer in der Kundenkommunikation werden. Im fiktiven Entwicklungsgespräch sind zwei Stärken dokumentiert: zuverlässige Terminnotizen und höfliche Begrüßung. Als Lernziel soll Alex in den nächsten vier Wochen drei Übungsgespräche vorbereiten und mit Frau Hoffmann besprechen. Ein Rückblick ist für den 20. November vereinbart. Fragen Sie nach Unterstützung und formulieren Sie Ihren eigenen Entwicklungsplan.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, welche Stärken haben Sie in letzter Zeit gezeigt?",
+                    "hint": "Nennen Sie Terminnotizen und höfliche Begrüßung.",
+                    "criterion": "Beide Stärken"
+                  },
+                  {
+                    "prompt": "Was möchten Sie beruflich verbessern?",
+                    "hint": "Nennen Sie das Lernziel Kundenkommunikation.",
+                    "criterion": "Konkretes Lernziel"
+                  },
+                  {
+                    "prompt": "Wie können Sie das in den nächsten vier Wochen üben?",
+                    "hint": "Schlagen Sie drei vorbereitete Übungsgespräche vor.",
+                    "criterion": "Messbare Übung und Zeitraum"
+                  },
+                  {
+                    "prompt": "Welche Unterstützung wünschen Sie sich?",
+                    "hint": "Bitten Sie um Rückmeldung zu den selbst vorbereiteten Gesprächen.",
+                    "criterion": "Konkrete Bitte und Zweck"
+                  },
+                  {
+                    "prompt": "Am 20. November besprechen wir Ihren Fortschritt.",
+                    "hint": "Bestätigen Sie den Rückblick und fassen Sie Ihren Plan zusammen.",
+                    "criterion": "Selbstständiger Plan und Termin"
+                  }
+                ]
+              },
+              "checklist": [
+                "Beide Stärken",
+                "Konkretes Lernziel",
+                "Messbare Übung und Zeitraum",
+                "Konkrete Bitte und Zweck",
+                "Selbstständiger Plan und Termin"
+              ],
+              "model": "Ich mache zuverlässige Terminnotizen und begrüße Kunden höflich. Ich möchte in der Kundenkommunikation sicherer werden. Ich möchte in den nächsten vier Wochen drei Übungsgespräche vorbereiten. Könnten Sie die Gespräche mit mir besprechen, damit ich meine Formulierungen verbessern kann? Vielen Dank. Ich bereite drei Gespräche selbst vor und bespreche meinen Fortschritt am 20. November mit Ihnen.",
+              "grammar": {
+                "title": "Goals and purpose",
+                "items": [
+                  {
+                    "prompt": "Ich möchte sicherer ___. (sprechen)",
+                    "accepted": [
+                      "sprechen"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich übe, um meine Formulierungen zu ___. (verbessern)",
+                    "accepted": [
+                      "verbessern"
+                    ]
+                  },
+                  {
+                    "prompt": "In vier Wochen ___ ich die Gespräche besprechen. (werden)",
+                    "accepted": [
+                      "werde"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch11-task02",
+              "type": "text",
+              "title": "Lernziel formulieren",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Kundenkommunikation verbessern, drei Übungsgespräche in vier Wochen.",
+              "instruction": "Write two or three sentences stating the goal, practice plan and purpose using um … zu.",
+              "model": "Ich möchte in der Kundenkommunikation sicherer werden. In den nächsten vier Wochen bereite ich drei Übungsgespräche vor, um meine Formulierungen zu verbessern. Danach bitte ich um Rückmeldung.",
+              "checklist": [
+                "Specific goal",
+                "Three conversations and time",
+                "Purpose clause"
+              ],
+              "grammar": {
+                "title": "Future plans and time phrases",
+                "items": [
+                  {
+                    "prompt": "Ich bereite drei Übungsgespräche ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Rückblick findet ___ 20. November statt. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich bitte ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch11-task03",
+              "type": "choice",
+              "title": "Berufliche Entwicklung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Alex möchte sicherer mit Kunden sprechen.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich behaupte, dass mir eine Beförderung zugesagt wurde.",
+                "Ich vereinbare eine konkrete Übungsaufgabe und einen Rückblick mit der Ausbilderin.",
+                "Ich lasse die Übungsgespräche von jemand anderem vorbereiten."
+              ],
+              "correct": 1,
+              "explanation": "An actionable learning plan is specific and self-directed, without unsupported career promises.",
+              "grammar": {
+                "title": "Goals and purpose",
+                "items": [
+                  {
+                    "prompt": "Könnten Sie ___ helfen? (ich, Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich arbeite an ___ Kundenkommunikation. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Meine Stärken ___ zuverlässige Terminnotizen und eine höfliche Begrüßung. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch11-task04",
+              "type": "form",
+              "title": "Entwicklungsgespräch EG-11 · Lernziele",
+              "format": "Arbeitsdokument",
+              "situation": "Gespräch: EG-11\nStärke 1: zuverlässige Terminnotizen\nStärke 2: höfliche Begrüßung\nLernziel: sicherere Kundenkommunikation\nZeitraum: vier Wochen\nÜbung: 3 Übungsgespräche vorbereiten\nUnterstützung: Frau Hoffmann\nRückblick: 20. November",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Gespräch",
+                  "accepted": [
+                    "EG-11"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Stärke 1",
+                  "accepted": [
+                    "zuverlässige Terminnotizen"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Stärke 2",
+                  "accepted": [
+                    "höfliche Begrüßung"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Lernziel",
+                  "accepted": [
+                    "sicherere Kundenkommunikation"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Zeitraum",
+                  "accepted": [
+                    "vier Wochen"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Übung",
+                  "accepted": [
+                    "3 Übungsgespräche vorbereiten"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Unterstützung",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Rückblick",
+                  "accepted": [
+                    "20. November"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Future plans and time phrases",
+                "items": [
+                  {
+                    "prompt": "Ich möchte ___ Lernziel erreichen. (mein, Akkusativ)",
+                    "accepted": [
+                      "mein"
+                    ]
+                  },
+                  {
+                    "prompt": "Damit ich sicherer ___, übe ich Gespräche. (werden)",
+                    "accepted": [
+                      "werde"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Unterstützung. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch11-task05",
+              "type": "text",
+              "title": "Mein Entwicklungsplan EG-11",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Gespräch: EG-11\nStärke 1: zuverlässige Terminnotizen\nStärke 2: höfliche Begrüßung\nLernziel: sicherere Kundenkommunikation\nZeitraum: vier Wochen\nÜbung: 3 Übungsgespräche vorbereiten\nUnterstützung: Frau Hoffmann\nRückblick: 20. November",
+              "instruction": "Write 55–75 words in first person: both strengths, learning goal, three practice conversations over four weeks, request for support and review on 20 November.",
+              "model": "Meine Stärken sind zuverlässige Terminnotizen und eine höfliche Begrüßung. Ich möchte in der Kundenkommunikation sicherer werden. Deshalb werde ich in den nächsten vier Wochen drei Übungsgespräche vorbereiten, um meine Formulierungen zu verbessern. Ich bitte Frau Hoffmann, meine selbst vorbereiteten Gespräche mit mir zu besprechen und mir Rückmeldung zu geben. Am 20. November besprechen wir meinen Fortschritt im Entwicklungsgespräch EG-11.",
+              "checklist": [
+                "Two strengths",
+                "Learning objective",
+                "Concrete practice and time",
+                "Support request",
+                "Review date"
+              ],
+              "grammar": {
+                "title": "Goals and purpose",
+                "items": [
+                  {
+                    "prompt": "Ich habe meine Ziele ___. (notieren)",
+                    "accepted": [
+                      "notiert"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Übungen werden gemeinsam ___. (besprechen)",
+                    "accepted": [
+                      "besprochen"
                     ]
                   }
                 ]
