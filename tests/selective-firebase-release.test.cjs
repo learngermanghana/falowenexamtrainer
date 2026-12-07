@@ -67,7 +67,7 @@ test("every canonical assessment generator input and generator itself triggers d
   for (const file of scripts) {
     assert.ok(triggers(file), file);
     const source = fs.readFileSync(path.join(root, file), "utf8");
-    for (const match of source.matchAll(/\.\.\/web\/src\/[^'"`\s]+\.jsx?/g)) {
+    for (const match of source.matchAll(/\.\.\/web\/src\/[^'"`\s]+\.jsx?(?=['"`])/g)) {
       const input = match[0].slice(3);
       // Outputs ending in .json are not runtime source imports.
       if (/\.jsx?$/.test(input)) assert.ok(triggers(input), input);
