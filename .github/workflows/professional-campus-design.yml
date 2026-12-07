@@ -5,6 +5,13 @@ on:
       - 'web/src/components/Professional*.jsx'
       - 'web/src/components/Professional*.css'
       - 'web/src/data/professional*.js'
+      - 'web/src/data/professionalMarketing.json'
+      - 'web/src/components/LandingPageSimple.js'
+      - 'web/scripts/*professional-german-seo*.mjs'
+      - 'web/public/professional-german.css'
+      - 'web/public/sitemap.xml'
+      - 'web/package.json'
+      - 'vercel.json'
       - 'web/src/utils/professionalRoutes.js'
       - 'functions/functionz/professionalContent.json'
       - '.github/workflows/professional-campus-design.yml'
@@ -25,4 +32,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Test shared campus navigation, real course data and lecture tabs
-        run: npx --no-install jest --runInBand --runTestsByPath src/components/ProfessionalWorkspace.test.jsx src/components/ProfessionalPilot.test.jsx
+        run: npx --no-install jest --runInBand --runTestsByPath src/components/ProfessionalWorkspace.test.jsx src/components/ProfessionalPilot.test.jsx src/components/ProfessionalMarketingSection.test.jsx
+      - name: Test public professional SEO pages and access boundaries
+        run: node --test scripts/professional-german-seo.test.mjs
