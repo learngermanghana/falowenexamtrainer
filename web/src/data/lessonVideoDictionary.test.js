@@ -196,3 +196,9 @@ test("removes duplicate videos and preserves chapter ordering", () => {
   });
   expect(resources.map(({ url }) => url)).toEqual(["second", "first"]);
 });
+
+ test("A1 Day 10 chapter 6 uses the approved objects, colors and possessives AI lecture", () => {
+   const resources = getLessonVideoResources("A1", 10, { day: 10, chapter: "6" });
+   expect(resources).toEqual(expect.arrayContaining([expect.objectContaining({ key: "a1-day10-possessive-articles-ai-video", chapter: "6", url: "https://youtu.be/m8FnTId0xpI" })]));
+   expect(resources.some(resource => resource.url.includes("7h0XURhtGFg"))).toBe(false);
+ });
