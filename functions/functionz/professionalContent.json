@@ -281,13 +281,14 @@
             {
               "type": "text",
               "title": "Versicherungsstatus klären",
-              "instruction": "Write two polite follow-up questions: request the insurance number and ask whether the supplementary insurance card is available.",
+              "instruction": "Schreiben Sie drei höfliche Rückfragen an den Patienten (ca. 25–40 Wörter): Fragen Sie nach der Versichertennummer, ob die Karte der Zusatzversicherung vorliegt und ob er fehlende Angaben nachreichen kann. Verwenden Sie mindestens eine indirekte Frage und den Konjunktiv II.",
               "situation": "Die Versichertennummer fehlt. Der Patient sagt: Ich bin bei der TK gesetzlich versichert, habe aber eine Zusatzversicherung.",
-              "model": "Könnten Sie mir bitte Ihre Versichertennummer nennen? Haben Sie die Karte Ihrer Zusatzversicherung dabei?",
+              "model": "Könnten Sie mir bitte Ihre Versichertennummer nennen? Darf ich fragen, ob Sie die Karte Ihrer Zusatzversicherung dabeihaben? Könnten Sie die fehlenden Angaben später nachreichen?",
               "checklist": [
-                "Insurance number",
-                "Supplementary card",
-                "Polite Sie-form"
+                "Versichertennummer",
+                "Zusatzversicherungskarte",
+                "Nachreichen fehlender Angaben",
+                "Höfliche Sie-Form und indirekte Frage"
               ],
               "id": "healthcare-ch01-task02",
               "grammar": {
@@ -316,17 +317,10 @@
               "format": "Versicherungs-Rückfrage"
             },
             {
-              "type": "choice",
-              "title": "Fehlende Unterlagen",
-              "instruction": "Choose the most appropriate communication response.",
+              "type": "text",
+              "title": "Fehlende Unterlagen – Gesprächsantwort",
+              "instruction": "Antworten Sie dem Patienten in 35–55 Wörtern. Reagieren Sie respektvoll auf seine Situation, erklären Sie, dass Sie das zuständige Fachpersonal informieren, und klären Sie, welche Angaben zuerst aufgenommen werden können. Treffen Sie keine medizinische Entscheidung.",
               "situation": "A patient arrives without identification and insurance card and reports pain.",
-              "options": [
-                "Ich kann Ihnen nicht helfen.",
-                "Ich informiere das zuständige Fachpersonal und kläre, welche Angaben wir zunächst erfassen können.",
-                "Kommen Sie morgen wieder."
-              ],
-              "correct": 1,
-              "explanation": "Acknowledge the situation, promptly inform responsible staff and follow local procedures; do not determine admission eligibility.",
               "id": "healthcare-ch01-task03",
               "grammar": {
                 "title": "Modal verbs, passive and obwohl",
@@ -352,67 +346,20 @@
                   }
                 ]
               },
-              "format": "Kommunikationsentscheidung"
+              "format": "Patientengespräch",
+              "model": "Es tut mir leid, dass Sie Schmerzen haben. Ich informiere sofort das zuständige Fachpersonal. Obwohl Ihre Unterlagen fehlen, kläre ich mit dem Team, welche Angaben wir zunächst erfassen können. Könnten Sie mir bitte Ihren Namen und Ihr Geburtsdatum nennen?",
+              "checklist": [
+                "Respektvolle Reaktion",
+                "Zuständiges Fachpersonal informieren",
+                "Fehlende Unterlagen sachlich klären",
+                "Höfliche Sprache; keine medizinische Entscheidung"
+              ]
             },
             {
-              "type": "form",
-              "title": "Stationsinformationen übertragen",
-              "instruction": "Complete five fields from the ward notice.",
+              "type": "text",
+              "title": "Stationsinformationen erklären",
+              "instruction": "Erklären Sie einem neu aufgenommenen Patienten den Stationsalltag in 45–65 Wörtern. Nennen Sie die Station, alle drei Zeiten und die Kontaktmöglichkeit. Verwenden Sie die höfliche Sie-Form und mindestens einen damit-Satz.",
               "situation": "Station 3. Frühstück 07:30 Uhr; Mittagessen 12:00 Uhr; Visite 09:00 Uhr. Über die Ruftaste können Sie das Pflegepersonal kontaktieren.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Station",
-                  "accepted": [
-                    "3",
-                    "Station 3"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Frühstück",
-                  "accepted": [
-                    "07:30",
-                    "7:30",
-                    "07:30 Uhr",
-                    "7:30 Uhr"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Mittagessen",
-                  "accepted": [
-                    "12:00",
-                    "12:00 Uhr",
-                    "12 Uhr"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Visite",
-                  "accepted": [
-                    "09:00",
-                    "9:00",
-                    "9 Uhr",
-                    "09:00 Uhr"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Kontaktmöglichkeit",
-                  "accepted": [
-                    "Ruftaste",
-                    "über die Ruftaste",
-                    "die Ruftaste"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
-              "extra": {
-                "prompt": "Write one polite sentence explaining the call button.",
-                "model": "Über die Ruftaste können Sie das Pflegepersonal kontaktieren."
-              },
               "id": "healthcare-ch01-task04",
               "grammar": {
                 "title": "damit, imperative and prepositions",
@@ -437,12 +384,19 @@
                   }
                 ]
               },
-              "format": "Stationsaushang"
+              "format": "Mündliche Patienteninformation als schriftliche Übung",
+              "model": "Sie befinden sich auf Station 3. Das Frühstück beginnt um 7:30 Uhr und das Mittagessen um 12 Uhr. Die Visite findet um 9 Uhr statt. Wenn Sie das Pflegepersonal benötigen, drücken Sie bitte die Ruftaste, damit Sie das zuständige Team erreichen können.",
+              "checklist": [
+                "Station 3",
+                "Frühstück 07:30, Mittagessen 12:00, Visite 09:00",
+                "Ruftaste",
+                "Höfliche Sie-Form und damit-Satz"
+              ]
             },
             {
               "type": "text",
               "title": "Aufnahmevermerk",
-              "instruction": "Write 40–60 words: name, date and place of birth, appointment, insurer, emergency contact and missing phone number. Do not invent an operation or signed documents.",
+              "instruction": "Verfassen Sie einen zusammenhängenden Aufnahmevermerk (40–60 Wörter) für das zuständige Team. Nennen Sie Name, Geburtsdatum und -ort, geplanten Termin, Krankenkasse, Notfallkontakt und die noch fehlende Telefonnummer. Kennzeichnen Sie die Angaben als Patientenangaben. Erfinden Sie keine Operation oder unterschriebenen Dokumente.",
               "situation": "Thomas Weber, geb. 14.03.1978 in Köln; stationäre Aufnahme bei Dr. Hoffmann; AOK; Notfallkontakt Ehefrau Sabine Weber; Telefonnummer wird nachgereicht. No reason beyond the scheduled inpatient admission has been confirmed.",
               "model": "Herr Thomas Weber, geboren am 14.03.1978 in Köln, gibt an, heute einen Termin zur stationären Aufnahme bei Dr. Hoffmann zu haben. Er ist nach eigenen Angaben bei der AOK versichert. Als Notfallkontakt nennt er seine Ehefrau Sabine Weber. Die Telefonnummer wird nachgereicht.",
               "checklist": [
@@ -508,7 +462,8 @@
               "forms": "die Rückfragen",
               "example": "Bei Rückfragen wenden Sie sich bitte an das zuständige Team."
             }
-          }
+          },
+          "assessmentMode": "workplace"
         },
         {
           "id": "anamnese",

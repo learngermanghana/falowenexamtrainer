@@ -72,7 +72,7 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
  }));
  require("./professionalAdmin").registerProfessionalAdminRoutes(app,{admin,wrap,courseFor,IDS,effectiveEnrollment,sendProfessionalWelcome});
  const authorizeProfessional=async(user,id)=>validId(id)&&owns(await profile(user),user)&&(await policy(db,id)).publishedChapters>0&&canReadCourse((await enrolled(db,user.uid,id).get()).data(),user.uid,id);
- require("./professionalMarking").registerProfessionalMarking(app,{db,wrap,courseFor,enrolled,canReadCourse,chat:(...args)=>require("./openaiClient").createChatCompletion(...args),authorize:authorizeProfessional});
+ require("./professionalMarking").registerProfessionalMarking(app,{db,wrap,courseFor,enrolled,canReadCourse,chat:(...args)=>require("./openaiClient").createChatCompletion(...args),authorize:authorizeProfessional,authorizePreview:ownerPreview});
  require("./professionalSpeech").registerProfessionalSpeech(app,{db,wrap,courseFor,authorize:async(user,id)=>ownerPreview(user)||await authorizeProfessional(user,id)});
  app.post("/professional/enroll",wrap(async(req,res,user)=>{
   const id=req.body?.courseId;
