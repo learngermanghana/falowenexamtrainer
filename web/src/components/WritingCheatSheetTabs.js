@@ -94,7 +94,7 @@ export const WritingVideoSupportCard = ({ writingVideo, writingVideoEmbed }) => 
   );
 };
 
-export default function WritingCheatSheetTabs({ level, day, children }) {
+export default function WritingCheatSheetTabs({ level, day, children, compact = false }) {
   const baseId = useId();
   const taskTabId = `${baseId}-writing-task-tab`;
   const cheatSheetTabId = `${baseId}-writing-cheat-sheet-tab`;
@@ -128,6 +128,73 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
       {writingWorkspaceContent}
     </>
   );
+
+  const cheatSheetContent = <>
+          {isA2 ? <A2LetterTemplateCheatSheet /> : null}
+
+          {writingCheatSheet.map((section) => {
+            const isTemplate = section.layout === "template";
+
+            return (
+              <section
+                key={section.id}
+                data-cheat-sheet-layout={section.layout || "cards"}
+                style={{ display: "grid", gap: 10 }}
+              >
+                <h3 style={{ margin: 0, fontSize: "1rem", color: "#1e3a8a" }}>
+                  {section.title}
+                </h3>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isTemplate
+                      ? "1fr"
+                      : "repeat(auto-fit,minmax(min(100%,280px),1fr))",
+                    gap: 8,
+                  }}
+                >
+                  {section.items.map((item) => (
+                    <div
+                      key={`${section.id}-${item.phrase}`}
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isTemplate
+                          ? "minmax(110px,180px) minmax(0,1fr)"
+                          : "repeat(auto-fit,minmax(min(100%,180px),1fr))",
+                        gap: 12,
+                        alignItems: isTemplate ? "start" : "center",
+                        border: "1px solid #e2e8f0",
+                        borderRadius: 12,
+                        padding: 12,
+                        background: isTemplate ? "#ffffff" : "#f8fafc",
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      <strong style={{ color: "#0f172a" }}>{item.phrase}</strong>
+                      <div style={{ color: "#475569", whiteSpace: "pre-line", lineHeight: 1.7 }}>
+                        <div>{item.meaning}</div>
+                        {item.grammar ? <div style={{ marginTop: 6, fontSize: ".86rem" }}><strong>Grammatik:</strong> {item.grammar}</div> : null}
+                        {item.example ? <div style={{ marginTop: 6 }}><strong>Beispiel:</strong> {item.example}</div> : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+  </>;
+
+  if (compact && !isA2) return <div style={{ display: "grid", gap: 14 }}>
+    {questionContent || null}
+    {writingWorkspaceContent}
+    {(hasWritingVideo || hasCheatSheet) && <details>
+      <summary>Schreibhilfe (optional)</summary>
+      <div style={{ display: "grid", gap: 14, marginTop: 12 }}>
+        {hasWritingVideo && <WritingVideoSupportCard writingVideo={writingVideo} writingVideoEmbed={writingVideoEmbed} />}
+        {hasCheatSheet && cheatSheetContent}
+      </div>
+    </details>}
+  </div>;
 
   if (!hasCheatSheet) {
     return <div style={{ display: "grid", gap: 14 }}>{taskContent}</div>;
@@ -195,58 +262,7 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
           aria-labelledby={cheatSheetTabId}
           style={{ display: "grid", gap: 16 }}
         >
-          {isA2 ? <A2LetterTemplateCheatSheet /> : null}
-
-          {writingCheatSheet.map((section) => {
-            const isTemplate = section.layout === "template";
-
-            return (
-              <section
-                key={section.id}
-                data-cheat-sheet-layout={section.layout || "cards"}
-                style={{ display: "grid", gap: 10 }}
-              >
-                <h3 style={{ margin: 0, fontSize: "1rem", color: "#1e3a8a" }}>
-                  {section.title}
-                </h3>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: isTemplate
-                      ? "1fr"
-                      : "repeat(auto-fit,minmax(min(100%,280px),1fr))",
-                    gap: 8,
-                  }}
-                >
-                  {section.items.map((item) => (
-                    <div
-                      key={`${section.id}-${item.phrase}`}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: isTemplate
-                          ? "minmax(110px,180px) minmax(0,1fr)"
-                          : "repeat(auto-fit,minmax(min(100%,180px),1fr))",
-                        gap: 12,
-                        alignItems: isTemplate ? "start" : "center",
-                        border: "1px solid #e2e8f0",
-                        borderRadius: 12,
-                        padding: 12,
-                        background: isTemplate ? "#ffffff" : "#f8fafc",
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      <strong style={{ color: "#0f172a" }}>{item.phrase}</strong>
-                      <div style={{ color: "#475569", whiteSpace: "pre-line", lineHeight: 1.7 }}>
-                        <div>{item.meaning}</div>
-                        {item.grammar ? <div style={{ marginTop: 6, fontSize: ".86rem" }}><strong>Grammatik:</strong> {item.grammar}</div> : null}
-                        {item.example ? <div style={{ marginTop: 6 }}><strong>Beispiel:</strong> {item.example}</div> : null}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+          {cheatSheetContent}
         </div>
       ) : null}
     </div>
