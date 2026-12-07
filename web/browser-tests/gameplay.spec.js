@@ -81,32 +81,22 @@ for (const id of ["B1:4", "sw:A1:general", "sw:A2:general", "sw:B1:general", "sw
   });
 }
 
-test("C1 Day 3 keeps decisions and completion accessible with the dossier and recap collapsed", async ({ page, context }) => {
+test("C1 Day 3 has four focused screens and no expandable panels or text inputs", async ({ page, context }) => {
   await openGame(page, context, "C1:3");
-  await expect(page.getByText(/Prüfe die Belege/)).toBeVisible();
-  const dossier = page.getByText("Belegakte · fiktive Informationen", { exact: true });
-  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeHidden();
-  await dossier.click();
-  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeVisible();
-  await dossier.click();
-  const choices = page.getByRole("group", { name: "Wähle eine Antwort" });
-  await choices.getByRole("button").first().click();
-  await expect(page.getByRole("status", { name: "Folge deiner Entscheidung" })).toBeFocused();
-  await page.getByRole("button", { name: "Andere Entscheidung ausprobieren" }).click();
-  await expect(choices).toBeVisible();
-
-  for (const action of ["Weiter", "Weiter", "Bilanz ansehen"]) {
-    await choices.getByRole("button").first().click();
-    const button = page.getByRole("button", { name: action, exact: true });
-    await expect(button).toBeInViewport();
-    await button.click();
+  const game=page.locator("[data-c1-focused]");
+  await expect(game.getByText(/Prüfe die Belege/)).toBeVisible();
+  await expect(game.getByText(/Keine Vergleichsgruppe; alternative Erklärungen/)).toBeVisible();
+  for(const action of ["Weiter","Weiter","Bilanz ansehen"]){
+    await expect(game.locator("details,textarea,input,select")).toHaveCount(0);
+    await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
+    await game.getByRole("button",{name:"Antwort bestätigen"}).click();
+    await expect(game.getByRole("status",{name:"Folge deiner Entscheidung"})).toBeFocused();
+    await expect(game.getByRole("button")).toHaveCount(1);
+    await game.getByRole("button",{name:action,exact:true}).click();
   }
-  await expect(page.getByRole("heading", { name: "Deine Bilanz" })).toBeFocused();
-  await expect(page.getByText("Mission abgeschlossen · 1 Teilnahmestern")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Erneut spielen" })).toBeInViewport();
-  await expect(page.getByRole("region", { name: "Akademische Abschlusspräsentation" })).toBeHidden();
-  await page.getByText("Entscheidungen und Auswertung", { exact: true }).click();
-  await expect(page.getByRole("region", { name: "Akademische Abschlusspräsentation" })).toBeVisible();
+  await expect(game.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeFocused();
+  await expect(game.getByRole("button",{name:"Erneut spielen"})).toBeVisible();
+  await expect(game.locator("details,textarea,input,select")).toHaveCount(0);
 });
 
 test("station dialogue sends the learner to the timetable", async ({ page, context }) => {
@@ -286,14 +276,16 @@ for (const [id, target, feedback] of [
   });
 }
 
-test("C1 newsroom opens evidence on drop and supports keyboard submission", async ({ page, context }) => {
+test("C1 newsroom supports keyboard selection and the single confirmation action", async ({ page, context }) => {
   await openGame(page, context, "C1:3");
-  await dragToDestination(page, page.getByText("Belegakte · fiktive Informationen", { exact: true }));
-  await expect(page.getByRole("region", { name: "Quellenanalyse" })).toBeVisible();
-  const answer = page.getByRole("button", { name: "Datengrundlage, Zeitraum und alternative Erklärungen." });
+  const game=page.locator("[data-c1-focused]");
+  const answer=game.getByRole("button",{name:"Datengrundlage, Zeitraum und alternative Erklärungen."});
   await answer.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Weiter", exact: true })).toBeVisible();
+  await expect(answer).toHaveAttribute("aria-pressed","true");
+  await game.getByRole("button",{name:"Antwort bestätigen"}).focus();
+  await page.keyboard.press("Enter");
+  await expect(game.getByRole("button",{name:"Weiter",exact:true})).toBeVisible();
 });
 
 test("A2 railway accepts keyboard platform selection", async ({ page, context }) => {
