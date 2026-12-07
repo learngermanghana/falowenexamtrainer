@@ -899,7 +899,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <select id="signup-professionalCourse" value={professionalCourseId} onChange={e=>setProfessionalCourseId(e.target.value)} style={styles.select}>
               {professionalCatalogue.map(c=><option key={c.id} value={c.id}>{c.title} · {c.level}</option>)}
             </select>
-            <ProfessionalPrice quote={fxQuote} /><p>{chosenProfessional?.preparedChapters} chapter(s) currently prepared, with workplace language, grammar, vocabulary and guided speaking. {professionalCourseId!=="healthcare-de"?"This course is still developing; further lessons and the final assessment are not yet complete.":""} Language practice only.</p>
+            <ProfessionalPrice quote={fxQuote} /><p>{chosenProfessional?.preparedChapters} chapter(s) currently prepared, with workplace language, grammar, vocabulary and guided speaking. {professionalCourseId!=="healthcare-de"?"All twelve written chapters are authored; the final assessment is still in development.":""} Language practice only.</p>
             <p style={styles.helperText}>Self-paced language practice. No free trial, no class selection and no compulsory attendance. Full verified payment is required before learning. Checkout and current availability are confirmed in the professional campus.</p>
           </> : examPreparation ? <>
             <label htmlFor="signup-examLevel" style={styles.label}>German exam level</label>
