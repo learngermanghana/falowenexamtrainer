@@ -154,9 +154,19 @@ test("the park dog walks to the next landmark after the case answer", async ({ p
 
 test("the room clue moves the avatar to the lamp", async ({ page, context }) => {
   await openGame(page, context, "A1-6");
-  const lamp = page.getByRole("button", { name: "Lampe, rot" });
-  await lamp.scrollIntoViewIfNeeded();
+  const room = page.locator(".a1-scene-room");
+  const lamp = room.getByRole("button", { name: "Lampe, rot" });
+  const actor = room.locator(".game-motion-position");
+  // The story header makes the room taller than the old standalone game.
+  // Bring the whole scene into view, not just the target button, before
+  // recording motion. Otherwise the avatar can start below the viewport.
+  await room.scrollIntoViewIfNeeded();
+  await actor.scrollIntoViewIfNeeded();
+  await expect(actor).toBeInViewport({ ratio: 1 });
+  await expect(lamp).toBeInViewport({ ratio: 1 });
   await walk(page, ".a1-scene-room .game-motion-position", () => lamp.click());
+  await expect(lamp).toHaveAttribute("data-found", "true");
+  await expect(page.getByRole("button", { name: "Next round" })).toBeFocused();
 });
 
 test("the visual room game moves to the selected key", async ({ page, context }) => {
