@@ -90,6 +90,10 @@ async function purgeDueAccounts({ db, auth, purgeSheets, now = Date.now(), stora
       }
       await request.ref.update({ identities: [...identities] });
       const refs = new Map();
+      // Dedicated server-owned collections: query only the authenticated owner.
+      for (const name of ["falowenPublicCredentials", "falowenCredentialOwners", "falowenLinkedInIdentities"]) {
+        for (const doc of (await db.collection(name).where("ownerUid", "==", uid).get()).docs) refs.set(doc.ref.path, doc.ref);
+      }
       // Attendance sessions are shared documents: remove only this student's
       // keyed entries and check-in, never the class session itself.
       for (const classDoc of (await db.collection("attendance").get()).docs) {
