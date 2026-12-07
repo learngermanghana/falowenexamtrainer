@@ -39,7 +39,7 @@ export const professionalCatalogue = [
       "Schichtübergabe",
       "Hotelsimulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   },
   {
     "id": "it-de",
@@ -60,7 +60,7 @@ export const professionalCatalogue = [
       "Technische Präsentationen",
       "IT-Service-Simulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   },
   {
     "id": "engineering-de",
@@ -81,7 +81,7 @@ export const professionalCatalogue = [
       "Technische Besprechungen",
       "Werkstattsimulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   },
   {
     "id": "business-de",
@@ -102,7 +102,7 @@ export const professionalCatalogue = [
       "Präsentationen und Projektstatus",
       "Bürosimulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   },
   {
     "id": "logistics-de",
@@ -123,7 +123,7 @@ export const professionalCatalogue = [
       "Kunden- und Speditionskontakt",
       "Logistiksimulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   },
   {
     "id": "ausbildung-de",
@@ -144,6 +144,6 @@ export const professionalCatalogue = [
       "Berufliche Entwicklung",
       "Ausbildungssimulation"
     ],
-    "preparedChapters": 8
+    "preparedChapters": 9
   }
 ];

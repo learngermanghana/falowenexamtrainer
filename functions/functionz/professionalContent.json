@@ -9223,6 +9223,506 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch09",
+          "title": "Allergien und Gästewünsche kommunizieren",
+          "english": "Communicating allergies and guest requests",
+          "objectives": [
+            "Interpret Gästeanfrage G-91 · Tisch 8.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Gästeanfrage G-91 · Tisch 8",
+            "scenario": "Frau Martin möchte einen Salat bestellen und teilt mit, dass sie eine Sesamallergie hat. Sie fragt nach dem Dressing. Die Zutaten des Dressings und mögliche Kreuzkontakte wurden noch nicht bestätigt. Nehmen Sie die Anfrage auf, fragen Sie die zuständige Küche nach gesicherten Informationen und kommunizieren Sie die offenen Punkte. Geben Sie keine Sicherheitsgarantie.",
+            "outcome": "Eine höfliche Rückfrage und eine korrekte Serviceübergabe, die Allergieangabe und offene Küchenprüfung klar trennt."
+          },
+          "lecture": {
+            "title": "Allergien und Gästewünsche kommunizieren",
+            "url": "",
+            "notes": [
+              "Listen carefully when a guest reports an allergy. Repeat the relevant ingredient to confirm understanding without asking for unnecessary medical details.",
+              "An ingredient list does not by itself establish that cross-contact is excluded. Distinguish enthält, kann enthalten and nicht bestätigt. Do not present an unverified dish as safe.",
+              "Use indirect questions with ob and question words: Ich kläre, ob das Dressing Sesam enthält. Können Sie mir sagen, welche Zutaten bestätigt sind?",
+              "Use conditional language to explain what happens next. This lesson practises communication; actual allergen decisions must follow verified information and the responsible food-service team's procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Gästeanfrage G-91 · Tisch 8",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Anfrage",
+                  "G-91"
+                ],
+                [
+                  "Tisch",
+                  "8"
+                ],
+                [
+                  "Gastwunsch",
+                  "Salat"
+                ],
+                [
+                  "Gemeldete Allergie",
+                  "Sesam"
+                ],
+                [
+                  "Rückfrage",
+                  "Zutaten des Dressings"
+                ],
+                [
+                  "Kreuzkontakt",
+                  "nicht geklärt"
+                ],
+                [
+                  "Küchenauskunft",
+                  "ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Martin · Restaurantgast",
+                "line": "Guten Abend. Ich möchte einen Salat bestellen, habe aber eine Sesamallergie."
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Danke für den Hinweis. Sie haben eine Sesamallergie, richtig?"
+              },
+              {
+                "speaker": "Frau Martin · Restaurantgast",
+                "line": "Ja. Enthält das Dressing Sesam?"
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Die Zutaten des Dressings sind noch nicht bestätigt. Ich frage in der Küche nach."
+              },
+              {
+                "speaker": "Frau Martin · Restaurantgast",
+                "line": "Können Sie auch einen Kreuzkontakt ausschließen?"
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Das kann ich noch nicht bestätigen. Ich frage auch nach möglichen Kreuzkontakten."
+              },
+              {
+                "speaker": "Frau Martin · Restaurantgast",
+                "line": "Dann warte ich lieber auf die Auskunft."
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Natürlich. Ich warte auf die bestätigte Auskunft der zuständigen Küche und informiere Sie."
+              },
+              {
+                "speaker": "Frau Martin · Restaurantgast",
+                "line": "Vielen Dank. Bitte sagen Sie mir Bescheid."
+              },
+              {
+                "speaker": "Servicekraft",
+                "line": "Ich habe für Tisch 8 den Salatwunsch und die Sesamallergie notiert. Zutaten und Kreuzkontakt sind noch ungeklärt."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Indirect ingredient questions",
+              "rule": "ob / welche + subject + verb-final",
+              "structure": "ob / welche + subject + verb-final",
+              "examples": [
+                "Ich frage, ob das Dressing Sesam enthält.",
+                "Ich kläre, welche Zutaten bestätigt sind."
+              ],
+              "contrast": "Ich frage, ob das Dressing Sesam enthält. / Ich kläre, welche Zutaten bestätigt sind.",
+              "mistake": "Ich frage, ob enthält das Dressing Sesam.",
+              "correction": "Ich frage, ob das Dressing Sesam enthält.",
+              "practice": "Formulate two precise questions for the kitchen."
+            },
+            {
+              "title": "Modal verbs and uncertainty",
+              "rule": "können + infinitive; noch nicht + participle; solange + verb-final",
+              "structure": "können + infinitive; noch nicht + participle; solange + verb-final",
+              "examples": [
+                "Ich kann das noch nicht bestätigen.",
+                "Solange die Auskunft fehlt, kann ich keine Zusage machen."
+              ],
+              "contrast": "Ich kann das noch nicht bestätigen. / Solange die Auskunft fehlt, kann ich keine Zusage machen.",
+              "mistake": "Ich kann das noch nicht bestätige.",
+              "correction": "Ich kann das noch nicht bestätigen.",
+              "practice": "Explain uncertainty respectfully."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Allergie",
+              "allergy"
+            ],
+            [
+              "der Sesam",
+              "sesame"
+            ],
+            [
+              "das Dressing",
+              "dressing"
+            ],
+            [
+              "der Kreuzkontakt",
+              "cross-contact"
+            ],
+            [
+              "die Zutat",
+              "ingredient"
+            ],
+            [
+              "die Zutatenliste",
+              "ingredient list"
+            ],
+            [
+              "die Auskunft",
+              "information"
+            ],
+            [
+              "der Gastwunsch",
+              "guest request"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "die Küche",
+              "kitchen"
+            ],
+            [
+              "der Salat",
+              "salad"
+            ],
+            [
+              "das Gericht",
+              "dish"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Unverträglichkeit",
+              "intolerance"
+            ],
+            [
+              "die Servicekraft",
+              "server"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Alternative",
+              "alternative"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Allergie": {
+              "forms": "die Allergien",
+              "example": "Der Gast meldet eine Allergie."
+            },
+            "der Sesam": {
+              "forms": "meist Singular",
+              "example": "Die Anfrage betrifft Sesam."
+            },
+            "das Dressing": {
+              "forms": "die Dressings",
+              "example": "Die Zutaten des Dressings werden geprüft."
+            },
+            "der Kreuzkontakt": {
+              "forms": "die Kreuzkontakte",
+              "example": "Ein Kreuzkontakt wurde noch nicht geklärt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch09-task01",
+              "type": "speaking",
+              "title": "Allergien und Gästewünsche kommunizieren – KI-Sprechen",
+              "format": "Gästeanfrage G-91 · Tisch 8",
+              "situation": "Ihre Rolle: Servicekraft. Frau Martin möchte einen Salat bestellen und teilt mit, dass sie eine Sesamallergie hat. Sie fragt nach dem Dressing. Die Zutaten des Dressings und mögliche Kreuzkontakte wurden noch nicht bestätigt. Nehmen Sie die Anfrage auf, fragen Sie die zuständige Küche nach gesicherten Informationen und kommunizieren Sie die offenen Punkte. Geben Sie keine Sicherheitsgarantie.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Servicekraft",
+                "partner": "Frau Martin · Restaurantgast",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend. Ich möchte einen Salat bestellen, habe aber eine Sesamallergie.",
+                    "hint": "Bestätigen Sie, dass Sie die Allergieangabe verstanden haben.",
+                    "criterion": "Höfliche Bestätigung"
+                  },
+                  {
+                    "prompt": "Ja. Enthält das Dressing Sesam?",
+                    "hint": "Erklären Sie, dass die Zutaten noch nicht bestätigt sind.",
+                    "criterion": "Offene Zutatenfrage"
+                  },
+                  {
+                    "prompt": "Können Sie auch einen Kreuzkontakt ausschließen?",
+                    "hint": "Erklären Sie, dass dieser Punkt ebenfalls ungeklärt ist.",
+                    "criterion": "Keine Sicherheitsgarantie"
+                  },
+                  {
+                    "prompt": "Dann warte ich lieber auf die Auskunft.",
+                    "hint": "Bestätigen Sie die Rückfrage, ohne eine geeignete Alternative zu erfinden.",
+                    "criterion": "Verifizierte Auskunft abwarten"
+                  },
+                  {
+                    "prompt": "Vielen Dank. Bitte sagen Sie mir Bescheid.",
+                    "hint": "Fassen Sie Tisch, Wunsch und offene Fragen zusammen.",
+                    "criterion": "Vollständige Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Höfliche Bestätigung",
+                "Offene Zutatenfrage",
+                "Keine Sicherheitsgarantie",
+                "Verifizierte Auskunft abwarten",
+                "Vollständige Zusammenfassung"
+              ],
+              "model": "Danke für den Hinweis. Sie haben eine Sesamallergie, richtig? Die Zutaten des Dressings sind noch nicht bestätigt. Ich frage in der Küche nach. Das kann ich noch nicht bestätigen. Ich frage auch nach möglichen Kreuzkontakten. Natürlich. Ich warte auf die bestätigte Auskunft der zuständigen Küche und informiere Sie. Ich habe für Tisch 8 den Salatwunsch und die Sesamallergie notiert. Zutaten und Kreuzkontakt sind noch ungeklärt.",
+              "grammar": {
+                "title": "Indirect ingredient questions",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob das Dressing Sesam ___. (enthalten)",
+                    "accepted": [
+                      "enthält"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zutaten sind noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Gast hat eine Allergie ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch09-task02",
+              "type": "text",
+              "title": "Rückfrage zur Allergieangabe",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Tisch 8: gemeldete Sesamallergie, Salat mit Dressing; Zutaten und Kreuzkontakt offen.",
+              "instruction": "Write two or three sentences to the kitchen asking for verified information about both issues.",
+              "model": "Bitte klären Sie für Tisch 8, ob das Salatdressing Sesam enthält und welche Informationen zu möglichen Kreuzkontakten vorliegen. Der Gast hat eine Sesamallergie gemeldet. Eine bestätigte Auskunft steht noch aus.",
+              "checklist": [
+                "Table and reported allergy",
+                "Ingredient query",
+                "Cross-contact query"
+              ],
+              "grammar": {
+                "title": "Modal verbs and uncertainty",
+                "items": [
+                  {
+                    "prompt": "Ich kann das noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Auskunft. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rückfrage geht ___ die Küche. (an/bei)",
+                    "accepted": [
+                      "an"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch09-task03",
+              "type": "choice",
+              "title": "Keine bestätigte Auskunft",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Zutatenliste liegt nicht vor; Kreuzkontakt wurde nicht geklärt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich garantiere, dass der Salat sicher ist.",
+                "Ich erkläre die offenen Punkte und bitte die zuständige Küche um bestätigte Informationen.",
+                "Ich leite aus dem Namen des Salats ab, dass er keinen Sesam enthält."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Indirect ingredient questions",
+                "items": [
+                  {
+                    "prompt": "Solange die Auskunft ___, bleibt die Frage offen. (fehlen)",
+                    "accepted": [
+                      "fehlt"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Zutaten ___? (prüfen)",
+                    "accepted": [
+                      "prüfen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch09-task04",
+              "type": "form",
+              "title": "Gästeanfrage G-91 · Tisch 8",
+              "format": "Arbeitsdokument",
+              "situation": "Anfrage: G-91\nTisch: 8\nGastwunsch: Salat\nGemeldete Allergie: Sesam\nRückfrage: Zutaten des Dressings\nKreuzkontakt: nicht geklärt\nKüchenauskunft: ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Anfrage",
+                  "accepted": [
+                    "G-91"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Tisch",
+                  "accepted": [
+                    "8"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Gastwunsch",
+                  "accepted": [
+                    "Salat"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Gemeldete Allergie",
+                  "accepted": [
+                    "Sesam"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Rückfrage",
+                  "accepted": [
+                    "Zutaten des Dressings"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Kreuzkontakt",
+                  "accepted": [
+                    "nicht geklärt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Küchenauskunft",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Modal verbs and uncertainty",
+                "items": [
+                  {
+                    "prompt": "Ich informiere ___ Gast. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anfrage betrifft ___ Dressing. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein Kreuzkontakt wurde nicht ___. (klären)",
+                    "accepted": [
+                      "geklärt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch09-task05",
+              "type": "text",
+              "title": "Serviceübergabe G-91",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Anfrage: G-91\nTisch: 8\nGastwunsch: Salat\nGemeldete Allergie: Sesam\nRückfrage: Zutaten des Dressings\nKreuzkontakt: nicht geklärt\nKüchenauskunft: ausstehend",
+              "instruction": "Write 50–70 words: reference, table, guest request, reported allergy, both pending questions and next communication. Do not promise safety.",
+              "model": "Zur Anfrage G-91 an Tisch 8 möchte der Gast einen Salat bestellen und hat eine Sesamallergie gemeldet. Die Zutaten des Dressings wurden bisher nicht bestätigt. Auch mögliche Kreuzkontakte sind noch nicht geklärt. Bitte holen Sie die bestätigte Auskunft der zuständigen Küche zu beiden Punkten ein und informieren Sie den Gast. Eine Eignung des Gerichts wurde bisher nicht bestätigt.",
+              "checklist": [
+                "Reference and table",
+                "Reported allergy and dish",
+                "Both open issues",
+                "Verified follow-up",
+                "No safety promise"
+              ],
+              "grammar": {
+                "title": "Indirect ingredient questions",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihren Hinweis. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald eine Auskunft ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich möchte wissen, welche Zutaten bestätigt ___. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -13236,6 +13736,506 @@
                     "prompt": "Die Anfrage wird ___. (dokumentieren)",
                     "accepted": [
                       "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch09",
+          "title": "Projektkommunikation",
+          "english": "Project communication",
+          "objectives": [
+            "Interpret Projektstatus PJ-39 · Lernplattform.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Projektstatus PJ-39 · Lernplattform",
+            "scenario": "Im fiktiven IT-Projekt PJ-39 soll eine Suchfunktion für eine Lernplattform beschrieben werden. Der Entwurf der Oberfläche liegt vor. Die Rückmeldung der Fachabteilung fehlt noch. Zwei von drei Dokumentationsaufgaben sind abgeschlossen. Der nächste Abstimmungstermin ist Mittwoch um 11 Uhr. Berichten Sie differenziert über Fortschritt und Abhängigkeiten, ohne eine Fertigstellung zu versprechen.",
+            "outcome": "Ein strukturierter Projektstatus mit erledigten Aufgaben, Abhängigkeit und nächstem Abstimmungstermin."
+          },
+          "lecture": {
+            "title": "Projektkommunikation",
+            "url": "",
+            "notes": [
+              "A project status should distinguish deliverables, completed work, dependencies and next steps. Two of three documentation tasks are complete; this is not proof that the whole project is two-thirds finished.",
+              "Use bereits, noch and bislang to report progress. Wegen + genitive or aufgrund + genitive can explain a delay, but only if the cause is established.",
+              "Use sobald and bevor to express dependencies. Use voraussichtlich to mark estimates rather than promises, and do not invent a completion date.",
+              "For a B1–B2 audience, practise concise structured updates: Stand, offene Punkte, nächster Schritt. In the meeting ask who will provide the missing feedback and record what has actually been agreed."
+            ],
+            "workplaceDocument": {
+              "title": "Projektstatus PJ-39 · Lernplattform",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Projekt",
+                  "PJ-39"
+                ],
+                [
+                  "Ziel",
+                  "Suchfunktion für Lernplattform"
+                ],
+                [
+                  "Oberflächenentwurf",
+                  "liegt vor"
+                ],
+                [
+                  "Dokumentationsaufgaben",
+                  "2 von 3 abgeschlossen"
+                ],
+                [
+                  "Abhängigkeit",
+                  "Rückmeldung der Fachabteilung"
+                ],
+                [
+                  "Nächste Abstimmung",
+                  "Mittwoch, 11 Uhr"
+                ],
+                [
+                  "Gesamtstatus",
+                  "in Bearbeitung"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Becker · Projektleitung",
+                "line": "Welches Projekt besprechen wir?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Wir besprechen PJ-39, die Suchfunktion für die Lernplattform."
+              },
+              {
+                "speaker": "Herr Becker · Projektleitung",
+                "line": "Wie weit sind die Dokumentationsaufgaben?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Zwei von drei Dokumentationsaufgaben sind bereits abgeschlossen."
+              },
+              {
+                "speaker": "Herr Becker · Projektleitung",
+                "line": "Liegt der Oberflächenentwurf schon vor?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Ja, der Oberflächenentwurf liegt vor. Das Projekt ist weiterhin in Bearbeitung."
+              },
+              {
+                "speaker": "Herr Becker · Projektleitung",
+                "line": "Was fehlt für die weitere Abstimmung?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Die Rückmeldung der Fachabteilung steht noch aus. Sobald sie vorliegt, können wir die nächsten Schritte abstimmen."
+              },
+              {
+                "speaker": "Herr Becker · Projektleitung",
+                "line": "Wann sprechen wir wieder über den Stand?"
+              },
+              {
+                "speaker": "IT-Projektmitarbeiter/in",
+                "line": "Der nächste Abstimmungstermin ist Mittwoch um elf Uhr. Bis dahin halte ich die offenen Punkte fest."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Progress and dependencies",
+              "rule": "bereits / noch; aufgrund + Genitiv",
+              "structure": "bereits / noch; aufgrund + Genitiv",
+              "examples": [
+                "Zwei Aufgaben sind bereits abgeschlossen.",
+                "Aufgrund der fehlenden Rückmeldung bleibt der Punkt offen."
+              ],
+              "contrast": "Zwei Aufgaben sind bereits abgeschlossen. / Aufgrund der fehlenden Rückmeldung bleibt der Punkt offen.",
+              "mistake": "Aufgrund die fehlende Rückmeldung bleibt der Punkt offen.",
+              "correction": "Aufgrund der fehlenden Rückmeldung bleibt der Punkt offen.",
+              "practice": "Explain progress and a documented dependency."
+            },
+            {
+              "title": "Temporal clauses and reported status",
+              "rule": "sobald / bevor + verb-final; liegt vor / steht aus",
+              "structure": "sobald / bevor + verb-final; liegt vor / steht aus",
+              "examples": [
+                "Sobald die Rückmeldung vorliegt, stimmen wir die nächsten Schritte ab."
+              ],
+              "contrast": "Sobald die Rückmeldung vorliegt, stimmen wir die nächsten Schritte ab.",
+              "mistake": "Sobald die Rückmeldung liegt vor, stimmen wir uns ab.",
+              "correction": "Sobald die Rückmeldung vorliegt, stimmen wir uns ab.",
+              "practice": "State the next action without making an unsupported promise."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Abhängigkeit",
+              "dependency"
+            ],
+            [
+              "der Projektstatus",
+              "project status"
+            ],
+            [
+              "die Fachabteilung",
+              "specialist department"
+            ],
+            [
+              "der Abstimmungstermin",
+              "coordination meeting"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "die Suchfunktion",
+              "search feature"
+            ],
+            [
+              "die Lernplattform",
+              "learning platform"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "der Fortschritt",
+              "progress"
+            ],
+            [
+              "das Arbeitspaket",
+              "work package"
+            ],
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "der Meilenstein",
+              "milestone"
+            ],
+            [
+              "die Projektleitung",
+              "project lead"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Planung",
+              "planning"
+            ],
+            [
+              "die Verzögerung",
+              "delay"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "der Statusbericht",
+              "status report"
+            ],
+            [
+              "der nächste Schritt",
+              "next step"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Abhängigkeit": {
+              "forms": "die Abhängigkeiten",
+              "example": "Die Rückmeldung ist eine offene Abhängigkeit."
+            },
+            "der Projektstatus": {
+              "forms": "die Projektstatus",
+              "example": "Ich fasse den Projektstatus zusammen."
+            },
+            "die Fachabteilung": {
+              "forms": "die Fachabteilungen",
+              "example": "Die Fachabteilung muss noch antworten."
+            },
+            "der Abstimmungstermin": {
+              "forms": "die Abstimmungstermine",
+              "example": "Der Abstimmungstermin ist Mittwoch."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch09-task01",
+              "type": "speaking",
+              "title": "Projektkommunikation – KI-Sprechen",
+              "format": "Projektstatus PJ-39 · Lernplattform",
+              "situation": "Ihre Rolle: IT-Projektmitarbeiter/in. Im fiktiven IT-Projekt PJ-39 soll eine Suchfunktion für eine Lernplattform beschrieben werden. Der Entwurf der Oberfläche liegt vor. Die Rückmeldung der Fachabteilung fehlt noch. Zwei von drei Dokumentationsaufgaben sind abgeschlossen. Der nächste Abstimmungstermin ist Mittwoch um 11 Uhr. Berichten Sie differenziert über Fortschritt und Abhängigkeiten, ohne eine Fertigstellung zu versprechen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Projektmitarbeiter/in",
+                "partner": "Herr Becker · Projektleitung",
+                "turns": [
+                  {
+                    "prompt": "Welches Projekt besprechen wir?",
+                    "hint": "Nennen Sie PJ-39 und das Projektziel.",
+                    "criterion": "Referenz und Ziel"
+                  },
+                  {
+                    "prompt": "Wie weit sind die Dokumentationsaufgaben?",
+                    "hint": "Nennen Sie zwei von drei abgeschlossene Aufgaben.",
+                    "criterion": "Genauer Fortschritt"
+                  },
+                  {
+                    "prompt": "Liegt der Oberflächenentwurf schon vor?",
+                    "hint": "Bestätigen Sie den Entwurf, nicht die Freigabe des Projekts.",
+                    "criterion": "Entwurf und Gesamtstatus"
+                  },
+                  {
+                    "prompt": "Was fehlt für die weitere Abstimmung?",
+                    "hint": "Nennen Sie die ausstehende Rückmeldung der Fachabteilung.",
+                    "criterion": "Abhängigkeit"
+                  },
+                  {
+                    "prompt": "Wann sprechen wir wieder über den Stand?",
+                    "hint": "Nennen Sie Mittwoch um elf Uhr und vermeiden Sie eine erfundene Fertigstellungszusage.",
+                    "criterion": "Vereinbarter Termin"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenz und Ziel",
+                "Genauer Fortschritt",
+                "Entwurf und Gesamtstatus",
+                "Abhängigkeit",
+                "Vereinbarter Termin"
+              ],
+              "model": "Wir besprechen PJ-39, die Suchfunktion für die Lernplattform. Zwei von drei Dokumentationsaufgaben sind bereits abgeschlossen. Ja, der Oberflächenentwurf liegt vor. Das Projekt ist weiterhin in Bearbeitung. Die Rückmeldung der Fachabteilung steht noch aus. Sobald sie vorliegt, können wir die nächsten Schritte abstimmen. Der nächste Abstimmungstermin ist Mittwoch um elf Uhr. Bis dahin halte ich die offenen Punkte fest.",
+              "grammar": {
+                "title": "Progress and dependencies",
+                "items": [
+                  {
+                    "prompt": "Der Entwurf liegt ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Aufgaben sind bereits ___. (abschließen)",
+                    "accepted": [
+                      "abgeschlossen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rückmeldung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch09-task02",
+              "type": "text",
+              "title": "Projektstatus in drei Sätzen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "PJ-39: Entwurf liegt vor, zwei von drei Dokumentationsaufgaben erledigt, Fachabteilung hat noch nicht geantwortet.",
+              "instruction": "Write three status sentences: available, completed, pending.",
+              "model": "Der Oberflächenentwurf für PJ-39 liegt vor. Zwei von drei Dokumentationsaufgaben sind abgeschlossen. Die Rückmeldung der Fachabteilung steht noch aus.",
+              "checklist": [
+                "Reference and draft",
+                "Exact progress",
+                "Pending feedback"
+              ],
+              "grammar": {
+                "title": "Temporal clauses and reported status",
+                "items": [
+                  {
+                    "prompt": "Sobald die Rückmeldung ___, stimmen wir uns ab. (vorliegen)",
+                    "accepted": [
+                      "vorliegt"
+                    ]
+                  },
+                  {
+                    "prompt": "Aufgrund ___ fehlenden Rückmeldung bleibt der Punkt offen. (die, Genitiv)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Fachabteilung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch09-task03",
+              "type": "choice",
+              "title": "Fortschritt korrekt einordnen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei von drei Dokumentationsaufgaben sind abgeschlossen; der Gesamtstatus ist in Bearbeitung.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde das gesamte Projekt als fertig.",
+                "Ich melde den Fortschritt der Dokumentation getrennt vom Gesamtstatus und nenne die offene Rückmeldung.",
+                "Ich verspreche die Fertigstellung am Mittwoch."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Progress and dependencies",
+                "items": [
+                  {
+                    "prompt": "Der Termin ist ___ Mittwoch. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abstimmung beginnt ___ elf Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Projekt ist in ___. (Bearbeitung)",
+                    "accepted": [
+                      "Bearbeitung"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch09-task04",
+              "type": "form",
+              "title": "Projektstatus PJ-39 · Lernplattform",
+              "format": "Arbeitsdokument",
+              "situation": "Projekt: PJ-39\nZiel: Suchfunktion für Lernplattform\nOberflächenentwurf: liegt vor\nDokumentationsaufgaben: 2 von 3 abgeschlossen\nAbhängigkeit: Rückmeldung der Fachabteilung\nNächste Abstimmung: Mittwoch, 11 Uhr\nGesamtstatus: in Bearbeitung",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Projekt",
+                  "accepted": [
+                    "PJ-39"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Ziel",
+                  "accepted": [
+                    "Suchfunktion für Lernplattform"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Oberflächenentwurf",
+                  "accepted": [
+                    "liegt vor"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Dokumentationsaufgaben",
+                  "accepted": [
+                    "2 von 3 abgeschlossen"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Abhängigkeit",
+                  "accepted": [
+                    "Rückmeldung der Fachabteilung"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Nächste Abstimmung",
+                  "accepted": [
+                    "Mittwoch, 11 Uhr",
+                    "Mittwoch, 11"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Gesamtstatus",
+                  "accepted": [
+                    "in Bearbeitung"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Temporal clauses and reported status",
+                "items": [
+                  {
+                    "prompt": "Der Bericht betrifft ___ Suchfunktion. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ob die Rückmeldung vorliegt. (vorliegen, Präfix: Die Rückmeldung liegt ___.)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch09-task05",
+              "type": "text",
+              "title": "Projektstatus PJ-39",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Projekt: PJ-39\nZiel: Suchfunktion für Lernplattform\nOberflächenentwurf: liegt vor\nDokumentationsaufgaben: 2 von 3 abgeschlossen\nAbhängigkeit: Rückmeldung der Fachabteilung\nNächste Abstimmung: Mittwoch, 11 Uhr\nGesamtstatus: in Bearbeitung",
+              "instruction": "Write 65–85 words: reference, goal, available draft, exact task progress, outstanding feedback, Wednesday meeting and overall status.",
+              "model": "Zum Projekt PJ-39 für die Suchfunktion der Lernplattform liegt der Oberflächenentwurf vor. Zwei von drei Dokumentationsaufgaben sind bereits abgeschlossen. Die Rückmeldung der Fachabteilung steht noch aus und wird für die weitere Abstimmung benötigt. Der Gesamtstatus bleibt daher in Bearbeitung. Der nächste Abstimmungstermin ist am Mittwoch um elf Uhr. Dort sollen die bestätigten Rückmeldungen und offenen Punkte besprochen werden. Ein Fertigstellungstermin wurde bisher nicht bestätigt.",
+              "checklist": [
+                "Reference and goal",
+                "Draft and exact task progress",
+                "Dependency",
+                "Next meeting",
+                "No unsupported completion claim"
+              ],
+              "grammar": {
+                "title": "Progress and dependencies",
+                "items": [
+                  {
+                    "prompt": "Wir bitten ___ eine Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein Fertigstellungstermin wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Bevor wir fortfahren, ___ wir die offenen Punkte. (klären)",
+                    "accepted": [
+                      "klären"
                     ]
                   }
                 ]
@@ -17258,6 +18258,516 @@
                     "prompt": "Eine Bewertung ist nicht ___. (bestätigen)",
                     "accepted": [
                       "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "engineering-ch09",
+          "title": "Schichtübergabe",
+          "english": "Shift handover",
+          "objectives": [
+            "Interpret Schichtübergabe SU-90 · Auftrag W-52.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Schichtübergabe SU-90 · Auftrag W-52",
+            "scenario": "In einem fiktiven Werkstattauftrag wurden zehn Bauteile in der Dokumentation erfasst. Acht Prüfvermerke liegen vor, zwei fehlen. Für Bauteil 6 wurde eine sichtbare Abweichung gemeldet; die fachliche Bewertung steht aus. Die zuständige Qualitätskoordination ist Herr Brandt. Übergeben Sie den dokumentierten Stand, ohne fehlende Prüfungen oder Freigaben zu erfinden.",
+            "outcome": "Eine klare mündliche und schriftliche Schichtübergabe mit Mengen, offenen Punkten und Zuständigkeit."
+          },
+          "lecture": {
+            "title": "Schichtübergabe",
+            "url": "",
+            "notes": [
+              "A shift handover distinguishes completed documentation, open records and reported observations. Eight available inspection notes do not necessarily mean eight approved components.",
+              "Use von + dative and davon to communicate proportions: Von zehn Bauteilen liegen acht Prüfvermerke vor. Davon is useful when the reference is unambiguous.",
+              "Use present passive for next actions and past passive for recorded observations. Use stehen noch aus for pending records. Repeat identifiers to prevent confusion.",
+              "The handover should not instruct machine operations or make technical safety decisions. It should record the available status and refer unresolved assessments to qualified personnel."
+            ],
+            "workplaceDocument": {
+              "title": "Schichtübergabe SU-90 · Auftrag W-52",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Übergabe",
+                  "SU-90"
+                ],
+                [
+                  "Auftrag",
+                  "W-52"
+                ],
+                [
+                  "Bauteile erfasst",
+                  "10"
+                ],
+                [
+                  "Prüfvermerke vorhanden",
+                  "8"
+                ],
+                [
+                  "Prüfvermerke fehlen",
+                  "2"
+                ],
+                [
+                  "Bauteil 6",
+                  "sichtbare Abweichung gemeldet"
+                ],
+                [
+                  "Bewertung",
+                  "ausstehend"
+                ],
+                [
+                  "Kontakt",
+                  "Herr Brandt"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Stein · Folgeschicht",
+                "line": "Guten Tag, welchen Auftrag übergeben Sie?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Ich übergebe SU-90 zum Auftrag W-52."
+              },
+              {
+                "speaker": "Frau Stein · Folgeschicht",
+                "line": "Wie viele Bauteile wurden erfasst?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Zehn Bauteile wurden erfasst; acht Prüfvermerke liegen vor."
+              },
+              {
+                "speaker": "Frau Stein · Folgeschicht",
+                "line": "Welche Unterlagen fehlen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Zwei Prüfvermerke fehlen noch."
+              },
+              {
+                "speaker": "Frau Stein · Folgeschicht",
+                "line": "Was ist zu Bauteil 6 vermerkt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Bei Bauteil 6 wurde eine sichtbare Abweichung gemeldet. Die fachliche Bewertung steht aus."
+              },
+              {
+                "speaker": "Frau Stein · Folgeschicht",
+                "line": "Wer klärt die Bewertung?"
+              },
+              {
+                "speaker": "Mitarbeiter/in der Werkstattdokumentation",
+                "line": "Herr Brandt ist für die Qualitätskoordination zuständig. Ich übergebe die fehlenden Vermerke und die offene Bewertung zur Klärung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Quantities and reference expressions",
+              "rule": "von + Dativ; davon; zwei fehlen",
+              "structure": "von + Dativ; davon; zwei fehlen",
+              "examples": [
+                "Von zehn Bauteilen liegen acht Prüfvermerke vor."
+              ],
+              "contrast": "Von zehn Bauteilen liegen acht Prüfvermerke vor.",
+              "mistake": "Von zehn Bauteile liegen acht Prüfvermerke vor.",
+              "correction": "Von zehn Bauteilen liegen acht Prüfvermerke vor.",
+              "practice": "Report recorded quantities and missing documents."
+            },
+            {
+              "title": "Passive and pending actions",
+              "rule": "wurde + Partizip II; steht aus / stehen aus",
+              "structure": "wurde + Partizip II; steht aus / stehen aus",
+              "examples": [
+                "Bei Bauteil 6 wurde eine Abweichung gemeldet.",
+                "Zwei Vermerke stehen aus."
+              ],
+              "contrast": "Bei Bauteil 6 wurde eine Abweichung gemeldet. / Zwei Vermerke stehen aus.",
+              "mistake": "Zwei Vermerke steht aus.",
+              "correction": "Zwei Vermerke stehen aus.",
+              "practice": "Distinguish an observation from a pending assessment."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Schichtübergabe",
+              "shift handover"
+            ],
+            [
+              "der Prüfvermerk",
+              "inspection note"
+            ],
+            [
+              "die Folgeschicht",
+              "following shift"
+            ],
+            [
+              "die Abweichung",
+              "deviation"
+            ],
+            [
+              "das Bauteil",
+              "component"
+            ],
+            [
+              "der Auftrag",
+              "work order"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ],
+            [
+              "die Schicht",
+              "shift"
+            ],
+            [
+              "die Übergabe",
+              "handover"
+            ],
+            [
+              "die Stückzahl",
+              "quantity"
+            ],
+            [
+              "die Beobachtung",
+              "observation"
+            ],
+            [
+              "die Bewertung",
+              "assessment"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Qualitätskoordination",
+              "quality coordination"
+            ],
+            [
+              "die Zuständigkeit",
+              "responsibility"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Arbeitsstand",
+              "work status"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "der Status",
+              "status"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Schichtübergabe": {
+              "forms": "die Schichtübergaben",
+              "example": "Die Schichtübergabe betrifft W-52."
+            },
+            "der Prüfvermerk": {
+              "forms": "die Prüfvermerke",
+              "example": "Acht Prüfvermerke liegen vor."
+            },
+            "die Folgeschicht": {
+              "forms": "die Folgeschichten",
+              "example": "Die Folgeschicht erhält die Übergabe."
+            },
+            "die Abweichung": {
+              "forms": "die Abweichungen",
+              "example": "Eine Abweichung wurde gemeldet."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch09-task01",
+              "type": "speaking",
+              "title": "Schichtübergabe – KI-Sprechen",
+              "format": "Schichtübergabe SU-90 · Auftrag W-52",
+              "situation": "Ihre Rolle: Mitarbeiter/in der Werkstattdokumentation. In einem fiktiven Werkstattauftrag wurden zehn Bauteile in der Dokumentation erfasst. Acht Prüfvermerke liegen vor, zwei fehlen. Für Bauteil 6 wurde eine sichtbare Abweichung gemeldet; die fachliche Bewertung steht aus. Die zuständige Qualitätskoordination ist Herr Brandt. Übergeben Sie den dokumentierten Stand, ohne fehlende Prüfungen oder Freigaben zu erfinden.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Werkstattdokumentation",
+                "partner": "Frau Stein · Folgeschicht",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, welchen Auftrag übergeben Sie?",
+                    "hint": "Nennen Sie SU-90 und W-52.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Wie viele Bauteile wurden erfasst?",
+                    "hint": "Nennen Sie zehn Bauteile und acht vorhandene Prüfvermerke.",
+                    "criterion": "Mengen korrekt"
+                  },
+                  {
+                    "prompt": "Welche Unterlagen fehlen?",
+                    "hint": "Nennen Sie die zwei fehlenden Vermerke.",
+                    "criterion": "Offene Dokumentation"
+                  },
+                  {
+                    "prompt": "Was ist zu Bauteil 6 vermerkt?",
+                    "hint": "Nennen Sie die gemeldete sichtbare Abweichung, keine Bewertung.",
+                    "criterion": "Beobachtung und offener Status"
+                  },
+                  {
+                    "prompt": "Wer klärt die Bewertung?",
+                    "hint": "Nennen Sie Herrn Brandt und bestätigen Sie die Übergabe der offenen Punkte.",
+                    "criterion": "Kontakt und Übergabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Mengen korrekt",
+                "Offene Dokumentation",
+                "Beobachtung und offener Status",
+                "Kontakt und Übergabe"
+              ],
+              "model": "Ich übergebe SU-90 zum Auftrag W-52. Zehn Bauteile wurden erfasst; acht Prüfvermerke liegen vor. Zwei Prüfvermerke fehlen noch. Bei Bauteil 6 wurde eine sichtbare Abweichung gemeldet. Die fachliche Bewertung steht aus. Herr Brandt ist für die Qualitätskoordination zuständig. Ich übergebe die fehlenden Vermerke und die offene Bewertung zur Klärung.",
+              "grammar": {
+                "title": "Quantities and reference expressions",
+                "items": [
+                  {
+                    "prompt": "Von zehn ___ liegen acht Vermerke vor. (Bauteil, Dativ Plural)",
+                    "accepted": [
+                      "Bauteilen"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Prüfvermerke ___. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Abweichung wurde ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch09-task02",
+              "type": "text",
+              "title": "Arbeitsstand melden",
+              "format": "Berufliche Kurzantwort",
+              "situation": "W-52: zehn erfasst, acht Vermerke vorhanden, zwei fehlen.",
+              "instruction": "Write two sentences reporting the number recorded and the missing documents, without claiming component approval.",
+              "model": "Von zehn erfassten Bauteilen liegen acht Prüfvermerke vor. Zwei Prüfvermerke fehlen noch; eine Freigabe lässt sich daraus nicht ableiten.",
+              "checklist": [
+                "Exact quantities",
+                "Missing notes",
+                "No approval claim"
+              ],
+              "grammar": {
+                "title": "Passive and pending actions",
+                "items": [
+                  {
+                    "prompt": "Die Bewertung steht noch ___. (ausstehen, Präfix)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Auftrag wurde ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Acht Prüfvermerke liegen ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch09-task03",
+              "type": "choice",
+              "title": "Bewertung offen",
+              "format": "Berufliche Entscheidung",
+              "situation": "Bauteil 6 weist laut Meldung eine sichtbare Abweichung auf; Bewertung steht aus.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich übergebe die Beobachtung mit offenem Bewertungsstatus an die zuständige Stelle.",
+                "Ich erteile selbst eine technische Freigabe.",
+                "Ich entferne die Beobachtung aus der Übergabe."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Quantities and reference expressions",
+                "items": [
+                  {
+                    "prompt": "Die Meldung betrifft ___ Bauteil 6. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Bewertung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Herr Brandt ist ___ die Koordination zuständig. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch09-task04",
+              "type": "form",
+              "title": "Schichtübergabe SU-90 · Auftrag W-52",
+              "format": "Arbeitsdokument",
+              "situation": "Übergabe: SU-90\nAuftrag: W-52\nBauteile erfasst: 10\nPrüfvermerke vorhanden: 8\nPrüfvermerke fehlen: 2\nBauteil 6: sichtbare Abweichung gemeldet\nBewertung: ausstehend\nKontakt: Herr Brandt",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Übergabe",
+                  "accepted": [
+                    "SU-90"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "W-52"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Bauteile erfasst",
+                  "accepted": [
+                    "10"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Prüfvermerke vorhanden",
+                  "accepted": [
+                    "8"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Prüfvermerke fehlen",
+                  "accepted": [
+                    "2"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Bauteil 6",
+                  "accepted": [
+                    "sichtbare Abweichung gemeldet"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Bewertung",
+                  "accepted": [
+                    "ausstehend"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Herr Brandt"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Passive and pending actions",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Übergabe. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Folgeschicht erhält die ___. (Übergabe)",
+                    "accepted": [
+                      "Übergabe"
+                    ]
+                  },
+                  {
+                    "prompt": "Eine Freigabe wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch09-task05",
+              "type": "text",
+              "title": "Schichtübergabe SU-90",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Übergabe: SU-90\nAuftrag: W-52\nBauteile erfasst: 10\nPrüfvermerke vorhanden: 8\nPrüfvermerke fehlen: 2\nBauteil 6: sichtbare Abweichung gemeldet\nBewertung: ausstehend\nKontakt: Herr Brandt",
+              "instruction": "Write 50–75 words: both references, ten components, eight notes, two missing, component 6 observation, pending evaluation and contact.",
+              "model": "Die Schichtübergabe SU-90 betrifft Auftrag W-52. Zehn Bauteile wurden in der Dokumentation erfasst. Acht Prüfvermerke liegen vor, zwei fehlen noch. Bei Bauteil 6 wurde eine sichtbare Abweichung gemeldet; eine fachliche Bewertung steht aus. Herr Brandt ist für die Qualitätskoordination zuständig. Bitte klären Sie mit ihm die offenen Angaben und übernehmen Sie nur die dokumentierten Status in die weitere Übergabe.",
+              "checklist": [
+                "Both references",
+                "All counts",
+                "Reported observation",
+                "Pending evaluation",
+                "Responsible contact"
+              ],
+              "grammar": {
+                "title": "Quantities and reference expressions",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Bewertung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Die offenen Punkte werden ___. (weiterleiten)",
+                    "accepted": [
+                      "weitergeleitet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Klärung. (um/mit)",
+                    "accepted": [
+                      "um"
                     ]
                   }
                 ]
@@ -21321,6 +22831,514 @@
               }
             }
           ]
+        },
+        {
+          "id": "business-ch09",
+          "title": "Berichte und Zusammenfassungen",
+          "english": "Reports and summaries",
+          "objectives": [
+            "Interpret Monatsübersicht MB-09 · Kundenanfragen.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Monatsübersicht MB-09 · Kundenanfragen",
+            "scenario": "Die fiktive Monatsübersicht enthält 48 Kundenanfragen. Davon sind 36 beantwortet, acht in Bearbeitung und vier warten auf eine Rückmeldung anderer Abteilungen. Im Vormonat waren es 40 Anfragen insgesamt. Gründe für den Anstieg wurden nicht untersucht. Fassen Sie die Zahlen zusammen, unterscheiden Sie Fakten und mögliche Erklärungen und schreiben Sie einen kompakten Bericht.",
+            "outcome": "Ein übersichtlicher Monatsbericht mit korrekten Zahlen, Vergleich und offenen Punkten."
+          },
+          "lecture": {
+            "title": "Berichte und Zusammenfassungen",
+            "url": "",
+            "notes": [
+              "A concise report begins with the key finding, then presents supporting figures and open issues. In this fictional record the 36, eight and four categories are mutually exclusive and sum to 48.",
+              "The increase from 40 to 48 is eight enquiries, or 20 percent relative to the previous month. Distinguish absolute change and percentage change. Do not infer customer satisfaction or service quality from the count alone.",
+              "Use im Vergleich zu + dative, gegenüber + dative and um + amount to express changes. Use während to contrast categories and nominal phrases to structure reports.",
+              "At B2–C1, qualify conclusions: Die vorliegenden Zahlen zeigen …; Aussagen zur Ursache sind derzeit nicht möglich. Avoid causal claims unsupported by the source."
+            ],
+            "workplaceDocument": {
+              "title": "Monatsübersicht MB-09 · Kundenanfragen",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Bericht",
+                  "MB-09"
+                ],
+                [
+                  "Anfragen aktuell",
+                  "48"
+                ],
+                [
+                  "Beantwortet",
+                  "36"
+                ],
+                [
+                  "In Bearbeitung",
+                  "8"
+                ],
+                [
+                  "Externe Abteilungsrückmeldung offen",
+                  "4"
+                ],
+                [
+                  "Anfragen Vormonat",
+                  "40"
+                ],
+                [
+                  "Anstieg",
+                  "8 Anfragen / 20 %"
+                ],
+                [
+                  "Ursache des Anstiegs",
+                  "nicht untersucht"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Weber · Abteilungsleitung",
+                "line": "Was zeigt die Monatsübersicht MB-09?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Die Monatsübersicht weist 48 Kundenanfragen aus."
+              },
+              {
+                "speaker": "Frau Weber · Abteilungsleitung",
+                "line": "Wie verteilen sich die Anfragen nach Status?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "36 sind beantwortet, acht in Bearbeitung und vier warten auf eine Rückmeldung anderer Abteilungen."
+              },
+              {
+                "speaker": "Frau Weber · Abteilungsleitung",
+                "line": "Im Vormonat waren es 40. Wie hoch ist der Anstieg?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Die Zahl ist um acht Anfragen gestiegen, das entspricht 20 Prozent gegenüber dem Vormonat."
+              },
+              {
+                "speaker": "Frau Weber · Abteilungsleitung",
+                "line": "Warum ist die Zahl gestiegen?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Die Ursache des Anstiegs wurde nicht untersucht. Eine belastbare Erklärung liegt nicht vor."
+              },
+              {
+                "speaker": "Frau Weber · Abteilungsleitung",
+                "line": "Was sollte im Bericht stehen?"
+              },
+              {
+                "speaker": "Sachbearbeiter/in Projektassistenz",
+                "line": "Ich fasse die bestätigten Zahlen und zwölf offenen Fälle zusammen. Für Aussagen zur Ursache wäre eine gesonderte Untersuchung nötig."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Numerical comparisons",
+              "rule": "im Vergleich zu + Dativ; um + change; von … auf …",
+              "structure": "im Vergleich zu + Dativ; um + change; von … auf …",
+              "examples": [
+                "Die Zahl stieg von 40 auf 48, also um 20 Prozent."
+              ],
+              "contrast": "Die Zahl stieg von 40 auf 48, also um 20 Prozent.",
+              "mistake": "Die Zahl stieg bei 20 Prozent.",
+              "correction": "Die Zahl stieg um 20 Prozent.",
+              "practice": "Compare current and previous figures accurately."
+            },
+            {
+              "title": "Qualified reporting and contrast",
+              "rule": "während + verb-final; laut + Dativ; keine Aussage über",
+              "structure": "während + verb-final; laut + Dativ; keine Aussage über",
+              "examples": [
+                "Während 36 Anfragen beantwortet sind, bleiben zwölf offen."
+              ],
+              "contrast": "Während 36 Anfragen beantwortet sind, bleiben zwölf offen.",
+              "mistake": "Während sind 36 Anfragen beantwortet, bleiben zwölf offen.",
+              "correction": "Während 36 Anfragen beantwortet sind, bleiben zwölf offen.",
+              "practice": "Separate confirmed status from unsupported explanations."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Monatsübersicht",
+              "monthly overview"
+            ],
+            [
+              "der Anstieg",
+              "increase"
+            ],
+            [
+              "die Zusammenfassung",
+              "summary"
+            ],
+            [
+              "die Kennzahl",
+              "metric"
+            ],
+            [
+              "der Bericht",
+              "report"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "der Vormonat",
+              "previous month"
+            ],
+            [
+              "der Vergleich",
+              "comparison"
+            ],
+            [
+              "die Abweichung",
+              "difference"
+            ],
+            [
+              "der Anteil",
+              "share"
+            ],
+            [
+              "die Bearbeitung",
+              "processing"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Abteilung",
+              "department"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "die Auswertung",
+              "analysis"
+            ],
+            [
+              "die Entwicklung",
+              "development"
+            ],
+            [
+              "die Aussage",
+              "statement"
+            ],
+            [
+              "die Grundlage",
+              "basis"
+            ],
+            [
+              "die Schlussfolgerung",
+              "conclusion"
+            ],
+            [
+              "die Übersicht",
+              "overview"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Monatsübersicht": {
+              "forms": "die Monatsübersichten",
+              "example": "Die Monatsübersicht enthält 48 Anfragen."
+            },
+            "der Anstieg": {
+              "forms": "die Anstiege",
+              "example": "Der Anstieg beträgt acht Anfragen."
+            },
+            "die Zusammenfassung": {
+              "forms": "die Zusammenfassungen",
+              "example": "Die Zusammenfassung nennt die wichtigsten Zahlen."
+            },
+            "die Kennzahl": {
+              "forms": "die Kennzahlen",
+              "example": "Die Kennzahl allein erklärt keine Ursache."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch09-task01",
+              "type": "speaking",
+              "title": "Berichte und Zusammenfassungen – KI-Sprechen",
+              "format": "Monatsübersicht MB-09 · Kundenanfragen",
+              "situation": "Ihre Rolle: Sachbearbeiter/in Projektassistenz. Die fiktive Monatsübersicht enthält 48 Kundenanfragen. Davon sind 36 beantwortet, acht in Bearbeitung und vier warten auf eine Rückmeldung anderer Abteilungen. Im Vormonat waren es 40 Anfragen insgesamt. Gründe für den Anstieg wurden nicht untersucht. Fassen Sie die Zahlen zusammen, unterscheiden Sie Fakten und mögliche Erklärungen und schreiben Sie einen kompakten Bericht.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Sachbearbeiter/in Projektassistenz",
+                "partner": "Frau Weber · Abteilungsleitung",
+                "turns": [
+                  {
+                    "prompt": "Was zeigt die Monatsübersicht MB-09?",
+                    "hint": "Nennen Sie 48 aktuelle Kundenanfragen.",
+                    "criterion": "Aktuelle Gesamtzahl"
+                  },
+                  {
+                    "prompt": "Wie verteilen sich die Anfragen nach Status?",
+                    "hint": "Nennen Sie 36 beantwortet, acht in Bearbeitung, vier warten auf Abteilungsrückmeldung.",
+                    "criterion": "Statuszahlen"
+                  },
+                  {
+                    "prompt": "Im Vormonat waren es 40. Wie hoch ist der Anstieg?",
+                    "hint": "Nennen Sie acht Anfragen beziehungsweise 20 Prozent.",
+                    "criterion": "Absoluter und relativer Vergleich"
+                  },
+                  {
+                    "prompt": "Warum ist die Zahl gestiegen?",
+                    "hint": "Erklären Sie, dass die Ursache nicht untersucht wurde.",
+                    "criterion": "Keine erfundene Ursache"
+                  },
+                  {
+                    "prompt": "Was sollte im Bericht stehen?",
+                    "hint": "Fassen Sie Zahlen und offene Fälle zusammen und schlagen Sie eine Klärung vor.",
+                    "criterion": "Sachliche Zusammenfassung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Aktuelle Gesamtzahl",
+                "Statuszahlen",
+                "Absoluter und relativer Vergleich",
+                "Keine erfundene Ursache",
+                "Sachliche Zusammenfassung"
+              ],
+              "model": "Die Monatsübersicht weist 48 Kundenanfragen aus. 36 sind beantwortet, acht in Bearbeitung und vier warten auf eine Rückmeldung anderer Abteilungen. Die Zahl ist um acht Anfragen gestiegen, das entspricht 20 Prozent gegenüber dem Vormonat. Die Ursache des Anstiegs wurde nicht untersucht. Eine belastbare Erklärung liegt nicht vor. Ich fasse die bestätigten Zahlen und zwölf offenen Fälle zusammen. Für Aussagen zur Ursache wäre eine gesonderte Untersuchung nötig.",
+              "grammar": {
+                "title": "Numerical comparisons",
+                "items": [
+                  {
+                    "prompt": "Die Zahl stieg ___ 40 auf 48. (von/bei)",
+                    "accepted": [
+                      "von"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zahl stieg ___ acht Anfragen. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Anstieg beträgt 20 ___. (Prozent)",
+                    "accepted": [
+                      "Prozent"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch09-task02",
+              "type": "text",
+              "title": "Kennzahlen vergleichen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Aktuell 48 Anfragen, Vormonat 40.",
+              "instruction": "Write two sentences stating the absolute and percentage increase and noting that the cause is unknown.",
+              "model": "Die Zahl der Anfragen ist von 40 auf 48 gestiegen, also um acht beziehungsweise 20 Prozent. Die Ursache dieses Anstiegs wurde nicht untersucht.",
+              "checklist": [
+                "Correct absolute and relative change",
+                "Unknown cause"
+              ],
+              "grammar": {
+                "title": "Qualified reporting and contrast",
+                "items": [
+                  {
+                    "prompt": "Im Vergleich ___ Vormonat stieg die Zahl. (zu + dem)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "36 Anfragen sind bereits ___. (beantworten)",
+                    "accepted": [
+                      "beantwortet"
+                    ]
+                  },
+                  {
+                    "prompt": "Acht Fälle sind in ___. (Bearbeitung)",
+                    "accepted": [
+                      "Bearbeitung"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch09-task03",
+              "type": "choice",
+              "title": "Ursache nicht untersucht",
+              "format": "Berufliche Entscheidung",
+              "situation": "Die Zahl der Anfragen ist gestiegen, aber Gründe wurden nicht untersucht.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erkläre den Anstieg mit schlechterem Kundenservice.",
+                "Ich berichte den Anstieg und kennzeichne die Ursache als nicht untersucht.",
+                "Ich behaupte, dass der Umsatz ebenfalls um 20 Prozent gestiegen ist."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Numerical comparisons",
+                "items": [
+                  {
+                    "prompt": "Vier Fälle warten ___ Rückmeldungen. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Während 36 Anfragen beantwortet ___, bleiben zwölf offen. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache wurde nicht ___. (untersuchen)",
+                    "accepted": [
+                      "untersucht"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch09-task04",
+              "type": "form",
+              "title": "Monatsübersicht MB-09 · Kundenanfragen",
+              "format": "Arbeitsdokument",
+              "situation": "Bericht: MB-09\nAnfragen aktuell: 48\nBeantwortet: 36\nIn Bearbeitung: 8\nExterne Abteilungsrückmeldung offen: 4\nAnfragen Vormonat: 40\nAnstieg: 8 Anfragen / 20 %\nUrsache des Anstiegs: nicht untersucht",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Bericht",
+                  "accepted": [
+                    "MB-09"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Anfragen aktuell",
+                  "accepted": [
+                    "48"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Beantwortet",
+                  "accepted": [
+                    "36"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "In Bearbeitung",
+                  "accepted": [
+                    "8"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Externe Abteilungsrückmeldung offen",
+                  "accepted": [
+                    "4"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Anfragen Vormonat",
+                  "accepted": [
+                    "40"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Anstieg",
+                  "accepted": [
+                    "8 Anfragen / 20 %"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Ursache des Anstiegs",
+                  "accepted": [
+                    "nicht untersucht"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Qualified reporting and contrast",
+                "items": [
+                  {
+                    "prompt": "Die Zahlen stehen in ___ Übersicht. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Zusammenfassung enthält ___ wichtigsten Zahlen. (die, Plural Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Bericht bezieht sich ___ MB-09. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch09-task05",
+              "type": "text",
+              "title": "Monatsbericht MB-09",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Bericht: MB-09\nAnfragen aktuell: 48\nBeantwortet: 36\nIn Bearbeitung: 8\nExterne Abteilungsrückmeldung offen: 4\nAnfragen Vormonat: 40\nAnstieg: 8 Anfragen / 20 %\nUrsache des Anstiegs: nicht untersucht",
+              "instruction": "Write 80–100 words: reference, current count, all three status categories, previous count, absolute and relative increase, open cases, and limitation on causal conclusions.",
+              "model": "Die Monatsübersicht MB-09 weist insgesamt 48 Kundenanfragen aus. Davon wurden 36 bereits beantwortet. Acht Anfragen befinden sich in Bearbeitung, vier weitere warten auf Rückmeldungen anderer Abteilungen. Somit sind zwölf Fälle noch offen. Im Vergleich zum Vormonat mit 40 Anfragen stieg die Zahl um acht, was einem Anstieg von 20 Prozent entspricht. Die vorliegenden Angaben erlauben keine Aussage über die Ursachen dieser Entwicklung. Für eine belastbare Erklärung wäre eine gesonderte Untersuchung erforderlich. Die offenen Fälle sollten weiterhin nach ihrem jeweiligen Status dokumentiert werden.",
+              "checklist": [
+                "Reference and current count",
+                "All statuses",
+                "Correct monthly comparison",
+                "Open cases",
+                "Qualified conclusion"
+              ],
+              "grammar": {
+                "title": "Numerical comparisons",
+                "items": [
+                  {
+                    "prompt": "Eine Erklärung liegt nicht ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Für eine Aussage zur Ursache wäre eine Untersuchung ___. (erforderlich)",
+                    "accepted": [
+                      "erforderlich"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die offenen Fälle getrennt. (dokumentieren)",
+                    "accepted": [
+                      "dokumentieren"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -25340,6 +27358,516 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch09",
+          "title": "Bestandsabweichungen klären",
+          "english": "Clarifying inventory discrepancies",
+          "objectives": [
+            "Interpret Bestandsabweichung BA-59 · Artikel A-204.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Bestandsabweichung BA-59 · Artikel A-204",
+            "scenario": "Für Artikel A-204 sind im fiktiven Lagerregister 60 Stück erfasst. Die dokumentierte Zählung ergab 56 Stück. Eine erneute Zählung wurde für Donnerstag um 09 Uhr vereinbart. Die Ursache der Differenz ist unbekannt; eine Bestandskorrektur wurde nicht freigegeben. Melden Sie Sollbestand, Istbestand und Differenz und klären Sie den nächsten Schritt.",
+            "outcome": "Ein sachlicher Bestandsvermerk mit nachvollziehbarer Differenz und geplantem Nachzähltermin."
+          },
+          "lecture": {
+            "title": "Bestandsabweichungen klären",
+            "url": "",
+            "notes": [
+              "Sollbestand is the expected or recorded quantity; Istbestand is the counted quantity. The discrepancy here is four fewer items. State which figure comes from the register and which from the count.",
+              "Use gegenüber and im Vergleich zu to describe differences. Es fehlen vier Stück describes a discrepancy against the expected count, not proof that the items were lost or stolen.",
+              "Use noch nicht and vorgesehen to report the status of the recount. A planned recount is not a completed correction.",
+              "A good inventory note includes article identifier, both quantities, difference, next confirmed appointment and open cause. Real inventory adjustments must follow authorised workplace procedures."
+            ],
+            "workplaceDocument": {
+              "title": "Bestandsabweichung BA-59 · Artikel A-204",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Vermerk",
+                  "BA-59"
+                ],
+                [
+                  "Artikel",
+                  "A-204"
+                ],
+                [
+                  "Sollbestand",
+                  "60 Stück"
+                ],
+                [
+                  "Gezählter Istbestand",
+                  "56 Stück"
+                ],
+                [
+                  "Differenz",
+                  "4 Stück weniger"
+                ],
+                [
+                  "Nachzählung",
+                  "Donnerstag, 09 Uhr · geplant"
+                ],
+                [
+                  "Ursache",
+                  "unbekannt"
+                ],
+                [
+                  "Bestandskorrektur",
+                  "nicht freigegeben"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Lang · Lagerkoordination",
+                "line": "Welchen Artikel betrifft die Bestandsabweichung?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Bestandskoordination",
+                "line": "Die Bestandsabweichung BA-59 betrifft Artikel A-204."
+              },
+              {
+                "speaker": "Frau Lang · Lagerkoordination",
+                "line": "Wie hoch ist der Sollbestand?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Bestandskoordination",
+                "line": "Laut Lagerregister beträgt der Sollbestand 60 Stück."
+              },
+              {
+                "speaker": "Frau Lang · Lagerkoordination",
+                "line": "Wie viel wurde tatsächlich gezählt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Bestandskoordination",
+                "line": "Der gezählte Istbestand beträgt 56 Stück, also vier Stück weniger als erfasst."
+              },
+              {
+                "speaker": "Frau Lang · Lagerkoordination",
+                "line": "Wann findet die Nachzählung statt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Bestandskoordination",
+                "line": "Die Nachzählung ist am Donnerstag um neun Uhr geplant."
+              },
+              {
+                "speaker": "Frau Lang · Lagerkoordination",
+                "line": "Wurde der Bestand schon korrigiert?"
+              },
+              {
+                "speaker": "Mitarbeiter/in Bestandskoordination",
+                "line": "Nein, die Ursache ist unbekannt. Eine Bestandskorrektur wurde nicht freigegeben."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Inventory comparisons",
+              "rule": "Sollbestand / Istbestand; um + amount; fehlen + plural subject",
+              "structure": "Sollbestand / Istbestand; um + amount; fehlen + plural subject",
+              "examples": [
+                "Der Istbestand liegt um vier Stück unter dem Sollbestand."
+              ],
+              "contrast": "Der Istbestand liegt um vier Stück unter dem Sollbestand.",
+              "mistake": "Der Istbestand liegt unter den Sollbestand.",
+              "correction": "Der Istbestand liegt unter dem Sollbestand.",
+              "practice": "Compare the two quantities accurately."
+            },
+            {
+              "title": "Planned action and missing approval",
+              "rule": "ist vorgesehen / geplant; wurde nicht freigegeben",
+              "structure": "ist vorgesehen / geplant; wurde nicht freigegeben",
+              "examples": [
+                "Die Nachzählung ist für Donnerstag geplant.",
+                "Eine Korrektur wurde nicht freigegeben."
+              ],
+              "contrast": "Die Nachzählung ist für Donnerstag geplant. / Eine Korrektur wurde nicht freigegeben.",
+              "mistake": "Eine Korrektur wurde nicht freigeben.",
+              "correction": "Eine Korrektur wurde nicht freigegeben.",
+              "practice": "State the recount plan without claiming a corrected record."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Sollbestand",
+              "expected inventory"
+            ],
+            [
+              "der Istbestand",
+              "actual inventory"
+            ],
+            [
+              "die Nachzählung",
+              "recount"
+            ],
+            [
+              "die Bestandsabweichung",
+              "inventory discrepancy"
+            ],
+            [
+              "der Artikel",
+              "item"
+            ],
+            [
+              "das Lagerregister",
+              "inventory register"
+            ],
+            [
+              "die Zählung",
+              "count"
+            ],
+            [
+              "die Differenz",
+              "difference"
+            ],
+            [
+              "die Stückzahl",
+              "quantity"
+            ],
+            [
+              "die Bestandskorrektur",
+              "inventory adjustment"
+            ],
+            [
+              "die Freigabe",
+              "approval"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "die Lagerkoordination",
+              "warehouse coordination"
+            ],
+            [
+              "der Bestand",
+              "stock"
+            ],
+            [
+              "die Prüfung",
+              "review"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "die Dokumentation",
+              "documentation"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Sollbestand": {
+              "forms": "die Sollbestände",
+              "example": "Der Sollbestand beträgt 60 Stück."
+            },
+            "der Istbestand": {
+              "forms": "die Istbestände",
+              "example": "Der gezählte Istbestand beträgt 56 Stück."
+            },
+            "die Nachzählung": {
+              "forms": "die Nachzählungen",
+              "example": "Die Nachzählung ist für Donnerstag geplant."
+            },
+            "die Bestandsabweichung": {
+              "forms": "die Bestandsabweichungen",
+              "example": "Die Bestandsabweichung wird dokumentiert."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch09-task01",
+              "type": "speaking",
+              "title": "Bestandsabweichungen klären – KI-Sprechen",
+              "format": "Bestandsabweichung BA-59 · Artikel A-204",
+              "situation": "Ihre Rolle: Mitarbeiter/in Bestandskoordination. Für Artikel A-204 sind im fiktiven Lagerregister 60 Stück erfasst. Die dokumentierte Zählung ergab 56 Stück. Eine erneute Zählung wurde für Donnerstag um 09 Uhr vereinbart. Die Ursache der Differenz ist unbekannt; eine Bestandskorrektur wurde nicht freigegeben. Melden Sie Sollbestand, Istbestand und Differenz und klären Sie den nächsten Schritt.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in Bestandskoordination",
+                "partner": "Frau Lang · Lagerkoordination",
+                "turns": [
+                  {
+                    "prompt": "Welchen Artikel betrifft die Bestandsabweichung?",
+                    "hint": "Nennen Sie BA-59 und A-204.",
+                    "criterion": "Referenzen"
+                  },
+                  {
+                    "prompt": "Wie hoch ist der Sollbestand?",
+                    "hint": "Nennen Sie 60 Stück laut Register.",
+                    "criterion": "Sollbestand"
+                  },
+                  {
+                    "prompt": "Wie viel wurde tatsächlich gezählt?",
+                    "hint": "Nennen Sie 56 und die Differenz von vier.",
+                    "criterion": "Istbestand und Differenz"
+                  },
+                  {
+                    "prompt": "Wann findet die Nachzählung statt?",
+                    "hint": "Nennen Sie Donnerstag um neun Uhr als geplanten Termin.",
+                    "criterion": "Termin als geplant"
+                  },
+                  {
+                    "prompt": "Wurde der Bestand schon korrigiert?",
+                    "hint": "Verneinen Sie, nennen Sie unbekannte Ursache und fehlende Freigabe.",
+                    "criterion": "Offene Ursache und Freigabe"
+                  }
+                ]
+              },
+              "checklist": [
+                "Referenzen",
+                "Sollbestand",
+                "Istbestand und Differenz",
+                "Termin als geplant",
+                "Offene Ursache und Freigabe"
+              ],
+              "model": "Die Bestandsabweichung BA-59 betrifft Artikel A-204. Laut Lagerregister beträgt der Sollbestand 60 Stück. Der gezählte Istbestand beträgt 56 Stück, also vier Stück weniger als erfasst. Die Nachzählung ist am Donnerstag um neun Uhr geplant. Nein, die Ursache ist unbekannt. Eine Bestandskorrektur wurde nicht freigegeben.",
+              "grammar": {
+                "title": "Inventory comparisons",
+                "items": [
+                  {
+                    "prompt": "Der Sollbestand ___ 60 Stück. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Istbestand liegt ___ vier Stück unter dem Sollbestand. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Es ___ vier Stück. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch09-task02",
+              "type": "text",
+              "title": "Differenz berechnen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Soll 60 Stück, Ist 56 Stück.",
+              "instruction": "Write two sentences naming both quantities and the difference.",
+              "model": "Der Sollbestand beträgt 60 Stück, der gezählte Istbestand 56 Stück. Der Istbestand liegt damit um vier Stück unter dem Sollbestand.",
+              "checklist": [
+                "Both quantities",
+                "Correct difference"
+              ],
+              "grammar": {
+                "title": "Planned action and missing approval",
+                "items": [
+                  {
+                    "prompt": "Bei der Zählung wurden 56 Stück ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Nachzählung ist ___ Donnerstag geplant. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Termin beginnt ___ neun Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch09-task03",
+              "type": "choice",
+              "title": "Unbekannte Ursache",
+              "format": "Berufliche Entscheidung",
+              "situation": "Vier Stück fehlen im Vergleich zum Register; Nachzählung steht aus.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich ändere den Registerbestand ohne Freigabe.",
+                "Ich melde die Differenz und vermerke die geplante Nachzählung.",
+                "Ich behaupte, die Artikel seien gestohlen worden."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Inventory comparisons",
+                "items": [
+                  {
+                    "prompt": "Eine Korrektur wurde nicht ___. (freigeben)",
+                    "accepted": [
+                      "freigegeben"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache ist ___. (unbekannt)",
+                    "accepted": [
+                      "unbekannt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Nachzählung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch09-task04",
+              "type": "form",
+              "title": "Bestandsabweichung BA-59 · Artikel A-204",
+              "format": "Arbeitsdokument",
+              "situation": "Vermerk: BA-59\nArtikel: A-204\nSollbestand: 60 Stück\nGezählter Istbestand: 56 Stück\nDifferenz: 4 Stück weniger\nNachzählung: Donnerstag, 09 Uhr · geplant\nUrsache: unbekannt\nBestandskorrektur: nicht freigegeben",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Vermerk",
+                  "accepted": [
+                    "BA-59"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Artikel",
+                  "accepted": [
+                    "A-204"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Sollbestand",
+                  "accepted": [
+                    "60 Stück"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Gezählter Istbestand",
+                  "accepted": [
+                    "56 Stück"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Differenz",
+                  "accepted": [
+                    "4 Stück weniger"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Nachzählung",
+                  "accepted": [
+                    "Donnerstag, 09 Uhr · geplant",
+                    "Donnerstag, 09 · geplant"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Ursache",
+                  "accepted": [
+                    "unbekannt"
+                  ]
+                },
+                {
+                  "id": "f7",
+                  "label": "Bestandskorrektur",
+                  "accepted": [
+                    "nicht freigegeben"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Planned action and missing approval",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Register. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Vermerk betrifft ___ Artikel A-204. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Differenz wird ___. (dokumentieren)",
+                    "accepted": [
+                      "dokumentiert"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch09-task05",
+              "type": "text",
+              "title": "Bestandsvermerk BA-59",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Vermerk: BA-59\nArtikel: A-204\nSollbestand: 60 Stück\nGezählter Istbestand: 56 Stück\nDifferenz: 4 Stück weniger\nNachzählung: Donnerstag, 09 Uhr · geplant\nUrsache: unbekannt\nBestandskorrektur: nicht freigegeben",
+              "instruction": "Write 50–70 words: reference, article, expected and counted quantities, difference, planned recount, unknown cause and no approved correction.",
+              "model": "Der Vermerk BA-59 betrifft Artikel A-204. Laut Lagerregister beträgt der Sollbestand 60 Stück. Bei der dokumentierten Zählung wurden 56 Stück erfasst; die Differenz beträgt vier Stück. Eine Nachzählung ist für Donnerstag um neun Uhr geplant. Die Ursache der Abweichung ist noch unbekannt. Eine Bestandskorrektur wurde nicht freigegeben. Die Angaben werden zur weiteren Klärung an die Lagerkoordination übergeben.",
+              "checklist": [
+                "Reference and article",
+                "Both quantities and difference",
+                "Recount time",
+                "Unknown cause",
+                "No correction"
+              ],
+              "grammar": {
+                "title": "Inventory comparisons",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob die Nachzählung abgeschlossen ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Bestandsabweichung wurde ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -29340,6 +31868,506 @@
                     "prompt": "Am Dienstag ___ ich nicht zur Arbeit kommen. (können)",
                     "accepted": [
                       "kann"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch09",
+          "title": "Feedback und Rückfragen",
+          "english": "Receiving feedback and asking clarifying questions",
+          "objectives": [
+            "Interpret Feedbackgespräch FG-09 · E-Mail-Übung.",
+            "Ask precise questions and respond appropriately in a professional conversation.",
+            "Use contextual grammar accurately in speech and writing.",
+            "Complete the workplace deliverable using confirmed facts."
+          ],
+          "mission": {
+            "title": "Feedbackgespräch FG-09 · E-Mail-Übung",
+            "scenario": "Alex hat einen Entwurf für eine geschäftliche E-Mail geschrieben. Frau Hoffmann lobt die verständliche Betreffzeile und bittet darum, die Anrede und die konkrete Rückmeldefrist zu verbessern. Ein überarbeiteter Entwurf soll am Donnerstag bis 14 Uhr vorliegen. Fragen Sie nach einem Beispiel, wiederholen Sie die Rückmeldung und vereinbaren Sie ein eigenes Lernziel.",
+            "outcome": "Eine respektvolle Reaktion auf Feedback und ein persönlicher Überarbeitungsplan."
+          },
+          "lecture": {
+            "title": "Feedback und Rückfragen",
+            "url": "",
+            "notes": [
+              "Feedback can contain praise and specific suggestions. Acknowledge both: Vielen Dank für die Rückmeldung. Die Betreffzeile ist verständlich; an der Anrede muss ich noch arbeiten.",
+              "Use an + dative with arbeiten an and bei + dative with Hilfe bei. Ask a focused question rather than simply saying Ich verstehe nichts.",
+              "Use könnte and würde for polite clarification: Könnten Sie mir ein Beispiel zeigen? Ich würde gern wissen, wie ich die Frist formuliere.",
+              "Summarise the agreed improvements and deadline in your own words. Set a specific learning goal and complete the revised draft yourself rather than asking the trainer to write it."
+            ],
+            "workplaceDocument": {
+              "title": "Feedbackgespräch FG-09 · E-Mail-Übung",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Gespräch",
+                  "FG-09"
+                ],
+                [
+                  "Aufgabe",
+                  "geschäftliche E-Mail"
+                ],
+                [
+                  "Stärke",
+                  "verständliche Betreffzeile"
+                ],
+                [
+                  "Verbesserung 1",
+                  "formelle Anrede"
+                ],
+                [
+                  "Verbesserung 2",
+                  "konkrete Rückmeldefrist"
+                ],
+                [
+                  "Neuer Entwurf",
+                  "Donnerstag, 14 Uhr"
+                ],
+                [
+                  "Kontakt",
+                  "Frau Hoffmann"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, Ihre Betreffzeile ist verständlich. Gut gemacht."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank, Frau Hoffmann. Ich freue mich, dass die Betreffzeile verständlich ist."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Die formelle Anrede und die Rückmeldefrist sollten Sie verbessern."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich soll an der formellen Anrede und an der konkreten Rückmeldefrist arbeiten."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Gibt es dazu noch Fragen?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Könnten Sie mir bitte ein Beispiel für eine formelle Anrede zeigen?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Natürlich. Können Sie den Entwurf bis Donnerstag um 14 Uhr überarbeiten?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ja. Ich möchte eine klare Anrede und eine konkrete Rückmeldefrist formulieren. Den neuen Entwurf lege ich bis Donnerstag um 14 Uhr vor."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Gut, schreiben Sie Ihre eigene überarbeitete Version."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank für Ihre Unterstützung. Ich überarbeite den Entwurf selbst und lege Ihnen meine neue Version vor."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Feedback and verb-preposition combinations",
+              "rule": "arbeiten an + Dativ; Hilfe bei + Dativ",
+              "structure": "arbeiten an + Dativ; Hilfe bei + Dativ",
+              "examples": [
+                "Ich arbeite an der formellen Anrede.",
+                "Ich brauche Hilfe bei der Formulierung."
+              ],
+              "contrast": "Ich arbeite an der formellen Anrede. / Ich brauche Hilfe bei der Formulierung.",
+              "mistake": "Ich arbeite an die Anrede.",
+              "correction": "Ich arbeite an der Anrede.",
+              "practice": "Describe a specific improvement."
+            },
+            {
+              "title": "Polite clarification and indirect questions",
+              "rule": "könnten + infinitive; wie + verb-final",
+              "structure": "könnten + infinitive; wie + verb-final",
+              "examples": [
+                "Könnten Sie mir zeigen, wie ich die Frist formuliere?"
+              ],
+              "contrast": "Könnten Sie mir zeigen, wie ich die Frist formuliere?",
+              "mistake": "Könnten Sie mir zeigen, wie formuliere ich die Frist?",
+              "correction": "Könnten Sie mir zeigen, wie ich die Frist formuliere?",
+              "practice": "Ask a trainer for a useful example."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Rückmeldung",
+              "feedback"
+            ],
+            [
+              "die Betreffzeile",
+              "subject line"
+            ],
+            [
+              "die Überarbeitung",
+              "revision"
+            ],
+            [
+              "die Verbesserung",
+              "improvement"
+            ],
+            [
+              "die Anrede",
+              "salutation"
+            ],
+            [
+              "die Frist",
+              "deadline"
+            ],
+            [
+              "der Entwurf",
+              "draft"
+            ],
+            [
+              "das Feedbackgespräch",
+              "feedback meeting"
+            ],
+            [
+              "das Lernziel",
+              "learning goal"
+            ],
+            [
+              "die Stärke",
+              "strength"
+            ],
+            [
+              "die Schwäche",
+              "weakness"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "die Rückfrage",
+              "question"
+            ],
+            [
+              "das Beispiel",
+              "example"
+            ],
+            [
+              "die Formulierung",
+              "wording"
+            ],
+            [
+              "die Unterstützung",
+              "support"
+            ],
+            [
+              "die Aufgabe",
+              "task"
+            ],
+            [
+              "die Übung",
+              "exercise"
+            ],
+            [
+              "die Abgabe",
+              "submission"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Rückmeldung": {
+              "forms": "die Rückmeldungen",
+              "example": "Vielen Dank für Ihre Rückmeldung."
+            },
+            "die Betreffzeile": {
+              "forms": "die Betreffzeilen",
+              "example": "Meine Betreffzeile ist verständlich."
+            },
+            "die Überarbeitung": {
+              "forms": "die Überarbeitungen",
+              "example": "Ich plane die Überarbeitung."
+            },
+            "die Verbesserung": {
+              "forms": "die Verbesserungen",
+              "example": "Ich notiere zwei Verbesserungen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch09-task01",
+              "type": "speaking",
+              "title": "Feedback und Rückfragen – KI-Sprechen",
+              "format": "Feedbackgespräch FG-09 · E-Mail-Übung",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Alex hat einen Entwurf für eine geschäftliche E-Mail geschrieben. Frau Hoffmann lobt die verständliche Betreffzeile und bittet darum, die Anrede und die konkrete Rückmeldefrist zu verbessern. Ein überarbeiteter Entwurf soll am Donnerstag bis 14 Uhr vorliegen. Fragen Sie nach einem Beispiel, wiederholen Sie die Rückmeldung und vereinbaren Sie ein eigenes Lernziel.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, Ihre Betreffzeile ist verständlich. Gut gemacht.",
+                    "hint": "Bedanken Sie sich für das positive Feedback.",
+                    "criterion": "Feedback annehmen"
+                  },
+                  {
+                    "prompt": "Die formelle Anrede und die Rückmeldefrist sollten Sie verbessern.",
+                    "hint": "Wiederholen Sie die beiden Verbesserungspunkte.",
+                    "criterion": "Beide Verbesserungspunkte"
+                  },
+                  {
+                    "prompt": "Gibt es dazu noch Fragen?",
+                    "hint": "Bitten Sie um ein Beispiel für eine formelle Anrede.",
+                    "criterion": "Konkrete höfliche Rückfrage"
+                  },
+                  {
+                    "prompt": "Natürlich. Können Sie den Entwurf bis Donnerstag um 14 Uhr überarbeiten?",
+                    "hint": "Bestätigen Sie den Termin und nennen Sie Ihr Lernziel.",
+                    "criterion": "Lernziel und Frist"
+                  },
+                  {
+                    "prompt": "Gut, schreiben Sie Ihre eigene überarbeitete Version.",
+                    "hint": "Bedanken Sie sich und bestätigen Sie die selbstständige Überarbeitung.",
+                    "criterion": "Eigenständiger nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Feedback annehmen",
+                "Beide Verbesserungspunkte",
+                "Konkrete höfliche Rückfrage",
+                "Lernziel und Frist",
+                "Eigenständiger nächster Schritt"
+              ],
+              "model": "Vielen Dank, Frau Hoffmann. Ich freue mich, dass die Betreffzeile verständlich ist. Ich soll an der formellen Anrede und an der konkreten Rückmeldefrist arbeiten. Könnten Sie mir bitte ein Beispiel für eine formelle Anrede zeigen? Ja. Ich möchte eine klare Anrede und eine konkrete Rückmeldefrist formulieren. Den neuen Entwurf lege ich bis Donnerstag um 14 Uhr vor. Vielen Dank für Ihre Unterstützung. Ich überarbeite den Entwurf selbst und lege Ihnen meine neue Version vor.",
+              "grammar": {
+                "title": "Feedback and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Ich arbeite an ___ Anrede. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Rückmeldung. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie ___ ein Beispiel zeigen? (ich, Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch09-task02",
+              "type": "text",
+              "title": "Feedback zusammenfassen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Betreff verständlich; Anrede und Rückmeldefrist verbessern.",
+              "instruction": "Write two first-person sentences acknowledging the strength and naming both improvements.",
+              "model": "Meine Betreffzeile ist verständlich. Ich muss noch an der formellen Anrede und an der konkreten Rückmeldefrist arbeiten.",
+              "checklist": [
+                "Strength",
+                "Both improvements",
+                "Correct preposition"
+              ],
+              "grammar": {
+                "title": "Polite clarification and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Ich möchte die Frist klar ___. (formulieren)",
+                    "accepted": [
+                      "formulieren"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich brauche Hilfe bei ___ Formulierung. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Entwurf soll bis Donnerstag ___. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch09-task03",
+              "type": "choice",
+              "title": "Unklarer Verbesserungspunkt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Alex versteht nicht genau, wie die Rückmeldefrist formuliert werden soll.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich frage höflich nach einem Beispiel und schreibe danach meinen eigenen Entwurf.",
+                "Ich ignoriere das Feedback.",
+                "Ich bitte Frau Hoffmann, den gesamten Entwurf für mich zu schreiben."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Feedback and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Ich frage, wie ich die Anrede ___. (formulieren)",
+                    "accepted": [
+                      "formuliere"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Betreffzeile ist ___. (verständlich)",
+                    "accepted": [
+                      "verständlich"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich notiere ___ Rückmeldung. (die, Akkusativ)",
+                    "accepted": [
+                      "die"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch09-task04",
+              "type": "form",
+              "title": "Feedbackgespräch FG-09 · E-Mail-Übung",
+              "format": "Arbeitsdokument",
+              "situation": "Gespräch: FG-09\nAufgabe: geschäftliche E-Mail\nStärke: verständliche Betreffzeile\nVerbesserung 1: formelle Anrede\nVerbesserung 2: konkrete Rückmeldefrist\nNeuer Entwurf: Donnerstag, 14 Uhr\nKontakt: Frau Hoffmann",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Gespräch",
+                  "accepted": [
+                    "FG-09"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Aufgabe",
+                  "accepted": [
+                    "geschäftliche E-Mail"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Stärke",
+                  "accepted": [
+                    "verständliche Betreffzeile"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Verbesserung 1",
+                  "accepted": [
+                    "formelle Anrede"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Verbesserung 2",
+                  "accepted": [
+                    "konkrete Rückmeldefrist"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Neuer Entwurf",
+                  "accepted": [
+                    "Donnerstag, 14 Uhr",
+                    "Donnerstag, 14"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Kontakt",
+                  "accepted": [
+                    "Frau Hoffmann"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Polite clarification and indirect questions",
+                "items": [
+                  {
+                    "prompt": "Der Termin ist ___ Donnerstag. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich lege den Entwurf bis 14 Uhr ___. (vor/aus)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich ___ die E-Mail selbst überarbeiten. (möchten)",
+                    "accepted": [
+                      "möchte"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch09-task05",
+              "type": "text",
+              "title": "Überarbeitungsplan FG-09",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Gespräch: FG-09\nAufgabe: geschäftliche E-Mail\nStärke: verständliche Betreffzeile\nVerbesserung 1: formelle Anrede\nVerbesserung 2: konkrete Rückmeldefrist\nNeuer Entwurf: Donnerstag, 14 Uhr\nKontakt: Frau Hoffmann",
+              "instruction": "Write 50–70 words in first person: thank the trainer, name the strength and both improvements, request an example, give the deadline and own learning goal.",
+              "model": "Vielen Dank für das Feedbackgespräch FG-09, Frau Hoffmann. Meine Betreffzeile ist verständlich, aber ich möchte die formelle Anrede und die konkrete Rückmeldefrist verbessern. Könnten Sie mir bitte ein Beispiel für eine passende Anrede zeigen? Danach überarbeite ich meinen Entwurf selbst. Mein Lernziel ist eine klare geschäftliche E-Mail. Den neuen Entwurf lege ich Ihnen bis Donnerstag um 14 Uhr vor.",
+              "checklist": [
+                "Thanks and strength",
+                "Both improvements",
+                "Focused request",
+                "Deadline",
+                "Own learning goal"
+              ],
+              "grammar": {
+                "title": "Feedback and verb-preposition combinations",
+                "items": [
+                  {
+                    "prompt": "Ich bedanke ___ für die Hilfe. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich freue mich ___ das positive Feedback. (über/bei)",
+                    "accepted": [
+                      "über"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich habe die Verbesserungspunkte ___. (notieren)",
+                    "accepted": [
+                      "notiert"
                     ]
                   }
                 ]
