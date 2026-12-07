@@ -276,6 +276,7 @@ const CLASSROOM_RECORDINGS = Object.freeze({
   'A2-12': Object.freeze({ id: 'a2-day12-traumberuf-classroom', key: 'a2/day-12/falowen-a2-hoeren-mein-traumberuf.mp3' }),
   'A2-18': Object.freeze({ id: 'a2-day18-bank-telephone', key: 'a2/day-18/bank-telefonat.mp3' }),
   'A2-13': Object.freeze({ id: 'a2-day13-vorstellungsgespraech-classroom', key: 'a2/day-13/falowen-a2-hoeren-ein-vorstellungsgesprach.mp3' }),
+  'A2-14': Object.freeze({ id: 'a2-day14-beruf-karriere-classroom', key: 'a2/day-14/falowen-a2-hoeren-beruf-und-karriere.mp3' }),
   'A2-20': Object.freeze({ id: 'a2-day20-complaint', key: 'a2/day-20/reklamation-falsches-hemd.mp3' }),
   'A2-19': Object.freeze({ id: 'a2-day19-shopping', key: 'a2/day-19/einkaufen-wo-und-wie.mp3' }),
   'A2-21': Object.freeze({ id: 'a2-day21-weekend-classroom', key: 'a2/day-21/ein-wochenende-planen.mp3' }),
