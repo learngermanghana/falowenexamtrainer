@@ -366,6 +366,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
             </span>
           </a>
           <div className="falowen-home-nav-links">
+            <a href="/courses/">{{ en: "Courses", de: "Kurse", fr: "Cours", sw: "Kozi" }[language] || "Courses"}</a>
             <a href="/classes">{copy.navClasses}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>

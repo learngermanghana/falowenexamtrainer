@@ -28,3 +28,25 @@ test('homepage serves current HTML and cannot offer French signup', () => {
   assert.match(landing, /const signup = \(\) => onSignUp\?\.\(\);/);
   assert.doesNotMatch(landing, /program=french|program:\s*["']french["']/);
 });
+
+test('course discovery preserves the curriculum and exposes only public programme metadata', () => {
+  execFileSync(process.execPath, ['web/scripts/generate-public-course-catalogue-safe.mjs'], { cwd: root });
+  const read = file => readFileSync(root + 'web/public/courses/' + file, 'utf8');
+  const home = read('index.html');
+  for (const slug of ['healthcare','hospitality','it','engineering','business','logistics','ausbildung']) {
+    assert.ok(home.includes('/courses/professional/'+slug));
+    const detail = read('professional-'+slug+'.html');
+    assert.ok(detail.includes('https://www.falowen.app/courses/professional/'+slug));
+    assert.ok(detail.includes('/campus/professional'));
+    assert.doesNotMatch(detail, /\/campus\/professional\/preview\//);
+  }
+  assert.ok(home.includes('/courses/swahili'));
+  assert.ok(home.includes('/courses/german-a1.html'));
+  assert.ok(home.includes('/classes/'));
+  assert.ok(home.includes('id="course-search"'));
+  assert.ok(read('swahili.html').includes('/swahili'));
+  const config = JSON.parse(readFileSync(root+'vercel.json','utf8'));
+  assert.ok(config.routes.some(r=>r.src==='/courses/'&&r.dest==='/courses/index.html'));
+  const sitemap=readFileSync(root+'web/public/sitemap-courses.xml','utf8');
+  assert.ok(sitemap.includes('/courses/professional/ausbildung'));
+});

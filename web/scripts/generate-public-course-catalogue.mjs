@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { courseSchedules } from "../src/data/courseSchedule.js";
+import { writeDiscoveryPages } from "./public-course-discovery.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../public");
@@ -230,22 +231,7 @@ for (const level of catalogue) {
   await fs.writeFile(path.join(coursesDir, `${level.slug}.html`), documentShell({ title: `${level.label} Course Schedule | Falowen`, description, canonical, body, jsonLd }), "utf8");
 }
 
-const indexDescription = "Explore Falowen public German A1–C2 course schedules. View the exact day-by-day lesson titles, chapters and grammar themes without accessing protected course content.";
-const indexJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Falowen public course catalogue",
-  numberOfItems: catalogue.length,
-  itemListElement: catalogue.map((level, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: `${level.label} Course Schedule`,
-    url: `${baseUrl}/courses/${level.slug}.html`,
-  })),
-};
-const levelCards = catalogue.map((level) => `<article class="card"><h2>${escapeHtml(level.label)}</h2><p class="muted">${level.lessons.length} lesson titles with public chapter and grammar-topic information.</p><a class="cta" href="/courses/${level.slug}.html">View ${escapeHtml(level.label)} schedule</a></article>`).join("");
-const indexBody = `<main class="wrap"><section class="hero"><p>Falowen Learning Hub</p><h1>Public Course Catalogue</h1><p>${escapeHtml(indexDescription)}</p></section><nav class="nav">${levelLinks}<a href="/falowen-course-schedules.md">AI schedule reference</a><a class="cta" href="/signup?program=german">Join Falowen</a></nav><section class="grid levels">${levelCards}</section><footer class="footer">This catalogue intentionally publishes only curriculum names and structure. Protected learning content is not included.</footer></main>`;
-await fs.writeFile(path.join(coursesDir, "index.html"), documentShell({ title: "German A1–C2 Course Schedules | Falowen", description: indexDescription, canonical: `${baseUrl}/courses/`, body: indexBody, jsonLd: indexJsonLd }), "utf8");
+const discoveryUrls = await writeDiscoveryPages({ coursesDir, catalogue, baseUrl });
 
 const publicJson = {
   provider: "Falowen",
@@ -303,7 +289,7 @@ await fs.writeFile(
   "utf8"
 );
 
-const urls = [`${baseUrl}/courses/`, ...catalogue.map((level) => `${baseUrl}/courses/${level.slug}.html`), `${baseUrl}/course-catalogue.json`, `${baseUrl}/falowen-course-schedules.md`];
+const urls = [...discoveryUrls, ...catalogue.map((level) => `${baseUrl}/courses/${level.slug}.html`), `${baseUrl}/course-catalogue.json`, `${baseUrl}/falowen-course-schedules.md`];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc><changefreq>weekly</changefreq><priority>${url.endsWith("/courses/") ? "0.9" : "0.8"}</priority></url>`).join("\n")}\n</urlset>\n`;
 await fs.writeFile(path.join(publicDir, "sitemap-courses.xml"), sitemap, "utf8");
 

@@ -952,6 +952,145 @@
       "dest": "/api/music-share.js?track=$1"
     },
     {
+      "src": "/courses",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/"
+      }
+    },
+    {
+      "src": "/courses/",
+      "dest": "/courses/index.html"
+    },
+    {
+      "src": "/courses/german/?",
+      "dest": "/courses/german.html"
+    },
+    {
+      "src": "/courses/swahili/?",
+      "dest": "/courses/swahili.html"
+    },
+    {
+      "src": "/courses/professional/?",
+      "dest": "/courses/professional.html"
+    },
+    {
+      "src": "/courses/professional/(healthcare|hospitality|it|engineering|business|logistics|ausbildung)/?",
+      "dest": "/courses/professional-$1.html"
+    },
+    {
+      "src": "/courses/german/a1/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-a1.html"
+      }
+    },
+    {
+      "src": "/courses/german/a2/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-a2.html"
+      }
+    },
+    {
+      "src": "/courses/german/b1/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-b1.html"
+      }
+    },
+    {
+      "src": "/courses/german/b2/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-b2.html"
+      }
+    },
+    {
+      "src": "/courses/german/c1/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-c1.html"
+      }
+    },
+    {
+      "src": "/courses/german/c2/?",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german-c2.html"
+      }
+    },
+    {
+      "src": "/courses/german\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/german"
+      }
+    },
+    {
+      "src": "/courses/swahili\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/swahili"
+      }
+    },
+    {
+      "src": "/courses/professional\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional"
+      }
+    },
+    {
+      "src": "/courses/professional-healthcare\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/healthcare"
+      }
+    },
+    {
+      "src": "/courses/professional-hospitality\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/hospitality"
+      }
+    },
+    {
+      "src": "/courses/professional-it\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/it"
+      }
+    },
+    {
+      "src": "/courses/professional-engineering\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/engineering"
+      }
+    },
+    {
+      "src": "/courses/professional-business\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/business"
+      }
+    },
+    {
+      "src": "/courses/professional-logistics\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/logistics"
+      }
+    },
+    {
+      "src": "/courses/professional-ausbildung\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/courses/professional/ausbildung"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {

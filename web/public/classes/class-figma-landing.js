@@ -72,6 +72,8 @@
     promoCopy.appendChild(heroTitle);
     addText(promoCopy, "p", "figma-class-promo-description",
       "Compare German class brochures and see when the next Swahili classes start.");
+    var catalogueLink = addText(promoCopy, "a", "figma-class-brand-name", "Explore all courses →");
+    catalogueLink.href = "/courses/";
     promo.appendChild(promoCopy);
 
     var content = element("div", "figma-class-main");

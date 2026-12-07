@@ -240,4 +240,14 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://www.falowen.app/learn-german-with-games</loc></url>
+  <url><loc>https://www.falowen.app/courses/german</loc></url>
+  <url><loc>https://www.falowen.app/courses/swahili</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/healthcare</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/hospitality</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/it</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/engineering</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/business</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/logistics</loc></url>
+  <url><loc>https://www.falowen.app/courses/professional/ausbildung</loc></url>
 </urlset>
