@@ -22,7 +22,7 @@ import {
   getStandardWritingConfig,
 } from "../data/standardLessonJourney";
 import { getAdvancedWritingPhase } from "../data/advancedWritingProgression";
-import { getC1Phase2Lesson } from "../data/c1Phase2Lessons";
+import C1DirectWriting, { getC1DirectWritingTask } from "./C1DirectWriting";
 import { styles } from "../styles";
 
 const fieldLabel = { display: "flex", gap: 9, alignItems: "center", fontWeight: 800 };
@@ -99,12 +99,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
   const assignmentId = canonicalLesson?.submission?.assignmentId;
   const canSubmit = Boolean(canonicalLesson?.submission?.enabled && assignmentId);
   const isDay2 = Number(lesson.day) === 2;
-  const directWriting = Number(lesson.day) === 4 ? getC1Phase2Lesson(lesson.day) : null;
-  const directWritingConfig = directWriting ? {
-    level: "C1", day: 4, taskType: "Formelle E-Mail", title: directWriting.title,
-    topic: [directWriting.instruction, ...directWriting.prompts].join("\n"),
-    targetWords: 120, questions: [],
-  } : null;
+  const directWriting = getC1DirectWritingTask(lesson.day);
   const fullEssay = getAdvancedWritingPhase(lesson.level, lesson.day) === "full-essay";
   const effectiveWritingComplete = fullEssay ? progress.aiWritingDone : writing.complete;
   const finishRequirements = [
@@ -169,15 +164,14 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         <label style={fieldLabel}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label>
       </Section> : null}
 
-      {active === "write" ? <Section title={directWriting ? "Schreiben" : "Guided writing builder"}>
-        <C1AcademicExamPractice day={lesson.day} tab="write" directWriting={Boolean(directWriting)} />
-        {directWriting ? <GuidedWritingWorkspace compact config={directWritingConfig} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} /> : <WritingCheatSheetTabs level="C1" day={lesson.day}>
+      {active === "write" ? <Section title="Schreiben">
+        {directWriting ? <C1DirectWriting lesson={lesson} onStatusChange={setWriting} /> : <WritingCheatSheetTabs compact level="C1" day={lesson.day}>
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={fieldLabel}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} />I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
-          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+          </>) : <GuidedWritingWorkspace compact="support" config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
         </WritingCheatSheetTabs>}
       </Section> : null}
 
