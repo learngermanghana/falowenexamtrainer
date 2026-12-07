@@ -558,7 +558,7 @@ export default function GuidedWritingWorkspace({
         analysisUpdatedAt: new Date().toISOString(),
       }));
       setWritingHistory((old) => dedupeAttempts([historyRecord, ...old]));
-      const referenceEntry = referenceFromMarkedAttempt(historyRecord);
+      const referenceEntry = referenceRequest({ user, level: config.level, day: lessonDay, program: studentProfile?.program }) ? referenceFromMarkedAttempt(historyRecord) : null;
       if (userId && referenceEntry) {
         const pendingSave = saveReferenceEntry(user, referenceEntry);
         pendingSave.catch(() => {}); // UI retry and history sync recover a failed write.
