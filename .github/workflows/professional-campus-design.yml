@@ -32,6 +32,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Test shared campus navigation, real course data and lecture tabs
-        run: npx --no-install jest --runInBand --runTestsByPath src/components/ProfessionalWorkspace.test.jsx src/components/ProfessionalPilot.test.jsx src/components/ProfessionalMarketingSection.test.jsx
+        run: npx --no-install jest --runInBand --runTestsByPath src/components/ProfessionalWorkspace.test.jsx src/components/ProfessionalPilot.test.jsx src/components/ProfessionalMarketingSection.test.jsx src/data/professionalContentEnrichment.test.js src/data/professionalIndustries.test.js src/data/professionalHealthcare.test.js
       - name: Test public professional SEO pages and access boundaries
         run: node --test scripts/professional-german-seo.test.mjs
