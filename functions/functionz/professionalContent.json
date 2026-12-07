@@ -6206,6 +6206,504 @@
               }
             }
           ]
+        },
+        {
+          "id": "hospitality-ch03",
+          "title": "Telefonische Gästeanfragen",
+          "english": "Telephone guest enquiries",
+          "objectives": [
+            "Understand the information in Telefonnotiz T-86 · Hotel Lindenhof.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Telefonnotiz T-86 · Hotel Lindenhof",
+            "scenario": "Frau Sommer ruft an. Sie plant einen Aufenthalt vom 14. bis 16. Juni und möchte wissen, ob ein später Check-in möglich ist. Erfassen Sie die Anfrage und unterscheiden Sie bestätigte Servicezeiten von noch offenen Zimmerwünschen.",
+            "outcome": "Eine klare Telefonnotiz und eine höfliche schriftliche Rückmeldung."
+          },
+          "lecture": {
+            "title": "Telefonische Gästeanfragen",
+            "url": "",
+            "notes": [
+              "On the telephone, announce the hotel and your name before asking how you can help. Repeat names and dates slowly; use Wie darf ich Ihren Namen notieren?",
+              "Um introduces a clock time; bis marks an endpoint. Die Rezeption ist bis 23 Uhr geöffnet means 23:00 is the closing time.",
+              "Use ob for indirect yes/no questions: Ich prüfe, ob ein ruhiges Zimmer verfügbar ist. This is a promise to check, not a guarantee.",
+              "End by confirming what has been recorded and what will be checked. Avoid recording unnecessary personal information."
+            ],
+            "workplaceDocument": {
+              "title": "Telefonnotiz T-86 · Hotel Lindenhof",
+              "kind": "reservation",
+              "rows": [
+                [
+                  "Referenz",
+                  "T-86"
+                ],
+                [
+                  "Gast",
+                  "Frau Sommer"
+                ],
+                [
+                  "Anreise",
+                  "14. Juni"
+                ],
+                [
+                  "Abreise",
+                  "16. Juni"
+                ],
+                [
+                  "Ankunft",
+                  "22:30 Uhr"
+                ],
+                [
+                  "Rezeption",
+                  "bis 23 Uhr geöffnet"
+                ],
+                [
+                  "Zimmerwunsch",
+                  "ruhiges Doppelzimmer · offen"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Sommer · Anruferin",
+                "line": "Guten Abend, ich möchte mich nach einem Zimmer erkundigen."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Hotel Lindenhof, guten Abend. Wie darf ich Ihren Namen notieren?"
+              },
+              {
+                "speaker": "Frau Sommer · Anruferin",
+                "line": "Mein Name ist Sommer."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Wann möchten Sie anreisen und wann abreisen?"
+              },
+              {
+                "speaker": "Frau Sommer · Anruferin",
+                "line": "Vom 14. bis 16. Juni. Ich komme erst um 22:30 Uhr."
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Die Rezeption ist bis 23 Uhr geöffnet."
+              },
+              {
+                "speaker": "Frau Sommer · Anruferin",
+                "line": "Kann ich ein ruhiges Doppelzimmer bekommen?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Ich prüfe gern, ob ein ruhiges Doppelzimmer verfügbar ist."
+              },
+              {
+                "speaker": "Frau Sommer · Anruferin",
+                "line": "Vielen Dank, können Sie mir eine Nachricht schicken?"
+              },
+              {
+                "speaker": "Rezeptionist/in",
+                "line": "Ich habe Ihren Aufenthalt vom 14. bis zum 16. Juni und Ihre Ankunft um 22:30 Uhr notiert. Wir melden uns zum Zimmerwunsch."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Indirect questions with ob",
+              "rule": "ob + subject + finite verb at the end",
+              "structure": "ob + subject + finite verb at the end",
+              "examples": [
+                "Ist ein Zimmer frei? → Ich prüfe, ob ein Zimmer frei ist."
+              ],
+              "contrast": "Ist ein Zimmer frei? → Ich prüfe, ob ein Zimmer frei ist.",
+              "mistake": "Ich prüfe, ob ist ein Zimmer frei.",
+              "correction": "Ich prüfe, ob ein Zimmer frei ist.",
+              "practice": "Ask whether breakfast is included."
+            },
+            {
+              "title": "Time prepositions",
+              "rule": "um + clock time; bis + endpoint; am + day/date",
+              "structure": "um + clock time; bis + endpoint; am + day/date",
+              "examples": [
+                "Sie kommt um 22:30 Uhr. Die Rezeption ist bis 23 Uhr geöffnet."
+              ],
+              "contrast": "Sie kommt um 22:30 Uhr. Die Rezeption ist bis 23 Uhr geöffnet.",
+              "mistake": "Sie kommt am 22:30 Uhr.",
+              "correction": "Sie kommt um 22:30 Uhr.",
+              "practice": "Confirm the arrival time and reception closing time."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Telefonnotiz",
+              "telephone note"
+            ],
+            [
+              "die Ankunft",
+              "arrival"
+            ],
+            [
+              "die Öffnungszeit",
+              "opening time"
+            ],
+            [
+              "der Zimmerwunsch",
+              "room preference"
+            ],
+            [
+              "der Anruf",
+              "call"
+            ],
+            [
+              "die Rückmeldung",
+              "reply"
+            ],
+            [
+              "die Rezeption",
+              "reception"
+            ],
+            [
+              "die Buchung",
+              "booking"
+            ],
+            [
+              "der Gast",
+              "guest"
+            ],
+            [
+              "die Anruferin",
+              "caller"
+            ],
+            [
+              "die Auskunft",
+              "information"
+            ],
+            [
+              "die Uhrzeit",
+              "time"
+            ],
+            [
+              "der Empfang",
+              "reception"
+            ],
+            [
+              "die Anfrage",
+              "enquiry"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Spätanreise",
+              "late arrival"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "der Zeitraum",
+              "period"
+            ],
+            [
+              "die Nachricht",
+              "message"
+            ],
+            [
+              "die Rückfrage",
+              "clarifying question"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Telefonnotiz": {
+              "forms": "die Telefonnotizen",
+              "example": "Ich ergänze die Telefonnotiz."
+            },
+            "die Ankunft": {
+              "forms": "die Ankünfte",
+              "example": "Wann ist Ihre Ankunft geplant?"
+            },
+            "die Öffnungszeit": {
+              "forms": "die Öffnungszeiten",
+              "example": "Bitte beachten Sie die Öffnungszeiten."
+            },
+            "der Zimmerwunsch": {
+              "forms": "die Zimmerwünsche",
+              "example": "Der Zimmerwunsch ist noch offen."
+            }
+          },
+          "tasks": [
+            {
+              "id": "hospitality-ch03-task01",
+              "type": "speaking",
+              "title": "Telefonische Gästeanfragen – KI-Sprechen",
+              "format": "Telefonnotiz T-86 · Hotel Lindenhof",
+              "situation": "Ihre Rolle: Rezeptionist/in. Frau Sommer ruft an. Sie plant einen Aufenthalt vom 14. bis 16. Juni und möchte wissen, ob ein später Check-in möglich ist. Erfassen Sie die Anfrage und unterscheiden Sie bestätigte Servicezeiten von noch offenen Zimmerwünschen.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Rezeptionist/in",
+                "partner": "Frau Sommer · Anruferin",
+                "turns": [
+                  {
+                    "prompt": "Guten Abend, ich möchte mich nach einem Zimmer erkundigen.",
+                    "hint": "Begrüßen Sie die Anruferin und fragen Sie nach ihrem Namen.",
+                    "criterion": "Begrüßung und Name"
+                  },
+                  {
+                    "prompt": "Mein Name ist Sommer.",
+                    "hint": "Fragen Sie nach Anreise und Abreise.",
+                    "criterion": "Reisedaten"
+                  },
+                  {
+                    "prompt": "Vom 14. bis 16. Juni. Ich komme erst um 22:30 Uhr.",
+                    "hint": "Bestätigen Sie die Öffnungszeit der Rezeption.",
+                    "criterion": "Öffnungszeit korrekt"
+                  },
+                  {
+                    "prompt": "Kann ich ein ruhiges Doppelzimmer bekommen?",
+                    "hint": "Sagen Sie, dass Sie den Wunsch prüfen müssen.",
+                    "criterion": "Keine ungesicherte Zusage"
+                  },
+                  {
+                    "prompt": "Vielen Dank, können Sie mir eine Nachricht schicken?",
+                    "hint": "Fassen Sie die Anfrage zusammen und kündigen Sie die Rückmeldung an.",
+                    "criterion": "Zusammenfassung und Rückmeldung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßung und Name",
+                "Reisedaten",
+                "Öffnungszeit korrekt",
+                "Keine ungesicherte Zusage",
+                "Zusammenfassung und Rückmeldung"
+              ],
+              "model": "Hotel Lindenhof, guten Abend. Wie darf ich Ihren Namen notieren? Wann möchten Sie anreisen und wann abreisen? Die Rezeption ist bis 23 Uhr geöffnet. Ich prüfe gern, ob ein ruhiges Doppelzimmer verfügbar ist. Ich habe Ihren Aufenthalt vom 14. bis zum 16. Juni und Ihre Ankunft um 22:30 Uhr notiert. Wir melden uns zum Zimmerwunsch.",
+              "grammar": {
+                "title": "Indirect questions with ob",
+                "items": [
+                  {
+                    "prompt": "Ich prüfe, ___ ein Zimmer frei ist. (ob/dass)",
+                    "accepted": [
+                      "ob"
+                    ]
+                  },
+                  {
+                    "prompt": "Wann ___ Sie an? (kommen)",
+                    "accepted": [
+                      "kommen"
+                    ]
+                  },
+                  {
+                    "prompt": "Darf ich Ihren Namen ___? (notieren)",
+                    "accepted": [
+                      "notieren"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch03-task02",
+              "type": "text",
+              "title": "Telefonische Rückfrage",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Frau Sommer kommt um 22:30 Uhr an. Rezeption bis 23 Uhr geöffnet.",
+              "instruction": "Write two polite sentences confirming reception hours and asking her to contact the hotel if arrival changes.",
+              "model": "Unsere Rezeption ist bis 23 Uhr geöffnet. Bitte geben Sie uns Bescheid, falls sich Ihre Ankunftszeit ändert.",
+              "checklist": [
+                "Opening time",
+                "Polite request"
+              ],
+              "grammar": {
+                "title": "Time prepositions",
+                "items": [
+                  {
+                    "prompt": "Die Rezeption ist ___ 23 Uhr geöffnet. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  },
+                  {
+                    "prompt": "Sie kommt ___ 22:30 Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Aufenthalt beginnt ___ 14. Juni. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch03-task03",
+              "type": "choice",
+              "title": "Zimmerwunsch klären",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein ruhiges Doppelzimmer wurde noch nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Wir garantieren Ihnen ein ruhiges Zimmer.",
+                "Ich prüfe die Verfügbarkeit und melde mich bei Ihnen.",
+                "Sie müssen ein anderes Hotel suchen."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Indirect questions with ob",
+                "items": [
+                  {
+                    "prompt": "Ich möchte wissen, ob Frühstück inklusive ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Zimmerwunsch ist noch ___. (offen)",
+                    "accepted": [
+                      "offen"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten Sie die Daten ___? (bestätigen)",
+                    "accepted": [
+                      "bestätigen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch03-task04",
+              "type": "form",
+              "title": "Telefonnotiz T-86 · Hotel Lindenhof",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: T-86\nGast: Frau Sommer\nAnreise: 14. Juni\nAbreise: 16. Juni\nAnkunft: 22:30 Uhr\nRezeption: bis 23 Uhr geöffnet\nZimmerwunsch: ruhiges Doppelzimmer · offen",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "T-86"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Gast",
+                  "accepted": [
+                    "Frau Sommer"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Anreise",
+                  "accepted": [
+                    "14. Juni"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Abreise",
+                  "accepted": [
+                    "16. Juni"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Ankunft",
+                  "accepted": [
+                    "22:30 Uhr",
+                    "22:30"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rezeption",
+                  "accepted": [
+                    "bis 23 Uhr geöffnet",
+                    "bis 23 geöffnet"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Zimmerwunsch",
+                  "accepted": [
+                    "ruhiges Doppelzimmer · offen"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Time prepositions",
+                "items": [
+                  {
+                    "prompt": "Wir melden uns ___ Ihnen. (bei/auf)",
+                    "accepted": [
+                      "bei"
+                    ]
+                  },
+                  {
+                    "prompt": "Vom 14. bis ___ 16. Juni. (zum/zur)",
+                    "accepted": [
+                      "zum"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Anfrage wurde ___. (erfassen)",
+                    "accepted": [
+                      "erfasst"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hospitality-ch03-task05",
+              "type": "text",
+              "title": "Rückmeldung nach dem Anruf",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: T-86\nGast: Frau Sommer\nAnreise: 14. Juni\nAbreise: 16. Juni\nAnkunft: 22:30 Uhr\nRezeption: bis 23 Uhr geöffnet\nZimmerwunsch: ruhiges Doppelzimmer · offen",
+              "instruction": "Write a 50–70 word email with the reference, stay dates, arrival time, confirmed reception hours and pending quiet-room request.",
+              "model": "Sehr geehrte Frau Sommer, vielen Dank für Ihren Anruf. Unter der Referenz T-86 haben wir Ihre Anfrage für den Aufenthalt vom 14. bis zum 16. Juni erfasst. Sie planen die Ankunft um 22:30 Uhr. Unsere Rezeption ist bis 23 Uhr geöffnet. Ob ein ruhiges Doppelzimmer verfügbar ist, prüfen wir noch. Mit freundlichen Grüßen",
+              "checklist": [
+                "Reference and dates",
+                "Arrival and reception hours",
+                "Pending room preference",
+                "Formal register"
+              ],
+              "grammar": {
+                "title": "Indirect questions with ob",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihren Anruf. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Falls sich die Zeit ___, rufen Sie uns an. (ändern)",
+                    "accepted": [
+                      "ändert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ die Verfügbarkeit prüfen. (werden)",
+                    "accepted": [
+                      "werden"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -7201,6 +7699,505 @@
                     "prompt": "Die Ursache konnte nicht bestätigt ___. (werden)",
                     "accepted": [
                       "werden"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "it-ch03",
+          "title": "Netzwerkprobleme besprechen",
+          "english": "Discussing network issues",
+          "objectives": [
+            "Understand the information in Störungsmeldung NET-52 · Büro West.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Störungsmeldung NET-52 · Büro West",
+            "scenario": "Herr Weber meldet, dass im Büro West seit 10:20 Uhr keine Verbindung zum internen Portal besteht. Zwei Kollegen melden dasselbe Problem. Die Ursache ist unbekannt. Sammeln Sie Informationen und formulieren Sie eine Statusmeldung ohne technische Diagnose.",
+            "outcome": "Eine Eskalationsmeldung mit Reichweite, Symptomen und unbestätigter Ursache."
+          },
+          "lecture": {
+            "title": "Netzwerkprobleme besprechen",
+            "url": "",
+            "notes": [
+              "Separate the scope from the symptom: three affected users is not the same as the whole company being offline. Use bisher gemeldet for the current known scope.",
+              "Use nicht erreichbar for unavailable resources and eingeschränkt for limited functionality. A network symptom does not establish a root cause.",
+              "A weil clause has verb-final order. Use deshalb in a main clause with the verb second: Das Portal ist nicht erreichbar, deshalb melden wir die Störung.",
+              "Communicate uncertainty with bisher, laut Nutzer, noch nicht bestätigt. Do not ask for credentials or instruct unauthorized network changes."
+            ],
+            "workplaceDocument": {
+              "title": "Störungsmeldung NET-52 · Büro West",
+              "kind": "ticket",
+              "rows": [
+                [
+                  "Ticket",
+                  "NET-52"
+                ],
+                [
+                  "Standort",
+                  "Büro West"
+                ],
+                [
+                  "Beginn",
+                  "10:20 Uhr"
+                ],
+                [
+                  "Betroffen",
+                  "3 Mitarbeitende"
+                ],
+                [
+                  "Symptom",
+                  "Internes Portal nicht erreichbar"
+                ],
+                [
+                  "Andere Dienste",
+                  "E-Mail erreichbar"
+                ],
+                [
+                  "Status",
+                  "Netzwerkteam prüft"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Weber · Nutzer",
+                "line": "Guten Tag, ich erreiche das interne Portal nicht."
+              },
+              {
+                "speaker": "IT-Support",
+                "line": "An welchem Standort arbeiten Sie, und seit wann besteht das Problem?"
+              },
+              {
+                "speaker": "Herr Weber · Nutzer",
+                "line": "Büro West, seit 10:20 Uhr."
+              },
+              {
+                "speaker": "IT-Support",
+                "line": "Wissen Sie, ob andere Mitarbeitende betroffen sind?"
+              },
+              {
+                "speaker": "Herr Weber · Nutzer",
+                "line": "Zwei Kollegen haben das gleiche Problem."
+              },
+              {
+                "speaker": "IT-Support",
+                "line": "Funktioniert der E-Mail-Dienst weiterhin?"
+              },
+              {
+                "speaker": "Herr Weber · Nutzer",
+                "line": "Ja, E-Mail funktioniert. Ist das ganze Netzwerk ausgefallen?"
+              },
+              {
+                "speaker": "IT-Support",
+                "line": "Bisher sind drei Mitarbeitende betroffen. Die Ursache ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Herr Weber · Nutzer",
+                "line": "Wann ist das Portal wieder verfügbar?"
+              },
+              {
+                "speaker": "IT-Support",
+                "line": "Das Netzwerkteam prüft die Meldung NET-52. Wir informieren Sie, sobald bestätigte Informationen vorliegen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Causal clauses",
+              "rule": "weil + verb-final; deshalb + finite verb second",
+              "structure": "weil + verb-final; deshalb + finite verb second",
+              "examples": [
+                "Wir melden die Störung, weil das Portal nicht erreichbar ist.",
+                "Das Portal ist nicht erreichbar, deshalb melden wir die Störung."
+              ],
+              "contrast": "Wir melden die Störung, weil das Portal nicht erreichbar ist. / Das Portal ist nicht erreichbar, deshalb melden wir die Störung.",
+              "mistake": "Weil ist das Portal nicht erreichbar.",
+              "correction": "Weil das Portal nicht erreichbar ist.",
+              "practice": "Explain why you escalate the report."
+            },
+            {
+              "title": "Contrast and scope",
+              "rule": "während + verb-final; nur / bisher + scope",
+              "structure": "während + verb-final; nur / bisher + scope",
+              "examples": [
+                "Während E-Mail funktioniert, ist das Portal nicht erreichbar."
+              ],
+              "contrast": "Während E-Mail funktioniert, ist das Portal nicht erreichbar.",
+              "mistake": "Während funktioniert E-Mail, ist das Portal nicht erreichbar.",
+              "correction": "Während E-Mail funktioniert, ist das Portal nicht erreichbar.",
+              "practice": "Contrast two services and qualify the number affected."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Erreichbarkeit",
+              "availability"
+            ],
+            [
+              "die Verbindung",
+              "connection"
+            ],
+            [
+              "der Standort",
+              "site"
+            ],
+            [
+              "die Reichweite",
+              "scope"
+            ],
+            [
+              "die Störung",
+              "incident"
+            ],
+            [
+              "das Portal",
+              "portal"
+            ],
+            [
+              "das Netzwerk",
+              "network"
+            ],
+            [
+              "der Zugang",
+              "access"
+            ],
+            [
+              "der Ausfall",
+              "outage"
+            ],
+            [
+              "der Dienst",
+              "service"
+            ],
+            [
+              "die Auswirkung",
+              "impact"
+            ],
+            [
+              "der Nutzer",
+              "user"
+            ],
+            [
+              "die Ursache",
+              "cause"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Eskalation",
+              "escalation"
+            ],
+            [
+              "die Rückmeldung",
+              "response"
+            ],
+            [
+              "die Meldung",
+              "report"
+            ],
+            [
+              "der Zeitpunkt",
+              "time"
+            ],
+            [
+              "die Einschränkung",
+              "limitation"
+            ],
+            [
+              "das Netzwerkteam",
+              "network team"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Erreichbarkeit": {
+              "forms": "meist Singular",
+              "example": "Die Erreichbarkeit des Portals wird geprüft."
+            },
+            "die Verbindung": {
+              "forms": "die Verbindungen",
+              "example": "Die Verbindung ist unterbrochen."
+            },
+            "der Standort": {
+              "forms": "die Standorte",
+              "example": "Welcher Standort ist betroffen?"
+            },
+            "die Reichweite": {
+              "forms": "die Reichweiten",
+              "example": "Die Reichweite der Störung ist noch unklar."
+            }
+          },
+          "tasks": [
+            {
+              "id": "it-ch03-task01",
+              "type": "speaking",
+              "title": "Netzwerkprobleme besprechen – KI-Sprechen",
+              "format": "Störungsmeldung NET-52 · Büro West",
+              "situation": "Ihre Rolle: IT-Support. Herr Weber meldet, dass im Büro West seit 10:20 Uhr keine Verbindung zum internen Portal besteht. Zwei Kollegen melden dasselbe Problem. Die Ursache ist unbekannt. Sammeln Sie Informationen und formulieren Sie eine Statusmeldung ohne technische Diagnose.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "IT-Support",
+                "partner": "Herr Weber · Nutzer",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich erreiche das interne Portal nicht.",
+                    "hint": "Fragen Sie nach dem Standort und Beginn.",
+                    "criterion": "Ort und Beginn"
+                  },
+                  {
+                    "prompt": "Büro West, seit 10:20 Uhr.",
+                    "hint": "Fragen Sie, ob andere Mitarbeitende betroffen sind.",
+                    "criterion": "Betroffene erfragen"
+                  },
+                  {
+                    "prompt": "Zwei Kollegen haben das gleiche Problem.",
+                    "hint": "Fragen Sie, ob E-Mail erreichbar ist.",
+                    "criterion": "Andere Dienste klären"
+                  },
+                  {
+                    "prompt": "Ja, E-Mail funktioniert. Ist das ganze Netzwerk ausgefallen?",
+                    "hint": "Unterscheiden Sie bestätigte Fakten von einer unbekannten Ursache.",
+                    "criterion": "Reichweite und Unsicherheit"
+                  },
+                  {
+                    "prompt": "Wann ist das Portal wieder verfügbar?",
+                    "hint": "Erklären Sie die Prüfung ohne Zeitversprechen.",
+                    "criterion": "Zuständigkeit und keine Garantie"
+                  }
+                ]
+              },
+              "checklist": [
+                "Ort und Beginn",
+                "Betroffene erfragen",
+                "Andere Dienste klären",
+                "Reichweite und Unsicherheit",
+                "Zuständigkeit und keine Garantie"
+              ],
+              "model": "An welchem Standort arbeiten Sie, und seit wann besteht das Problem? Wissen Sie, ob andere Mitarbeitende betroffen sind? Funktioniert der E-Mail-Dienst weiterhin? Bisher sind drei Mitarbeitende betroffen. Die Ursache ist noch nicht bestätigt. Das Netzwerkteam prüft die Meldung NET-52. Wir informieren Sie, sobald bestätigte Informationen vorliegen.",
+              "grammar": {
+                "title": "Causal clauses",
+                "items": [
+                  {
+                    "prompt": "Wir melden den Fall, weil das Portal nicht erreichbar ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Deshalb ___ wir die Störung. (melden)",
+                    "accepted": [
+                      "melden"
+                    ]
+                  },
+                  {
+                    "prompt": "Bisher ___ drei Personen betroffen. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch03-task02",
+              "type": "text",
+              "title": "Status für das Team",
+              "format": "Berufliche Kurzantwort",
+              "situation": "NET-52: drei gemeldete Betroffene, Portal nicht erreichbar, E-Mail erreichbar.",
+              "instruction": "Write two sentences contrasting the affected and unaffected services.",
+              "model": "Das interne Portal ist für drei gemeldete Mitarbeitende nicht erreichbar, während E-Mail weiterhin funktioniert. Die Ursache wird geprüft.",
+              "checklist": [
+                "Scope",
+                "Contrast",
+                "Unknown cause"
+              ],
+              "grammar": {
+                "title": "Contrast and scope",
+                "items": [
+                  {
+                    "prompt": "Während E-Mail ___, ist das Portal nicht erreichbar. (funktionieren)",
+                    "accepted": [
+                      "funktioniert"
+                    ]
+                  },
+                  {
+                    "prompt": "Seit 10:20 Uhr ___ das Problem. (bestehen)",
+                    "accepted": [
+                      "besteht"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ursache ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch03-task03",
+              "type": "choice",
+              "title": "Unbekannte Ursache",
+              "format": "Berufliche Entscheidung",
+              "situation": "Ein Kollege vermutet einen vollständigen Netzwerkausfall; dafür gibt es keine Bestätigung.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich melde einen bestätigten Totalausfall.",
+                "Ich berichte die beobachteten Symptome und lasse die Ursache prüfen.",
+                "Ich fordere die Passwörter aller Nutzer an."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Causal clauses",
+                "items": [
+                  {
+                    "prompt": "Das Ticket wird ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich frage, ___ andere Dienste erreichbar sind. (ob/dass)",
+                    "accepted": [
+                      "ob"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch03-task04",
+              "type": "form",
+              "title": "Störungsmeldung NET-52 · Büro West",
+              "format": "Arbeitsdokument",
+              "situation": "Ticket: NET-52\nStandort: Büro West\nBeginn: 10:20 Uhr\nBetroffen: 3 Mitarbeitende\nSymptom: Internes Portal nicht erreichbar\nAndere Dienste: E-Mail erreichbar\nStatus: Netzwerkteam prüft",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Ticket",
+                  "accepted": [
+                    "NET-52"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Standort",
+                  "accepted": [
+                    "Büro West"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Beginn",
+                  "accepted": [
+                    "10:20 Uhr",
+                    "10:20"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Betroffen",
+                  "accepted": [
+                    "3 Mitarbeitende"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Symptom",
+                  "accepted": [
+                    "Internes Portal nicht erreichbar"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Andere Dienste",
+                  "accepted": [
+                    "E-Mail erreichbar"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Netzwerkteam prüft"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Contrast and scope",
+                "items": [
+                  {
+                    "prompt": "Der Nutzer arbeitet in ___ Büro West. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Portal ist nicht ___. (erreichbar)",
+                    "accepted": [
+                      "erreichbar"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Störung wurde ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "it-ch03-task05",
+              "type": "text",
+              "title": "Störungsupdate",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Ticket: NET-52\nStandort: Büro West\nBeginn: 10:20 Uhr\nBetroffen: 3 Mitarbeitende\nSymptom: Internes Portal nicht erreichbar\nAndere Dienste: E-Mail erreichbar\nStatus: Netzwerkteam prüft",
+              "instruction": "Write 60–80 words for NET-52 with site, onset, scope, affected and working service, responsible team and unknown cause.",
+              "model": "Zum Ticket NET-52 liegt seit 10:20 Uhr eine Störungsmeldung aus dem Büro West vor. Bisher melden drei Mitarbeitende, dass das interne Portal nicht erreichbar ist. Der E-Mail-Dienst funktioniert weiterhin. Ein vollständiger Netzwerkausfall ist nicht bestätigt. Das zuständige Netzwerkteam prüft die Meldung. Sobald gesicherte Informationen zur Ursache und zum weiteren Vorgehen vorliegen, folgt eine Rückmeldung.",
+              "checklist": [
+                "Ticket/site/onset",
+                "Scope and contrast",
+                "Unknown cause",
+                "Responsible team"
+              ],
+              "grammar": {
+                "title": "Causal clauses",
+                "items": [
+                  {
+                    "prompt": "Sobald Informationen ___, melden wir uns. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir können noch ___ Ursache nennen. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  },
+                  {
+                    "prompt": "Laut Nutzer ___ E-Mail weiterhin. (funktionieren)",
+                    "accepted": [
+                      "funktioniert"
                     ]
                   }
                 ]
@@ -8214,6 +9211,503 @@
               }
             }
           ]
+        },
+        {
+          "id": "engineering-ch03",
+          "title": "Material und Bauteile beschreiben",
+          "english": "Describing materials and components",
+          "objectives": [
+            "Understand the information in Materialliste M-62 · Gehäuseauftrag.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Materialliste M-62 · Gehäuseauftrag",
+            "scenario": "Für einen fiktiven Werkstattauftrag werden acht Aluminiumgehäuse benötigt. Die Materialliste enthält sechs vorhandene Gehäuse und zwei offene Positionen. Beschreiben Sie die Bauteile, klären Sie den Bestand und melden Sie fehlende Angaben. Keine technische Durchführung ist Teil der Übung.",
+            "outcome": "Eine genaue Materialmeldung mit Menge, Werkstoff, Abmessung und offenem Bestand."
+          },
+          "lecture": {
+            "title": "Material und Bauteile beschreiben",
+            "url": "",
+            "notes": [
+              "Use adjectives to describe material and condition: ein rechteckiges Gehäuse, ein leichtes Bauteil. Aus + dative describes material: aus Aluminium.",
+              "Compare dimensions with lang, breit and hoch; do not assume tolerances or technical suitability that are not supplied.",
+              "In inventory communication distinguish Sollmenge from Istmenge, and use the exact unit. Es fehlen zwei Stück is a neutral statement.",
+              "Report material gaps to the responsible team. The exercise does not authorize substitutions or technical decisions."
+            ],
+            "workplaceDocument": {
+              "title": "Materialliste M-62 · Gehäuseauftrag",
+              "kind": "workorder",
+              "rows": [
+                [
+                  "Referenz",
+                  "M-62"
+                ],
+                [
+                  "Bauteil",
+                  "Gehäuse"
+                ],
+                [
+                  "Werkstoff",
+                  "Aluminium"
+                ],
+                [
+                  "Länge",
+                  "120 mm"
+                ],
+                [
+                  "Sollmenge",
+                  "8 Stück"
+                ],
+                [
+                  "Istmenge",
+                  "6 Stück"
+                ],
+                [
+                  "Status",
+                  "2 Stück fehlen"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Guten Morgen, wir prüfen die Materialliste M-62."
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Um welches Bauteil und welchen Werkstoff geht es?"
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Aluminiumgehäuse, 120 Millimeter lang."
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Wie viele Gehäuse werden benötigt?"
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Acht Stück. Wie viele sind laut Bestand vorhanden?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Laut Liste sind sechs Stück vorhanden."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Wie groß ist die Differenz?"
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Es fehlen zwei Gehäuse."
+              },
+              {
+                "speaker": "Frau Klein · Teamleitung",
+                "line": "Bitte melden Sie mir den Materialstand schriftlich."
+              },
+              {
+                "speaker": "Werkstattmitarbeiter/in",
+                "line": "Ich dokumentiere die Abweichung und kläre den weiteren Bedarf mit Ihnen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Adjective endings after ein",
+              "rule": "ein + neuter nominative/accusative adjective -es; eine + feminine -e",
+              "structure": "ein + neuter nominative/accusative adjective -es; eine + feminine -e",
+              "examples": [
+                "ein rechteckiges Gehäuse",
+                "eine genaue Angabe"
+              ],
+              "contrast": "ein rechteckiges Gehäuse / eine genaue Angabe",
+              "mistake": "ein rechteckig Gehäuse",
+              "correction": "ein rechteckiges Gehäuse",
+              "practice": "Describe a component without inventing a property."
+            },
+            {
+              "title": "Material and quantity",
+              "rule": "aus + dative; es fehlt / es fehlen",
+              "structure": "aus + dative; es fehlt / es fehlen",
+              "examples": [
+                "Das Gehäuse besteht aus Aluminium. Es fehlen zwei Stück."
+              ],
+              "contrast": "Das Gehäuse besteht aus Aluminium. Es fehlen zwei Stück.",
+              "mistake": "Es fehlt zwei Stück.",
+              "correction": "Es fehlen zwei Stück.",
+              "practice": "Report the shortfall."
+            }
+          ],
+          "vocabulary": [
+            [
+              "der Werkstoff",
+              "material"
+            ],
+            [
+              "das Gehäuse",
+              "housing"
+            ],
+            [
+              "die Abmessung",
+              "dimension"
+            ],
+            [
+              "die Sollmenge",
+              "required quantity"
+            ],
+            [
+              "das Aluminium",
+              "aluminium"
+            ],
+            [
+              "das Bauteil",
+              "component"
+            ],
+            [
+              "die Länge",
+              "length"
+            ],
+            [
+              "die Breite",
+              "width"
+            ],
+            [
+              "die Höhe",
+              "height"
+            ],
+            [
+              "die Materialliste",
+              "material list"
+            ],
+            [
+              "die Istmenge",
+              "actual quantity"
+            ],
+            [
+              "der Bestand",
+              "stock"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "die Stückzahl",
+              "number of units"
+            ],
+            [
+              "die Oberfläche",
+              "surface"
+            ],
+            [
+              "die Form",
+              "shape"
+            ],
+            [
+              "das Maß",
+              "dimension"
+            ],
+            [
+              "der Bedarf",
+              "required amount"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ]
+          ],
+          "vocabularyExamples": {
+            "der Werkstoff": {
+              "forms": "die Werkstoffe",
+              "example": "Der Werkstoff ist Aluminium."
+            },
+            "das Gehäuse": {
+              "forms": "die Gehäuse",
+              "example": "Sechs Gehäuse sind vorhanden."
+            },
+            "die Abmessung": {
+              "forms": "die Abmessungen",
+              "example": "Die Abmessung ist in Millimetern angegeben."
+            },
+            "die Sollmenge": {
+              "forms": "die Sollmengen",
+              "example": "Die Sollmenge beträgt acht Stück."
+            }
+          },
+          "tasks": [
+            {
+              "id": "engineering-ch03-task01",
+              "type": "speaking",
+              "title": "Material und Bauteile beschreiben – KI-Sprechen",
+              "format": "Materialliste M-62 · Gehäuseauftrag",
+              "situation": "Ihre Rolle: Werkstattmitarbeiter/in. Für einen fiktiven Werkstattauftrag werden acht Aluminiumgehäuse benötigt. Die Materialliste enthält sechs vorhandene Gehäuse und zwei offene Positionen. Beschreiben Sie die Bauteile, klären Sie den Bestand und melden Sie fehlende Angaben. Keine technische Durchführung ist Teil der Übung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Werkstattmitarbeiter/in",
+                "partner": "Frau Klein · Teamleitung",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, wir prüfen die Materialliste M-62.",
+                    "hint": "Fragen Sie nach Bauteil und Werkstoff.",
+                    "criterion": "Bauteil und Werkstoff"
+                  },
+                  {
+                    "prompt": "Aluminiumgehäuse, 120 Millimeter lang.",
+                    "hint": "Fragen Sie nach der Sollmenge.",
+                    "criterion": "Sollmenge"
+                  },
+                  {
+                    "prompt": "Acht Stück. Wie viele sind laut Bestand vorhanden?",
+                    "hint": "Nennen Sie die Istmenge.",
+                    "criterion": "Istmenge"
+                  },
+                  {
+                    "prompt": "Wie groß ist die Differenz?",
+                    "hint": "Nennen Sie die fehlende Menge.",
+                    "criterion": "Differenz"
+                  },
+                  {
+                    "prompt": "Bitte melden Sie mir den Materialstand schriftlich.",
+                    "hint": "Bestätigen Sie den Auftrag, ohne Ersatzmaterial zu versprechen.",
+                    "criterion": "Sachlicher nächster Schritt"
+                  }
+                ]
+              },
+              "checklist": [
+                "Bauteil und Werkstoff",
+                "Sollmenge",
+                "Istmenge",
+                "Differenz",
+                "Sachlicher nächster Schritt"
+              ],
+              "model": "Um welches Bauteil und welchen Werkstoff geht es? Wie viele Gehäuse werden benötigt? Laut Liste sind sechs Stück vorhanden. Es fehlen zwei Gehäuse. Ich dokumentiere die Abweichung und kläre den weiteren Bedarf mit Ihnen.",
+              "grammar": {
+                "title": "Adjective endings after ein",
+                "items": [
+                  {
+                    "prompt": "Das Gehäuse besteht ___ Aluminium. (aus/bei)",
+                    "accepted": [
+                      "aus"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein rechteckig___ Gehäuse. (Adjektivendung)",
+                    "accepted": [
+                      "es"
+                    ]
+                  },
+                  {
+                    "prompt": "Es ___ zwei Stück. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch03-task02",
+              "type": "text",
+              "title": "Bauteil beschreiben",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Gehäuse aus Aluminium, Länge 120 mm.",
+              "instruction": "Write two sentences describing the material and dimension.",
+              "model": "Das Gehäuse besteht aus Aluminium. Es ist 120 Millimeter lang.",
+              "checklist": [
+                "Material",
+                "Dimension"
+              ],
+              "grammar": {
+                "title": "Material and quantity",
+                "items": [
+                  {
+                    "prompt": "Die Länge ___ 120 mm. (betragen)",
+                    "accepted": [
+                      "beträgt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir benötigen acht ___. (Stück)",
+                    "accepted": [
+                      "Stück"
+                    ]
+                  },
+                  {
+                    "prompt": "Sechs Gehäuse sind ___. (vorhanden)",
+                    "accepted": [
+                      "vorhanden"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch03-task03",
+              "type": "choice",
+              "title": "Material fehlt",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei Gehäuse fehlen. Ein anderer Werkstoff ist vorhanden, aber nicht freigegeben.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich verwende einen anderen Werkstoff ohne Rücksprache.",
+                "Ich melde den Fehlbestand und bitte die Teamleitung um Klärung.",
+                "Ich bestätige acht vorhandene Gehäuse."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Adjective endings after ein",
+                "items": [
+                  {
+                    "prompt": "Die Abweichung wird ___. (melden)",
+                    "accepted": [
+                      "gemeldet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Rückmeldung. (auf/mit)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Es gibt noch ___ Freigabe. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch03-task04",
+              "type": "form",
+              "title": "Materialliste M-62 · Gehäuseauftrag",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: M-62\nBauteil: Gehäuse\nWerkstoff: Aluminium\nLänge: 120 mm\nSollmenge: 8 Stück\nIstmenge: 6 Stück\nStatus: 2 Stück fehlen",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "M-62"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Bauteil",
+                  "accepted": [
+                    "Gehäuse"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Werkstoff",
+                  "accepted": [
+                    "Aluminium"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Länge",
+                  "accepted": [
+                    "120 mm"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Sollmenge",
+                  "accepted": [
+                    "8 Stück"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Istmenge",
+                  "accepted": [
+                    "6 Stück"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "2 Stück fehlen"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Material and quantity",
+                "items": [
+                  {
+                    "prompt": "Die Angaben stehen in ___ Liste. (die, Dativ)",
+                    "accepted": [
+                      "der"
+                    ]
+                  },
+                  {
+                    "prompt": "Ein leicht___ Bauteil. (Adjektivendung)",
+                    "accepted": [
+                      "es"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Material wurde nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "engineering-ch03-task05",
+              "type": "text",
+              "title": "Materialmeldung",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: M-62\nBauteil: Gehäuse\nWerkstoff: Aluminium\nLänge: 120 mm\nSollmenge: 8 Stück\nIstmenge: 6 Stück\nStatus: 2 Stück fehlen",
+              "instruction": "Write 45–65 words for M-62: aluminium housing, 120 mm, eight required, six present, two missing, clarification with team lead.",
+              "model": "Die Materialliste M-62 betrifft Gehäuse aus Aluminium mit einer Länge von 120 Millimetern. Laut Auftrag werden acht Stück benötigt. Der aktuelle Bestand umfasst sechs Stück. Es fehlen somit zwei Gehäuse. Ich melde die Abweichung der Teamleitung und bitte um Klärung des weiteren Materialbedarfs.",
+              "checklist": [
+                "Reference and material",
+                "Dimension",
+                "Both quantities and difference",
+                "Responsible contact"
+              ],
+              "grammar": {
+                "title": "Adjective endings after ein",
+                "items": [
+                  {
+                    "prompt": "Ich frage, ob Ersatzmaterial freigegeben ___. (sein)",
+                    "accepted": [
+                      "ist"
+                    ]
+                  },
+                  {
+                    "prompt": "Zwei Stück ___ noch. (fehlen)",
+                    "accepted": [
+                      "fehlen"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Bedarf wird mit der Teamleitung ___. (klären)",
+                    "accepted": [
+                      "geklärt"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -9210,6 +10704,508 @@
                     "prompt": "Mit freundlichen ___. (Gruß, Plural Dativ)",
                     "accepted": [
                       "Grüßen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "business-ch03",
+          "title": "Termine und Kalender organisieren",
+          "english": "Managing appointments and calendars",
+          "objectives": [
+            "Understand the information in Kalenderänderung K-17 · Projektbesprechung.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Kalenderänderung K-17 · Projektbesprechung",
+            "scenario": "Eine Projektbesprechung am Dienstag muss verschoben werden. Der neue Termin ist Donnerstag, 10:00 Uhr, Raum 205. Die Teilnehmenden sollen bis Mittwoch, 12 Uhr, Rückmeldung geben. Koordinieren Sie die Änderung und kennzeichnen Sie die noch ausstehende Bestätigung.",
+            "outcome": "Eine präzise Kalendernotiz und eine formelle Terminänderungs-E-Mail."
+          },
+          "lecture": {
+            "title": "Termine und Kalender organisieren",
+            "url": "",
+            "notes": [
+              "Use verlegen or verschieben for changing an appointment. The old time and proposed new time should both be stated clearly.",
+              "Use aufgrund + genitive for a formal reason only if supplied. Otherwise simply state that a change is required.",
+              "A calendar proposal is not an accepted invitation. Use vorgeschlagen and ausstehend to avoid claiming that everyone confirmed.",
+              "At B1–C1, practise concise business style: Wir bitten um Rückmeldung bis … rather than an unnecessarily long sentence. Use a clear subject line."
+            ],
+            "workplaceDocument": {
+              "title": "Kalenderänderung K-17 · Projektbesprechung",
+              "kind": "calendar",
+              "rows": [
+                [
+                  "Referenz",
+                  "K-17"
+                ],
+                [
+                  "Alter Termin",
+                  "Dienstag, 14 Uhr"
+                ],
+                [
+                  "Neuer Termin",
+                  "Donnerstag, 10 Uhr"
+                ],
+                [
+                  "Ort",
+                  "Raum 205"
+                ],
+                [
+                  "Thema",
+                  "Projektstatus"
+                ],
+                [
+                  "Rückmeldung",
+                  "Mittwoch, 12 Uhr"
+                ],
+                [
+                  "Status",
+                  "Bestätigung ausstehend"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Stein · Projektleitung",
+                "line": "Wir müssen die Projektbesprechung verschieben."
+              },
+              {
+                "speaker": "Büroassistent/in",
+                "line": "Für welchen Termin war die Besprechung bisher geplant?"
+              },
+              {
+                "speaker": "Herr Stein · Projektleitung",
+                "line": "Dienstag um 14 Uhr."
+              },
+              {
+                "speaker": "Büroassistent/in",
+                "line": "Welchen Ersatztermin schlagen Sie vor?"
+              },
+              {
+                "speaker": "Herr Stein · Projektleitung",
+                "line": "Donnerstag um 10 Uhr, Raum 205."
+              },
+              {
+                "speaker": "Büroassistent/in",
+                "line": "Bleibt das Thema Projektstatus, und bis wann sollen die Teilnehmenden antworten?"
+              },
+              {
+                "speaker": "Herr Stein · Projektleitung",
+                "line": "Ja, Projektstatus. Rückmeldung bis Mittwoch um zwölf."
+              },
+              {
+                "speaker": "Büroassistent/in",
+                "line": "Ist der Termin bereits bestätigt, oder warten wir auf Rückmeldungen?"
+              },
+              {
+                "speaker": "Herr Stein · Projektleitung",
+                "line": "Die Bestätigung steht noch aus."
+              },
+              {
+                "speaker": "Büroassistent/in",
+                "line": "Ich informiere die Teilnehmenden über den Vorschlag Donnerstag, 10 Uhr, Raum 205, und bitte um Rückmeldung bis Mittwochmittag."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Temporal and conditional clauses",
+              "rule": "sobald / falls + verb-final",
+              "structure": "sobald / falls + verb-final",
+              "examples": [
+                "Sobald alle Rückmeldungen vorliegen, aktualisieren wir den Kalender."
+              ],
+              "contrast": "Sobald alle Rückmeldungen vorliegen, aktualisieren wir den Kalender.",
+              "mistake": "Sobald alle Rückmeldungen liegen vor, aktualisieren wir den Kalender.",
+              "correction": "Sobald alle Rückmeldungen vorliegen, aktualisieren wir den Kalender.",
+              "practice": "Explain the next step once responses arrive."
+            },
+            {
+              "title": "Time and formal requests",
+              "rule": "am + weekday; um + clock time; bis + deadline",
+              "structure": "am + weekday; um + clock time; bis + deadline",
+              "examples": [
+                "Wir schlagen Donnerstag um 10 Uhr vor. Wir bitten um Rückmeldung bis Mittwoch."
+              ],
+              "contrast": "Wir schlagen Donnerstag um 10 Uhr vor. Wir bitten um Rückmeldung bis Mittwoch.",
+              "mistake": "Wir schlagen Donnerstag am 10 Uhr vor.",
+              "correction": "Wir schlagen Donnerstag um 10 Uhr vor.",
+              "practice": "State a proposed time and reply deadline."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Terminänderung",
+              "appointment change"
+            ],
+            [
+              "der Kalendereintrag",
+              "calendar entry"
+            ],
+            [
+              "der Teilnehmende",
+              "participant"
+            ],
+            [
+              "die Rückmeldefrist",
+              "reply deadline"
+            ],
+            [
+              "die Besprechung",
+              "meeting"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Einladung",
+              "invitation"
+            ],
+            [
+              "der Raum",
+              "room"
+            ],
+            [
+              "der Vorschlag",
+              "proposal"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Verlegung",
+              "rescheduling"
+            ],
+            [
+              "die Tagesordnung",
+              "agenda"
+            ],
+            [
+              "die Verfügbarkeit",
+              "availability"
+            ],
+            [
+              "die Projektleitung",
+              "project lead"
+            ],
+            [
+              "der Projektstatus",
+              "project status"
+            ],
+            [
+              "die Rückmeldung",
+              "reply"
+            ],
+            [
+              "die Absage",
+              "cancellation"
+            ],
+            [
+              "der Kalender",
+              "calendar"
+            ],
+            [
+              "die Abstimmung",
+              "coordination"
+            ],
+            [
+              "der Zeitkonflikt",
+              "scheduling conflict"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Terminänderung": {
+              "forms": "die Terminänderungen",
+              "example": "Die Terminänderung wird mitgeteilt."
+            },
+            "der Kalendereintrag": {
+              "forms": "die Kalendereinträge",
+              "example": "Ich aktualisiere den Kalendereintrag."
+            },
+            "der Teilnehmende": {
+              "forms": "die Teilnehmenden",
+              "example": "Die Teilnehmenden erhalten eine Nachricht."
+            },
+            "die Rückmeldefrist": {
+              "forms": "die Rückmeldefristen",
+              "example": "Die Rückmeldefrist endet Mittwoch."
+            }
+          },
+          "tasks": [
+            {
+              "id": "business-ch03-task01",
+              "type": "speaking",
+              "title": "Termine und Kalender organisieren – KI-Sprechen",
+              "format": "Kalenderänderung K-17 · Projektbesprechung",
+              "situation": "Ihre Rolle: Büroassistent/in. Eine Projektbesprechung am Dienstag muss verschoben werden. Der neue Termin ist Donnerstag, 10:00 Uhr, Raum 205. Die Teilnehmenden sollen bis Mittwoch, 12 Uhr, Rückmeldung geben. Koordinieren Sie die Änderung und kennzeichnen Sie die noch ausstehende Bestätigung.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Büroassistent/in",
+                "partner": "Herr Stein · Projektleitung",
+                "turns": [
+                  {
+                    "prompt": "Wir müssen die Projektbesprechung verschieben.",
+                    "hint": "Fragen Sie nach dem bisherigen Termin.",
+                    "criterion": "Alter Termin"
+                  },
+                  {
+                    "prompt": "Dienstag um 14 Uhr.",
+                    "hint": "Fragen Sie nach dem neuen Vorschlag.",
+                    "criterion": "Neuer Termin"
+                  },
+                  {
+                    "prompt": "Donnerstag um 10 Uhr, Raum 205.",
+                    "hint": "Fragen Sie nach Thema und Rückmeldefrist.",
+                    "criterion": "Thema und Frist"
+                  },
+                  {
+                    "prompt": "Ja, Projektstatus. Rückmeldung bis Mittwoch um zwölf.",
+                    "hint": "Klären Sie, ob die Bestätigung bereits vorliegt.",
+                    "criterion": "Bestätigungsstatus"
+                  },
+                  {
+                    "prompt": "Die Bestätigung steht noch aus.",
+                    "hint": "Fassen Sie die Änderung zusammen und kündigen Sie die Nachricht an.",
+                    "criterion": "Vollständige Koordination"
+                  }
+                ]
+              },
+              "checklist": [
+                "Alter Termin",
+                "Neuer Termin",
+                "Thema und Frist",
+                "Bestätigungsstatus",
+                "Vollständige Koordination"
+              ],
+              "model": "Für welchen Termin war die Besprechung bisher geplant? Welchen Ersatztermin schlagen Sie vor? Bleibt das Thema Projektstatus, und bis wann sollen die Teilnehmenden antworten? Ist der Termin bereits bestätigt, oder warten wir auf Rückmeldungen? Ich informiere die Teilnehmenden über den Vorschlag Donnerstag, 10 Uhr, Raum 205, und bitte um Rückmeldung bis Mittwochmittag.",
+              "grammar": {
+                "title": "Temporal and conditional clauses",
+                "items": [
+                  {
+                    "prompt": "Wir möchten den Termin ___. (verschieben)",
+                    "accepted": [
+                      "verschieben"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Besprechung findet ___ Donnerstag statt. (am/um)",
+                    "accepted": [
+                      "am"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir schlagen 10 Uhr ___. (vor/nach)",
+                    "accepted": [
+                      "vor"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch03-task02",
+              "type": "text",
+              "title": "Betreff und Terminvorschlag",
+              "format": "Berufliche Kurzantwort",
+              "situation": "K-17: Dienstag 14 Uhr → Donnerstag 10 Uhr, Raum 205.",
+              "instruction": "Write a subject and a concise sentence communicating the proposed change.",
+              "model": "Betreff: K-17 – Änderung der Projektbesprechung\nWir schlagen vor, die Besprechung von Dienstag, 14 Uhr, auf Donnerstag, 10 Uhr, in Raum 205 zu verlegen.",
+              "checklist": [
+                "Subject",
+                "Old and proposed time",
+                "Room"
+              ],
+              "grammar": {
+                "title": "Time and formal requests",
+                "items": [
+                  {
+                    "prompt": "Bitte antworten Sie ___ Mittwochmittag. (bis/seit)",
+                    "accepted": [
+                      "bis"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir bitten ___ Rückmeldung. (um/mit)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Termin ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch03-task03",
+              "type": "choice",
+              "title": "Fehlende Bestätigung",
+              "format": "Berufliche Entscheidung",
+              "situation": "Noch nicht alle Teilnehmenden haben geantwortet.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich erkläre den Termin für von allen bestätigt.",
+                "Ich kennzeichne den Termin als Vorschlag und bitte um Rückmeldung.",
+                "Ich entferne die Besprechung ohne Rücksprache."
+              ],
+              "correct": 1,
+              "grammar": {
+                "title": "Temporal and conditional clauses",
+                "items": [
+                  {
+                    "prompt": "Sobald alle Antworten ___, informieren wir Sie. (vorliegen)",
+                    "accepted": [
+                      "vorliegen"
+                    ]
+                  },
+                  {
+                    "prompt": "Falls Sie verhindert ___, melden Sie sich. (sein)",
+                    "accepted": [
+                      "sind"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir verlegen den Termin ___ Donnerstag. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch03-task04",
+              "type": "form",
+              "title": "Kalenderänderung K-17 · Projektbesprechung",
+              "format": "Arbeitsdokument",
+              "situation": "Referenz: K-17\nAlter Termin: Dienstag, 14 Uhr\nNeuer Termin: Donnerstag, 10 Uhr\nOrt: Raum 205\nThema: Projektstatus\nRückmeldung: Mittwoch, 12 Uhr\nStatus: Bestätigung ausstehend",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Referenz",
+                  "accepted": [
+                    "K-17"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Alter Termin",
+                  "accepted": [
+                    "Dienstag, 14 Uhr",
+                    "Dienstag, 14"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Neuer Termin",
+                  "accepted": [
+                    "Donnerstag, 10 Uhr",
+                    "Donnerstag, 10"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Ort",
+                  "accepted": [
+                    "Raum 205"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Thema",
+                  "accepted": [
+                    "Projektstatus"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Rückmeldung",
+                  "accepted": [
+                    "Mittwoch, 12 Uhr",
+                    "Mittwoch, 12"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Bestätigung ausstehend"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Time and formal requests",
+                "items": [
+                  {
+                    "prompt": "Die Besprechung findet in ___ Raum 205 statt. (der, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Das Thema bleibt ___. (unverändert)",
+                    "accepted": [
+                      "unverändert"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir möchten wissen, ob Sie teilnehmen ___. (können)",
+                    "accepted": [
+                      "können"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "business-ch03-task05",
+              "type": "text",
+              "title": "Terminänderungs-E-Mail",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Referenz: K-17\nAlter Termin: Dienstag, 14 Uhr\nNeuer Termin: Donnerstag, 10 Uhr\nOrt: Raum 205\nThema: Projektstatus\nRückmeldung: Mittwoch, 12 Uhr\nStatus: Bestätigung ausstehend",
+              "instruction": "Write 70–90 words: reference, original and proposed time, room, topic, response deadline, pending confirmations, formal tone.",
+              "model": "Sehr geehrte Damen und Herren, die Projektbesprechung K-17 kann nicht wie vorgesehen am Dienstag um 14 Uhr stattfinden. Als Ersatztermin schlagen wir Donnerstag um 10 Uhr in Raum 205 vor. Das Thema Projektstatus bleibt unverändert. Bitte teilen Sie uns bis Mittwoch um 12 Uhr mit, ob Sie an dem vorgeschlagenen Termin teilnehmen können. Sobald die Rückmeldungen vorliegen, bestätigen wir den Termin. Vielen Dank für Ihr Verständnis. Mit freundlichen Grüßen",
+              "checklist": [
+                "Reference and old/new dates",
+                "Room and topic",
+                "Reply deadline",
+                "No false confirmation",
+                "Formal register"
+              ],
+              "grammar": {
+                "title": "Temporal and conditional clauses",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihr Verständnis. (für/bei)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Einladung wurde ___. (versenden)",
+                    "accepted": [
+                      "versandt",
+                      "versendet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir ___ den Kalender aktualisieren. (werden)",
+                    "accepted": [
+                      "werden"
                     ]
                   }
                 ]
@@ -10227,6 +12223,503 @@
               }
             }
           ]
+        },
+        {
+          "id": "logistics-ch03",
+          "title": "Lagerorte und Kommissionierung",
+          "english": "Storage locations and picking lists",
+          "objectives": [
+            "Understand the information in Kommissionierliste P-19 · Auftrag 812.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Kommissionierliste P-19 · Auftrag 812",
+            "scenario": "Für einen fiktiven Kundenauftrag sind vier Kartons Artikel A-14 und zwei Kartons Artikel B-09 vorgesehen. Der Lagerort für B-09 ist nicht bestätigt. Klären Sie die Positionen und dokumentieren Sie den offenen Lagerort, ohne eine Entnahme als abgeschlossen zu melden.",
+            "outcome": "Eine vollständige Kommissioniernotiz mit offenen Angaben."
+          },
+          "lecture": {
+            "title": "Lagerorte und Kommissionierung",
+            "url": "",
+            "notes": [
+              "Kommissionieren means assembling items according to an order. This is language practice, not instructions for operating warehouse machinery.",
+              "Use aus dem Regal to describe source location and ins Regal for a destination. Wo? takes dative with in; wohin? takes accusative.",
+              "Keep article numbers and quantities together. Repeat A-14 and B-09 clearly to avoid mix-ups.",
+              "If a storage location is not confirmed, record offen or nicht bestätigt rather than guessing. Do not mark an order as picked until completion is confirmed."
+            ],
+            "workplaceDocument": {
+              "title": "Kommissionierliste P-19 · Auftrag 812",
+              "kind": "delivery",
+              "rows": [
+                [
+                  "Liste",
+                  "P-19"
+                ],
+                [
+                  "Auftrag",
+                  "812"
+                ],
+                [
+                  "Artikel A",
+                  "A-14 · 4 Kartons"
+                ],
+                [
+                  "Lagerort A",
+                  "Regal C-2"
+                ],
+                [
+                  "Artikel B",
+                  "B-09 · 2 Kartons"
+                ],
+                [
+                  "Lagerort B",
+                  "nicht bestätigt"
+                ],
+                [
+                  "Status",
+                  "Rückfrage offen"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Herr Roth · Lagerleitung",
+                "line": "Wir haben Auftrag 812. Welche Position steht zuerst auf der Liste?"
+              },
+              {
+                "speaker": "Lagermitarbeiter/in",
+                "line": "Artikel A-14, vier Kartons."
+              },
+              {
+                "speaker": "Herr Roth · Lagerleitung",
+                "line": "Der Lagerort ist Regal C-2. Welche zweite Position ist vorgesehen?"
+              },
+              {
+                "speaker": "Lagermitarbeiter/in",
+                "line": "Für B-09 sind zwei Kartons vorgesehen."
+              },
+              {
+                "speaker": "Herr Roth · Lagerleitung",
+                "line": "Ist der Lagerort von B-09 eingetragen?"
+              },
+              {
+                "speaker": "Lagermitarbeiter/in",
+                "line": "Nein, der Lagerort von B-09 ist noch nicht bestätigt."
+              },
+              {
+                "speaker": "Herr Roth · Lagerleitung",
+                "line": "Was vermerken Sie in der Liste?"
+              },
+              {
+                "speaker": "Lagermitarbeiter/in",
+                "line": "Ich vermerke, dass der Lagerort noch geklärt werden muss."
+              },
+              {
+                "speaker": "Herr Roth · Lagerleitung",
+                "line": "Ist der Auftrag bereits abgeschlossen?"
+              },
+              {
+                "speaker": "Lagermitarbeiter/in",
+                "line": "Nein. A-14 ist mit vier Kartons und Regal C-2 erfasst; B-09 mit zwei Kartons. Der zweite Lagerort ist offen."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Source, location and destination",
+              "rule": "aus + dative; in + dative for location, accusative for destination",
+              "structure": "aus + dative; in + dative for location, accusative for destination",
+              "examples": [
+                "Der Artikel liegt im Regal.",
+                "Die Ware kommt aus dem Regal."
+              ],
+              "contrast": "Der Artikel liegt im Regal. / Die Ware kommt aus dem Regal.",
+              "mistake": "Der Artikel liegt ins Regal.",
+              "correction": "Der Artikel liegt im Regal.",
+              "practice": "Describe a confirmed storage location."
+            },
+            {
+              "title": "Accusative and quantity",
+              "rule": "den Artikel; vier Kartons; zwei Stück",
+              "structure": "den Artikel; vier Kartons; zwei Stück",
+              "examples": [
+                "Wir benötigen vier Kartons des Artikels A-14."
+              ],
+              "contrast": "Wir benötigen vier Kartons des Artikels A-14.",
+              "mistake": "Wir benötigen vier Karton.",
+              "correction": "Wir benötigen vier Kartons.",
+              "practice": "Report order quantities accurately."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Kommissionierliste",
+              "picking list"
+            ],
+            [
+              "der Lagerort",
+              "storage location"
+            ],
+            [
+              "die Position",
+              "line item"
+            ],
+            [
+              "die Entnahme",
+              "withdrawal"
+            ],
+            [
+              "der Auftrag",
+              "order"
+            ],
+            [
+              "die Artikelnummer",
+              "item number"
+            ],
+            [
+              "das Regal",
+              "shelf"
+            ],
+            [
+              "die Menge",
+              "quantity"
+            ],
+            [
+              "der Karton",
+              "carton"
+            ],
+            [
+              "die Bestellung",
+              "order"
+            ],
+            [
+              "die Zusammenstellung",
+              "assembly"
+            ],
+            [
+              "der Bestand",
+              "stock"
+            ],
+            [
+              "der Artikel",
+              "item"
+            ],
+            [
+              "die Lagerzone",
+              "warehouse zone"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "der Vermerk",
+              "note"
+            ],
+            [
+              "der Status",
+              "status"
+            ],
+            [
+              "die Angabe",
+              "detail"
+            ],
+            [
+              "die Abweichung",
+              "discrepancy"
+            ],
+            [
+              "die Lagerleitung",
+              "warehouse lead"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Kommissionierliste": {
+              "forms": "die Kommissionierlisten",
+              "example": "Die Kommissionierliste gehört zu Auftrag 812."
+            },
+            "der Lagerort": {
+              "forms": "die Lagerorte",
+              "example": "Der Lagerort B ist nicht bestätigt."
+            },
+            "die Position": {
+              "forms": "die Positionen",
+              "example": "Die Liste enthält zwei Positionen."
+            },
+            "die Entnahme": {
+              "forms": "die Entnahmen",
+              "example": "Die Entnahme ist noch nicht bestätigt."
+            }
+          },
+          "tasks": [
+            {
+              "id": "logistics-ch03-task01",
+              "type": "speaking",
+              "title": "Lagerorte und Kommissionierung – KI-Sprechen",
+              "format": "Kommissionierliste P-19 · Auftrag 812",
+              "situation": "Ihre Rolle: Lagermitarbeiter/in. Für einen fiktiven Kundenauftrag sind vier Kartons Artikel A-14 und zwei Kartons Artikel B-09 vorgesehen. Der Lagerort für B-09 ist nicht bestätigt. Klären Sie die Positionen und dokumentieren Sie den offenen Lagerort, ohne eine Entnahme als abgeschlossen zu melden.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Lagermitarbeiter/in",
+                "partner": "Herr Roth · Lagerleitung",
+                "turns": [
+                  {
+                    "prompt": "Wir haben Auftrag 812. Welche Position steht zuerst auf der Liste?",
+                    "hint": "Nennen Sie Artikel A-14 und Menge.",
+                    "criterion": "Erste Position"
+                  },
+                  {
+                    "prompt": "Der Lagerort ist Regal C-2. Welche zweite Position ist vorgesehen?",
+                    "hint": "Nennen Sie B-09 und Menge.",
+                    "criterion": "Zweite Position"
+                  },
+                  {
+                    "prompt": "Ist der Lagerort von B-09 eingetragen?",
+                    "hint": "Erklären Sie, dass er nicht bestätigt ist.",
+                    "criterion": "Offene Angabe"
+                  },
+                  {
+                    "prompt": "Was vermerken Sie in der Liste?",
+                    "hint": "Nennen Sie die offene Rückfrage.",
+                    "criterion": "Rückfrage"
+                  },
+                  {
+                    "prompt": "Ist der Auftrag bereits abgeschlossen?",
+                    "hint": "Verneinen Sie und fassen Sie die gesicherten Informationen zusammen.",
+                    "criterion": "Keine erfundene Fertigstellung"
+                  }
+                ]
+              },
+              "checklist": [
+                "Erste Position",
+                "Zweite Position",
+                "Offene Angabe",
+                "Rückfrage",
+                "Keine erfundene Fertigstellung"
+              ],
+              "model": "Artikel A-14, vier Kartons. Für B-09 sind zwei Kartons vorgesehen. Nein, der Lagerort von B-09 ist noch nicht bestätigt. Ich vermerke, dass der Lagerort noch geklärt werden muss. Nein. A-14 ist mit vier Kartons und Regal C-2 erfasst; B-09 mit zwei Kartons. Der zweite Lagerort ist offen.",
+              "grammar": {
+                "title": "Source, location and destination",
+                "items": [
+                  {
+                    "prompt": "Der Artikel liegt in ___ Regal. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Ware kommt aus ___ Regal. (das, Dativ)",
+                    "accepted": [
+                      "dem"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir benötigen vier ___. (Karton, Plural)",
+                    "accepted": [
+                      "Kartons"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch03-task02",
+              "type": "text",
+              "title": "Lagerort erfragen",
+              "format": "Berufliche Kurzantwort",
+              "situation": "B-09: zwei Kartons, Lagerort nicht bestätigt.",
+              "instruction": "Write a short polite request for the correct location.",
+              "model": "Könnten Sie mir bitte sagen, wo Artikel B-09 liegt? Für Auftrag 812 sind zwei Kartons vorgesehen.",
+              "checklist": [
+                "Article and quantity",
+                "Clarifying question"
+              ],
+              "grammar": {
+                "title": "Accusative and quantity",
+                "items": [
+                  {
+                    "prompt": "Zwei Stück sind ___. (vorgesehen)",
+                    "accepted": [
+                      "vorgesehen"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Lagerort ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir fragen, wo der Artikel ___. (liegen)",
+                    "accepted": [
+                      "liegt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch03-task03",
+              "type": "choice",
+              "title": "Offener Lagerort",
+              "format": "Berufliche Entscheidung",
+              "situation": "Der zweite Lagerort fehlt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich rate einen Lagerort.",
+                "Ich markiere die Kommissionierung als abgeschlossen.",
+                "Ich vermerke die fehlende Angabe und frage die Lagerleitung."
+              ],
+              "correct": 2,
+              "grammar": {
+                "title": "Source, location and destination",
+                "items": [
+                  {
+                    "prompt": "Ich notiere ___ Auftrag. (der, Akkusativ)",
+                    "accepted": [
+                      "den"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Rückfrage ist ___. (offen)",
+                    "accepted": [
+                      "offen"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir warten ___ die Auskunft. (auf/bei)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch03-task04",
+              "type": "form",
+              "title": "Kommissionierliste P-19 · Auftrag 812",
+              "format": "Arbeitsdokument",
+              "situation": "Liste: P-19\nAuftrag: 812\nArtikel A: A-14 · 4 Kartons\nLagerort A: Regal C-2\nArtikel B: B-09 · 2 Kartons\nLagerort B: nicht bestätigt\nStatus: Rückfrage offen",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Liste",
+                  "accepted": [
+                    "P-19"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Auftrag",
+                  "accepted": [
+                    "812"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Artikel A",
+                  "accepted": [
+                    "A-14 · 4 Kartons"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Lagerort A",
+                  "accepted": [
+                    "Regal C-2"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Artikel B",
+                  "accepted": [
+                    "B-09 · 2 Kartons"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Lagerort B",
+                  "accepted": [
+                    "nicht bestätigt"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Rückfrage offen"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Accusative and quantity",
+                "items": [
+                  {
+                    "prompt": "Der Artikel kommt in ___ Regal. (das, Akkusativ)",
+                    "accepted": [
+                      "das"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Liste enthält zwei ___. (Position, Plural)",
+                    "accepted": [
+                      "Positionen"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Angaben werden ___. (prüfen)",
+                    "accepted": [
+                      "geprüft"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "logistics-ch03-task05",
+              "type": "text",
+              "title": "Kommissioniernotiz",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Liste: P-19\nAuftrag: 812\nArtikel A: A-14 · 4 Kartons\nLagerort A: Regal C-2\nArtikel B: B-09 · 2 Kartons\nLagerort B: nicht bestätigt\nStatus: Rückfrage offen",
+              "instruction": "Write 45–65 words including list P-19, order 812, both items and quantities, confirmed location C-2, missing location B, open status.",
+              "model": "Die Kommissionierliste P-19 gehört zu Auftrag 812. Für Artikel A-14 sind vier Kartons vorgesehen; der bestätigte Lagerort ist Regal C-2. Für Artikel B-09 werden zwei Kartons benötigt. Der zweite Lagerort ist noch nicht bestätigt. Die Rückfrage an die Lagerleitung ist offen. Der Auftrag ist nicht als abgeschlossen vermerkt.",
+              "checklist": [
+                "References",
+                "Both items and quantities",
+                "Location and missing information",
+                "Open status"
+              ],
+              "grammar": {
+                "title": "Source, location and destination",
+                "items": [
+                  {
+                    "prompt": "Ich melde die Rückfrage ___ der Lagerleitung. (bei/mit)",
+                    "accepted": [
+                      "bei"
+                    ]
+                  },
+                  {
+                    "prompt": "Es gibt noch ___ bestätigte Entnahme. (kein)",
+                    "accepted": [
+                      "keine"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Kommissionierung ist nicht ___. (abschließen)",
+                    "accepted": [
+                      "abgeschlossen"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -11210,6 +13703,509 @@
                     "prompt": "Vielen Dank ___ Ihre Hilfe. (für/mit)",
                     "accepted": [
                       "für"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ausbildung-ch03",
+          "title": "Arbeitszeiten und Dienstpläne",
+          "english": "Working hours and schedules",
+          "objectives": [
+            "Understand the information in Dienstplan · Woche 3.",
+            "Clarify missing or uncertain workplace information in German.",
+            "Apply the chapter's grammar in spoken and written communication.",
+            "Complete the workplace deliverable accurately."
+          ],
+          "mission": {
+            "title": "Dienstplan · Woche 3",
+            "scenario": "Sie sind Alex und erhalten einen neuen fiktiven Wochenplan. Am Mittwoch überschneidet sich ein geplanter betrieblicher Termin mit einem Berufsschultermin. Klären Sie die Änderung mit Frau Hoffmann und bestätigen Sie die vereinbarten Zeiten.",
+            "outcome": "Eine höfliche Rückfrage zum Zeitkonflikt und eine kurze Wochenübersicht."
+          },
+          "lecture": {
+            "title": "Arbeitszeiten und Dienstpläne",
+            "url": "",
+            "notes": [
+              "Use am for weekdays, um for exact times and von … bis for time ranges. Say am Mittwoch von neun bis zwölf Uhr.",
+              "A time conflict is eine Überschneidung. Explain it with weil: Ich kann um zehn Uhr nicht teilnehmen, weil ich Berufsschule habe.",
+              "Use könnte for a polite alternative: Könnten wir den Termin verschieben? Do not decide independently to miss work or school.",
+              "These are fictional practice schedules, not legal guidance about apprenticeship hours. Ask the designated trainer to confirm changes."
+            ],
+            "workplaceDocument": {
+              "title": "Dienstplan · Woche 3",
+              "kind": "schedule",
+              "rows": [
+                [
+                  "Montag",
+                  "08:00–16:30 Uhr"
+                ],
+                [
+                  "Dienstag",
+                  "08:00–16:30 Uhr"
+                ],
+                [
+                  "Mittwoch",
+                  "Berufsschule 09:00–12:00 Uhr"
+                ],
+                [
+                  "Mittwoch · betrieblicher Termin",
+                  "10:00 Uhr · Konflikt"
+                ],
+                [
+                  "Donnerstag",
+                  "08:00–16:30 Uhr"
+                ],
+                [
+                  "Freitag",
+                  "08:00–14:00 Uhr"
+                ],
+                [
+                  "Status",
+                  "Klärung mit Frau Hoffmann"
+                ]
+              ]
+            },
+            "dialogue": [
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Alex, haben Sie den neuen Dienstplan gesehen?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ja. Am Mittwoch gibt es eine Überschneidung mit der Berufsschule."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Wann haben Sie Berufsschule?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Am Mittwoch von neun bis zwölf Uhr."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Der betriebliche Termin ist um zehn Uhr geplant."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Ich kann um zehn Uhr nicht teilnehmen, weil ich Berufsschule habe."
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Was schlagen Sie vor?"
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Könnten wir den Termin bitte verschieben?"
+              },
+              {
+                "speaker": "Frau Hoffmann · Ausbilderin",
+                "line": "Ich kläre den Termin und melde mich bei Ihnen."
+              },
+              {
+                "speaker": "Alex · Auszubildende/r",
+                "line": "Vielen Dank, Frau Hoffmann. Ich warte auf Ihre Rückmeldung."
+              }
+            ]
+          },
+          "grammar": [
+            {
+              "title": "Weekdays and clock times",
+              "rule": "am + weekday; um + exact time; von … bis",
+              "structure": "am + weekday; um + exact time; von … bis",
+              "examples": [
+                "Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule."
+              ],
+              "contrast": "Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule.",
+              "mistake": "Um Mittwoch habe ich Berufsschule.",
+              "correction": "Am Mittwoch habe ich Berufsschule.",
+              "practice": "Explain the conflicting appointments."
+            },
+            {
+              "title": "Reason and polite alternative",
+              "rule": "weil + verb-final; könnten + infinitive",
+              "structure": "weil + verb-final; könnten + infinitive",
+              "examples": [
+                "Ich kann nicht teilnehmen, weil ich Berufsschule habe.",
+                "Könnten wir den Termin verschieben?"
+              ],
+              "contrast": "Ich kann nicht teilnehmen, weil ich Berufsschule habe. / Könnten wir den Termin verschieben?",
+              "mistake": "Weil ich habe Berufsschule.",
+              "correction": "Weil ich Berufsschule habe.",
+              "practice": "Ask your trainer for a confirmed alternative."
+            }
+          ],
+          "vocabulary": [
+            [
+              "die Überschneidung",
+              "schedule conflict"
+            ],
+            [
+              "der Dienstplan",
+              "work schedule"
+            ],
+            [
+              "der Ersatztermin",
+              "alternative appointment"
+            ],
+            [
+              "die Berufsschule",
+              "vocational school"
+            ],
+            [
+              "die Arbeitszeit",
+              "working time"
+            ],
+            [
+              "die Unterrichtszeit",
+              "class time"
+            ],
+            [
+              "die Pause",
+              "break"
+            ],
+            [
+              "die Änderung",
+              "change"
+            ],
+            [
+              "der Termin",
+              "appointment"
+            ],
+            [
+              "die Ausbilderin",
+              "trainer"
+            ],
+            [
+              "die Rückfrage",
+              "query"
+            ],
+            [
+              "die Anwesenheit",
+              "attendance"
+            ],
+            [
+              "der Stundenplan",
+              "timetable"
+            ],
+            [
+              "die Bestätigung",
+              "confirmation"
+            ],
+            [
+              "die Woche",
+              "week"
+            ],
+            [
+              "der Beginn",
+              "start"
+            ],
+            [
+              "das Ende",
+              "end"
+            ],
+            [
+              "die Teilnahme",
+              "participation"
+            ],
+            [
+              "die Vereinbarung",
+              "agreement"
+            ],
+            [
+              "die Verschiebung",
+              "rescheduling"
+            ]
+          ],
+          "vocabularyExamples": {
+            "die Überschneidung": {
+              "forms": "die Überschneidungen",
+              "example": "Es gibt eine Überschneidung am Mittwoch."
+            },
+            "der Dienstplan": {
+              "forms": "die Dienstpläne",
+              "example": "Ich prüfe den neuen Dienstplan."
+            },
+            "der Ersatztermin": {
+              "forms": "die Ersatztermine",
+              "example": "Können wir einen Ersatztermin vereinbaren?"
+            },
+            "die Berufsschule": {
+              "forms": "die Berufsschulen",
+              "example": "Am Mittwoch habe ich Berufsschule."
+            }
+          },
+          "tasks": [
+            {
+              "id": "ausbildung-ch03-task01",
+              "type": "speaking",
+              "title": "Arbeitszeiten und Dienstpläne – KI-Sprechen",
+              "format": "Dienstplan · Woche 3",
+              "situation": "Ihre Rolle: Alex · Auszubildende/r. Sie sind Alex und erhalten einen neuen fiktiven Wochenplan. Am Mittwoch überschneidet sich ein geplanter betrieblicher Termin mit einem Berufsschultermin. Klären Sie die Änderung mit Frau Hoffmann und bestätigen Sie die vereinbarten Zeiten.",
+              "instruction": "Führen Sie das Gespräch auf Deutsch. Hören oder lesen Sie die Beiträge und bestätigen Sie Ihre aufgenommenen Antworten.",
+              "speaking": {
+                "version": 1,
+                "learner": "Alex · Auszubildende/r",
+                "partner": "Frau Hoffmann · Ausbilderin",
+                "turns": [
+                  {
+                    "prompt": "Alex, haben Sie den neuen Dienstplan gesehen?",
+                    "hint": "Bestätigen Sie, dass Sie ihn gelesen haben, und nennen Sie die Überschneidung.",
+                    "criterion": "Konflikt benennen"
+                  },
+                  {
+                    "prompt": "Wann haben Sie Berufsschule?",
+                    "hint": "Nennen Sie die Unterrichtszeit.",
+                    "criterion": "Schulzeit"
+                  },
+                  {
+                    "prompt": "Der betriebliche Termin ist um zehn Uhr geplant.",
+                    "hint": "Erklären Sie den Konflikt mit weil.",
+                    "criterion": "Begründung"
+                  },
+                  {
+                    "prompt": "Was schlagen Sie vor?",
+                    "hint": "Bitten Sie höflich um einen Ersatztermin.",
+                    "criterion": "Höflicher Vorschlag"
+                  },
+                  {
+                    "prompt": "Ich kläre den Termin und melde mich bei Ihnen.",
+                    "hint": "Bedanken Sie sich und bestätigen Sie, dass Sie auf die Rückmeldung warten.",
+                    "criterion": "Kein eigenmächtiger Wechsel"
+                  }
+                ]
+              },
+              "checklist": [
+                "Konflikt benennen",
+                "Schulzeit",
+                "Begründung",
+                "Höflicher Vorschlag",
+                "Kein eigenmächtiger Wechsel"
+              ],
+              "model": "Ja. Am Mittwoch gibt es eine Überschneidung mit der Berufsschule. Am Mittwoch von neun bis zwölf Uhr. Ich kann um zehn Uhr nicht teilnehmen, weil ich Berufsschule habe. Könnten wir den Termin bitte verschieben? Vielen Dank, Frau Hoffmann. Ich warte auf Ihre Rückmeldung.",
+              "grammar": {
+                "title": "Weekdays and clock times",
+                "items": [
+                  {
+                    "prompt": "___ Mittwoch habe ich Berufsschule. (am/um)",
+                    "accepted": [
+                      "Am"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Termin beginnt ___ zehn Uhr. (um/am)",
+                    "accepted": [
+                      "um"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Unterricht dauert ___ neun bis zwölf Uhr. (von/seit)",
+                    "accepted": [
+                      "von"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch03-task02",
+              "type": "text",
+              "title": "Rückfrage zum Dienstplan",
+              "format": "Berufliche Kurzantwort",
+              "situation": "Mittwoch Berufsschule 09:00–12:00; betrieblicher Termin 10:00.",
+              "instruction": "Write two polite sentences explaining the conflict and asking to reschedule.",
+              "model": "Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Könnten wir den betrieblichen Termin um zehn Uhr bitte verschieben?",
+              "checklist": [
+                "Both times",
+                "Polite alternative"
+              ],
+              "grammar": {
+                "title": "Reason and polite alternative",
+                "items": [
+                  {
+                    "prompt": "Ich kann nicht teilnehmen, weil ich Berufsschule ___. (haben)",
+                    "accepted": [
+                      "habe"
+                    ]
+                  },
+                  {
+                    "prompt": "Könnten wir den Termin ___? (verschieben)",
+                    "accepted": [
+                      "verschieben"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich melde ___ bei Frau Hoffmann. (Reflexiv)",
+                    "accepted": [
+                      "mich"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch03-task03",
+              "type": "choice",
+              "title": "Zeitkonflikt klären",
+              "format": "Berufliche Entscheidung",
+              "situation": "Zwei Termine überschneiden sich; eine Änderung wurde noch nicht bestätigt.",
+              "instruction": "Choose the most appropriate professional response.",
+              "options": [
+                "Ich kläre die Überschneidung mit Frau Hoffmann.",
+                "Ich ändere den Plan selbst.",
+                "Ich fehle ohne Nachricht."
+              ],
+              "correct": 0,
+              "grammar": {
+                "title": "Weekdays and clock times",
+                "items": [
+                  {
+                    "prompt": "Ich warte ___ Ihre Rückmeldung. (auf/mit)",
+                    "accepted": [
+                      "auf"
+                    ]
+                  },
+                  {
+                    "prompt": "Die Änderung ist noch nicht ___. (bestätigen)",
+                    "accepted": [
+                      "bestätigt"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich notiere ___ den Termin. (Dativ)",
+                    "accepted": [
+                      "mir"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch03-task04",
+              "type": "form",
+              "title": "Dienstplan · Woche 3",
+              "format": "Arbeitsdokument",
+              "situation": "Montag: 08:00–16:30 Uhr\nDienstag: 08:00–16:30 Uhr\nMittwoch: Berufsschule 09:00–12:00 Uhr\nMittwoch · betrieblicher Termin: 10:00 Uhr · Konflikt\nDonnerstag: 08:00–16:30 Uhr\nFreitag: 08:00–14:00 Uhr\nStatus: Klärung mit Frau Hoffmann",
+              "instruction": "Transfer the confirmed information from this fictional workplace document.",
+              "fields": [
+                {
+                  "id": "f0",
+                  "label": "Montag",
+                  "accepted": [
+                    "08:00–16:30 Uhr",
+                    "08:00–16:30"
+                  ]
+                },
+                {
+                  "id": "f1",
+                  "label": "Dienstag",
+                  "accepted": [
+                    "08:00–16:30 Uhr",
+                    "08:00–16:30"
+                  ]
+                },
+                {
+                  "id": "f2",
+                  "label": "Mittwoch",
+                  "accepted": [
+                    "Berufsschule 09:00–12:00 Uhr",
+                    "Berufsschule 09:00–12:00"
+                  ]
+                },
+                {
+                  "id": "f3",
+                  "label": "Mittwoch · betrieblicher Termin",
+                  "accepted": [
+                    "10:00 Uhr · Konflikt",
+                    "10:00 · Konflikt"
+                  ]
+                },
+                {
+                  "id": "f4",
+                  "label": "Donnerstag",
+                  "accepted": [
+                    "08:00–16:30 Uhr",
+                    "08:00–16:30"
+                  ]
+                },
+                {
+                  "id": "f5",
+                  "label": "Freitag",
+                  "accepted": [
+                    "08:00–14:00 Uhr",
+                    "08:00–14:00"
+                  ]
+                },
+                {
+                  "id": "f6",
+                  "label": "Status",
+                  "accepted": [
+                    "Klärung mit Frau Hoffmann"
+                  ]
+                }
+              ],
+              "audio": "",
+              "audioUrl": "",
+              "grammar": {
+                "title": "Reason and polite alternative",
+                "items": [
+                  {
+                    "prompt": "Am Freitag arbeite ich bis ___ Uhr. (14)",
+                    "accepted": [
+                      "14"
+                    ]
+                  },
+                  {
+                    "prompt": "Der Termin ___ sich mit dem Unterricht. (überschneiden)",
+                    "accepted": [
+                      "überschneidet"
+                    ]
+                  },
+                  {
+                    "prompt": "Wir müssen die Zeiten ___. (klären)",
+                    "accepted": [
+                      "klären"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ausbildung-ch03-task05",
+              "type": "text",
+              "title": "Nachricht an die Ausbilderin",
+              "format": "Schriftlicher Arbeitsauftrag",
+              "situation": "Montag: 08:00–16:30 Uhr\nDienstag: 08:00–16:30 Uhr\nMittwoch: Berufsschule 09:00–12:00 Uhr\nMittwoch · betrieblicher Termin: 10:00 Uhr · Konflikt\nDonnerstag: 08:00–16:30 Uhr\nFreitag: 08:00–14:00 Uhr\nStatus: Klärung mit Frau Hoffmann",
+              "instruction": "Write 45–65 words explaining Wednesday's conflict, school hours, workplace appointment, proposed clarification and a polite closing.",
+              "model": "Guten Tag, Frau Hoffmann, ich habe eine Frage zum neuen Dienstplan. Am Mittwoch habe ich von neun bis zwölf Uhr Berufsschule. Der betriebliche Termin um zehn Uhr überschneidet sich damit. Könnten wir bitte einen Ersatztermin vereinbaren? Ich warte auf Ihre Rückmeldung und notiere mir dann die bestätigte Änderung. Vielen Dank für Ihre Hilfe.",
+              "checklist": [
+                "Greeting",
+                "School and work times",
+                "Conflict and polite request",
+                "Await confirmation"
+              ],
+              "grammar": {
+                "title": "Weekdays and clock times",
+                "items": [
+                  {
+                    "prompt": "Vielen Dank ___ Ihre Hilfe. (für/mit)",
+                    "accepted": [
+                      "für"
+                    ]
+                  },
+                  {
+                    "prompt": "Sobald ich Bescheid ___, melde ich mich. (wissen)",
+                    "accepted": [
+                      "weiß"
+                    ]
+                  },
+                  {
+                    "prompt": "Ich ___ den neuen Plan gelesen. (haben)",
+                    "accepted": [
+                      "habe"
                     ]
                   }
                 ]
