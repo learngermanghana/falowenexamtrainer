@@ -868,6 +868,8 @@ require("./studentDocuments").registerStudentDocumentRoutes(app, {
 });
 
 
+require("./linkedinAuth").registerLinkedInRoutes(app, { admin, requireAuthenticatedUser, getFirestoreSafe });
+
 // Same check is available through the Firebase Cloud Functions API as well as
 // the Vercel payment-aware app; neither endpoint exposes matched student data.
 registerSignupDuplicateReviewRoutes(app, { admin });
