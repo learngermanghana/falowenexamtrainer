@@ -1,5 +1,6 @@
 import { getBackendUrl } from "./backendUrl";
-export const linkedinEnabled = process.env.REACT_APP_LINKEDIN_LOGIN_ENABLED === "true";
+// No extra Vercel flag is required. The API fails closed if LinkedIn credentials are missing.
+export const linkedinEnabled = typeof window !== "undefined" && window.location.origin === "https://falowen.app";
 const hex = bytes => Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
 async function request(path,method,user,body) {
   const token=user?await user.getIdToken(true):null;
