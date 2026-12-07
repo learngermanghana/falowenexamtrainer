@@ -1,7 +1,8 @@
 import { C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
-import { referenceRequest } from "../lib/referenceBank";
+import { referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
+import { saveReferenceEntry } from "../services/referenceBank";
 import React, {
   useCallback,
   useEffect,
@@ -1531,7 +1532,6 @@ const WritingPage = ({
       );
       setMarkSimpleFeedback(data?.simplifiedFeedback || null);
       setMarkStructuredFeedback(data?.structuredFeedback || data || null);
-      if (data.referenceMaterials) setReferenceResult({ uid: userId, entry: data.referenceMaterials, draft: trimmed });
       setFeedbackTrend(data?.trend || null);
       setDraftHistory((prev) => [
         ...prev,
@@ -1575,6 +1575,14 @@ const WritingPage = ({
         },
         context: isExamMode ? "exam-room" : "course",
       });
+      if (isCourseMode && userId && referenceDay) {
+        const referenceEntry = referenceFromMarkedAttempt(historyRecord);
+        if (referenceEntry) {
+          const pendingSave = saveReferenceEntry(user, referenceEntry);
+          pendingSave.catch(() => {});
+          setReferenceResult({ uid: userId, entry: referenceEntry, draft: trimmed, key: historyRecord.id, pendingSave });
+        }
+      }
       setWritingHistory((prev) => [...prev, historyRecord]);
       saveWritingAttempt({
         userId,
