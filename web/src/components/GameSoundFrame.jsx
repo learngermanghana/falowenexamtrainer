@@ -77,7 +77,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
       onClickCapture={captureClick}
       onClick={handleClick}
     >
-      {streamlined ? (
+      {level === "C1" ? null : streamlined ? (
         <details className="game-player-settings">
           <summary data-game-silent="">Spieleinstellungen</summary>
           {toolbar}
