@@ -85,7 +85,7 @@ describe("getLessonVideoResources", () => {
       expect.objectContaining({
         chapter: "7",
         title: "A1 Day 11 · Understanding Time · AI video",
-        url: "https://youtu.be/xesl04zaQ1E",
+        url: "https://youtu.be/Pz1W6HoznjY",
       }),
     ]);
   });

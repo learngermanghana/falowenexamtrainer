@@ -136,8 +136,8 @@ export const LESSON_VIDEO_DICTIONARY = {
           chapter: "7",
           title: "A1 Day 11 · Understanding Time · AI video",
           description:
-            "AI video lesson for understanding time in German.",
-          url: "https://youtu.be/xesl04zaQ1E",
+            "AI video lesson for telling time, time expressions, parts of the day, separable verbs and daily routines in German.",
+          url: "https://youtu.be/Pz1W6HoznjY",
         },
       ],
     },
