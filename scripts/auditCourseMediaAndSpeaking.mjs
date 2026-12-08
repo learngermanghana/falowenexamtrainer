@@ -7,6 +7,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8");
 
 const requiredMarkers = {
+  "web/src/data/selfLearningLessons/c1/day5BeruflicheEntwicklung.js": [
+    'title: "C1 Day 5 · Berufliche Entwicklung · AI video"',
+    'url: "https://youtu.be/xeKUW2P0PiI"',
+  ],
   "web/src/data/a2ListeningTasks.js": [
     'audioUrl: "https://youtu.be/z0hve7zCDEo"',
   ],

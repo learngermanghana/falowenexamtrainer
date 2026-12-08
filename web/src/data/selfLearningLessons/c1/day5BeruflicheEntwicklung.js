@@ -7,6 +7,11 @@ const c1Day5BeruflicheEntwicklung = makeLesson({
   title: "Berufliche Entwicklung",
   topic: "Karriereziele, Weiterbildung, Kompetenzen und betriebliche Unterstützung differenziert planen",
   heroImage: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
+  videoResource: {
+    title: "C1 Day 5 · Berufliche Entwicklung · AI video",
+    description: "AI explanation for C1 Day 5, Chapter 1.5: professional development, conditional and purpose clauses, and a formal email requesting support for continuing education.",
+    url: "https://youtu.be/xeKUW2P0PiI",
+  },
   grammarFocus: "Konditionale und finale Strukturen: Bedingungen formulieren und berufliche Ziele präzise begründen",
   objectives: [
     "Ich kann berufliche Ziele, Kompetenzen und realistische Entwicklungsschritte erklären.",
