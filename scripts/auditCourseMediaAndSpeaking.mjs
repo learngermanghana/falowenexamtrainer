@@ -39,7 +39,8 @@ const requiredMarkers = {
     'url: "https://youtu.be/PP38eObAMh8"',
   ],
   "web/src/components/A2StandardTabbedWorkbookPage.js": [
-    '<SpeakingMindMap config={getA2SpeakingMindMap(day)} />',
+    '<PresentationPreparation level="A2" day={day} />',
+    '<SpeakingMindMap config={getA2SpeakingMindMap(day)} compactClassPractice />',
   ],
   "web/src/data/speakingMindMaps/a2/index.js": [
     'import { A2_PRESENTATION_CARDS } from "../../a2PresentationCards"',
