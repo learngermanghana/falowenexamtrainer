@@ -217,6 +217,16 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/AH2dPdqjfTo",
       },
     ],
+    1: [
+      {
+        key: "b2-day1-umweltschutz-im-alltag-ai-video",
+        chapter: "1.1",
+        title: "B2 Day 1 · Umweltschutz im Alltag – Müll vermeiden · AI video",
+        description:
+          "AI video lesson for waste prevention, method, purpose, consequence and B2 reading strategies.",
+        url: "https://youtu.be/Ajp5-ZGUFJo",
+      },
+    ],
     28: [
       {
         key: "b2-day28-chapter-6-3-ai-video",

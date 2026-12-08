@@ -44,6 +44,17 @@ describe("B2 media reset after the topic redesign", () => {
     });
   });
 
+  test("uses the approved B2 Day 1 Chapter 1.1 AI lecture", () => {
+    expect(getAdditionalLessonVideoResources("B2", 1)).toEqual([
+      expect.objectContaining({
+        key: "b2-day1-umweltschutz-im-alltag-ai-video",
+        chapter: "1.1",
+        url: "https://youtu.be/Ajp5-ZGUFJo",
+      }),
+    ]);
+    expect(getAdditionalLessonVideoResources("B2", 2)).toEqual([]);
+  });
+
   test("keeps the B2 Day 0 onboarding video and the approved Day 28 AI video", () => {
     const day0 = getAdditionalLessonVideoResources("B2", 0);
     expect(day0[0]).toEqual(
