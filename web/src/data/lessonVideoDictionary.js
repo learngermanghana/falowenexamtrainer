@@ -193,6 +193,17 @@ export const LESSON_VIDEO_DICTIONARY = {
         },
       ],
     },
+    21: {
+      videoResources: [
+        {
+          key: "ai-grammar-video",
+          chapter: "13",
+          title: "A1 Day 21 · Wetter · AI video",
+          description: "AI video lesson for talking about the weather in German.",
+          url: "https://youtu.be/O5uYgPAF1s0",
+        },
+      ],
+    },
   },
   A2: {
     0: {
@@ -267,7 +278,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       ai_grammar_video: "https://youtu.be/P_ruQxHKzPg",
     },
     21: {
-      ai_grammar_video: "https://youtu.be/O5uYgPAF1s0",
+      ai_grammar_video: "https://youtu.be/iLnCuTEoWec",
     },
     22: {
       ai_grammar_video: "https://youtu.be/xwOKasZ7nsU?si=oUw6qXJQR6tMyKH4",
