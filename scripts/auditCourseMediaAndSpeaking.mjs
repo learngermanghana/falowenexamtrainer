@@ -31,7 +31,7 @@ const requiredMarkers = {
     'stem: "5) Das sind ___ Bücher."',
   ],
   "web/src/data/a1TeacherVideoResources.js": [
-    '[11, "7", "Understanding Time", "https://youtu.be/I_bDa_Vz4JE"],',
+    '[11, "7", "Understanding Time", "https://youtu.be/k_NuYQFfCxU"],',
     '[12, "8", "The 24-Hour Clock", "https://youtu.be/iUaAtLdBXCY"],',
   ],
   "web/src/components/Day0StudentWorkflowUpgrade.js": [
