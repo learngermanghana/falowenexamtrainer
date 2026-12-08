@@ -4,6 +4,24 @@
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
     {
+      "id": "r2-b2-day-01-b64_V2VuaWdlciBpc3QgbWVoci5tcDM",
+      "title": "Weniger ist mehr",
+      "level": "B2",
+      "day": 1,
+      "assignmentKey": "B2-1.1",
+      "topic": "Umweltschutz im Alltag – Müll vermeiden",
+      "type": "Learning song",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b2-day-01-b64_V2VuaWdlciBpc3QgbWVoci5tcDM",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b2/day-01/Weniger ist mehr.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
+    {
       "id": "r2-a1-day-02-b64_SWNoIGhlacOfZSBCaW5hLm1wMw",
       "title": "Ich heiße Bina – B-I-N-A!",
       "level": "A1",
