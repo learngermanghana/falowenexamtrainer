@@ -161,7 +161,7 @@ describe("getLessonVideoResources", () => {
     [18, "https://youtu.be/jdhvRlRMiIc"],
     [19, "https://youtu.be/aL_CJ75l11s?si=mQTO5LEU3SsOj5xe"],
     [20, "https://youtu.be/P_ruQxHKzPg"],
-    [21, "https://youtu.be/O5uYgPAF1s0"],
+    [21, "https://youtu.be/iLnCuTEoWec"],
     [22, "https://youtu.be/xwOKasZ7nsU?si=oUw6qXJQR6tMyKH4"],
     [23, "https://youtu.be/x_zEONfBhQQ"],
     [24, "https://youtu.be/J06a4gccQJg"],
@@ -216,6 +216,12 @@ test("A1 Day 20 chapter 12.3 uses the revised letter-writing AI lecture and pres
 
  test("A1 Chapter 13 weather workbook uses the new AI lecture", () => {
    const resources = getLessonVideoResources("A1", 21, {day: 21, chapter: "13"});
-   expect(resources).toEqual(expect.arrayContaining([expect.objectContaining({key: "ai-grammar-video", url: "https://youtu.be/O5uYgPAF1s0"})]));
+   expect(resources).toEqual(expect.arrayContaining([expect.objectContaining({key: "ai-grammar-video", chapter: "13", url: "https://youtu.be/O5uYgPAF1s0"})]));
    expect(resources.some(resource => resource.url.includes("iLnCuTEoWec"))).toBe(false);
+ });
+
+ test("A2 Day 21 does not receive the A1 weather lecture", () => {
+   const resources = getLessonVideoResources("A2", 21);
+   expect(resources.some(resource => resource.url.includes("O5uYgPAF1s0"))).toBe(false);
+   expect(resources.some(resource => resource.url === "https://youtu.be/iLnCuTEoWec")).toBe(true);
  });
