@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import SpeakingMindMap from "./SpeakingMindMap";
+import { B1_CLASS_PRESENTATION_CARDS } from "../data/b1ClassPresentationCards";
 import {
   a2SpeakingMindMaps,
   getA2SpeakingMindMap,
@@ -173,4 +174,35 @@ test("all 28 canonical A2 maps provide four sets of three useful speaking phrase
       branch.practicePhrases.forEach(phrase => expect(phrase).not.toBe(branch.label));
     });
   });
+});
+
+test("regular B1 presentation cards retain their outline and one complete model answer", () => {
+  expect(Object.keys(B1_CLASS_PRESENTATION_CARDS)).toHaveLength(27);
+  expect(B1_CLASS_PRESENTATION_CARDS[23]).toBeUndefined();
+  Object.values(B1_CLASS_PRESENTATION_CARDS).forEach(card => {
+    expect(card.branches.length).toBeGreaterThanOrEqual(5);
+    card.branches.forEach(branch => {
+      expect(branch.practicePhrases).toHaveLength(3);
+      expect(new Set(branch.practicePhrases).size).toBe(3);
+    });
+    expect(card.modelAnswer).toBe(card.branches.map(b => b.modelSentence).join("\n\n"));
+  });
+});
+
+test("B1 compact speaking tree uses the six existing Day 14 presentation points", async () => {
+  const card = B1_CLASS_PRESENTATION_CARDS[14];
+  const config = {level: "B1", day: 14, title: "Digitales Lernen", centralQuestion: card.prompt,
+    branches: card.branches.map(b => ({...b, keywords:[b.label], sentenceStarter:b.starter})),
+    extraHelp: {modelAnswer: card.modelAnswer}};
+  render(<SpeakingMindMap config={config} compactClassPractice />);
+  expect(screen.getAllByTestId("mind-map-connection")).toHaveLength(6);
+  expect(screen.getAllByText(card.prompt)).toHaveLength(1);
+  const help = screen.getByRole("article", {name:"Key points and sample answer"});
+  expect(within(help).getAllByRole("listitem")).toHaveLength(18);
+  expect(help.querySelector("details")).not.toHaveAttribute("open");
+  expect(screen.getAllByText("Show sample answer")).toHaveLength(1);
+  expect(screen.queryByText("Expand speaking help")).not.toBeInTheDocument();
+  const button = screen.getByRole("button", {name:/Vorteile/});
+  await userEvent.click(button);
+  expect(button).toHaveAttribute("aria-pressed","true");
 });
