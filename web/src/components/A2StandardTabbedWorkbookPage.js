@@ -168,9 +168,9 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreib
   const hoerenAudioKey = String(listeningConfig?.audioKey || "").trim();
   const hoerenAudioUrl = listeningConfig?.audioUrl || "";
   const hoerenQuestions = listeningConfig?.questions || [];
-  // Keep recorded teacher lectures for Days 16–18 available inside their
+  // Keep recorded teacher lectures for Days 15–18 available inside their
   // direct workbooks as well as the Course Book; AI grammar and Hören are separate.
-  const inlineTeacherLecture = [16, 17, 18].includes(Number(day))
+  const inlineTeacherLecture = (Number(day) === 15 || [16, 17, 18].includes(Number(day)))
     ? getTeacherLectureVideoResources("A2", day)[0] || null
     : null;
   const inlineTeacherVideoId = extractYouTubeId(inlineTeacherLecture?.url);
@@ -219,6 +219,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreib
               : (showHoeren ? "Today: Sprechen in class, then Lesen and Hören. Schreiben is not required." : "Today: Sprechen in class, then Lesen. Schreiben is not required.")} Choose a tab to switch sections.</p>
             {inlineTeacherLecture ? (
               <details
+                data-a2-day15-teacher-lecture={Number(day) === 15 ? "true" : undefined}
                 data-a2-day16-teacher-lecture={Number(day) === 16 ? "true" : undefined}
                 data-a2-day17-teacher-lecture={Number(day) === 17 ? "true" : undefined}
                 data-a2-day18-teacher-lecture={Number(day) === 18 ? "true" : undefined}
