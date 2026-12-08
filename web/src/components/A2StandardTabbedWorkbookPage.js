@@ -9,7 +9,7 @@ import WorkbookDayMusic from "./WorkbookDayMusic";
 import CourseInlinePracticePanel from "./CourseInlinePracticePanel";
 import SpeakingMindMap from "./SpeakingMindMap";
 import PresentationPreparation from "./PresentationPreparation";
-import { A2B1WorkbookGuidance, WorkbookSubmissionReminder } from "./A2B1WorkbookGuidance";
+import { WorkbookSubmissionReminder } from "./A2B1WorkbookGuidance";
 import { getA2SpeakingMindMap } from "../data/speakingMindMaps/a2";
 import { styles } from "../styles";
 import {
@@ -19,7 +19,6 @@ import {
 } from "./StandardWorkbookComponents";
 import { A2B1GrammarNotesTab } from "./A2B1WorkbookGrammarNotes";
 import {
-  A2SecondStageSpeakingUpgrade,
   A2SecondStageWritingUpgrade,
 } from "./A2SecondStageLearningUpgrade";
 import A2GoetheWritingTaskCard from "./A2GoetheWritingTaskCard";
@@ -37,7 +36,6 @@ const tabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR;
 
 const card = { ...styles.card, display: "grid", gap: 12 };
 const sectionTitle = { margin: 0, fontSize: "1.1rem" };
-const listSpacing = { margin: 0, paddingLeft: 20, lineHeight: 1.7 };
 const questionCardStyle = { border: "1px solid #e5e7eb", borderRadius: 10, padding: 12, background: "#fff", display: "grid", gap: 6 };
 const defaultImages = {
   sprechen: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80",
@@ -145,7 +143,7 @@ const ProtectedA2ListeningAudio = ({ day, audioKey }) => {
 const HeroImage = ({ type, alt }) => <img src={defaultImages[type] || defaultImages.sprechen} alt={alt} loading="lazy" style={{ width: "100%", borderRadius: 10, maxHeight: 260, objectFit: "cover" }} />;
 const QuestionList = ({ questions = [] }) => <div style={{ display: "grid", gap: 10 }}>{questions.map((question, index) => <div key={`${question.stem}-${index}`} style={questionCardStyle}><strong>{index + 1}. {question.stem}</strong>{(question.options || []).map((option) => <span key={option}>{option}</span>)}</div>)}</div>;
 
-const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbookId, sprechenContent, showSpeakingTaskCard = true, mindMapOnlySpeaking = false, schreibenTask, schreibenContent, schreibenPlaceholder = "Liebe/r ...\n\nich schreibe, weil ...", showWorkbookGuidance = true }) => {
+const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreibenTask, schreibenContent, schreibenPlaceholder = "Liebe/r ...\n\nich schreibe, weil ..." }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const listeningConfig = getA2ListeningTask(day);
@@ -266,20 +264,16 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, topicPrompt, workbo
             ariaLabel={`A2 Day ${day} workbook sections`}
             renderLegacyGrammarPanel={false}
           />
-            {attemptState !== "active" && !["overview", "game", "submit"].includes(displayedActiveTab) && (
+            {attemptState !== "active" && !["overview", "game", "submit", "sprechen"].includes(displayedActiveTab) && (
               <StudyPartner level="A2" key={assignmentKey} lesson={{ kind: "assignment", day, chapter: assignmentKey.startsWith("A2-") ? assignmentKey.slice(3) : chapter, title, assignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: "Listening preparation", music: "Music" })[displayedActiveTab] || ""} />
             )}
-          {showWorkbookGuidance && displayedActiveTab === "sprechen" ? <A2B1WorkbookGuidance /> : null}
 
           {displayedActiveTab === "grammar" && <div style={card}><A2B1GrammarNotesTab level="A2" day={day} />{attemptState !== "active" && <A2CurriculumPractice key={day} day={day} />}</div>}
 
           {displayedActiveTab === "sprechen" && <div style={card}>
             <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
-            <p>Use the speaking map as an example of how your speaking exam may look. Prepare all the points before class using the presentation button below. Your teacher will use your saved points during class.</p>
             <PresentationPreparation level="A2" day={day} />
-            {mindMapOnlySpeaking ? null : <A2SecondStageSpeakingUpgrade day={day} />}
-            {sprechenContent ? sprechenContent : <><SpeakingMindMap config={getA2SpeakingMindMap(day)} />{!mindMapOnlySpeaking && showSpeakingTaskCard ? <WorkbookTaskCard eyebrow="Speaking practice" title={topicPrompt || title} practiceOnly><p style={{ margin: 0 }}>Prepare a short A2 answer. Use a simple structure: Einleitung → 2–3 details → example → short ending.</p><ul style={listSpacing}><li>Use connectors like <strong>und</strong>, <strong>oder</strong>, <strong>weil</strong>, <strong>deshalb</strong>.</li><li>Speak clearly for 30–60 seconds.</li><li>This part is practice only; submit required final answers in the Submit tab.</li></ul></WorkbookTaskCard> : null}</>}
-            <CourseInlinePracticePanel type="speaking" />
+            <SpeakingMindMap config={getA2SpeakingMindMap(day)} compactClassPractice />
           </div>}
 
           {writingRequired && displayedActiveTab === "schreiben" && <div style={card}>
