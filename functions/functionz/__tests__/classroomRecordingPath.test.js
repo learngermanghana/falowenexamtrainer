@@ -13,6 +13,7 @@ test.each([
  ['b1/26/audio-url','a2/day-26/reiseprobleme-und-losungen.mp3'],
  ['b1/27/audio-url','b1/day-27/umweltfreundlich-im-alltag.mp3'],
  ['a2/14/audio-url','a2/day-14/falowen-a2-hoeren-beruf-und-karriere.mp3'],
+ ['a2/15/audio-url','a2/day-15/falowen-a2-hoeren-mein-lieblingssport.mp3'],
  ['a2/7/audio-url','a2/day-07/eine-wohnung-suchen.mp3'],
  ['a2/1/audio-url','a2/day-01/small-talk.mp3'],
  ['a2/17/audio-url','a2/day-17/apotheken-detektiv.mp3'],
@@ -25,5 +26,7 @@ test('rejects arbitrary keys and enforces staff auth',async()=>{
  expect((await request('swahili-b1/27/audio-url?key=other.mp3')).code).toBe(400);
  expect((await request('swahili-b1/1/audio-url')).code).toBe(404);
  expect((await request('swahili-b1/27/audio-url',false)).code).toBe(403);
+ expect((await request('a2/15/audio-url',false)).code).toBe(403);
+ expect((await request('a2/15/audio-url?key=other.mp3')).code).toBe(400);
  expect((await request('swahili-b1/27/audio-url',true,false)).code).toBe(401);
 });

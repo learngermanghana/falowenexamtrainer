@@ -22,7 +22,7 @@ test("verified welcome uses the same id on retries and does not send when alread
  const reference="12345678-1234-1234-1234-123456789abc",uid="learner",courseId="it-de";
  const order={uid,courseId,email:"learner@example.com",status:"paid",welcomeStatus:"pending",currency:"GHS",amount:49900,paidAtMs:Date.now()-1000};
  const grant={uid,courseId,reference,status:"paid",expiresAtMs:Date.now()+86400000};
- const data={"professionalOrders/"+reference:order,"professionalEnrollments/"+uid+"/courses/"+courseId:grant};
+ const data={["professionalOrders/"+reference]:order,["professionalEnrollments/"+uid+"/courses/"+courseId]:grant};
  const doc=path=>({path,get:async()=>({data:()=>data[path]}),collection:name=>collection(path+"/"+name)});
  const collection=path=>({doc:id=>doc(path+"/"+id)});
  const firestore=()=>({collection,runTransaction:async fn=>fn({get:ref=>ref.get(),update:(ref,patch)=>Object.assign(data[ref.path],patch)})});
