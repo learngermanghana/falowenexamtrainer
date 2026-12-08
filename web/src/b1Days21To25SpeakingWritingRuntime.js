@@ -74,7 +74,7 @@ const addSpeakingExamples = (root, day) => {
   const examples = SPEAKING_EXAMPLES[day];
   if (!examples) return 0;
   const section = findSection(root, /Teil 1[\s\S]{0,80}(Sprechen|Beruf kennen)/i);
-  if (!section) return 0;
+  if (!section || section.closest('[data-b1-compact-speaking="true"]')) return 0;
 
   let changed = 0;
   Object.entries(examples).forEach(([title, example]) => {
