@@ -3,6 +3,15 @@
   "source": "Falowen Admin original course-song drafts; reference text, NOT verified against individual MP3 recordings",
   "tracks": [
     {
+      "level": "B2",
+      "day": 1,
+      "assignmentKey": "B2-1.1",
+      "title": "Weniger ist mehr",
+      "recordingObjectKey": "music/b2/day-01/Weniger ist mehr.mp3",
+      "publishUntimedReference": true,
+      "lyrics": "[Intro]\nOh, weniger ist mehr\nUnsere Erde braucht uns sehr\n\n[Chorus]\nWir können etwas ändern,\nindem wir Müll vermeiden.\nWir können Ressourcen schonen,\num unsere Welt zu schützen.\n\n[Verse 1]\nIch nehme meine Tasche mit,\nverzichte gern auf Plastik.\nIch benutze Mehrwegflaschen,\nstatt neue Flaschen zu kaufen.\n\n[Pre-Chorus]\nDadurch, dass wir Dinge reparieren,\nmüssen wir weniger produzieren.\n\n[Chorus]\nWir können etwas ändern,\nindem wir Müll vermeiden.\nWir können Ressourcen schonen,\num unsere Welt zu schützen.\n\nWir übernehmen Verantwortung,\ndamit die Erde sauber bleibt.\nWir leisten einen kleinen Beitrag,\nder uns die Zukunft schöner macht.\n\n[Verse 2]\nWir planen unseren Einkauf,\nsodass weniger übrig bleibt.\nWir verwenden Dinge wieder,\nwodurch weniger Müll entsteht.\n\nWir treffen bewusste Entscheidungen,\nergreifen nachhaltige Maßnahmen.\nNicht alles muss neu sein,\nauch alte Dinge können wertvoll sein.\n\n[Bridge]\nWie? Indem wir Müll vermeiden.\nWozu? Um die Umwelt zu schützen.\nMit welcher Folge? Weniger Abfall.\nGemeinsam können wir etwas bewirken.\n\n[Final Chorus]\nWir können etwas ändern,\nindem wir Müll vermeiden.\nWir können Ressourcen schonen,\num unsere Welt zu schützen.\n\nWir übernehmen Verantwortung,\ndamit die Erde sauber bleibt.\nWir leisten einen kleinen Beitrag,\nfür eine bessere Zukunft.\n\n[Outro]\nOh, weniger ist mehr.\nEine neue Zukunft schaffen wir."
+    },
+    {
       "level": "A1",
       "day": 0,
       "assignmentKey": "A1-Tutorial",
