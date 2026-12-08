@@ -19,6 +19,7 @@ const requiredMarkers = {
   ],
   "web/src/data/lessonVideoDictionary.js": [
     'https://youtu.be/m8FnTId0xpI',
+    'https://youtu.be/O5uYgPAF1s0',
     'url: "https://youtu.be/PP38eObAMh8"',
   ],
   "web/src/components/ObjectsAndColorsPage.js": [
