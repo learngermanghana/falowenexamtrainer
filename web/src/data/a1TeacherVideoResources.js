@@ -19,7 +19,7 @@ const A1_TEACHER_VIDEO_ENTRIES = [
   [18, "12.1", "Two-Case Prepositions", "https://youtu.be/dCgWeHm0TL0"],
   [19, "5.9", "Goethe A1 Speaking Confidence Lab", "https://youtu.be/ceLJmmtpQOM"],
   [20, "12.3", "Introduction to Letter Writing", "https://youtu.be/mgfauvqhoCI"],
-  [21, "13", "Weather", "https://youtu.be/7m2fssEbTd8"],
+  [21, "13", "Weather", "https://youtu.be/mneLozvNFa0"],
   [22, "14.1", "Health and Body Parts", "https://youtu.be/qHwczAnb9lA"],
 ];
 
