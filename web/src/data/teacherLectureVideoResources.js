@@ -23,7 +23,7 @@ const TEACHER_LECTURE_VIDEO_ENTRIES = {
     12: [{ chapter: "5.12", topic: "Mein Traumberuf", tutor_lecture_video: "https://youtu.be/YY_Ba_vw6Po" }],
     13: [{ chapter: "5.13", topic: "Ein Vorstellungsgespräch", tutor_lecture_video: "https://youtu.be/eC8CgybIblo" }],
     14: [{ chapter: "5.14", topic: "Beruf und Karriere", tutor_lecture_video: "https://youtu.be/peuEAMRsFKI" }],
-    15: [{ chapter: "6.15", tutor_lecture_video: "" }],
+    15: [{ chapter: "6.15", topic: "Mein Lieblingssport", tutor_lecture_video: "https://youtu.be/-F4YM-HFDPs" }],
     16: [{ chapter: "6.16", topic: "Wohlbefinden und Entspannung", tutor_lecture_video: "https://youtu.be/WZVEQ9jRONw" }],
     17: [{ chapter: "6.17", topic: "In die Apotheke gehen", tutor_lecture_video: "https://youtu.be/5pHPl8onjj0" }],
     18: [{ chapter: "7.18", topic: "Die Bank anrufen", tutor_lecture_video: "https://youtu.be/bPqDeZXwXm4" }],

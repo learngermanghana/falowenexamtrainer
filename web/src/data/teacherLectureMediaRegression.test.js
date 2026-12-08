@@ -291,3 +291,13 @@ describe("teacher lecture media regressions", () => {
     expect(resources.map((resource) => resource.url)).toEqual(urls);
   });
 });
+
+
+test("A2 Day 15 Chapter 6.15 exposes the requested Mein Lieblingssport teacher lecture", () => {
+  const url = "https://youtu.be/-F4YM-HFDPs";
+  expect(getTeacherLectureVideoResources("A2", 15)).toEqual([expect.objectContaining({chapter: "6.15", url})]);
+  const lesson = normalizeA2B1Lesson({day: 15, chapter: "6.15", topic: "Mein Lieblingssport", assignmentId: "A2-6.15"}, "A2");
+  expect(lesson.resources.teacherVideo).toEqual(expect.objectContaining({chapter: "6.15", url}));
+  expect(lesson.resources.videos.filter(video => /teacher|tutor lecture/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual([url]);
+  expect(lesson.resources.aiVideo?.url).not.toBe(url);
+});
