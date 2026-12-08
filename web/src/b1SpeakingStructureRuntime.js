@@ -266,7 +266,7 @@ const addSpeakingIdeaExamples = (root = document) => {
   const speakingSection = Array.from(root.querySelectorAll("section")).find((section) =>
     /Teil 1\s*[·-]\s*(Sprechen|Beruf kennen)/i.test(String(section.textContent || "")),
   );
-  if (!speakingSection) return 0;
+  if (!speakingSection || speakingSection.closest('[data-b1-compact-speaking="true"]')) return 0;
 
   let changed = 0;
   Object.entries(examples).forEach(([title, example]) => {
@@ -347,7 +347,7 @@ export const standardizeB1SpeakingStructures = (root = document) => {
   headings.forEach((heading) => {
     const section = findSpeakingSection(heading);
     const oldList = heading.nextElementSibling;
-    if (!section || !oldList || !["OL", "UL"].includes(oldList.tagName)) return;
+    if (!section || section.closest('[data-b1-compact-speaking="true"]') || !oldList || !["OL", "UL"].includes(oldList.tagName)) return;
 
     if (heading.dataset.b1StandardSpeakingStructure !== "true") {
       const standardList = buildStandardList(oldList);

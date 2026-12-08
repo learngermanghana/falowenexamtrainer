@@ -117,7 +117,7 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
   const firstBranchId = safeConfig.speakingRoute[0] || safeConfig.branches[0]?.id || "";
   const level = String(safeConfig.level || "").toUpperCase();
   const isA2 = level === "A2";
-  const compact = isA2 && compactClassPractice;
+  const compact = ["A2", "B1"].includes(level) && compactClassPractice;
   const [selectedBranchId, setSelectedBranchId] = useState(firstBranchId);
   const [helpOpen, setHelpOpen] = useState(isA2 && !compact);
   const focusModeEnabled = !compact && (safeConfig.focusMode !== undefined ? Boolean(safeConfig.focusMode) : ["A2", "B1"].includes(level));
@@ -147,7 +147,7 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
 
   return (
     <section aria-label={`${safeConfig.title} interactive brain map`} className="speaking-mind-map" data-speaking-mind-map data-level={safeConfig.level} data-focus-mode={focusModeEnabled ? "true" : "false"} data-help-open={helpOpen ? "true" : "false"}>
-      <header className="speaking-mind-map__header"><div>{!compact && <span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span>}<h3>{compact ? "Interactive speaking tree" : "Präsentationsübung"}</h3><p>{compact ? "Select a point for help. Prepare all four points in your own words." : "Select a branch to explore useful words and example sentences."}</p></div></header>
+      <header className="speaking-mind-map__header"><div>{!compact && <span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span>}<h3>{compact ? "Interactive speaking tree" : "Präsentationsübung"}</h3><p>{compact ? `Select a point for help. Prepare all ${isA2 ? "four" : safeConfig.branches.length} points in your own words.` : "Select a branch to explore useful words and example sentences."}</p></div></header>
       {<><div className="speaking-mind-map__viewport">
         <div className="speaking-mind-map__canvas" data-testid="mind-map-canvas" data-mobile-layout="vertical-connected">
           <svg className="speaking-mind-map__connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -176,13 +176,13 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
             return <div key={branch.id} aria-current={active ? "true" : undefined} style={{ padding: 12, border: active ? "2px solid #2563eb" : "1px solid #cbd5e1", borderRadius: 10, minWidth: 0 }}>
               <h4 style={{ margin: "0 0 6px" }}>{branch.label}</h4>
               <HelpList items={branch.practicePhrases || branch.keywords} />
-              {active && <p style={{ margin: "8px 0 0" }}><strong>Sentence starter:</strong> {branch.sentenceStarter}</p>}
+              {active && branch.sentenceStarter && <p style={{ margin: "8px 0 0" }}><strong>Sentence starter:</strong> {branch.sentenceStarter}</p>}
             </div>;
           })}
         </div>
         <details className="speaking-mind-map__model" key={safeConfig.lessonId || safeConfig.day}>
           <summary>Show sample answer</summary>
-          <p>{safeConfig.extraHelp?.modelAnswer || safeConfig.branches.map((branch) => branch.modelSentence).filter(Boolean).join(" ")}</p>
+          <p style={{ whiteSpace: "pre-line" }}>{safeConfig.extraHelp?.modelAnswer || safeConfig.branches.map((branch) => branch.modelSentence).filter(Boolean).join(" ")}</p>
         </details>
       </article> : <><article id="speaking-mind-map-details" aria-label="Selected branch details" className="speaking-mind-map__details">
         <div className="speaking-mind-map__details-heading"><span className="speaking-mind-map__details-number">{safeConfig.branches.findIndex((branch) => branch.id === selectedBranch.id) + 1}</span><div><span className="speaking-mind-map__eyebrow">Useful phrases</span><h4>{selectedBranch.label}</h4></div></div>

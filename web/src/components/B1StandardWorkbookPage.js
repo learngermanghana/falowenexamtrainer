@@ -26,6 +26,8 @@ import B1Day26MatchingReading from "./B1Day26MatchingReading";
 import InlineReadingTranslations from "./InlineReadingTranslations";
 import PublishedHoerenPractice from "./PublishedHoerenPractice";
 import PresentationPreparation from "./PresentationPreparation";
+import SpeakingMindMap from "./SpeakingMindMap";
+import { B1_CLASS_PRESENTATION_CARDS } from "../data/b1ClassPresentationCards";
 
 const card = {
   ...styles.card,
@@ -274,6 +276,8 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
 
 
   const speaking = config.speaking || {};
+  const presentationCard = B1_CLASS_PRESENTATION_CARDS[config.day];
+  const compactSpeaking = Boolean(presentationCard);
   const { writing, reading } = resolveB1CanonicalAssignmentSections(config);
   const lessonProfile = getA2B1LessonProfile("B1", config.day);
   const resolvedAssignmentKey = lessonProfile?.assignmentKey || config.assignmentKey;
@@ -330,10 +334,10 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   ariaLabel={`B1 Day ${config.day} workbook sections`}
                 />
 
-                  {attemptState !== "active" && attemptState !== "loading" && !["overview", "game", "submit"].includes(resolvedActiveTab) && (
+                  {attemptState !== "active" && attemptState !== "loading" && !["overview", "game", "submit"].includes(resolvedActiveTab) && !(compactSpeaking && resolvedActiveTab === "sprechen") && (
                     <StudyPartner level="B1" key={resolvedAssignmentKey} lesson={{ kind: "assignment", day: config.day, chapter: String(resolvedAssignmentKey || "").startsWith("B1-") ? resolvedAssignmentKey.slice(3) : config.chapter, title: config.title, assignmentKey: resolvedAssignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: part4Profile?.label || "Listening preparation", music: "Music" })[resolvedActiveTab] || ""} />
                   )}
-                <A2B1WorkbookGuidance level="B1" />
+                {!(compactSpeaking && resolvedActiveTab === "sprechen") && <A2B1WorkbookGuidance level="B1" />}
           
                 {resolvedActiveTab === "grammar" && (
                   <section style={card}>
@@ -341,12 +345,22 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                   </section>
                 )}
           
-                {resolvedActiveTab === "sprechen" && <section style={card}><h2 style={sectionTitle}>Prepare for your class presentation</h2><p>Use the speaking map as an example of how your speaking exam may look. Prepare your points before class using the presentation button below. Your teacher will use your saved points during class.</p><PresentationPreparation level="B1" day={config.day} /></section>}
-                {renderSections && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
+                {resolvedActiveTab === "sprechen" && <section style={card} data-b1-compact-speaking={compactSpeaking ? "true" : undefined}>
+                  <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
+                  <PresentationPreparation level="B1" day={config.day} />
+                  {compactSpeaking && <SpeakingMindMap compactClassPractice config={{
+                    level: "B1", day: config.day, lessonId: `b1-class-presentation-${config.day}`, title: config.title,
+                    centralQuestion: presentationCard.prompt,
+                    branches: presentationCard.branches.map(point => ({ ...point, keywords: [point.label], sentenceStarter: point.starter })),
+                    speakingRoute: presentationCard.branches.map(point => point.id),
+                    extraHelp: { modelAnswer: presentationCard.modelAnswer },
+                  }} />}
+                </section>}
+                {renderSections && !(compactSpeaking && resolvedActiveTab === "sprechen") && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
                   React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, listening, lessonProfile })
                 ) : (
                   <>
-                {resolvedActiveTab === "sprechen" && (
+                {resolvedActiveTab === "sprechen" && !compactSpeaking && (
                   <section style={card}>
                     <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
                     <WorkbookTaskCard
