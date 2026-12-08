@@ -145,3 +145,32 @@ test("registry validation rejects incomplete configuration", () => {
     validateSpeakingMindMapConfig({ level: "A2", day: 99, branches: [] }),
   ).toBe(false);
 });
+
+test.each([1, 15, 16, 28])("compact classroom speaking Day %i has exactly four useful points and one sample", async (day) => {
+  const config = getA2SpeakingMindMap(day);
+  render(<SpeakingMindMap config={config} compactClassPractice />);
+  expect(screen.getAllByText(config.centralQuestion)).toHaveLength(1);
+  expect(screen.getAllByTestId("mind-map-connection")).toHaveLength(4);
+  const help = screen.getByRole("article", { name: "Key points and sample answer" });
+  expect(within(help).getAllByRole("listitem")).toHaveLength(12);
+  expect(screen.getAllByText("Show sample answer")).toHaveLength(1);
+  expect(help.querySelector("details")).not.toHaveAttribute("open");
+  expect(within(help).getByText(config.extraHelp.modelAnswer)).toBeInTheDocument();
+  expect(screen.queryByText("Collapse speaking help")).not.toBeInTheDocument();
+  expect(screen.queryByText("Show model sentence")).not.toBeInTheDocument();
+  const next = screen.getByRole("button", {name: new RegExp(config.branches[1].label, "i")});
+  await userEvent.click(next);
+  expect(next).toHaveAttribute("aria-pressed", "true");
+  expect(within(help).getByText(config.branches[1].sentenceStarter, {exact: false})).toBeInTheDocument();
+});
+
+test("all 28 canonical A2 maps provide four sets of three useful speaking phrases", () => {
+  a2SpeakingMindMaps.forEach(config => {
+    expect(config.branches).toHaveLength(4);
+    config.branches.forEach(branch => {
+      expect(branch.practicePhrases).toHaveLength(3);
+      expect(new Set(branch.practicePhrases).size).toBe(3);
+      branch.practicePhrases.forEach(phrase => expect(phrase).not.toBe(branch.label));
+    });
+  });
+});
