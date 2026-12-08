@@ -28,6 +28,25 @@ describe("workbook page chrome ownership", () => {
     ).toBe(false);
   });
 
+  test("does not stack universal navigation under any unified B2 workbook tab", () => {
+    for (let day = 1; day <= 28; day += 1) {
+      for (const view of ["learn", "grammar", "lesen", "hoeren", "speak", "write", "review", "music", "game", "references", "workbook"]) {
+        expect(shouldUseUniversalWorkbookNavigator({
+          pathname: `/campus/course/lesson/B2/${day}`,
+          search: `?radio=done&view=${view}`,
+        })).toBe(false);
+      }
+      expect(shouldUseUniversalWorkbookNavigator({pathname: `/campus/course/lesson/b2/${day}/`})).toBe(false);
+    }
+    expect(shouldUseUniversalWorkbookNavigator({
+      pathname: "/campus/course/lesson/B2/1",
+      search: "?chapter=1.1&radio=done&view=lesen",
+    })).toBe(false);
+    expect(shouldUseUniversalWorkbookNavigator({pathname: "/campus/course/lesson/B2/0"})).toBe(true);
+    expect(read("SelfLearningLessonRegistry.js")).toContain("day >= 1 && day <= 28");
+    expect(read("B2UnifiedGuidedWorkbookPage.js")).toContain("getB2CoreNavigation(day)");
+  });
+
   test("does not add previous/next course chrome to the terminal A1 final mock", () => {
     expect(
       shouldUseUniversalWorkbookNavigator({
