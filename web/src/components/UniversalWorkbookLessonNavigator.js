@@ -181,6 +181,10 @@ const TERMINAL_COURSE_ROUTES = new Set([
 export const shouldUseUniversalWorkbookNavigator = ({ pathname = "", search = "" } = {}) => {
   const normalizedPath = String(pathname || "").replace(/\/+$/, "").toLowerCase();
   if (TERMINAL_COURSE_ROUTES.has(normalizedPath)) return false;
+  // B2 Days 1–28 own core-chapter navigation in B2UnifiedGuidedWorkbookPage.
+  // Do not append a second, sequential-day navigator on any of their tabs.
+  const b2Lesson = normalizedPath.match(/^\/campus\/course\/lesson\/b2\/(\d+)$/);
+  if (b2Lesson && Number(b2Lesson[1]) >= 1 && Number(b2Lesson[1]) <= 28) return false;
   return !getA2B1WorkbookExperienceContext(pathname, search);
 };
 
