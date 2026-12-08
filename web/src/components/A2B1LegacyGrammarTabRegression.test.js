@@ -103,7 +103,8 @@ describe("A2/B1 legacy workbook grammar-tab regression", () => {
     [day10, day11].forEach((source) => expect(source).toContain("showWorkbookGuidance={false}"));
     expect(standard).toContain('displayedActiveTab === "grammar"');
     expect(standard).toContain('displayedActiveTab === "sprechen"');
-    expect(standard).toContain('showWorkbookGuidance && displayedActiveTab === "sprechen" ? <A2B1WorkbookGuidance /> : null');
+    expect(standard).not.toContain('<A2B1WorkbookGuidance');
+    expect(standard).toContain('<SpeakingMindMap config={getA2SpeakingMindMap(day)} compactClassPractice />');
     expect(day11).not.toContain('useState("sprechen")');
   });
 
