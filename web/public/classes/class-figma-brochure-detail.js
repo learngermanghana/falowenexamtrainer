@@ -10,8 +10,9 @@
   var params = new URLSearchParams(window.location.search);
   var isClassPath = /^\/classes\/[^/]+$/.test(pathname) && pathname !== "/classes/index.html";
   var isOpenClass = params.get("open") === "1" || params.get("view") === "details" || params.get("details") === "1";
-  if (!isClassPath && !isOpenClass) return;
-  document.body.classList.add("figma-brochure-detail");
+  var unified = Boolean(window.FalowenUnifiedCatalogueMode);
+  if (!isClassPath && !isOpenClass && !unified) return;
+  if (!unified) document.body.classList.add("figma-brochure-detail");
 
   var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var levelNames = {
@@ -190,6 +191,8 @@
     appendText(priceCopy, "span", "figma-brochure-overline", "COURSE FEE");
     var price = appendText(priceCopy, "strong", "figma-brochure-price", "Check class fee");
     price.id = "figmaBrochurePrice";
+    var usdPrice = appendText(priceCopy, "small", "figma-brochure-fee-note", "");
+    usdPrice.hidden = true;
     priceRow.appendChild(priceCopy);
     var mode = appendText(priceRow, "span", "figma-brochure-mode", "Live class");
     mode.id = "figmaBrochureMode";
@@ -220,41 +223,45 @@
       update: function (course) {
         if (!course || !course.level) return;
         var isSelf = course.availability === "always" || course.isSelfLearning;
+        var kiswahili = /^(swahili|kiswahili)$/i.test(course.language || "");
+        var languageName = kiswahili ? "Kiswahili" : "German";
         var level = String(course.level).toUpperCase();
         var statusLabel = enrollmentStatus(course);
         status.textContent = statusLabel;
         status.classList.toggle("is-enquiry", statusLabel.indexOf("ENQUIRE") >= 0);
-        levelPill.textContent = (course.language || "German").toUpperCase() + " · " +
+        levelPill.textContent = languageName.toUpperCase() + " · " +
           (isSelf ? "SELF-LEARNING" : (levelNames[level] || level));
-        kicker.textContent = String(course.title || level + " German class").toUpperCase();
+        kicker.textContent = String(course.title || level + " " + languageName + " class").toUpperCase();
         const start = formatBrochureDate(course.startDate);
         const isFuture = start && course.startDate > new Date().toISOString().slice(0, 10);
         datePill.textContent = start ? (isFuture ? "Starts " : "Started ") + start : "";
         datePill.hidden = !start;
         heading.textContent = isSelf
-          ? "Learn German on your schedule."
-          : (titles[level] || "Learn German with confidence.");
+          ? "Learn " + languageName + " on your schedule."
+          : kiswahili ? "Start speaking Kiswahili with confidence." : (titles[level] || "Learn German with confidence.");
         intro.textContent = isSelf
           ? "Practise independently with Falowen lessons and learning tools, with the support available for your programme."
-          : "A structured " + level + " German course with live teaching, guided practice and the Falowen learning platform — all working together.";
+          : "A structured " + level + " " + languageName + " course with live teaching, guided practice and the Falowen learning platform — all working together.";
         var cost = Number(course.tuitionGhs);
         price.textContent = Number.isFinite(cost) && cost > 0
           ? "GHS " + cost.toLocaleString("en-GH")
           : "Fee on request";
+        usdPrice.textContent = course.indicativeUsd || (typeof window.FalowenBrochureUsd === "function" ? window.FalowenBrochureUsd(cost) : "") || "";
+        usdPrice.hidden = !usdPrice.textContent;
         mode.textContent = isSelf ? "Self-learning" : /hybrid/i.test(String(course.format || "")) ? "Hybrid" : "Live class";
 
         var meeting = formatMeeting(course);
         factElements[0].title.textContent = meeting.days;
         factElements[0].caption.textContent = meeting.times === "Schedule pending"
           ? meeting.times
-          : meeting.times + (isSelf ? "" : " · Ghana time");
+          : meeting.times + (isSelf ? "" : " · " + (kiswahili ? course.timezone || "Africa/Accra" : "Ghana time"));
         factElements[1].title.textContent = isSelf
           ? "Online self-learning"
           : (course.location || "Venue to be announced");
         factElements[1].caption.textContent = isSelf
           ? "Learn from wherever you are"
           : /hybrid|online/i.test(String(course.format || ""))
-            ? "Join in person or live online"
+            ? (kiswahili ? String(course.format || "Live class") : "Join in person or live online")
             : String(course.format || "See class details below");
         factElements[2].title.textContent = /record/i.test(String(course.format || ""))
           ? "Recorded lesson access"
@@ -279,6 +286,12 @@
         schedule.rel = hasSchedule ? "noopener noreferrer" : "";
         schedule.hidden = isSelf;
         var href = safeRegistrationLink();
+        if(kiswahili){
+          links.querySelectorAll("a").forEach(function(item){item.hidden = ["Fees","Reviews","FAQs"].includes(item.textContent);});
+          register.href = href;
+          var download = document.getElementById("downloadBrochureButton");
+          if(download && !actions.contains(download)) {download.className = "figma-brochure-secondary";actions.appendChild(download);}
+        }
         register.href = href;
         registerNav.href = href;
         // Legacy brochure cleanup scripts hide other signup links. These two are
@@ -296,14 +309,16 @@
           register.textContent = "Register now →";
           registerNav.textContent = "Register now →";
         }
-        priceNote.textContent = "Full fee in Ghana cedis. See fees, installment options and terms below.";
+        priceNote.textContent = kiswahili ? "Full fee in Ghana cedis. USD is indicative. Contact admissions for payment arrangements." : "Full fee in Ghana cedis. See fees, installment options and terms below.";
       }
     };
   }
 
   function sync(event) {
     var course = event?.detail?.course || window.currentBrochureCourse;
-    if (!course || !course.level) return;
+    if (!course || !course.level || (unified && (!event?.detail?.course || !/^(swahili|kiswahili)$/i.test(course.language || "")))) return;
+    document.body.classList.add("figma-brochure-detail");
+    if(unified) document.body.classList.add("uc-shared-brochure");
     renderShell();
     window.__falowenFigmaBrochure?.update(course);
   }
