@@ -208,7 +208,35 @@
     `).join("");
   }
 
+  // Reuse the existing brochure styles, A4 canvas renderer and PDF/print pipeline.
+  // Do not inherit German-only payment plans, testimonials or classroom details.
+  function buildKiswahiliBrochure(data) {
+    const wrapper = document.createElement("div");
+    wrapper.id = "falowenPdfBrochure";
+    wrapper.setAttribute("aria-hidden", "true");
+    const rows = data.meetings.length ? data.meetings.map(m=>`<tr><td>${escapeHtml(m.day)}</td><td>${escapeHtml(m.time)}</td><td>${escapeHtml(data.mode)}</td></tr>`).join("") : '<tr><td colspan="3">Schedule to be announced</td></tr>';
+    const facts = [data.dates, data.location, data.teacher ? "Teacher: "+data.teacher : "", data.sessions ? data.sessions+" sessions" : "", data.sessionMinutes ? data.sessionMinutes+" minutes per session" : ""].filter(Boolean);
+    const highlights = data.highlights.map(item=>`<li>${escapeHtml(item)}</li>`).join("");
+    wrapper.innerHTML = `
+      <section class="pdf-page pdf-page-one">
+        <header class="pdf-brand-row">
+          <div class="pdf-brand"><img src="/falo.png" alt="" /><div><strong>Learn Language Education Academy</strong><span>Powered by Falowen</span></div></div>
+          <div class="pdf-level-badge">Kiswahili ${escapeHtml(data.level)}</div>
+        </header>
+        <div class="pdf-hero"><div class="pdf-kicker">LIVE KISWAHILI PROGRAM</div><h1>Learn Kiswahili with Falowen</h1><p>Explore your class schedule, course fee and registration details.</p></div>
+        <section class="pdf-class-card"><div><div class="pdf-small-label">YOUR SELECTED CLASS</div><h2>${escapeHtml(data.classTitle)}</h2><p>${escapeHtml(data.mode)}</p></div><div class="pdf-meta-row">${facts.map(item=>`<span>${escapeHtml(item)}</span>`).join("")}</div></section>
+        <section class="pdf-price-card recommended"><strong>Full course fee</strong><div class="pdf-price">${escapeHtml(data.full)}</div><p>${escapeHtml(data.usd)}${data.usd?" · ":""}Payment currency: GHS. Contact admissions for payment arrangements.</p></section>
+        <section class="pdf-panel"><div class="pdf-section-title"><span>Weekly timetable</span><small>${escapeHtml(data.timezone)}</small></div><table class="pdf-table"><thead><tr><th>Day</th><th>Time</th><th>Mode</th></tr></thead><tbody>${rows}</tbody></table></section>
+        ${highlights?`<section class="pdf-panel"><div class="pdf-section-title"><span>Course highlights</span></div><ul>${highlights}</ul></section>`:""}
+        <section class="pdf-cta"><div><strong>Register for ${escapeHtml(data.classTitle)}</strong><span>${escapeHtml(data.signupUrl)}</span></div><div class="pdf-cta-url">www.falowen.app</div></section>
+        <section class="pdf-contact"><div><strong>Contact admissions</strong><span>WhatsApp ${DEFAULT_WHATSAPP} · info@falowen.app</span></div></section>
+        <footer class="pdf-page-footer"><span>Learn Language Education Academy</span><span>Page 1 of 1</span></footer>
+      </section>`;
+    return wrapper;
+  }
+
   function buildBrochure(data) {
+    if (data.language === "Kiswahili") return buildKiswahiliBrochure(data);
     const policy = data.policy || getCoursePolicy();
     const academyProfile = data.academyProfile || getAcademyProfile();
     const modes = policy.learningModes || ["In person", "Online", "Recorded lessons"];
@@ -608,7 +636,7 @@
     setButtonState(button, true, "Preparing PDF...");
     injectStyles();
     document.getElementById("falowenPdfBrochure")?.remove();
-    const data = getPageData();
+    const data = window.FalowenPublicBrochureData?.() || getPageData();
     const brochure = buildBrochure(data);
     document.body.appendChild(brochure);
 
@@ -645,6 +673,7 @@
   }
 
   function run() {
+    if (window.FalowenUnifiedCatalogueMode) return;
     injectStyles();
     ensureDownloadButton();
     polishPageCopy();
