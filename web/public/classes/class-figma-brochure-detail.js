@@ -105,6 +105,41 @@
     return { days: dayLabel, times: times };
   }
 
+  // Convert the next occurrence of each published class slot, not a fixed
+  // UTC offset. This preserves weekday changes and DST in either time zone.
+  function localTimes(course) {
+    try {
+      if (course.isSelfLearning || course.availability === "always") return "";
+      const zone = course.timezone || "Africa/Accra";
+      const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (!localZone || localZone === zone) return "";
+      const parts = new Intl.DateTimeFormat("en-GB", {timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+      const display = new Intl.DateTimeFormat("en-GB",{timeZone:localZone,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+      const asUtc = date => {const p=Object.fromEntries(parts.formatToParts(date).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);};
+      const now = Date.now();
+      const today = new Date(asUtc(new Date(now))).toISOString().slice(0,10);
+      const first = [today,course.startDate||today].sort().pop();
+      const anchor = Date.parse(first+"T00:00:00Z");
+      const result = [];
+      const toInstant=(day,time)=>{const desired=Date.parse(day+"T"+time+":00Z");let value=desired;for(let i=0;i<4;i++){const diff=desired-asUtc(new Date(value));if(!diff)break;value+=diff;}return asUtc(new Date(value))===desired?value:NaN;};
+      for(const slot of Array.isArray(course.meetingDays)?course.meetingDays:[]){
+        const weekday=dayNames.indexOf(slot.day);
+        if(weekday<0||!/^\d{2}:\d{2}$/.test(slot.startTime)||!/^\d{2}:\d{2}$/.test(slot.endTime))continue;
+        for(let i=0;i<14;i++){
+          const d=new Date(anchor+i*86400000);if(d.getUTCDay()!==weekday)continue;
+          const day=d.toISOString().slice(0,10);if(course.endDate&&day>course.endDate)break;
+          const start=toInstant(day,slot.startTime);
+          const endDay=slot.endTime<=slot.startTime?new Date(d.getTime()+86400000).toISOString().slice(0,10):day;
+          const end=toInstant(endDay,slot.endTime);
+          if(!Number.isFinite(start)||!Number.isFinite(end)||start<now||end<=start)continue;
+          result.push({start,label:display.format(new Date(start))+" – "+display.format(new Date(end))});break;
+        }
+      }
+      return result.sort((a,b)=>a.start-b.start).map(x=>x.label).join(" · ")+(result.length?" ("+localZone+"; next sessions)":"");
+    } catch (_) { return ""; }
+  }
+  window.FalowenBrochureLocalTimes=localTimes;
+
   function enrollmentStatus(course) {
     if (course.availability === "always" || course.isSelfLearning) return "START ANYTIME";
     if (course.availability === "enquiry" || course.status === "closed") return "NEXT INTAKE — ENQUIRE";
@@ -212,6 +247,8 @@
       factElements.push({ title: title, caption: caption });
     });
     summary.appendChild(facts);
+    var localNote = appendText(summary,"p","figma-brochure-fee-note","");
+    localNote.hidden = true;
     var priceNote = appendText(summary, "p", "figma-brochure-fee-note",
       "Full fee shown in Ghana cedis. Payment options and terms are detailed below.");
     content.appendChild(summary);
@@ -255,6 +292,9 @@
         factElements[0].caption.textContent = meeting.times === "Schedule pending"
           ? meeting.times
           : meeting.times + (isSelf ? "" : " · " + (kiswahili ? course.timezone || "Africa/Accra" : "Ghana time"));
+        var local = localTimes(course);
+        localNote.textContent = local ? "Your local time: " + local : "";
+        localNote.hidden = !local;
         factElements[1].title.textContent = isSelf
           ? "Online self-learning"
           : (course.location || "Venue to be announced");
