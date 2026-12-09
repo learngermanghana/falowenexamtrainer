@@ -9,6 +9,16 @@ const A1_DAY_2 = {
 };
 
 describe("getLessonVideoResources", () => {
+  test("A1 Day 22 Chapter 14.1 includes the health AI video and preserves the teacher lecture", () => {
+    const resources = getLessonVideoResources("A1", 22, { day: 22, chapter: "14.1" });
+    expect(resources).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: "a1-day22-health-body-parts-ai-video", chapter: "14.1", url: "https://youtu.be/ctPqJLYX75I" }),
+      expect.objectContaining({ chapter: "14.1", url: "https://youtu.be/qHwczAnb9lA" }),
+    ]));
+    expect(resources.filter(resource => resource.url === "https://youtu.be/ctPqJLYX75I")).toHaveLength(1);
+    expect(getLessonVideoResources("A2", 22).some(resource => resource.url === "https://youtu.be/ctPqJLYX75I")).toBe(false);
+  });
+
   test("A1 Day 15 uses the requested Imperatives AI grammar video", () => {
     expect(getLessonVideoResources("A1", 15)).toEqual([
       expect.objectContaining({
