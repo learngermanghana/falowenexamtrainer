@@ -12,10 +12,10 @@ function mount(url,data=catalogue){
  document.body.innerHTML='<main class="page"></main>';
  window.FalowenUnifiedCatalogueMode=true;
  window.FalowenLoadClassCatalog=jest.fn().mockResolvedValue(data);
- window.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({usdToGhs:12})});
+ window.FalowenLoadBrochureFx=jest.fn().mockResolvedValue({usdToGhs:12});
  window.eval(source);
 }
-afterEach(()=>{delete window.fetch;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
+afterEach(()=>{delete window.FalowenLoadBrochureFx;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
 
 test("both languages use one catalogue and filter placement links and use Kiswahili registration",async()=>{
  mount("/classes/");
@@ -47,6 +47,9 @@ test.each(["/classes/swahili/swahili-a1-dar/","/classes/#swahili-a1-dar","/class
  expect(screen.getByText(/Class time zone: Europe\/Berlin/)).toBeTruthy();
  expect(screen.getByRole("link",{name:"Register"}).getAttribute("href")).toContain("program=swahili");
  expect(screen.getByRole("button",{name:"Download brochure"})).toBeTruthy();
+ expect(screen.getByRole("button",{name:"Share class"})).toBeTruthy();
+ expect(screen.getByRole("link",{name:"Preview Day 1"}).getAttribute("href")).toBe("/swahili/day-1");
+ expect(screen.getByRole("heading",{name:"What your course includes"})).toBeTruthy();
  expect(window.FalowenPublicBrochureData()).toMatchObject({language:"Kiswahili",full:"GHS 3,000",timezone:"Europe/Berlin"});
  await screen.findByText(/250\.00 USD/);
  expect(screen.getByRole("link",{name:"Enquire on WhatsApp"}).getAttribute("href")).toContain("wa.me");
