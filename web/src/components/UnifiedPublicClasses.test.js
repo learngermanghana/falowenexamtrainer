@@ -50,6 +50,7 @@ test.each(["/classes/swahili/swahili-a1-dar/","/classes/#swahili-a1-dar","/class
  expect(screen.getByRole("button",{name:"Share class"})).toBeTruthy();
  expect(screen.getByRole("link",{name:"Preview Day 1"}).getAttribute("href")).toBe("/swahili/day-1");
  expect(screen.getByRole("heading",{name:"What your course includes"})).toBeTruthy();
+ expect(screen.getByRole("img",{name:"Dr. Ruth Ndekiro Shao"}).getAttribute("src")).toBe("/classes/media/ruth-ndekiro-shao.webp");
  expect(window.FalowenPublicBrochureData()).toMatchObject({language:"Kiswahili",full:"GHS 3,000",timezone:"Europe/Berlin"});
  await screen.findByText(/250\.00 USD/);
  expect(screen.getByRole("link",{name:"Enquire on WhatsApp"}).getAttribute("href")).toContain("wa.me");
