@@ -106,7 +106,7 @@
         var root = path === "/classes" || path === "/classes/index.html";
         var legacyDetail = params.get("open") === "1" || params.get("view") === "details" || params.get("details") === "1";
         var kiswahiliDetail = /^\/classes\/swahili\/[a-z0-9-]+$/.test(path) || (root && params.get("language") === "swahili" && params.has("class"));
-        window.FalowenUnifiedCatalogueMode = kiswahiliDetail || (root && !legacyDetail);
+        window.FalowenUnifiedCatalogueMode = kiswahiliDetail || (root && !legacyDetail && params.get("followup") !== "1");
         if (window.FalowenUnifiedCatalogueMode) {
           document.body.classList.add("unified-classes");
           document.write('<script src="/classes/brochure.js?v=unified-catalogue-1"><\/script><script src="/classes/unified-catalogue.js?v=1"><\/script>');
