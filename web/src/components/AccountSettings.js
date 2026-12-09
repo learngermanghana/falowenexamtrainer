@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { styles } from "../styles";
 import TuitionStatusCard from "./TuitionStatusCard";
 import LevelBillingPanel from "./LevelBillingPanel";
+import KiswahiliEnrollmentPanel from "./KiswahiliEnrollmentPanel";
 import {getBackendUrl} from "../services/backendUrl";
 import { managedUpgradeState, verifiedLevelBalance } from "../utils/levelUpgradeBilling";
 import MyCoursesPanel from "./MyCoursesPanel";
@@ -773,6 +774,8 @@ const AccountSettings = () => {
         <section className="fw-account-billing"><h2>Payments &amp; billing</h2><p role="status">{studentProfile?.levelEnrollmentCheckError?"Unable to verify your level balance. Refresh this page or contact Falowen before paying.":"Checking your tuition balance…"}</p></section>
       ) : activeTab === "billing" && !isUniversityRegistration && levelBillingRows.length ? (
         <LevelBillingPanel rows={levelBillingRows} user={user} paymentsEnabled={paymentsEnabled} blockedLevels={studentProfile?.blockedEnrollmentLevels||[]} grantedLevels={studentProfile?.grantedEnrollmentLevels||[]} studentProfile={studentProfile}/>
+      ) : activeTab === "billing" && isSwahili && !isUniversityRegistration && !isSecondaryCourse && studentProfile?.tuitionFee == null && !studentProfile?.className ? (
+        <KiswahiliEnrollmentPanel user={user} studentProfile={studentProfile} paymentsEnabled={paymentsEnabled}/>
       ) : activeTab === "billing" && isSecondaryCourse ? (
         <section style={{ ...styles.card, display: "grid", gap: 12, padding: 16 }} aria-label={t("enrollmentRequest.secondaryBillingTitle")}>
           <h2 style={styles.sectionTitle}>{t("enrollmentRequest.secondaryBillingTitle")}</h2>
