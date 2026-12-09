@@ -31,6 +31,9 @@ on:
       - 'web/src/components/LesenPage.js'
       - 'web/src/components/ListeningPracticeSamplePage.jsx'
       - 'web/src/components/HomeAndExamCopyCleanup.test.js'
+      - 'web/src/components/PrivateKiswahiliZoom.test.js'
+      - 'web/src/services/canonicalLiveClassServiceV5.js'
+      - 'web/src/utils/liveClassCardPresentation.js'
       - '.github/workflows/homepage-exam-copy-cleanup.yml'
   push:
     branches:
@@ -64,6 +67,9 @@ on:
       - 'web/src/components/LesenPage.js'
       - 'web/src/components/ListeningPracticeSamplePage.jsx'
       - 'web/src/components/HomeAndExamCopyCleanup.test.js'
+      - 'web/src/components/PrivateKiswahiliZoom.test.js'
+      - 'web/src/services/canonicalLiveClassServiceV5.js'
+      - 'web/src/utils/liveClassCardPresentation.js'
       - '.github/workflows/homepage-exam-copy-cleanup.yml'
 
 jobs:
@@ -81,6 +87,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - name: Homepage and exam copy regression
-        run: npx jest --runInBand --runTestsByPath src/components/HomeAndExamCopyCleanup.test.js src/components/GeneralHomeResources.test.js src/components/HomepageHighlights.test.jsx src/components/GeneralHomeFigmaLayout.test.js src/utils/homeClassSchedule.test.js src/components/FullClassCalendarPage.test.jsx src/utils/fullClassTimetableView.test.js src/components/ExamReadinessAutoLoad.test.jsx src/components/GeneralHomeFigmaLayout.test.js
+        run: npx jest --runInBand --runTestsByPath src/components/HomeAndExamCopyCleanup.test.js src/components/GeneralHomeResources.test.js src/components/HomepageHighlights.test.jsx src/components/GeneralHomeFigmaLayout.test.js src/utils/homeClassSchedule.test.js src/components/FullClassCalendarPage.test.jsx src/utils/fullClassTimetableView.test.js src/components/ExamReadinessAutoLoad.test.jsx src/components/PrivateKiswahiliZoom.test.js
       - name: Direct web compile
         run: npx vite build
