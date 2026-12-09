@@ -54,7 +54,8 @@ describe("Figma-inspired signed-in learner homepage", () => {
     expect(styles).toContain(".falowen-home-dashboard button:focus-visible");
     expect(styles).toContain(".falowen-home-class-schedule {");
     expect(styles).toContain(".falowen-home-section-break {");
-    expect(styles).toContain(".falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single)::before");
+    expect(styles).toContain(".falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single):not(:has(> :nth-child(3)))::before");
+    expect(styles).toContain(".falowen-home-spaces__grid:has(> :nth-child(3))");
     expect(styles).toContain("@media (prefers-reduced-motion: reduce)");
   });
 });
