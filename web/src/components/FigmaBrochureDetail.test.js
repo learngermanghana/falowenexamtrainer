@@ -97,7 +97,7 @@ test("compact brochure avoids duplicate explanations and preserves the canonical
 });
 
 test("detail presentation does not show on the public class chooser", () => {
-  expect(source).toContain('if (!isClassPath && !isOpenClass) return;');
+  expect(source).toContain('if (!isClassPath && !isOpenClass && !unified) return;');
   expect(source).toContain('"falowen:brochure-rendered"');
   expect(source).toContain("event?.detail?.course || window.currentBrochureCourse");
   expect(source).toContain("target.origin === window.location.origin");
