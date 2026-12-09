@@ -67,6 +67,7 @@
     const actions=add(article,"div","uc-actions");
     link(actions,"uc-button","View class details",brochureUrl(c));
     link(actions,"uc-button uc-outline",c.language==="swahili"||c.enquiry?"Enquire":"Register",registrationUrl(c));
+    if(c.language==="german")link(article,"uc-back","Request a follow-up","/classes/?class="+encodeURIComponent(c.slug)+"&followup=1");
     return article;
   }
   const params=new URLSearchParams(location.search);
@@ -148,7 +149,7 @@
       if(updateUrl){const url=new URL(location.href);url.searchParams.delete("class");url.searchParams.delete("slug");url.hash="";if(language==="all")url.searchParams.delete("language");else url.searchParams.set("language",language);if(level==="all")url.searchParams.delete("level");else url.searchParams.set("level",level);history.replaceState(null,"",url);}
     }
     refresh(false);
-    if(requestedSlug){const target=rows.find(c=>c.slug===requestedSlug);if(target){language=target.language;level=target.level;refresh(false);document.getElementById(target.language+"-"+target.slug)?.scrollIntoView({block:"start"});}}
+    if(requestedSlug){const target=rows.find(c=>c.slug===requestedSlug);if(target){language=target.language;level=target.level;refresh(false);document.getElementById(target.language+"-"+target.slug)?.scrollIntoView?.({block:"start"});}}
   }
   window.FalowenLoadClassCatalog().then(data=>{
     const rows=publicRows(data);
