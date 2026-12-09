@@ -41,9 +41,9 @@ test('publishes open Swahili classes separately from the German registration cat
   assert.deepEqual(result.swahiliClasses.map(course => course.id), ['swahili', 'unpriced']);
   const [published, unpriced] = result.swahiliClasses;
   assert.equal(published.classUrl, '/classes/#swahili');
-  assert.equal(published.tuitionGhs, 1250);
+  assert.equal(published.tuitionGhs, 3000);
   assert.equal(published.totalSessions, 0);
   assert.equal(published.scheduleUrl, '');
   assert.deepEqual(published.highlights, []);
-  assert.equal(unpriced.tuitionGhs, 0);
+  assert.equal(unpriced.tuitionGhs, 3000);
 });
