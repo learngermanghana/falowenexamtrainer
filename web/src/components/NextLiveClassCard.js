@@ -1,4 +1,4 @@
-import { resolveClassTimeZone, classTimeZoneLabel } from "../utils/ghanaClassTime";
+import { resolveClassTimeZone, classTimeZoneLabel, preferredDisplayTimeZone } from "../utils/ghanaClassTime";
 import React from "react";
 import { styles } from "../styles";
 import "./NextLiveClassCard.css";
@@ -138,7 +138,7 @@ export default function NextLiveClassCard({
   const joinEnabled = canJoinLiveClass(session, effectiveNow) && Boolean(zoom?.url);
   const lessonLink = liveClassLessonLink(summary, session);
   const afterThis = upcomingLiveClassSessions(summary, session, effectiveNow, 2);
-  const deviceTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const deviceTimeZone = preferredDisplayTimeZone(timezone);
   const ghanaRange = formatRange(session, locale, timezone);
   const deviceRange = formatRange(session, locale, deviceTimeZone);
   const showDeviceTime = deviceTimeZone !== timezone;
@@ -178,7 +178,7 @@ export default function NextLiveClassCard({
       <div className="next-live-class-time" style={{ borderRadius: 12, padding: compact ? "9px 10px" : "11px 12px", background: compact ? "rgba(15,23,42,0.18)" : "rgba(255,255,255,0.75)", display: "grid", gap: 4 }}>
         <strong style={{ color: textColor, fontSize: compact ? 13 : 15 }}>{formatDate(session.startsAt, locale, timezone)} · {ghanaRange} {zoneLabel}</strong>
         <span style={{ color: compact ? "#fef3c7" : "#1d4ed8", fontSize: compact ? 12 : 14, fontWeight: 900 }}>{countdown(session, effectiveNow)}</span>
-        {showDeviceTime ? <span style={{ color: mutedColor, fontSize: 12 }}>Your device: {formatDate(session.startsAt, locale, deviceTimeZone)} · {deviceRange} ({deviceTimeZone})</span> : null}
+        {showDeviceTime ? <span style={{ color: mutedColor, fontSize: 12 }}>Your time: {formatDate(session.startsAt, locale, deviceTimeZone)} · {deviceRange} ({deviceTimeZone})</span> : null}
         {rescheduled && previousStart ? (
           <span style={{ color: compact ? "#fed7aa" : "#9a3412", fontSize: 12 }}>
             Previously: {formatDate(previousStart, locale, timezone)} · {formatTime(previousStart, locale, timezone)} {zoneLabel}
