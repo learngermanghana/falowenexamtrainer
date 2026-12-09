@@ -1,0 +1,41 @@
+/* Shared Falowen public class catalogue: compact cream and forest-green design. */
+body.unified-classes {margin:0;background:#f1efe8;color:#173329;font-family:Inter,system-ui,-apple-system,sans-serif}
+body.unified-classes .page{max-width:none;margin:0;padding:0}
+body.unified-classes .page>section,body.unified-classes .page>.footer{display:none}
+.uc-shell,.uc-shell *{box-sizing:border-box}
+.uc-shell{min-height:100vh}
+.uc-hero{background:#143b30;color:#fff;padding:clamp(24px,5vw,64px) max(20px,calc((100vw - 1150px)/2));display:grid;gap:12px}
+.uc-brand{color:#f5ca5b;font-size:15px;font-weight:850;letter-spacing:.14em;text-decoration:none;width:fit-content}
+.uc-hero h1{font-size:clamp(32px,4.5vw,56px);letter-spacing:-.04em;line-height:1.1;margin:8px 0 0;color:white}
+.uc-hero p{font-size:clamp(15px,1.5vw,19px);color:#d6e5de;margin:0;line-height:1.55;max-width:720px}
+.uc-content{width:min(1150px,100%);margin:auto;padding:clamp(16px,3vw,32px) 20px 48px;display:grid;gap:18px}
+.uc-filters{display:flex;align-items:end;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.uc-language-tabs{display:flex;gap:6px;flex-wrap:wrap;background:#e6e4db;padding:5px;border-radius:12px}
+.uc-language-tabs button,.uc-level select{font:inherit;color:#173329;border:1px solid #c9cfc5;min-height:44px;padding:9px 15px;background:white;border-radius:8px}
+.uc-language-tabs button{border:0;background:transparent;font-weight:700;cursor:pointer}
+.uc-language-tabs button[aria-pressed=true]{background:#174d3c;color:white}
+.uc-level{display:grid;gap:5px;font-size:13px;font-weight:700;min-width:180px}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:stretch}
+.uc-card,.uc-placement{background:#fff;border:1px solid #d5d8cc;border-radius:16px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.uc-card-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.uc-tag,.uc-status{font-size:12px;font-weight:700;padding:5px 9px;border-radius:7px;background:#e8efe8;color:#245440}
+.uc-status{background:#f2eee1;color:#6b542e}
+.uc-card h2,.uc-placement h2{font-size:clamp(19px,2vw,24px);line-height:1.25;margin:0;color:#173329}
+.uc-card p,.uc-placement p,.uc-content>p{margin:0;line-height:1.45}
+.uc-date{font-weight:650}
+.uc-muted{color:#52665c;font-size:14px;line-height:1.5}
+.uc-schedule{white-space:normal;overflow-wrap:anywhere}
+.uc-fee{font-size:20px;margin-top:auto}
+.uc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:stretch}
+.uc-button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 16px;border:1px solid #174d3c;border-radius:9px;text-decoration:none;background:#174d3c;color:#fff;font:inherit;font-weight:700;text-align:center;cursor:pointer}
+.uc-button:hover{background:#123b2d;color:#fff}
+.uc-outline{background:#fff;color:#174d3c}
+.uc-outline:hover{background:#e8efe8;color:#174d3c}
+.uc-card .uc-actions .uc-button{flex:1 1 130px}
+.uc-placement{background:#f9f8f3}
+.uc-detail{max-width:800px;gap:14px}
+.uc-detail h2:not(:first-child){margin-top:10px}
+.uc-back{color:#174d3c;font-weight:700;width:fit-content}
+.uc-notice{padding:14px;background:white;border-radius:12px}
+.unified-classes :focus-visible{outline:3px solid #ac6c20;outline-offset:3px}
+@media(max-width:520px){.uc-content{padding-inline:12px}.uc-language-tabs{width:100%}.uc-language-tabs button{flex:1;padding-inline:7px;font-size:14px}.uc-level{width:100%}.uc-card .uc-actions{flex-direction:column}.uc-card .uc-actions .uc-button{flex:auto}}
