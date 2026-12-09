@@ -286,7 +286,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
       return undefined;
     }
     const cached = loadLiveClassSummaryCache(cacheIdentity);
-    if (cached) setCanonicalSummary(cached);
+    setCanonicalSummary(cached || null);
     setCanonicalStatus("loading");
     return subscribeCanonicalLiveClass({
       classId: initialClassId,
