@@ -1,3 +1,4 @@
+import { readClassDisplayZone, saveClassDisplayZone } from "../utils/ghanaClassTime";
 import { AccountDeletionCard } from "./AccountDeletion";
 import React, { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -42,6 +43,8 @@ const COURSE_COMPLETION_UPGRADE_LEVELS = new Set(["A1", "A2", "B1"]);
 
 const AccountSettings = () => {
   const { user, studentProfile, idToken, refreshStudentProfile } = useAuth();
+  const [displayTimezone, setDisplayTimezone] = useState(readClassDisplayZone);
+  const [timezoneNotice, setTimezoneNotice] = useState("");
   const { i18n, t } = useTranslation();
   const isSwahili = studentProfile?.program === "swahili";
   const isSecondaryCourse = studentProfile?.isSecondaryCourse === true;
@@ -729,6 +732,16 @@ const AccountSettings = () => {
           <div style={styles.metaRow}><span>{t("accountSettings.studentData.fields.location")}</span><strong>{studentProfile?.emailLocation || studentProfile?.location || studentProfile?.country || "–"}</strong></div>
         </div>
 
+        <h3>Class time zone preference</h3>
+        <label style={{ display: "grid", gap: 6 }}>Show class times in
+          <select value={displayTimezone} onChange={event => { const value = event.target.value; if (saveClassDisplayZone(value)) { setDisplayTimezone(value); setTimezoneNotice("Saved on this device."); } else setTimezoneNotice("Could not save this preference on this device."); }}>
+            <option value="device">My device time zone (automatic)</option>
+            <option value="class">Class time zone</option>
+            {[...new Set(["Africa/Accra", "Europe/Berlin", "Africa/Dar_es_Salaam", "Africa/Nairobi", "Europe/London", "America/New_York", ...(Intl.supportedValuesOf?.("timeZone") || []), ...(!["device","class"].includes(displayTimezone) ? [displayTimezone] : [])])].map(zone => <option key={zone} value={zone}>{zone.replaceAll("_", " ")}</option>)}
+          </select>
+        </label>
+        <p style={styles.helperText}>Saved in this browser only. This changes display times, not lesson dates, attendance or join windows.</p>
+        {timezoneNotice && <p role="status">{timezoneNotice}</p>}
         <AdditionalProgrammeRequest />
         {studentProfile?.coursePlacementPending && <p role="status" style={{ color: "#92400e" }}>{t("enrollmentRequest.placementPending")}</p>}
 
