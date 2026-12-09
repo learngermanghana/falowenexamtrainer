@@ -751,12 +751,15 @@ async function copyBrochureText() {
 }
 
 window.FalowenLoadClassCatalog = loadBrochureDataOnce;
+window.FalowenBrochureUsd = amount => { const value = usdEstimate(amount); return value ? value + " (indicative)" : ""; };
+let fxRequest;
+window.FalowenLoadBrochureFx = () => fxRequest ||= fetch("/api/fx/usd-ghs").then(response => response.ok ? response.json() : null).catch(() => null);
 if (!window.FalowenUnifiedCatalogueMode) {
 window.addEventListener("popstate", () => render());
 
 // Server caches the USD/GHS quote for a full day; every visitor receives the same
 // published rate. If unavailable, GHS course prices remain visible and payable.
-fetch("/api/fx/usd-ghs").then(response => response.ok ? response.json() : null)
+window.FalowenLoadBrochureFx()
   .then(quote => {
     const rate = Number(quote?.usdToGhs);
     if (Number.isFinite(rate) && rate > 0) {
