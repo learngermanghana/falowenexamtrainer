@@ -114,7 +114,7 @@ function publicClass(snapshot) {
     endDate,
     totalSessions: Number(data.generatedSessionCount || data.totalSessions || (swahili ? 0 : SESSIONS[level] || 24)),
     sessionMinutes: Number(data.sessionMinutes || firstRuleDuration || MINUTES[level] || 60),
-    tuitionGhs: Number(swahili ? data.tuitionGhs || 0 : TUITION[level] || data.tuitionGhs || 3000),
+    tuitionGhs: Number(TUITION[level] || data.tuitionGhs || 3000),
     meetingDays: meetings,
     scheduleUrl: swahili ? "" : scheduleUrl(data, level, startDate, meetings),
     highlights: Array.isArray(data.highlights) && data.highlights.length ? data.highlights : swahili ? [] : HIGHLIGHTS[level] || [],
