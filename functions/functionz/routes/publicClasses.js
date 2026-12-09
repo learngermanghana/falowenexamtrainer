@@ -106,6 +106,7 @@ function publicClass(snapshot) {
     level,
     city: String(data.city || (swahili ? "" : cityFromName(title))),
     location: String(data.location || ""),
+    teacherName: String(data.publicTeacherName || data.teacherName || ""),
     mapsUrl: String(data.mapsUrl || ""),
     format: String(data.format || ""),
     timezone: String(data.timezone || "Africa/Accra"),
