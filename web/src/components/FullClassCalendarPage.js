@@ -1,4 +1,4 @@
-import { resolveClassTimeZone, classTimeZoneLabel, getDeviceTimeZone } from "../utils/ghanaClassTime";
+import { resolveClassTimeZone, classTimeZoneLabel, preferredDisplayTimeZone } from "../utils/ghanaClassTime";
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -137,7 +137,7 @@ const FullClassCalendarPage = () => {
     : { identity: classIdentity, summary: null, status: "loading" };
   const summary = currentResolution.summary;
   const classZone = resolveClassTimeZone(summary?.klass?.timezone);
-  const deviceZone = resolveClassTimeZone(getDeviceTimeZone());
+  const deviceZone = preferredDisplayTimeZone(classZone);
   const [useDeviceZone, setUseDeviceZone] = useState(false);
   const timezone = useDeviceZone ? deviceZone : classZone;
   const zoneLabel = classTimeZoneLabel(timezone);
@@ -187,7 +187,7 @@ const FullClassCalendarPage = () => {
           ) : null}
         </div>
         <p>Your learning journey, one class at a time.</p>
-        {summary && deviceZone !== classZone ? <label>Display time zone <select value={useDeviceZone ? "device" : "class"} onChange={event => setUseDeviceZone(event.target.value === "device")}><option value="class">Class time ({classZone})</option><option value="device">My device ({deviceZone})</option></select></label> : null}
+        {summary && deviceZone !== classZone ? <label>Display time zone <select value={useDeviceZone ? "device" : "class"} onChange={event => setUseDeviceZone(event.target.value === "device")}><option value="class">Class time ({classZone})</option><option value="device">My time ({deviceZone})</option></select></label> : null}
       </header>
 
       {summary ? (
