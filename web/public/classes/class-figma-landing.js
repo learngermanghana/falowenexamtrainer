@@ -71,7 +71,7 @@
     var heroTitle = element("h1", "", "Learn German or Swahili");
     promoCopy.appendChild(heroTitle);
     addText(promoCopy, "p", "figma-class-promo-description",
-      "Compare German class brochures and see when the next Swahili classes start.");
+      "Request a follow-up for your selected German class.");
     promo.appendChild(promoCopy);
 
     var content = element("div", "figma-class-main");
@@ -181,48 +181,10 @@
     after.appendChild(placement);
     content.appendChild(after);
 
-    var swahili = element("section", "figma-class-select-panel");
-    swahili.setAttribute("aria-labelledby", "swahiliClassesHeading");
-    addText(swahili, "h2", "", "Upcoming Swahili classes").id = "swahiliClassesHeading";
-    var swahiliList = element("div", "");
-    swahili.appendChild(swahiliList);
-    content.appendChild(swahili);
-
-    // The shared catalogue keeps Swahili out of the German checkout selector.
-    var catalog = window.FalowenClassBrochureData;
-    var swahiliClasses = catalog?.swahiliClasses || [];
-    if (!swahiliClasses.length) {
-      addText(swahiliList, "p", "", catalog?.catalogSource === "firestore"
-        ? "No Swahili classes are currently listed."
-        : "Swahili class dates are currently unavailable.");
-    }
-    swahiliClasses.forEach(function (course) {
-      var listing = element("article", "figma-class-follow-panel");
-      listing.id = course.slug;
-      addText(listing, "span", "", "Kiswahili · " + course.level);
-      addText(listing, "h3", "", course.title);
-      addText(listing, "p", "", [course.level, courseDetails(course).dates, course.format, course.location || course.city].filter(Boolean).join(" · "));
-      var meetings = (course.meetingDays || []).map(function (slot) {
-        return [slot.day, slot.startTime + "–" + slot.endTime].join(" ");
-      });
-      if (meetings.length) addText(listing, "p", "", meetings.join(", ") + " (" + (course.timezone || "Africa/Accra") + ")");
-      addText(listing, "p", "", "Weekly times follow the class time zone. Your local time may change with daylight saving.");
-      if (Number(course.tuitionGhs) > 0) {
-        addText(listing, "p", "", "GHS " + Number(course.tuitionGhs).toLocaleString("en-GH"));
-      }
-      var enquiry = addText(listing, "a", "", "Enquire about " + course.title + " on WhatsApp");
-      enquiry.href = "https://wa.me/233241113054?text=" + encodeURIComponent("Hello Falowen, I would like to enquire about the Swahili class " + course.title + ".");
-      var share = addText(listing, "a", "", "Class brochure link");
-      share.href = "/classes/#" + encodeURIComponent(course.slug);
-      swahiliList.appendChild(listing);
-    });
     stage.appendChild(promo);
     stage.appendChild(content);
     page.insertBefore(stage, page.firstChild);
     document.body.classList.add("figma-classes-landing");
-    var anchoredClass = document.getElementById(window.location.hash.slice(1));
-    if (!anchoredClass && params.get("class")) anchoredClass = document.getElementById(params.get("class"));
-    if (anchoredClass && swahiliList.contains(anchoredClass)) anchoredClass.scrollIntoView();
     document.querySelectorAll(".simple-class-steps").forEach(function (node) { node.remove(); });
     return true;
   }
