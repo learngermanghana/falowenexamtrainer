@@ -46,3 +46,5 @@ body.uc-shared-brochure .uc-detail{max-width:none}
 body.uc-shared-brochure .uc-detail>.uc-fee,body.uc-shared-brochure .uc-detail>.uc-usd{display:none}
 .uc-benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .uc-benefit{padding:14px;border:1px solid #d5d8cc;border-radius:12px;background:#f9f8f3;display:grid;gap:6px}
+
+.uc-teacher-profile{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:start}.uc-teacher-portrait{width:130px;aspect-ratio:4/5;object-fit:cover;object-position:center 14%;border-radius:12px}.uc-teacher-profile h3{margin:0 0 6px}.uc-teacher-profile p{margin:8px 0}.uc-teacher-profile strong{color:#174d3c}@media(max-width:520px){.uc-teacher-profile{grid-template-columns:86px minmax(0,1fr);gap:12px}.uc-teacher-portrait{width:86px}}
