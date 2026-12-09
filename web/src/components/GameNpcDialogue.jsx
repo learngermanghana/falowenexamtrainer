@@ -47,7 +47,7 @@ export default function GameNpcDialogue({speaker,line,character="amina",reaction
   <CityAvatar character={character} size={60} gesture={speaking?"talk":greeting?"wave":"idle"} expression={reaction}/>
   <div className="game-npc-bubble"><strong>{speaker}</strong><p lang={language}>{line}</p>
    {audio&&voice&&<button type="button" className="city-secondary" data-game-silent="" onClick={play}>{speaking?(sw?"Simamisha sauti":"Audio stoppen"):(sw?"Sikiliza":"Anhören")}</button>}
-   {audio&&!voice&&<small>{sw?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}
+   {audio&&!voice&&<small>{sw?"Hakuna sauti ya kifaa – soma maandishi.":"Keine lokale Stimme – lies den Text oder aktiviere eine deutsche Systemstimme."}</small>}
    {failed&&<small>{sw?"Sauti haipatikani. Soma maandishi.":"Audio nicht verfügbar. Lies den Text."}</small>}
   </div>
  </div>;
