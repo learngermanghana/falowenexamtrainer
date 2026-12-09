@@ -76,7 +76,7 @@ describe("public 30-question placement test", () => {
     act(() => { jest.advanceTimersByTime(20 * 60 * 1000); });
     expect(screen.getByText(/Time is up/i)).toBeInTheDocument();
     expect(screen.getByText(/Score: 1\/30/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /view A1 classes/i })).toHaveAttribute("href", "/classes/?level=A1");
+    expect(screen.getByRole("link", { name: /view A1 classes/i })).toHaveAttribute("href", "/classes/?language=german&level=A1");
   });
 
   test("refresh cannot reset or extend the timer", async () => {
