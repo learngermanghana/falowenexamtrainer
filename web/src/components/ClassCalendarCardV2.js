@@ -229,7 +229,7 @@ function LegacyHomeClassCard({ selectedClass, classDetails, now }) {
         )}
         <p style={{ ...styles.helperText, margin: 0 }}>{formatScheduleSummary(classDetails?.schedule)}</p>
       </section>
-      {program !== "swahili" && <HomepageBooksCarousel />}
+      <HomepageBooksCarousel />
     </>
   );
 }
@@ -384,7 +384,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
                 <span style={styles.helperText}>There is no upcoming live lesson scheduled right now.</span>
               </section>
             )}
-            <HomepageBooksCarousel />
+            {program !== "swahili" && <HomepageBooksCarousel />}
           </>
         ) : (
         <>
