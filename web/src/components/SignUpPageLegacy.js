@@ -8,7 +8,7 @@ import { savePreferredLevel } from "../services/levelStorage";
 import { rememberStudentCodeForEmail } from "../services/submissionService";
 import { generateStudentCode } from "../services/studentCode";
 import { classCatalog } from "../data/classCatalog";
-import { findPublicClassName, loadPublicClasses, publicClassLabel } from "../services/publicClassCatalogService";
+import { findPublicClassName, loadPublicClasses, loadPublicKiswahiliClasses, publicClassLabel } from "../services/publicClassCatalogService";
 import { computeTuitionStatus, paystackLinkForLevel } from "../data/levelFees";
 import { buildPaystackCheckoutLink } from "../lib/paystack";
 import { loadPreferredClass, savePreferredClass } from "../services/classSelectionStorage";
@@ -180,6 +180,19 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const selectedClass = isSwahili ? "" : germanClass;
   const paymentOption = isSwahili || courseDiscount ? "trial" : germanPayment;
   const [publicClasses, setPublicClasses] = useState([]);
+  const [requestedKiswahiliClass, setRequestedKiswahiliClass] = useState(null);
+  const requestedKiswahiliSlug = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("class") || "" : "";
+  useEffect(() => {
+    let active = true;
+    setRequestedKiswahiliClass(null);
+    if (!isSwahili || universityInvitation || !/^[a-z0-9-]+$/.test(requestedKiswahiliSlug)) return;
+    // The cohort is an admissions preference until the existing enrolment
+    // approval and billing flow confirms it; never auto-enrol on URL input.
+    Promise.resolve().then(() => loadPublicKiswahiliClasses()).then(rows => {
+      if (active) setRequestedKiswahiliClass(rows.find(course => course.slug === requestedKiswahiliSlug) || null);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [isSwahili, universityInvitation, requestedKiswahiliSlug]);
   const [publicClassesLoaded, setPublicClassesLoaded] = useState(false);
   const [classReload, setClassReload] = useState(0);
   const requestedClassApplied = useRef(false);
@@ -602,7 +615,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           name: cleanedName, email: cleanedEmail, phone: cleanedPhone,
           countryCode: cleanedCountryCode,
           country: getCountryName(cleanedCountryCode, "en"),
-          level: selectedLevel, className: selectedClass, courseType, program,
+          level: selectedLevel, className: isSwahili && !universityInvitation ? requestedKiswahiliClass?.title || "" : selectedClass, courseType, program,
           universityInvitation: Boolean(universityInvitation),
           registrationSource: universityInvitation?.registrationSource || "",
           institutionId: universityInvitation?.institutionId || "",
@@ -925,7 +938,15 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <p style={styles.helperText} role="status">{t("enrollmentRequest.signupNotice")}</p>
           )}
           {isSwahili ? (
-            universityInvitation ? null : <p style={styles.helperText}>{t("signup.swahiliTrial")}</p>
+            universityInvitation ? null : <>
+              <p style={styles.helperText}>{t("signup.swahiliTrial")}</p>
+              {requestedKiswahiliClass && <div style={{ ...styles.helperText, border: "1px solid #d1d5db", borderRadius: 12, padding: 12 }} role="status">
+                <strong>{requestedKiswahiliClass.title}</strong>
+                <p style={{ margin: "6px 0" }}>{publicClassLabel(requestedKiswahiliClass)}</p>
+                <p style={{ margin: "6px 0" }}>Full course fee: {formatMoney(requestedKiswahiliClass.tuitionGhs)}{approximateUsd(requestedKiswahiliClass.tuitionGhs, fxQuote) ? " (≈ " + approximateUsd(requestedKiswahiliClass.tuitionGhs, fxQuote) + " USD)" : ""}</p>
+                <p style={{ margin: 0 }}>Your requested live class is recorded for admissions after registration. Class access and payment arrangements are confirmed separately.</p>
+              </div>}
+            </>
           ) : <>
           <label htmlFor="signup-selectedLevel" style={styles.label}>{t("signupPage.fields.currentLevel")}</label>
           <select
