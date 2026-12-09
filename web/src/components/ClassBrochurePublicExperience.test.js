@@ -262,7 +262,7 @@ describe("public class brochure experience", () => {
     expect(design).toContain('Choose a German class');
     // The old German-only chooser remains available for optional follow-up.
     // The root page now shares one catalogue rather than mounting an isolated
-    // Kiswahili section. Test both paths and keep the enquiry-only safeguard.
+    // Kiswahili section. Test both paths and keep the private-class safeguard.
     expect(design).not.toContain('Upcoming Swahili classes');
     const unified = publicClassFile("unified-catalogue.js");
     const unifiedStyles = publicClassFile("unified-catalogue.css");
