@@ -124,3 +124,18 @@ test("detail presentation does not show on the public class chooser", () => {
   document.body.className="";
   window.history.replaceState(null,"","/");
 });
+
+test("international timetable converts a dated class slot into the device timezone", () => {
+  window.history.replaceState(null, "", "/classes/swahili/dar/");
+  window.FalowenUnifiedCatalogueMode=true;
+  document.body.innerHTML='<main class="page"></main>';
+  Function(source)();
+  const local=Intl.DateTimeFormat.prototype.resolvedOptions;
+  const mock=jest.spyOn(Intl.DateTimeFormat.prototype,"resolvedOptions").mockImplementation(function(){return {...local.call(this),timeZone:"Africa/Accra"};});
+  try {
+    const result=window.FalowenBrochureLocalTimes({timezone:"Europe/Berlin",startDate:"2099-01-05",endDate:"2099-01-12",meetingDays:[{day:"Monday",startTime:"18:00",endTime:"19:00"}]});
+    expect(result).toContain("17:00");
+    expect(result).toContain("18:00");
+    expect(result).toContain("Africa/Accra");
+  } finally {mock.mockRestore();delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";document.body.className="";window.history.replaceState(null,"","/");}
+});
