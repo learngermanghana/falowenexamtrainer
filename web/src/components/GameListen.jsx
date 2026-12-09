@@ -32,5 +32,5 @@ export default function GameListen({text, language="de", compact = false}){
    document.dispatchEvent(new Event("falowen:game-listen"));synth.cancel();synth.speak(utterance);setMessage("");
   }catch{setMessage(swahili?"Sauti haipatikani. Soma maandishi.":"Audio nicht verfügbar. Lies den Text.");}
  }
- return <div className="game-listen" lang={language}>{available&&text&&<button type="button" data-game-silent="" onClick={play}>{swahili?"🔊 Sikiliza":compact?"Aufgabe anhören":"🔊 Anhören (lokale Stimme)"}</button>}{!compact&&!available&&<small>{swahili?"Sauti haipatikani kwenye kifaa hiki.":"Lokales Audio nicht verfügbar."}</small>}{message&&<small>{message}</small>}</div>;
+ return <div className="game-listen" lang={language}>{available&&text&&<button type="button" data-game-silent="" onClick={play}>{swahili?"🔊 Sikiliza":compact?"Aufgabe anhören":"🔊 Anhören (lokale Stimme)"}</button>}{!compact&&!available&&<small>{swahili?"Hakuna sauti ya kifaa – soma maandishi.":"Keine lokale Stimme – lies den Text oder aktiviere eine deutsche Systemstimme."}</small>}{message&&<small>{message}</small>}</div>;
 }
