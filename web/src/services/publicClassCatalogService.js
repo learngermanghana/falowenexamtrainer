@@ -118,6 +118,22 @@ export async function loadPublicClasses() {
   }
 }
 
+// Public Kiswahili classes are deliberately separate from German class options.
+export async function loadPublicKiswahiliClasses() {
+  try {
+    const live = await loadLiveClassPayload();
+    return (Array.isArray(live.swahiliClasses) ? live.swahiliClasses : [])
+      .filter(course => course && /^(swahili|kiswahili)$/i.test(course.language || "") &&
+        course.publicVisible === true && course.registrationOpen === true &&
+        !course.private && !course.isPrivate && !course.inviteOnly && !course.invitationOnly &&
+        !course.institutionOnly && !course.institutionId && !course.universityInvitationCode &&
+        !/^(private|invite|invitation|invitation-only)$/i.test(course.visibility || "") &&
+        !/^(draft|closed|archived|inactive|graduated|cancelled|canceled)$/i.test(course.status || ""))
+      .map(course => ({ ...normalizeClass(course), tuitionGhs: 3000 }))
+      .filter(course => course.level === "A1" && isPublicClassOpen(course));
+  } catch (_) { return []; }
+}
+
 export function publicClassLabel(course) {
   if (course.availability === "always") return `${course.title} — self-learning (always available)`;
   const start = course.startDate
