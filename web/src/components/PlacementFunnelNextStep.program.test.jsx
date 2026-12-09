@@ -10,13 +10,13 @@ const result={attemptId:"pt_123456789012",level:"B1",correct:23,total:30,a1:9,a2
 
 const query=(link)=>new URL(link.getAttribute("href"),window.location.origin).searchParams;
 
-test("both Kiswahili post-result signup actions retain program=swahili and B1",()=>{
+test("Kiswahili recommended classes use language filter and application retains program=swahili",()=>{
   render(<PlacementFunnelNextStep result={{...result,language:"swahili"}} />);
   const recommended=screen.getByRole("link",{name:"Start Kiswahili learning"});
   const application=screen.getByRole("link",{name:"Continue application"});
   for(const link of [recommended,application]){
-    expect(new URL(link.getAttribute("href"),window.location.origin).pathname).toBe("/signup/");
-    expect(query(link).get("program")).toBe("swahili");
+    expect(new URL(link.getAttribute("href"),window.location.origin).pathname).toBe(link === recommended ? "/classes/" : "/signup/");
+    expect(query(link).get(link === recommended ? "language" : "program")).toBe("swahili");
     expect(query(link).get("level")).toBe("B1");
     expect(query(link).get("leadId")).toBe(result.attemptId);
   }
@@ -30,6 +30,7 @@ test("German result keeps existing classes route and German-default signup",()=>
   const application=screen.getByRole("link",{name:"Continue application"});
   expect(new URL(recommended.getAttribute("href"),window.location.origin).pathname).toBe("/classes/");
   expect(new URL(application.getAttribute("href"),window.location.origin).pathname).toBe("/signup/");
+  expect(query(recommended).get("language")).toBe("german");
   expect(query(recommended).get("program")).toBeNull();
   expect(query(application).get("program")).toBeNull();
 });
