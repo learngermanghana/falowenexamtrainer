@@ -34,8 +34,8 @@
     return "https://wa.me/233241113054?text="+encodeURIComponent("Hello Falowen, I would like to enquire about "+LABEL[c.language]+" class "+c.title+".");
   }
   function registrationUrl(c) {
-    if(c.language==="swahili"||c.enquiry) return enquiryUrl(c);
-    return "/signup/?"+new URLSearchParams({class:c.slug,className:c.title,level:c.level}).toString();
+    if(c.enquiry) return enquiryUrl(c);
+    return "/signup/?"+new URLSearchParams({class:c.slug,className:c.title,level:c.level,...(c.language==="swahili"?{program:"swahili"}:{})}).toString();
   }
   function node(tag,cls,text) {
     const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;
@@ -52,7 +52,25 @@
     return (Array.isArray(c.meetingDays)?c.meetingDays:[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>s.day+" "+s.startTime+"–"+s.endTime).join(" · ")||"Schedule to be announced";
   }
   function zone(c) {return c.timezone||"Africa/Accra";}
-  function fee(c) {return Number(c.tuitionGhs)>0?"GHS "+Number(c.tuitionGhs).toLocaleString("en-GH"):"Fee on enquiry";}
+  let usdRate=0;
+  function tuition(c) {return c.language==="swahili"&&c.level==="A1"?3000:Number(c.tuitionGhs);}
+  function fee(c) {return tuition(c)>0?"GHS "+tuition(c).toLocaleString("en-GH"):"Fee on enquiry";}
+  function usd(c) {return usdRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(tuition(c)/usdRate)+" USD (indicative)":"";}
+  function showFee(parent,c) {
+    add(parent,"strong","uc-fee",fee(c));
+    const estimate=add(parent,"small","uc-muted uc-usd",usd(c));
+    estimate.dataset.tuition=String(tuition(c));
+    estimate.hidden=!usd(c);
+  }
+  if(typeof window.fetch==="function") window.fetch("/api/fx/usd-ghs").then(response=>response.ok?response.json():null).then(quote=>{
+    const rate=Number(quote?.usdToGhs);
+    if(!Number.isFinite(rate)||rate<=0)return;
+    usdRate=rate;
+    document.querySelectorAll(".uc-usd").forEach(el=>{
+      el.textContent=usd({tuitionGhs:Number(el.dataset.tuition)});
+      el.hidden=!el.textContent;
+    });
+  }).catch(()=>{});
   function card(c) {
     const article=node("article","uc-card");article.id=c.language+"-"+c.slug;
     const meta=add(article,"div","uc-card-meta");
@@ -63,10 +81,10 @@
     add(article,"p","uc-schedule",meetings(c));
     if(!c.self&&!c.enquiry)add(article,"small","uc-muted","Class time zone: "+zone(c));
     if(c.format)add(article,"p","uc-muted",c.format);
-    add(article,"strong","uc-fee",fee(c));
+    showFee(article,c);
     const actions=add(article,"div","uc-actions");
     link(actions,"uc-button","View class details",brochureUrl(c));
-    link(actions,"uc-button uc-outline",c.language==="swahili"||c.enquiry?"Enquire":"Register",registrationUrl(c));
+    link(actions,"uc-button uc-outline",c.enquiry?"Enquire":"Register",registrationUrl(c));
     if(c.language==="german")link(article,"uc-back","Request a follow-up","/classes/?class="+encodeURIComponent(c.slug)+"&followup=1");
     return article;
   }
@@ -105,7 +123,7 @@
     const details=add(content,"section","uc-card uc-detail");
     add(details,"h2","","Class overview");
     add(details,"p","uc-date",dates(c));
-    add(details,"strong","uc-fee",fee(c));
+    showFee(details,c);
     if(c.format)add(details,"p","",c.format);
     if(c.location)add(details,"p","","Location: "+c.location);
     if(c.totalSessions>0)add(details,"p","",c.totalSessions+" sessions");
@@ -116,11 +134,14 @@
     if(Array.isArray(c.highlights)&&c.highlights.length){add(details,"h2","","Course highlights");const list=add(details,"ul","");c.highlights.forEach(item=>add(list,"li","",String(item)));}
     if(c.teacherName)add(details,"p","","Teacher: "+c.teacherName);
     const actions=add(details,"div","uc-actions");
-    link(actions,"uc-button","Enquire on WhatsApp",enquiryUrl(c));
+    link(actions,"uc-button","Register",registrationUrl(c));
+    link(actions,"uc-button uc-outline","Enquire on WhatsApp",enquiryUrl(c));
+    const download=add(actions,"button","uc-button uc-outline","Download brochure");download.type="button";download.id="downloadBrochureButton";
+    window.FalowenPublicBrochureData=()=>({language:"Kiswahili",level:c.level,classTitle:c.title,full:fee(c),usd:usd(c),dates:dates(c),timezone:zone(c),location:c.location||"",mode:c.format||"Live class",teacher:c.teacherName||"",sessions:c.totalSessions||0,sessionMinutes:c.sessionMinutes||0,meetings:(c.meetingDays||[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>({day:s.day,time:s.startTime+"–"+s.endTime})),highlights:Array.isArray(c.highlights)?c.highlights:[],signupUrl:new URL(registrationUrl(c),location.origin).href});
     const copy=add(actions,"button","uc-button uc-outline","Copy class details");copy.type="button";
     const notice=add(details,"p","uc-muted","");notice.setAttribute("role","status");
-    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
-    add(details,"p","uc-muted","Kiswahili class enrolment is confirmed through admissions. No German payment or registration form is used.");
+    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),usd(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
+    add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; USD is an indicative conversion. Contact admissions for payment and enrolment support.");
     language="swahili";placement(content);
   }
   function showCatalogue(data,rows) {
