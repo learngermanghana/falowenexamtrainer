@@ -2492,7 +2492,7 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     "day": 13,
     "chapter": "Somo la 13",
     "title": "Kutaja Saa na Shughuli za Kila Siku",
-    "contentVersion": 3,
+    "contentVersion": 4,
     "objective": "Tell time in Kiswahili and describe daily routines using present and habitual forms.",
     "grammar": "Saa, wakati uliopo -na-, wakati wa mazoea hu- na mpangilio",
     "practiceOnly": false,
@@ -2851,52 +2851,52 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       }
     },
     "reading": {
-      "title": "Siku ya Asha",
-      "text": "Asha huamka saa kumi na mbili asubuhi. Kwanza, huoga na kupiga mswaki. Halafu, hula kifungua kinywa saa moja asubuhi. Anaenda shuleni saa mbili asubuhi. Hula chakula cha mchana saa sita mchana. Kisha, hurudi nyumbani saa kumi jioni. Mwishowe, hulala saa nne usiku.",
+      "title": "Ratiba yangu ya kila siku",
+      "text": "Kila siku ninaamka saa 12:00 asubuhi. Ninapiga mswaki, ninanawa uso na ninatandika kitanda changu. Kisha ninaoga na kuvaa nguo zangu. Saa 1:30 asubuhi ninakula kiamsha kinywa. Ninakula mkate na kunywa chai. Baada ya hapo, ninaenda chuo kikuu kwa basi. Nina mihadhara kuanzia saa 2:30 asubuhi hadi saa 8:00 mchana. Saa 8:30 mchana ninarudi nyumbani na kula chakula cha mchana. Baada ya chakula cha mchana, ninapumzika kidogo na kufanya kazi za nyumbani. Saa 2:00 usiku ninakula chakula cha jioni. Baada ya chakula cha jioni, ninaangalia televisheni au kusikiliza muziki. Saa 4:00 usiku ninaenda kitandani kulala.",
       "questions": [
         {
-          "id": "routine-read-1",
-          "question": "Asha huamka saa ngapi?",
+          "id": "routine-v4-read-1",
+          "question": "Mhusika anaamka saa ngapi?",
           "choices": [
-            "Saa moja asubuhi",
-            "Saa kumi na mbili asubuhi",
-            "Saa mbili asubuhi"
+            "Saa 1:00 asubuhi.",
+            "Saa 12:00 asubuhi.",
+            "Saa 2:00 asubuhi."
           ]
         },
         {
-          "id": "routine-read-2",
-          "question": "Asha hufanya nini kwanza?",
+          "id": "routine-v4-read-2",
+          "question": "Mhusika anakula na kunywa nini wakati wa kiamsha kinywa?",
           "choices": [
-            "Huoga na kupiga mswaki",
-            "Hulala",
-            "Hurudi nyumbani"
+            "Mkate na maziwa.",
+            "Matunda na kahawa.",
+            "Mkate na chai."
           ]
         },
         {
-          "id": "routine-read-3",
-          "question": "Asha anaenda shuleni saa ngapi?",
+          "id": "routine-v4-read-3",
+          "question": "Mhusika anaenda chuo kikuu kwa usafiri gani?",
           "choices": [
-            "Saa sita mchana",
-            "Saa moja asubuhi",
-            "Saa mbili asubuhi"
+            "Kwa basi.",
+            "Kwa baiskeli.",
+            "Kwa treni."
           ]
         },
         {
-          "id": "routine-read-4",
-          "question": "Asha hula chakula cha mchana saa ngapi?",
+          "id": "routine-v4-read-4",
+          "question": "Mhusika anarudi nyumbani saa ngapi?",
           "choices": [
-            "Saa sita mchana",
-            "Saa nne usiku",
-            "Saa kumi jioni"
+            "Saa 6:30 mchana.",
+            "Saa 8:30 mchana.",
+            "Saa 9:30 mchana."
           ]
         },
         {
-          "id": "routine-read-5",
-          "question": "Asha hulala saa ngapi?",
+          "id": "routine-v4-read-5",
+          "question": "Mhusika anafanya nini baada ya chakula cha jioni?",
           "choices": [
-            "Saa moja usiku",
-            "Saa nne usiku",
-            "Saa mbili asubuhi"
+            "Anasoma vitabu au anaandika barua.",
+            "Anapika chakula au anasafisha chumba.",
+            "Anaangalia televisheni au anasikiliza muziki."
           ]
         }
       ]
