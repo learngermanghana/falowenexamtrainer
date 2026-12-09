@@ -63,7 +63,7 @@
     estimate.dataset.tuition=String(tuition(c));
     estimate.hidden=!usd(c);
   }
-  if(typeof window.fetch==="function") window.fetch("/api/fx/usd-ghs").then(response=>response.ok?response.json():null).then(quote=>{
+  if(typeof window.FalowenLoadBrochureFx==="function") window.FalowenLoadBrochureFx().then(quote=>{
     const rate=Number(quote?.usdToGhs);
     if(!Number.isFinite(rate)||rate<=0)return;
     usdRate=rate;
@@ -137,6 +137,8 @@
     const timetableHeading=add(details,"h2","","Weekly timetable");timetableHeading.id="meeting-times-section";
     add(details,"p","uc-muted","Class time zone: "+zone(c)+". Weekly times follow the class time zone; local times may change with daylight saving.");
     add(details,"p","uc-schedule",meetings(c));
+    const local=window.FalowenBrochureLocalTimes?.(c);
+    if(local)add(details,"p","uc-muted","Your local time: "+local);
     if(Array.isArray(c.highlights)&&c.highlights.length){add(details,"h2","","Course highlights");const list=add(details,"ul","");c.highlights.forEach(item=>add(list,"li","",String(item)));}
     if(c.teacherName)add(details,"p","","Teacher: "+c.teacherName);
     const actions=add(details,"div","uc-actions");
