@@ -162,7 +162,7 @@
     add(bio,"strong","","Kiswahili Language Instructor & Researcher");
     add(bio,"p","","PhD in Kiswahili, University of Dar es Salaam. Over eight years of experience, including teaching at the University of Ghana and the University of Hamburg.");
     add(bio,"p","uc-muted","Expertise in linguistics, translation, second language acquisition and curriculum development.");
-    link(bio,"uc-back","Meet the academy team","/about/");
+    link(bio,"uc-back","Meet the academy team","/about-us/");
     const benefits=add(content,"section","uc-card uc-benefits");
     add(benefits,"h2","","What your course includes");
     const grid=add(benefits,"div","uc-benefit-grid");
