@@ -256,15 +256,17 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
   const locale = i18n.language || "en";
   const resolvedCatalog = useMemo(() => program === "french" ? frenchClassCatalog : classCatalog, [program]);
   const availableClasses = useMemo(() => {
+    if (program === "swahili") return initialClassName ? [initialClassName] : [];
     const names = Object.keys(resolvedCatalog);
     if (initialClassName && !names.includes(initialClassName)) return [initialClassName, ...names];
     return names;
-  }, [initialClassName, resolvedCatalog]);
+  }, [initialClassName, resolvedCatalog, program]);
   const defaultClass = useMemo(() => {
     if (initialClassName) return initialClassName;
+    if (program === "swahili") return "";
     const stored = loadPreferredClass();
     return stored && availableClasses.includes(stored) ? stored : availableClasses[0] || "";
-  }, [availableClasses, initialClassName]);
+  }, [availableClasses, initialClassName, program]);
 
   const [selectedClass, setSelectedClass] = useState(defaultClass);
   const cacheIdentity = useMemo(() => ({ classId: initialClassId, className: selectedClass }), [initialClassId, selectedClass]);
@@ -284,7 +286,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
       return undefined;
     }
     const cached = loadLiveClassSummaryCache(cacheIdentity);
-    if (cached) setCanonicalSummary(cached);
+    setCanonicalSummary(cached || null);
     setCanonicalStatus("loading");
     return subscribeCanonicalLiveClass({
       classId: initialClassId,
@@ -302,7 +304,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
     });
   }, [cacheIdentity, initialClassId, program, selectedClass]);
 
-  const classDetails = resolvedCatalog[selectedClass];
+  const classDetails = program === "swahili" ? null : resolvedCatalog[selectedClass];
   const studentClassLocked = Boolean(initialClassName || initialClassId);
   const timezone = resolveClassTimeZone(canonicalSummary?.klass?.timezone);
   const nextSession = canonicalSummary ? resolveNextSession(canonicalSummary, now) : null;
@@ -314,7 +316,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
   }).slice(0, 3);
   const zoom = canonicalSummary?.zoom?.url
     ? canonicalSummary.zoom
-    : !canonicalSummary?.klass?.zoomProfileId
+    : program !== "swahili" && !canonicalSummary?.klass?.zoomProfileId
       ? ZOOM_DETAILS
       : canonicalSummary?.zoom || {};
   const resolvedClassId = canonicalSummary?.klass?.id || canonicalSummary?.klass?.classId || initialClassId;
@@ -337,7 +339,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
           <h2 style={{ ...styles.sectionTitle, margin: 0 }}>{homepageCompact ? "Your next class" : "Live class access & calendar"}</h2>
           <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{homepageCompact ? "Your next lesson and Zoom access." : "Your next lesson, timetable, Zoom access and course progress."}</p>
         </div>
-        {homepageCompact && zoom?.url ? (
+        {homepageCompact && program !== "swahili" && zoom?.url ? (
           <a href={zoom.url} target="_blank" rel="noopener noreferrer"
             aria-label="Open your live class Zoom room"
             style={{ ...styles.primaryButton, minHeight: 42, padding: "10px 14px",
@@ -373,7 +375,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
                 locale={locale}
                 fullCalendarLink={fullCalendarLink}
                 updating={canonicalStatus === "loading" || canonicalStatus === "cached"}
-                simple
+                simple={program !== "swahili"}
               />
             ) : (
               <section style={{ ...infoCardStyle, background: "#f8fafc" }}>
@@ -382,7 +384,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
                 <span style={styles.helperText}>There is no upcoming live lesson scheduled right now.</span>
               </section>
             )}
-            <HomepageBooksCarousel />
+            {program !== "swahili" && <HomepageBooksCarousel />}
           </>
         ) : (
         <>

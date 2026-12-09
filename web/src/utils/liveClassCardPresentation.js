@@ -213,7 +213,9 @@ export const loadLiveClassSummaryCache = (identity = {}) => {
       window.localStorage.removeItem(key);
       return null;
     }
-    return { ...parsed.summary, cachedAt: parsed.cachedAt, isCachedSummary: true };
+    const summary = parsed.summary;
+    if (String(summary?.klass?.zoomProfileId || "").startsWith("private-class:")) return { ...summary, zoom: {}, cachedAt: parsed.cachedAt, isCachedSummary: true };
+    return { ...summary, cachedAt: parsed.cachedAt, isCachedSummary: true };
   } catch {
     window.localStorage.removeItem(key);
     return null;
@@ -223,7 +225,8 @@ export const loadLiveClassSummaryCache = (identity = {}) => {
 export const saveLiveClassSummaryCache = (identity = {}, summary = null) => {
   if (typeof window === "undefined" || !summary || !cachedSummaryMatchesIdentity(identity, summary)) return;
   try {
-    window.localStorage.setItem(cacheKey(identity), JSON.stringify({ cachedAt: Date.now(), summary }));
+    const cacheable = String(summary?.klass?.zoomProfileId || "").startsWith("private-class:") ? { ...summary, zoom: {} } : summary;
+    window.localStorage.setItem(cacheKey(identity), JSON.stringify({ cachedAt: Date.now(), summary: cacheable }));
   } catch {
     // Storage can be unavailable in private browsing. Live data still renders normally.
   }

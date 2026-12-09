@@ -347,6 +347,7 @@ const GeneralHome = ({
           </section>
         ) : null}
         <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={!browseOnly && !examOnly ? openExamsRoom : undefined} isSwahili swahiliLevel={levelKey?.toUpperCase()} />
+        {!browseOnly && !examOnly && (preferredClassId || preferredClass) && <ClassCalendarCard id={classCalendarId} initialClassName={preferredClass} initialClassId={preferredClassId} program="swahili" homepageCompact />}
         <SwahiliHomeProgress level={levelKey || "A1"} />
         <LegalFooter />
       </div>

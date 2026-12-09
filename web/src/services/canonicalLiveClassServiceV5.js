@@ -1,5 +1,6 @@
 import {
   db,
+  auth,
   collection,
   doc,
   getDoc,
@@ -155,6 +156,14 @@ async function findPreferredCanonicalClass({ classId, className, slug } = {}) {
 async function loadZoomProfile(klass) {
   const profileId = normalize(klass?.zoomProfileId);
   if (!profileId || !db) return null;
+  if (profileId.startsWith("private-class:")) {
+    if (!auth?.currentUser || profileId !== "private-class:"+klass.id) return null;
+    const token = await auth.currentUser.getIdToken();
+    const response = await fetch("https://admin.falowen.app/api/class-private-zoom", { method:"POST", headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"}, cache:"no-store", body:JSON.stringify({classId:klass.id}) });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data.ok ? data.zoom || null : null;
+  }
   const snapshot = await getDoc(doc(db, "zoomProfiles", profileId));
   return snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
 }
