@@ -1,4 +1,3 @@
-const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {normalizeWorkbook}=require("../swahiliSubmission");
 const answers=prefix=>Object.fromEntries([1,2,3,4,5].map(n=>[prefix+n,"response"]));
