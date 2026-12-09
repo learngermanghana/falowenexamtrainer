@@ -82,9 +82,14 @@ function scheduleUrl(data, level, startDate, meetings) {
   return `https://admin.falowen.app/course-schedule/public?${params.toString()}`;
 }
 
+function isPrivateClassRecord(data = {}) {
+  return Boolean(data.private || data.invitationOnly || data.inviteOnly || data.isPrivate || data.institutionOnly || data.institutionId || data.universityInvitationCode ||
+    /^(private|invite|invitation|invitation-only)$/i.test(String(data.visibility || "")));
+}
+
 function publicClass(snapshot) {
   const data = snapshot.data() || {};
-  const swahili = data.language === "Swahili";
+  const swahili = /^(swahili|kiswahili)$/i.test(String(data.language || ""));
   const level = String(data.levelId || data.level || "A1").toUpperCase();
   const title = String(data.name || data.className || data.classId || data.title || `${level} Klasse`).trim();
   const slug = String(data.slug || slugify(title));
@@ -97,7 +102,7 @@ function publicClass(snapshot) {
     slug,
     classUrl: swahili ? `/classes/#${slug}` : String(data.classUrl || `/classes/${slug}`),
     title,
-    language: data.language || "German",
+    language: swahili ? "Swahili" : data.language || "German",
     level,
     city: String(data.city || (swahili ? "" : cityFromName(title))),
     location: String(data.location || ""),
@@ -114,7 +119,7 @@ function publicClass(snapshot) {
     scheduleUrl: swahili ? "" : scheduleUrl(data, level, startDate, meetings),
     highlights: Array.isArray(data.highlights) && data.highlights.length ? data.highlights : swahili ? [] : HIGHLIGHTS[level] || [],
     status: publicStatus(data, startDate, endDate),
-    publicVisible: data.publicVisible !== false && (!swahili || data.generationStatus === "complete"),
+    publicVisible: !isPrivateClassRecord(data) && data.publicVisible !== false && (!swahili || data.generationStatus === "complete"),
     registrationOpen: data.registrationOpen !== false,
   };
 }
@@ -130,6 +135,7 @@ async function publicClassesHandler(req, res) {
     const snapshot = await admin.firestore().collection("classes").get();
     const today = new Date().toISOString().slice(0, 10);
     const classes = snapshot.docs
+      .filter(doc => !isPrivateClassRecord(doc.data()))
       .map(publicClass)
       .filter((course) => course.language !== "Swahili" || course.level === "A1")
       .filter((course) => isOpenPublicClass(course, today))
