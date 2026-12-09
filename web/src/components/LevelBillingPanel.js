@@ -27,7 +27,7 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile}){
  const balance=ledgerBalance(row);
  const due=balance===null?null:balance/100;
  const overlap=legacyUpgradeOverlap(studentProfile,row);
- const managed=row.accountingMode==="payment_driven_upgrade_v1";
+ const managed=row.accountingMode==="payment_driven_upgrade_v1"||row.accountingMode==="public_kiswahili_a1_v1";
  const payable=!overlap&&due>0&&(["active","expired","completed"].includes(row.status)||(managed&&row.status==="planned"&&row.paid===0));
  const [custom,setCustom]=useState(false),[amount,setAmount]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const [history,setHistory]=useState(null),[historyBusy,setHistoryBusy]=useState(false),[historyError,setHistoryError]=useState("");
@@ -60,6 +60,7 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile}){
  };
  return <article className="fw-billing-level" data-level-billing={row.id}>
   <header><h3>{title(row)}</h3><span className="fw-account-pill" style={{background:due===0?"#e7f6ed":"#fff4df",color:due===0?"#166534":"#92400e"}}>{due===null?"Fee to confirm":due===0?"Fully paid":overdue?"Payment overdue":"Payment due"}</span></header>
+  {row.accountingMode==="public_kiswahili_a1_v1"&&row.className&&<p>{row.className} · full tuition GH₵3,000</p>}
   <div className="fw-billing-due"><small>Outstanding balance</small><strong>{due===null?"Not confirmed":money(due)}</strong></div>
   {payable&&<div className="fw-billing-action">
    {paymentsEnabled?<><button className="fw-billing-pay" type="button" disabled={!valid||busy} onClick={pay}>{busy?"Opening Paystack…":valid?"Pay Now · "+money(selected):"Pay Now"}</button>
