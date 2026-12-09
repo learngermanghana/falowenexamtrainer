@@ -12,7 +12,13 @@ describe("GeneralHome live-class identity", () => {
       'profile?.classId || profile?.classRecordId || profile?.assignedClassId || ""'
     );
     expect(home).toContain("getHomeClassIdentity(studentProfile)");
-    expect(home.match(/initialClassId=\{preferredClassId\}/g)).toHaveLength(1);
+    const mounts = home.match(/<ClassCalendarCard\b[^>]*\/>/g) || [];
+    expect(mounts).toHaveLength(2);
+    mounts.forEach(mount => {
+      expect(mount).toContain("initialClassId={preferredClassId}");
+      expect(mount).toContain("initialClassName={preferredClass}");
+    });
+    expect(mounts.filter(mount => mount.includes('program="swahili" homepageCompact'))).toHaveLength(1);
   });
 
   test("the home card carries its resolved canonical record into the full timetable", () => {
