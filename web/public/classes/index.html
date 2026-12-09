@@ -12,13 +12,14 @@
     <meta property="og:title" content="Upcoming German and Swahili Classes | Falowen" />
     <meta
       property="og:description"
-      content="Explore German class brochures and enquire about published Swahili classes."
+      content="Explore German and Kiswahili classes, published schedules, brochures and free placement tests."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://www.falowen.app/falo.png" />
     <link rel="stylesheet" href="/classes/brochure.css?v=20260929-brochure-1" />
     <link rel="stylesheet" href="/classes/class-figma-landing.css?v=20261115-1" />
     <link rel="stylesheet" href="/classes/class-figma-brochure-detail.css?v=20261115-1" />
+    <link rel="stylesheet" href="/classes/unified-catalogue.css?v=1" />
   </head>
   <body>
     <main class="page">
@@ -98,23 +99,21 @@
       </p>
     </main>
 
-    <script src="/classes/class-template-loader.js?v=20260625-2"></script>
-    <script src="/classes/brochure.js?v=language-catalogue-1"></script>
-    <script src="/classes/class-hero-banner.js?v=20261001-order-1"></script>
-    <script src="/classes/brochure-enhancements.js?v=20261001-order-1"></script>
-    <script src="/classes/class-location-details.js?v=20261001-order-1"></script>
-    <script src="/classes/brochure-faq.js?v=20261001-order-1"></script>
-    <script src="/classes/brochure-footer-reviews.js?v=20261001-order-1"></script>
-    <script src="/classes/class-leads.js?v=20261109-brochure-first"></script>
-    <script src="/classes/class-lead-share-format.js?v=20261109-brochure-first"></script>
-    <script src="/classes/class-simple-flow.js?v=20261109-brochure-first"></script>
-    <script src="/classes/active-class-filter.js?v=20260929-brochure-3"></script>
-    <script src="/classes/funnel-journey.js?v=20261109-brochure-first"></script>
-    <script src="/classes/post-lead-focus.js?v=20260627-2"></script>
-    <script src="/classes/brochure-download.js?v=20261001-lean-1"></script>
-    <script src="/classes/brochure-download-visible.js?v=20261001-order-1"></script>
-    <script src="/classes/admissions-engagement.js?v=20260930-1"></script>
-    <script src="/classes/class-figma-landing.js?v=language-catalogue-1"></script>
-    <script src="/classes/class-figma-brochure-detail.js?v=20261115-1"></script>
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, "");
+        var params = new URLSearchParams(location.search);
+        var root = path === "/classes" || path === "/classes/index.html";
+        var legacyDetail = params.get("open") === "1" || params.get("view") === "details" || params.get("details") === "1";
+        var kiswahiliDetail = /^\/classes\/swahili\/[a-z0-9-]+$/.test(path) || (root && params.get("language") === "swahili" && params.has("class"));
+        window.FalowenUnifiedCatalogueMode = kiswahiliDetail || (root && !legacyDetail);
+        if (window.FalowenUnifiedCatalogueMode) {
+          document.body.classList.add("unified-classes");
+          document.write('<script src="/classes/brochure.js?v=unified-catalogue-1"><\/script><script src="/classes/unified-catalogue.js?v=1"><\/script>');
+        } else {
+          document.write("<script src=\"/classes/class-template-loader.js?v=20260625-2\"><\/script>\n    <script src=\"/classes/brochure.js?v=language-catalogue-1\"><\/script>\n    <script src=\"/classes/class-hero-banner.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/brochure-enhancements.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/class-location-details.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/brochure-faq.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/brochure-footer-reviews.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/class-leads.js?v=20261109-brochure-first\"><\/script>\n    <script src=\"/classes/class-lead-share-format.js?v=20261109-brochure-first\"><\/script>\n    <script src=\"/classes/class-simple-flow.js?v=20261109-brochure-first\"><\/script>\n    <script src=\"/classes/active-class-filter.js?v=20260929-brochure-3\"><\/script>\n    <script src=\"/classes/funnel-journey.js?v=20261109-brochure-first\"><\/script>\n    <script src=\"/classes/post-lead-focus.js?v=20260627-2\"><\/script>\n    <script src=\"/classes/brochure-download.js?v=20261001-lean-1\"><\/script>\n    <script src=\"/classes/brochure-download-visible.js?v=20261001-order-1\"><\/script>\n    <script src=\"/classes/admissions-engagement.js?v=20260930-1\"><\/script>\n    <script src=\"/classes/class-figma-landing.js?v=language-catalogue-1\"><\/script>\n    <script src=\"/classes/class-figma-brochure-detail.js?v=20261115-1\"><\/script>");
+        }
+      })();
+    </script>
   </body>
 </html>
