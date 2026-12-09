@@ -36,12 +36,11 @@ export default function PlacementFunnelNextStep({ result }) {
   const source = context.source || context.src || "placement-test";
   const video = context.video || context.lesson || "";
 
-  const classesUrl = buildPublicFunnelUrl(isSwahili ? "/signup/" : "/classes/", {
+  const classesUrl = buildPublicFunnelUrl("/classes/?language=" + (isSwahili ? "swahili" : "german"), {
     source,
     video,
     leadId: result.attemptId || "",
     level: result.level,
-    ...(isSwahili ? {program:"swahili"} : {}),
     utm_source: context.utm_source || source,
     utm_medium: context.utm_medium || "placement_test",
     utm_campaign: context.utm_campaign || "public_funnel",
