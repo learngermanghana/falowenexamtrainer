@@ -52,3 +52,11 @@ export const getGhanaDeviceTimeNotice = (
     message: `Ghana time now: ${ghanaTime}. Your browser time-zone setting differs from Ghana. Class countdowns use Ghana time.`,
   };
 };
+
+// Keep class recurrence authoritative; display conversion never changes UTC session instants.
+export const resolveClassTimeZone = (value) => {
+  if (typeof value !== "string" || !value.trim()) return GHANA_TIMEZONE;
+  try { new Intl.DateTimeFormat("en-GB", { timeZone: value }).format(); return value; }
+  catch { return GHANA_TIMEZONE; }
+};
+export const classTimeZoneLabel = (zone) => resolveClassTimeZone(zone) === GHANA_TIMEZONE ? "Ghana time" : resolveClassTimeZone(zone);

@@ -1,3 +1,4 @@
+import { resolveClassTimeZone } from "./ghanaClassTime";
 import { isAppAssessment } from "./appAssessment";
 export const GHANA_TIMEZONE = "Africa/Accra";
 
@@ -108,7 +109,7 @@ export const liveClassLessonLink = (summary = {}, session = {}) => {
   return `/campus/course/lesson/${level}/${lessonNumber}${query ? `?${query}` : ""}`;
 };
 
-export const liveClassSessionStatus = (session = {}, now = new Date()) => {
+export const liveClassSessionStatus = (session = {}, now = new Date(), timezone = GHANA_TIMEZONE) => {
   if (isAppAssessment(session)) return "App Assessment · No live class";
   const stored = String(session.status || session.sessionStatus || "scheduled").trim().toLowerCase();
   if (stored === "cancelled") return "Cancelled";
@@ -123,7 +124,7 @@ export const liveClassSessionStatus = (session = {}, now = new Date()) => {
   if (stored === "live" || (start && current >= start && (!end || current <= end))) return "Live now";
   if (start) {
     const ghanaDate = new Intl.DateTimeFormat("en-CA", {
-      timeZone: GHANA_TIMEZONE,
+      timeZone: resolveClassTimeZone(timezone),
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
@@ -142,13 +143,13 @@ export const canJoinLiveClass = (session = {}, now = new Date()) => {
   return current >= start - 15 * 60 * 1000 && current <= (end || start + 2 * 60 * 60 * 1000) + 15 * 60 * 1000;
 };
 
-export const liveClassJoinOpensAt = (session = {}, locale = "en") => {
+export const liveClassJoinOpensAt = (session = {}, locale = "en", timezone = GHANA_TIMEZONE) => {
   const start = asLiveClassDate(session.startsAt);
   if (isAppAssessment(session)) return "Complete the speaking assessment in the app";
   if (!start) return "Join unavailable";
   const openAt = new Date(start.getTime() - 15 * 60 * 1000);
   const time = new Intl.DateTimeFormat(locale, {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: resolveClassTimeZone(timezone),
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,

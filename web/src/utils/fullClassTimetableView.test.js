@@ -48,3 +48,8 @@ describe("full-class timetable Figma view model", () => {
     expect(groupTimetableSessionsByMonth([boundary])[0].month).toBe("November 2026");
   });
 });
+
+test("international calendar groups by selected display zone at month boundaries", () => {
+  const boundary = s("end", "2026-11-30T23:45:00Z", "2026-12-01T00:45:00Z");
+  expect(groupTimetableSessionsByMonth([boundary], "Europe/Berlin")[0].month).toBe("December 2026");
+});

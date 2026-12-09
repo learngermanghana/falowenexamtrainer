@@ -344,7 +344,7 @@ function getCourseMeetingLabel(course) {
   if (course?.availability === "always") return "Self-learning";
   if (course?.availability === "enquiry") return "Schedule to be announced";
   return course?.meetingDays?.length
-    ? course.meetingDays.map((slot) => `${slot.day} ${formatTime(slot.startTime)}-${formatTime(slot.endTime)}`).join(", ")
+    ? course.meetingDays.map((slot) => `${slot.day} ${formatTime(slot.startTime)}-${formatTime(slot.endTime)}`).join(", ") + ` (${course.timezone || "Africa/Accra"})`
     : "Schedule to be announced";
 }
 

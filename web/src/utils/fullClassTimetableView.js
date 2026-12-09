@@ -1,3 +1,4 @@
+import { resolveClassTimeZone } from "./ghanaClassTime";
 import { GHANA_TIMEZONE, asLiveClassDate } from "./liveClassCardPresentation";
 
 const toTime = value => asLiveClassDate(value)?.getTime() || 0;
@@ -17,9 +18,9 @@ export const selectFeaturedTimetableSession = (sessions = [], now = new Date()) 
     : { session: sessions[sessions.length - 1], isLatest: true };
 };
 
-export const groupTimetableSessionsByMonth = (sessions = []) => {
+export const groupTimetableSessionsByMonth = (sessions = [], timezone = GHANA_TIMEZONE) => {
   const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: resolveClassTimeZone(timezone),
     year: "numeric",
     month: "long",
   });
