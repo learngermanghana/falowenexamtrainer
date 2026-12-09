@@ -12,11 +12,12 @@ function mount(url,data=catalogue){
  document.body.innerHTML='<main class="page"></main>';
  window.FalowenUnifiedCatalogueMode=true;
  window.FalowenLoadClassCatalog=jest.fn().mockResolvedValue(data);
+ window.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({usdToGhs:12})});
  window.eval(source);
 }
-afterEach(()=>{delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
+afterEach(()=>{delete window.fetch;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
 
-test("both languages use one catalogue and filter placement links without German payment for Kiswahili",async()=>{
+test("both languages use one catalogue and filter placement links and use Kiswahili registration",async()=>{
  mount("/classes/");
  await screen.findByRole("heading",{name:"Kiswahili A1 Dar"});
  expect(screen.getByRole("heading",{name:"A1 Freiburg"})).toBeTruthy();
@@ -27,7 +28,9 @@ test("both languages use one catalogue and filter placement links without German
  expect(screen.queryByRole("heading",{name:"A1 Freiburg"})).toBeNull();
  expect(screen.queryByRole("link",{name:"German placement test"})).toBeNull();
  expect(screen.getByRole("link",{name:"Kiswahili placement test"}).getAttribute("href")).toContain("language=swahili");
- expect(screen.getByRole("link",{name:"Enquire"}).getAttribute("href")).toContain("wa.me");
+ expect(screen.getByRole("link",{name:"Register"}).getAttribute("href")).toContain("program=swahili");
+ expect(screen.getByText("GHS 3,000")).toBeTruthy();
+ await screen.findByText(/250\.00 USD/);
  expect(screen.getByRole("link",{name:"View class details"}).getAttribute("href")).toBe("/classes/swahili/swahili-a1-dar/");
  expect(new URLSearchParams(location.search).get("language")).toBe("swahili");
 });
@@ -37,12 +40,15 @@ test("placement deep link retains an unavailable recommendation instead of silen
  expect(screen.getByRole("combobox",{name:"Filter by level"}).value).toBe("B1");
  expect(screen.queryByText("A1 Freiburg")).toBeNull();
 });
-test.each(["/classes/swahili/swahili-a1-dar/","/classes/#swahili-a1-dar","/classes/?class=swahili-a1-dar"])("Kiswahili brochure at %s stays enquiry-only",async url=>{
+test.each(["/classes/swahili/swahili-a1-dar/","/classes/#swahili-a1-dar","/classes/?class=swahili-a1-dar"])("Kiswahili brochure at %s supports Kiswahili registration and PDF download",async url=>{
  mount(url);
  await screen.findByRole("heading",{name:"Class overview"});
  expect(screen.getByRole("heading",{name:"Kiswahili A1 Dar"})).toBeTruthy();
  expect(screen.getByText(/Class time zone: Europe\/Berlin/)).toBeTruthy();
- expect(screen.queryByRole("link",{name:/register/i})).toBeNull();
+ expect(screen.getByRole("link",{name:"Register"}).getAttribute("href")).toContain("program=swahili");
+ expect(screen.getByRole("button",{name:"Download brochure"})).toBeTruthy();
+ expect(window.FalowenPublicBrochureData()).toMatchObject({language:"Kiswahili",full:"GHS 3,000",timezone:"Europe/Berlin"});
+ await screen.findByText(/250\.00 USD/);
  expect(screen.getByRole("link",{name:"Enquire on WhatsApp"}).getAttribute("href")).toContain("wa.me");
 });
 test("unpublished class detail fails closed",async()=>{
