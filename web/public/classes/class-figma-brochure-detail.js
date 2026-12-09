@@ -349,7 +349,7 @@
           register.textContent = "Register now →";
           registerNav.textContent = "Register now →";
         }
-        priceNote.textContent = kiswahili ? "Full fee in Ghana cedis. USD is indicative. Contact admissions for payment arrangements." : "Full fee in Ghana cedis. See fees, installment options and terms below.";
+        priceNote.textContent = kiswahili ? "Full fee in Ghana cedis. USD is indicative. Full payment or GH₵2,000 first instalment." : "Full fee in Ghana cedis. See fees, installment options and terms below.";
       }
     };
   }
