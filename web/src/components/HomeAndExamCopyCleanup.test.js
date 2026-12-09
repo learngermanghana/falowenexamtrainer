@@ -6,6 +6,10 @@ const readSource = (relativePath) =>
 
 describe("homepage and Exams Room student-facing cleanup", () => {
   const homeSource = readSource("components/GeneralHome.js");
+  const swahiliStart = homeSource.indexOf("if (isSwahiliCampus) {");
+  const germanStart = homeSource.indexOf('<div className="falowen-home-dashboard">', swahiliStart);
+  const swahiliHome = homeSource.slice(swahiliStart, germanStart);
+  const germanHome = homeSource.slice(germanStart);
   const classCardSource = readSource("components/ClassCalendarCardV2.js");
   const nextClassSource = readSource("components/NextLiveClassCard.js");
   const mockLibrarySource = readSource("components/MockExamLibraryPage.js");
@@ -14,8 +18,13 @@ describe("homepage and Exams Room student-facing cleanup", () => {
   const footerSource = readSource("components/LegalFooter.js");
 
   test("normal homepage ends after Home Metrics and the footer", () => {
+    expect(swahiliStart).toBeGreaterThan(0);
+    expect(germanStart).toBeGreaterThan(swahiliStart);
     expect(homeSource).not.toContain("<HomepageHighlights");
-    expect(homeSource).not.toContain("homepageCompact");
+    expect(germanHome).not.toContain("homepageCompact");
+    expect(germanHome).not.toContain("<ClassCalendarCard");
+    expect(swahiliHome).toContain('program="swahili" homepageCompact');
+    expect(swahiliHome).toContain("!browseOnly && !examOnly && (preferredClassId || preferredClass)");
     expect(homeSource).not.toContain("AnnouncementSection");
     expect(homeSource).not.toContain("fetchAnnouncements");
     expect(homeSource).not.toContain("YouTubeSubscribeButton");
@@ -53,7 +62,7 @@ describe("homepage and Exams Room student-facing cleanup", () => {
     expect(homeSource).toContain("onOpenAccount={openAccount}");
     expect(homeSource).toContain("onViewClassSchedule={openFullClassSchedule}");
     expect(homeSource).toContain("initialClassName={preferredClass}");
-    expect(homeSource).not.toContain("homepageCompact");
+    expect(germanHome).not.toContain("homepageCompact");
   });
 
   test("signed-in Home keeps next class access while replacing bulky Zoom panel with book covers", () => {
