@@ -39,3 +39,10 @@ body.unified-classes .page>section,body.unified-classes .page>.footer{display:no
 .uc-notice{padding:14px;background:white;border-radius:12px}
 .unified-classes :focus-visible{outline:3px solid #ac6c20;outline-offset:3px}
 @media(max-width:520px){.uc-content{padding-inline:12px}.uc-language-tabs{width:100%}.uc-language-tabs button{flex:1;padding-inline:7px;font-size:14px}.uc-level{width:100%}.uc-card .uc-actions{flex-direction:column}.uc-card .uc-actions .uc-button{flex:auto}}
+
+/* The validated Kiswahili detail uses the same Figma hero as German. */
+body.uc-shared-brochure .uc-hero{display:none}
+body.uc-shared-brochure .uc-detail{max-width:none}
+body.uc-shared-brochure .uc-detail>.uc-fee,body.uc-shared-brochure .uc-detail>.uc-usd{display:none}
+.uc-benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.uc-benefit{padding:14px;border:1px solid #d5d8cc;border-radius:12px;background:#f9f8f3;display:grid;gap:6px}
