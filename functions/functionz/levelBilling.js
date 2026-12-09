@@ -1,6 +1,6 @@
 "use strict";
 const crypto=require("crypto");
-const {preparePlan,paymentLifecycle,payableStatus,isManagedUpgrade,dateOnly,addMonths}=require("./levelUpgradeLifecycle");
+const {preparePlan,paymentLifecycle,payableStatus,isManagedUpgrade,isPublicKiswahiliEnrollment,INITIAL_MODE,dateOnly,addMonths}=require("./levelUpgradeLifecycle");
 const {calculateSharedPaystackFee}=require("./paystackFeePolicy");
 const LEVEL_ID=/^(german|swahili)-(A1|A2|B1|B2|C1|C2)$/;
 const PRODUCT="falowen_level_enrollment";
@@ -47,7 +47,53 @@ async function ownProfile(db,identity){
   if(student.uid!==identity.uid||student.accountType==="exam_only"||["deleted","archived","withdrawn","suspended","blocked"].includes(String(student.status||"").toLowerCase()))return null;
   return record;
 }
+function eligiblePublicKiswahili(student){
+ const norm=v=>String(v||"").trim().toLowerCase();
+ return norm(student?.program)==="swahili"&&norm(student?.level)==="a1"&&norm(student?.role)==="student"&&
+ !student.institutionId&&!student.institutionVerification&&!student.universityInvitationCode&&!student.cohortId&&
+ !["complimentary","invitation_pending","paid","partial"].includes(norm(student.accessType))&&
+ !["paid","partial","partially paid","complimentary","exempt_pending"].includes(norm(student.paymentStatus))&&
+ !student.effectiveEnrollmentId&&!student.contractStart&&!student.contractEnd&&!student.className&&
+ [student.paid,student.initialPaymentAmount,student.tuitionFee,student.balanceDue].every(v=>v==null||v===0)&&
+ ["active","expired"].includes(norm(student.trialStatus))&&
+ !["blocked","suspended","inactive","archived","withdrawn","deleted","purged","cancelled"].includes(norm(student.status));
+}
+function openKiswahiliClass(snapshot,today){
+ if(!snapshot?.exists)return null;
+ const {publicClass,isOpenPublicClass}=require("./routes/publicClasses");
+ const raw=snapshot.data();
+ const course=publicClass(snapshot);
+ return raw.publicVisible===true&&raw.registrationOpen===true&&course.language==="Swahili"&&course.level==="A1"&&
+ !["closed","cancelled","canceled"].includes(course.status)&&isOpenPublicClass(course,today)?course:null;
+}
 function registerLevelBillingRoutes(app,{admin,getAuthedUser,getTrustedCourseCompletion,fetchImpl=fetch}){
+  app.post("/billing/prepare-kiswahili",async(req,res)=>{
+    res.set("Cache-Control","private, no-store");
+    try{
+      const identity=await getAuthedUser(req);if(!identity)return res.status(401).json({error:"Sign in again."});
+      const classId=String(req.body?.classId||"");
+      if(!classId||classId.includes("/")||classId.length>150)return res.status(400).json({error:"Choose a published Kiswahili class."});
+      const db=admin.firestore(),owner=await ownProfile(db,identity);
+      if(!owner)return res.status(403).json({error:"Account not verified."});
+      const ref=owner.ref.collection("levelEnrollments").doc("swahili-A1");
+      const classRef=db.collection("classes").doc(classId);
+      await db.runTransaction(async tx=>{
+        const [parent,existing,klass]=await Promise.all([tx.get(owner.ref),tx.get(ref),tx.get(classRef)]);
+        if(!parent.exists||parent.data().uid!==identity.uid||!eligiblePublicKiswahili(parent.data()))throw Error("Contact admissions to verify your Kiswahili enrollment.");
+        const today=new Date().toISOString().slice(0,10),course=openKiswahiliClass(klass,today);
+        if(!course)throw Error("This class is no longer open for public registration.");
+        if(existing.exists){
+          const row=existing.data();
+          if(isPublicKiswahiliEnrollment(row)&&row.status==="planned"&&row.paid===0&&row.publicClassId===classId&&ledgerBalance(row)===300000)return;
+          throw Error("An enrollment already exists. Review it in Billing.");
+        }
+        const stamp=admin.firestore.FieldValue.serverTimestamp();
+        tx.create(ref,{program:"swahili",level:"A1",publicClassId:classId,className:course.title,tuitionFee:3000,paid:0,balanceDue:3000,paymentStatus:"Unpaid",accessType:"paid",status:"planned",contractStart:"",contractEnd:"",paymentDeadline:"",accountingMode:INITIAL_MODE,studentId:owner.id,studentCode:String(parent.data().studentCode||owner.id),openingBalanceImported:false,sheetVersion:1,sheetSyncStatus:"pending",createdAt:stamp,createdBy:identity.uid});
+        tx.set(db.collection("auditLogs").doc(),{type:"student.publicKiswahiliPrepared",studentId:owner.id,enrollmentId:"swahili-A1",createdAt:stamp});
+      });
+      return res.json({ok:true,enrollmentId:"swahili-A1"});
+    }catch(error){return res.status(409).json({error:String(error?.message||"Unable to prepare enrollment.").slice(0,200)});}
+  });
   app.post("/billing/prepare-level-upgrade",async(req,res)=>{
     res.set("Cache-Control","private, no-store");
     try{
@@ -94,6 +140,9 @@ function registerLevelBillingRoutes(app,{admin,getAuthedUser,getTrustedCourseCom
         const [profile,snapshot]=await Promise.all([tx.get(owner.ref),tx.get(ref)]);
         if(!profile.exists||profile.data().uid!==identity.uid||!snapshot.exists||!validRow(snapshot.data(),id))throw new Error("Enrollment not found.");
         const student=profile.data(),row=snapshot.data();
+        if(isPublicKiswahiliEnrollment(row)&&row.paid===0){
+          if(!eligiblePublicKiswahili(student)||!row.publicClassId||!openKiswahiliClass(await tx.get(db.collection("classes").doc(row.publicClassId)),new Date().toISOString().slice(0,10)))throw Error("Contact admissions to verify your class before paying.");
+        }
         const amount=checkoutCredit(row,req.body?.amount,student);
         const email=String(student.email||identity.email||"").trim();if(!email.includes("@"))throw new Error("Your account needs a valid email address.");
         const fee=calculateSharedPaystackFee(amount);
@@ -174,4 +223,4 @@ async function processLevelEnrollmentWebhook({admin,data}){
     return {status:200,body:{status:"paid",reference}};
   });
 }
-module.exports={ledgerBalance,checkoutCredit,isLevelPayment,registerLevelBillingRoutes,processLevelEnrollmentWebhook};
+module.exports={eligiblePublicKiswahili,openKiswahiliClass,ledgerBalance,checkoutCredit,isLevelPayment,registerLevelBillingRoutes,processLevelEnrollmentWebhook};
