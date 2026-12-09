@@ -101,6 +101,7 @@ function normalizeSession(snapshot) {
 
 function resolveZoomDetails(profile = {}, klass = {}) {
   const source = profile || {};
+  if (String(klass.zoomProfileId || "").startsWith("private-class:")) return {url:String(source.url || source.joinUrl || ""),meetingId:String(source.meetingId || ""),passcode:String(source.passcode || "")};
   return {
     url: String(source.url || source.joinUrl || source.zoomUrl || klass.zoomUrl || "").trim(),
     meetingId: String(source.meetingId || source.meetingID || source.idLabel || klass.meetingId || "").trim(),
