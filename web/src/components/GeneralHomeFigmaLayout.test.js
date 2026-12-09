@@ -33,7 +33,9 @@ describe("Figma-inspired signed-in learner homepage", () => {
   test("preserves Kiswahili without showing German exam preparation", () => {
     expect(home).toContain('isSwahili ? " falowen-learner-hero--single"');
     expect(home).toContain('{!isSwahili && (');
-    expect(home).toContain('isSwahili && !openExamsRoom ? " falowen-home-spaces__grid--single"');
+    expect(home).toContain('isSwahili && !openExamsRoom && !openClassMembers ? " falowen-home-spaces__grid--single"');
+    expect(home).toContain('Kiswahili exam preparation. Approved materials will appear when released.');
+    expect(home).toContain('{(!isSwahili || openExamsRoom) && (');
   });
 
   test("does not reuse the public landing page hero selector", () => {
