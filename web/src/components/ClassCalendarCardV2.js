@@ -375,7 +375,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
                 locale={locale}
                 fullCalendarLink={fullCalendarLink}
                 updating={canonicalStatus === "loading" || canonicalStatus === "cached"}
-                simple
+                simple={program !== "swahili"}
               />
             ) : (
               <section style={{ ...infoCardStyle, background: "#f8fafc" }}>
