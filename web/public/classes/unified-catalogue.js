@@ -53,6 +53,7 @@
   }
   function zone(c) {return c.timezone||"Africa/Accra";}
   let usdRate=0;
+  let activeDetail=null;
   function tuition(c) {return c.language==="swahili"&&c.level==="A1"?3000:Number(c.tuitionGhs);}
   function fee(c) {return tuition(c)>0?"GHS "+tuition(c).toLocaleString("en-GH"):"Fee on enquiry";}
   function usd(c) {return usdRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(tuition(c)/usdRate)+" USD (indicative)":"";}
@@ -70,6 +71,7 @@
       el.textContent=usd({tuitionGhs:Number(el.dataset.tuition)});
       el.hidden=!el.textContent;
     });
+    if(activeDetail) syncHero(activeDetail);
   }).catch(()=>{});
   function card(c) {
     const article=node("article","uc-card");article.id=c.language+"-"+c.slug;
@@ -114,11 +116,15 @@
   function canonical(url) {
     document.querySelector('link[rel="canonical"]')?.setAttribute("href",new URL(url,"https://www.falowen.app").href);
   }
+  function syncHero(c) {
+    window.dispatchEvent(new CustomEvent("falowen:brochure-rendered",{detail:{course:{...c,language:"Kiswahili",tuitionGhs:tuition(c),indicativeUsd:usd(c)}}}));
+  }
   function showDetail(c) {
+    activeDetail=c;
     content.replaceChildren();headline.textContent=c.title;intro.textContent="Kiswahili · "+c.level+" "+LEVELS[c.level];
     document.title=c.title+" | Kiswahili class dates & fees | Falowen";
     canonical(brochureUrl(c));
-    document.querySelector('meta[name="description"]')?.setAttribute("content",c.title+". Published class schedule, fees and Kiswahili enquiries.");
+    document.querySelector('meta[name="description"]')?.setAttribute("content",c.title+". Published Kiswahili class schedule, GHS and indicative USD tuition, registration and downloadable brochure.");
     link(content,"uc-back","← All Kiswahili classes","/classes/?language=swahili");
     const details=add(content,"section","uc-card uc-detail");
     add(details,"h2","","Class overview");
@@ -128,21 +134,33 @@
     if(c.location)add(details,"p","","Location: "+c.location);
     if(c.totalSessions>0)add(details,"p","",c.totalSessions+" sessions");
     if(c.sessionMinutes>0)add(details,"p","",c.sessionMinutes+" minutes per session");
-    add(details,"h2","","Weekly timetable");
+    const timetableHeading=add(details,"h2","","Weekly timetable");timetableHeading.id="meeting-times-section";
     add(details,"p","uc-muted","Class time zone: "+zone(c)+". Weekly times follow the class time zone; local times may change with daylight saving.");
     add(details,"p","uc-schedule",meetings(c));
     if(Array.isArray(c.highlights)&&c.highlights.length){add(details,"h2","","Course highlights");const list=add(details,"ul","");c.highlights.forEach(item=>add(list,"li","",String(item)));}
     if(c.teacherName)add(details,"p","","Teacher: "+c.teacherName);
     const actions=add(details,"div","uc-actions");
-    link(actions,"uc-button","Register",registrationUrl(c));
+    const register=link(actions,"uc-button","Register",registrationUrl(c));register.id="mainSignupCta";
     link(actions,"uc-button uc-outline","Enquire on WhatsApp",enquiryUrl(c));
     const download=add(actions,"button","uc-button uc-outline","Download brochure");download.type="button";download.id="downloadBrochureButton";
     window.FalowenPublicBrochureData=()=>({language:"Kiswahili",level:c.level,classTitle:c.title,full:fee(c),usd:usd(c),dates:dates(c),timezone:zone(c),location:c.location||"",mode:c.format||"Live class",teacher:c.teacherName||"",sessions:c.totalSessions||0,sessionMinutes:c.sessionMinutes||0,meetings:(c.meetingDays||[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>({day:s.day,time:s.startTime+"–"+s.endTime})),highlights:Array.isArray(c.highlights)?c.highlights:[],signupUrl:new URL(registrationUrl(c),location.origin).href});
+    link(actions,"uc-button uc-outline","Preview Day 1","/swahili/day-1");
+    const share=add(actions,"button","uc-button uc-outline","Share class");share.type="button";
     const copy=add(actions,"button","uc-button uc-outline","Copy class details");copy.type="button";
     const notice=add(details,"p","uc-muted","");notice.setAttribute("role","status");
+    share.addEventListener("click",async()=>{const url=new URL(brochureUrl(c),location.origin).href;try{if(navigator.share){await navigator.share({title:c.title,url});}else{await navigator.clipboard.writeText(url);notice.textContent="Class link copied.";}}catch(error){if(error.name!=="AbortError")notice.textContent="Share this link: "+url;}});
     copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),usd(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
     add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; USD is an indicative conversion. Contact admissions for payment and enrolment support.");
-    language="swahili";placement(content);
+    const benefits=add(content,"section","uc-card uc-benefits");
+    add(benefits,"h2","","What your course includes");
+    const grid=add(benefits,"div","uc-benefit-grid");
+    for(const [title,description] of [["Live classes","Structured lessons with a teacher."],["Interactive workbooks","Practise reading, writing, grammar and vocabulary."],["Story Adventures","Explore everyday language through interactive situations."],["Learning through music","Review language through songs and listening."],["Speaking practice","Build confidence with guided practice."],["Tutor support","Get guidance on course assignments."]]){
+      const item=add(grid,"article","uc-benefit");add(item,"strong","",title);add(item,"p","uc-muted",description);
+    }
+    const schema=node("script");schema.type="application/ld+json";schema.id="uc-course-schema";
+    schema.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Course",name:c.title,description:"Kiswahili "+c.level+" language course",inLanguage:"sw",provider:{"@type":"EducationalOrganization",name:"Learn Language Education Academy",url:"https://www.falowen.app/"},offers:{"@type":"Offer",price:tuition(c),priceCurrency:"GHS",url:new URL(brochureUrl(c),location.origin).href}});
+    document.head.querySelector("#uc-course-schema")?.remove();document.head.append(schema);
+    language="swahili";placement(content);syncHero(c);
   }
   function showCatalogue(data,rows) {
     content.replaceChildren();
