@@ -225,7 +225,7 @@
         </header>
         <div class="pdf-hero"><div class="pdf-kicker">LIVE KISWAHILI PROGRAM</div><h1>Learn Kiswahili with Falowen</h1><p>Explore your class schedule, course fee and registration details.</p></div>
         <section class="pdf-class-card"><div><div class="pdf-small-label">YOUR SELECTED CLASS</div><h2>${escapeHtml(data.classTitle)}</h2><p>${escapeHtml(data.mode)}</p></div><div class="pdf-meta-row">${facts.map(item=>`<span>${escapeHtml(item)}</span>`).join("")}</div></section>
-        <section class="pdf-price-card recommended"><strong>Full course fee</strong><div class="pdf-price">${escapeHtml(data.full)}</div><p>${escapeHtml(data.usd)}${data.usd?" · ":""}Payment currency: GHS. Contact admissions for payment arrangements.</p></section>
+        <section class="pdf-price-card recommended"><strong>Full course fee</strong><div class="pdf-price">${escapeHtml(data.full)}</div><p>${escapeHtml(data.usd)}${data.usd?" · ":""}Payment currency: GHS. Pay in full or start with GHS 2,000; the remaining GHS 1,000 is due within one month.</p></section>
         <section class="pdf-panel"><div class="pdf-section-title"><span>Weekly timetable</span><small>${escapeHtml(data.timezone)}</small></div><table class="pdf-table"><thead><tr><th>Day</th><th>Time</th><th>Mode</th></tr></thead><tbody>${rows}</tbody></table></section>
         ${highlights?`<section class="pdf-panel"><div class="pdf-section-title"><span>Course highlights</span></div><ul>${highlights}</ul></section>`:""}
         <section class="pdf-cta"><div><strong>Register for ${escapeHtml(data.classTitle)}</strong><span>${escapeHtml(data.signupUrl)}</span></div><div class="pdf-cta-url">www.falowen.app</div></section>
