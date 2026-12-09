@@ -149,7 +149,7 @@ export const LESSON_VIDEO_DICTIONARY = {
           title: "A1 Day 12 · The 24 Hour Clock and Dates · AI video",
           description:
             "AI video lesson for using the 24-hour clock and dates in German.",
-          url: "https://youtu.be/ZE24QSbGaSo",
+          url: "https://youtu.be/uj_HcFB3SHI",
         },
       ],
     },
