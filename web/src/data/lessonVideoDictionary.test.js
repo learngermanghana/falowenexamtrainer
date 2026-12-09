@@ -92,7 +92,7 @@ describe("getLessonVideoResources", () => {
 
   test("returns only the configured A1 Day 12 AI video for the 24 hour clock and dates", () => {
     expect(getLessonVideoResources("A1", 12).map((resource) => resource.url)).toEqual([
-      "https://youtu.be/ZE24QSbGaSo",
+      "https://youtu.be/uj_HcFB3SHI",
     ]);
   });
 
