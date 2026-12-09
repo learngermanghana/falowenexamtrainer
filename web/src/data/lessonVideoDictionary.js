@@ -204,6 +204,17 @@ export const LESSON_VIDEO_DICTIONARY = {
         },
       ],
     },
+    22: {
+      videoResources: [
+        {
+          key: "a1-day22-health-body-parts-ai-video",
+          chapter: "14.1",
+          title: "A1 Day 22 · Gesundheit und Körperteile · AI video",
+          description: "AI video lesson for body parts, health problems, appointments and A1 writing.",
+          url: "https://youtu.be/ctPqJLYX75I",
+        },
+      ],
+    },
   },
   A2: {
     0: {

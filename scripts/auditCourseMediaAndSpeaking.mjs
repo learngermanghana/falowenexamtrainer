@@ -26,6 +26,7 @@ const requiredMarkers = {
     'https://youtu.be/Pz1W6HoznjY',
     'https://youtu.be/uj_HcFB3SHI',
     'https://youtu.be/O5uYgPAF1s0',
+    'https://youtu.be/ctPqJLYX75I',
     'url: "https://youtu.be/PP38eObAMh8"',
   ],
   "web/src/components/ObjectsAndColorsPage.js": [
