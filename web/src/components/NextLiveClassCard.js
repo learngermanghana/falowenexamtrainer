@@ -1,3 +1,4 @@
+import { resolveClassTimeZone, classTimeZoneLabel, preferredDisplayTimeZone } from "../utils/ghanaClassTime";
 import React from "react";
 import { styles } from "../styles";
 import "./NextLiveClassCard.css";
@@ -126,24 +127,26 @@ export default function NextLiveClassCard({
   if (!session) return null;
 
   const effectiveNow = alignedLiveClassNow(summary, now);
+  const timezone = resolveClassTimeZone(summary?.klass?.timezone);
+  const zoneLabel = classTimeZoneLabel(timezone);
   const level = liveClassLevel(summary, session);
   const lessonLabel = liveClassLessonLabel(session, level);
   const title = liveClassCleanTitle(session);
   const assignment = liveClassAssignmentLabel(session);
-  const status = liveClassSessionStatus(session, effectiveNow);
+  const status = liveClassSessionStatus(session, effectiveNow, timezone);
   const rescheduled = isRescheduledLiveClass(session);
   const joinEnabled = canJoinLiveClass(session, effectiveNow) && Boolean(zoom?.url);
   const lessonLink = liveClassLessonLink(summary, session);
   const afterThis = upcomingLiveClassSessions(summary, session, effectiveNow, 2);
-  const deviceTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const ghanaRange = formatRange(session, locale, GHANA_TIMEZONE);
+  const deviceTimeZone = preferredDisplayTimeZone(timezone);
+  const ghanaRange = formatRange(session, locale, timezone);
   const deviceRange = formatRange(session, locale, deviceTimeZone);
-  const showDeviceTime = deviceTimeZone !== GHANA_TIMEZONE && deviceRange !== ghanaRange;
+  const showDeviceTime = deviceTimeZone !== timezone;
   const previousStart = asLiveClassDate(session.previousStartsAt || session.originalStartsAt);
   const className = summary?.klass?.name || summary?.klass?.className || session.className || "Your class";
   const textColor = compact ? "#ffffff" : "#0f172a";
   const mutedColor = compact ? "#dbeafe" : "#475569";
-  const joinOpenLabel = liveClassJoinOpensAt(session, locale).replace(/^Join opens at\s*/i, "");
+  const joinOpenLabel = liveClassJoinOpensAt(session, locale, timezone).replace(/^Join opens at\s*/i, "");
 
   return (
     <section
@@ -173,12 +176,12 @@ export default function NextLiveClassCard({
       </div>
 
       <div className="next-live-class-time" style={{ borderRadius: 12, padding: compact ? "9px 10px" : "11px 12px", background: compact ? "rgba(15,23,42,0.18)" : "rgba(255,255,255,0.75)", display: "grid", gap: 4 }}>
-        <strong style={{ color: textColor, fontSize: compact ? 13 : 15 }}>{formatDate(session.startsAt, locale)} · {ghanaRange} Ghana time</strong>
+        <strong style={{ color: textColor, fontSize: compact ? 13 : 15 }}>{formatDate(session.startsAt, locale, timezone)} · {ghanaRange} {zoneLabel}</strong>
         <span style={{ color: compact ? "#fef3c7" : "#1d4ed8", fontSize: compact ? 12 : 14, fontWeight: 900 }}>{countdown(session, effectiveNow)}</span>
-        {showDeviceTime ? <span style={{ color: mutedColor, fontSize: 12 }}>Your device: {deviceRange} ({deviceTimeZone})</span> : null}
+        {showDeviceTime ? <span style={{ color: mutedColor, fontSize: 12 }}>Your time: {formatDate(session.startsAt, locale, deviceTimeZone)} · {deviceRange} ({deviceTimeZone})</span> : null}
         {rescheduled && previousStart ? (
           <span style={{ color: compact ? "#fed7aa" : "#9a3412", fontSize: 12 }}>
-            Previously: {formatDate(previousStart, locale)} · {formatTime(previousStart, locale)} Ghana time
+            Previously: {formatDate(previousStart, locale, timezone)} · {formatTime(previousStart, locale, timezone)} {zoneLabel}
           </span>
         ) : null}
       </div>
@@ -263,7 +266,7 @@ export default function NextLiveClassCard({
               <span style={{ color: compact ? "#bfdbfe" : "#2563eb", fontSize: 11, fontWeight: 900 }}>{liveClassLessonLabel(item, level)}</span>
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: "block", fontSize: compact ? 12 : 13, fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{liveClassCleanTitle(item)}</span>
-                <span style={{ display: "block", color: mutedColor, fontSize: 11 }}>{formatDate(item.startsAt, locale)} · {formatTime(item.startsAt, locale)}</span>
+                <span style={{ display: "block", color: mutedColor, fontSize: 11 }}>{formatDate(item.startsAt, locale, timezone)} · {formatTime(item.startsAt, locale, timezone)} {zoneLabel}</span>
               </span>
             </a>
           ))}

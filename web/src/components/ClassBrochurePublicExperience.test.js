@@ -262,6 +262,8 @@ describe("public class brochure experience", () => {
     expect(design).toContain('Choose a German class');
     expect(design).toContain('Upcoming Swahili classes');
     expect(design).toContain('catalog?.swahiliClasses');
+    expect(design).toContain('Class brochure link');
+    expect(design).toContain('Weekly times follow the class time zone');
     expect(design).toContain(' on WhatsApp');
     expect(design).not.toContain("fetch(");
     expect(styles).toContain('/classes/llea-classroom.jpg');

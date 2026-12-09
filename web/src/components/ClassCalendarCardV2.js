@@ -1,3 +1,4 @@
+import { resolveClassTimeZone, classTimeZoneLabel } from "../utils/ghanaClassTime";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { styles } from "../styles";
@@ -36,11 +37,11 @@ const infoCardStyle = {
   gap: 8,
 };
 
-const formatDate = (value, locale = "en") => {
+const formatDate = (value, locale = "en", timezone = GHANA_TIMEZONE) => {
   const date = asLiveClassDate(value);
   if (!date) return "-";
   return new Intl.DateTimeFormat(locale, {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: timezone,
     weekday: "short",
     day: "2-digit",
     month: "short",
@@ -59,8 +60,8 @@ const formatTime = (value, locale = "en", timeZone = GHANA_TIMEZONE) => {
   }).format(date);
 };
 
-const formatRange = (session, locale = "en") =>
-  `${formatTime(session?.startsAt, locale)}–${formatTime(session?.endsAt, locale)}`;
+const formatRange = (session, locale = "en", timezone = GHANA_TIMEZONE) =>
+  `${formatTime(session?.startsAt, locale, timezone)}–${formatTime(session?.endsAt, locale, timezone)}`;
 
 const normalizeStatus = (value) => String(value || "scheduled").trim().toLowerCase();
 
@@ -132,15 +133,15 @@ const downloadCanonicalCalendar = (summary) => {
   URL.revokeObjectURL(url);
 };
 
-function SessionRow({ session, index, now, locale, zoom }) {
-  const status = liveClassSessionStatus(session, now);
+function SessionRow({ session, index, now, locale, zoom, timezone }) {
+  const status = liveClassSessionStatus(session, now, timezone);
   const assignment = liveClassAssignmentLabel(session);
   return (
     <article style={{ border: "1px solid #dbe3ee", borderRadius: 12, padding: 11, background: "#fff", display: "grid", gap: 6 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div>
           <strong>{liveClassLessonLabel(session)}</strong>
-          <div style={{ ...styles.helperText, marginTop: 3 }}>{formatDate(session.startsAt, locale)} · {formatRange(session, locale)} Ghana time</div>
+          <div style={{ ...styles.helperText, marginTop: 3 }}>{formatDate(session.startsAt, locale, timezone)} · {formatRange(session, locale, timezone)} {classTimeZoneLabel(timezone)}</div>
         </div>
         <span style={{ ...styles.badge, ...statusColors(status) }}>{status}</span>
       </div>
@@ -156,6 +157,7 @@ function SessionRow({ session, index, now, locale, zoom }) {
 }
 
 function SessionsPreview({ summary, zoom, now, locale }) {
+  const timezone = resolveClassTimeZone(summary?.klass?.timezone);
   const sessions = useMemo(
     () => [...(summary.sessions || [])].sort((left, right) => (asLiveClassDate(left.startsAt)?.getTime() || 0) - (asLiveClassDate(right.startsAt)?.getTime() || 0)),
     [summary.sessions],
@@ -176,7 +178,7 @@ function SessionsPreview({ summary, zoom, now, locale }) {
 
       {preview.length ? (
         <div style={{ display: "grid", gap: 8 }}>
-          {preview.map((session) => <SessionRow key={session.id || session.startsAt} session={session} now={now} locale={locale} zoom={zoom} />)}
+          {preview.map((session) => <SessionRow key={session.id || session.startsAt} session={session} now={now} locale={locale} zoom={zoom} timezone={timezone} />)}
         </div>
       ) : <p style={styles.helperText}>No upcoming non-cancelled session is scheduled.</p>}
 
@@ -185,7 +187,7 @@ function SessionsPreview({ summary, zoom, now, locale }) {
         <p style={{ ...styles.helperText, margin: "8px 0 0" }}>These are the actual sessions saved in Falowen Admin. Reschedules and cancellations update automatically.</p>
         {hiddenOutOfRange > 0 ? <p style={{ ...styles.helperText, color: "#92400e" }}>{hiddenOutOfRange} session{hiddenOutOfRange === 1 ? "" : "s"} outside the official class dates were hidden.</p> : null}
         <div style={{ display: "grid", gap: 8, marginTop: 10, maxHeight: 560, overflowY: "auto", paddingRight: 4 }}>
-          {sessions.map((session, index) => <SessionRow key={session.id || `${session.startsAt}-${index}`} session={session} index={index} now={now} locale={locale} zoom={zoom} />)}
+          {sessions.map((session, index) => <SessionRow key={session.id || `${session.startsAt}-${index}`} session={session} index={index} now={now} locale={locale} zoom={zoom} timezone={timezone} />)}
         </div>
       </details>
     </section>
@@ -233,7 +235,7 @@ function LegacyHomeClassCard({ selectedClass, classDetails, now }) {
 }
 
 function ClassEndedNotice({ summary, locale }) {
-  const endedLabel = summary?.classEndedAt ? formatDate(summary.classEndedAt, locale) : "the official end date";
+  const endedLabel = summary?.classEndedAt ? formatDate(summary.classEndedAt, locale, resolveClassTimeZone(summary?.klass?.timezone)) : "the official end date";
   return (
     <section style={{ ...infoCardStyle, borderColor: "#86efac", background: "#f0fdf4" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -302,6 +304,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
 
   const classDetails = resolvedCatalog[selectedClass];
   const studentClassLocked = Boolean(initialClassName || initialClassId);
+  const timezone = resolveClassTimeZone(canonicalSummary?.klass?.timezone);
   const nextSession = canonicalSummary ? resolveNextSession(canonicalSummary, now) : null;
   const completedSession = canonicalSummary?.latestCompletedSession || null;
   const classEnded = Boolean(canonicalSummary?.classEnded);
@@ -401,7 +404,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
                 <strong>Important cancellation</strong>
                 <span style={{ ...styles.badge, background: "#fee2e2", color: "#991b1b" }}>Cancelled</span>
               </div>
-              <p style={{ ...styles.helperText, margin: 0 }}>{formatDate(session.startsAt, locale)} · {formatRange(session, locale)} Ghana time</p>
+              <p style={{ ...styles.helperText, margin: 0 }}>{formatDate(session.startsAt, locale, timezone)} · {formatRange(session, locale, timezone)} {classTimeZoneLabel(timezone)}</p>
               <p style={{ margin: 0 }}>{session.cancellationReason || "This class session was cancelled by the administrator."}</p>
             </section>
           ))}
@@ -438,7 +441,7 @@ const ClassCalendarCardV2 = ({ id, initialClassName, initialClassId, program, ho
           {completedSession ? (
             <details style={{ ...infoCardStyle, background: "#f1f5f9", borderColor: "#cbd5e1" }}>
               <summary style={{ cursor: "pointer", fontWeight: 800 }}>Latest completed class</summary>
-              <p style={{ ...styles.helperText, margin: "8px 0 0" }}>{formatDate(completedSession.startsAt, locale)} · {formatRange(completedSession, locale)} Ghana time</p>
+              <p style={{ ...styles.helperText, margin: "8px 0 0" }}>{formatDate(completedSession.startsAt, locale, timezone)} · {formatRange(completedSession, locale, timezone)} {classTimeZoneLabel(timezone)}</p>
               <p style={{ margin: 0 }}>{liveClassCleanTitle(completedSession)}</p>
             </details>
           ) : null}

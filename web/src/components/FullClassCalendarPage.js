@@ -1,3 +1,4 @@
+import { resolveClassTimeZone, classTimeZoneLabel, preferredDisplayTimeZone } from "../utils/ghanaClassTime";
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -31,11 +32,11 @@ const parseDate = (value) => {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 };
 
-const formatDate = (value, locale = "en") => {
+const formatDate = (value, locale = "en", timezone = GHANA_TIMEZONE) => {
   const date = parseDate(value);
   if (!date) return "—";
   return new Intl.DateTimeFormat(locale, {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: timezone,
     weekday: "short",
     year: "numeric",
     month: "short",
@@ -43,14 +44,14 @@ const formatDate = (value, locale = "en") => {
   }).format(date);
 };
 
-const formatTime = (value, locale = "en") => {
+const formatTime = (value, locale = "en", timezone = GHANA_TIMEZONE) => {
   const date = parseDate(value);
   if (!date) return "—";
   return new Intl.DateTimeFormat(locale, {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: timezone,
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
+    hourCycle: "h23",
   }).format(date);
 };
 
@@ -61,11 +62,11 @@ const isActiveSessionRecord = (session = {}) => {
   return !INACTIVE_SESSION_STATUSES.has(status) && session.superseded !== true && session.isSuperseded !== true;
 };
 
-const formatSpotlightDate = value => {
+const formatSpotlightDate = (value, timezone = GHANA_TIMEZONE) => {
   const date = asLiveClassDate(value);
   if (!date) return "DATE TO BE CONFIRMED";
   return new Intl.DateTimeFormat("en-US", {
-    timeZone: GHANA_TIMEZONE,
+    timeZone: timezone,
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -135,6 +136,11 @@ const FullClassCalendarPage = () => {
     ? resolution
     : { identity: classIdentity, summary: null, status: "loading" };
   const summary = currentResolution.summary;
+  const classZone = resolveClassTimeZone(summary?.klass?.timezone);
+  const deviceZone = preferredDisplayTimeZone(classZone);
+  const [useDeviceZone, setUseDeviceZone] = useState(false);
+  const timezone = useDeviceZone ? deviceZone : classZone;
+  const zoneLabel = classTimeZoneLabel(timezone);
   const canonicalSessions = useMemo(
     () => [...(summary?.sessions || [])]
       .filter(isActiveSessionRecord)
@@ -147,7 +153,7 @@ const FullClassCalendarPage = () => {
   const lastSession = canonicalSessions[canonicalSessions.length - 1] || null;
   const featured = selectFeaturedTimetableSession(canonicalSessions, now);
   const featuredSession = featured?.session || null;
-  const featuredStatus = featuredSession ? liveClassSessionStatus(featuredSession, now) : "";
+  const featuredStatus = featuredSession ? liveClassSessionStatus(featuredSession, now, timezone) : "";
   const featuredLabel = featured?.isLatest
     ? "LATEST CLASS"
     : featuredStatus === "Live now"
@@ -155,13 +161,13 @@ const FullClassCalendarPage = () => {
       : featuredStatus === "Today"
         ? "TODAY"
         : "NEXT CLASS";
-  const groupedSessions = useMemo(() => groupTimetableSessionsByMonth(canonicalSessions), [canonicalSessions]);
+  const groupedSessions = useMemo(() => groupTimetableSessionsByMonth(canonicalSessions, timezone), [canonicalSessions, timezone]);
   const timeRanges = [...new Set(canonicalSessions.map(session =>
-    formatTime(session.startsAt) + "–" + formatTime(session.endsAt)
+    formatTime(session.startsAt, "en", timezone) + "–" + formatTime(session.endsAt, "en", timezone)
   ))];
   const overviewTime = timeRanges.length === 1
-    ? timeRanges[0] + " Ghana time"
-    : "Session times vary · Ghana time";
+    ? timeRanges[0] + " " + zoneLabel
+    : "Session times vary · " + zoneLabel;
   const useStaticFallback = !summary && ["unavailable", "error"].includes(currentResolution.status);
   const classMeta = useStaticFallback ? classCatalog[className] || null : null;
   const fallbackSchedule = useStaticFallback ? courseSchedulesByName[className] || null : null;
@@ -181,6 +187,7 @@ const FullClassCalendarPage = () => {
           ) : null}
         </div>
         <p>Your learning journey, one class at a time.</p>
+        {summary && deviceZone !== classZone ? <label>Display time zone <select value={useDeviceZone ? "device" : "class"} onChange={event => setUseDeviceZone(event.target.value === "device")}><option value="class">Class time ({classZone})</option><option value="device">My time ({deviceZone})</option></select></label> : null}
       </header>
 
       {summary ? (
@@ -188,11 +195,11 @@ const FullClassCalendarPage = () => {
           {featuredSession ? (
             <section className="fct-feature" aria-label="Featured class session">
               <div className="fct-feature__eyebrow">
-                <span>{featuredLabel} · {formatSpotlightDate(featuredSession.startsAt)}</span>
+                <span>{featuredLabel} · {formatSpotlightDate(featuredSession.startsAt, timezone)}</span>
                 <span className="fct-feature__day">{liveClassLessonLabel(featuredSession, level)}</span>
               </div>
               <h2>{liveClassCleanTitle(featuredSession)}</h2>
-              <p>{formatTime(featuredSession.startsAt)}–{formatTime(featuredSession.endsAt)} Ghana time
+              <p>{formatTime(featuredSession.startsAt, "en", timezone)}–{formatTime(featuredSession.endsAt, "en", timezone)} {zoneLabel}
                 {liveClassAssignmentLabel(featuredSession) ? " · " + liveClassAssignmentLabel(featuredSession) : ""}
               </p>
               <a className="fct-feature__action" href={liveClassLessonLink(summary, featuredSession)}>
@@ -214,9 +221,9 @@ const FullClassCalendarPage = () => {
             </div>
             <span className="fct-overview__eyebrow">CLASS OVERVIEW</span>
             <p className="fct-overview__dates">
-              {firstSession ? formatDate(firstSession.startsAt) : formatDate(summary?.klass?.startDate)}
+              {firstSession ? formatDate(firstSession.startsAt, "en", timezone) : formatDate(summary?.klass?.startDate)}
               {" → "}
-              {lastSession ? formatDate(lastSession.endsAt || lastSession.startsAt) : formatDate(summary?.klass?.endDate)}
+              {lastSession ? formatDate(lastSession.endsAt || lastSession.startsAt, "en", timezone) : formatDate(summary?.klass?.endDate)}
             </p>
             <div className="fct-overview__meta">
               <strong>{canonicalSessions.length} current session{canonicalSessions.length === 1 ? "" : "s"}</strong>
@@ -233,7 +240,7 @@ const FullClassCalendarPage = () => {
               <h2>Session plan</h2>
               <span>{canonicalSessions.length} session{canonicalSessions.length === 1 ? "" : "s"}</span>
             </div>
-            <p>All times in Ghana time (GMT)</p>
+            <p>All times in {zoneLabel}</p>
           </div>
           <p className="fct-plan__description">
             This timetable uses current class-session records, including rescheduled sessions.
@@ -255,7 +262,7 @@ const FullClassCalendarPage = () => {
                     <th scope="rowgroup" colSpan={5}>{group.month}</th>
                   </tr>
                   {group.sessions.map((session, index) => {
-                    const status = liveClassSessionStatus(session, now);
+                    const status = liveClassSessionStatus(session, now, timezone);
                     const assignment = liveClassAssignmentLabel(session);
                     const label = liveClassLessonLabel(session, level);
                     const highlighted = featuredSession === session && !featured?.isLatest;
@@ -264,8 +271,8 @@ const FullClassCalendarPage = () => {
                           key={session.id || String(sessionTimestamp(session)) + "-" + index}>
                         <td className="fct-table__day">{label}</td>
                         <td className="fct-table__date">
-                          <strong>{formatDate(session.startsAt)}</strong>
-                          <small>{formatTime(session.startsAt)}–{formatTime(session.endsAt)} Ghana time</small>
+                          <strong>{formatDate(session.startsAt, "en", timezone)}</strong>
+                          <small>{formatTime(session.startsAt, "en", timezone)}–{formatTime(session.endsAt, "en", timezone)} {zoneLabel}</small>
                         </td>
                         <td className="fct-table__lesson">
                           <strong>{liveClassCleanTitle(session)}</strong>

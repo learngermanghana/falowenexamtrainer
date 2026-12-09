@@ -33,7 +33,9 @@ describe("Figma-inspired signed-in learner homepage", () => {
   test("preserves Kiswahili without showing German exam preparation", () => {
     expect(home).toContain('isSwahili ? " falowen-learner-hero--single"');
     expect(home).toContain('{!isSwahili && (');
-    expect(home).toContain('isSwahili && !openExamsRoom ? " falowen-home-spaces__grid--single"');
+    expect(home).toContain('isSwahili && !openExamsRoom && !openClassMembers ? " falowen-home-spaces__grid--single"');
+    expect(home).toContain('Kiswahili exam preparation. Approved materials will appear when released.');
+    expect(home).toContain('{(!isSwahili || openExamsRoom) && (');
   });
 
   test("does not reuse the public landing page hero selector", () => {
@@ -52,7 +54,8 @@ describe("Figma-inspired signed-in learner homepage", () => {
     expect(styles).toContain(".falowen-home-dashboard button:focus-visible");
     expect(styles).toContain(".falowen-home-class-schedule {");
     expect(styles).toContain(".falowen-home-section-break {");
-    expect(styles).toContain(".falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single)::before");
+    expect(styles).toContain(".falowen-home-spaces__grid:not(.falowen-home-spaces__grid--single):not(:has(> :nth-child(3)))::before");
+    expect(styles).toContain(".falowen-home-spaces__grid:has(> :nth-child(3))");
     expect(styles).toContain("@media (prefers-reduced-motion: reduce)");
   });
 });
