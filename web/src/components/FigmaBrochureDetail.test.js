@@ -103,3 +103,24 @@ test("detail presentation does not show on the public class chooser", () => {
   expect(source).toContain("target.origin === window.location.origin");
   expect(source).not.toContain("fetch(");
 });
+
+ test("Kiswahili detail shares the German hero without German copy or payment instructions", () => {
+  window.history.replaceState(null, "", "/classes/swahili/swahili-a1-dar/");
+  window.FalowenUnifiedCatalogueMode = true;
+  document.body.innerHTML = '<main class="page"><a id="mainSignupCta" href="/signup/?program=swahili&class=swahili-a1-dar">Register</a><button id="downloadBrochureButton">Download brochure</button></main>';
+  Function(source)();
+  const course={slug:"swahili-a1-dar",title:"Kiswahili A1 Dar",language:"Kiswahili",level:"A1",tuitionGhs:3000,indicativeUsd:"≈ $250.00 USD (indicative)",timezone:"Europe/Berlin",meetingDays:[{day:"Monday",startTime:"18:00",endTime:"19:00"}]};
+  window.dispatchEvent(new CustomEvent("falowen:brochure-rendered",{detail:{course}}));
+  const hero=document.getElementById("figmaBrochureHero");
+  expect(hero.textContent).toContain("Start speaking Kiswahili with confidence.");
+  expect(hero.textContent).toContain("Europe/Berlin");
+  expect(hero.textContent).toContain("$250.00 USD");
+  expect(hero.textContent).not.toContain("installment options");
+  expect(hero.querySelector("#downloadBrochureButton")).not.toBeNull();
+  expect(document.getElementById("figmaBrochureHeroRegister").href).toContain("program=swahili");
+  delete window.FalowenUnifiedCatalogueMode;
+  delete window.__falowenFigmaBrochure;
+  document.body.innerHTML="";
+  document.body.className="";
+  window.history.replaceState(null,"","/");
+});
