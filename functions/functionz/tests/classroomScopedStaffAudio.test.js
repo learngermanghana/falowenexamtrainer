@@ -86,3 +86,16 @@ test('existing admins and legacy teachers retain access; invalid keys and unauth
   expect((await request(createClassroomRecordingPathHandler, fixed(28), swahili, { token: '' })).code).toBe(401);
   expect((await request(createClassroomRecordingPathHandler, fixed(28), swahili, { disabled: true })).code).toBe(401);
 });
+
+test('Day 16 wellness recording is available to German teaching staff only, not learners or out-of-scope staff', async () => {
+ const path='/course-media/classroom/a2/16/audio-url';
+ const key='a2/day-16/falowen-a2-hoeren-wohlbefinden-und-entspannung.mp3';
+ const res=await request(createClassroomRecordingPathHandler,path,german);
+ expect(res.code).toBe(200);
+ expect(decodeURIComponent(new URL(res.body.url).pathname)).toBe('/'+key);
+ for(const claims of [{},swahili,{...german,staffPages:['attendance']}]) {
+  expect((await request(createClassroomRecordingPathHandler,path,claims)).code).toBe(403);
+ }
+ expect((await request(createClassroomRecordingPathHandler,path+'?key=other.mp3',german)).code).toBe(400);
+ expect((await request(createClassroomRecordingPathHandler,path,german,{token:''})).code).toBe(401);
+});
