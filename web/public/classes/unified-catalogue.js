@@ -152,7 +152,17 @@
     const notice=add(details,"p","uc-muted","");notice.setAttribute("role","status");
     share.addEventListener("click",async()=>{const url=new URL(brochureUrl(c),location.origin).href;try{if(navigator.share){await navigator.share({title:c.title,url});}else{await navigator.clipboard.writeText(url);notice.textContent="Class link copied.";}}catch(error){if(error.name!=="AbortError")notice.textContent="Share this link: "+url;}});
     copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),usd(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
-    add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; USD is an indicative conversion. Contact admissions for payment and enrolment support.");
+    add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; USD is an indicative conversion. After registration, open Account & Billing to pay in full or begin with GH₵2,000. The remaining GH₵1,000 is due within one month. Confirmed payment activates your course contract.");
+    const teacher=add(content,"section","uc-card uc-teacher");
+    add(teacher,"h2","","Meet our Kiswahili instructor");
+    const profile=add(teacher,"div","uc-teacher-profile");
+    const portrait=add(profile,"img","uc-teacher-portrait");portrait.src="/classes/media/ruth-ndekiro-shao.webp";portrait.alt="Dr. Ruth Ndekiro Shao";portrait.loading="lazy";
+    const bio=add(profile,"div","");
+    add(bio,"h3","","Dr. Ruth Ndekiro Shao");
+    add(bio,"strong","","Kiswahili Language Instructor & Researcher");
+    add(bio,"p","","PhD in Kiswahili, University of Dar es Salaam. Over eight years of experience, including teaching at the University of Ghana and the University of Hamburg.");
+    add(bio,"p","uc-muted","Expertise in linguistics, translation, second language acquisition and curriculum development.");
+    link(bio,"uc-back","Meet the academy team","/about/");
     const benefits=add(content,"section","uc-card uc-benefits");
     add(benefits,"h2","","What your course includes");
     const grid=add(benefits,"div","uc-benefit-grid");
