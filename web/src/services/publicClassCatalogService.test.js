@@ -1,5 +1,6 @@
 import {
   findPublicClassName,
+  loadPublicKiswahiliClasses,
   isPublicClassOpen,
   publicClassLabel,
   slugifyPublicClass,
@@ -33,4 +34,15 @@ describe("publicClassCatalogService", () => {
     expect(findPublicClassName(classes, "a1-munich-klasse")).toBe("A1 Munich Klasse");
     expect(publicClassLabel(classes[0])).toContain("Monday 18:00-19:00");
   });
+});
+
+test("Kiswahili signup only accepts published public A1 cohorts and standard tuition", async () => {
+  const originalFetch=global.fetch;
+  const common={slug:"dar",title:"Kiswahili A1 Dar",language:"Swahili",level:"A1",publicVisible:true,registrationOpen:true,startDate:"2099-01-01",status:"upcoming",tuitionGhs:1000};
+  global.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({classes:[],swahiliClasses:[common,{...common,slug:"private",institutionId:"hamburg"},{...common,slug:"closed",status:"closed"},{...common,slug:"unpublished",publicVisible:false},{...common,slug:"german",language:"German"}]})});
+  try {
+    const courses=await loadPublicKiswahiliClasses();
+    expect(courses.map(c=>c.slug)).toEqual(["dar"]);
+    expect(courses[0].tuitionGhs).toBe(3000);
+  } finally {global.fetch=originalFetch;}
 });
