@@ -6,7 +6,7 @@ import { SWAHILI_A1_PRACTICE_UNITS } from "../data/swahili/a1PracticeUnits";
 jest.mock("../context/AuthContext", () => ({ useAuth: () => ({ user: null, studentProfile: null }) }));
 test.each([12,13])("Day %i has versioned calendar/routine exercises and recorded listening", day => {
  const lesson=SWAHILI_A1_PRACTICE_UNITS[day];
- expect(lesson.contentVersion).toBe(3);
+ expect(lesson.contentVersion).toBe(day === 13 ? 4 : 3);
  expect(lesson.reading.questions).toHaveLength(5);
  expect(lesson.listening.questions).toHaveLength(5);
  expect(lesson.listening.teacherLed).toBe(false);
@@ -54,3 +54,13 @@ test("Day 12 exposes the song lyrics and all seven optional questions from the w
   global.fetch = previousFetch;
  }
 });
+
+ test("Day 13 uses the revised routine reading and distinct question IDs",()=>{
+ const lesson=SWAHILI_A1_PRACTICE_UNITS[13];
+ expect(lesson.reading.title).toBe("Ratiba yangu ya kila siku");
+ expect(lesson.reading.text).toContain("ninaenda chuo kikuu kwa basi");
+ expect(lesson.reading.questions.map(q=>q.id)).toEqual([1,2,3,4,5].map(n=>"routine-v4-read-"+n));
+ render(<MemoryRouter initialEntries={["/campus/course/swahili/day-13?view=lesen&radio=done"]}><SwahiliA1PracticeWorkbook lesson={lesson} preview /></MemoryRouter>);
+ expect(screen.getByText("Ratiba yangu ya kila siku")).toBeTruthy();
+ expect(screen.getAllByRole("radio")).toHaveLength(15);
+ });

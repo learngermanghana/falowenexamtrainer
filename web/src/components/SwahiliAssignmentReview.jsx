@@ -49,6 +49,14 @@ export function useSwahiliAssignment(lesson, preview, activeTab, readingQuestion
         setWriting(value => value || previous.writing);
         return;
       }
+      if (day === 13 && lesson.contentVersion === 4 && work.contentVersion !== 4) {
+        // Preserve the submitted version and feedback; do not require an already graded learner to retake it.
+        setWriting(value => value || previous.writing);
+        setListeningAnswers(value => ({ ...previous.listeningAnswers, ...value }));
+        const review = await getDoc(doc(db, "swahiliTeacherReviews", `${uid}_day-${day}`));
+        if (active) setFeedback(getCurrentSwahiliReview(work, review.data())?.feedback || "Your earlier Day 13 submission remains on record. You may complete the revised reading task if you need to resubmit.");
+        return;
+      }
       setLegacyReadingSubmission(false);
       setWriting(value => value || previous.writing);
       setReading(value => ({ ...previous.reading, ...value }));
