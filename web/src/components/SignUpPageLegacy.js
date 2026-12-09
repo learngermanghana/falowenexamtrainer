@@ -624,6 +624,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       } catch (eventError) {
         console.warn("Completed signup lead could not be recorded", eventError);
       }
+      if (isSwahili && !universityInvitation && requestedKiswahiliClass?.id) {
+        try { sessionStorage.setItem("falowen:kiswahili-class:" + (signupReceipt?.studentCode || studentCode), requestedKiswahiliClass.id); } catch (_) {}
+      }
       savePreferredLevel(selectedLevel);
       savePreferredClass(selectedClass);
       rememberStudentCodeForEmail(cleanedEmail, studentCode);
@@ -638,7 +641,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         paymentOption === "trial"
           ? "No payment was required to start your trial."
           : `You selected ${formatMoney(intendedPaymentAmount)} as your intended payment.`;
-      const paymentInstruction = isSwahili ? "Open Campus to start your Kiswahili workbook." :
+      const paymentInstruction = isSwahili ? "Open Campus to start your Kiswahili workbook, or open Account & Billing to choose and pay for a public live class." :
         paymentOption === "trial"
           ? "You can pay at any time from Account & Billing."
           : paymentsEnabled
@@ -944,7 +947,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
                 <strong>{requestedKiswahiliClass.title}</strong>
                 <p style={{ margin: "6px 0" }}>{publicClassLabel(requestedKiswahiliClass)}</p>
                 <p style={{ margin: "6px 0" }}>Full course fee: {formatMoney(requestedKiswahiliClass.tuitionGhs)}{approximateUsd(requestedKiswahiliClass.tuitionGhs, fxQuote) ? " (≈ " + approximateUsd(requestedKiswahiliClass.tuitionGhs, fxQuote) + " USD)" : ""}</p>
-                <p style={{ margin: 0 }}>Your requested live class is recorded for admissions after registration. Class access and payment arrangements are confirmed separately.</p>
+                <p style={{ margin: 0 }}>Your requested live class is recorded for admissions. After signup, open Account & Billing to prepare tuition and complete secure payment.</p>
               </div>}
             </>
           ) : <>
