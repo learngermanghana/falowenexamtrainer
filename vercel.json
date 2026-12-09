@@ -991,6 +991,10 @@
       "status": 404
     },
     {
+      "src": "/classes/swahili/([a-z0-9-]+)/?",
+      "dest": "/classes/index.html"
+    },
+    {
       "src": "/classes/([^/]+)/?",
       "dest": "/classes/index.html"
     },

@@ -750,8 +750,9 @@ async function copyBrochureText() {
   }
 }
 
-window.addEventListener("popstate", () => render());
 window.FalowenLoadClassCatalog = loadBrochureDataOnce;
+if (!window.FalowenUnifiedCatalogueMode) {
+window.addEventListener("popstate", () => render());
 
 // Server caches the USD/GHS quote for a full day; every visitor receives the same
 // published rate. If unavailable, GHS course prices remain visible and payable.
@@ -779,3 +780,5 @@ loadBrochureDataOnce()
     setText("classTitle", "Class details are loading");
     setText("classFormat", "Please refresh the page if details do not appear.");
   });
+
+}

@@ -89,7 +89,7 @@ test("Kiswahili results display server-scored B1 and no public answer key",async
   expect(screen.getByText(/Score: 25\/40/)).toBeInTheDocument();
   fireEvent.click(screen.getByText("Review your submitted answers"));
   expect(screen.queryByText(/Correct:/)).not.toBeInTheDocument();
-  expect(screen.getByRole("link",{name:/Continue with Kiswahili/})).toHaveAttribute("href",expect.stringContaining("program=swahili"));
+  expect(screen.getByRole("link",{name:/Continue with Kiswahili/})).toHaveAttribute("href",expect.stringContaining("/classes/?language=swahili&level="));
   expect(sendPlacementEventOnce).not.toHaveBeenCalled();
 });
 

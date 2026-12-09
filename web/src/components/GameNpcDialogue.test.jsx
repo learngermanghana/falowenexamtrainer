@@ -18,7 +18,7 @@ test("remote voices are not used; dialogue remains readable",()=>{
  const synth=configure([{lang:"de-DE",localService:false}]);
  render(<GameNpcDialogue speaker="Kellner" line="Guten Tag!"/>);
  expect(screen.getByText("Guten Tag!")).toBeInTheDocument();
- expect(screen.getByText("Lokales Audio nicht verfügbar.")).toBeInTheDocument();
+ expect(screen.getByText("Keine lokale Stimme – lies den Text oder aktiviere eine deutsche Systemstimme.")).toBeInTheDocument();
  expect(screen.queryByRole("button",{name:"Anhören"})).not.toBeInTheDocument();
  expect(synth.speak).not.toHaveBeenCalled();
 });

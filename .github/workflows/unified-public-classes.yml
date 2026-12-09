@@ -1,0 +1,25 @@
+name: Unified public class catalogue
+on:
+  pull_request:
+    paths:
+      - 'web/public/classes/**'
+      - 'web/src/components/UnifiedPublicClasses.test.js'
+      - 'web/src/components/Placement*.js'
+      - 'web/src/components/Placement*.jsx'
+      - 'functions/functionz/routes/publicClasses.js'
+      - 'tests/public-swahili-classes.test.mjs'
+      - 'vercel.json'
+      - '.github/workflows/unified-public-classes.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/public-swahili-classes.test.mjs
+      - run: npm ci
+        working-directory: web
+      - run: npx jest --runInBand src/components/UnifiedPublicClasses.test.js src/components/PlacementFunnelNextStep.program.test.jsx src/components/PlacementTestPage2026.test.jsx src/components/PlacementTestPage.figmaLayout.test.jsx src/components/ClassBrochurePublicExperience.test.js
+        working-directory: web

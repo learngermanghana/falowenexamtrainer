@@ -11,6 +11,8 @@ test('publishes open Swahili classes separately from the German registration cat
     ['german', common],
     ['swahili', { ...common, language: 'Swahili', tuitionGhs: 1250 }],
     ['unpriced', { ...common, language: 'Swahili' }],
+    ['institutional', { ...common, language: 'Swahili', institutionId: 'university-hamburg', publicVisible: true, registrationOpen: true }],
+    ['invited', { ...common, language: 'Swahili', invitationOnly: true }],
     ['hidden', { ...common, language: 'Swahili', publicVisible: false }],
     ['closed', { ...common, language: 'Swahili', registrationOpen: false }],
     ['draft', { ...common, language: 'Swahili', status: 'draft' }],

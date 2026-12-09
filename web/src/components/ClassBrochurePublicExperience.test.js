@@ -237,7 +237,7 @@ describe("public class brochure experience", () => {
     expect(download).not.toContain("Includes six months of Falowen access");
   });
 
-  test("Figma-inspired class chooser replaces the four-step gate without changing brochure or enquiry handlers", () => {
+  test("Unified class catalogue replaces the isolated section while preserving the optional follow-up handlers", () => {
     const page = publicClassFile("index.html");
     const flow = publicClassFile("class-simple-flow.js");
     const design = publicClassFile("class-figma-landing.js");
@@ -260,11 +260,27 @@ describe("public class brochure experience", () => {
     expect(design).toContain('Want a follow-up?');
     expect(design).toContain('Learn German or Swahili');
     expect(design).toContain('Choose a German class');
-    expect(design).toContain('Upcoming Swahili classes');
-    expect(design).toContain('catalog?.swahiliClasses');
-    expect(design).toContain('Class brochure link');
-    expect(design).toContain('Weekly times follow the class time zone');
-    expect(design).toContain(' on WhatsApp');
+    // The old German-only chooser remains available for optional follow-up.
+    // The root page now shares one catalogue rather than mounting an isolated
+    // Kiswahili section. Test both paths and keep the enquiry-only safeguard.
+    expect(design).not.toContain('Upcoming Swahili classes');
+    const unified = publicClassFile("unified-catalogue.js");
+    const unifiedStyles = publicClassFile("unified-catalogue.css");
+    expect(page).toContain('/classes/unified-catalogue.js');
+    expect(page).toContain('/classes/unified-catalogue.css');
+    expect(page).toContain('params.get("followup") !== "1"');
+    expect(unified).toContain('["german",data.classes],["swahili",data.swahiliClasses]');
+    expect(unified).toContain('filterRows(rows,language,level)');
+    expect(unified).toContain('visible.map(card)');
+    expect(unified).toContain('"/classes/swahili/"+encodeURIComponent(c.slug)');
+    expect(unified).toContain('Weekly times follow the class time zone');
+    expect(unified).toContain('Enquire on WhatsApp');
+    expect(unified).toContain('if(c.language==="swahili"||c.enquiry) return enquiryUrl(c);');
+    expect(unified).toContain('privateCourse(c)');
+    expect(unified).toContain('"/placement-test?language="+language');
+    expect(unified).toContain('&followup=1');
+    expect(unifiedStyles).toContain('.uc-grid');
+    expect(unifiedStyles).toContain('@media(max-width:520px)');
     expect(design).not.toContain("fetch(");
     expect(styles).toContain('/classes/llea-classroom.jpg');
     expect(styles).toContain('@media (max-width: 700px)');
