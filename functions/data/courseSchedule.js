@@ -872,6 +872,7 @@ const courseSchedules = {
     {
       day: 23,
       topic: "A1 Final Mock Exam",
+      sessionType: "app_assessment", attendanceRequired: false, selfStudyOnly: true,
       chapter: "5.10",
       goal: "Complete a full A1 mock exam across Lesen, Hören, Schreiben and Sprechen and identify the areas that still need practice.",
       instruction: "Start the timed A1 Final Mock Exam. Complete each section in order. Answers and AI feedback are shown only after the full mock is submitted. After the mock, continue in the Falowen Exams Room for focused practice.",

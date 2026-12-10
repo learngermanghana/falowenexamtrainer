@@ -18,3 +18,5 @@ for (const [level, day, id] of [['A2',22,'A2-8.22'],['B1',23,'B1-7.23']]) {
   expect(liveClassSessionStatus(session)).toBe('App Assessment · No live class');
  });
 }
+
+test("A1 final mock remains a required self-study assessment, not a live join",()=>{const entry=courseSchedules.A1.find(e=>Number(e.day)===23);expect(entry.topic).toBe("A1 Final Mock Exam");expect(entry.sessionType).toBe("app_assessment");expect(entry.attendanceRequired).toBe(false);expect(isAppAssessment({assignmentIds:["A1-5.10"]})).toBe(true);expect(canJoinLiveClass({assignmentIds:["A1-5.10"],startsAt:"2026-12-10T18:00:00Z",endsAt:"2026-12-10T19:00:00Z"},new Date("2026-12-10T18:30:00Z"))).toBe(false);});
