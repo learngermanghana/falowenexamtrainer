@@ -60,7 +60,7 @@ test("shows the configured AI video beside the teacher lecture for A1 Day 12", a
   expect(screen.getByText((_, element) => element?.textContent === "🤖 Kapitel 8 AI grammar video")).toBeVisible();
   expect(screen.getByRole("link", { name: /Watch AI video/i })).toHaveAttribute(
     "href",
-    "https://youtu.be/ZE24QSbGaSo",
+    "https://youtu.be/uj_HcFB3SHI",
   );
 });
 
