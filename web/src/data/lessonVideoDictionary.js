@@ -533,3 +533,7 @@ export const getLessonVideoResources = (level, day, entry = {}) => {
 
   return sortVideoResourcesByLessonOrder(visibleResources, entries);
 };
+// Shared by the Day 2 Radio handoff and unified workbook. The former 0.2/1.1
+// lectures must not return from legacy schedule resources.
+export const getA1Day2UnifiedAiVideo = () =>
+  getLessonVideoResources("A1", 2).find(resource => resource.key === "a1-day2-foundations-ai-video") || null;
