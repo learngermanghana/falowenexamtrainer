@@ -2,6 +2,7 @@ import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import DecisionWorld,{getDecisionWorld,decisionTotals} from "./DecisionWorld";
 import {getTopicGame} from "../data/topicGames";
+import {getB1Story} from "../data/b1StoryCatalog.js";
 import {getChapterCards} from "./CampusGamesPage";
 import {readGameStars} from "../data/gameRewards";
 beforeEach(()=>localStorage.clear());
@@ -25,7 +26,7 @@ test("housing choices produce consequences and participation reward without grad
 test("first seven B1 chapters are interactive, with valid consequence dimensions",()=>{
  const cards=getChapterCards("B1").filter(c=>c.day>=1&&c.day<=7);
  expect(cards.map(c=>c.day)).toEqual([1,2,3,4,5,6,7]);
- for(const c of cards){const w=getDecisionWorld(c.id);expect(c.practice).toBe(false);expect(c.title).toBe(w.title);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+ for(const c of cards){const w=getDecisionWorld(c.id);expect(c.practice).toBe(false);expect(c.title).toBe(getB1Story(c.id).title);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
 });
 test("dream planning records choices and gives a participation reward",()=>{
  render(<DecisionWorld id="B1:1" storageKey="one"/>);
