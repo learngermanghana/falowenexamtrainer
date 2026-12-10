@@ -29,10 +29,9 @@ describe("B1WritingWorkspace", () => {
     );
 
     expect(screen.getByText("B1 Writing Cheat Sheet")).toBeVisible();
-    fireEvent.click(screen.getByText("B1 Writing Cheat Sheet"));
-    expect(screen.getByRole("button", { name: "Insert Opinion Essay Template" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Insert Formal Letter Template" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Insert Informal Letter Template" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Insert template" })).toBeVisible();
+    expect(screen.getByRole("combobox", { name: "Writing template" })).toHaveValue("formal");
+    expect(screen.getByRole("option", { name: "Opinion essay" })).toBeInTheDocument();
   });
 
   test("keeps B1 Day 4 opinion structure inside the writing cheat sheet", () => {
@@ -88,13 +87,12 @@ describe("B1WritingWorkspace", () => {
     render(<B1WritingWorkspace writingContext={{ level: "B1", day: 3 }} />);
 
     const germanDraft = screen.getByLabelText("B1 German writing draft");
-    fireEvent.click(screen.getByText("B1 Writing Cheat Sheet"));
-    fireEvent.click(screen.getByRole("button", { name: "Insert Formal Letter Template" }));
+    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
 
-    expect(germanDraft.value).toContain("Anrede:");
-    expect(germanDraft.value).toContain("Sehr geehrte Damen und Herren");
+    expect(germanDraft.value).not.toContain("Anrede:");
+    expect(germanDraft.value).toMatch(/^Sehr geehrte Frau Wolmer,/);
     expect(germanDraft.value).toContain("Mit freundlichen Grüßen");
-    expect(screen.getByTestId("analyse-text")).toHaveAttribute("data-text", expect.stringContaining("Sehr geehrte Damen und Herren"));
+    expect(screen.getByTestId("analyse-text")).toHaveAttribute("data-text", expect.stringContaining("Sehr geehrte Frau Wolmer"));
   });
 
   test("keeps existing German text and appends a template instead of overwriting it", () => {
@@ -102,18 +100,40 @@ describe("B1WritingWorkspace", () => {
 
     const germanDraft = screen.getByLabelText("B1 German writing draft");
     fireEvent.change(germanDraft, { target: { value: "Mein eigener Anfang." } });
-    fireEvent.click(screen.getByText("B1 Writing Cheat Sheet"));
-    fireEvent.click(screen.getByRole("button", { name: "Insert Informal Letter Template" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Writing template" }), { target: { value: "informal" } });
+    const insert = screen.getByRole("button", { name: "Insert template" });
+    fireEvent.click(insert);
+    const combined = germanDraft.value;
+    fireEvent.click(insert);
+    expect(germanDraft.value).toBe(combined);
 
-    expect(germanDraft.value).toMatch(/^Mein eigener Anfang\.\n\nAnrede:/);
+    expect(germanDraft.value).toMatch(/^Mein eigener Anfang\.\n\nHallo/);
     expect(germanDraft.value).toContain("Liebe Grüße");
   });
 
-  test("keeps A2 free of B1-only template controls", () => {
-    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 3 }} />);
+  test("A2 only offers letters and inserts one greeting for the question’s recipient", () => {
+    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 4, draftPlaceholder: "Alter Anfang" }} />);
 
     expect(screen.queryByText("B1 Writing Cheat Sheet")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Insert Formal Letter Template" })).not.toBeInTheDocument();
+    const picker = screen.getByRole("combobox", { name: "Writing template" });
+    expect(picker).toHaveValue("formal");
+    expect(within(picker).getAllByRole("option")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
+    const draft = screen.getByLabelText("A2 German writing draft");
+    expect(draft.value).toMatch(/^Sehr geehrter Herr Asadu,\n\nich schreibe Ihnen/);
+    expect(draft.value).not.toMatch(/Alter Anfang|Sehr geehrte Damen und Herren/);
+    expect(screen.queryByText(/your own version/i)).not.toBeInTheDocument();
+    fireEvent.change(picker, { target: { value: "informal" } });
+    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
+    expect(draft.value).toMatch(/^Hallo/);
+    expect(draft.value).not.toContain("Sehr geehrter Herr Asadu");
+  });
+
+  test("B1 forum prompts select the opinion template without letter formatting", () => {
+    render(<B1WritingWorkspace writingContext={{ level: "B1", day: 1 }} />);
+    expect(screen.getByRole("combobox", { name: "Writing template" })).toHaveValue("opinion");
+    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
+    expect(screen.getByLabelText("B1 German writing draft").value).toMatch(/^Heutzutage ist das Thema/);
   });
 
   test("keeps the planning box and shared writing analyser connected to the draft", () => {
