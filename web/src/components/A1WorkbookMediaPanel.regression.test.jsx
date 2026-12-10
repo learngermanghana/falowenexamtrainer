@@ -55,3 +55,18 @@ describe("A1 workbook media regression policy", () => {
     expect(container.innerHTML).not.toContain("Wkj1-TnNUxY");
   });
 });
+
+test("Day 2 uses only the published unified AI lecture, including the old chapter alias", () => {
+  for (const chapter of ["0.2", "1.1", "0.2_1.1"]) {
+    expect(getA1WorkbookMediaResources({ day: 2, chapter })).toEqual([
+      expect.objectContaining({ kind: "ai", url: "https://youtu.be/mjI8Zvc6cFs" }),
+    ]);
+  }
+  expect(getA1WorkbookMediaResources({ day: 2, chapter: "1.2" })).toEqual([]);
+  const { container } = render(<A1WorkbookMediaPanel day={2} chapter="0.2" includeMusic={false}
+    teacherVideo="https://youtu.be/uhFgKp4WVEc" aiVideo="https://youtu.be/pCQVdJGsvtk" />);
+  expect(container.querySelectorAll("iframe")).toHaveLength(1);
+  expect(container.querySelector("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs");
+  expect(container.innerHTML).not.toContain("uhFgKp4WVEc");
+  expect(container.innerHTML).not.toContain("pCQVdJGsvtk");
+});
