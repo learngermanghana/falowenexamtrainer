@@ -11,7 +11,7 @@
 .city-adventure .city-shop-summary small {font-size:.78rem;overflow-wrap:anywhere}
 .city-adventure-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;min-width:0}
 .city-adventure-task {display:grid;gap:8px;min-width:0;align-content:start}
-.city-adventure .game-location-shell[data-world] {position:static;top:auto;z-index:auto;min-width:0;gap:5px;background:transparent}
+.city-adventure .game-location-shell[data-world] {min-width:0;gap:5px}
 .city-adventure .game-location-progress {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .city-adventure .game-location-progress li {font-size:.72rem;padding:5px 3px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
 .city-adventure .game-location-view {width:100%;max-width:none}
@@ -33,8 +33,10 @@
 .city-adventure footer {gap:6px;align-items:center;margin:0}
 .city-adventure footer small {flex-basis:auto}
 @container city-adventure (min-width: 660px) {
- .city-adventure-layout:not([data-wide-task=true]) {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px}
- .city-adventure-layout:not([data-wide-task=true]) .game-location-view .game-motion-scene {aspect-ratio:1.7;min-height:170px;max-height:260px}
+ .city-adventure-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px}
+ /* Keep the scene width constant as the dialogue and full-width task alternate. */
+ .city-adventure-layout[data-wide-task=true] .city-adventure-task {grid-column:1 / -1}
+ .city-adventure-layout .game-location-view .game-motion-scene {aspect-ratio:1.7;min-height:170px;max-height:260px}
 }
 @container city-adventure (max-width: 420px) {
  .city-adventure .game-location-progress {grid-template-columns:repeat(2,minmax(0,1fr))}
