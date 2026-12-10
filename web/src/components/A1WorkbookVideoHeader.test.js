@@ -299,3 +299,15 @@ describe("A1 workbook AI video header", () => {
     expect(document.querySelector('[data-a1-workbook-video-header="true"]')).toBeNull();
   });
 });
+
+test("does not duplicate the native unified Day 2 AI video", () => {
+  buildWorkbookDom();
+  const media = document.createElement("section");
+  media.setAttribute("data-a1-workbook-media", "true");
+  media.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs"></iframe>';
+  document.querySelector("[data-page-root]").appendChild(media);
+  const route = { pathname: "/campus/course/a1-day-2-foundations-workbook", search: "?assignmentKey=A1-0.2_1.1&assignmentId=A1-0.2_1.1&level=A1&radio=done" };
+  expect(buildA1WorkbookVideoModel(route)?.youtubeId).toBe("mjI8Zvc6cFs");
+  expect(applyA1WorkbookVideoHeader(route)).toBe(0);
+  expect(document.querySelectorAll("iframe")).toHaveLength(1);
+});
