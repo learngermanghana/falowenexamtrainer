@@ -22,9 +22,9 @@ describe("course attendance progress", () => {
     expect(formatCourseAttendanceProgress({ attended: 5, level: "B1" }).label).toBe("5/28");
   });
 
-  test("excludes A1 Day 0 and the Day 24 Course Completed marker from attendance sessions", () => {
-    expect(getExpectedCourseSessionCount("A1")).toBe(23);
-    expect(formatCourseAttendanceProgress({ attended: 5, level: "A1" }).label).toBe("5/23");
+  test("excludes A1 Day 0, self-study mock and the Day 24 Course Completed marker from attendance sessions", () => {
+    expect(getExpectedCourseSessionCount("A1")).toBe(22);
+    expect(formatCourseAttendanceProgress({ attended: 5, level: "A1" }).label).toBe("5/22");
   });
 
   test("keeps the backend A1 course dictionary in sync with the 23-day student course", () => {

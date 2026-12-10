@@ -2,7 +2,7 @@ import * as base from "./canonicalLiveClassServiceV6";
 
 const API_URL = process.env.REACT_APP_PUBLIC_LIVE_CLASS_API_URL || "https://admin.falowen.app/api/public-live-class";
 const REFRESH_MS = 20000;
-const EXPECTED_SESSION_COUNTS = Object.freeze({ A1: 25, A2: 28, B1: 28 });
+const EXPECTED_SESSION_COUNTS = Object.freeze({ A1: 23, A2: 28, B1: 28 });
 const text = (value) => String(value || "").trim();
 const asDate = (value) => {
   if (!value) return null;
