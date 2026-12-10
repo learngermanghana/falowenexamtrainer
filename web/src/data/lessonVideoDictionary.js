@@ -15,7 +15,7 @@ export const shouldShowTeacherLectureVideo = (level, day) => {
   if (["A2", "B1"].includes(normalizedLevel)) {
     return hasTeacherLectureVideoResources(normalizedLevel, day);
   }
-  if (normalizedLevel === "A1" && Number(day) === 2) return false;
+  if (normalizedLevel === "A1" && Number(day) === 2) return getA1TeacherVideoResources(day).length > 0;
   return ["A1", "B2", "C1"].includes(normalizedLevel);
 };
 
@@ -506,6 +506,10 @@ export const getLessonVideoResources = (level, day, entry = {}) => {
   const configuredTeacherVideos = normalizedLevel === "A1"
     ? getA1TeacherVideoResources(dayKey)
     : getTeacherLectureVideoResources(normalizedLevel, dayKey);
+  // Day 2 has one canonical chapter; ignore retired media from old schedule entries.
+  if (normalizedLevel === "A1" && dayKey === "2") {
+    return uniqueVideoResources(configuredTeacherVideos, normalizeVideoResources(dictionaryEntry).filter(resource => resource.key === "a1-day2-foundations-ai-video"));
+  }
   const explicitResources = entries.flatMap((resource) =>
     normalizeVideoResources(resource),
   );
