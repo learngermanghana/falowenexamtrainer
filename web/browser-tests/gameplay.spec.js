@@ -77,8 +77,11 @@ test("B1 apartment story walks between listings and completes a budget mission",
   const world=story.locator(".b1-story-world");
   const actor=world.locator(".game-motion-scene .game-motion-position");
   const hotspots=world.locator(".b1-story-hotspots button");
-  const inspect=story.getByRole("button",{name:/^Untersuchen:/});
-  await inspect.click();
+  const next=story.getByRole("button",{name:/^Mit .* sprechen$/});
+  await expect(next).toBeDisabled();
+  await expect(story.getByText(/Entdecke noch:/)).toContainText("WG");
+  await expect(story.getByRole("button",{name:/^Untersuchen:/})).toHaveCount(0);
+  await hotspots.nth(0).click();
   await expect(story.getByText("1 / 3 entdeckt",{exact:true})).toBeVisible();
   await world.scrollIntoViewIfNeeded();
   await actor.scrollIntoViewIfNeeded();
@@ -86,11 +89,14 @@ test("B1 apartment story walks between listings and completes a budget mission",
   await expect(hotspots.nth(1)).toBeInViewport({ratio:1});
   await walk(page,".b1-story-world .game-motion-scene .game-motion-position",()=>hotspots.nth(1).click());
   await expect(hotspots.nth(1)).toHaveAttribute("aria-pressed","true");
-  await inspect.click();
+  await expect(hotspots.nth(1)).toHaveAttribute("data-discovered","true");
+  await expect(story.getByText("2 / 3 entdeckt",{exact:true})).toBeVisible();
+  await expect(next).toBeDisabled();
+  await expect(story.getByText(/Entdecke noch:/)).toContainText("Große Wohnung");
   await hotspots.nth(2).click();
-  await inspect.click();
   await expect(story.getByText("3 / 3 entdeckt",{exact:true})).toBeVisible();
-  await story.getByRole("button",{name:"Zum Gespräch",exact:true}).click();
+  await expect(next).toBeEnabled();
+  await next.click();
   await story.locator(".story-options button").nth(1).click();
   await expect(story.getByText("Dann stelle ich Ihnen die Mitbewohner vor.",{exact:true})).toBeVisible();
   await story.getByRole("button",{name:"Weiter zur Mission",exact:true}).click();
@@ -282,9 +288,8 @@ test("A2 and B1 offer one task audio control and show the choices within the tab
   const objects=story.locator(".b1-story-hotspots button");
   for(let i=0;i<3;i++){
     await objects.nth(i).click();
-    await story.getByRole("button",{name:/^Untersuchen:/}).click();
   }
-  await story.getByRole("button",{name:"Zum Gespräch",exact:true}).click();
+  await story.getByRole("button",{name:"Mit Anna sprechen",exact:true}).click();
   const choice=story.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first();
   await expect(choice).toBeInViewport();
   await expect(story.getByRole("button",{name:/anhören/i})).toHaveCount(1);
@@ -346,7 +351,6 @@ test("B1 dragging to a story object uses the normal discovery path",async ({page
   await expect(target).toHaveAttribute("aria-pressed","false");
   await dragToDestination(page,target);
   await expect(target).toHaveAttribute("aria-pressed","true");
-  await story.getByRole("button",{name:/^Untersuchen:/}).click();
   await expect(story.getByText("430 € warm, gemeinsames Bad und Küche.",{exact:true})).toBeVisible();
   await expect(story.getByText("1 / 3 entdeckt",{exact:true})).toBeVisible();
 });
@@ -381,3 +385,21 @@ test("A2 railway accepts keyboard platform selection", async ({ page, context })
  await expect(game.getByRole("status",{name:"Folge deiner Entscheidung"})).toBeFocused();
  await expect(game.getByRole("button",{name:"Weiter"})).toBeVisible();
  });
+
+test("B1 Day 1 explains the missing diary and unlocks the conversation on one click",async ({page,context})=>{
+  await openGame(page,context,"B1:1");
+  const story=page.locator(".b1-story-adventure");
+  await expect(story.locator('[data-scene-kind="bedroom"]')).toBeVisible();
+  const next=story.getByRole("button",{name:"Mit Anna sprechen",exact:true});
+  await story.getByRole("button",{name:"Handy",exact:true}).click();
+  await story.getByRole("button",{name:"Traumbild",exact:true}).click();
+  await expect(story.getByText("2 / 3 entdeckt",{exact:true})).toBeVisible();
+  await expect(next).toBeDisabled();
+  await expect(story.getByText("Entdecke noch: Tagebuch.",{exact:true})).toBeVisible();
+  await story.getByRole("button",{name:"Tagebuch",exact:true}).click();
+  await expect(story.getByText("Hier kannst du deine Wünsche festhalten.",{exact:true})).toBeVisible();
+  await expect(story.getByText("3 / 3 entdeckt",{exact:true})).toBeVisible();
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect(story.getByRole("group",{name:"Wähle eine Antwort"})).toBeVisible();
+});
