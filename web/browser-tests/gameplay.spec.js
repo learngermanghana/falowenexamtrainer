@@ -341,7 +341,9 @@ for (const [id, target, feedback] of [
 test("B1 dragging to a story object uses the normal discovery path",async ({page,context})=>{
   await openGame(page,context,"B1:4");
   const story=page.locator(".b1-story-adventure");
-  const target=story.locator(".b1-story-hotspots button").nth(1);
+  const target=page.getByRole("button",{name:"WG",exact:true});
+  await expect(target).toBeVisible();
+  await expect(target).toHaveAttribute("aria-pressed","false");
   await dragToDestination(page,target);
   await expect(target).toHaveAttribute("aria-pressed","true");
   await story.getByRole("button",{name:/^Untersuchen:/}).click();
