@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import A1OptionalWorkbookMusic from "./A1OptionalWorkbookMusic";
 import { A1_ASSIGNMENT_REGISTRY } from "../data/a1AssignmentRegistry";
 import { getA1TeacherVideoResources } from "../data/a1TeacherVideoResources";
-import { getLessonVideoResources } from "../data/lessonVideoDictionary";
+import { getA1Day2UnifiedAiVideo, getLessonVideoResources } from "../data/lessonVideoDictionary";
 
 const clean = (value = "") => String(value || "").trim();
 const normalizeChapter = (value = "") => clean(value).toLowerCase();
@@ -83,9 +83,8 @@ export const getA1WorkbookMediaResources = ({ day, chapter } = {}) => {
   // Day 2 is a unified chapter, not two retired sets of provisional videos.
   if (numericDay === 2) {
     if (chapter && !["0.2", "1.1", "0.2_1.1"].includes(normalizeChapter(chapter))) return [];
-    return getLessonVideoResources("A1", 2, {})
-      .filter(resource => resource.key === "a1-day2-foundations-ai-video" && resourceLooksLikeAi(resource))
-      .map(resource => ({ ...resource, kind: "ai", label: "AI revision" }));
+    const resource = getA1Day2UnifiedAiVideo();
+    return resource && resourceLooksLikeAi(resource) ? [{ ...resource, kind: "ai", label: "AI revision" }] : [];
   }
 
   const exactTeacherResources = getA1TeacherVideoResources(numericDay, chapter)
