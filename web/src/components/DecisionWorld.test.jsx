@@ -4,6 +4,7 @@ import DecisionWorld,{getDecisionWorld,decisionTotals} from "./DecisionWorld";
 import {getTopicGame} from "../data/topicGames";
 import {getChapterCards} from "./CampusGamesPage";
 import {readGameStars} from "../data/gameRewards";
+import {getB1Story} from "../data/b1StoryCatalog";
 beforeEach(()=>localStorage.clear());
 test("decision worlds map to existing curriculum days",()=>{
  for(const id of ["B1:1","B1:2","B1:3","B1:4","B1:5","B1:6","B1:7","B1:27","B2:4","B2:10","C1:3","C1:17"]){
@@ -22,10 +23,16 @@ test("housing choices produce consequences and participation reward without grad
  click("Erneut spielen");expect(screen.getByRole("heading",{name:"Besichtigung"})).toBeVisible();expect(readGameStars("one","B1:4")).toBe(1);
 });
 
-test("first seven B1 chapters are interactive, with valid consequence dimensions",()=>{
+test("first seven B1 chapter cards use the published story titles",()=>{
  const cards=getChapterCards("B1").filter(c=>c.day>=1&&c.day<=7);
  expect(cards.map(c=>c.day)).toEqual([1,2,3,4,5,6,7]);
- for(const c of cards){const w=getDecisionWorld(c.id);expect(c.practice).toBe(false);expect(c.title).toBe(w.title);for(const r of w.rounds){expect(r.choices).toHaveLength(3);for(const choice of r.choices)expect(choice[1]).toHaveLength(w.labels.length);}}
+ for (const card of cards) {
+  const story = getB1Story(card.id);
+  expect(card.practice).toBe(false);
+  expect(card.title).toBe(story.title);
+  expect(story.choices).toHaveLength(3);
+  expect(story.choices.every(({text, outcome}) => text && outcome)).toBe(true);
+ }
 });
 test("dream planning records choices and gives a participation reward",()=>{
  render(<DecisionWorld id="B1:1" storageKey="one"/>);
