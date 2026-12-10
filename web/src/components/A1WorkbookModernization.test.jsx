@@ -42,8 +42,8 @@ describe("A1 workbook modernization", () => {
     const chapter02 = getA1WorkbookMediaResources({ day: 2, chapter: "0.2" });
     const chapter11 = getA1WorkbookMediaResources({ day: 2, chapter: "1.1" });
 
-    expect(chapter02).toEqual([]);
-    expect(chapter11).toEqual([]);
+    expect(chapter02.map(video => video.url)).toEqual(["https://youtu.be/pe01wPE4w7g", "https://youtu.be/mjI8Zvc6cFs"]);
+    expect(chapter11).toEqual(chapter02);
   });
 
   test("parses supported YouTube links for privacy-enhanced embeds", () => {
@@ -63,7 +63,7 @@ describe("A1 workbook modernization", () => {
     expect(within(header).getByText("Assignment 1 of 18")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "A1 assignment progress" })).toHaveAttribute("aria-valuenow", "6");
 
-    expect(screen.queryByRole("region", { name: "A1 lesson videos" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "A1 lesson videos" })).toBeInTheDocument();
 
     const sectionProgress = screen.getByRole("progressbar", { name: "A1 workbook section progress" });
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "20");
