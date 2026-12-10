@@ -84,7 +84,7 @@ describe("A1 workbook AI video header", () => {
         chapter: "8",
         title: "24 Hour Clock",
         assessmentLabel: "Tutor-marked assignment",
-        youtubeId: "ZE24QSbGaSo",
+        youtubeId: "uj_HcFB3SHI",
       }),
     );
   });
@@ -214,7 +214,7 @@ describe("A1 workbook AI video header", () => {
     expect(card).not.toHaveTextContent("24 Hour Clock");
     expect(card.querySelector("iframe")).toHaveAttribute(
       "src",
-      "https://www.youtube-nocookie.com/embed/ZE24QSbGaSo",
+      "https://www.youtube-nocookie.com/embed/uj_HcFB3SHI",
     );
 
     expect(
