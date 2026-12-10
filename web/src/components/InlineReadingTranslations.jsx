@@ -2,29 +2,30 @@ import React, { useContext, useMemo, useState } from "react";
 import { getReadingPhraseTranslations, segmentReadingPhrases } from "../data/readingPhraseTranslations";
 import { ReadingStudentContext, saveReadingPhrase, sourceSentence } from "../services/savedReadingPhrases";
 import "./InlineReadingTranslations.css";
+import { advancedGrammarGlossary } from "../data/advancedGrammarGlossary";
 
 /**
- * Only mounted in course-workbook Lesen text, never in a timed Goethe/mock exam.
+ * Used in course-workbook reading and grammar explanations, never in a timed Goethe/mock exam.
  * No network calls and no answer or hint data is read by this component.
  */
-export default function InlineReadingTranslations({ text = "", level = "", day = 0 }) {
+export default function InlineReadingTranslations({ text = "", level = "", day = 0, grammar = false }) {
   const uid = useContext(ReadingStudentContext);
   const [saveFeedback, setSaveFeedback] = useState("");
-  const scope = String(level).toUpperCase() + ":" + String(day) + ":" + String(text);
+  const scope = (grammar ? "grammar:" : "reading:") + String(level).toUpperCase() + ":" + String(day) + ":" + String(text);
   const [selection, setSelection] = useState({ scope: "", index: -1 });
   const [expandedScope, setExpandedScope] = useState(null);
   const expanded = expandedScope === scope;
   const { compact, all, hasMore } = useMemo(() => {
-    const entries = getReadingPhraseTranslations(level, day);
+    const entries = grammar ? advancedGrammarGlossary : getReadingPhraseTranslations(level, day);
     const compact = segmentReadingPhrases(text, entries, 3);
     const all = segmentReadingPhrases(text, entries, Infinity);
     return { compact, all, hasMore: all.filter(part => part.en).length > compact.filter(part => part.en).length };
-  }, [text, level, day]);
+  }, [text, level, day, grammar]);
   const segments = expanded ? all : compact;
   const activeIndex = selection.scope === scope ? selection.index : -1;
 
   return (
-    <span data-reading-inline-translations={String(level).toUpperCase()} style={{ whiteSpace: "pre-line" }}>
+    <span data-reading-inline-translations={grammar ? undefined : String(level).toUpperCase()} data-grammar-inline-translations={grammar ? String(level).toUpperCase() : undefined} style={{ whiteSpace: "pre-line" }}>
       {segments.map((segment, index) => {
         if (!segment.en) return <React.Fragment key={index}>{segment.text}</React.Fragment>;
         const open = activeIndex === index;

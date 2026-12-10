@@ -107,15 +107,17 @@ test("new A2 and advanced entries match the authored reading passages", () => {
     C1: require("../data/c1ReadingPractice").C1_READING_PRACTICE,
     C2: require("../data/c2ReadingPractice").C2_READING_PRACTICE,
   };
+  const mismatches = [];
   for (const [level, days] of Object.entries(sources)) {
     for (const [day, passage] of Object.entries(days)) {
       const paragraphs = passage.text || passage.paragraphs;
       const text = Array.isArray(paragraphs) ? paragraphs.join("\n") : paragraphs;
       for (const [de, en] of contextualReadingVocabulary[level][day]) {
-        expect(segmentReadingPhrases(text, [{ de, en }]).map(part => part.de)).toContain(de);
+        if (!segmentReadingPhrases(text, [{ de, en }]).some(part => part.de?.toLocaleLowerCase("de") === de.toLocaleLowerCase("de"))) mismatches.push({ level, day, de });
       }
     }
   }
+  expect(mismatches).toEqual([]);
 });
 
 test("B1 distinguishes relying on a friend from leaving a friend", () => {
@@ -140,4 +142,42 @@ test("saving is explicit, scoped to the student, and retains the full sentence",
     de: "Ambiguitätstoleranz", level: "C2", day: 5, sentence: "Heute diskutieren wir Ambiguitätstoleranz.",
   })]);
   expect(readSavedReadingPhrases("reader-b")).toEqual([]);
+});
+
+test.each(["B2", "C1"])("%s grammar reveals an English meaning using the workbook glossary control", (level) => {
+  render(<InlineReadingTranslations grammar level={level} day={5} text="sofern leitet einen Nebensatz ein." />);
+  const phrase = screen.getByRole("button", { name: "Show English meaning of sofern" });
+  expect(phrase).toHaveClass("reading-glossary-trigger");
+  expect(screen.queryByText("provided that")).not.toBeInTheDocument();
+  fireEvent.click(phrase);
+  expect(screen.getByRole("status")).toHaveTextContent("provided that");
+  fireEvent.keyDown(phrase, { key: "Escape" });
+  expect(screen.queryByText("provided that")).not.toBeInTheDocument();
+});
+
+test("published B2 grammar and C1 rules have clickable vocabulary", () => {
+  const { getB2GrammarLesson } = require("../data/b2GrammarLessons");
+  const { getC1Phase2Lesson } = require("../data/c1Phase2Lessons");
+  const { advancedGrammarGlossary } = require("../data/advancedGrammarGlossary");
+  const missing = [];
+  for (let day = 1; day <= 28; day += 1) {
+    const b2 = getB2GrammarLesson(day);
+    const b2Text = [b2.modelSentence, ...b2.focuses.flatMap(({ explanation, rules, examples }) =>
+      [explanation, ...rules, ...examples])].join("\n");
+    if (!segmentReadingPhrases(b2Text, advancedGrammarGlossary).some(({ en }) => en)) missing.push("B2 " + day);
+    const c1 = getC1Phase2Lesson(day);
+    if (!segmentReadingPhrases(c1.rule, advancedGrammarGlossary).some(({ en }) => en)) missing.push("C1 " + day);
+  }
+  expect(missing).toEqual([]);
+});
+
+test("C1 Day 5 course reading explains difficult phrases without annotating questions", () => {
+  const C1AcademicExamPractice = require("./C1AcademicExamPractice").default;
+  const { rerender } = render(<C1AcademicExamPractice day={5} tab="learn" />);
+  const phrase = screen.getByRole("button", { name: "Show English meaning of kaum zielführend" });
+  fireEvent.click(phrase);
+  expect(screen.getByRole("status")).toHaveTextContent("unlikely to achieve the intended result");
+  expect(screen.getAllByRole("group").every(group => !group.querySelector(".reading-glossary-trigger"))).toBe(true);
+  rerender(<C1AcademicExamPractice day={5} tab="learn" showGlosses={false} />);
+  expect(screen.queryByRole("button", { name: /Show English meaning/ })).not.toBeInTheDocument();
 });

@@ -17,7 +17,7 @@ function Revision({state,update}){
  <section style={card}><h2>Tag 29 · Intensive Prüfungsvorbereitung</h2><p>Wählen Sie besonders die Module, in denen Sie noch unsicher sind. Bearbeiten Sie die Aufgaben erneut ohne Lösungshilfe und notieren Sie Fehler.</p>
  {C1_REVISION_SECTIONS.map(section=><div key={section.skill}><h3>{section.skill}</h3><p>{section.strategy}</p><p><strong>Stolperfalle:</strong> {section.pitfall}</p><label><input type="checkbox" checked={Boolean(state.review?.[section.skill])} onChange={e=>update(old=>({...old,review:{...old.review,[section.skill]:e.target.checked}}))}/> Modul wiederholt</label></div>)}
  <label><strong>Gezielt üben</strong><select style={styles.select} value={day} onChange={e=>setDay(Number(e.target.value))}>{C1_REVISION_SECTIONS.map(s=><optgroup key={s.skill} label={s.skill}>{s.days.map(n=><option key={n} value={n}>Tag {n} · {getC1Phase2Lesson(n).title}</option>)}</optgroup>)}</select></label></section>
- <C1AcademicGrammarPractice key={day} day={day}/><C1AcademicExamPractice day={day} tab={tab}/>
+ <C1AcademicGrammarPractice key={day} day={day} showGlosses={false}/><C1AcademicExamPractice day={day} tab={tab} showGlosses={false}/>
  <section style={card}><h2>Grammatik · Kurzcheck</h2>{C1_REVISION_GRAMMAR.map(([name,prompt,answer,reason])=><details key={name}><summary>{name}: {prompt}</summary><p><strong>Lösung:</strong> {answer}</p><p>{reason}</p></details>)}
  <label>Meine häufigsten Fehler und nächste Übung<textarea style={styles.input} value={state.reflection||""} onChange={e=>update(old=>({...old,reflection:e.target.value}))} rows={4}/></label></section>
  </>;
