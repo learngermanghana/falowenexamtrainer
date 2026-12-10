@@ -2,6 +2,20 @@
 // Static and reusable: no translation API, answer data, or paid requests.
 // Each phrase is only made clickable when it occurs as a full expression in the visible text.
 const ADVANCED_TERMS = Object.freeze([
+  ["ausschlaggebend","decisive / the deciding factor"],
+  ["kaum zielführend","unlikely to achieve the intended result"],
+  ["die Lücke zwischen","the gap between"],
+  ["liegt die Annahme nahe","it seems reasonable to assume"],
+  ["einheitliches Rezept","a one-size-fits-all solution"],
+  ["Unterbeschäftigung","underemployment"],
+  ["Anerkennungsverfahren","procedures for recognizing qualifications"],
+  ["gezielte Nachqualifizierungen","targeted additional training to meet requirements"],
+  ["Engpässe verschärfen","make shortages worse"],
+  ["bloße Anwerbung","recruitment alone"],
+  ["unabhängige Überprüfungen","independent checks"],
+  ["schrittweise Erprobung","testing in stages"],
+  ["zahlungskräftigen Gruppen","groups with greater spending power"],
+  ["Interessenkonflikte offengelegt","conflicts of interest disclosed"],
   ["Reichweite","scope / limits of a claim"],
   ["Positionen","positions / viewpoints"],
   ["Position","position / viewpoint"],

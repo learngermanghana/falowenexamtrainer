@@ -127,7 +127,7 @@ export const contextualReadingVocabulary = {
       ["gut erhaltene Kleidung", "clothes in good condition"],
     ],
     20: [
-      ["mein Geld zurück", "a refund"],
+      ["Unbenutzte Ware", "unused goods"],
     ],
     21: [
       ["Falls es stark regnet", "if it rains heavily"],
@@ -145,13 +145,13 @@ export const contextualReadingVocabulary = {
       ["Anschließend", "afterwards"],
     ],
     26: [
-      ["ein Spaziergang im Stadtpark", "a walk in the city park"],
+      ["vor der ganzen Klasse", "in front of the whole class"],
     ],
     27: [
-      ["mit allen Markierungen", "with all the locations marked"],
+      ["aus Versehen", "by mistake"],
     ],
     28: [
-      ["bekomme Rabatt", "get a discount"],
+      ["mich für ein Praktikum in einer kleinen Firma bewerben", "apply for an internship at a small company"],
     ],
   },
   B1: {
@@ -237,6 +237,7 @@ export const contextualReadingVocabulary = {
   },
   B2: {
     1: [
+      ["Verpackungen werden getrennt gesammelt", "packaging is collected separately", "Verpackungen kommen in eine eigene Sammlung"],
       ["Abfallvermeidung", "preventing waste before it is produced", "Müll gar nicht erst entstehen lassen"],
       ["Alltagstauglichkeit", "how practical something is in everyday life", "wie gut etwas im täglichen Leben funktioniert"],
       ["Mehrwegverpackungen", "packaging designed for repeated use", "Verpackungen, die man mehrmals benutzen kann"],
@@ -244,6 +245,7 @@ export const contextualReadingVocabulary = {
       ["finanzielle Anreize schaffen", "make an option financially attractive", "etwas durch Geld attraktiver machen"],
     ],
     5: [
+      ["in ländlichen Regionen", "in rural areas", "in Gegenden außerhalb der Städte"],
       ["Verkehrspolitik", "policy on how people and goods move around", "politische Entscheidungen über den Verkehr"],
       ["Einschränkungen", "restrictions on the available options", "Grenzen dafür, was man tun oder nutzen kann"],
       ["klimafreundlicher unterwegs sein", "travel in ways that cause less climate damage", "sich so fortbewegen, dass das Klima weniger belastet wird"],
@@ -279,6 +281,7 @@ export const contextualReadingVocabulary = {
       ["nicht unbedingt", "not necessarily", "das muss nicht so sein"],
     ],
     25: [
+      ["empfindliche Naturgebiete stärker belastet", "sensitive natural areas are put under greater pressure", "empfindliche Gebiete in der Natur werden stärker beansprucht"],
       ["Beteiligungsverfahren", "a process allowing the public to have a say", "ein Verfahren, bei dem Menschen mitreden können"],
       ["Einnahmeverluste", "losses in revenue", "Geld, das nicht mehr hereinkommt"],
       ["verdienen an", "earn income from", "durch etwas Geld bekommen"],

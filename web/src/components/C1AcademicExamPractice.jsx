@@ -2,15 +2,16 @@ import React, { useEffect, useState } from "react";
 import { getC1Phase2Lesson } from "../data/c1Phase2Lessons.js";
 import { styles } from "../styles";
 import { useAuth } from "../context/AuthContext";
+import InlineReadingTranslations from "./InlineReadingTranslations";
 import { getBackendUrl } from "../services/backendUrl";
 
 const panel = { ...styles.card, display: "grid", gap: 12, lineHeight: 1.65, border: "1px solid #cbd5e1", borderRadius: 16 };
-export function C1AcademicGrammarPractice({ day }) {
+export function C1AcademicGrammarPractice({ day, showGlosses = true }) {
   const lesson = getC1Phase2Lesson(day);
   if (!lesson) return null;
   return <section style={panel} data-c1-academic-grammar={day}>
     <h2 className="workbook-rule-heading" style={{ margin: 0 }}>C1-Grammatik im Kontext</h2>
-    <strong>{lesson.grammar}</strong><p style={{ margin: 0 }}>{lesson.rule}</p>
+    <strong>{lesson.grammar}</strong><p style={{ margin: 0 }}>{showGlosses ? <InlineReadingTranslations text={lesson.rule} level="C1" day={day} grammar /> : lesson.rule}</p>
     {lesson.grammarChecks.map(([prompt, answer, reason]) => <details key={prompt}><summary>{prompt}</summary><p><strong>Lösung:</strong> {answer}<br />{reason}</p></details>)}
     <details><summary>Wortschatz · {lesson.vocabulary.length} Ausdrücke</summary><dl>{lesson.vocabulary.map(([term, meaning]) => <React.Fragment key={term}><dt><strong>{term}</strong></dt><dd>{meaning}</dd></React.Fragment>)}</dl></details>
   </section>;
@@ -44,7 +45,7 @@ function RecordedListening({ lesson }) {
     {notice && <p role="alert">{notice}</p>}
   </div>;
 }
-function ExamExercise({ lesson }) {
+function ExamExercise({ lesson, showGlosses }) {
   const [answers, setAnswers] = useState({});
   const [checked, setChecked] = useState(false);
   const [showModel, setShowModel] = useState(false);
@@ -70,7 +71,11 @@ function ExamExercise({ lesson }) {
   return <section style={panel} data-c1-academic-practice={lesson.day}>
     <h2 className="workbook-rule-heading" style={{ margin: 0 }}>{lesson.audioKey ? "Hören · Kursübung" : `${lesson.skill} · Teil ${lesson.part} · Prüfungstraining`}</h2>
     <strong>{lesson.audioTitle || lesson.title}</strong><p style={{ margin: 0 }}>{lesson.instruction}</p>
-    {lesson.audioKey ? <RecordedListening key={`${lesson.day}-${checked}`} lesson={lesson} /> : audio ? <><p style={{ margin: 0 }}>Übung mit lokaler Browserstimme oder Lehrkraft, keine offizielle Prüfungsaufnahme. Lesen Sie zuerst die Aufgaben.</p><button type="button" onClick={play} disabled={speaking || played >= maxPlays || checked} style={styles.primaryButton}>{speaking ? "Wiedergabe läuft" : played >= maxPlays ? "Wiedergabe abgeschlossen" : `Hören (${played + 1}/${maxPlays})`}</button>{notice && <p role="status">{notice}</p>}</> : lesson.text && <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{lesson.text}</p>}
+    {lesson.audioKey ? <RecordedListening key={`${lesson.day}-${checked}`} lesson={lesson} /> : audio ? <><p style={{ margin: 0 }}>Übung mit lokaler Browserstimme oder Lehrkraft, keine offizielle Prüfungsaufnahme. Lesen Sie zuerst die Aufgaben.</p><button type="button" onClick={play} disabled={speaking || played >= maxPlays || checked} style={styles.primaryButton}>{speaking ? "Wiedergabe läuft" : played >= maxPlays ? "Wiedergabe abgeschlossen" : `Hören (${played + 1}/${maxPlays})`}</button>{notice && <p role="status">{notice}</p>}</> : lesson.text && <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{showGlosses && lesson.skill === "Lesen"
+      ? lesson.text.split(/(\n+)/).map((block, index) => index % 2 === 1 ? block : (
+        <InlineReadingTranslations key={index} text={block} level="C1" day={lesson.day} />
+      ))
+      : lesson.text}</p>}
     {lesson.questions ? <>
       {lesson.questions.map(([question, choices, correct, explanation], i) => <fieldset key={i} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10 }} disabled={checked}>
         <legend>{question}</legend>{choices.map((choice,j) => <label key={choice} style={{ display: "block", padding: "4px 0" }}><input type="radio" name={`c1-academic-${lesson.day}-${i}`} checked={answers[i] === j} disabled={lesson.skill === "Lesen" && lesson.part === 3 && Object.entries(answers).some(([key,value]) => Number(key) !== i && value === j)} onChange={() => setAnswers(old => ({ ...old, [i]: j }))} /> {choice}</label>)}
@@ -86,8 +91,8 @@ function ExamExercise({ lesson }) {
     </>}
   </section>;
 }
-export default function C1AcademicExamPractice({ day, tab }) {
+export default function C1AcademicExamPractice({ day, tab, showGlosses = true }) {
   const lesson = getC1Phase2Lesson(day);
   const target = lesson?.skill === "Sprechen" ? "speak" : lesson?.skill === "Schreiben" ? "write" : "learn";
-  return lesson && target === tab ? <ExamExercise key={day} lesson={lesson} /> : null;
+  return lesson && target === tab ? <ExamExercise key={day} lesson={lesson} showGlosses={showGlosses} /> : null;
 }

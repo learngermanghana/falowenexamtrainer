@@ -93,20 +93,20 @@ const GrammarLessonContent = ({ day }) => {
           <h4 style={{ margin: 0, fontSize: "1.03rem" }}>{item.title}</h4>
           <span style={{ color: "#64748b", fontSize: 13 }}>{item.english}</span>
         </div>
-        <p style={{ margin: 0, lineHeight: 1.7 }}>{item.explanation}</p>
+        <p style={{ margin: 0, lineHeight: 1.7 }}><InlineReadingTranslations text={item.explanation} level="B2" day={day} grammar /></p>
         <div style={{ borderRadius: 10, padding: 10, background: "#f8fafc", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", lineHeight: 1.6 }}>
           {item.pattern}
         </div>
         <div>
           <strong>Regeln</strong>
           <ul style={{ margin: "8px 0 0", paddingLeft: 22, lineHeight: 1.65 }}>
-            {item.rules.map((rule) => <li key={rule}>{rule}</li>)}
+            {item.rules.map((rule) => <li key={rule}><InlineReadingTranslations text={rule} level="B2" day={day} grammar /></li>)}
           </ul>
         </div>
         <div>
           <strong>Beispiele</strong>
           <ul style={{ margin: "8px 0 0", paddingLeft: 22, lineHeight: 1.65 }}>
-            {item.examples.map((example) => <li key={example}>{example}</li>)}
+            {item.examples.map((example) => <li key={example}><InlineReadingTranslations text={example} level="B2" day={day} grammar /></li>)}
           </ul>
         </div>
       </article>)}
@@ -114,7 +114,7 @@ const GrammarLessonContent = ({ day }) => {
 
     <div style={{ ...sub, background: "#f0fdf4", borderColor: "#bbf7d0" }}>
       <strong>Modellsatz für heute</strong>
-      <span>{grammar.modelSentence}</span>
+      <span><InlineReadingTranslations text={grammar.modelSentence} level="B2" day={day} grammar /></span>
     </div>
     <div style={{ ...sub, background: "#fff7ed", borderColor: "#fed7aa" }}>
       <strong>Mini-Übung</strong>
