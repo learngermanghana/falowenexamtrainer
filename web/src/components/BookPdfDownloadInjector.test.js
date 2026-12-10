@@ -1,9 +1,8 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
 import BookPdfDownloadInjector, {
-  A2B1LearningResources,
   getA2B1WorkbookExperienceContext,
   getA2B1WorkbookNavigationDestination,
   getPrintableBookKind,
@@ -92,7 +91,6 @@ describe("BookPdfDownloadInjector helpers", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/a2-day-14-beruf-und-karriere-workbook"]}>
         <BookPdfDownloadInjector />
-        <A2B1LearningResources level="A2" day={14} />
       </MemoryRouter>
     );
 
@@ -117,7 +115,6 @@ describe("BookPdfDownloadInjector helpers", () => {
     render(
       <MemoryRouter initialEntries={["/campus/course/lesson/B1/1?view=workbook"]}>
         <BookPdfDownloadInjector />
-        <A2B1LearningResources level="B1" day={1} />
       </MemoryRouter>
     );
     expect(screen.getByLabelText("B1 workbook tools")).toBeInTheDocument();
@@ -180,7 +177,7 @@ describe("BookPdfDownloadInjector helpers", () => {
   ])("uses Day 1 Small Talk metadata and AI video on %s", pathname => {
     const search = "?radio=done&view=submit&level=A2&assignmentKey=A2-1.1&assignmentId=A2-1.1";
     expect(getA2B1WorkbookExperienceContext(pathname, search)).toMatchObject({ level: "A2", day: 1 });
-    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /><A2B1LearningResources level="A2" day={1} /></MemoryRouter>);
+    render(<MemoryRouter initialEntries={[pathname + search]}><BookPdfDownloadInjector /></MemoryRouter>);
     expect(document.querySelector('a[href*="HMEs3mEKdrk"]')).not.toBeNull();
     expect(document.querySelector('a[href*="AxSh8t71Jlo"]')).toBeNull();
   });
@@ -189,7 +186,6 @@ it("shows the configured A2 Day 4 AI grammar preview alongside the teacher previ
   render(
     <MemoryRouter initialEntries={["/campus/course/a2-day-4-wo-moechten-wir-uns-treffen-workbook?view=grammar"]}>
       <BookPdfDownloadInjector />
-      <A2B1LearningResources level="A2" day={4} />
     </MemoryRouter>
   );
   const link = screen.getByRole("link", { name: /Watch grammar explanation/i });
@@ -213,4 +209,41 @@ it.each([
   expect(overview).toHaveTextContent(`Complete the ${tasks}`);
   expect(overview).toHaveTextContent("choose Submit inside the Assignment tab");
   expect(overview.querySelector("button")).toBeNull();
+});
+
+it.each([
+  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "qWy7yMgwmvQ"],
+  ["B1", 1, "/campus/course/lesson/B1/1", "vStrXxfGBEs"],
+])("groups %s Day %s book and videos above the tabs without duplicating Overview", (level, day, path, videoId) => {
+  for (const view of ["overview", "sprechen", "lesen", "submit", "game", "references"]) {
+    const { unmount } = render(<MemoryRouter initialEntries={[path + "?view=" + view + "&radio=done"]}>
+      <BookPdfDownloadInjector />
+      <WorkbookTabNav activeTab={view} onChange={() => {}} ariaLabel={`${level} Day ${day} workbook sections`} />
+    </MemoryRouter>);
+    const header = screen.getByRole("region", { name: `${level} workbook tools` });
+    const group = within(header).getByRole("region", { name: "Learning resources" });
+    expect(within(group).getByRole("link", { name: /Buy book/ })).toBeInTheDocument();
+    expect(within(group).getByRole("link", { name: /Watch grammar explanation/ })).toHaveAttribute("href", expect.stringContaining(videoId));
+    expect(screen.getAllByRole("region", { name: "Learning resources" })).toHaveLength(1);
+    const nav = screen.getByRole("navigation", { name: `${level} Day ${day} workbook sections` });
+    expect(header.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    if (view === "overview") expect(within(screen.getByRole("region", { name: "Lesson overview" })).queryByRole("link", { name: /Watch grammar explanation/ })).not.toBeInTheDocument();
+    unmount();
+  }
+});
+
+it.each([["A2", 22], ["B1", 23]])("does not add study resources to the %s Day %s speaking mock", (level, day) => {
+  render(<MemoryRouter initialEntries={[`/campus/course/lesson/${level}/${day}?view=workbook&radio=done`]}><BookPdfDownloadInjector /></MemoryRouter>);
+  expect(screen.queryByRole("region", { name: "Learning resources" })).not.toBeInTheDocument();
+});
+
+it("uses the top resource group for every regular A2 and B1 canonical day", () => {
+  for (const level of ["A2", "B1"]) for (let day = 1; day <= 28; day++) {
+    if ((level === "A2" && day === 22) || (level === "B1" && day === 23)) continue;
+    const { unmount } = render(<MemoryRouter initialEntries={[`/campus/course/lesson/${level}/${day}?view=overview&radio=done`]}><BookPdfDownloadInjector /></MemoryRouter>);
+    const header = screen.getByRole("region", { name: `${level} workbook tools` });
+    const group = within(header).getByRole("region", { name: "Learning resources" });
+    expect(within(group).getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", `/books/deutsch-${level.toLowerCase()}-course-workbook`);
+    unmount();
+  }
 });
