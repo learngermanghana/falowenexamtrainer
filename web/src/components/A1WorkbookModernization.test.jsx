@@ -63,7 +63,11 @@ describe("A1 workbook modernization", () => {
     expect(within(header).getByText("Assignment 1 of 18")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "A1 assignment progress" })).toHaveAttribute("aria-valuenow", "6");
 
-    expect(screen.getByRole("region", { name: "A1 lesson videos" })).toBeInTheDocument();
+    const videos = screen.getByRole("region", { name: "A1 lesson videos" });
+    expect(Array.from(videos.querySelectorAll("iframe"), frame => frame.getAttribute("src"))).toEqual([
+      "https://www.youtube-nocookie.com/embed/pe01wPE4w7g",
+      "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs",
+    ]);
 
     const sectionProgress = screen.getByRole("progressbar", { name: "A1 workbook section progress" });
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "20");
