@@ -1,4 +1,4 @@
-import { gradeProfessionalTask,professionalDraftKey,gradeProfessionalGrammar } from "./professionalHealthcare";
+import { gradeProfessionalTask,professionalDraftKey,gradeProfessionalGrammar,speakingReady } from "./professionalHealthcare";
 const {courses:[healthcareCourse]}=require("../../../functions/functionz/professionalContent.json");
 const professionalGrammarByTask=Object.fromEntries(healthcareCourse.chapters.flatMap(ch=>ch.tasks.map(t=>[t.id,t.grammar])));
 const tasks=healthcareCourse.chapters.flatMap(ch=>ch.tasks);
@@ -12,7 +12,20 @@ test("chapter one has the supplied AI lecture",()=>{expect(healthcareCourse.chap
 
 test("Healthcare chapter one replaces the old recording with scripted speaking",()=>{const task=healthcareCourse.chapters[0].tasks[0];expect(task.type).toBe("speaking");expect(task.speaking.turns).toHaveLength(5);expect(task.speaking.turns[1].prompt).toContain("Thomas Weber");expect(task).not.toHaveProperty("audioUrl");expect(task).not.toHaveProperty("audioYoutubeId");expect(task).not.toHaveProperty("audio");});
 
-test("chapters 3–12 use written workplace documents",()=>{expect(healthcareCourse.chapters.map(c=>c.title)).toEqual(healthcareCourse.syllabus);for(const c of healthcareCourse.chapters.slice(2)){expect(c.tasks.map(t=>t.type)).toEqual(["form","text","choice","form","text"]);expect(c.tasks[0].audio).toBe("");expect(c.tasks[0].audioUrl).toBe("");expect(c.tasks[0].format).toBeTruthy();expect(c.tasks[0].situation.length).toBeGreaterThan(80);expect(c).not.toHaveProperty("podcast");expect(c.lecture.notes.length).toBeGreaterThanOrEqual(5);}});
+test("chapters 3–12 pair scripted speaking with written workplace tasks", () => {
+  expect(healthcareCourse.chapters.map(chapter => chapter.title)).toEqual(healthcareCourse.syllabus);
+  for (const chapter of healthcareCourse.chapters.slice(2)) {
+    const task = chapter.tasks[0];
+    expect(chapter.tasks.map(item => item.type)).toEqual(["speaking", "text", "choice", "form", "text"]);
+    expect(chapter.lecture.dialogue).toHaveLength(4);
+    expect(task.speaking.turns).toHaveLength(5);
+    expect(new Set(task.speaking.turns.map(turn => turn.prompt)).size).toBe(5);
+    expect(task.speaking.turns.every(turn => turn.prompt && turn.hint && turn.criterion)).toBe(true);
+    expect(speakingReady(task, { f0: "Previously saved reading answer" })).toBe(false);
+    const answer = { turns: task.speaking.turns.map(turn => ({ transcript: turn.criterion, receipt: "a".repeat(64) })) };
+    expect(speakingReady(task, answer)).toBe(true);
+  }
+});
 
 test("chapter two and final assessment have speaking and no Hören recording",()=>{const task=healthcareCourse.chapters[1].tasks[0],section=healthcareCourse.finalAssessment.sections[0];expect(task.type).toBe("speaking");expect(task.speaking.turns).toHaveLength(5);expect(section.label).toBe("Speaking");expect(section.task.type).toBe("speaking");for(const t of [...tasks,section.task]){expect(t.audioUrl||"").toBe("");expect(t.audio||"").toBe("");}});
 
