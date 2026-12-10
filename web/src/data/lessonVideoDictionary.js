@@ -272,7 +272,7 @@ export const LESSON_VIDEO_DICTIONARY = {
           chapter: "6.16",
           title: "AI grammar video",
           description: "Step-by-step grammar explanation for revision and self-study.",
-          url: "https://youtu.be/Yt_vBwfoDBk?si=mg5pzqUvaGMZZtyR",
+          url: "https://youtu.be/T6mzHhKLMwk",
         },
       ],
     },
