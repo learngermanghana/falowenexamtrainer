@@ -69,3 +69,9 @@ test("opinion essay suggestions recognise equivalent sentence starters without a
   expect(suggestWritingStyle("Schreiben Sie an Ihren Freund","A1")).toBe("informal");
   expect(getOpinionStructureChecks("Ich finde das Thema wichtig.")).toHaveLength(5);
 });
+
+test("the recipient takes precedence over opinions mentioned in a letter prompt", () => {
+  expect(suggestWritingStyle("E-Mail an den Vermieter. Begründen Sie Ihre Meinung.", "B1")).toBe("formal");
+  expect(suggestWritingStyle("E-Mail an Felix: Mein Chef. Schreiben Sie an Ihren Freund Felix.", "A2")).toBe("informal");
+  expect(suggestWritingStyle("Forum: Schreiben Sie Ihre Meinung.", "A2")).toBe("informal");
+});

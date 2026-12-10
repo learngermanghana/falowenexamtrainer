@@ -2,7 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
 import { styles } from "../styles";
 import B1InlineWritingAnalyser from "./B1InlineWritingAnalyser";
-import ConsistentWritingPatternGuide from "./ConsistentWritingPatternGuide";
+import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
+import { getB1WritingTask } from "../data/b1WritingTasks";
+import { getWritingPattern, suggestWritingStyle } from "../data/consistentWritingPatterns";
+import { A2_FORMAL_LETTER_TEMPLATE, A2_INFORMAL_LETTER_TEMPLATE } from "./A2WritingWorkspaceSupport";
 
 const textareaStyle = {
   width: "100%",
@@ -26,11 +29,61 @@ const cardStyle = {
   boxShadow: "none",
 };
 
-const templateIds = [
-  ["b1-opinion-text-template", "Insert Opinion Essay Template"],
-  ["b1-formal-letter-template", "Insert Formal Letter Template"],
-  ["b1-informal-letter-template", "Insert Informal Letter Template"],
-];
+const templateLabels = {
+  formal: "Formal letter",
+  informal: "Informal letter",
+  opinion: "Opinion essay",
+};
+const templateFormats = {
+  A2: ["formal", "informal"],
+  B1: ["formal", "informal", "opinion"],
+};
+
+function getLetterGreeting(style, prompt) {
+  if (style === "formal") {
+    const name = prompt.match(/\b(Frau|Herrn?) ([A-ZÄÖÜ][a-zäöüß-]+)(?: ([A-ZÄÖÜ][a-zäöüß-]+))?/);
+    if (!name) return "Sehr geehrte Damen und Herren,";
+    return name[1] === "Frau"
+      ? `Sehr geehrte Frau ${name[3] || name[2]},`
+      : `Sehr geehrter Herr ${name[3] || name[2]},`;
+  }
+
+  const name = prompt.match(/\b(?:E-Mail|Brief) an ([A-ZÄÖÜ][a-zäöüß-]+):/)
+    || prompt.match(/\b(?:Freund(?:in)?|Schwester|Bruder) ([A-ZÄÖÜ][a-zäöüß-]+)\b/);
+  return `Hallo ${name?.[1] || "[Name]"},`;
+}
+
+function getTemplateText(level, style, prompt) {
+  if (style === "opinion") {
+    return getWritingCheatSheet("B1", 1)
+      .find(({ id }) => id === "b1-opinion-text-template")
+      .items.map(({ meaning }) => meaning).join("\n\n");
+  }
+
+  const greeting = getLetterGreeting(style, prompt);
+  if (level === "A2") {
+    const template = style === "formal" ? A2_FORMAL_LETTER_TEMPLATE : A2_INFORMAL_LETTER_TEMPLATE;
+    return greeting + template.slice(template.indexOf("\n\n"));
+  }
+
+  const [, opening, ...body] = getWritingPattern(style).steps;
+  const openingText = opening.text[0].toLowerCase() + opening.text.slice(1);
+  return [greeting, openingText, body.slice(0, -1).map(({ text }) => text).join("\n"), body.at(-1).text].join("\n\n");
+}
+
+function WritingTemplateControl({ level, prompt, onInsert }) {
+  const [selected, setSelected] = useState(() => suggestWritingStyle(prompt, level));
+  return (
+    <div data-a2-b1-template-insert-controls="true" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+      <select aria-label="Writing template" value={selected} onChange={(event) => setSelected(event.target.value)}>
+        {templateFormats[level].map((format) => <option key={format} value={format}>{templateLabels[format]}</option>)}
+      </select>
+      <button type="button" style={styles.secondaryButton} onClick={() => onInsert(getTemplateText(level, selected, prompt))}>
+        Insert template
+      </button>
+    </div>
+  );
+}
 
 const B1_DAY4_OPINION_STRUCTURE = [
   ["Einleitung", "Das Thema Wohnungssuche ist in vielen Städten besonders wichtig."],
@@ -233,21 +286,6 @@ export const resolveWritingSupportItems = (writingContext = {}, level = "B1") =>
   return writingContext.taskPoints || [];
 };
 
-export const writingTemplateToText = (template) => {
-  if (!template?.items?.length) return "";
-  return template.items
-    .map((item) => `${item.phrase}:\n${item.meaning}`)
-    .join("\n\n")
-    .trim();
-};
-
-export const appendWritingTemplate = (currentText, template) => {
-  const templateText = writingTemplateToText(template);
-  if (!templateText) return String(currentText || "");
-  const current = String(currentText || "").trimEnd();
-  return current ? `${current}\n\n${templateText}` : templateText;
-};
-
 export const normalizeWritingStarterText = (value = "") =>
   String(value || "")
     .replace(/\r\n?/g, "\n")
@@ -333,28 +371,21 @@ const B1Day5WritingCheatSheet = () => (
   </div>
 );
 
-const B1WritingSupport = ({ onInsertTemplate, day }) => {
+const B1WritingSupport = ({ day }) => {
   const normalizedDay = Number(day) || 1;
   const sections = getWritingCheatSheet("B1", normalizedDay);
   const quickSections = sections.filter((section) =>
     ["b1-connectors", "b1-message-phrases"].includes(section.id),
   );
-  const templates = Object.fromEntries(
-    sections.filter((section) => templateIds.some(([id]) => id === section.id)).map((section) => [section.id, section]),
-  );
-
   return (
     <details data-b1-writing-cheat-sheet="always-visible" style={{ border: "1px solid #dbeafe", borderRadius: 12, background: "#f8fafc", padding: 10 }}>
       <summary style={{ cursor: "pointer", color: "#1e3a8a", fontWeight: 700 }}>
-        <strong>B1 Writing Cheat Sheet</strong> · phrases and templates (optional)
+        <strong>B1 Writing Cheat Sheet</strong> · phrases and examples (optional)
       </summary>
       <div style={{ display: "grid", gap: 12, marginTop: 10 }}>
       <div style={{ border: "1px solid #bfdbfe", borderRadius: 14, padding: 12, background: "#eff6ff", display: "grid", gap: 10 }}>
         <div>
-          <strong style={{ color: "#1e3a8a" }}>Connectors and templates</strong>
-          <p style={{ margin: "4px 0 0", color: "#475569", lineHeight: 1.6 }}>
-            Use the phrases below while writing. The template buttons insert a complete structure directly into the German text box.
-          </p>
+          <strong style={{ color: "#1e3a8a" }}>Connectors and phrases</strong>
         </div>
 
         {normalizedDay === 4 ? <B1Day4WritingCheatSheet /> : null}
@@ -373,19 +404,6 @@ const B1WritingSupport = ({ onInsertTemplate, day }) => {
             </div>
           ))}
         </div>
-      </div>
-
-      <div data-b1-template-insert-controls="true" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {templateIds.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => onInsertTemplate(templates[id])}
-            style={{ ...styles.secondaryButton, borderRadius: 999 }}
-          >
-            {label}
-          </button>
-        ))}
       </div>
       </div>
     </details>
@@ -408,6 +426,24 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
   const [germanDraft, setGermanDraft] = useState(() => starterText);
   const level = String(writingContext.level || writingContext.courseLevel || "B1").toUpperCase() === "A2" ? "A2" : "B1";
   const supportItems = resolveWritingSupportItems(writingContext, level);
+  const task = level === "A2" ? getA2GoetheWritingTask(writingContext.day) : getB1WritingTask(writingContext.day);
+  const prompt = [
+    writingContext.taskTitle,
+    writingContext.question,
+    writingContext.instructions,
+    task?.title,
+    task?.situation || task?.instructions,
+  ].filter(Boolean).join("\n");
+
+  function insertTemplate(template) {
+    setGermanDraft((current) => {
+      const isUntouchedTemplate = templateFormats[level].some((format) => current === getTemplateText(level, format, prompt));
+      if (!current.trim() || current === starterText || isUntouchedTemplate) return template;
+      if (current.includes(template)) return current;
+      return `${current}\n\n${template}`;
+    });
+  }
+
 
   useEffect(() => {
     if (starterTaskRef.current === taskIdentity) return;
@@ -455,31 +491,11 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
       </details>
 
       <section style={cardStyle} aria-label={`${level} German writing`}>
-        <div>
-          <h3 style={{ margin: 0 }}>Write your German text</h3>
-          <p style={{ margin: 0, color: "#475569", lineHeight: 1.6 }}>
-            Turn your points into one complete German text. When you finish, analyse the same text below.
-          </p>
-        </div>
+        <h3 style={{ margin: 0 }}>Write your German text</h3>
 
-        <ConsistentWritingPatternGuide
-          level={level}
-          taskTitle={[writingContext.taskTitle, writingContext.instructions, writingContext.question].filter(Boolean).join(" ")}
-          text={germanDraft}
-        />
+        {level === "B1" && <B1WritingSupport day={writingContext.day} />}
 
-        {level === "B1" ? (
-          <B1WritingSupport
-            day={writingContext.day}
-            onInsertTemplate={(template) => setGermanDraft((current) => appendWritingTemplate(current, template))}
-          />
-        ) : null}
-
-        {starterText ? (
-          <p style={{ margin: 0, color: "#475569", lineHeight: 1.6 }}>
-            The starter text is already inside the writing box. Continue it, change it, or replace it with your own version.
-          </p>
-        ) : null}
+        <WritingTemplateControl key={`${level}:${taskIdentity}:${prompt}`} level={level} prompt={prompt} onInsert={insertTemplate} />
 
         <textarea
           aria-label={`${level} German writing draft`}

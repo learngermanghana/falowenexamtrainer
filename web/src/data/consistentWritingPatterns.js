@@ -44,10 +44,16 @@ export const getWritingPattern = (style) => LETTER_PATTERNS[style] || null;
 // Suggest a format but allow the learner to override it, since many task
 // titles do not reliably identify the addressee.
 export function suggestWritingStyle(task = "", level = "A2") {
-  const t = String(task || "").toLowerCase();
+  const prompt = String(task || "").toLowerCase();
+  const heading = prompt.split(/[:\n]/, 1)[0];
+  if (/informell/.test(prompt)) return "informal";
+  if (/formell|sehr geehrt/.test(prompt)) return "formal";
+  if (/\b(?:freund(?:in)?|schwester|bruder|eltern)\b/.test(heading)
+    || /(?:an|mit|von) (?:ihr\w*|ein\w*|mein\w*) (?:freund(?:in)?|schwester|bruder)\b/.test(prompt)) return "informal";
+  if (/\b(?:frau|herrn?)\s|sprachkursleiter|beschwerde|reklamation|bewerbung/.test(prompt)
+    || /(?:an|bei) (?:\w+ ){0,2}(?:firma|amt|unternehmen|hotel|vermieter|chef|lehrer|schule|arzt|restaurant|bank|apotheke|autovermietung|kundenservice)\w*\b/.test(prompt)) return "formal";
   if (String(level).toUpperCase() === "B1" &&
-    /meinung|meinungs|forum|diskussion|vor[ -]?und[ -]?nachteile|kommentar|essay|erörterung|beitrag/.test(t)) return "opinion";
-  if (/sehr geehrt|frau |herrn? |firma|amt|unternehmen|beschwerde|reklamation|hotel|vermieter|chef|lehrer|schule|bewerbung|arzt|restaurant|bank/.test(t)) return "formal";
+    /meinung|forum|diskussion|gästebuch|blogbeitrag|vor[ -]?und[ -]?nachteile|kommentar|essay|erörterung|ansicht/.test(prompt)) return "opinion";
   return "informal";
 }
 

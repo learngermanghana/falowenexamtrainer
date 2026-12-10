@@ -39,7 +39,7 @@ const simpleWorkspace = `export default function B1WritingWorkspace({ writingCon
 if (
   writingSource.includes("normalizeWritingStarterText") &&
   writingSource.includes("starterTaskRef") &&
-  writingSource.includes("The starter text is already inside the writing box")
+  writingSource.includes("data-a2-b1-template-insert-controls")
 ) {
   console.log("A2/B1 writing workspace already preserves editable starter text; destructive legacy rewrite skipped.");
 } else {
