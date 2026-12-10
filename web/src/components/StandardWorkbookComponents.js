@@ -4,7 +4,6 @@ import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
-import { A2B1LearningResources } from "./BookPdfDownloadInjector";
 import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -316,7 +315,6 @@ export const WorkbookTabNav = ({
                 requiredParts={requiredParts}
                 part4={sectionProfile?.part4}
               />
-              <A2B1LearningResources level={legacyGrammarContext.level} day={legacyGrammarContext.day} />
             </div>
           )}
           {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} onBackToStudy={() => selectTab("overview")} />}
