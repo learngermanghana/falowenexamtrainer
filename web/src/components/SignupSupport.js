@@ -13,7 +13,7 @@ export default function SignupSupport({getSnapshot}){
  const device=deviceSummary(typeof navigator==="undefined"?"":navigator.userAgent);let synced=false;
  if(topic!=="enquiry"){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),5000);try{
  const base=process.env.NODE_ENV==="production"?"https://europe-west1-falowen-examiner-trainer.cloudfunctions.net/api":getBackendUrl();
- const response=await fetch(base+"/auth/signup-support-report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:reference.current,topic,step:current.step,program:current.program,level:current.level,device,entry:e,history:current.history}),signal:controller.signal});
+ const response=await fetch(base+"/auth/signup-support-report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:reference.current,topic,step:current.step,program:current.program,level:current.level,device,className:current.className,lastAction:current.lastAction,entry:e,history:current.history}),signal:controller.signal});
  const result=await response.json();synced=response.ok&&result.reference===reference.current;
  }catch{}finally{clearTimeout(timer);}}
  setPrepared(buildApplicationSupportMessage({...current,entry:e,topic,problem,device,reference:reference.current,synced}));setSnapshot(current);setBusy(false);};

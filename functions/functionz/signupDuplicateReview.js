@@ -162,7 +162,7 @@ function sanitizeSupportReport(body,now=Date.now()) {
   const entry=cleanSupportEntry(body.entry,now);
   const device=typeof body.device==="string"&&/^(Android|iOS|Windows|macOS|Linux|Unknown OS) \/ (Chrome|Edge|Firefox|Opera|Safari|Unknown browser)$/.test(body.device)?body.device:"Unknown";
   return {reference:body.reference,source:"applicant_support",topic:body.topic,stage:"signup_support",step:body.step,program:supportProgram(body.program),level:supportLevel(body.level),
-    device,code:entry?.code||"APPLICANT_REPORTED",reason:entry?.code||"APPLICANT_REPORTED",lastAction:entry?.action||"Not recorded",className:entry?.className||"",error:entry,
+    device,code:entry?.code||"APPLICANT_REPORTED",reason:entry?.code||"APPLICANT_REPORTED",lastAction:entry?.action||(supportActions.has(body.lastAction)?body.lastAction:"Not recorded"),className:entry?.className||supportClass(body.className),error:entry,
     history:Array.isArray(body.history)?body.history.slice(-10).map(e=>cleanSupportEntry(e,now)).filter(Boolean):[],status:"open",createdAt:new Date(now)};
 }
 function registerSignupDuplicateReviewRoutes(app, { admin }) {

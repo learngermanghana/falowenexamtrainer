@@ -219,7 +219,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     setPublicClassesLoaded(false);
     setClassLoadFailed(false);
     const timeout=setTimeout(()=>{if(active){active=false;setClassLoadFailed(true);setPublicClassesLoaded(true);}},15000);
-    loadPublicClasses()
+    loadPublicClasses({onLiveUnavailable:()=>{if(active)setClassLoadFailed(true);}})
       .then((rows) => {
         if (!active) return;
         setPublicClasses(rows);
@@ -531,11 +531,11 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       return;
     }
 
-    resolveSupport("Create account");
     setLoading(true);
     try {
       if (professional) {
         const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId });
+        resolveSupport("Create account");
         onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
         window.location.assign("/campus/professional/checkout?courseId="+encodeURIComponent(professionalCourseId));
         return;
@@ -544,6 +544,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         const receipt = await signup(cleanedEmail, password, {
           courseType, name: cleanedName, level: examLevel,
         });
+        resolveSupport("Create account");
         onAccountCreated?.({
           studentCode: receipt.studentCode, name: cleanedName, email: cleanedEmail,
           level: examLevel, className: "", courseType, program: "german",
@@ -612,6 +613,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         contractEnd: "",
         contractTermMonths: 0,
       });
+      resolveSupport("Create account");
       if (signupReceipt?.pendingVerification) {
         const pendingMessage = "Registration received. Your details are saved and admissions will review them. Your seven-day trial will begin after approval. You do not need to register again.";
         setMessage(pendingMessage);
@@ -681,7 +683,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const getSupportSnapshot = () => {
     const context=supportContext;
     const currentFields=step===1?Object.keys(accountIssues()):step===2?[...(!courseType?["courseType"]:[]),...(!independentCourse&&!isSwahili&&!classSelectionValid?["selectedClass"]:[])]:[...Object.keys(accountIssues()),...(!courseType?["courseType"]:[]),...(!independentCourse&&!isSwahili&&!classSelectionValid?["selectedClass"]:[]),...(!independentCourse?[...(!phoneToE164(phone,countryCode)?["phone"]:[]),...(!phoneToE164(emergencyContactPhone,countryCode)||duplicateContactNumber?["emergencyContactPhone"]:[]),...(!isValidCountryCode(countryCode.toUpperCase())?["countryCode"]:[]),...(!normalizeWhitespace(address)?["address"]:[]),...(!normalizeWhitespace(location)?["location"]:[])]:[]),...(!hasConsented?["consent"]:[])];
-    const retained=supportHistory.current.slice().reverse().find(e=>e.status==="open"&&activeDiagnostic(e,context)&&(!["REQUIRED_FIELDS","CLASS_REQUIRED","INVALID_FIELDS"].includes(e.code)||e.fields.some(f=>currentFields.includes(f))));
+    supportHistory.current=supportHistory.current.map(e=>e.status==="open"&&!activeDiagnostic(e,context)?{...e,status:"outdated"}:e.status==="open"&&["REQUIRED_FIELDS","CLASS_REQUIRED"].includes(e.code)&&!e.fields.some(f=>currentFields.includes(f))?{...e,status:"resolved"}:e);
+    const retained=supportHistory.current.slice().reverse().find(e=>e.status==="open"&&activeDiagnostic(e,context));
     const classRequired=step===2&&!independentCourse&&!isSwahili&&!classSelectionValid;
     const code=registrationSlow?"REGISTRATION_PENDING":typeof navigator!=="undefined"&&navigator.onLine===false?"NETWORK_ERROR":classRequired&&!publicClassesLoaded?"CLASS_LOADING":classRequired&&classLoadFailed?"CLASS_LOAD_FAILED":classRequired&&!filteredClassOptions.length?"NO_CLASSES":null;
     const entry=code?diagnostic({...context,code,fields:classRequired?["selectedClass"]:[],action:registrationSlow?"Create account":classRequired?"Load classes":lastSupportAction.current}):retained|| (currentFields.length?diagnostic({...context,code:currentFields.includes("selectedClass")?"CLASS_REQUIRED":"REQUIRED_FIELDS",fields:currentFields,action:lastSupportAction.current}):null);

@@ -149,3 +149,18 @@ test("public review endpoint returns only a generic response without student det
   await handler({headers:{authorization:"Bearer test"},body:{uid:"student",decision:"approved"}},response);
   assert.equal(response.statusCode,403);
 });
+
+test("support report is allowlisted and stores no raw applicant details",()=> {
+ const {sanitizeSupportReport}=require("../functionz/signupDuplicateReview");
+ const now=Date.now(),reference="REG-12345678-1234-4123-8123-123456789abc";
+ const report=sanitizeSupportReport({reference,topic:"class",step:2,program:"german",level:"A1",device:"Android / Chrome",name:"Private Person",email:"private@example.com",problem:"secret password",entry:{code:"CLASS_REQUIRED",action:"Continue",step:2,program:"german",level:"A1",fields:["selectedClass","secret-token"],at:now,message:"raw stack trace"},history:[{code:"NETWORK_ERROR",action:"Create account",step:3,at:now,status:"resolved"}]},now);
+ assert.equal(report.reference,reference);assert.equal(report.code,"CLASS_REQUIRED");assert.deepEqual(report.error.fields,["selectedClass"]);assert.equal(report.history[0].status,"resolved");assert.doesNotMatch(JSON.stringify(report),/Private Person|private@example.com|secret|raw stack trace/);
+ assert.equal(sanitizeSupportReport({reference:"bad/path",topic:"class",step:2}),null);
+});
+test("support endpoint creates one private diagnostic and does not return record data",async()=>{
+ let handler,writes=0;const reference="REG-12345678-1234-4123-8123-123456789abc";
+ registerSignupDuplicateReviewRoutes({post(path,fn){if(path==="/auth/signup-support-report")handler=fn;}},{admin:{firestore(){return {collection(name){assert.equal(name,"signupDiagnostics");return {doc(id){assert.equal(id,reference);return {async create(report){writes++;assert.equal(report.code,"APPLICANT_REPORTED");}};}};}};}}});
+ const response={set(){},status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
+ await handler({headers:{"x-real-ip":"203.0.113.123"},ip:"203.0.113.123",body:{reference,topic:"other",step:2}},response);
+ assert.equal(response.statusCode,201);assert.deepEqual(response.body,{reference});assert.equal(writes,1);
+});

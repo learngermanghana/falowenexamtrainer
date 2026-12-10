@@ -12,6 +12,10 @@ on:
       - "functions/functionz/__tests__/studentDocuments.test.js"
       - "web/src/components/SignUpPage.js"
       - "web/src/components/SignUpPageLegacy.js"
+      - "web/src/components/SignupSupport.js"
+      - "web/src/lib/applicationSupportMessage.js"
+      - "web/src/lib/applicationSupportMessage.test.js"
+      - "web/src/__tests__/SignupSupport.test.js"
       - "web/src/components/AuthGate.js"
       - "web/src/data/countries.js"
       - "web/src/data/countries.test.js"
@@ -59,7 +63,7 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Test interrupted signup recovery and application form
         working-directory: web
-        run: npx jest --runInBand --runTestsByPath src/__tests__/signupAuthRecovery.test.js src/__tests__/SignUpPage.test.js src/lib/signupIdentity.test.js src/lib/signupDuplicateCheck.test.js src/data/countries.test.js src/data/phoneCountries.test.js src/lib/signupEmailHints.test.js src/lib/signupContactValidation.test.js
+        run: npx jest --runInBand --runTestsByPath src/__tests__/signupAuthRecovery.test.js src/__tests__/SignUpPage.test.js src/lib/signupIdentity.test.js src/lib/signupDuplicateCheck.test.js src/data/countries.test.js src/data/phoneCountries.test.js src/lib/signupEmailHints.test.js src/lib/signupContactValidation.test.js src/lib/applicationSupportMessage.test.js src/__tests__/SignupSupport.test.js
       - name: Test learner document email verification UI
         working-directory: web
         run: npx jest --runInBand --runTestsByPath src/components/StudentDocumentsPanel.test.jsx
@@ -69,7 +73,7 @@ jobs:
       - name: Verify support copy reached the production bundle
         working-directory: web
         run: |
-          grep -R -q "Contact Admissions Support on WhatsApp" dist
+          grep -R -q "Prepare WhatsApp message" dist
           if grep -R -q "Continue on WhatsApp" dist; then
             echo "Old confusing WhatsApp continuation label is still present in the production bundle."
             exit 1
