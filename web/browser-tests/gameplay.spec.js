@@ -289,7 +289,7 @@ test("A2 and B1 offer one task audio control and show the choices within the tab
   for(let i=0;i<3;i++){
     await objects.nth(i).click();
   }
-  await story.getByRole("button",{name:"Zum Gespräch",exact:true}).click();
+  await story.getByRole("button",{name:"Mit Anna sprechen",exact:true}).click();
   const choice=story.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first();
   await expect(choice).toBeInViewport();
   await expect(story.getByRole("button",{name:/anhören/i})).toHaveCount(1);
@@ -385,3 +385,21 @@ test("A2 railway accepts keyboard platform selection", async ({ page, context })
  await expect(game.getByRole("status",{name:"Folge deiner Entscheidung"})).toBeFocused();
  await expect(game.getByRole("button",{name:"Weiter"})).toBeVisible();
  });
+
+test("B1 Day 1 explains the missing diary and unlocks the conversation on one click",async ({page,context})=>{
+  await openGame(page,context,"B1:1");
+  const story=page.locator(".b1-story-adventure");
+  await expect(story.locator('[data-scene-kind="bedroom"]')).toBeVisible();
+  const next=story.getByRole("button",{name:"Mit Anna sprechen",exact:true});
+  await story.getByRole("button",{name:"Handy",exact:true}).click();
+  await story.getByRole("button",{name:"Traumbild",exact:true}).click();
+  await expect(story.getByText("2 / 3 entdeckt",{exact:true})).toBeVisible();
+  await expect(next).toBeDisabled();
+  await expect(story.getByText("Entdecke noch: Tagebuch.",{exact:true})).toBeVisible();
+  await story.getByRole("button",{name:"Tagebuch",exact:true}).click();
+  await expect(story.getByText("Hier kannst du deine Wünsche festhalten.",{exact:true})).toBeVisible();
+  await expect(story.getByText("3 / 3 entdeckt",{exact:true})).toBeVisible();
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect(story.getByRole("group",{name:"Wähle eine Antwort"})).toBeVisible();
+});
