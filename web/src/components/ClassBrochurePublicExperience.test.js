@@ -275,7 +275,8 @@ describe("public class brochure experience", () => {
     expect(unified).toContain('"/classes/swahili/"+encodeURIComponent(c.slug)');
     expect(unified).toContain('Weekly times follow the class time zone');
     expect(unified).toContain('Enquire on WhatsApp');
-    expect(unified).toContain('if(c.language==="swahili"||c.enquiry) return enquiryUrl(c);');
+    expect(unified).toContain('if(c.enquiry) return enquiryUrl(c);');
+    expect(unified).toContain('{program:"swahili"}');
     expect(unified).toContain('privateCourse(c)');
     expect(unified).toContain('"/placement-test?language="+language');
     expect(unified).toContain('&followup=1');

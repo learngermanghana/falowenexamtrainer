@@ -6,7 +6,7 @@ test("every chapter uses a single request for all writing and correct models sum
 test("final uses the same one-call workflow",async()=>{const unit=getUnit(course,course.finalAssessment.id),p=prepare(unit,answer(unit));const chat=jest.fn(async()=>JSON.stringify({items:p.written.map(w=>({id:w.id,content:5,language:3,register:2,feedback:"Good",example:w.model}))}));expect((await mark(p,chat)).score).toBe(100);expect(chat).toHaveBeenCalledTimes(1);});
 test("reject missing answers and malformed AI marks",async()=>{const unit=getUnit(course,course.chapters[0].id);expect(()=>prepare(unit,{})).toThrow();const p=prepare(unit,answer(unit));await expect(mark(p,async()=>JSON.stringify({items:[]}))).rejects.toThrow();});
 
-function routeFixture({passing=true,providerError=false,owner=false}={}){
+function routeFixture({passing=true,providerError=false,owner=false,chapterIndex=0}={}){
  const {registerProfessionalMarking}=require("./professionalMarking");
  const records=new Map(),routes=new Map();let time=1000000;
  const doc=path=>({path,collection:name=>collection(path+"/"+name),get:async()=>snapshot(path)});
@@ -15,7 +15,7 @@ function routeFixture({passing=true,providerError=false,owner=false}={}){
  function merge(old,value){const out={...old};for(const [key,v] of Object.entries(value)){out[key]=v&&typeof v==="object"&&!Array.isArray(v)&&out[key]&&typeof out[key]==="object"&&!Array.isArray(out[key])?merge(out[key],v):v;}return out;}
  const db={collection,runTransaction:async fn=>{const writes=[];const result=await fn({get:async ref=>snapshot(ref.path),set:(ref,value)=>writes.push(()=>records.set(ref.path,merge(records.get(ref.path)||{},value))),create:(ref,value)=>writes.push(()=>{if(records.has(ref.path))throw Error("duplicate");records.set(ref.path,value);})});writes.forEach(write=>write());return result;}};
  const app={get:(path,handler)=>routes.set(path,handler),post:(path,handler)=>routes.set(path,handler)};
- const unit=getUnit(course,course.chapters[0].id),body={courseId:course.id,unitId:unit.id,...answer(unit)};
+ const unit=getUnit(course,course.chapters[chapterIndex].id),body={courseId:course.id,unitId:unit.id,...answer(unit)};
  if(!passing){for(const s of unit.sections){if(s.task.type==="form")for(const f of s.task.fields)body.answers[s.id][f.id]="wrong";if(s.task.type==="choice")body.answers[s.id]=(s.task.correct+1)%s.task.options.length;for(const i of Object.keys(body.grammarAnswers[s.id]||{}))body.grammarAnswers[s.id][i]="wrong";if(s.task.type==="text")body.answers[s.id]="Unvollständig";}}
  const root="professionalMarking/"+createHash("sha256").update(JSON.stringify(["u",course.id])).digest("hex");
  for(const s of unit.sections){if(s.task?.type==="speaking")body.answers[s.id].turns.forEach((t,i)=>records.set(root+"/speechReceipts/"+t.receipt,{uid:"u",taskId:s.task.id,turn:i,status:"complete",transcript:t.transcript}));}
@@ -55,4 +55,20 @@ test("owner preview returns real feedback but never writes official grades, and 
   expect((await owner.submit(owner.body,"/professional/preview-mark-chapter")).statusCode).toBe(429);
   expect(owner.chat).toHaveBeenCalledTimes(1);
  }finally{owner.restore();}
+});
+
+test("Healthcare Day 8 requires the new spoken handover and grades it with the existing chapter tasks", async () => {
+ const fixture = routeFixture({chapterIndex: 7});
+ try {
+  const taskId = course.chapters[7].tasks[0].id;
+  const oldDraft = {...fixture.body, answers: {...fixture.body.answers, [taskId]: {f0: "Herr Vogt"}}};
+  expect((await fixture.submit(oldDraft)).statusCode).toBe(400);
+  expect(fixture.chat).not.toHaveBeenCalled();
+  const {value} = await fixture.submit();
+  expect(value.result.score).toBe(100);
+  expect(value.result.parts[0].writing[0].kind).toBe("speaking");
+  expect(fixture.chat).toHaveBeenCalledTimes(1);
+ } finally {
+  fixture.restore();
+ }
 });

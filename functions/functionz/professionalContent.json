@@ -886,6 +886,24 @@
               "Relay concerning symptoms promptly without assigning a triage category.",
               "Write objective observation reports based on supplied facts.",
               "Beschreiben Sie Beschwerden mit Ort, Beginn und Qualität. „Er berichtet über Atemnot“ ist eine Patientenangabe, keine Diagnose. Ein schriftlicher Vermerk ersetzt keine sofortige Meldung nach dem örtlichen Notfallverfahren."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Kollegin",
+                "line": "Was hat Frau Roth angegeben?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Sie berichtete über stechende Schmerzen im rechten Knie seit gestern Abend."
+              },
+              {
+                "speaker": "Kollegin",
+                "line": "Ist die Ursache bekannt?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Im Vermerk steht keine Ursache. Ich gebe nur die Aussage der Patientin weiter."
+              }
             ]
           },
           "grammar": [
@@ -994,66 +1012,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Dringliche Meldung – interner Vermerk",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Fiktiver nachträglicher Vermerk:\nHerr Krause berichtet über starke, stechende Schmerzen rechts in der Brust seit zwei Stunden. Außerdem nennt er Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. Die Mitarbeiterin kündigte an, das zuständige medizinische Team sofort zu informieren. In einem echten Notfall gilt das örtliche Notfallverfahren.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Hauptbeschwerde",
-                  "accepted": [
-                    "Brustschmerzen",
-                    "starke Brustschmerzen",
-                    "stechende Brustschmerzen"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Ort",
-                  "accepted": [
-                    "rechts in der Brust",
-                    "rechte Brust",
-                    "Brust rechts"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Beginn",
-                  "accepted": [
-                    "seit zwei Stunden",
-                    "seit 2 Stunden"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Schmerzqualität",
-                  "accepted": [
-                    "stechend",
-                    "stechende Schmerzen"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Weitere Beschwerden",
-                  "accepted": [
-                    "Übelkeit, Taubheitsgefühl linker Arm, Atemnot",
-                    "Übelkeit; tauber linker Arm; Atemnot",
-                    "Übelkeit, tauber linker Arm, Atemnot"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Angekündigte Weiterleitung",
-                  "accepted": [
-                    "zuständiges medizinisches Team wird sofort informiert",
-                    "sofort das zuständige medizinische Team informieren",
-                    "medizinisches Team informieren"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Patientenangaben sachlich weitergeben – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nFiktiver nachträglicher Vermerk:\nHerr Krause berichtet über starke, stechende Schmerzen rechts in der Brust seit zwei Stunden. Außerdem nennt er Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. Die Mitarbeiterin kündigte an, das zuständige medizinische Team sofort zu informieren. In einem echten Notfall gilt das örtliche Notfallverfahren.",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch03-task01",
               "grammar": {
                 "title": "Subordinate clauses",
@@ -1079,7 +1042,46 @@
                   }
                 ]
               },
-              "format": "Incident report"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in bei der nachträglichen Übergabe",
+                "partner": "Kollegin Frau Reimann",
+                "turns": [
+                  {
+                    "prompt": "Wir besprechen den Vermerk zu Herrn Krause. Welche Beschwerden hat er zuerst beschrieben?",
+                    "hint": "Geben Sie Art, Ort und Dauer der zuerst beschriebenen Schmerzen wieder.",
+                    "criterion": "Herr Krause berichtete über starke, stechende Schmerzen rechts in der Brust seit zwei Stunden."
+                  },
+                  {
+                    "prompt": "Welche weiteren Beschwerden hat Herr Krause genannt?",
+                    "hint": "Nennen Sie die drei weiteren Patientenangaben.",
+                    "criterion": "Er nannte Übelkeit, Taubheitsgefühl im linken Arm und Atemnot."
+                  },
+                  {
+                    "prompt": "Was hat die Mitarbeiterin im Vermerk angekündigt?",
+                    "hint": "Geben Sie die angekündigte Weitergabe wieder.",
+                    "criterion": "Sie kündigte an, das zuständige medizinische Team sofort zu informieren."
+                  },
+                  {
+                    "prompt": "Steht hier auch, dass die Information schon weitergegeben wurde?",
+                    "hint": "Unterscheiden Sie Ankündigung und dokumentierte Durchführung.",
+                    "criterion": "Der Vermerk hält die Ankündigung fest. Ob das Team tatsächlich informiert wurde, steht dort nicht."
+                  },
+                  {
+                    "prompt": "Wie würden Sie den Vermerk für die nächste Schicht kurz zusammenfassen?",
+                    "hint": "Fassen Sie Patientenangaben und den Status der Weitergabe in zwei Sätzen zusammen.",
+                    "criterion": "Herr Krause berichtete über starke Brustschmerzen rechts seit zwei Stunden sowie über Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. Die sofortige Weitergabe wurde angekündigt, ihr Vollzug ist im Vermerk nicht dokumentiert."
+                  }
+                ]
+              },
+              "checklist": [
+                "Geben Sie Art, Ort und Dauer der zuerst beschriebenen Schmerzen wieder.",
+                "Nennen Sie die drei weiteren Patientenangaben.",
+                "Geben Sie die angekündigte Weitergabe wieder.",
+                "Unterscheiden Sie Ankündigung und dokumentierte Durchführung.",
+                "Fassen Sie Patientenangaben und den Status der Weitergabe in zwei Sätzen zusammen."
+              ],
+              "model": "1. Herr Krause berichtete über starke, stechende Schmerzen rechts in der Brust seit zwei Stunden. 2. Er nannte Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. 3. Sie kündigte an, das zuständige medizinische Team sofort zu informieren. 4. Der Vermerk hält die Ankündigung fest. Ob das Team tatsächlich informiert wurde, steht dort nicht. 5. Herr Krause berichtete über starke Brustschmerzen rechts seit zwei Stunden sowie über Übelkeit, Taubheitsgefühl im linken Arm und Atemnot. Die sofortige Weitergabe wurde angekündigt, ihr Vollzug ist im Vermerk nicht dokumentiert."
             },
             {
               "type": "text",
@@ -1304,6 +1306,24 @@
               "Indirekte Fragen: With ob or a question word, the finite verb goes to the end. Beispiel: Könnten Sie sagen, wie das Medikament heißt?",
               "Konjunktiv I und Passiv: Use Konjunktiv I to report information and passive to describe documentation. Beispiel: Sie gebe an, das Präparat nicht zu kennen.",
               "Fragen Sie nach dem Namen, der Packung und dem aktuellen Plan: „Könnten Sie mir sagen, wie das Präparat heißt?“ Unbekannte Angaben bleiben als unklar gekennzeichnet. Beschreiben Sie die berichtete Hautreaktion, ohne eine Allergie zu bestätigen oder eine Medikation zu ändern."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Patientin",
+                "line": "Den Namen des Medikaments weiß ich gerade nicht."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Haben Sie die Packung oder einen aktuellen Plan dabei?"
+              },
+              {
+                "speaker": "Patientin",
+                "line": "Nein, mein Bruder bringt den Plan morgen mit."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Danke. Ich halte fest, dass der Name noch offen ist und der Plan morgen nachgereicht werden soll."
+              }
             ]
           },
           "grammar": [
@@ -1408,59 +1428,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "E-Mail zum Medikamentenplan",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Von: Eva Sommer\nBetreff: Fehlender Medikamentenplan\nGuten Tag, meinen Medikamentenplan habe ich zu Hause vergessen. Ich nehme morgens ein Medikament, dessen Namen ich nicht weiß. Früher hatte ich eine Hautreaktion auf ein Pflaster. Einen Allergiepass habe ich nicht dabei. Mein Mann bringt den Plan heute um 16 Uhr mit.\nMit freundlichen Grüßen\nEva Sommer",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Eva Sommer"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Medikamentenplan",
-                  "accepted": [
-                    "zu Hause vergessen"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Einnahmezeit",
-                  "accepted": [
-                    "morgens"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Medikamentenname",
-                  "accepted": [
-                    "unbekannt",
-                    "nicht bekannt"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Frühere Reaktion",
-                  "accepted": [
-                    "Hautreaktion auf ein Pflaster",
-                    "Hautreaktion"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Plan wird gebracht",
-                  "accepted": [
-                    "16 Uhr",
-                    "16:00"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Fehlende Angaben zum Medikamentenplan klären – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nVon: Eva Sommer\nBetreff: Fehlender Medikamentenplan\nGuten Tag, meinen Medikamentenplan habe ich zu Hause vergessen. Ich nehme morgens ein Medikament, dessen Namen ich nicht weiß. Früher hatte ich eine Hautreaktion auf ein Pflaster. Einen Allergiepass habe ich nicht dabei. Mein Mann bringt den Plan heute um 16 Uhr mit.\nMit freundlichen Grüßen\nEva Sommer",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch04-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -1485,7 +1457,46 @@
                   }
                 ]
               },
-              "format": "Email"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in bei der Aufnahme",
+                "partner": "Patientin Eva Sommer",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, ich habe meinen Medikamentenplan zu Hause vergessen.",
+                    "hint": "Begrüßen Sie Frau Sommer und fragen Sie nach dem Namen des morgens eingenommenen Medikaments.",
+                    "criterion": "Guten Tag, Frau Sommer. Wissen Sie, wie das Medikament heißt, das Sie morgens einnehmen?"
+                  },
+                  {
+                    "prompt": "Den Namen weiß ich nicht.",
+                    "hint": "Fragen Sie, ob sie die Packung oder eine aktuelle Liste zur Hand hat.",
+                    "criterion": "Haben Sie die Packung oder eine aktuelle Liste zur Hand?"
+                  },
+                  {
+                    "prompt": "Nein. Früher hatte ich einmal eine Hautreaktion auf ein Pflaster.",
+                    "hint": "Fragen Sie höflich, ob sie einen Allergiepass dabeihat.",
+                    "criterion": "Danke für den Hinweis. Haben Sie einen Allergiepass dabei?"
+                  },
+                  {
+                    "prompt": "Einen Allergiepass habe ich nicht dabei. Mein Mann bringt den Plan heute mit.",
+                    "hint": "Fragen Sie, wann der Plan gebracht wird.",
+                    "criterion": "Wissen Sie, wann Ihr Mann den Medikamentenplan bringt?"
+                  },
+                  {
+                    "prompt": "Er kommt um 16 Uhr. Was haben Sie jetzt festgehalten?",
+                    "hint": "Fassen Sie den offenen Namen, die berichtete Reaktion und den angekündigten Plan zusammen.",
+                    "criterion": "Den Namen des Medikaments kennen wir noch nicht. Sie berichten von einer Hautreaktion auf ein Pflaster. Ihr Mann soll den Plan heute um 16 Uhr mitbringen."
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßen Sie Frau Sommer und fragen Sie nach dem Namen des morgens eingenommenen Medikaments.",
+                "Fragen Sie, ob sie die Packung oder eine aktuelle Liste zur Hand hat.",
+                "Fragen Sie höflich, ob sie einen Allergiepass dabeihat.",
+                "Fragen Sie, wann der Plan gebracht wird.",
+                "Fassen Sie den offenen Namen, die berichtete Reaktion und den angekündigten Plan zusammen."
+              ],
+              "model": "1. Guten Tag, Frau Sommer. Wissen Sie, wie das Medikament heißt, das Sie morgens einnehmen? 2. Haben Sie die Packung oder eine aktuelle Liste zur Hand? 3. Danke für den Hinweis. Haben Sie einen Allergiepass dabei? 4. Wissen Sie, wann Ihr Mann den Medikamentenplan bringt? 5. Den Namen des Medikaments kennen wir noch nicht. Sie berichten von einer Hautreaktion auf ein Pflaster. Ihr Mann soll den Plan heute um 16 Uhr mitbringen."
             },
             {
               "type": "text",
@@ -1699,6 +1710,24 @@
               "Höfliche Bitten: Use würden or könnten with an infinitive for courteous requests. Beispiel: Möchten Sie jetzt oder später darüber sprechen?",
               "Reflexive Verben und Dativ: Use reflexive pronouns and dative objects in appropriate contexts. Beispiel: Sie möchte sich selbst anziehen.",
               "Erfragen Sie Wünsche: „Wobei wünschen Sie Unterstützung?“ Respektieren Sie Privatsphäre und eine Ablehnung. Mit „nach dem Frühstück“ und „um elf Uhr“ geben Sie die gewünschte Reihenfolge und Uhrzeit genau an."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Patientin",
+                "line": "Ich möchte mich heute erst später umziehen."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Wann passt es Ihnen? Möchten Sie dabei etwas selbst übernehmen?"
+              },
+              {
+                "speaker": "Patientin",
+                "line": "Nach dem Mittagessen. Ich möchte es zuerst allein versuchen."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Gut, ich halte Ihren Wunsch fest und klopfe an, bevor ich hereinkomme."
+              }
             ]
           },
           "grammar": [
@@ -1803,59 +1832,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Nachricht mit persönlichen Wünschen",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Nachricht von Nora Klein:\nGuten Morgen! Ich möchte heute erst nach dem Frühstück ins Bad. Mein Handtuch liegt im Schrank. Beim Anziehen möchte ich möglichst selbstständig bleiben. Bitte klopfen Sie an, bevor Sie hereinkommen. Meine Schwester kommt um 11 Uhr zu Besuch. Danke!",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Nora Klein"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Bad",
-                  "accepted": [
-                    "nach dem Frühstück"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Handtuch",
-                  "accepted": [
-                    "im Schrank"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Anziehen",
-                  "accepted": [
-                    "selbstständig",
-                    "möglichst selbstständig"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Vor dem Eintreten",
-                  "accepted": [
-                    "anklopfen",
-                    "klopfen"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Besuch",
-                  "accepted": [
-                    "11 Uhr",
-                    "11:00"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Wünsche für den Tagesablauf absprechen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nNachricht von Nora Klein:\nGuten Morgen! Ich möchte heute erst nach dem Frühstück ins Bad. Mein Handtuch liegt im Schrank. Beim Anziehen möchte ich möglichst selbstständig bleiben. Bitte klopfen Sie an, bevor Sie hereinkommen. Meine Schwester kommt um 11 Uhr zu Besuch. Danke!",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch05-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -1882,7 +1863,46 @@
                   }
                 ]
               },
-              "format": "SMS"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in auf der Station",
+                "partner": "Patientin Nora Klein",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, danke, dass Sie gekommen sind.",
+                    "hint": "Begrüßen Sie Frau Klein und fragen Sie, wann sie ins Bad möchte.",
+                    "criterion": "Guten Morgen, Frau Klein. Wann möchten Sie heute ins Bad?"
+                  },
+                  {
+                    "prompt": "Erst nach dem Frühstück. Mein Handtuch liegt im Schrank.",
+                    "hint": "Bestätigen Sie den Zeitpunkt und fragen Sie nach ihrem Wunsch beim Anziehen.",
+                    "criterion": "Nach dem Frühstück, gern. Möchten Sie sich selbst anziehen oder wünschen Sie Unterstützung?"
+                  },
+                  {
+                    "prompt": "Ich möchte beim Anziehen möglichst selbstständig bleiben.",
+                    "hint": "Respektieren Sie den Wunsch und bieten Sie an, bei Bedarf erreichbar zu sein.",
+                    "criterion": "Natürlich. Lassen Sie es mich wissen, falls Sie Unterstützung möchten."
+                  },
+                  {
+                    "prompt": "Bitte klopfen Sie an, bevor Sie hereinkommen. Meine Schwester kommt um 11 Uhr.",
+                    "hint": "Bestätigen Sie die Bitte zum Anklopfen und wiederholen Sie die Besuchszeit.",
+                    "criterion": "Ich klopfe an, bevor ich hereinkomme. Ihre Schwester kommt um 11 Uhr."
+                  },
+                  {
+                    "prompt": "Können Sie meine Wünsche noch einmal zusammenfassen?",
+                    "hint": "Fassen Sie Zeitpunkt, Selbstständigkeit und Privatsphäre knapp zusammen.",
+                    "criterion": "Sie möchten nach dem Frühstück ins Bad und sich möglichst selbstständig anziehen. Wir klopfen an, bevor wir hereinkommen."
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßen Sie Frau Klein und fragen Sie, wann sie ins Bad möchte.",
+                "Bestätigen Sie den Zeitpunkt und fragen Sie nach ihrem Wunsch beim Anziehen.",
+                "Respektieren Sie den Wunsch und bieten Sie an, bei Bedarf erreichbar zu sein.",
+                "Bestätigen Sie die Bitte zum Anklopfen und wiederholen Sie die Besuchszeit.",
+                "Fassen Sie Zeitpunkt, Selbstständigkeit und Privatsphäre knapp zusammen."
+              ],
+              "model": "1. Guten Morgen, Frau Klein. Wann möchten Sie heute ins Bad? 2. Nach dem Frühstück, gern. Möchten Sie sich selbst anziehen oder wünschen Sie Unterstützung? 3. Natürlich. Lassen Sie es mich wissen, falls Sie Unterstützung möchten. 4. Ich klopfe an, bevor ich hereinkomme. Ihre Schwester kommt um 11 Uhr. 5. Sie möchten nach dem Frühstück ins Bad und sich möglichst selbstständig anziehen. Wir klopfen an, bevor wir hereinkommen."
             },
             {
               "type": "text",
@@ -2087,6 +2107,24 @@
               "Temporale Präpositionen: Use am with dates/days, um with clock times and vor/nach with dative. Beispiel: Die Untersuchung ist am Montag um neun Uhr.",
               "Indirekte Fragen und Futur: In indirect questions the finite verb is final; werden + infinitive can express future arrangements. Beispiel: Wissen Sie, wann der Termin beginnt?",
               "Bestätigen Sie Tag, Uhrzeit und Raum: „Die Untersuchung findet am Mittwoch um 10:30 Uhr in Raum 204 statt.“ Bei einer Änderung nennen Sie den alten und neuen Termin. Fragen zur medizinischen Vorbereitung klärt die zuständige Fachkraft."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Patient",
+                "line": "Bleibt es bei meinem Termin am Donnerstag?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Der Termin ist jetzt für Freitag um 9 Uhr in Raum 112 bestätigt."
+              },
+              {
+                "speaker": "Patient",
+                "line": "Soll ich vorher an der Anmeldung vorbeikommen?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Ja, bitte melden Sie sich zuerst dort. Fragen zur Vorbereitung klärt das zuständige Team mit Ihnen."
+              }
             ]
           },
           "grammar": [
@@ -2191,60 +2229,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Terminbestätigung per E-Mail",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Von: Lea Wolf, Anmeldung\nBetreff: Untersuchungstermin Herr Adler\nDer Termin von Herrn Adler ist am Mittwoch um 10:30 Uhr in Raum 204. Herr Adler soll sich an der Anmeldung melden. Seine Überweisung liegt bereits vor. Er hat noch Fragen zur Vorbereitung. Frau Dr. Seidel wird diese Fragen mit ihm klären.\nMit freundlichen Grüßen\nLea Wolf",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Patient",
-                  "accepted": [
-                    "Herr Adler",
-                    "Adler"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Tag",
-                  "accepted": [
-                    "Mittwoch"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Uhrzeit",
-                  "accepted": [
-                    "10:30 Uhr",
-                    "10:30"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Raum",
-                  "accepted": [
-                    "204",
-                    "Raum 204"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Unterlage",
-                  "accepted": [
-                    "Überweisung"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Ansprechpartnerin",
-                  "accepted": [
-                    "Frau Dr. Seidel",
-                    "Dr. Seidel"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Eine Terminänderung am Telefon mitteilen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nVon: Lea Wolf, Anmeldung\nBetreff: Untersuchungstermin Herr Adler\nDer Termin von Herrn Adler ist am Mittwoch um 10:30 Uhr in Raum 204. Herr Adler soll sich an der Anmeldung melden. Seine Überweisung liegt bereits vor. Er hat noch Fragen zur Vorbereitung. Frau Dr. Seidel wird diese Fragen mit ihm klären.\nMit freundlichen Grüßen\nLea Wolf",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch06-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -2269,7 +2258,46 @@
                   }
                 ]
               },
-              "format": "Email"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in an der Anmeldung",
+                "partner": "Patient Herr Adler",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, Adler hier. Sie wollten mich wegen meines Untersuchungstermins erreichen.",
+                    "hint": "Begrüßen Sie Herrn Adler und nennen Sie den Anlass des Gesprächs.",
+                    "criterion": "Guten Tag, Herr Adler. Ich rufe wegen einer Änderung Ihres Untersuchungstermins an."
+                  },
+                  {
+                    "prompt": "Im Kalender steht noch Raum 204. Der neue Vermerk nennt Donnerstag, 11:15 Uhr, Raum 210. Was gilt?",
+                    "hint": "Bestätigen Sie Tag, Uhrzeit und Raum aus dem neuen Vermerk.",
+                    "criterion": "Es gilt der neue Termin: Donnerstag um 11:15 Uhr in Raum 210."
+                  },
+                  {
+                    "prompt": "Muss ich zuerst zur Anmeldung? Und ist meine Überweisung angekommen?",
+                    "hint": "Bestätigen Sie die Anmeldung und den Eingang der Überweisung.",
+                    "criterion": "Bitte melden Sie sich zuerst an der Anmeldung. Ihre Überweisung liegt bereits vor."
+                  },
+                  {
+                    "prompt": "Ich habe noch Fragen zur Vorbereitung. Wer kann mir helfen?",
+                    "hint": "Verweisen Sie Herrn Adler an Frau Dr. Seidel.",
+                    "criterion": "Frau Dr. Seidel wird Ihre Fragen zur Vorbereitung mit Ihnen klären."
+                  },
+                  {
+                    "prompt": "Können Sie mir den Termin noch einmal langsam sagen?",
+                    "hint": "Wiederholen Sie den aktualisierten Termin und den ersten Anlaufpunkt.",
+                    "criterion": "Donnerstag, 11:15 Uhr, Raum 210. Bitte kommen Sie zuerst zur Anmeldung."
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßen Sie Herrn Adler und nennen Sie den Anlass des Gesprächs.",
+                "Bestätigen Sie Tag, Uhrzeit und Raum aus dem neuen Vermerk.",
+                "Bestätigen Sie die Anmeldung und den Eingang der Überweisung.",
+                "Verweisen Sie Herrn Adler an Frau Dr. Seidel.",
+                "Wiederholen Sie den aktualisierten Termin und den ersten Anlaufpunkt."
+              ],
+              "model": "1. Guten Tag, Herr Adler. Ich rufe wegen einer Änderung Ihres Untersuchungstermins an. 2. Es gilt der neue Termin: Donnerstag um 11:15 Uhr in Raum 210. 3. Bitte melden Sie sich zuerst an der Anmeldung. Ihre Überweisung liegt bereits vor. 4. Frau Dr. Seidel wird Ihre Fragen zur Vorbereitung mit Ihnen klären. 5. Donnerstag, 11:15 Uhr, Raum 210. Bitte kommen Sie zuerst zur Anmeldung."
             },
             {
               "type": "text",
@@ -2484,6 +2512,24 @@
               "Kurze Hauptsätze und Satzverbindungen: Use short factual sentences; use weil for a reason and dass for reported information. Beispiel: Die Patientin sagt, dass ihr schwindlig sei.",
               "Präteritum und Zeitangaben: Record past events with explicit timestamps and distinguish observations from reports. Beispiel: Um 14:10 Uhr meldete er Beschwerden.",
               "Eine Meldung enthält Ort, Zeitpunkt, beobachtete oder berichtete Veränderung und die bereits erfolgte Weiterleitung. Das Beispiel dokumentiert ein gemeldetes Ereignis. In einem echten Notfall gilt das örtliche Notfallverfahren; ein schriftlicher Eintrag ersetzt keine sofortige Meldung."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Kollege",
+                "line": "Wann kam die Meldung aus Zimmer 19?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Um 8:10 Uhr. Im Protokoll steht, dass das zuständige Team um 8:12 Uhr informiert wurde."
+              },
+              {
+                "speaker": "Kollege",
+                "line": "Ist ein Ergebnis dokumentiert?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Dazu liegen im Protokoll noch keine Angaben vor."
+              }
             ]
           },
           "grammar": [
@@ -2588,61 +2634,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Ereignisprotokoll – Meldungsverlauf",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Fiktiver nachträglicher Eintrag\nVerfasser: Tim Koch, Station B\n14:10 Uhr: Frau Reuter in Zimmer 212 berichtet über plötzlich starken Schwindel.\n14:12 Uhr: Das zuständige medizinische Team wurde informiert.\nWeitere Angaben liegen dem Verfasser noch nicht vor.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Meldende Person",
-                  "accepted": [
-                    "Tim Koch"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Station",
-                  "accepted": [
-                    "B",
-                    "Station B"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Zimmer",
-                  "accepted": [
-                    "212",
-                    "Zimmer 212"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Zeit der Aussage",
-                  "accepted": [
-                    "14:10 Uhr",
-                    "14:10"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Beschwerde",
-                  "accepted": [
-                    "Schwindel",
-                    "plötzlich starker Schwindel"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Team informiert",
-                  "accepted": [
-                    "14:12 Uhr",
-                    "14:12"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Eine dringende Meldung rückblickend übergeben – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nFiktiver nachträglicher Eintrag\nVerfasser: Tim Koch, Station B\n14:10 Uhr: Frau Reuter in Zimmer 212 berichtet über plötzlich starken Schwindel.\n14:12 Uhr: Das zuständige medizinische Team wurde informiert.\nWeitere Angaben liegen dem Verfasser noch nicht vor.",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch07-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -2667,7 +2663,46 @@
                   }
                 ]
               },
-              "format": "Incident report"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in bei einer nachträglichen Übergabe",
+                "partner": "Kollege Herr Malik",
+                "turns": [
+                  {
+                    "prompt": "Wir gleichen das nachträgliche Ereignisprotokoll ab. Wen betrifft der Eintrag und wo war die Person?",
+                    "hint": "Nennen Sie den Namen und die Zimmernummer.",
+                    "criterion": "Der Eintrag betrifft Frau Reuter in Zimmer 212."
+                  },
+                  {
+                    "prompt": "Was wurde gemeldet und zu welcher Uhrzeit?",
+                    "hint": "Geben Sie Uhrzeit und Aussage der Patientin wieder.",
+                    "criterion": "Um 14:10 Uhr berichtete Frau Reuter über plötzlich starken Schwindel."
+                  },
+                  {
+                    "prompt": "Welche Weitergabe ist dokumentiert?",
+                    "hint": "Nennen Sie das informierte Team und die Uhrzeit.",
+                    "criterion": "Das zuständige medizinische Team wurde um 14:12 Uhr informiert."
+                  },
+                  {
+                    "prompt": "Ist im Eintrag eine weitere Rückmeldung vermerkt?",
+                    "hint": "Kennzeichnen Sie, welche Information noch fehlt.",
+                    "criterion": "Dem Verfasser liegen noch keine weiteren Angaben vor."
+                  },
+                  {
+                    "prompt": "Wie lautet die kurze chronologische Zusammenfassung für die Übergabe?",
+                    "hint": "Fassen Sie die Meldung und die dokumentierte Weitergabe in der richtigen Reihenfolge zusammen.",
+                    "criterion": "Frau Reuter in Zimmer 212 meldete um 14:10 Uhr plötzlich starken Schwindel. Um 14:12 Uhr wurde das zuständige medizinische Team informiert. Weitere Angaben sind im Eintrag nicht dokumentiert."
+                  }
+                ]
+              },
+              "checklist": [
+                "Nennen Sie den Namen und die Zimmernummer.",
+                "Geben Sie Uhrzeit und Aussage der Patientin wieder.",
+                "Nennen Sie das informierte Team und die Uhrzeit.",
+                "Kennzeichnen Sie, welche Information noch fehlt.",
+                "Fassen Sie die Meldung und die dokumentierte Weitergabe in der richtigen Reihenfolge zusammen."
+              ],
+              "model": "1. Der Eintrag betrifft Frau Reuter in Zimmer 212. 2. Um 14:10 Uhr berichtete Frau Reuter über plötzlich starken Schwindel. 3. Das zuständige medizinische Team wurde um 14:12 Uhr informiert. 4. Dem Verfasser liegen noch keine weiteren Angaben vor. 5. Frau Reuter in Zimmer 212 meldete um 14:10 Uhr plötzlich starken Schwindel. Um 14:12 Uhr wurde das zuständige medizinische Team informiert. Weitere Angaben sind im Eintrag nicht dokumentiert."
             },
             {
               "type": "text",
@@ -2881,6 +2916,24 @@
               "Konjunktiv I: Use reported speech to mark what a person states. Beispiel: Er berichtet, er habe schlecht geschlafen.",
               "Partizipien und Passiv: Use participles and passive to describe completed communication steps. Beispiel: Der vereinbarte Termin wurde bestätigt.",
               "Ordnen Sie die Übergabe nach Person, aktuellem Stand, vereinbarten Terminen und offenen Punkten. „Er berichtet, er habe schlecht geschlafen“ kennzeichnet die Quelle. Unbestätigte Angaben und fehlende Unterlagen dürfen nicht als erledigt dargestellt werden."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Kollegin",
+                "line": "Was steht für Frau Lenz noch an?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Das Gespräch ist für 16 Uhr geplant. Der angeforderte Bogen fehlt noch."
+              },
+              {
+                "speaker": "Kollegin",
+                "line": "Ist bekannt, wer ihn nachreicht?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Das ist in der Übergabe offen. Wer übernimmt die Rückfrage?"
+              }
             ]
           },
           "grammar": [
@@ -2985,67 +3038,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Schriftliche Übergabenotiz",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Übergabe: Frühschicht → Spätschicht\nVerfasserin: Anna Roth\nHerr Vogt, Zimmer 18: Er berichtet, dass er schlecht geschlafen habe. Das Gespräch mit Frau Dr. Linde ist um 15 Uhr geplant. Die angeforderten Unterlagen fehlen noch. Bitte den offenen Punkt bei der Übergabe berücksichtigen.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Meldende Person",
-                  "accepted": [
-                    "Anna Roth"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Schicht",
-                  "accepted": [
-                    "Frühschicht"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Patient",
-                  "accepted": [
-                    "Herr Vogt",
-                    "Vogt"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Zimmer",
-                  "accepted": [
-                    "18",
-                    "Zimmer 18"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Angabe",
-                  "accepted": [
-                    "schlecht geschlafen"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Gespräch",
-                  "accepted": [
-                    "15 Uhr",
-                    "15:00"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Offener Punkt",
-                  "accepted": [
-                    "Unterlagen fehlen",
-                    "fehlende Unterlagen"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Eine Schichtübergabe mündlich durchführen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nÜbergabe: Frühschicht → Spätschicht\nVerfasserin: Anna Roth\nHerr Vogt, Zimmer 18: Er berichtet, dass er schlecht geschlafen habe. Das Gespräch mit Frau Dr. Linde ist um 15 Uhr geplant. Die angeforderten Unterlagen fehlen noch. Bitte den offenen Punkt bei der Übergabe berücksichtigen.",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch08-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -3070,7 +3067,46 @@
                   }
                 ]
               },
-              "format": "Handover note"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in der Frühschicht",
+                "partner": "Kollegin aus der Spätschicht",
+                "turns": [
+                  {
+                    "prompt": "Mit wem beginnen wir bei der Übergabe?",
+                    "hint": "Nennen Sie Herrn Vogt und die Zimmernummer.",
+                    "criterion": "Beginnen wir mit Herrn Vogt in Zimmer 18."
+                  },
+                  {
+                    "prompt": "Was hat er über die vergangene Nacht berichtet?",
+                    "hint": "Geben Sie seine Aussage als berichtete Information wieder.",
+                    "criterion": "Herr Vogt berichtete, er habe schlecht geschlafen."
+                  },
+                  {
+                    "prompt": "Welches Gespräch ist geplant?",
+                    "hint": "Nennen Sie die Ansprechpartnerin und die Uhrzeit.",
+                    "criterion": "Um 15 Uhr ist ein Gespräch mit Frau Dr. Linde geplant."
+                  },
+                  {
+                    "prompt": "Sind die angeforderten Unterlagen schon da?",
+                    "hint": "Nennen Sie den offenen Punkt und fragen Sie nach der Zuständigkeit.",
+                    "criterion": "Die Unterlagen fehlen noch. Wer übernimmt die Rückfrage dazu?"
+                  },
+                  {
+                    "prompt": "Ich frage nach den Unterlagen. Können Sie mir die Übergabe noch einmal knapp zusammenfassen?",
+                    "hint": "Trennen Sie Aussage, geplanten Termin und vereinbarte Rückfrage.",
+                    "criterion": "Herr Vogt berichtet, er habe schlecht geschlafen. Das Gespräch mit Frau Dr. Linde ist für 15 Uhr geplant. Die Unterlagen fehlen noch, und Sie übernehmen die Rückfrage."
+                  }
+                ]
+              },
+              "checklist": [
+                "Nennen Sie Herrn Vogt und die Zimmernummer.",
+                "Geben Sie seine Aussage als berichtete Information wieder.",
+                "Nennen Sie die Ansprechpartnerin und die Uhrzeit.",
+                "Nennen Sie den offenen Punkt und fragen Sie nach der Zuständigkeit.",
+                "Trennen Sie Aussage, geplanten Termin und vereinbarte Rückfrage."
+              ],
+              "model": "1. Beginnen wir mit Herrn Vogt in Zimmer 18. 2. Herr Vogt berichtete, er habe schlecht geschlafen. 3. Um 15 Uhr ist ein Gespräch mit Frau Dr. Linde geplant. 4. Die Unterlagen fehlen noch. Wer übernimmt die Rückfrage dazu? 5. Herr Vogt berichtet, er habe schlecht geschlafen. Das Gespräch mit Frau Dr. Linde ist für 15 Uhr geplant. Die Unterlagen fehlen noch, und Sie übernehmen die Rückfrage."
             },
             {
               "type": "text",
@@ -3291,6 +3327,24 @@
               "Präteritum und Passiv: Use concise factual past-tense statements, including passive for recorded events. Beispiel: Um 9 Uhr äußerte sie einen Wunsch.",
               "Indirekte Rede und Quellenangaben: Use nach Angaben or Konjunktiv I to distinguish reported information. Beispiel: Nach eigenen Angaben habe er wenig geschlafen.",
               "Eine sachliche Dokumentation benennt Zeitpunkt, Aussage, Weitergabe und Rückmeldung. Vermeiden Sie Bewertungen wie „schwierig“. Schreiben Sie, was gesagt oder beobachtet wurde: „Die Patientin bat zweimal um eine Rückmeldung.“"
+            ],
+            "dialogue": [
+              {
+                "speaker": "Kollege",
+                "line": "Ich habe den Gesprächswunsch um 8:20 Uhr eingetragen."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Wann wurde der Wunsch weitergeleitet?"
+              },
+              {
+                "speaker": "Kollege",
+                "line": "Um 8:35 Uhr. Der Termin wurde erst danach vereinbart."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Dann halte ich Eintrag, Weiterleitung und Termin als drei getrennte Punkte fest."
+              }
             ]
           },
           "grammar": [
@@ -3395,63 +3449,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Dokumentation im Zeitverlauf",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Fiktiver Eintrag von Paul Graf\n09:10 Uhr – Frau Engel äußerte den Wunsch nach einem Gespräch mit der zuständigen Fachkraft.\n09:20 Uhr – Wunsch weitergegeben.\nGespräch für 11 Uhr vereinbart.\nFrau Engel bat um schriftliche Bestätigung. Weitere Angaben wurden nicht erhalten.",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Meldende Person",
-                  "accepted": [
-                    "Paul Graf"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Patientin",
-                  "accepted": [
-                    "Frau Engel",
-                    "Engel"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Wunsch geäußert",
-                  "accepted": [
-                    "9:10 Uhr",
-                    "09:10",
-                    "9:10"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Weitergabe",
-                  "accepted": [
-                    "9:20 Uhr",
-                    "09:20",
-                    "9:20"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Gespräch",
-                  "accepted": [
-                    "11 Uhr",
-                    "11:00"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Bestätigung",
-                  "accepted": [
-                    "schriftlich",
-                    "schriftliche Bestätigung"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Einen Eintrag mündlich abgleichen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nFiktiver Eintrag von Paul Graf\n09:10 Uhr – Frau Engel äußerte den Wunsch nach einem Gespräch mit der zuständigen Fachkraft.\n09:20 Uhr – Wunsch weitergegeben.\nGespräch für 11 Uhr vereinbart.\nFrau Engel bat um schriftliche Bestätigung. Weitere Angaben wurden nicht erhalten.",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch09-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -3476,7 +3478,46 @@
                   }
                 ]
               },
-              "format": "Documentation log"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in beim Abgleich der Dokumentation",
+                "partner": "Kollege Paul Graf",
+                "turns": [
+                  {
+                    "prompt": "Ich habe morgens einen Gesprächswunsch von Frau Engel eingetragen. Wann kam er an?",
+                    "hint": "Nennen Sie die Uhrzeit und geben Sie den Wunsch wieder.",
+                    "criterion": "Um 9:10 Uhr äußerte Frau Engel den Wunsch nach einem Gespräch mit der zuständigen Fachkraft."
+                  },
+                  {
+                    "prompt": "Wann wurde der Wunsch weitergegeben?",
+                    "hint": "Nennen Sie die dokumentierte Uhrzeit.",
+                    "criterion": "Der Wunsch wurde um 9:20 Uhr weitergegeben."
+                  },
+                  {
+                    "prompt": "Welche Uhrzeit wurde für das Gespräch vereinbart?",
+                    "hint": "Nennen Sie die vereinbarte Uhrzeit und den Zusatzwunsch.",
+                    "criterion": "Das Gespräch wurde für 11 Uhr vereinbart. Frau Engel bat um eine schriftliche Bestätigung."
+                  },
+                  {
+                    "prompt": "Steht dort schon, dass die Bestätigung verschickt wurde?",
+                    "hint": "Trennen Sie die Bitte von einem bestätigten Versand.",
+                    "criterion": "Im Eintrag steht nur, dass Frau Engel um die Bestätigung bat. Ein Versand ist nicht dokumentiert."
+                  },
+                  {
+                    "prompt": "Wie würden Sie den Stand in einem kurzen mündlichen Abgleich wiedergeben?",
+                    "hint": "Ordnen Sie Wunsch, Weitergabe, Termin und Bestätigung chronologisch ein.",
+                    "criterion": "Um 9:10 Uhr wurde der Gesprächswunsch geäußert und um 9:20 Uhr weitergegeben. Das Gespräch ist für 11 Uhr vereinbart. Die schriftliche Bestätigung wurde erbeten; ein Versand ist nicht vermerkt."
+                  }
+                ]
+              },
+              "checklist": [
+                "Nennen Sie die Uhrzeit und geben Sie den Wunsch wieder.",
+                "Nennen Sie die dokumentierte Uhrzeit.",
+                "Nennen Sie die vereinbarte Uhrzeit und den Zusatzwunsch.",
+                "Trennen Sie die Bitte von einem bestätigten Versand.",
+                "Ordnen Sie Wunsch, Weitergabe, Termin und Bestätigung chronologisch ein."
+              ],
+              "model": "1. Um 9:10 Uhr äußerte Frau Engel den Wunsch nach einem Gespräch mit der zuständigen Fachkraft. 2. Der Wunsch wurde um 9:20 Uhr weitergegeben. 3. Das Gespräch wurde für 11 Uhr vereinbart. Frau Engel bat um eine schriftliche Bestätigung. 4. Im Eintrag steht nur, dass Frau Engel um die Bestätigung bat. Ein Versand ist nicht dokumentiert. 5. Um 9:10 Uhr wurde der Gesprächswunsch geäußert und um 9:20 Uhr weitergegeben. Das Gespräch ist für 11 Uhr vereinbart. Die schriftliche Bestätigung wurde erbeten; ein Versand ist nicht vermerkt."
             },
             {
               "type": "text",
@@ -3699,6 +3740,24 @@
               "Konjunktiv II: Use polite forms to acknowledge questions and arrange conversations. Beispiel: Ich würde Ihre Frage gerne weiterleiten.",
               "Nebensätze mit wenn und dass: Use subordinate clauses to explain conditions and communicate understanding. Beispiel: Ich verstehe, dass Sie sich Sorgen machen.",
               "Zeigen Sie Verständnis: „Ich verstehe, dass Sie sich Sorgen machen.“ Erfragen Sie Anliegen und Erreichbarkeit, ohne vertrauliche Informationen offenzulegen. Eine behauptete Verwandtschaft ist keine bestätigte Auskunftsberechtigung."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Angehörige",
+                "line": "Können Sie mir am Telefon Auskunft zu meiner Mutter geben?"
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Ich kann Ihren Gesprächswunsch aufnehmen und an die zuständige Fachkraft weitergeben. Wann sind Sie gut erreichbar?"
+              },
+              {
+                "speaker": "Angehörige",
+                "line": "Morgen zwischen 10 und 12 Uhr."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Danke. Ich gebe das Zeitfenster weiter. Ein Termin steht noch nicht fest."
+              }
             ]
           },
           "grammar": [
@@ -3803,54 +3862,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "E-Mail einer Angehörigen",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Von: Miriam Held\nBetreff: Gesprächstermin\nGuten Tag, ich bin die Tochter von Herrn Held. Ich möchte ein Gespräch mit der zuständigen Fachkraft vereinbaren. Mein Vater hat mir gesagt, dass er selbst dabei sein möchte. Ich bin heute zwischen 14 und 16 Uhr erreichbar. Bitte geben Sie mir Bescheid, wann ein Gespräch möglich ist.\nMit freundlichen Grüßen\nMiriam Held",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Anruferin",
-                  "accepted": [
-                    "Miriam Held"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Beziehung",
-                  "accepted": [
-                    "Tochter",
-                    "Tochter von Herrn Held"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Anliegen",
-                  "accepted": [
-                    "Gespräch mit der zuständigen Fachkraft",
-                    "Gesprächstermin"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Teilnahme",
-                  "accepted": [
-                    "Vater möchte dabei sein",
-                    "Herr Held selbst"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Erreichbarkeit",
-                  "accepted": [
-                    "14 bis 16 Uhr",
-                    "14–16 Uhr",
-                    "14-16 Uhr"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Einen Gesprächswunsch am Telefon aufnehmen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nVon: Miriam Held\nBetreff: Gesprächstermin\nGuten Tag, ich bin die Tochter von Herrn Held. Ich möchte ein Gespräch mit der zuständigen Fachkraft vereinbaren. Mein Vater hat mir gesagt, dass er selbst dabei sein möchte. Ich bin heute zwischen 14 und 16 Uhr erreichbar. Bitte geben Sie mir Bescheid, wann ein Gespräch möglich ist.\nMit freundlichen Grüßen\nMiriam Held",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch10-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -3875,7 +3891,46 @@
                   }
                 ]
               },
-              "format": "Email"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in an der Anmeldung",
+                "partner": "Angehörige Miriam Held",
+                "turns": [
+                  {
+                    "prompt": "Guten Tag, Miriam Held hier. Ich würde gern mit der zuständigen Fachkraft sprechen.",
+                    "hint": "Begrüßen Sie Frau Held und fragen Sie nach ihrem Anliegen.",
+                    "criterion": "Guten Tag, Frau Held. Worum geht es bei Ihrem Gesprächswunsch?"
+                  },
+                  {
+                    "prompt": "Es geht um meinen Vater. Er hat mir gesagt, dass er selbst dabei sein möchte.",
+                    "hint": "Bestätigen Sie, dass Sie den Wunsch zur Teilnahme aufnehmen.",
+                    "criterion": "Danke. Ich nehme auf, dass Ihr Vater nach Ihrer Angabe gern selbst teilnehmen möchte."
+                  },
+                  {
+                    "prompt": "Können Sie mir inzwischen Auskunft über seinen Zustand geben?",
+                    "hint": "Antworten Sie höflich und bieten Sie an, das Anliegen weiterzugeben.",
+                    "criterion": "Ich kann Ihnen dazu am Telefon keine Auskunft geben. Ich leite Ihren Gesprächswunsch gern an die zuständige Fachkraft weiter."
+                  },
+                  {
+                    "prompt": "In Ordnung. Wann kann mich jemand zurückrufen?",
+                    "hint": "Fragen Sie nach einem Zeitfenster für den Rückruf.",
+                    "criterion": "Wann sind Sie heute für einen Rückruf gut erreichbar?"
+                  },
+                  {
+                    "prompt": "Zwischen 14 und 16 Uhr. Ist das schon ein fester Termin?",
+                    "hint": "Wiederholen Sie das Zeitfenster und erklären Sie den Status.",
+                    "criterion": "Sie sind zwischen 14 und 16 Uhr erreichbar. Ich gebe das weiter. Ein Gesprächstermin ist noch nicht vereinbart."
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßen Sie Frau Held und fragen Sie nach ihrem Anliegen.",
+                "Bestätigen Sie, dass Sie den Wunsch zur Teilnahme aufnehmen.",
+                "Antworten Sie höflich und bieten Sie an, das Anliegen weiterzugeben.",
+                "Fragen Sie nach einem Zeitfenster für den Rückruf.",
+                "Wiederholen Sie das Zeitfenster und erklären Sie den Status."
+              ],
+              "model": "1. Guten Tag, Frau Held. Worum geht es bei Ihrem Gesprächswunsch? 2. Danke. Ich nehme auf, dass Ihr Vater nach Ihrer Angabe gern selbst teilnehmen möchte. 3. Ich kann Ihnen dazu am Telefon keine Auskunft geben. Ich leite Ihren Gesprächswunsch gern an die zuständige Fachkraft weiter. 4. Wann sind Sie heute für einen Rückruf gut erreichbar? 5. Sie sind zwischen 14 und 16 Uhr erreichbar. Ich gebe das weiter. Ein Gesprächstermin ist noch nicht vereinbart."
             },
             {
               "type": "text",
@@ -4090,6 +4145,24 @@
               "Modalverben und würde: Modal verbs express requests and obligations in context; würde makes suggestions polite. Beispiel: Könnten wir die Zuständigkeit klären?",
               "Nebensätze mit obwohl, damit und weil: Express contrast, purpose and reason; finite verbs go at the end. Beispiel: Wir notieren die Absprache, damit alle informiert sind.",
               "Formulieren Sie Zuständigkeiten und Fristen eindeutig: „Jana erstellt die Zusammenfassung bis 15:30 Uhr.“ Bei einem Missverständnis hilft eine sachliche Rückfrage: „Können wir den offenen Punkt gemeinsam klären?“ Mit damit erklären Sie den Zweck einer Absprache."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Kollegin",
+                "line": "Wir treffen uns morgen um 9 Uhr. Das Protokoll übernimmt Mina."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Bis wann sollen wir die Rückmeldungen schicken?"
+              },
+              {
+                "speaker": "Kollegin",
+                "line": "Bis 12 Uhr. Wer verhindert ist, meldet sich bei der Teamleitung."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Verstanden. Mina protokolliert und die Rückmeldungen gehen bis 12 Uhr ein."
+              }
             ]
           },
           "grammar": [
@@ -4194,60 +4267,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Interne Teamnachricht",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Von: Lisa Berg\nHallo zusammen, unsere Teambesprechung findet heute um 13:30 Uhr in Raum 3 statt. Wir besprechen offene Unterlagen und Zuständigkeiten. Jonas übernimmt das Protokoll. Die Rückmeldungen sollen bis 16 Uhr vorliegen. Wer verhindert ist, meldet sich bitte bei der Teamleitung. Danke!",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Meldende Person",
-                  "accepted": [
-                    "Lisa Berg"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Besprechung",
-                  "accepted": [
-                    "13:30 Uhr",
-                    "13:30"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Raum",
-                  "accepted": [
-                    "3",
-                    "Raum 3"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Themen",
-                  "accepted": [
-                    "offene Unterlagen und Zuständigkeiten",
-                    "Unterlagen und Zuständigkeiten"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Protokoll",
-                  "accepted": [
-                    "Jonas"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Rückmeldungen bis",
-                  "accepted": [
-                    "16 Uhr",
-                    "16:00"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Aufgaben und Fristen im Team abstimmen – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nVon: Lisa Berg\nHallo zusammen, unsere Teambesprechung findet heute um 13:30 Uhr in Raum 3 statt. Wir besprechen offene Unterlagen und Zuständigkeiten. Jonas übernimmt das Protokoll. Die Rückmeldungen sollen bis 16 Uhr vorliegen. Wer verhindert ist, meldet sich bitte bei der Teamleitung. Danke!",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch11-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -4272,7 +4296,46 @@
                   }
                 ]
               },
-              "format": "Team message"
+              "speaking": {
+                "version": 1,
+                "learner": "Teammitglied",
+                "partner": "Kollegin Lisa Berg",
+                "turns": [
+                  {
+                    "prompt": "Hast du meine Nachricht zur heutigen Teambesprechung gesehen?",
+                    "hint": "Bestätige Uhrzeit und Raum.",
+                    "criterion": "Ja, wir treffen uns heute um 13:30 Uhr in Raum 3."
+                  },
+                  {
+                    "prompt": "Welche Themen stehen auf der Liste?",
+                    "hint": "Nenne die beiden Themen.",
+                    "criterion": "Wir besprechen offene Unterlagen und Zuständigkeiten."
+                  },
+                  {
+                    "prompt": "Jonas schreibt das Protokoll. Was ist bei den Rückmeldungen noch zu klären?",
+                    "hint": "Bestätige, wer protokolliert, und frage, an wen die Rückmeldungen gehen.",
+                    "criterion": "Jonas übernimmt das Protokoll. An wen sollen wir die Rückmeldungen schicken?"
+                  },
+                  {
+                    "prompt": "Bitte direkt an mich. Wie ist es, wenn jemand nicht teilnehmen kann?",
+                    "hint": "Nenne die Frist und die Ansprechstelle bei Verhinderung.",
+                    "criterion": "Die Rückmeldungen gehen bis 16 Uhr an dich. Wer verhindert ist, meldet sich bei der Teamleitung."
+                  },
+                  {
+                    "prompt": "Kannst du die Absprachen kurz für das Team zusammenfassen?",
+                    "hint": "Fasse Treffen, Themen, Protokoll und Rückmeldefrist zusammen.",
+                    "criterion": "Wir treffen uns um 13:30 Uhr in Raum 3 und besprechen offene Unterlagen und Zuständigkeiten. Jonas schreibt das Protokoll. Rückmeldungen bitte bis 16 Uhr an Lisa."
+                  }
+                ]
+              },
+              "checklist": [
+                "Bestätige Uhrzeit und Raum.",
+                "Nenne die beiden Themen.",
+                "Bestätige, wer protokolliert, und frage, an wen die Rückmeldungen gehen.",
+                "Nenne die Frist und die Ansprechstelle bei Verhinderung.",
+                "Fasse Treffen, Themen, Protokoll und Rückmeldefrist zusammen."
+              ],
+              "model": "1. Ja, wir treffen uns heute um 13:30 Uhr in Raum 3. 2. Wir besprechen offene Unterlagen und Zuständigkeiten. 3. Jonas übernimmt das Protokoll. An wen sollen wir die Rückmeldungen schicken? 4. Die Rückmeldungen gehen bis 16 Uhr an dich. Wer verhindert ist, meldet sich bei der Teamleitung. 5. Wir treffen uns um 13:30 Uhr in Raum 3 und besprechen offene Unterlagen und Zuständigkeiten. Jonas schreibt das Protokoll. Rückmeldungen bitte bis 16 Uhr an Lisa."
             },
             {
               "type": "text",
@@ -4494,6 +4557,24 @@
               "Fassen Sie Informationen aus Aufnahme, Rückfragen und Übergabe zusammen. Unterscheiden Sie bestätigte Termine, Patientenangaben und offene Punkte. Verwenden Sie präzise Zeitangaben und neutrale Sprache. Ergänzen Sie keine Diagnose, Behandlung oder Einwilligung, die nicht im Text steht.",
               "Muster für die Übergabe (anderer Fall): „Das Gespräch mit Dr. Keller ist für 16 Uhr bestätigt. Herr Braun gibt an, den Bogen bereits abgegeben zu haben. In der Akte ist der Eingang noch nicht vermerkt. Bitte klären Sie, ob der Bogen vorliegt.“",
               "B1: Nennen Sie Termin, Rückmeldung und offene Frage. B2: Formulieren Sie die Übergabe so, dass man jede Information eindeutig dem Terminvermerk, dem Patienten oder der Akte zuordnen kann."
+            ],
+            "dialogue": [
+              {
+                "speaker": "Patient",
+                "line": "Meinen Bogen bringt meine Schwester erst um 13 Uhr."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Dann vermerke ich, dass der Bogen noch fehlt und für 13 Uhr angekündigt ist. Gibt es eine Rückfrage für das Gespräch?"
+              },
+              {
+                "speaker": "Patient",
+                "line": "Ja, ich möchte wissen, an wen ich mich danach wenden kann."
+              },
+              {
+                "speaker": "Mitarbeiter/in",
+                "line": "Ich halte die Frage für die Übergabe fest."
+              }
             ]
           },
           "grammar": [
@@ -4598,70 +4679,11 @@
           ],
           "tasks": [
             {
-              "type": "form",
-              "title": "Aufnahme – schriftliche Vorabinformation",
-              "instruction": "Read the fictional workplace document and transfer the requested information accurately into the fields in German.",
-              "situation": "Von: Daniel Stein\nBetreff: Aufnahmetermin heute\nGuten Morgen, mein Aufnahmetermin ist heute um 9 Uhr. Meinen Medikamentenplan habe ich vergessen. Ob ich Allergien habe, weiß ich nicht sicher. Meine Frau bringt die Unterlagen um 12 Uhr. Ich möchte vor dem Gespräch mit der Ärztin noch eine Frage klären.\nMit freundlichen Grüßen\nDaniel Stein",
-              "fields": [
-                {
-                  "id": "f0",
-                  "label": "Name",
-                  "accepted": [
-                    "Daniel Stein"
-                  ]
-                },
-                {
-                  "id": "f1",
-                  "label": "Aufnahmetermin",
-                  "accepted": [
-                    "9 Uhr",
-                    "09:00",
-                    "9:00"
-                  ]
-                },
-                {
-                  "id": "f2",
-                  "label": "Medikamentenplan",
-                  "accepted": [
-                    "vergessen"
-                  ]
-                },
-                {
-                  "id": "f3",
-                  "label": "Allergiestatus",
-                  "accepted": [
-                    "unklar",
-                    "nicht sicher bekannt"
-                  ]
-                },
-                {
-                  "id": "f4",
-                  "label": "Unterlagen durch",
-                  "accepted": [
-                    "Ehefrau",
-                    "Frau",
-                    "seine Frau"
-                  ]
-                },
-                {
-                  "id": "f5",
-                  "label": "Zeit",
-                  "accepted": [
-                    "12 Uhr",
-                    "12:00"
-                  ]
-                },
-                {
-                  "id": "f6",
-                  "label": "Wunsch",
-                  "accepted": [
-                    "Frage vor dem Gespräch klären",
-                    "eine Frage klären"
-                  ]
-                }
-              ],
-              "audio": "",
-              "audioUrl": "",
+              "type": "speaking",
+              "title": "Aufnahmeinformationen für die Übergabe klären – KI-Sprechen",
+              "situation": "Fiktive Sprachübung. Lesen Sie zuerst die Ausgangsinformation:\n\nVon: Daniel Stein\nBetreff: Aufnahmetermin heute\nGuten Morgen, mein Aufnahmetermin ist heute um 9 Uhr. Meinen Medikamentenplan habe ich vergessen. Ob ich Allergien habe, weiß ich nicht sicher. Meine Frau bringt die Unterlagen um 12 Uhr. Ich möchte vor dem Gespräch mit der Ärztin noch eine Frage klären.\nMit freundlichen Grüßen\nDaniel Stein",
+              "instruction": "Hören oder lesen Sie jeden Gesprächsbeitrag. Antworten Sie auf Deutsch, nehmen Sie Ihre Antwort auf und bestätigen Sie das Transkript.",
+              "format": "Mündliches Rollenspiel",
               "id": "healthcare-ch12-task01",
               "grammar": {
                 "title": "Grammatik beim Hören",
@@ -4686,7 +4708,46 @@
                   }
                 ]
               },
-              "format": "Intake message"
+              "speaking": {
+                "version": 1,
+                "learner": "Mitarbeiter/in an der Anmeldung",
+                "partner": "Patient Daniel Stein",
+                "turns": [
+                  {
+                    "prompt": "Guten Morgen, Daniel Stein. Ich bin für meine Aufnahme hier.",
+                    "hint": "Begrüßen Sie Herrn Stein und bestätigen Sie den Aufnahmetermin aus seiner Nachricht.",
+                    "criterion": "Guten Morgen, Herr Stein. Ihr Aufnahmetermin ist heute um 9 Uhr."
+                  },
+                  {
+                    "prompt": "Meinen Medikamentenplan habe ich leider vergessen.",
+                    "hint": "Fragen Sie, wer den Plan wann nachreicht.",
+                    "criterion": "Wer kann den Plan nachreichen, und wann soll er hier sein?"
+                  },
+                  {
+                    "prompt": "Meine Frau bringt ihn um 12 Uhr. Ob ich Allergien habe, weiß ich nicht sicher.",
+                    "hint": "Halten Sie den angekündigten Eingang und die unklare Allergieangabe sprachlich korrekt fest.",
+                    "criterion": "Ich vermerke, dass Ihre Frau den Plan laut Ihrer Auskunft um 12 Uhr mitbringt und die Angaben zu Allergien noch unklar sind."
+                  },
+                  {
+                    "prompt": "Ich möchte vor dem ärztlichen Gespräch noch etwas klären.",
+                    "hint": "Fragen Sie nach der offenen Frage und bieten Sie an, sie für die Übergabe aufzunehmen.",
+                    "criterion": "Welche Frage möchten Sie klären? Ich kann sie für die Übergabe festhalten."
+                  },
+                  {
+                    "prompt": "Ich möchte wissen, an wen ich mich bei einer Terminänderung wenden kann. Was geben Sie weiter?",
+                    "hint": "Fassen Sie Aufnahmezeit, offenen Plan, unklare Allergieangabe und Frage zusammen.",
+                    "criterion": "Die Aufnahme ist um 9 Uhr. Ihre Frau bringt laut Ihrer Auskunft den Plan um 12 Uhr. Die Angaben zu Allergien bleiben offen. Sie möchten wissen, an wen Sie sich bei einer Terminänderung wenden können."
+                  }
+                ]
+              },
+              "checklist": [
+                "Begrüßen Sie Herrn Stein und bestätigen Sie den Aufnahmetermin aus seiner Nachricht.",
+                "Fragen Sie, wer den Plan wann nachreicht.",
+                "Halten Sie den angekündigten Eingang und die unklare Allergieangabe sprachlich korrekt fest.",
+                "Fragen Sie nach der offenen Frage und bieten Sie an, sie für die Übergabe aufzunehmen.",
+                "Fassen Sie Aufnahmezeit, offenen Plan, unklare Allergieangabe und Frage zusammen."
+              ],
+              "model": "1. Guten Morgen, Herr Stein. Ihr Aufnahmetermin ist heute um 9 Uhr. 2. Wer kann den Plan nachreichen, und wann soll er hier sein? 3. Ich vermerke, dass Ihre Frau den Plan laut Ihrer Auskunft um 12 Uhr mitbringt und die Angaben zu Allergien noch unklar sind. 4. Welche Frage möchten Sie klären? Ich kann sie für die Übergabe festhalten. 5. Die Aufnahme ist um 9 Uhr. Ihre Frau bringt laut Ihrer Auskunft den Plan um 12 Uhr. Die Angaben zu Allergien bleiben offen. Sie möchten wissen, an wen Sie sich bei einer Terminänderung wenden können."
             },
             {
               "type": "text",
