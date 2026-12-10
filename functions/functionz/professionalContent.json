@@ -37,7 +37,9 @@
               "Start the conversation with Sie and a clear reason for each request. Könnten Sie …? is courteous without sounding uncertain.",
               "Nachreichen means to provide something later. Schreiben Sie: Die Telefonnummer wird nachgereicht. Do not treat it as already supplied.",
               "Separate confirmed information from missing information. The admission note is a factual record, not a diagnosis.",
-              "Bei der AOK versichert uses bei + dative. Zur stationären Aufnahme combines zu + der. In a handover, say what is known and what remains open."
+              "Bei der AOK versichert uses bei + dative. Zur stationären Aufnahme combines zu + der. In a handover, say what is known and what remains open.",
+              "Muster für die Aufnahme (anderer Fall): „Guten Tag, Frau Neumann. Könnten Sie mir bitte Ihre Telefonnummer nennen? Wir brauchen sie für Rückfragen zu Ihrem Termin.“ – „Ich habe gerade eine neue Nummer und reiche sie morgen nach.“",
+              "B1: Fassen Sie die Antwort mündlich zusammen. B2: Schreiben Sie einen neutralen Vermerk mit Quelle und Status, zum Beispiel: „Frau Neumann gibt an, dass sich ihre Telefonnummer geändert hat. Die aktuelle Nummer liegt noch nicht vor.“"
             ],
             "workplaceDocument": {
               "title": "Aufnahmebogen · Fall Weber",
@@ -4489,7 +4491,9 @@
               "Complete a self-review simulation without claiming a professional qualification.",
               "Wiederholung: indirekte Rede und Fragen: Use Konjunktiv I to mark reported information; indirect questions have final verbs. Beispiel: Sie gibt an, sie habe ihren Plan vergessen.",
               "Wiederholung: Zeitangaben, Passiv und Nebensätze: Use precise time expressions, passive for recorded actions and connectors for relationships. Beispiel: Um 11 Uhr wurde die Nachricht weitergeleitet.",
-              "Fassen Sie Informationen aus Aufnahme, Rückfragen und Übergabe zusammen. Unterscheiden Sie bestätigte Termine, Patientenangaben und offene Punkte. Verwenden Sie präzise Zeitangaben und neutrale Sprache. Ergänzen Sie keine Diagnose, Behandlung oder Einwilligung, die nicht im Text steht."
+              "Fassen Sie Informationen aus Aufnahme, Rückfragen und Übergabe zusammen. Unterscheiden Sie bestätigte Termine, Patientenangaben und offene Punkte. Verwenden Sie präzise Zeitangaben und neutrale Sprache. Ergänzen Sie keine Diagnose, Behandlung oder Einwilligung, die nicht im Text steht.",
+              "Muster für die Übergabe (anderer Fall): „Das Gespräch mit Dr. Keller ist für 16 Uhr bestätigt. Herr Braun gibt an, den Bogen bereits abgegeben zu haben. In der Akte ist der Eingang noch nicht vermerkt. Bitte klären Sie, ob der Bogen vorliegt.“",
+              "B1: Nennen Sie Termin, Rückmeldung und offene Frage. B2: Formulieren Sie die Übergabe so, dass man jede Information eindeutig dem Terminvermerk, dem Patienten oder der Akte zuordnen kann."
             ]
           },
           "grammar": [
@@ -5205,7 +5209,9 @@
               "In guest service, acknowledge the request first: Sehr gern / Das tut mir leid. Then explain what is confirmed and offer a realistic alternative.",
               "Ab 15 Uhr means from 15:00 onward, not exactly at 15:00. Von … bis describes a service window.",
               "A quiet room or company invoice may be requested without being guaranteed. Say Ich prüfe das gern instead of promising it.",
-              "In a confirmation email, keep arrival, departure, rate, included services and check-in clear. Use a formal greeting and closing."
+              "In a confirmation email, keep arrival, departure, rate, included services and check-in clear. Use a formal greeting and closing.",
+              "Muster für den Empfang (andere Buchung): „Willkommen, Frau Kern. Sie haben ein Doppelzimmer für zwei Nächte gebucht. Das Zimmer ist ab 15 Uhr verfügbar. Möchten Sie Ihr Gepäck bis dahin bei uns aufbewahren lassen?“",
+              "B1: Wiederholen Sie Zimmerart und Aufenthaltsdauer. B2: Der Gast bittet um Zugang um 13 Uhr. Antworten Sie höflich, nennen Sie die bestätigte Uhrzeit und bieten Sie eine Alternative an."
             ],
             "workplaceDocument": {
               "title": "Reservierungsübersicht · Herr Müller",
@@ -10714,7 +10720,9 @@
               "Use the check-in sequence from earlier lessons: greet the guest, confirm reservation and dates, explain the current room status and offer available services.",
               "A room that is cleaned is not necessarily released. Say Das Zimmer ist gereinigt, aber die Freigabe steht noch aus. Avoid promising access before confirmation.",
               "Combine time expressions and polite questions: vom 18. bis zum 20. Juni; ab 15 Uhr; Möchten Sie Ihr Gepäck bei uns aufbewahren lassen?",
-              "The listed room price is 90 euros per night including breakfast, so the two-night total is 180 euros. No other charges are supplied. Write a concise handover separating paid, booked, requested and pending items; do not infer payment."
+              "The listed room price is 90 euros per night including breakfast, so the two-night total is 180 euros. No other charges are supplied. Write a concise handover separating paid, booked, requested and pending items; do not infer payment.",
+              "Muster für die Schichtübergabe (andere Buchung): „Zur Buchung R-721: Zimmer 206 ist gereinigt. Die Freigabe steht noch aus. Frau Berg möchte ihr Gepäck vorab abstellen. Bitte bestätigen Sie ihr den Zugang zum Zimmer, sobald die Freigabe vorliegt.“",
+              "B1: Sagen Sie, was vorbereitet wurde und was offen ist. B2: Geben Sie dieselbe Information zuerst an die nächste Schicht und anschließend direkt an den Gast weiter. Passen Sie Anrede und Wortwahl an."
             ],
             "workplaceDocument": {
               "title": "Hotelsimulation HS-12 · Reservierung R-618",
@@ -11491,7 +11499,9 @@
               "A symptom is not a diagnosis. Use laut Anwenderin or gemeldet to identify an unverified report. Do not interpret an error code as a confirmed cause.",
               "Use seit for an ongoing problem: Seit heute Morgen tritt der Fehler auf. Bei welchem Vorgang? asks for the trigger.",
               "The passive is useful in ticket documentation because the action is more important than the actor: Das Ticket wird geprüft.",
-              "Distinguish a planned action from a completed action: wird geprüft versus wurde geprüft. A resolution summary must rely on confirmed test results."
+              "Distinguish a planned action from a completed action: wird geprüft versus wurde geprüft. A resolution summary must rely on confirmed test results.",
+              "Muster für eine Rückfrage (anderes Ticket): „Können Sie mir sagen, seit wann die Fehlermeldung erscheint und ob sie auch bei anderen Kolleginnen und Kollegen auftritt?“",
+              "B1: Geben Sie die Meldung in einem Satz wieder. B2: Formulieren Sie einen neutralen Ticketeintrag, zum Beispiel: „Laut Anwender tritt der Fehler seit 8 Uhr beim Speichern auf. Ob weitere Personen betroffen sind, wird noch geprüft.“"
             ],
             "workplaceDocument": {
               "title": "Helpdesk · Ticket 218",
@@ -11530,7 +11540,7 @@
               },
               {
                 "speaker": "Anwenderin",
-                "line": "Mein E-Mail-Programm stürzt beim Öffnen eines Anhangs ab."
+                "line": "Ich kann einen E-Mail-Anhang nicht öffnen. Dabei wird mir der Fehlercode 404 angezeigt."
               },
               {
                 "speaker": "Support",
@@ -17004,7 +17014,9 @@
               "Combine the service skills from Chapters 1–11: greet and clarify the symptom, scope, onset and business impact; record the relevant facts; distinguish confirmed from unknown information.",
               "An export failure reported by three people does not establish a system-wide outage. Attribute the information to the users and do not diagnose a cause or promise recovery.",
               "Use indirect questions and passive statements for a professional ticket. Use sobald and sofern to communicate prerequisites and status updates.",
-              "Follow the fictional data instruction: do not collect customer records or passwords in the ticket. Escalate to the responsible IT team and communicate the agreed update time. The exercise assesses language, not operational troubleshooting."
+              "Follow the fictional data instruction: do not collect customer records or passwords in the ticket. Escalate to the responsible IT team and communicate the agreed update time. The exercise assesses language, not operational troubleshooting.",
+              "Muster für ein Statusupdate (anderer Fall): „Zwei Personen aus dem Einkauf melden, dass sie seit 10 Uhr keine Berichte öffnen können. Die Ursache ist offen. Das zuständige IT-Team prüft die Meldung. Die nächste Rückmeldung erfolgt um 13 Uhr.“",
+              "B1: Geben Sie Fehlerbild und Rückmeldezeit mündlich weiter. B2: Schreiben Sie daraus zwei kurze Fassungen, eine für das interne Ticket mit Quellenangabe und eine für die betroffene Abteilung mit dem vereinbarten nächsten Schritt."
             ],
             "workplaceDocument": {
               "title": "Servicefall IT-S12 · Berichtsportal",
@@ -17794,7 +17806,9 @@
               "Müssen expresses obligation; dürfen refers to permission. Nicht dürfen means not permitted, whereas nicht müssen means not necessary.",
               "Use clear confirmation language: Habe ich richtig verstanden, dass die Freigabe noch aussteht?",
               "Auftragsnummer, Menge and Frist make a report traceable. Do not confuse an instruction with a completed action.",
-              "Record the status using factual expressions: Unterlagen geprüft; Rückmeldung ausstehend. Report warnings to the responsible person. This lesson does not teach equipment operation."
+              "Record the status using factual expressions: Unterlagen geprüft; Rückmeldung ausstehend. Report warnings to the responsible person. This lesson does not teach equipment operation.",
+              "Muster für das Auftragsgespräch (anderer Auftrag): „Für Auftrag W-310 sind acht Halterungen vorgesehen. Habe ich richtig verstanden, dass die Rückmeldung bis 13 Uhr fällig ist? Wer erteilt die Freigabe?“",
+              "B1: Bestätigen Sie Menge und Frist. B2: Fassen Sie Bekanntes und Offenes für die Teamleitung zusammen, zum Beispiel: „Die Menge ist bestätigt. Wer die Freigabe erteilt, muss noch geklärt werden.“"
             ],
             "workplaceDocument": {
               "title": "Arbeitsauftrag W-204",
@@ -23318,7 +23332,9 @@
               "Combine order read-back, material reporting, observation documentation and shift handover. Identify both order and inspection references before discussing the findings.",
               "Use Sollmenge and erfasste Menge accurately. The shortfall is two; it does not establish why material is missing. A documented scratch is an observation, not a completed technical assessment.",
               "Use relative clauses for the drawing, passive statements for recorded events and modal verbs only for supplied responsibilities. Revision D is not approved merely because it has been submitted.",
-              "State the open points and responsible contact at the end of the handover. This fictional exercise is professional German practice, not machine operation, material selection, safety assessment or technical authorisation."
+              "State the open points and responsible contact at the end of the handover. This fictional exercise is professional German practice, not machine operation, material selection, safety assessment or technical authorisation.",
+              "Muster für die Werkstattübergabe (anderer Auftrag): „Für W-570 sind sechs Gehäuse vorgesehen. Erfasst wurden fünf. Bei einem Gehäuse wurde unter Q-570 eine Delle vermerkt. Die Bewertung steht aus. Die Rücksprache mit der Teamleitung ist für 15 Uhr vorgesehen.“",
+              "B1: Lesen Sie Sollmenge und erfasste Menge zurück und nennen Sie die Differenz. B2: Verfassen Sie eine Übergabe, die Mengenabweichung, Beobachtung und ausstehende Bewertung klar voneinander trennt."
             ],
             "workplaceDocument": {
               "title": "Werkstattsimulation WS-12 · Auftrag W-96",
@@ -24103,7 +24119,9 @@
               "A Terminanfrage is a request, not a confirmed appointment. Clearly distinguish vorschlagen, abstimmen and bestätigen.",
               "Use aufgrund + genitive for a concise formal reason; obwohl signals contrast and falls introduces a condition.",
               "A formal email should state the purpose early, give dates or quantities precisely and close with a clear request for a reply.",
-              "At B1–C1 practise both a plain professional sentence and a more formal alternative. Avoid unnecessary bureaucratic wording."
+              "At B1–C1 practise both a plain professional sentence and a more formal alternative. Avoid unnecessary bureaucratic wording.",
+              "Muster für eine Terminanfrage (anderer Termin): „Vielen Dank für Ihre Anfrage. Der 3. März um 10 Uhr ist bei uns bereits belegt. Wäre der 4. März um 14 Uhr für Sie möglich? Über eine kurze Rückmeldung würde ich mich freuen.“",
+              "B1: Schlagen Sie am Telefon einen Ersatztermin vor. B2: Schreiben Sie eine kurze formelle E-Mail, in der klar wird, welcher Termin vorgeschlagen wurde und wessen Zustimmung noch aussteht."
             ],
             "workplaceDocument": {
               "title": "Terminanfrage · Marketingverband",
@@ -29673,7 +29691,9 @@
               "Integrate the office skills from earlier chapters: compare quotations, write formal enquiries, summarise decisions, coordinate a meeting and communicate unresolved items.",
               "Option A meets the desired date but exceeds the budget by five euros. Option B is ten euros below the budget but two days after the target date. Neither fulfils both constraints.",
               "Use concessive connectors and Konjunktiv II to negotiate: Zwar …, jedoch …; Wäre ein Angebot möglich, das beide Vorgaben erfüllt? Distinguish an internal recommendation from a purchase commitment.",
-              "At B1–C1, use a concise management summary with evidence, constraints, alternatives and the next decision point. Do not invent tax terms, accepted offers or a supplier response."
+              "At B1–C1, use a concise management summary with evidence, constraints, alternatives and the next decision point. Do not invent tax terms, accepted offers or a supplier response.",
+              "Muster für eine Entscheidungsvorlage (andere Angebote): „Wir benötigen 30 Ordner bis zum 6. Mai. Angebot A liefert am 5. Mai, liegt mit 126 Euro aber über dem Budget von 120 Euro. Angebot B kostet 115 Euro, liefert jedoch erst am 8. Mai. Ich schlage vor, bei Anbieter B einen früheren Liefertermin anzufragen.“",
+              "B1: Vergleichen Sie beide Angebote nach Preis und Lieferdatum. B2: Begründen Sie einen Entscheidungsvorschlag anhand beider Vorgaben und formulieren Sie die Rückfrage an den Anbieter im Konjunktiv II."
             ],
             "workplaceDocument": {
               "title": "Bürosimulation BS-12 · Schulungsprojekt",
@@ -30449,7 +30469,9 @@
               "Distinguish Sollmenge (expected quantity) from Istmenge (actual quantity). Missing items and visible damage are separate discrepancies.",
               "Use wo? with dative for location: auf der Palette. Use wohin? with accusative for destination: auf die Palette.",
               "Describe condition with sein + participle: Der Karton ist beschädigt. A report of external damage does not prove damage inside.",
-              "Use the exact reference number in written communication. Ask the responsible team or supplier about next steps rather than inventing an acceptance decision."
+              "Use the exact reference number in written communication. Ask the responsible team or supplier about next steps rather than inventing an acceptance decision.",
+              "Muster für die Warenannahme (andere Sendung): „Auf dem Frachtbrief stehen zehn Kartons. Erfasst habe ich neun. An Karton 7 ist eine Ecke eingedrückt. Können Sie die Stückzahl bitte mit mir abgleichen?“",
+              "B1: Melden Sie die Abweichung in zwei Sätzen. B2: Schreiben Sie einen neutralen Vermerk zu Sollmenge, Istmenge und äußerem Zustand. Halten Sie fest, ob der Inhalt geprüft wurde."
             ],
             "workplaceDocument": {
               "title": "Warenannahme · Sendung TL-884",
@@ -35965,7 +35987,9 @@
               "Combine goods receipt, inventory reconciliation, damage communication and dispatch coordination. Start with the order number and distinguish expected and recorded quantities.",
               "Eleven of twelve cartons were recorded; one is missing relative to the planned count. Do not infer theft, loss or responsibility from this difference.",
               "An outer packaging observation does not prove damage to the contents. State the exact package reference and pending inspection. Use passive and adjective endings accurately.",
-              "The pickup time is proposed, not confirmed. Write a handover that separates observed facts, pending checks and next communication. This fictional case does not teach physical handling or actual shipping authorisation."
+              "The pickup time is proposed, not confirmed. Write a handover that separates observed facts, pending checks and next communication. This fictional case does not teach physical handling or actual shipping authorisation.",
+              "Muster für die Logistikübergabe (anderer Auftrag): „Bei Auftrag 455 wurden sieben von acht Kartons erfasst. Die Verpackung von Karton 2 ist aufgerissen. Die Inhaltsprüfung steht noch aus. Als Abholtermin wurde Freitag, 10 Uhr, vorgeschlagen. Eine Bestätigung liegt noch nicht vor.“",
+              "B1: Nennen Sie die Abweichung und den vorgeschlagenen Termin. B2: Schreiben Sie eine Übergabe mit einem getrennten nächsten Schritt für die Inhaltsprüfung und für die Terminbestätigung."
             ],
             "workplaceDocument": {
               "title": "Logistiksimulation LS-12 · Auftrag 918",
@@ -36740,7 +36764,9 @@
               "Introduce yourself with Ich heiße … and Ich mache eine Ausbildung als/im … . Ich stelle mich vor uses the reflexive pronoun mich.",
               "Separate the prefix in a main clause: Ich fange um acht Uhr an. In an infinitive after müssen, it stays together: Ich muss um acht Uhr anfangen.",
               "Am introduces days, um clock times, von … bis time ranges. Berufsschule is part of the fictional weekly plan, not a free day.",
-              "If you are absent, inform the designated contact, report confirmed facts and say when you will provide an update. Do not invent a diagnosis or certificate."
+              "If you are absent, inform the designated contact, report confirmed facts and say when you will provide an update. Do not invent a diagnosis or certificate.",
+              "Muster für den ersten Arbeitstag (anderer Betrieb): „Guten Tag, ich heiße Alex Braun und mache hier eine Ausbildung im Büromanagement. Könnten Sie mir sagen, bei wem ich mich am ersten Berufsschultag melden soll?“",
+              "B1: Stellen Sie sich vor und fragen Sie nach Ihrer Ansprechperson. B2: Fassen Sie eine mündliche Abmachung schriftlich zusammen und bitten Sie höflich um Bestätigung, falls eine Uhrzeit offen geblieben ist."
             ],
             "workplaceDocument": {
               "title": "Mein erster Wochenplan",
@@ -42242,7 +42268,9 @@
               "Combine the apprenticeship skills from all earlier chapters: introduce your work, clarify tasks and deadlines, communicate with colleagues, reflect on learning and ask for feedback.",
               "Use schon and noch to explain work progress honestly. Use weil to explain the schedule conflict and könnten to request a confirmed alternative.",
               "Use Perfekt for completed work and möchte or werde for a learning plan. A planned task must not be recorded as completed in the training diary.",
-              "This is a fictional training arrangement for language practice. Do not infer employment or vocational-school legal requirements. Ask the trainer to clarify the schedule and write your own record."
+              "This is a fictional training arrangement for language practice. Do not infer employment or vocational-school legal requirements. Ask the trainer to clarify the schedule and write your own record.",
+              "Muster für die Wochenplanung (andere Beispielwoche): „Ich habe drei von fünf Rückmeldungen erhalten. Zwei stehen noch aus. Am Dienstag überschneiden sich der Unterricht und die Teambesprechung. Könnten wir klären, wie ich die Besprechungsinhalte nachholen kann? Bis Donnerstag möchte ich meinen Berichtsheftentwurf fertigstellen.“",
+              "B1: Beschreiben Sie, was erledigt ist und was noch ansteht. B2: Verfassen Sie eine Nachricht an Ihre Ausbilderin, in der Sie den Konflikt erklären, eine Rückfrage stellen und ein konkretes Lernziel nennen."
             ],
             "workplaceDocument": {
               "title": "Ausbildungssimulation AS-12 · Beispielwoche",
