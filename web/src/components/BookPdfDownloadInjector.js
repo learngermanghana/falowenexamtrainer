@@ -290,7 +290,7 @@ const WorkbookVideoLink = ({ resource, teacher = false }) => {
   );
 };
 
-export const A2B1LearningResources = ({ level, day }) => {
+export const A2B1LearningResources = ({ level, day, includeBook = false }) => {
   const entry = (courseSchedules?.[level] || []).find((item) => Number(item?.day) === Number(day));
   const resources = getLessonVideoResources(level, day, entry || {});
   // A schedule's generic video can share a URL with a typed AI dictionary entry.
@@ -305,15 +305,17 @@ export const A2B1LearningResources = ({ level, day }) => {
   }
   const teacherResources = resources.filter(isTeacherResource);
   const aiResources = [...aiResourcesByUrl.values()];
-  if (!teacherResources.length && !aiResources.length) return null;
+  const hasVideos = teacherResources.length > 0 || aiResources.length > 0;
+  if (!includeBook && !hasVideos) return null;
   return (
-    <section className="lesson-activity-panel a2-b1-learning-resources" aria-label="Learning resources">
+    <section className={`lesson-activity-panel a2-b1-learning-resources${includeBook ? " a2-b1-header-resources" : ""}`} aria-label="Learning resources">
       <h2>Learning resources</h2>
-      <p>Watch the lesson or review the grammar when you need extra support.</p>
-      <div className="a2-b1-resource-links">
+      {hasVideos && <p>Watch the lesson or review the grammar when you need extra support.</p>}
+      {includeBook && <CourseBookOffer level={level} />}
+      {hasVideos && <div className="a2-b1-resource-links">
         {teacherResources.map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} teacher />)}
         {aiResources.filter((resource) => !teacherResources.some((teacher) => teacher.url === resource.url)).map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} />)}
-      </div>
+      </div>}
     </section>
   );
 };
@@ -368,7 +370,7 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
           Next lesson →
         </button>
       </div>
-      <CourseBookOffer level={level} />
+      <A2B1LearningResources level={level} day={day} includeBook />
     </section>
   );
 };

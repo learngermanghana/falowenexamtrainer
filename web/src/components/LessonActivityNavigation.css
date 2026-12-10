@@ -124,3 +124,18 @@
   font: inherit;
   font-size: .8rem;
 }
+
+/* Keep every A2/B1 lesson resource together in the existing workbook header. */
+.a2-b1-header-resources.lesson-activity-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 8px;
+}
+.a2-b1-header-resources h2 { font-size: 1rem; color: #1e3a8a; }
+.a2-b1-header-resources > p { font-size: .875rem; color: #475569; }
+.a2-b1-header-resources .a2-b1-resource-links > a { box-sizing: border-box; max-width: 100%; padding: 10px 12px !important; }
+.a2-b1-header-resources a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .a2-b1-header-resources .a2-b1-resource-links { grid-template-columns: minmax(0, 1fr); }
+}
