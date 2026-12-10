@@ -138,6 +138,18 @@ describe("getLessonVideoResources", () => {
     ).toEqual(["https://example.com/teacher", "https://example.com/ai"]);
   });
 
+  test("returns the A2 Day 16 AI video for Chapter 6.16", () => {
+    expect(getLessonVideoResources("A2", 16, { chapter: "6.16" })).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          key: "a2-day16-ai-grammar-video",
+          chapter: "6.16",
+          url: "https://youtu.be/T6mzHhKLMwk",
+        }),
+      ]),
+    );
+  });
+
   test("keeps scheduled generic A2 listening videos outside Day 16", () => {
     const entry = {
       chapter: "8.99",
@@ -166,7 +178,6 @@ describe("getLessonVideoResources", () => {
     [11, "https://youtu.be/-mcgpnwRQRo"],
     [13, "https://youtu.be/derL046nbF8?si=VP2St42knZFk3NKo"],
     [14, "https://youtu.be/qWy7yMgwmvQ"],
-    [16, "https://youtu.be/Yt_vBwfoDBk?si=mg5pzqUvaGMZZtyR"],
     [17, "https://youtu.be/8xybaJbs89I"],
     [18, "https://youtu.be/jdhvRlRMiIc"],
     [19, "https://youtu.be/aL_CJ75l11s?si=mQTO5LEU3SsOj5xe"],
