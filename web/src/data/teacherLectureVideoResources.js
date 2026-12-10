@@ -39,7 +39,7 @@ const TEACHER_LECTURE_VIDEO_ENTRIES = {
     28: [{ chapter: "10.28", tutor_lecture_video: "" }],
   },
   B1: {
-    1: [{ chapter: "1.1", tutor_lecture_video: "" }],
+    1: [{ chapter: "1.1", topic: "Traumwelt", tutor_lecture_video: "https://youtu.be/r5GnxPz1sMU" }],
     2: [{ chapter: "1.2", topic: "Freunde fürs Leben", tutor_lecture_video: "https://youtu.be/Br-ISFAAfoI" }],
     3: [{ chapter: "1.3", topic: "Erfolgsgeschichten", tutor_lecture_video: "https://youtu.be/qosa1oXKZE4" }],
     4: [{ chapter: "2.4", topic: "Wohnung suchen", tutor_lecture_video: "https://youtu.be/FiC2obM4qHU" }],

@@ -85,9 +85,9 @@ describe("A1 lesson links preserve the lesson resource hub", () => {
     );
   });
 
-  it("keeps one unified Day 2 AI video for both chapter aliases and no retired teacher lectures", () => {
+  it("keeps the current Day 2 teacher and AI videos without restoring retired lectures", () => {
     expect(getTeacherVideoUrls(2, "1.1")).toEqual([]);
-    expect(getTeacherVideoUrls(2, "0.2")).toEqual([]);
+    expect(getTeacherVideoUrls(2, "0.2")).toEqual(["https://youtu.be/pe01wPE4w7g"]);
     expect(getAiVideoUrls(2, "0.2")).toEqual(["https://youtu.be/mjI8Zvc6cFs"]);
     expect(getAiVideoUrls(2, "1.1")).toEqual(["https://youtu.be/mjI8Zvc6cFs"]);
     expect(getA1GrammarRoute({ day: 2, chapter: "1.1" })).toBe("");

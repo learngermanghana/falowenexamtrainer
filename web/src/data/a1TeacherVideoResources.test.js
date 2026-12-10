@@ -47,7 +47,7 @@ describe("standardized A1 teacher videos", () => {
     }
   );
 
-  test("Day 2 has no legacy teacher videos while unified replacement is pending", () => {
+  test("Day 2 has only the newly approved teacher video", () => {
     const lesson = normalizeLesson(
       {
         day: 2,
@@ -61,7 +61,7 @@ describe("standardized A1 teacher videos", () => {
       `${video.key} ${video.title}`.toLowerCase().includes("teacher")
     );
 
-    expect(teacherVideos).toEqual([]);
+    expect(teacherVideos.map(video => video.url)).toEqual(["https://youtu.be/pe01wPE4w7g"]);
   });
 
   test("Day 3 Chapter 1.2 uses the latest canonical teacher lecture", () => {
@@ -250,9 +250,9 @@ describe("standardized A1 teacher videos", () => {
 });
 
 
-test("Day 2 no longer declares either original teacher lecture", () => {
+test("Day 2 declares only the newly approved teacher lecture", () => {
   expect(getCanonicalA1TeacherVideoResource(2, "0.2", 2)).toBeNull();
-  expect(A1_TEACHER_VIDEO_RESOURCES.some(item => Number(item.day) === 2)).toBe(false);
+  expect(A1_TEACHER_VIDEO_RESOURCES.filter(item => Number(item.day) === 2).map(item => item.url)).toEqual(["https://youtu.be/pe01wPE4w7g"]);
 });
 
 test("A1 Day 4 chapter 2 uses the assigned teacher lecture without changing the AI video", () => {

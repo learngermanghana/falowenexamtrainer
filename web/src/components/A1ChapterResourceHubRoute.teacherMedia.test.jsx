@@ -60,12 +60,12 @@ test("shows the configured AI video beside the teacher lecture for A1 Day 12", a
   expect(screen.getByText((_, element) => element?.textContent === "🤖 Kapitel 8 AI grammar video")).toBeVisible();
   expect(screen.getByRole("link", { name: /Watch AI video/i })).toHaveAttribute(
     "href",
-    "https://youtu.be/ZE24QSbGaSo",
+    "https://youtu.be/uj_HcFB3SHI",
   );
 });
 
-test.each(["0.2", "1.1"])("the Day 2 chapter %s hub shows the unified AI video only", async chapter => {
+test.each(["0.2", "1.1"])("the Day 2 chapter %s hub shows the current teacher and AI videos", async chapter => {
   renderHub("/campus/course/lesson/A1/2?chapter=" + chapter + "&hub=1");
   expect(await screen.findByRole("link", { name: /Watch AI video/i })).toHaveAttribute("href", "https://youtu.be/mjI8Zvc6cFs");
-  expect(screen.queryByRole("link", { name: /Watch teacher video/i })).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Watch teacher video/i })).toHaveAttribute("href", "https://youtu.be/pe01wPE4w7g");
 });

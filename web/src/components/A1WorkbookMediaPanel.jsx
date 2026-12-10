@@ -83,8 +83,9 @@ export const getA1WorkbookMediaResources = ({ day, chapter } = {}) => {
   // Day 2 is a unified chapter, not two retired sets of provisional videos.
   if (numericDay === 2) {
     if (chapter && !["0.2", "1.1", "0.2_1.1"].includes(normalizeChapter(chapter))) return [];
+    const teachers = getA1TeacherVideoResources(2, "0.2").map(resource => ({ ...resource, kind: "teacher", label: "Teacher lecture" }));
     const resource = getA1Day2UnifiedAiVideo();
-    return resource && resourceLooksLikeAi(resource) ? [{ ...resource, kind: "ai", label: "AI revision" }] : [];
+    return dedupeByUrl([...teachers, ...(resource && resourceLooksLikeAi(resource) ? [{ ...resource, kind: "ai", label: "AI revision" }] : [])]);
   }
 
   const exactTeacherResources = getA1TeacherVideoResources(numericDay, chapter)
@@ -117,7 +118,7 @@ const A1WorkbookMediaPanel = ({ day, chapter, teacherVideo = null, aiVideo = nul
   const resources = useMemo(() => {
     const suppressAiVideo = shouldSuppressA1WorkbookAiVideo(day, chapter);
     const canonicalResources = getA1WorkbookMediaResources({ day, chapter });
-    // Only the current unified registry entry is allowed for Day 2.
+    // Only the current unified registry entries are allowed for Day 2.
     if (Number(day) === 2) return canonicalResources;
     const canonicalTeacherResources = canonicalResources.filter(
       (resource) => resource.kind === "teacher"

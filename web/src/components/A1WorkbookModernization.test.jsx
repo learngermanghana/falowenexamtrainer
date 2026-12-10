@@ -38,11 +38,14 @@ const renderAlphabetWorkbook = () => {
 };
 
 describe("A1 workbook modernization", () => {
-  test("keeps the same single unified AI video on both Day 2 chapter aliases", () => {
+  test("keeps the approved teacher and AI videos on both Day 2 chapter aliases", () => {
     const chapter02 = getA1WorkbookMediaResources({ day: 2, chapter: "0.2" });
     const chapter11 = getA1WorkbookMediaResources({ day: 2, chapter: "1.1" });
 
-    expect(chapter02).toEqual([expect.objectContaining({ kind: "ai", url: "https://youtu.be/mjI8Zvc6cFs" })]);
+    expect(chapter02).toEqual([
+      expect.objectContaining({ kind: "teacher", url: "https://youtu.be/pe01wPE4w7g" }),
+      expect.objectContaining({ kind: "ai", url: "https://youtu.be/mjI8Zvc6cFs" }),
+    ]);
     expect(chapter11).toEqual(chapter02);
     expect(getA1WorkbookMediaResources({ day: 2, chapter: "1.2" })).toEqual([]);
   });
@@ -52,7 +55,7 @@ describe("A1 workbook modernization", () => {
     expect(getYouTubeVideoId("https://www.youtube.com/watch?v=uhFgKp4WVEc")).toBe("uhFgKp4WVEc");
   });
 
-  test("renders modern metadata, progress, unified AI media and canonical submission", () => {
+  test("renders modern metadata, progress, teacher and AI media and canonical submission", () => {
     renderAlphabetWorkbook();
 
     const header = document.querySelector('[data-a1-modern-workbook-header="true"]');
@@ -66,9 +69,11 @@ describe("A1 workbook modernization", () => {
 
     const videos = screen.getByRole("region", { name: "A1 lesson videos" });
     expect(within(videos).getByText("AI revision")).toBeVisible();
-    expect(videos.querySelectorAll("iframe")).toHaveLength(1);
-    expect(videos.querySelector("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs");
-    expect(within(videos).queryByText("Teacher lecture")).not.toBeInTheDocument();
+    expect(within(videos).getByText("Teacher lecture")).toBeVisible();
+    expect(Array.from(videos.querySelectorAll("iframe"), frame => frame.getAttribute("src"))).toEqual([
+      "https://www.youtube-nocookie.com/embed/pe01wPE4w7g",
+      "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs",
+    ]);
 
     const sectionProgress = screen.getByRole("progressbar", { name: "A1 workbook section progress" });
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "20");
