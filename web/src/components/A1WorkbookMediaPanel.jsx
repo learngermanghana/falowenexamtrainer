@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import A1OptionalWorkbookMusic from "./A1OptionalWorkbookMusic";
 import { A1_ASSIGNMENT_REGISTRY } from "../data/a1AssignmentRegistry";
 import { getA1TeacherVideoResources } from "../data/a1TeacherVideoResources";
-import { getLessonVideoResources } from "../data/lessonVideoDictionary";
+import { getA1Day2UnifiedAiVideo, getLessonVideoResources } from "../data/lessonVideoDictionary";
 
 const clean = (value = "") => String(value || "").trim();
 const normalizeChapter = (value = "") => clean(value).toLowerCase();
@@ -79,7 +79,13 @@ export const getYouTubeVideoId = (url = "") => {
 
 export const getA1WorkbookMediaResources = ({ day, chapter } = {}) => {
   const numericDay = Number(day || 0);
-  if (!numericDay || numericDay === 2) return [];
+  if (!numericDay) return [];
+  // Day 2 is a unified chapter, not two retired sets of provisional videos.
+  if (numericDay === 2) {
+    if (chapter && !["0.2", "1.1", "0.2_1.1"].includes(normalizeChapter(chapter))) return [];
+    const resource = getA1Day2UnifiedAiVideo();
+    return resource && resourceLooksLikeAi(resource) ? [{ ...resource, kind: "ai", label: "AI revision" }] : [];
+  }
 
   const exactTeacherResources = getA1TeacherVideoResources(numericDay, chapter)
     .filter((resource) => chapterMatches(resource, chapter, numericDay));
@@ -111,8 +117,8 @@ const A1WorkbookMediaPanel = ({ day, chapter, teacherVideo = null, aiVideo = nul
   const resources = useMemo(() => {
     const suppressAiVideo = shouldSuppressA1WorkbookAiVideo(day, chapter);
     const canonicalResources = getA1WorkbookMediaResources({ day, chapter });
-    // No provisional Day 2 media. A unified video will be published separately.
-    if (Number(day) === 2) return [];
+    // Only the current unified registry entry is allowed for Day 2.
+    if (Number(day) === 2) return canonicalResources;
     const canonicalTeacherResources = canonicalResources.filter(
       (resource) => resource.kind === "teacher"
     );

@@ -344,7 +344,8 @@ export const applyA1WorkbookVideoHeader = ({
   // Self-practice lessons already show their canonical teacher and AI videos
   // above the workbook. Do not inject a second AI player inside the lesson.
   // Tutor-marked assignments retain their existing video-header behaviour.
-  if (!model?.embedUrl || model.lesson?.submissionRequired === false || root.querySelector(RADIO_GATE_SELECTOR) || root.querySelector(`[${A1_GRAMMAR_VIDEO_ATTRIBUTE}="true"]`)) {
+  const nativeDay2Video = model?.day === 2 && Array.from(root.querySelectorAll('[data-a1-workbook-media="true"] iframe')).some(frame => frame.getAttribute("src") === model.embedUrl);
+  if (!model?.embedUrl || nativeDay2Video || model.lesson?.submissionRequired === false || root.querySelector(RADIO_GATE_SELECTOR) || root.querySelector(`[${A1_GRAMMAR_VIDEO_ATTRIBUTE}="true"]`)) {
     existing?.remove();
     return 0;
   }
