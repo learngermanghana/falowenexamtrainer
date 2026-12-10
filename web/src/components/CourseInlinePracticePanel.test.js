@@ -71,9 +71,9 @@ test("historical A2 Small Talk workbook route renders the Day 1 speaking mind ma
   );
 
   expect(screen.getByTestId("mind-map-centre")).toHaveTextContent(
-    "Wie führst du ein kurzes freundliches Gespräch?",
+    "Wer bist du?",
   );
-  expect(screen.getByRole("button", { name: /Begrüßung/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Name und Herkunft/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Collapse speaking help" })).toBeInTheDocument();
   expect(screen.getByRole("article", { name: "Extra speaking help" })).toBeVisible();
 });
