@@ -38,12 +38,13 @@ const renderAlphabetWorkbook = () => {
 };
 
 describe("A1 workbook modernization", () => {
-  test("keeps A1 media chapter-aware on days that contain multiple assignments", () => {
+  test("keeps the same single unified AI video on both Day 2 chapter aliases", () => {
     const chapter02 = getA1WorkbookMediaResources({ day: 2, chapter: "0.2" });
     const chapter11 = getA1WorkbookMediaResources({ day: 2, chapter: "1.1" });
 
-    expect(chapter02).toEqual([]);
-    expect(chapter11).toEqual([]);
+    expect(chapter02).toEqual([expect.objectContaining({ kind: "ai", url: "https://youtu.be/mjI8Zvc6cFs" })]);
+    expect(chapter11).toEqual(chapter02);
+    expect(getA1WorkbookMediaResources({ day: 2, chapter: "1.2" })).toEqual([]);
   });
 
   test("parses supported YouTube links for privacy-enhanced embeds", () => {
@@ -51,7 +52,7 @@ describe("A1 workbook modernization", () => {
     expect(getYouTubeVideoId("https://www.youtube.com/watch?v=uhFgKp4WVEc")).toBe("uhFgKp4WVEc");
   });
 
-  test("renders modern metadata, progress, teacher media and canonical submission", () => {
+  test("renders modern metadata, progress, unified AI media and canonical submission", () => {
     renderAlphabetWorkbook();
 
     const header = document.querySelector('[data-a1-modern-workbook-header="true"]');
@@ -63,7 +64,11 @@ describe("A1 workbook modernization", () => {
     expect(within(header).getByText("Assignment 1 of 18")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "A1 assignment progress" })).toHaveAttribute("aria-valuenow", "6");
 
-    expect(screen.queryByRole("region", { name: "A1 lesson videos" })).not.toBeInTheDocument();
+    const videos = screen.getByRole("region", { name: "A1 lesson videos" });
+    expect(within(videos).getByText("AI revision")).toBeVisible();
+    expect(videos.querySelectorAll("iframe")).toHaveLength(1);
+    expect(videos.querySelector("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs");
+    expect(within(videos).queryByText("Teacher lecture")).not.toBeInTheDocument();
 
     const sectionProgress = screen.getByRole("progressbar", { name: "A1 workbook section progress" });
     expect(sectionProgress).toHaveAttribute("aria-valuenow", "20");
