@@ -7,6 +7,7 @@ const referenceSuffix = result => /^[a-f0-9-]{36}$/i.test(result?.reference || "
 const registrationError = (code, message, result, reason) => {
   const error = new Error(message + referenceSuffix(result));
   error.signupReason = reason;
+  error.supportReference = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(result?.reference || "") ? result.reference : "";
   error.code = code;
   return error;
 };

@@ -34,7 +34,8 @@ authSource = replaceOnce(
 );
 
 // The form-aware support builder replaces the legacy attribution-based message.
-if (!signupSource.includes("buildApplicationSupportMessage")) {
+const hasDiagnosticSupport = fs.readFileSync(path.join(repoRoot, "web/src/components/SignUpPageLegacy.js"), "utf8").includes("<SignupSupport");
+if (!hasDiagnosticSupport && !signupSource.includes("buildApplicationSupportMessage")) {
 signupSource = replaceOnce(
   signupSource,
   `    }\${context.video ? \` I came from YouTube lesson \${context.video}.\` : ""} Please help me continue.\`\n`,
@@ -47,7 +48,10 @@ signupSource = replaceOnce(
 // WhatsApp explanation. The old string-rewriting patch must not overwrite
 // translated JSX with English text during prebuild.
 const hasLocalizedSignupRecovery = signupSource.includes('t("uiLanguageFlow.resume.description")');
-if (hasLocalizedSignupRecovery) {
+if (hasDiagnosticSupport) {
+  const support = fs.readFileSync(path.join(repoRoot, "web/src/components/SignupSupport.js"), "utf8");
+  for (const marker of ["meaningfulExplanation", "Prepare WhatsApp message", "Open WhatsApp"]) if (!support.includes(marker)) throw new Error("Missing signup diagnostic support safeguard: "+marker);
+} else if (hasLocalizedSignupRecovery) {
   for (const key of [
     't("uiLanguageFlow.resume.whatsappOptional")',
     'aria-label={t("uiLanguageFlow.resume.whatsapp")}',

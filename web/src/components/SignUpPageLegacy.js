@@ -35,6 +35,8 @@ import { getCountryName, isValidCountryCode } from "../data/countries";
 import CountryCombobox from "./CountryCombobox";
 import { getCountryDialCode, getNationalPhonePlaceholder, phoneToE164, formatNationalPhone } from "../data/phoneCountries";
 import { suggestEmailCorrection } from "../lib/signupEmailHints";
+import SignupSupport from "./SignupSupport";
+import { diagnostic, activeDiagnostic, errorCode, safeServerReference } from "../lib/applicationSupportMessage";
 
 const COURSE_CHOICES = [
   {
@@ -182,6 +184,18 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [publicClasses, setPublicClasses] = useState([]);
   const [publicClassesLoaded, setPublicClassesLoaded] = useState(false);
   const [classReload, setClassReload] = useState(0);
+  const [classLoadFailed, setClassLoadFailed] = useState(false);
+  const [registrationSlow, setRegistrationSlow] = useState(false);
+  const supportHistory = useRef([]);
+  const lastSupportAction = useRef("Not recorded");
+  const supportContext = {step,program,level:professional ? (chosenProfessional?.level || "B1") : examPreparation ? examLevel : selectedLevel,className:selectedClass};
+  const recordSupport = (code, fields=[], action=lastSupportAction.current, extra={}) => {
+    const entry=diagnostic({...supportContext,code,fields,action,...extra});
+    supportHistory.current=[...supportHistory.current.map(e=>e.status==="open"&&e.action===action?{...e,status:"superseded"}:e),{...entry,status:"open"}].slice(-10);
+    return entry;
+  };
+  const resolveSupport = action => {supportHistory.current=supportHistory.current.map(e=>e.status==="open"&&e.action===action?{...e,status:"resolved"}:e);};
+  useEffect(()=>{if(!loading){setRegistrationSlow(false);return;}const timer=setTimeout(()=>setRegistrationSlow(true),20000);return()=>clearTimeout(timer);},[loading]);
   const requestedClassApplied = useRef(false);
   const [hasConsented, setHasConsented] = useState(false);
   const [showConsentDetails, setShowConsentDetails] = useState(false);
@@ -203,17 +217,21 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   useEffect(() => {
     let active = true;
     setPublicClassesLoaded(false);
-    loadPublicClasses()
+    setClassLoadFailed(false);
+    const timeout=setTimeout(()=>{if(active){active=false;setClassLoadFailed(true);setPublicClassesLoaded(true);}},15000);
+    loadPublicClasses({onLiveUnavailable:()=>{if(active)setClassLoadFailed(true);}})
       .then((rows) => {
         if (!active) return;
         setPublicClasses(rows);
       })
-      .catch(() => {})
+      .catch(() => {if(active)setClassLoadFailed(true);})
       .finally(() => {
+        clearTimeout(timeout);
         if (active) setPublicClassesLoaded(true);
       });
     return () => {
       active = false;
+      clearTimeout(timeout);
     };
   }, [classReload]);
 
@@ -320,6 +338,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const showStepError = (issues) => {
     const first = Object.keys(issues)[0];
     if (!first) return false;
+    recordSupport(issues.selectedClass ? "CLASS_REQUIRED" : "REQUIRED_FIELDS", Object.keys(issues), "Continue", {step:stepForField(first)});
     setFieldErrors(issues);
     setAuthError(issues[first]);
     setStep(stepForField(first));
@@ -341,11 +360,13 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   };
 
   const continueStep = () => {
+    lastSupportAction.current="Continue";
     const issues = step === 1 ? accountIssues() : {
       ...(!["full_course", "exam_preparation", "professional_german"].includes(courseType) ? { courseType: "Choose a course type." } : {}),
       ...(!independentCourse && !isSwahili && !classSelectionValid ? { selectedClass: "Choose a class that fits your schedule." } : {}),
     };
     if (showStepError(issues)) return;
+    resolveSupport("Continue");
     setAuthError("");
     setFieldErrors({});
     setStep((current) => Math.min(current + 1, 3));
@@ -419,6 +440,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (step < 3) { continueStep(); return; }
+    lastSupportAction.current="Create account";
     setAuthError("");
     setMessage("");
     setFieldErrors({});
@@ -496,6 +518,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
     const validationMessages = Object.values(validationIssues);
     if (validationMessages.length) {
+      recordSupport(validationIssues.selectedClass ? "CLASS_REQUIRED" : "REQUIRED_FIELDS",Object.keys(validationIssues),"Create account",{step:stepForField(Object.keys(validationIssues)[0])});
       setFieldErrors(validationIssues);
       const firstInvalidField = Object.keys(validationIssues)[0];
       if (firstInvalidField) {
@@ -512,6 +535,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     try {
       if (professional) {
         const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId });
+        resolveSupport("Create account");
         onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
         window.location.assign("/campus/professional/checkout?courseId="+encodeURIComponent(professionalCourseId));
         return;
@@ -520,6 +544,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         const receipt = await signup(cleanedEmail, password, {
           courseType, name: cleanedName, level: examLevel,
         });
+        resolveSupport("Create account");
         onAccountCreated?.({
           studentCode: receipt.studentCode, name: cleanedName, email: cleanedEmail,
           level: examLevel, className: "", courseType, program: "german",
@@ -588,6 +613,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         contractEnd: "",
         contractTermMonths: 0,
       });
+      resolveSupport("Create account");
       if (signupReceipt?.pendingVerification) {
         const pendingMessage = "Registration received. Your details are saved and admissions will review them. Your seven-day trial will begin after approval. You do not need to register again.";
         setMessage(pendingMessage);
@@ -640,6 +666,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     } catch (error) {
       console.error("signup_failed", { code: error?.code || "unknown", reason: error?.signupReason || "unknown" });
       const friendlyError = interpretSignupError(error);
+      recordSupport(errorCode(error),friendlyError.field?[friendlyError.field]:[],"Create account",{step:friendlyError.field?stepForField(friendlyError.field):step,serverReference:safeServerReference(error?.supportReference)});
       if (friendlyError.field) {
         setFieldError(friendlyError.field, friendlyError.message);
         setStep(stepForField(friendlyError.field));
@@ -653,6 +680,16 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     }
   };
 
+  const getSupportSnapshot = () => {
+    const context=supportContext;
+    const currentFields=step===1?Object.keys(accountIssues()):step===2?[...(!courseType?["courseType"]:[]),...(!independentCourse&&!isSwahili&&!classSelectionValid?["selectedClass"]:[])]:[...Object.keys(accountIssues()),...(!courseType?["courseType"]:[]),...(!independentCourse&&!isSwahili&&!classSelectionValid?["selectedClass"]:[]),...(!independentCourse?[...(!phoneToE164(phone,countryCode)?["phone"]:[]),...(!phoneToE164(emergencyContactPhone,countryCode)||duplicateContactNumber?["emergencyContactPhone"]:[]),...(!isValidCountryCode(countryCode.toUpperCase())?["countryCode"]:[]),...(!normalizeWhitespace(address)?["address"]:[]),...(!normalizeWhitespace(location)?["location"]:[])]:[]),...(!hasConsented?["consent"]:[])];
+    supportHistory.current=supportHistory.current.map(e=>e.status==="open"&&!activeDiagnostic(e,context)?{...e,status:"outdated"}:e.status==="open"&&["REQUIRED_FIELDS","CLASS_REQUIRED"].includes(e.code)&&!e.fields.some(f=>currentFields.includes(f))?{...e,status:"resolved"}:e);
+    const retained=supportHistory.current.slice().reverse().find(e=>e.status==="open"&&activeDiagnostic(e,context));
+    const classRequired=step===2&&!independentCourse&&!isSwahili&&!classSelectionValid;
+    const code=registrationSlow?"REGISTRATION_PENDING":typeof navigator!=="undefined"&&navigator.onLine===false?"NETWORK_ERROR":classRequired&&!publicClassesLoaded?"CLASS_LOADING":classRequired&&classLoadFailed?"CLASS_LOAD_FAILED":classRequired&&!filteredClassOptions.length?"NO_CLASSES":null;
+    const entry=code?diagnostic({...context,code,fields:classRequired?["selectedClass"]:[],action:registrationSlow?"Create account":classRequired?"Load classes":lastSupportAction.current}):retained|| (currentFields.length?diagnostic({...context,code:currentFields.includes("selectedClass")?"CLASS_REQUIRED":"REQUIRED_FIELDS",fields:currentFields,action:lastSupportAction.current}):null);
+    return {...context,name,lastAction:lastSupportAction.current,entry,history:supportHistory.current.filter(e=>Date.now()-e.at<=30*60*1000).slice(-10)};
+  };
   return (
     <div style={{ ...styles.container, display: "grid", placeItems: "center" }}>
       <div
@@ -717,6 +754,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           </div>
         </div>
 
+        <SignupSupport getSnapshot={getSupportSnapshot} />
+        {registrationSlow && <p role="alert">Registration is taking longer than expected. Keep this page open and use support if needed. Do not submit again while it is processing.</p>}
+        {step===2 && !independentCourse && !isSwahili && classLoadFailed && <p role="alert">Live classes could not be loaded. <button type="button" onClick={()=>setClassReload(n=>n+1)}>Retry loading classes</button></p>}
         <form onSubmit={handleSubmit} noValidate data-signup-step={step} data-signup-error={authError} style={{ display: "grid", gap: 16 }}>
           <nav aria-label={t("uiLanguageFlow.progressLabel")}>
             <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>

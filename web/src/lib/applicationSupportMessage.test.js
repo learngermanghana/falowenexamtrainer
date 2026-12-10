@@ -1,16 +1,7 @@
-import { buildApplicationSupportMessage } from './applicationSupportMessage';
-
-test('an unknown problem stays unknown, even with a stored video', () => {
-  const text = buildApplicationSupportMessage({name:'Augustina Tordzro',level:'A1',video:'CFkrrVxhdL4'});
-  expect(text).toContain('No error message is currently displayed.');
-  expect(text).toContain('I have not described the problem yet.');
-  expect(text).not.toMatch(/YouTube|CFkrrVxhdL4|payment failed|network error/);
-});
-
-test('reports the current error and student explanation without unrelated data', () => {
-  const text = buildApplicationSupportMessage({step:1,error:'That email is already registered.',problem:'I cannot log in.',password:'private',email:'private@example.com'});
-  expect(text).toContain('Current step: 1 of 3 — Your account.');
-  expect(text).toContain('Error shown: That email is already registered.');
-  expect(text).toContain('Help needed: I cannot log in.');
-  expect(text).not.toContain('private');
-});
+import {diagnostic,activeDiagnostic,errorCode,meaningfulExplanation,buildApplicationSupportMessage,deviceSummary} from "./applicationSupportMessage";
+const context={step:2,program:"german",level:"A1",className:""};
+test("validation fields are safe, retained and encoded",()=>{const entry=diagnostic({...context,code:"CLASS_REQUIRED",fields:["selectedClass","privateValue"],action:"Continue"});expect(activeDiagnostic(entry,context)).toEqual(entry);const message=buildApplicationSupportMessage({...context,topic:"class",entry,reference:"REG-example",synced:true});expect(message).toContain("Choose an available class");expect(message).toContain("Class selection");expect(message).not.toContain("privateValue");expect(decodeURIComponent(encodeURIComponent(message))).toBe(message);});
+test("outdated errors are excluded",()=>{const entry=diagnostic({...context,code:"CLASS_REQUIRED",action:"Continue",at:100});expect(activeDiagnostic(entry,{...context,level:"A2"},200)).toBeNull();expect(activeDiagnostic(entry,context,31*60*1000)).toBeNull();});
+test("no generic report without explanation and no unrelated errors",()=>{expect(buildApplicationSupportMessage({...context,topic:"other",problem:"   "})).toBe("");expect(meaningfulExplanation("aaaaaaaaaaaa")).toBe(false);const entry=diagnostic({...context,code:"CLASS_REQUIRED",action:"Continue"});expect(buildApplicationSupportMessage({...context,topic:"payment",entry})).toBe("");});
+test("course enquiry excludes error and reference",()=>{const entry=diagnostic({...context,code:"CLASS_REQUIRED",action:"Continue"});const message=buildApplicationSupportMessage({...context,topic:"enquiry",entry,problem:"What are the course fees?",reference:"REG-example"});expect(message).toContain("course enquiry");expect(message).not.toMatch(/Error code|Reference ID/);});
+test("safe error mappings and privacy",()=>{expect(errorCode({code:"permission-denied",message:"private data"})).toBe("PERMISSION_DENIED");expect(errorCode({code:"auth/network-request-failed"})).toBe("NETWORK_ERROR");const entry=diagnostic({...context,code:"REGISTRATION_FAILED",action:"Create account"});const message=buildApplicationSupportMessage({...context,topic:"account",entry,problem:"My password=secret and token=private",reference:"REG-test",synced:false,device:deviceSummary("Android Chrome/123")});expect(message).not.toMatch(/secret|private/);expect(message).toContain("not synced");expect(message).toContain("Android / Chrome");});

@@ -124,7 +124,63 @@ function allowedRequest(req) {
   return state.count <= MAX_REQUESTS;
 }
 
+// Explicit support requests only: independent budget so support cannot exhaust
+// the registration duplicate-check allowance. No raw exceptions, contact values,
+// IPs, credentials or free-text explanations are written to Firestore.
+const supportAttempts = new Map();
+let supportWindow = {startedAt:0,count:0};
+function allowedSupportRequest(req) {
+  const now=Date.now(), ip=observedSignupIp(req)||"unknown";
+  if(now-supportWindow.startedAt>WINDOW_MS) supportWindow={startedAt:now,count:0};
+  if(supportWindow.count>=120) return false;
+  if(supportAttempts.size>4096) return false;
+  for(const [key,state] of supportAttempts) if(now-state.startedAt>WINDOW_MS) supportAttempts.delete(key);
+  const state=supportAttempts.get(ip)||{startedAt:now,count:0};
+  if(state.count>=6)return false;
+  state.count++;supportWindow.count++;supportAttempts.set(ip,state);return true;
+}
+const supportCodes=new Set(["REQUIRED_FIELDS","CLASS_REQUIRED","CLASS_LOAD_FAILED","CLASS_LOADING","NO_CLASSES","NETWORK_ERROR","PERMISSION_DENIED","DUPLICATE_ACCOUNT","VERIFICATION_UNAVAILABLE","PROFILE_INCOMPLETE","INVALID_FIELDS","REGISTRATION_PENDING","REGISTRATION_FAILED","PAYMENT_FAILED"]);
+const supportFields=new Set(["firstName","middleName","lastName","name","nameConfirmed","email","password","confirmPassword","courseType","selectedLevel","selectedClass","initialPaymentAmount","phone","address","location","countryCode","emergencyContactPhone","consent"]);
+const supportActions=new Set(["Continue","Create account","Load classes","Select class","Payment","Not recorded"]);
+const supportTopics=new Set(["continue","class","payment","account","other"]);
+const supportRef=/^REG-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const backendRef=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const supportLevel=v=>typeof v==="string"&&/^[ABC][12]$/.test(v)?v:"";
+const supportProgram=v=>["german","swahili"].includes(v)?v:"unspecified";
+const supportStep=v=>[1,2,3].includes(v)?v:0;
+const supportClass=v=>typeof v==="string"&&v.length<=100&&/^[\p{L}\p{N} .()–-]*$/u.test(v)&&!/\d{7,}|[A-Za-z0-9_-]{24,}/.test(v)?v:"";
+function cleanSupportEntry(value, now) {
+  if(!value||typeof value!=="object"||!supportCodes.has(value.code))return null;
+  return {code:value.code,fields:Array.isArray(value.fields)?[...new Set(value.fields.filter(f=>supportFields.has(f)))].slice(0,20):[],
+    action:supportActions.has(value.action)?value.action:"Not recorded",step:supportStep(value.step),program:supportProgram(value.program),level:supportLevel(value.level),className:supportClass(value.className),
+    at:typeof value.at==="number"&&Number.isFinite(value.at)&&value.at>=now-30*60*1000&&value.at<=now+60000?new Date(value.at):null,
+    backendReference:typeof value.serverReference==="string"&&backendRef.test(value.serverReference)?value.serverReference:"",
+    status:["open","resolved","superseded","outdated"].includes(value.status)?value.status:"open"};
+}
+function sanitizeSupportReport(body,now=Date.now()) {
+  if(!body||typeof body.reference!=="string"||!supportRef.test(body.reference)||!supportTopics.has(body.topic)||!supportStep(body.step))return null;
+  const entry=cleanSupportEntry(body.entry,now);
+  const device=typeof body.device==="string"&&/^(Android|iOS|Windows|macOS|Linux|Unknown OS) \/ (Chrome|Edge|Firefox|Opera|Safari|Unknown browser)$/.test(body.device)?body.device:"Unknown";
+  return {reference:body.reference,source:"applicant_support",topic:body.topic,stage:"signup_support",step:body.step,program:supportProgram(body.program),level:supportLevel(body.level),
+    device,code:entry?.code||"APPLICANT_REPORTED",reason:entry?.code||"APPLICANT_REPORTED",lastAction:entry?.action||(supportActions.has(body.lastAction)?body.lastAction:"Not recorded"),className:entry?.className||supportClass(body.className),error:entry,
+    history:Array.isArray(body.history)?body.history.slice(-10).map(e=>cleanSupportEntry(e,now)).filter(Boolean):[],status:"open",createdAt:new Date(now)};
+}
 function registerSignupDuplicateReviewRoutes(app, { admin }) {
+  app.post("/auth/signup-support-report",async(req,res)=>{
+    res.set("Cache-Control","no-store");
+    if(!allowedSupportRequest(req))return res.status(429).json({error:"Support report limit reached."});
+    const report=sanitizeSupportReport(req.body);
+    if(!report)return res.status(400).json({error:"Invalid support report."});
+    try{
+      // Create-only: retries cannot overwrite existing diagnostics.
+      await admin.firestore().collection("signupDiagnostics").doc(report.reference).create(report);
+      return res.status(201).json({reference:report.reference});
+    }catch(error){
+      if(error?.code===6||error?.code==="already-exists")return res.status(200).json({reference:report.reference});
+      console.warn("signup_support_report_store_failed");
+      return res.status(503).json({error:"Report could not be saved."});
+    }
+  });
   app.post("/auth/pending-signup-review", async (req, res) => {
     res.set("Cache-Control", "no-store");
     let reviewer;
@@ -266,5 +322,5 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
 module.exports = {
   canonicalPhone, canonicalEmail, canonicalName, legacyPhoneVariants,
   validatedApplication, matchesExisting, findProbableDuplicate,
-  registerSignupDuplicateReviewRoutes,
+  registerSignupDuplicateReviewRoutes, sanitizeSupportReport,
 };

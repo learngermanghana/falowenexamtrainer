@@ -28,6 +28,8 @@ expectSource(
 // Student-facing copy is now localized: ensure the component uses those keys
 // and the English fallback retains the original admission safeguards.
 const english = require("../web/src/i18n/locales/en/translation.json");
+const diagnosticSupport = fs.readFileSync(path.join(repoRoot, "web/src/components/SignUpPageLegacy.js"), "utf8").includes("<SignupSupport");
+const supportSource = diagnosticSupport ? fs.readFileSync(path.join(repoRoot, "web/src/components/SignupSupport.js"), "utf8") : "";
 const localizedResume = signupSource.includes('t("uiLanguageFlow.resume.description")');
 const localizedOptional = signupSource.includes('t("uiLanguageFlow.resume.whatsappOptional")');
 const localizedWhatsApp = signupSource.includes('t("uiLanguageFlow.resume.whatsapp")');
@@ -38,13 +40,13 @@ expectSource(
   "Signup resume copy must tell applicants to continue in the form.",
 );
 expectSource(
-  localizedOptional
+  diagnosticSupport ? supportSource.includes("meaningfulExplanation") && supportSource.includes("Do not include passwords") : localizedOptional
     ? english.uiLanguageFlow?.resume?.whatsappOptional?.includes("WhatsApp is optional and only for administrative support.")
     : signupSource.includes("WhatsApp is optional and only for administrative support."),
   "Signup resume copy must explain that WhatsApp is optional administrative support.",
 );
 expectSource(
-  localizedWhatsApp
+  diagnosticSupport ? supportSource.includes("Prepare WhatsApp message") && supportSource.includes("Open WhatsApp") : localizedWhatsApp
     ? english.uiLanguageFlow?.resume?.whatsapp === "Contact Admissions Support on WhatsApp" &&
       signupSource.includes('aria-label={t("uiLanguageFlow.resume.whatsapp")}')
     : signupSource.includes("Contact Admissions Support on WhatsApp"),

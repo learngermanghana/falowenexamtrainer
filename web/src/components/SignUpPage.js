@@ -1,4 +1,3 @@
-import { buildApplicationSupportMessage } from "../lib/applicationSupportMessage";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
@@ -233,20 +232,8 @@ const classNameFromQuery = () => {
   return enquiryMatch ? `${enquiryMatch[1].toUpperCase()} Upcoming live class` : "";
 };
 
-const ResumePanel = ({ draft, rootRef }) => {
+const ResumePanel = () => {
   const { t } = useTranslation();
-  const [problem, setProblem] = useState("");
-  const supportUrl = () => {
-    const form = rootRef.current?.querySelector("form");
-    const current = form ? readFormDraft(form) : draft;
-    return `https://wa.me/233205706589?text=${encodeURIComponent(buildApplicationSupportMessage({
-      ...current,
-      step: form?.dataset.signupStep,
-      error: form?.dataset.signupError,
-      problem,
-    }))}`;
-  };
-  const message = supportUrl().split("?text=")[1];
 
   return (
     <aside
@@ -264,40 +251,7 @@ const ResumePanel = ({ draft, rootRef }) => {
       <p style={{ margin: 0, color: "#475569", lineHeight: 1.55 }}>
         {t("uiLanguageFlow.resume.description")}
       </p>
-      <label style={{ display: "grid", gap: 6 }}>
-        {t("uiLanguageFlow.resume.help")}
-        <textarea value={problem} onChange={(event) => setProblem(event.target.value)}
-          maxLength={600} rows={2} placeholder={t("uiLanguageFlow.resume.placeholder")}
-          style={{ padding: 10, border: "1px solid #cbd5e1", borderRadius: 8 }} />
-      </label>
-      <p style={{ margin: 0, color: "#475569", lineHeight: 1.55, fontSize: 13 }}>
-        {t("uiLanguageFlow.resume.whatsappOptional")}
-      </p>
-      <a
-        href={`https://wa.me/233205706589?text=${message}`}
-        aria-label={t("uiLanguageFlow.resume.whatsapp")}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(event) => {
-          // Read at click time: draft autosave can lag behind typing, validation
-          // errors and moving between steps.
-          event.currentTarget.href = supportUrl();
-          trackPublicFunnelEvent("incomplete_application_whatsapp_click", {
-            level: findLevelSelect(rootRef.current?.querySelector("form"))?.value || draft?.level || "",
-          });
-        }}
-        style={{
-          width: "fit-content",
-          padding: "9px 12px",
-          borderRadius: 10,
-          background: "#16a34a",
-          color: "#fff",
-          textDecoration: "none",
-          fontWeight: 900,
-        }}
-      >
-        {t("uiLanguageFlow.resume.whatsapp")}
-      </a>
+
     </aside>
   );
 };

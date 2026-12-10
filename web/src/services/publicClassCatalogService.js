@@ -96,7 +96,7 @@ async function loadLiveClassPayload() {
   throw new Error(failures.join(" | ") || "Live class catalogue unavailable");
 }
 
-export async function loadPublicClasses() {
+export async function loadPublicClasses({onLiveUnavailable} = {}) {
   let fallback = { classes: [], classDefaults: {} };
   try {
     fallback = await fetchJson("/classes/classes-data.json");
@@ -112,6 +112,7 @@ export async function loadPublicClasses() {
     return [...liveClasses, ...alwaysOpen.filter((course) => ![course.id, course.slug, course.title].some((token) => liveTokens.has(token)))]
       .filter(isPublicClassOpen);
   } catch (_error) {
+    onLiveUnavailable?.();
     return (fallback.classes || [])
       .map((course) => normalizeClass(course, fallback.classDefaults || {}))
       .filter(isPublicClassOpen);
