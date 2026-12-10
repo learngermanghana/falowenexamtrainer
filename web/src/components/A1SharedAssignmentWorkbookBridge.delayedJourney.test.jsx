@@ -82,7 +82,7 @@ describe("A1 shared navigation after a delayed self-learning journey", () => {
     expect(screen.getByRole("button", { name: "Overview" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Music" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Game" }));
-    expect(screen.getByRole("link", { name: "Play chapter game" })).toHaveAttribute("href", "/campus/games?chapter=A1-10");
+    expect(await screen.findByRole("region", { name: "Game" })).toHaveTextContent("Sign in to play this chapter game.");
 
     fireEvent.click(workbook);
     const workbookSections = within(screen.getByRole("group", { name: "Workbook sections" }));
