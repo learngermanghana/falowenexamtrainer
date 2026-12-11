@@ -163,3 +163,49 @@ test("C1 story deep link requires the authenticated Games entry point", () => {
  expect(screen.queryByRole("heading", {name:"Die zweite Seite"})).not.toBeInTheDocument();
  expect(screen.queryByRole("status")).not.toBeInTheDocument();
 });
+
+test("A1 Day 1 launches from Games, gives retries and records a chapter completion", async () => {
+ mount("/campus/games?level=A1");
+ click("Play Lukas' erster Schultag");
+ expect(await screen.findByRole("heading", {name:"Lukas' erster Schultag"})).toBeVisible();
+ expect(screen.queryByText("Spieleinstellungen")).not.toBeInTheDocument();
+ click("English help");
+ expect(screen.getByText(/How do you greet Ms. Hoffmann/)).toBeVisible();
+ click(/Gute Nacht!/);
+ expect(screen.getByRole("heading", {name:"Versuch es noch einmal"})).toHaveFocus();
+ expect(screen.getByRole("progressbar", {name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow", "0");
+ click(/Noch einmal versuchen/);
+ click(/Guten Morgen!/);
+ expect(screen.getByRole("heading", {name:"Richtig!"})).toBeVisible();
+ click(/^Weiter/);
+ click(/Ich heiße Lukas Weber/);
+ click(/^Weiter/);
+ click(/Gut, danke. Wie heißt du/);
+ click(/Abenteuer abschließen/);
+
+ expect(screen.getByRole("heading", {name:"Geschafft, Lukas!"})).toBeVisible();
+ expect(screen.getByRole("progressbar", {name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow", "3");
+ expect(screen.getByRole("link", {name:"Next level"})).toHaveAttribute("href", "/campus/games?chapter=A1-0.2_1.1");
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:A1-0.1")).toBe("2");
+
+ click(/Noch einmal spielen/);
+ expect(screen.getByRole("heading", {name:"Guten Morgen!"})).toBeVisible();
+ expect(screen.getByRole("progressbar", {name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow", "0");
+ expect(screen.queryByRole("link", {name:"Next level"})).not.toBeInTheDocument();
+});
+
+test("the Day 1 workbook Game tab opens the same focused adventure", async () => {
+ const onBackToStudy = jest.fn();
+ render(<MemoryRouter><ReadingStudentContext.Provider value="one">
+    <LessonGamePanel level="A1" day={1} assignmentKey="A1-0.1" onBackToStudy={onBackToStudy}/>
+ </ReadingStudentContext.Provider></MemoryRouter>);
+ expect(await screen.findByRole("heading", {name:"Lukas' erster Schultag"})).toBeVisible();
+ click("Guten Morgen!");
+ click("Weiter");
+ click("Ich heiße Lukas Weber.");
+ click("Weiter");
+ click("Gut, danke. Wie heißt du?");
+ click("Abenteuer abschließen");
+ click("Back to study");
+ expect(onBackToStudy).toHaveBeenCalledTimes(1);
+});

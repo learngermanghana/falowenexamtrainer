@@ -14,6 +14,16 @@
 | Tutor/Admin `admin.falowen.app` | Separate **falowenadmin** React/Vite + Firebase Functions repo; do not edit it by changing learner docs alone |
 | Media and classes | Signed R2 object access, Firestore, Firebase Auth, class/cohort data with server-side identity checks |
 
+### A1 Day 1 Story Adventures
+
+The learner Games library and Day 1 workbook Game tab both use **Lukas' erster
+Schultag** for the existing `A1-0.1` chapter. Learners greet Frau Hoffmann,
+introduce themselves, and ask a classmate's name. Correct choices move Lukas,
+and incorrect choices give a short explanation and allow a retry. Optional
+English help and the recap use the same focused screen layout as C1. The
+chapter retains the existing device-local game reward key and links back to
+the lesson and forward to the next chapter.
+
 ### C1 Story Adventures
 
 In Campus Games, **Die zweite Seite** is a standalone German C1 activity at
