@@ -56,11 +56,17 @@ const emptyDraft = ({ studentScope = "anonymous", level = "", day = 0 } = {}) =>
   updatedAt: null,
   sections: {},
   manualOverride: null,
+  ...(normalizeLevel(level) === "B1" && safeInteger(day) === 2 ? { listeningRevision: 2 } : {}),
 });
 
 const normalizeDraft = (value, context) => {
   const base = emptyDraft(context);
   if (!value || typeof value !== "object" || Array.isArray(value)) return base;
+  if (base.level === "B1" && base.day === 2 && value.listeningRevision !== 2) {
+    // Keep the reading/writing draft; require new responses for replaced audio.
+    const { teil4, ...sections } = value.sections || {};
+    value = { ...value, sections, manualOverride: null, listeningRevision: 2 };
+  }
   return {
     ...base,
     ...value,

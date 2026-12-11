@@ -4,7 +4,7 @@ const { isCanonicalMockHoerenObjectKey } = require("./mockHoerenObjectKeys");
 const COURSE_LISTENING_DAYS = Object.freeze({
   A1: new Set([8, 10, 11, 12, 17, 18, 21, 22]),
   A2: new Set([6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 24, 26, 27, 28]),
-  B1: new Set([1, 6, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28]),
+  B1: new Set([1, 2, 6, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28]),
   B2: new Set([2, 6, 10, 14, 18, 22, 26]),
   C1: new Set([2]),
   C2: new Set([2, 6, 10, 14, 18, 22, 26]),
@@ -97,6 +97,7 @@ const validateCourseAudioKey = ({ level, day, key }) => {
   if (!normalizedDay || !normalizedKey) return null;
   if (normalizedKey.includes("..") || normalizedKey.includes("\\")) return null;
   if (normalizedLevel === "B1" && normalizedDay === 1 && normalizedKey !== "b1/day-01/day-01.mp3") return null;
+  if (normalizedLevel === "B1" && normalizedDay === 2 && normalizedKey !== "b1/day-02/day-02.mp3") return null;
   if (normalizedLevel === "B1") {
     const legacyFlatStem = `audio/day_${normalizedDay}.`;
     const folderPrefix = `b1/day-${String(normalizedDay).padStart(2, "0")}/day-${String(normalizedDay).padStart(2, "0")}.`;

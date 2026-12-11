@@ -51,6 +51,7 @@ import {
   getAssignmentSubmissionWordMinimum,
 } from "../utils/assignmentSubmissionWordMinimum";
 import { validateA2B1WorkbookSubmissionSections } from "./a2B1WorkbookSectionProfile";
+import { stampB1Day2Listening, migrateB1Day2Draft } from "../utils/b1Day2ListeningVersion";
 
 const SUBMISSION_COLLECTION = "submissions";
 const DRAFT_COLLECTION = "submissionDrafts";
@@ -1127,6 +1128,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   const buildSubmissionPayload = useCallback(
     (statusLabel) => {
       const answerKeySource = resolveAnswerKeySource(answerKeyRegistry, selectedCanonicalAssignmentKey);
+      const savedText = stampB1Day2Listening(selectedCanonicalAssignmentKey || selectedAssignmentId, form.submissionText.trim());
 
       return {
       program: "german",
@@ -1149,9 +1151,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         : null,
       chapterKey: buildChapterKey(form.assignmentTitle),
       submissionLink: null,
-      submissionText: form.submissionText.trim(),
-      answer: form.submissionText.trim(),
-      workContent: form.submissionText.trim(),
+      submissionText: savedText,
+      answer: savedText,
+      workContent: savedText,
       studentEmail: user?.email || "",
       studentId: user?.uid || "",
       studentCode,
@@ -1324,7 +1326,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       return {
         ...prev,
         assignmentTitle: requestedAssignmentMatch.label,
-        submissionText: matchedDraft?.submissionText || prev.submissionText,
+        submissionText: migrateB1Day2Draft(requestedAssignmentKey, matchedDraft?.submissionText || prev.submissionText),
         confirmed: false,
       };
     });
@@ -1551,7 +1553,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     if (assignmentChanged) {
       setForm((prev) => ({
         ...prev,
-        submissionText: draft?.submissionText || "",
+        submissionText: migrateB1Day2Draft(draft?.canonicalAssignmentKey || draft?.assignmentKey || selectedCanonicalAssignmentKey || selectedAssignmentId, draft?.submissionText || ""),
         confirmed: false,
       }));
       setStatus((prev) => ({ ...prev, error: "", success: "" }));
@@ -2606,6 +2608,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     // Do not read from innerText/the DOM here: doing so can include page labels
     // such as "Resubmission unlocked" in the submitted answer.
     const correctedText = stripFalowenUiTextAndNulls(resubmissionText);
+    // Reassessment of older work retains the version actually attempted.
+    const versionedCorrectedText = /(?:^|\n)B1-1\.2-HOEREN-V2(?:\n|$)/.test(selectedPreview?.submissionText || "") ? stampB1Day2Listening(selectedCanonicalAssignmentKey || selectedAssignmentId, correctedText) : correctedText;
     const trimmedImprovement = stripFalowenUiTextAndNulls(resubmissionImprovement);
 
     if (!correctedText) {
@@ -2776,9 +2780,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           chapterKey: selectedChapterKey,
           submissionText: correctedText,
         }),
-        submissionText: correctedText,
-        answer: correctedText,
-        workContent: correctedText,
+        submissionText: versionedCorrectedText,
+        answer: versionedCorrectedText,
+        workContent: versionedCorrectedText,
         improvementSummary: trimmedImprovement,
         previousSubmissionText: selectedPreview?.submissionText || "",
         attempt: selectedResubmissionCount + 2,
