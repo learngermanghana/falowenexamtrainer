@@ -208,3 +208,8 @@ Canonical UTC session instants remain authoritative for countdowns, join windows
 ## German B1 Day 2 classroom Hören
 
 The Admin presenter for `B1-1.2` uses the teacher-supplied private R2 recording `b1/day-02/falowen-b1-hoeren-freunde-furs-leben.mp3` through the staff-only `/api/course-media/classroom/b1/2/audio-url` signer. The exact allowlisted key is in `server/courseMusic.cjs`; German teaching-slide permission is required. The classroom question/evidence bank is owned by Admin. The learner workbook, scored Teil 4, music, and answer keys are unchanged. Production playback must be checked after the two repositories are released.
+
+
+## B1 Day 2 · graded workbook Hören (11 December 2026)
+
+`B1-1.2` Teil 4 uses the private approved object `b1/day-02/day-02.mp3` through the existing protected B1 audio player. The canonical learner task contains the five teacher-provided statements about Jonas, Leon, Sarah and Anna, with A = Richtig and B = Falsch. The old YouTube embed and active listening questions are removed. The manifest retains the original key only for historical unversioned work; new submissions carry `B1-1.2-HOEREN-V2`. Old local Hören drafts are cleared while Lesen and Schreiben remain intact. Admin must recognize the same version before release. Separate classroom summer-festival audio and its questions are unchanged. Audio playback in production remains to be verified.

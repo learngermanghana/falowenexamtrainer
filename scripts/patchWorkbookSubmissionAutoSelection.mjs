@@ -68,7 +68,7 @@ replaceOnce(
 // cloud or local draft erase the canonical TEIL headings that were just generated.
 replaceOnce(
   `        submissionText: draft?.submissionText || "",`,
-  `        submissionText:\n          String(draft?.submissionText || "").trim() ||\n          buildStructuredSubmissionTemplate(selectedSubmissionProfile) ||\n          "",`,
+  `        submissionText:\n          migrateB1Day2Draft(draft?.canonicalAssignmentKey || draft?.assignmentKey || selectedCanonicalAssignmentKey || selectedAssignmentId, String(draft?.submissionText || "").trim()) ||\n          buildStructuredSubmissionTemplate(selectedSubmissionProfile) ||\n          "",`,
   "structured template draft hydration fallback",
 );
 

@@ -51,6 +51,7 @@ import {
   getAssignmentSubmissionWordMinimum,
 } from "../utils/assignmentSubmissionWordMinimum";
 import { validateA2B1WorkbookSubmissionSections } from "./a2B1WorkbookSectionProfile";
+import { stampB1Day2Listening, migrateB1Day2Draft } from "../utils/b1Day2ListeningVersion";
 
 const SUBMISSION_COLLECTION = "submissions";
 const DRAFT_COLLECTION = "submissionDrafts";
@@ -1201,6 +1202,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
 
       await ensureCourseSubmissionAccess(user, { force: statusLabel !== "draft" });
       const submissionPayload = buildSubmissionPayload(statusLabel);
+      const versionedText = stampB1Day2Listening(submissionPayload.canonicalAssignmentKey, submissionPayload.submissionText);
+      Object.assign(submissionPayload, { submissionText: versionedText, answer: versionedText, workContent: versionedText });
 
       // Drafts: deterministic doc ID -> no duplicates
       if (statusLabel === "draft") {
@@ -1267,7 +1270,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       // Preview (use local time immediately)
       setPreview({
         assignmentTitle: form.assignmentTitle,
-        submissionText: trimmedText,
+        submissionText: versionedText,
         createdAt: nowLocal,
         assignmentId: selectedAssignmentId,
         canonicalAssignmentKey: selectedCanonicalAssignmentKey || selectedAssignmentId,
@@ -1324,7 +1327,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       return {
         ...prev,
         assignmentTitle: requestedAssignmentMatch.label,
-        submissionText: matchedDraft?.submissionText || prev.submissionText,
+        submissionText: migrateB1Day2Draft(requestedAssignmentKey, matchedDraft?.submissionText || prev.submissionText),
         confirmed: false,
       };
     });
@@ -2606,6 +2609,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     // Do not read from innerText/the DOM here: doing so can include page labels
     // such as "Resubmission unlocked" in the submitted answer.
     const correctedText = stripFalowenUiTextAndNulls(resubmissionText);
+    // Reassessment of older work retains the version actually attempted.
+    const versionedCorrectedText = /(?:^|\n)B1-1\.2-HOEREN-V2(?:\n|$)/.test(selectedPreview?.submissionText || "") ? stampB1Day2Listening(selectedCanonicalAssignmentKey || selectedAssignmentId, correctedText) : correctedText;
     const trimmedImprovement = stripFalowenUiTextAndNulls(resubmissionImprovement);
 
     if (!correctedText) {
@@ -2776,9 +2781,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           chapterKey: selectedChapterKey,
           submissionText: correctedText,
         }),
-        submissionText: correctedText,
-        answer: correctedText,
-        workContent: correctedText,
+        submissionText: versionedCorrectedText,
+        answer: versionedCorrectedText,
+        workContent: versionedCorrectedText,
         improvementSummary: trimmedImprovement,
         previousSubmissionText: selectedPreview?.submissionText || "",
         attempt: selectedResubmissionCount + 2,

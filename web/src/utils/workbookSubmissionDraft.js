@@ -1,7 +1,9 @@
 import {
   buildStructuredSubmissionTextFromSections,
   getStructuredSubmissionProfile,
+  parseStructuredSubmissionText,
 } from "./structuredSubmissionTemplate";
+import { migrateB1Day2Draft } from "./b1Day2ListeningVersion";
 
 export const WORKBOOK_SUBMISSION_DRAFT_EVENT = "falowen:workbook-submission-draft";
 export const WORKBOOK_SUBMISSION_DRAFT_VERSION = 1;
@@ -56,11 +58,32 @@ const emptyDraft = ({ studentScope = "anonymous", level = "", day = 0 } = {}) =>
   updatedAt: null,
   sections: {},
   manualOverride: null,
+  ...(normalizeLevel(level) === "B1" && safeInteger(day) === 2 ? { listeningRevision: 2 } : {}),
 });
 
 const normalizeDraft = (value, context) => {
   const base = emptyDraft(context);
   if (!value || typeof value !== "object" || Array.isArray(value)) return base;
+  if (base.level === "B1" && base.day === 2 && value.listeningRevision !== 2) {
+    // Keep the reading/writing draft; require new responses for replaced audio.
+    const { teil4, ...sections } = value.sections || {};
+    const override = value.manualOverride;
+    let manualOverride = null;
+    if (override && safeInteger(override.baseRevision, -1) === safeInteger(value.revision) && String(override.value || "").trim()) {
+      const profile = getStructuredSubmissionProfile({ level: "B1", day: 2 });
+      const cleanText = migrateB1Day2Draft("B1-1.2", override.value);
+      const parsed = parseStructuredSubmissionText(cleanText, profile);
+      if (parsed.sections.teil3) {
+        // Capture manual reading edits into the structured draft so new Hören
+        // choices do not invalidate and lose the corrected reading answers.
+        const answers = {};
+        for (const match of parsed.sections.teil3.matchAll(/(?:^|\s)([1-7])\s*[).:]?\s*([A-C])(?=\s|[).,;]|$)/gi)) answers[Number(match[1])] = match[2].toUpperCase();
+        if (Object.keys(answers).length) sections.teil3 = { ...sections.teil3, kind: "objective", answers, questionNumbers: [1,2,3,4,5,6,7], questionCount: 7, includeInSubmission: true };
+      }
+      manualOverride = { ...override, value: cleanText };
+    }
+    value = { ...value, sections, manualOverride, listeningRevision: 2 };
+  }
   return {
     ...base,
     ...value,

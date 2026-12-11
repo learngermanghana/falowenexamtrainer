@@ -20,7 +20,6 @@ const sectionTitle = { margin: 0, fontSize: "1.1rem" };
 const listSpacing = { margin: 0, paddingLeft: 20, lineHeight: 1.7 };
 const questionCardStyle = { border: "1px solid #e5e7eb", borderRadius: 10, padding: 12, background: "#fff", display: "grid", gap: 6 };
 const tabImageStyle = { width: "100%", borderRadius: 10, maxHeight: 260, objectFit: "cover" };
-const audioPreviewStyle = { width: "100%", minHeight: 220, border: 0, borderRadius: 10 };
 
 const speakingBranches = [
   { title: "Eigenschaften von Freunden", items: ["Vertrauen", "Ehrlichkeit", "Loyalität", "Humor", "Unterstützung", "Respekt", "Gemeinsame Interessen"] },
@@ -38,14 +37,6 @@ const lesenQuestions = [
   { stem: "Was sollte man tun, wenn ein Freund einen Fehler macht?", options: ["a) Den Fehler ignorieren", "b) Den Fehler vergeben und hinter sich lassen", "c) Den Freund verlassen"] },
   { stem: "Welche Rolle spielt Respekt in einer Freundschaft?", options: ["a) Er ist unwichtig", "b) Er stärkt die individuelle Freiheit", "c) Er verhindert Kommunikation"] },
   { stem: "Was ist die Grundlage für eine stabile Freundschaft laut dem Essay?", options: ["a) Abenteuer und Spaß", "b) Vertrauen, Unterstützung, Ehrlichkeit, gemeinsame Interessen und Vergebung", "c) Gleiche Karriereziele"] },
-];
-
-const hoerenQuestions = [
-  { stem: "Was tut ein guter Freund, wenn man Probleme hat?", options: ["a) Hört zu und gibt Ratschläge", "b) Ignoriert die Probleme", "c) Verurteilt den Freund"] },
-  { stem: "Welche Aktivitäten stärken die Bindung zwischen Freunden?", options: ["a) Gemeinsame Erlebnisse und Erinnerungen", "b) Individuelle Interessen", "c) Keine gemeinsamen Aktivitäten"] },
-  { stem: "Warum ist Ehrlichkeit wichtig in einer Freundschaft?", options: ["a) Sie vermeidet Missverständnisse", "b) Sie schafft Konflikte", "c) Sie ist unwichtig"] },
-  { stem: "Wie sollte ein Freund auf die Erfolge des anderen reagieren?", options: ["a) Mit Eifersucht", "b) Mit Freude", "c) Mit Gleichgültigkeit"] },
-  { stem: "Was ist entscheidend bei Konflikten oder Missverständnissen?", options: ["a) Fehler zu ignorieren", "b) Fehler zu vergeben", "c) Freundschaft zu beenden"] },
 ];
 
 const QuestionList = ({ questions }) => (
@@ -147,24 +138,7 @@ const B1Day2PreservedSections = ({ activeTab }) => {
         </section>
       )}
 
-{activeTab === "hoeren" && (
-        <section style={card}>
-          <h2 style={sectionTitle}>Teil 4 · Hören (Assignment)</h2>
-          <WorkbookTaskCard
-            eyebrow="Your assignment · Listening"
-            title="Hören Sie den Beitrag zweimal und beantworten Sie alle fünf Fragen."
-            submissionNote="Submit only the answer letters in this format: 1A, 2B, 3C ..."
-          >
-            <p style={{ margin: 0 }}>Read the questions before listening. Pay attention to support, shared experiences, honesty, success and forgiveness.</p>
-          </WorkbookTaskCard>
-          <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80" alt="Listening exercise about friendship" loading="lazy" style={tabImageStyle} />
-          <p style={{ margin: 0 }}>Hören – <a href="https://youtu.be/t0lMjkXSQdA" target="_blank" rel="noreferrer">Open listening video</a></p>
-          <iframe title="Listening exercise" src="https://www.youtube.com/embed/t0lMjkXSQdA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={audioPreviewStyle} />
-          <h3 style={sectionTitle}>Questions</h3>
-          <QuestionList questions={hoerenQuestions} />
-          <WorkbookSubmissionReminder />
-        </section>
-      )}
+
     </>
   );
 };
@@ -175,7 +149,7 @@ const config = {
   assignmentKey: "B1-1.2",
   workbookId: "B1Day2FreundeFuersLeben",
   title: "Freunde fürs Leben",
-  subtitle: "Select Grammar, Teil 1–4, Ref or Submit. The existing Day 2 assignments are preserved inside the shared B1 workbook shell.",
+  subtitle: "Select Grammar, Teil 1–4, Ref or Submit. Teil 4 uses the new private audio and five Richtig/Falsch statements.",
   submitListening: true,
   listening: { submitRequired: true },
 };

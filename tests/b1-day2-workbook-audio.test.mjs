@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createRequire} from "node:module";
+import manifest from "../functions/data/answerKeyManifest.json" with {type:"json"};
+const require=createRequire(import.meta.url);
+const {validateB1AudioKey}=require("../functions/functionz/r2CourseAudio.js");
+test("B1 Day 2 protected audio, exact five questions and new versioned answers",()=>{
+ const key="b1/day-02/day-02.mp3";
+ assert.deepEqual(validateB1AudioKey({day:2,key}),{day:2,key});
+ assert.equal(validateB1AudioKey({day:2,key:"b1/day-02/falowen-b1-hoeren-freunde-furs-leben.mp3"}),null);
+ const source=readFileSync(new URL("../web/src/data/b1ListeningTasks.js",import.meta.url),"utf8");
+ const day=source.slice(source.indexOf("  2: task({"),source.indexOf("  3: task({"));
+ assert.ok(day.includes(key));assert.doesNotMatch(day,/youtube|embedUrl|externalUrl/);
+ for(const stem of ["Jonas wohnt mittlerweile in München.","Jonas hat Leon in einem Sportverein kennengelernt.","Jonas und Leon kennen sich erst seit einer Woche.","Sarahs Schulfreundin Anna wohnt in München.","Sarah hat jeden Tag Kontakt mit Anna."])assert.ok(day.includes(stem));
+ const entry=Object.values(manifest).find(row=>row.assignment_id==="B1-1.2");
+ assert.deepEqual(Object.values(entry.answers.teil4),["B) Falsch","A) Richtig","B) Falsch","A) Richtig","B) Falsch"]);
+ assert.equal(Object.keys(entry.answers.teil3).length,7);
+ assert.equal(entry.workbookVersion,"B1-1.2-HOEREN-V2");
+ assert.equal(Object.keys(entry.workbookRevisions["b1-day2-legacy"].answers.teil4).length,5);
+});
