@@ -1,8 +1,27 @@
 {
-  "version": 19,
+  "version": 20,
   "updated": "2026-12-11",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
+    {
+      "id": "r2-b1-day-21-b64_RGFzIGlzdCBtZWluZSBaZWl0Lm1wMw",
+      "title": "Das ist meine Zeit",
+      "level": "B1",
+      "day": 21,
+      "assignmentKey": "B1-7.21",
+      "topic": "Lebensformen heute – Familie und Wohngemeinschaft",
+      "type": "Learning song",
+      "language": "German",
+      "genre": "Lovers Rock / Reggae",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-21-b64_RGFzIGlzdCBtZWluZSBaZWl0Lm1wMw",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-21/Das ist meine Zeit.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
     {
       "id": "r2-b1-day-18-b64_RsOkbGx0IGR1cmNoIGFuZGVyZSBUw7xyZW4gTGljaHQubXAz",
       "title": "Fällt durch andere Türen Licht",

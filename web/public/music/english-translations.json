@@ -10800,6 +10800,146 @@
           "en": "hope"
         }
       ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/b1/day-21/Das ist meine Zeit.mp3",
+      "level": "B1",
+      "day": 21,
+      "assignmentKey": "B1-7.21",
+      "draftTitle": "Das ist meine Zeit",
+      "lines": [
+        {
+          "de": "Früher wohnte ich bei meinen Eltern,",
+          "en": "I used to live with my parents,"
+        },
+        {
+          "de": "Jeden Abend aßen wir zusammen.",
+          "en": "Every evening we ate together."
+        },
+        {
+          "de": "Doch ich wollte selbst entscheiden,",
+          "en": "But I wanted to decide for myself,"
+        },
+        {
+          "de": "Und mein eigenes Leben gestalten.",
+          "en": "And shape my own life."
+        },
+        {
+          "de": "Das ist mein Leben,",
+          "en": "This is my life,"
+        },
+        {
+          "de": "Das ist meine Zeit.",
+          "en": "This is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg,",
+          "en": "I am going my own way,"
+        },
+        {
+          "de": "Ich bin für Neues bereit.",
+          "en": "I am ready for new things."
+        },
+        {
+          "de": "Mit zwei Freunden zog ich in eine WG,",
+          "en": "I moved into a shared apartment with two friends,"
+        },
+        {
+          "de": "Wir teilten die Miete jeden Monat.",
+          "en": "We shared the rent every month."
+        },
+        {
+          "de": "Manchmal haben wir uns gestritten,",
+          "en": "Sometimes we argued,"
+        },
+        {
+          "de": "Doch wir haben auch viel gelacht.",
+          "en": "But we laughed a lot too."
+        },
+        {
+          "de": "Heute wohne ich lieber allein,",
+          "en": "Today I prefer to live alone,"
+        },
+        {
+          "de": "Und genieße meine Freiheit.",
+          "en": "And enjoy my freedom."
+        },
+        {
+          "de": "Vielleicht gründe ich mal eine Familie,",
+          "en": "Maybe one day I will start a family,"
+        },
+        {
+          "de": "Doch dafür brauche ich noch Zeit.",
+          "en": "But I still need time for that."
+        },
+        {
+          "de": "Das ist mein Leben,",
+          "en": "This is my life,"
+        },
+        {
+          "de": "Das ist meine Zeit.",
+          "en": "This is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg,",
+          "en": "I am going my own way,"
+        },
+        {
+          "de": "Ich bin für Neues bereit.",
+          "en": "I am ready for new things."
+        },
+        {
+          "de": "Das ist mein Leben,",
+          "en": "This is my life,"
+        },
+        {
+          "de": "Das ist meine Zeit.",
+          "en": "This is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg,",
+          "en": "I am going my own way,"
+        },
+        {
+          "de": "Mein Herz ist dafür bereit.",
+          "en": "My heart is ready for it."
+        },
+        {
+          "de": "Ob allein oder zu zweit,",
+          "en": "Whether alone or as a couple,"
+        },
+        {
+          "de": "Für mein Glück nehme ich mir Zeit.",
+          "en": "I take my time to find happiness."
+        }
+      ],
+      "vocabulary": [
+        {
+          "de": "sein Leben gestalten",
+          "en": "to shape one's life"
+        },
+        {
+          "de": "die Wohngemeinschaft (WG)",
+          "en": "shared apartment"
+        },
+        {
+          "de": "die Miete teilen",
+          "en": "to share the rent"
+        },
+        {
+          "de": "sich streiten",
+          "en": "to argue"
+        },
+        {
+          "de": "eine Familie gründen",
+          "en": "to start a family"
+        },
+        {
+          "de": "sich Zeit nehmen",
+          "en": "to take one's time"
+        }
+      ]
     }
   ],
   "transcripts": [
