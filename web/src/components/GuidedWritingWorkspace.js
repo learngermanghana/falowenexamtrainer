@@ -866,7 +866,7 @@ export default function GuidedWritingWorkspace({
             lineHeight: 1.7,
           }}
         />
-        {compactAdvanced && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
+        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
         {placeholderWarning ? (
           <div style={{ border: "1px solid #fecaca", borderRadius: 12, padding: 10, background: "#fff7f7", color: "#991b1b", fontWeight: 800 }}>
             Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text.
