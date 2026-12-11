@@ -28,7 +28,7 @@ const isActiveScoreProjection = (row, submissions = []) => {
   if (!active.length || voided.some(work => !time(work.reassessmentGrantedAt))) return false;
   const reviewTime = reviewedAt(row);
   const lastVoid = Math.max(...voided.map(work => time(work.reassessmentGrantedAt)));
-  return reviewTime > lastVoid && active.some(work => submittedAt(work) > 0 && submittedAt(work) <= reviewTime);
+  return reviewTime > lastVoid && active.some(work => submittedAt(work) > lastVoid && submittedAt(work) <= reviewTime);
 };
 
 const reconcileAttemptCounter = ({ attemptDocuments = [], voided = [], counter = {}, historicalAttempts = 0 }) => {
