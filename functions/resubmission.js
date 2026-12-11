@@ -181,7 +181,7 @@ const assignmentMatches = (data = {}, context = {}) => {
 const getSubmissionText = (data = {}) =>
   cleanText(data.submissionText || data.answer || data.workContent || data.text, 12000);
 
-const { isVoidedReassessment, isActiveScoreProjection, reconcileAttemptCounter } = require("./reassessmentPolicy");
+const { isVoidedReassessment, isActiveScoreProjection, reconcileAttemptCounter, nextAttemptOrdinal, reviewMatchesAttempt } = require("./reassessmentPolicy");
 
 const isAttemptDocument = (data = {}) => {
   if (isVoidedReassessment(data)) return false;
@@ -436,6 +436,17 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
     const matchingFailedScore = reviewedRows.some(
       (entry) => entry.score < PASS_THRESHOLD_SCORE && Math.abs(entry.score - validated.previousScore) < 0.01
     );
+    if (voided.length) {
+      const latest = attemptDocuments.slice().sort((a,b) => submissionMillis(b) - submissionMillis(a))[0];
+      const latestReviews = [
+        ...activeSubmissions.filter(row => row.id === latest.id),
+        ...scoreRows.filter(row => reviewMatchesAttempt(row, latest, matchingSubmissions)),
+      ].map(row => ({score:getReviewedScore(row), millis:resultMillis(row)}))
+        .filter(row => typeof row.score === "number").sort((a,b)=>b.millis-a.millis);
+      if (!latestReviews.length || Math.abs(latestReviews[0].score - validated.previousScore) >= 0.01 || latestReviews[0].score >= PASS_THRESHOLD_SCORE) {
+        throw new HttpsError("failed-precondition", "Your latest submission is still awaiting a verified failed review. Refresh before resubmitting.");
+      }
+    }
     const hasPassed =
       activeSubmissions.some(isPassed) ||
       scoreRows.some(isPassed) ||
@@ -553,7 +564,8 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
         );
       }
 
-      const nextAttempt = attemptPolicy.nextAttempt;
+      const attemptsUsed = attemptPolicy.nextAttempt;
+      const nextAttempt = voided.length ? nextAttemptOrdinal({ attemptDocuments, voided, counter, attempts }) : Math.max(attemptsUsed, Number(counter.lastAttemptNumber || 0) + 1);
       const now = FieldValue.serverTimestamp();
       const submissionRef = submissionsRef.doc();
       const trustedStudentCode = cleanText(trustedStudentCodes[0] || data.studentCode, 120);
@@ -622,7 +634,8 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
           canonicalAssignmentKey: validated.canonicalAssignmentKey,
           assignmentId: validated.selectedAssignmentId,
           level: validated.level,
-          attempts: nextAttempt,
+          attempts: attemptsUsed,
+          lastAttemptNumber: nextAttempt,
           passed: false,
           lastSubmissionId: submissionRef.id,
           lastSubmissionFingerprint: incomingFingerprint,
@@ -637,6 +650,7 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
         success: true,
         submissionId: submissionRef.id,
         attempt: nextAttempt,
+        attemptsUsed,
         maxAttempts: MAX_TOTAL_SUBMISSION_ATTEMPTS,
       };
     });
