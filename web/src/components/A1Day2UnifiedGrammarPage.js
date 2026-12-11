@@ -31,15 +31,8 @@ export default function A1Day2UnifiedGrammarPage() {
         <h2 style={{ margin: 0 }}>Personalpronomen im Singular</h2>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-            <thead><tr>{["Deutsch", "English", "Beispiel", "Translation"].map(h => <th key={h} scope="col" style={tableCell}>{h}</th>)}</tr></thead>
-            <tbody>{pronouns.map(([pronoun, meaning, example, translation]) => (
-              <tr key={pronoun}>
-                <th scope="row" style={tableCell}>{pronoun}</th>
-                <td style={tableCell}>{meaning}</td>
-                <td style={tableCell}>{example}</td>
-                <td style={tableCell}>{translation}</td>
-              </tr>
-            ))}</tbody>
+            <thead><tr>{["Pronoun", "English", "Beispiel", "Translation"].map(h => <th key={h} scope="col" style={tableCell}>{h}</th>)}</tr></thead>
+            <tbody>{pronouns.map(row => <tr key={row[0]}>{row.map((cell, i) => <td key={i} style={tableCell}>{cell}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </section>
