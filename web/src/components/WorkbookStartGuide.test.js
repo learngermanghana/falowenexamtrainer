@@ -48,7 +48,7 @@ describe("WorkbookStartGuide video cards", () => {
     expect(screen.queryByRole("button", { name: "Download / Print PDF" })).not.toBeInTheDocument();
   });
 
-  test("B1 workbook guide does not label an AI video as a teacher lecture", () => {
+  test("B1 workbook guide keeps the canonical teacher lecture and AI lesson separate", () => {
     render(
       <WorkbookStartGuide
         level="B1"
@@ -62,7 +62,7 @@ describe("WorkbookStartGuide video cards", () => {
       />
     );
 
-    expect(screen.queryByRole("link", { name: "Watch teacher video" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Watch teacher video" })).toHaveAttribute("href", "https://youtu.be/r5GnxPz1sMU");
     expect(screen.getByRole("link", { name: "Watch AI video" })).toHaveAttribute(
       "href",
       "https://youtu.be/vStrXxfGBEs"
