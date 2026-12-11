@@ -10,7 +10,7 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         title: "Kapitel 2 · German Numbers · AI video",
         description:
           "AI-generated lesson for German numbers, pronunciation and number formation practice.",
-        url: "https://youtu.be/jb2NDRJPit0",
+        url: "https://youtu.be/t_t5vxVvGyc",
       },
     ],
     16: [
