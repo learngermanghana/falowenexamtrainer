@@ -58,7 +58,7 @@ export const validateA1CanonicalSubmissionCompleteness = ({ assignmentKey = "", 
   const sections = parseA1SubmissionSections(text);
 
   if (normalizedAssignmentKey === "A1-0.2_1.1" && !(sections.get("teil-1") || []).includes("A1-DAY2-ALPHABET-PRONOUNS-V3")) {
-    return { ok: false, message: "This is an earlier Day 2 draft. Open Assignment, complete the updated Teil 3 and Teil 4, then return to Review & Submit." };
+    return { ok: false, message: "This is an earlier Day 2 draft. Open Assignment, complete the updated Teil 2, Teil 3 and Teil 4, then return to Review & Submit." };
   }
 
   if (normalizedAssignmentKey === "A1-0.2") {
