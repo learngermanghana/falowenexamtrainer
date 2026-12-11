@@ -12,7 +12,7 @@ describe("WritingCheatSheetTabs writing videos", () => {
     ["C1", 9, "C1 Day 9 · Chapter 2.4 · Writing explanation", "https://www.youtube.com/embed/tpj8TV8DaH8"],
     ["C1", 11, "C1 Day 11 · Engagement und Ehrenamt · Schreiben explanation", "https://www.youtube.com/embed/Ww6gq3lmmpk"],
     ["C1", 12, "C1 Day 12 · Freizeit und Kultur · Schreiben explanation", "https://www.youtube.com/embed/0lWMEqPU6x4"],
-  ])("shows the mapped %s Day %i video between the question and editor", (level, day, title, src) => {
+  ])("shows the mapped %s Day %i video in the level-specific writing layout", (level, day, title, src) => {
     render(
       <WritingCheatSheetTabs level={level} day={day}>
         <WritingQuestion />
@@ -29,8 +29,13 @@ describe("WritingCheatSheetTabs writing videos", () => {
     const directChildren = Array.from(taskPanel.children);
 
     expect(directChildren[0]).toHaveAttribute("data-testid", "writing-question");
-    expect(directChildren[1]).toHaveAttribute("data-writing-video-support", "true");
-    expect(directChildren[2]).toHaveAttribute("data-testid", "writing-editor");
+    if (["B2", "C1"].includes(level)) {
+      expect(directChildren[1]).toHaveAttribute("data-testid", "writing-editor");
+      expect(directChildren[2]).toHaveAttribute("data-writing-video-support", "true");
+    } else {
+      expect(directChildren[1]).toHaveAttribute("data-writing-video-support", "true");
+      expect(directChildren[2]).toHaveAttribute("data-testid", "writing-editor");
+    }
   });
 
   test.each([1, 2, 6, 8])("does not invent unpublished B2 Day %i writing videos", (day) => {
