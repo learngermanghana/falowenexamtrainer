@@ -31,7 +31,7 @@ describe("A1 Day 2 unified foundations assignment", () => {
     expect(source).toContain("Review & Submit");
     expect(source).toContain('fallbackAssignmentKey="A1-0.2_1.1"');
     expect(source).toContain("Phonetisches Wörter-Rätsel");
-    expect(source).toContain("du, ihr oder Sie?");
+    expect(source).toContain("du oder Sie?");
     expect(source).toContain("kah – ah – tay – tset – ay");
     expect(source).not.toContain("DeE6LKXyLWs");
     expect(source).not.toContain("Teil 4 · Verbkonjugation");
