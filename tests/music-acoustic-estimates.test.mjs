@@ -116,7 +116,7 @@ test('B1 Day 19 has one exact recording identity and 17 estimated bilingual cues
 test('newly aligned public MP3s expose complete estimated cues through the lyrics API', async () => {
  const {recordings}=require('../web/public/music/library-timing-estimates.json');
  const handler=createLyricsHandler({env:{}});
- assert.equal(recordings.length,10);
+ assert.equal(recordings.length,17);
  assert.equal(new Set(recordings.map(row=>row.objectKey)).size,recordings.length);
  for(const row of recordings){
   const result=res();
@@ -133,6 +133,8 @@ test('newly aligned public MP3s expose complete estimated cues through the lyric
   }
   if(row.transcriptionStatus==='automatic'){
    assert.equal(result.body.transcriptionStatus,'automatic',row.objectKey);
+  }else if(row.objectKey==='music/c1/day-05/Was morgen zählt.mp3'){
+   assert.equal(result.body.englishTranslation,undefined,row.objectKey);
   }else{
    assert.deepEqual(result.body.englishTranslation?.lines.map(line=>line.de),
     cues.map(cue=>cue.text),row.objectKey);

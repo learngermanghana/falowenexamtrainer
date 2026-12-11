@@ -366,3 +366,9 @@ last reference cue, so the player clears its highlight for that section.
 The public Music lyrics tab uses green for nominative complements, blue for
 verbs and orange for accusative objects. The active line animates at the
 recording's cue, with motion disabled when the listener prefers reduced motion.
+
+## Nine-song lyric video compilation
+
+The compilation at `/music/lyric-videos/index.html` includes nine draft lyric videos, chapter markers and a downloadable German SRT. Five tracks use automatic captions and four use the available lyric text with draft timings.
+
+The player uses the existing estimate registry. Two exact-text reference packs passed the acoustic gates. Five word-derived packs are labelled automatic. The other two tracks retain untimed lyrics in the player while their draft timings remain available in the compilation.
