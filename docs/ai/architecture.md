@@ -14,6 +14,15 @@
 | Tutor/Admin `admin.falowen.app` | Separate **falowenadmin** React/Vite + Firebase Functions repo; do not edit it by changing learner docs alone |
 | Media and classes | Signed R2 object access, Firestore, Firebase Auth, class/cohort data with server-side identity checks |
 
+### C1 Story Adventures
+
+In Campus Games, **Die zweite Seite** is a standalone German C1 activity at
+`/campus/games?level=C1&story=die-zweite-seite`. It uses the learner Games
+sign-in and access gates. The three scenes use local choices, optional English
+assistance and three story endings. Completing an ending records a
+device-local participation star under the learner's existing Games storage key.
+The adventure sits alongside the C1 chapter activities and has no timetable day.
+
 ## Boundaries
 
 - Public songs and published course media have distinct paths and approval rules. Never list or expose private Hören MP3s as public music.

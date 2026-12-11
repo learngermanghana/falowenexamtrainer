@@ -78,3 +78,30 @@
   background: #183d66;
   color: #fff;
 }
+
+.c1-story-library-card {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px 24px;
+ padding:clamp(16px, 3vw, 26px);
+ border-radius:14px;
+ background:#261d34;
+ color:#fbf4e6;
+}
+.c1-story-library-card small { color:#ffd995; font-weight:700; }
+.c1-story-library-card h2 { color:inherit; margin:5px 0; }
+.c1-story-library-card p { color:#ded0e6; margin:0; }
+.c1-story-library-card a {
+ min-height:44px;
+ display:inline-flex;
+ align-items:center;
+ padding:8px 15px;
+ border-radius:8px;
+ background:#efbe72;
+ color:#24182b;
+ font-weight:750;
+ text-decoration:none;
+}
+.c1-story-library-card a:focus-visible { outline:2px solid #ffdb9d; outline-offset:3px; }

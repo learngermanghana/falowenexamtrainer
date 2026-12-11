@@ -121,3 +121,45 @@ test("recommendations preserve both chapters on A1 Day 16 and stop at the last a
  expect(nextCurriculumGame("A1", first.id)).toMatchObject({ day: 16, path: "/campus/games?chapter=" + second.id });
  expect(nextCurriculumGame("A1", cards.at(-1).id)).toBeNull();
 });
+
+test("C1 library launches the story, completes the route and offers a local replay", async () => {
+ mount("/campus/games?level=C1");
+ const storyLink = screen.getByRole("link", {name:"Spielen: Die zweite Seite"});
+ expect(storyLink).toHaveAttribute("href", "/campus/games?level=C1&story=die-zweite-seite");
+ fireEvent.click(storyLink);
+
+ expect(await screen.findByRole("heading", {name:"Ein Gerücht macht die Runde"})).toBeVisible();
+ click("English help");
+ expect(screen.getByText(/The neighborhood chat claims/)).toBeVisible();
+ click(/Zu Frau Demir gehen/);
+ await screen.findByRole("heading", {name:"Was weiß sie wirklich?"});
+ click(/Was davon können Sie aus eigener Kenntnis/);
+ expect(screen.getByRole("heading", {name:"Frau Demir fasst Vertrauen"})).toHaveFocus();
+ click(/Weiter zur nächsten Szene/);
+ expect(screen.getByText(/Frau Demir hat dir die Seite/)).toBeVisible();
+ click(/Zum Protokoll gehen/);
+ await screen.findByRole("heading", {name:"Beschluss oder Möglichkeit?"});
+ click(/Beschlossen ist sie bislang nicht/);
+ click(/Weiter zur nächsten Szene/);
+ click(/Zum Mikrofon gehen/);
+ await screen.findByRole("heading", {name:"Die Debatte braucht einen Ausweg"});
+ click(/So nachvollziehbar die Haushaltsbedenken/);
+ click(/Zum Spielende/);
+
+ expect(screen.getByRole("heading", {name:"Die Tür bleibt vorerst offen"})).toBeVisible();
+ expect(screen.getByRole("progressbar", {name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow", "3");
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:die-zweite-seite")).toBe("1");
+
+ click(/Noch einmal spielen/);
+ expect(screen.getByRole("heading", {name:"Ein Gerücht macht die Runde"})).toBeVisible();
+ expect(screen.getByRole("progressbar", {name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow", "0");
+ fireEvent.click(screen.getByRole("link", {name:"Zurück zu den C1-Spielen"}));
+ expect(screen.getByRole("link", {name:"Erneut spielen: Die zweite Seite"})).toBeVisible();
+}, 10000);
+
+test("C1 story deep link requires the authenticated Games entry point", () => {
+ useAuth.mockReturnValue({user:null});
+ mount("/campus/games?level=C1&story=die-zweite-seite");
+ expect(screen.queryByRole("heading", {name:"Die zweite Seite"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("status")).not.toBeInTheDocument();
+});
