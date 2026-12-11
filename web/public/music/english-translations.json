@@ -10520,6 +10520,150 @@
           "en": "I need you! (Oh, I need you!)"
         }
       ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/b1/day-06/Stadt oder Land.mp3",
+      "level": "B1",
+      "day": 6,
+      "assignmentKey": "B1-2.6",
+      "draftTitle": "Stadt oder Land?",
+      "lines": [
+        {
+          "de": "Oh, oh, hmm …",
+          "en": "Oh, oh, hmm …"
+        },
+        {
+          "de": "Wo fühlst du dich zu Hause?",
+          "en": "Where do you feel at home?"
+        },
+        {
+          "de": "In der Stadt ist immer was los,",
+          "en": "There is always something happening in the city,"
+        },
+        {
+          "de": "Die Häuser sind modern und groß.",
+          "en": "The buildings are modern and large."
+        },
+        {
+          "de": "Es gibt vieles, was mir gefällt,",
+          "en": "There are many things I like,"
+        },
+        {
+          "de": "Menschen aus der ganzen Welt.",
+          "en": "People from all over the world."
+        },
+        {
+          "de": "Stadt oder Land?",
+          "en": "City or countryside?"
+        },
+        {
+          "de": "Wo fühl ich mich wohl?",
+          "en": "Where do I feel comfortable?"
+        },
+        {
+          "de": "Stadt oder Land?",
+          "en": "City or countryside?"
+        },
+        {
+          "de": "Wo fühl ich mich zu Haus?",
+          "en": "Where do I feel at home?"
+        },
+        {
+          "de": "Auf dem Land ist es ruhiger,",
+          "en": "It is quieter in the countryside,"
+        },
+        {
+          "de": "Und das Leben oft günstiger.",
+          "en": "And life is often more affordable."
+        },
+        {
+          "de": "Ich mag die Luft, die sauber ist,",
+          "en": "I like the air, which is clean,"
+        },
+        {
+          "de": "Und die Natur, die man vermisst.",
+          "en": "And the nature that one misses."
+        },
+        {
+          "de": "Die Stadt hat mehr zu bieten,",
+          "en": "The city has more to offer,"
+        },
+        {
+          "de": "Doch oft sind höher die Mieten.",
+          "en": "But rents are often higher."
+        },
+        {
+          "de": "Ich suche einen Ort für mich,",
+          "en": "I am looking for a place for myself,"
+        },
+        {
+          "de": "An dem ich wirklich glücklich bin.",
+          "en": "Where I am truly happy."
+        },
+        {
+          "de": "Stadt oder Land?",
+          "en": "City or countryside?"
+        },
+        {
+          "de": "Wo fühl ich mich wohl?",
+          "en": "Where do I feel comfortable?"
+        },
+        {
+          "de": "Stadt oder Land?",
+          "en": "City or countryside?"
+        },
+        {
+          "de": "Wo fühl ich mich zu Haus?",
+          "en": "Where do I feel at home?"
+        },
+        {
+          "de": "Hier die Straßen, dort die Natur,",
+          "en": "Here the streets, there nature,"
+        },
+        {
+          "de": "Hier das Leben, dort die Ruhe pur.",
+          "en": "Here the lively bustle, there pure peace."
+        },
+        {
+          "de": "Stadt oder Land?",
+          "en": "City or countryside?"
+        },
+        {
+          "de": "Wo fühl ich mich zu Haus?",
+          "en": "Where do I feel at home?"
+        },
+        {
+          "de": "Ob in der Stadt, ob auf dem Land,",
+          "en": "Whether in the city or in the countryside,"
+        },
+        {
+          "de": "Mein Glück liegt in meiner Hand.",
+          "en": "My happiness is in my hands."
+        }
+      ],
+      "vocabulary": [
+        {
+          "de": "auf dem Land",
+          "en": "in the countryside"
+        },
+        {
+          "de": "ruhiger",
+          "en": "quieter"
+        },
+        {
+          "de": "günstiger",
+          "en": "more affordable"
+        },
+        {
+          "de": "die Miete",
+          "en": "rent"
+        },
+        {
+          "de": "sich wohlfühlen",
+          "en": "to feel comfortable"
+        }
+      ]
     }
   ],
   "transcripts": [
