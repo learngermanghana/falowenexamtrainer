@@ -1,0 +1,69 @@
+.a1-day-one .site-header .eyebrow {
+  margin: 0;
+}
+.a1-day-one .adventure-title,
+.a1-day-one .task-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.042em;
+}
+.a1-day-one .adventure-title {
+  font-size: clamp(2rem, 6cqw, 4.2rem);
+}
+.a1-day-one .task-title {
+  font-size: clamp(1.65rem, 4.7cqw, 2.85rem);
+}
+.a1-day-one .task-title:focus {
+  outline: none;
+}
+.a1-day-one .world {
+  --scene-art: url("./classroom.webp");
+}
+.a1-day-one .world-image {
+  background-position: center 78%;
+}
+.a1-day-one .a1-story-recap {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  color: var(--paper);
+}
+.a1-day-one .a1-story-recap li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.a1-day-one .a1-story-recap span {
+  display: block;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.a1-day-one .game {
+  padding-bottom: 24px;
+}
+.a1-day-one .game-completion {
+  color: var(--paper);
+}
+.a1-day-one .game-completion-actions a,
+.a1-day-one .game-completion-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #80658b;
+  border-radius: 8px;
+  background: #30243c;
+  color: var(--paper);
+}
+@container story-adventure (max-width: 380px) {
+  .a1-day-one .site-header .eyebrow {
+    font-size: .75rem;
+  }
+  .a1-day-one .header-inner {
+    gap: 7px;
+  }
+  .a1-day-one .adventure-title {
+    font-size: 1.7rem;
+  }
+}
