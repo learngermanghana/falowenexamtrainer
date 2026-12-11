@@ -96,9 +96,9 @@ describe("A1 tutor-marked workbook navigation", () => {
   });
 
   test("Overview tells students to read Grammar and apply it to the assignment", () => {
-    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("open the Grammar tab");
-    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("read the grammar notes carefully");
-    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("Use the rules and examples from Grammar");
-    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("complete the assignment");
+    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("Read the notes and examples in Grammar");
+    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("open Workbook and complete every required Teil");
+    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("Select your answers or type them in the answer fields");
+    expect(A1_TUTOR_MARKED_OVERVIEW_GUIDANCE).toContain("check your answers and press Submit Assignment");
   });
 });

@@ -895,11 +895,11 @@ const RAW_COURSE_SCHEDULES = {
     },
     {
       day: 2,
-      topic: "German Alphabet, Personal Pronouns and First Verbs",
+      topic: "German Alphabet and Personal Pronouns",
       chapter: "0.2",
-      goal: "Spell your name, choose basic personal pronouns and use simple present-tense German verbs.",
+      goal: "Spell your name, recognise personal pronouns and use familiar introduction phrases.",
       instruction: "Study the unified grammar notes, then complete the five-part 100-mark Day 2 workbook. Your earlier chapter submissions remain in your grade history.",
-      grammar_topic: "Alphabet, Personal Pronouns and Basic Verb Conjugation",
+      grammar_topic: "Alphabet, Spelling and Personal Pronouns",
       assignment: true,
       lesen_hören: {
         chapter: "0.2",
