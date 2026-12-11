@@ -110,22 +110,26 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
   const hasCheatSheet = writingCheatSheet.length > 0 || isA2;
   const taskChildren = React.Children.toArray(children);
   const [questionContent, ...writingWorkspaceContent] = taskChildren;
+  const compactAdvanced = ["B2", "C1"].includes(normalizedLevel);
+  const resourceLinks = compactAdvanced ? writingWorkspaceContent.filter(child => React.isValidElement(child) && child.props?.href) : [];
+  const editorContent = compactAdvanced ? writingWorkspaceContent.filter(child => !resourceLinks.includes(child)) : writingWorkspaceContent;
 
   useEffect(() => setWriteView("task"), [level, day]);
 
-  if (!hasWritingVideo && !hasCheatSheet) return children;
+  if (!hasWritingVideo && !hasCheatSheet && !compactAdvanced) return children;
 
   const taskContent = (
     <>
       {isA2 ? <A2WritingPlanner /> : null}
       {questionContent || null}
+      {compactAdvanced ? editorContent : null}
       {hasWritingVideo ? (
         <WritingVideoSupportCard
           writingVideo={writingVideo}
           writingVideoEmbed={writingVideoEmbed}
         />
       ) : null}
-      {writingWorkspaceContent}
+      {compactAdvanced ? resourceLinks : writingWorkspaceContent}
     </>
   );
 

@@ -69,11 +69,12 @@ const withClearWorkspacePrompt = (lesson = {}, config = {}) => {
       : Array.isArray(config.writingPromptBullets)
         ? config.writingPromptBullets.filter(Boolean)
         : [];
-  const useApprovedC1OpinionTemplate = level === "C1" && isOpinionWriting(lesson, config);
+  const useApprovedC1OpinionTemplate = level === "C1" && (Number(lesson.day) === 5 || isOpinionWriting(lesson, config));
 
   return {
     ...config,
-    topic: getWorkspaceWritingPrompt(lesson, config),
+    topic: originalPrompt,
+    writingTaskType: level === "C1" && Number(lesson.day) === 5 ? "C1 opinion essay / Stellungnahme" : lesson.writingTaskType || config.writingTaskType || config.taskType,
     prompt: originalPrompt,
     writingTopic: originalPrompt,
     writingPromptBullets: promptBullets,

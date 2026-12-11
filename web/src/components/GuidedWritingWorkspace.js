@@ -217,14 +217,15 @@ const inferDay = (config, storageKey) => {
 };
 
 const getMainWritingPrompt = (config = {}) =>
-  config.topic ||
-  config.prompt ||
   config.writingTopic ||
+  config.prompt ||
+  config.topic ||
   config.mainQuestion ||
   `Write your complete ${config.level || "German"} text for this task.`;
 
 const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
   if (formalMode && String(config?.level || '').toUpperCase() === 'C1') return C1_FORMAL_EMAIL_TEMPLATE.map(item => item.meaning).join('\n\n');
+  if (opinionMode && String(config?.level || "").toUpperCase() === "C1") return config?.opinionTemplate || C1_OPINION_ESSAY_TEMPLATE;
   if (config?.starterTemplate) return config.starterTemplate;
   if (formalMode) return config?.formalTemplate || FORMAL_LETTER_TEMPLATE;
   if (opinionMode) {
@@ -232,7 +233,7 @@ const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
       || /^C1\b/i.test(String(config?.taskType || config?.writingTaskType || "").trim());
     return config?.opinionTemplate || (isC1 ? C1_OPINION_ESSAY_TEMPLATE : OPINION_ESSAY_TEMPLATE);
   }
-  return config?.template || "";
+  return config?.template || (["B2", "C1"].includes(String(config?.level || "").toUpperCase()) ? OPINION_ESSAY_TEMPLATE : "");
 };
 
 const hasUnfilledPlaceholders = (text = "") => /\[[^\]]+\]/.test(String(text || ""));
@@ -281,8 +282,16 @@ export default function GuidedWritingWorkspace({
   const [referenceResult, setReferenceResult] = useState(null);
   const [copyMessage, setCopyMessage] = useState("");
 
-  const opinionMode = isOpinionWritingTask(config);
-  const formalMode = isFormalWritingTask(config);
+  const compactAdvanced = ["B2", "C1"].includes(String(config.level || "").toUpperCase());
+  const explicitType = compactAdvanced ? String(config.writingTaskType || config.taskType || "").toLowerCase() : "";
+  const actualPrompt = compactAdvanced ? String(config.writingTopic || config.prompt || "").toLowerCase() : "";
+  const opinionPattern = /opinion essay|meinungsbeitrag|stellungnahme|erörterung|forumsbeitrag|diskussionsbeitrag|argumentation/;
+  const promptOpinion = opinionPattern.test(actualPrompt);
+  const promptFormal = /(?:schreiben|verfassen) sie (?:eine[nr]? )?(?:formelle[nr]? )?(?:e-mail|brief|nachricht)|sie schreiben (?:eine[nr]? )?(?:formelle[nr]? )?(?:e-mail|brief|nachricht)/.test(actualPrompt);
+  const explicitOpinion = opinionPattern.test(explicitType);
+  const explicitFormal = !explicitOpinion && /formal|formell|e-mail|email|letter|brief/.test(explicitType);
+  const opinionMode = compactAdvanced ? (promptOpinion || (!promptFormal && (explicitOpinion || !explicitFormal))) : isOpinionWritingTask(config);
+  const formalMode = compactAdvanced ? !opinionMode : isFormalWritingTask(config);
   const forcedSingleBoxMode = usesSingleWritingAndAnalysisBox(config);
   const singleBoxMode = formalMode || opinionMode || forcedSingleBoxMode;
   const showPlanningNotes = !isAdvancedWritingLevel(config.level);
@@ -315,7 +324,7 @@ export default function GuidedWritingWorkspace({
     template: templateText,
   });
   const finalEssay = singleBoxMode
-    ? (storedFinalEssay || autoText || templateText)
+    ? (compactAdvanced ? (state.combinedDraftMode === "manual" ? storedFinalEssay : (storedFinalEssay || autoText)) : (storedFinalEssay || autoText || templateText))
     : state.combinedDraftMode === "auto" ? autoText : state.finalEssay;
   const completeCount = questions.filter((question) => question.complete).length;
   const placeholderWarning = hasUnfilledPlaceholders(finalEssay);
@@ -362,7 +371,7 @@ export default function GuidedWritingWorkspace({
       analysisUpdatedAt: "",
       feedbackStale: false,
     }));
-    setCopyMessage("Template inserted. Replace every [placeholder] before analysis.");
+    setCopyMessage(compactAdvanced ? "" : "Template inserted. Replace every [placeholder] before analysis.");
     window.setTimeout(() => combinedDraftRef.current?.focus(), 0);
   };
 
@@ -613,7 +622,7 @@ export default function GuidedWritingWorkspace({
         background: "linear-gradient(180deg,#fff,#f8fafc)",
       }}
     >
-      <header style={{ display: "grid", gap: 6 }}>
+      {!compactAdvanced && <header style={{ display: "grid", gap: 6 }}>
         <span
           style={{
             ...styles.badge,
@@ -656,7 +665,7 @@ export default function GuidedWritingWorkspace({
           {saveLabel}
         </small>
         {saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}
-      </header>
+      </header>}
 
       {!singleBoxMode ? (
         <div style={{ display: "grid", gap: 14 }}>
@@ -784,6 +793,7 @@ export default function GuidedWritingWorkspace({
           gap: 12,
         }}
       >
+        {!compactAdvanced && <>
         <h3 style={{ margin: 0 }}>{singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}</h3>
         <small style={{ color: "#475569", fontWeight: 700 }}>
           {singleBoxMode
@@ -791,7 +801,7 @@ export default function GuidedWritingWorkspace({
             : state.combinedDraftMode === "auto"
               ? "Automatically built from your answers"
               : "You are editing the combined version"}
-        </small>
+        </small></>}
 
         {singleBoxMode && showPlanningNotes ? (
           <div style={{ border: "1px solid #c4b5fd", borderRadius: 14, padding: 12, background: "#faf5ff", display: "grid", gap: 8 }}>
@@ -822,7 +832,9 @@ export default function GuidedWritingWorkspace({
           </div>
         ) : null}
 
-        {singleBoxMode && templateText ? (
+        {compactAdvanced && templateText ? (
+          <button type="button" onClick={() => insertTemplate(templateText)} style={{ ...styles.secondaryButton, width: "fit-content" }}>Insert template</button>
+        ) : !compactAdvanced && singleBoxMode && templateText ? (
           <div style={{ border: "1px solid #fed7aa", borderRadius: 14, padding: 12, background: "#fffbeb", display: "grid", gap: 8 }}>
             <strong>{showPlanningNotes ? "Step 2 · Turn your points into German" : `Redemittel für ${germanTextType}`}</strong>
             <span style={{ color: "#92400e", lineHeight: 1.65 }}>
@@ -841,6 +853,7 @@ export default function GuidedWritingWorkspace({
           ref={combinedDraftRef}
           aria-label={singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}
           value={finalEssay}
+          placeholder={compactAdvanced ? "Schreiben Sie hier Ihren Text …" : undefined}
           onChange={(event) =>
             update((old) => ({
               ...old,
@@ -857,6 +870,7 @@ export default function GuidedWritingWorkspace({
             lineHeight: 1.7,
           }}
         />
+        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
         {placeholderWarning ? (
           <div style={{ border: "1px solid #fecaca", borderRadius: 12, padding: 10, background: "#fff7f7", color: "#991b1b", fontWeight: 800 }}>
             Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text.
