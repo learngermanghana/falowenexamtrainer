@@ -43,7 +43,7 @@ const profiles = {
       "teil-1": section([...choiceItems(4), { number: 5, type: "short", placeholder: "Type the letter name" }], { label: "Phonetic word decoding" }),
       "teil-2": section(choiceItems(5, ["A", "B", "C"]), { label: "du, ihr oder Sie?" }),
       "teil-3": section(choiceItems(5), { label: "Personal pronouns" }),
-      "teil-4": section(shortItems(5, "Write the correct verb form"), { label: "Verb conjugation" }),
+      "teil-4": section(choiceItems(5), { label: "Spelling and letters" }),
       "teil-5": section([], { label: "First sentences", writing: true, placeholder: "Write four German sentences and spell your name." }),
     },
   },
