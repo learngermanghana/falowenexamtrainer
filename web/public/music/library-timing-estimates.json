@@ -2839,6 +2839,4870 @@
       "matchCoverage": 0.95,
       "weakestLineCoverage": 0.8,
       "totalLines": 18
+    },
+    {
+      "objectKey": "music/b1/day-13/Hand in Hand am Rhein.mp3",
+      "trackId": "r2-b1-day-13-b64_SGFuZCBpbiBIYW5kIGFtIFJoZWluLm1wMw",
+      "recordingSha256": "07408de6cd4b64fdcab017c662fa55c88e0a5e5514687b25419a86703e9ed01b",
+      "duration": 223.992,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "lyrics": "Sie trafen sich in Köln, an einem Wintertag,\ner verpasste seinen Zug.\nUnd sie lächelt ihnen Am Ende sieht die\nAuch wenn uns vieles trennt\nWas verloren schien\nKann von neuem beginnen\nEr fand Arbeit im Auslach,\nsie blieb allein zurück.\nAm Anfang lief er täglich an,\noh doch langsam schwammt ihr Glück.\n3 Jahre später kam er heim Sie trafen\nsich am Rhein\nEr nahm sie in den Arm Sie wollte\nbei ihm sein\nAm Ende sieht die Liebe,\nauch wenn uns vieles trennt.\nWas verloren schien,\nkann von neuem beginnen.\nLiebe braucht manchmal Zeit.\nLiebe braucht manchmal Mut, nicht jede Trennung ist\ndas Ende.\nManchmal wird alles gut.\nAm Ende sieht die Liebe,\nauch wenn uns vieles trennt\nWas verloren schien,\nkann von neuem Beginn Oh, die Liebe bleibt\nauch nach langer Zeit Hand in Hand am\nEndlich wieder vereint\nMh, mh, mh, mh, mh, mh, mh, mh,\nmh, mh, mh, mh, mh,",
+      "cues": [
+        {
+          "start": 16.0,
+          "end": 24.14,
+          "text": "Sie trafen sich in Köln, an einem Wintertag,"
+        },
+        {
+          "start": 25.12,
+          "end": 28.72,
+          "text": "er verpasste seinen Zug."
+        },
+        {
+          "start": 30.4,
+          "end": 38.3,
+          "text": "Und sie lächelt ihnen Am Ende sieht die"
+        },
+        {
+          "start": 41.46,
+          "end": 44.04,
+          "text": "Auch wenn uns vieles trennt"
+        },
+        {
+          "start": 46.72,
+          "end": 49.0,
+          "text": "Was verloren schien"
+        },
+        {
+          "start": 50.72,
+          "end": 53.82,
+          "text": "Kann von neuem beginnen"
+        },
+        {
+          "start": 55.62,
+          "end": 59.16,
+          "text": "Er fand Arbeit im Auslach,"
+        },
+        {
+          "start": 59.98,
+          "end": 63.66,
+          "text": "sie blieb allein zurück."
+        },
+        {
+          "start": 65.24,
+          "end": 68.72,
+          "text": "Am Anfang lief er täglich an,"
+        },
+        {
+          "start": 69.98,
+          "end": 73.82,
+          "text": "oh doch langsam schwammt ihr Glück."
+        },
+        {
+          "start": 75.18,
+          "end": 82.48,
+          "text": "3 Jahre später kam er heim Sie trafen"
+        },
+        {
+          "start": 82.48,
+          "end": 83.86,
+          "text": "sich am Rhein"
+        },
+        {
+          "start": 85.4,
+          "end": 91.86,
+          "text": "Er nahm sie in den Arm Sie wollte"
+        },
+        {
+          "start": 91.86,
+          "end": 94.1,
+          "text": "bei ihm sein"
+        },
+        {
+          "start": 95.8,
+          "end": 98.68,
+          "text": "Am Ende sieht die Liebe,"
+        },
+        {
+          "start": 101.6,
+          "end": 103.88,
+          "text": "auch wenn uns vieles trennt."
+        },
+        {
+          "start": 105.92,
+          "end": 108.8,
+          "text": "Was verloren schien,"
+        },
+        {
+          "start": 110.58,
+          "end": 113.64,
+          "text": "kann von neuem beginnen."
+        },
+        {
+          "start": 115.64,
+          "end": 118.8,
+          "text": "Liebe braucht manchmal Zeit."
+        },
+        {
+          "start": 120.32,
+          "end": 127.84,
+          "text": "Liebe braucht manchmal Mut, nicht jede Trennung ist"
+        },
+        {
+          "start": 127.84,
+          "end": 128.84,
+          "text": "das Ende."
+        },
+        {
+          "start": 130.16,
+          "end": 133.64,
+          "text": "Manchmal wird alles gut."
+        },
+        {
+          "start": 155.88,
+          "end": 158.7,
+          "text": "Am Ende sieht die Liebe,"
+        },
+        {
+          "start": 160.02,
+          "end": 163.94,
+          "text": "auch wenn uns vieles trennt"
+        },
+        {
+          "start": 166.04,
+          "end": 168.82,
+          "text": "Was verloren schien,"
+        },
+        {
+          "start": 169.78,
+          "end": 176.2,
+          "text": "kann von neuem Beginn Oh, die Liebe bleibt"
+        },
+        {
+          "start": 176.2,
+          "end": 180.84,
+          "text": "auch nach langer Zeit Hand in Hand am"
+        },
+        {
+          "start": 183.74,
+          "end": 186.58,
+          "text": "Endlich wieder vereint"
+        },
+        {
+          "start": 187.68,
+          "end": 192.66,
+          "text": "Mh, mh, mh, mh, mh, mh, mh, mh,"
+        },
+        {
+          "start": 192.66,
+          "end": 197.14,
+          "text": "mh, mh, mh, mh, mh,"
+        }
+      ],
+      "referenceOnly": true,
+      "transcriptionStatus": "automatic",
+      "wordTimestamps": [
+        {
+          "start": 16.0,
+          "end": 17.4,
+          "text": "Sie"
+        },
+        {
+          "start": 17.4,
+          "end": 17.86,
+          "text": "trafen"
+        },
+        {
+          "start": 17.86,
+          "end": 18.18,
+          "text": "sich"
+        },
+        {
+          "start": 18.18,
+          "end": 18.48,
+          "text": "in"
+        },
+        {
+          "start": 18.48,
+          "end": 20.24,
+          "text": "Köln,"
+        },
+        {
+          "start": 20.24,
+          "end": 22.48,
+          "text": "an"
+        },
+        {
+          "start": 22.48,
+          "end": 22.8,
+          "text": "einem"
+        },
+        {
+          "start": 22.8,
+          "end": 24.14,
+          "text": "Wintertag,"
+        },
+        {
+          "start": 25.12,
+          "end": 27.12,
+          "text": "er"
+        },
+        {
+          "start": 27.12,
+          "end": 27.82,
+          "text": "verpasste"
+        },
+        {
+          "start": 27.82,
+          "end": 28.24,
+          "text": "seinen"
+        },
+        {
+          "start": 28.24,
+          "end": 28.72,
+          "text": "Zug."
+        },
+        {
+          "start": 30.4,
+          "end": 31.8,
+          "text": "Und"
+        },
+        {
+          "start": 31.8,
+          "end": 32.08,
+          "text": "sie"
+        },
+        {
+          "start": 32.08,
+          "end": 32.82,
+          "text": "lächelt"
+        },
+        {
+          "start": 32.82,
+          "end": 33.56,
+          "text": "ihnen"
+        },
+        {
+          "start": 33.56,
+          "end": 36.18,
+          "text": "Am"
+        },
+        {
+          "start": 36.18,
+          "end": 37.7,
+          "text": "Ende"
+        },
+        {
+          "start": 37.7,
+          "end": 37.98,
+          "text": "sieht"
+        },
+        {
+          "start": 37.98,
+          "end": 38.3,
+          "text": "die"
+        },
+        {
+          "start": 41.46,
+          "end": 42.16,
+          "text": "Auch"
+        },
+        {
+          "start": 42.16,
+          "end": 42.52,
+          "text": "wenn"
+        },
+        {
+          "start": 42.52,
+          "end": 42.76,
+          "text": "uns"
+        },
+        {
+          "start": 42.76,
+          "end": 43.34,
+          "text": "vieles"
+        },
+        {
+          "start": 43.34,
+          "end": 44.04,
+          "text": "trennt"
+        },
+        {
+          "start": 46.72,
+          "end": 47.48,
+          "text": "Was"
+        },
+        {
+          "start": 47.48,
+          "end": 48.16,
+          "text": "verloren"
+        },
+        {
+          "start": 48.16,
+          "end": 49.0,
+          "text": "schien"
+        },
+        {
+          "start": 50.72,
+          "end": 51.7,
+          "text": "Kann"
+        },
+        {
+          "start": 51.7,
+          "end": 52.1,
+          "text": "von"
+        },
+        {
+          "start": 52.1,
+          "end": 53.06,
+          "text": "neuem"
+        },
+        {
+          "start": 53.06,
+          "end": 53.82,
+          "text": "beginnen"
+        },
+        {
+          "start": 55.62,
+          "end": 57.02,
+          "text": "Er"
+        },
+        {
+          "start": 57.02,
+          "end": 57.28,
+          "text": "fand"
+        },
+        {
+          "start": 57.28,
+          "end": 57.88,
+          "text": "Arbeit"
+        },
+        {
+          "start": 57.88,
+          "end": 58.26,
+          "text": "im"
+        },
+        {
+          "start": 58.26,
+          "end": 59.16,
+          "text": "Auslach,"
+        },
+        {
+          "start": 59.98,
+          "end": 61.68,
+          "text": "sie"
+        },
+        {
+          "start": 61.68,
+          "end": 62.42,
+          "text": "blieb"
+        },
+        {
+          "start": 62.42,
+          "end": 62.92,
+          "text": "allein"
+        },
+        {
+          "start": 62.92,
+          "end": 63.66,
+          "text": "zurück."
+        },
+        {
+          "start": 65.24,
+          "end": 66.64,
+          "text": "Am"
+        },
+        {
+          "start": 66.64,
+          "end": 66.92,
+          "text": "Anfang"
+        },
+        {
+          "start": 66.92,
+          "end": 67.54,
+          "text": "lief"
+        },
+        {
+          "start": 67.54,
+          "end": 67.68,
+          "text": "er"
+        },
+        {
+          "start": 67.68,
+          "end": 68.16,
+          "text": "täglich"
+        },
+        {
+          "start": 68.16,
+          "end": 68.72,
+          "text": "an,"
+        },
+        {
+          "start": 69.98,
+          "end": 70.44,
+          "text": "oh"
+        },
+        {
+          "start": 70.44,
+          "end": 71.34,
+          "text": "doch"
+        },
+        {
+          "start": 71.34,
+          "end": 72.06,
+          "text": "langsam"
+        },
+        {
+          "start": 72.06,
+          "end": 73.2,
+          "text": "schwammt"
+        },
+        {
+          "start": 73.2,
+          "end": 73.36,
+          "text": "ihr"
+        },
+        {
+          "start": 73.36,
+          "end": 73.82,
+          "text": "Glück."
+        },
+        {
+          "start": 75.18,
+          "end": 76.38,
+          "text": "3"
+        },
+        {
+          "start": 76.38,
+          "end": 76.76,
+          "text": "Jahre"
+        },
+        {
+          "start": 76.76,
+          "end": 77.22,
+          "text": "später"
+        },
+        {
+          "start": 77.22,
+          "end": 77.98,
+          "text": "kam"
+        },
+        {
+          "start": 77.98,
+          "end": 78.2,
+          "text": "er"
+        },
+        {
+          "start": 78.2,
+          "end": 78.84,
+          "text": "heim"
+        },
+        {
+          "start": 78.84,
+          "end": 81.3,
+          "text": "Sie"
+        },
+        {
+          "start": 81.3,
+          "end": 82.48,
+          "text": "trafen"
+        },
+        {
+          "start": 82.48,
+          "end": 82.88,
+          "text": "sich"
+        },
+        {
+          "start": 82.88,
+          "end": 83.26,
+          "text": "am"
+        },
+        {
+          "start": 83.26,
+          "end": 83.86,
+          "text": "Rhein"
+        },
+        {
+          "start": 85.4,
+          "end": 86.6,
+          "text": "Er"
+        },
+        {
+          "start": 86.6,
+          "end": 86.86,
+          "text": "nahm"
+        },
+        {
+          "start": 86.86,
+          "end": 87.24,
+          "text": "sie"
+        },
+        {
+          "start": 87.24,
+          "end": 87.96,
+          "text": "in"
+        },
+        {
+          "start": 87.96,
+          "end": 88.2,
+          "text": "den"
+        },
+        {
+          "start": 88.2,
+          "end": 88.78,
+          "text": "Arm"
+        },
+        {
+          "start": 88.78,
+          "end": 91.52,
+          "text": "Sie"
+        },
+        {
+          "start": 91.52,
+          "end": 91.86,
+          "text": "wollte"
+        },
+        {
+          "start": 91.86,
+          "end": 92.48,
+          "text": "bei"
+        },
+        {
+          "start": 92.48,
+          "end": 92.98,
+          "text": "ihm"
+        },
+        {
+          "start": 92.98,
+          "end": 94.1,
+          "text": "sein"
+        },
+        {
+          "start": 95.8,
+          "end": 97.2,
+          "text": "Am"
+        },
+        {
+          "start": 97.2,
+          "end": 97.54,
+          "text": "Ende"
+        },
+        {
+          "start": 97.54,
+          "end": 97.84,
+          "text": "sieht"
+        },
+        {
+          "start": 97.84,
+          "end": 98.16,
+          "text": "die"
+        },
+        {
+          "start": 98.16,
+          "end": 98.68,
+          "text": "Liebe,"
+        },
+        {
+          "start": 101.6,
+          "end": 102.06,
+          "text": "auch"
+        },
+        {
+          "start": 102.06,
+          "end": 102.38,
+          "text": "wenn"
+        },
+        {
+          "start": 102.38,
+          "end": 102.62,
+          "text": "uns"
+        },
+        {
+          "start": 102.62,
+          "end": 103.22,
+          "text": "vieles"
+        },
+        {
+          "start": 103.22,
+          "end": 103.88,
+          "text": "trennt."
+        },
+        {
+          "start": 105.92,
+          "end": 107.32,
+          "text": "Was"
+        },
+        {
+          "start": 107.32,
+          "end": 108.06,
+          "text": "verloren"
+        },
+        {
+          "start": 108.06,
+          "end": 108.8,
+          "text": "schien,"
+        },
+        {
+          "start": 110.58,
+          "end": 111.54,
+          "text": "kann"
+        },
+        {
+          "start": 111.54,
+          "end": 112.02,
+          "text": "von"
+        },
+        {
+          "start": 112.02,
+          "end": 113.0,
+          "text": "neuem"
+        },
+        {
+          "start": 113.0,
+          "end": 113.64,
+          "text": "beginnen."
+        },
+        {
+          "start": 115.64,
+          "end": 116.72,
+          "text": "Liebe"
+        },
+        {
+          "start": 116.72,
+          "end": 117.34,
+          "text": "braucht"
+        },
+        {
+          "start": 117.34,
+          "end": 118.14,
+          "text": "manchmal"
+        },
+        {
+          "start": 118.14,
+          "end": 118.8,
+          "text": "Zeit."
+        },
+        {
+          "start": 120.32,
+          "end": 121.72,
+          "text": "Liebe"
+        },
+        {
+          "start": 121.72,
+          "end": 122.3,
+          "text": "braucht"
+        },
+        {
+          "start": 122.3,
+          "end": 123.06,
+          "text": "manchmal"
+        },
+        {
+          "start": 123.06,
+          "end": 124.22,
+          "text": "Mut,"
+        },
+        {
+          "start": 124.34,
+          "end": 125.74,
+          "text": "nicht"
+        },
+        {
+          "start": 125.74,
+          "end": 126.18,
+          "text": "jede"
+        },
+        {
+          "start": 126.18,
+          "end": 127.06,
+          "text": "Trennung"
+        },
+        {
+          "start": 127.06,
+          "end": 127.84,
+          "text": "ist"
+        },
+        {
+          "start": 127.84,
+          "end": 128.16,
+          "text": "das"
+        },
+        {
+          "start": 128.16,
+          "end": 128.84,
+          "text": "Ende."
+        },
+        {
+          "start": 130.16,
+          "end": 131.56,
+          "text": "Manchmal"
+        },
+        {
+          "start": 131.56,
+          "end": 132.64,
+          "text": "wird"
+        },
+        {
+          "start": 132.64,
+          "end": 133.1,
+          "text": "alles"
+        },
+        {
+          "start": 133.1,
+          "end": 133.64,
+          "text": "gut."
+        },
+        {
+          "start": 155.88,
+          "end": 157.24,
+          "text": "Am"
+        },
+        {
+          "start": 157.24,
+          "end": 157.6,
+          "text": "Ende"
+        },
+        {
+          "start": 157.6,
+          "end": 157.84,
+          "text": "sieht"
+        },
+        {
+          "start": 157.84,
+          "end": 158.2,
+          "text": "die"
+        },
+        {
+          "start": 158.2,
+          "end": 158.7,
+          "text": "Liebe,"
+        },
+        {
+          "start": 160.02,
+          "end": 162.1,
+          "text": "auch"
+        },
+        {
+          "start": 162.1,
+          "end": 162.4,
+          "text": "wenn"
+        },
+        {
+          "start": 162.4,
+          "end": 162.64,
+          "text": "uns"
+        },
+        {
+          "start": 162.64,
+          "end": 163.26,
+          "text": "vieles"
+        },
+        {
+          "start": 163.26,
+          "end": 163.94,
+          "text": "trennt"
+        },
+        {
+          "start": 166.04,
+          "end": 167.4,
+          "text": "Was"
+        },
+        {
+          "start": 167.4,
+          "end": 168.06,
+          "text": "verloren"
+        },
+        {
+          "start": 168.06,
+          "end": 168.82,
+          "text": "schien,"
+        },
+        {
+          "start": 169.78,
+          "end": 171.62,
+          "text": "kann"
+        },
+        {
+          "start": 171.62,
+          "end": 172.1,
+          "text": "von"
+        },
+        {
+          "start": 172.1,
+          "end": 173.06,
+          "text": "neuem"
+        },
+        {
+          "start": 173.06,
+          "end": 173.88,
+          "text": "Beginn"
+        },
+        {
+          "start": 173.88,
+          "end": 175.0,
+          "text": "Oh,"
+        },
+        {
+          "start": 175.14,
+          "end": 175.26,
+          "text": "die"
+        },
+        {
+          "start": 175.26,
+          "end": 175.74,
+          "text": "Liebe"
+        },
+        {
+          "start": 175.74,
+          "end": 176.2,
+          "text": "bleibt"
+        },
+        {
+          "start": 176.2,
+          "end": 177.64,
+          "text": "auch"
+        },
+        {
+          "start": 177.64,
+          "end": 177.94,
+          "text": "nach"
+        },
+        {
+          "start": 177.94,
+          "end": 178.4,
+          "text": "langer"
+        },
+        {
+          "start": 178.4,
+          "end": 178.86,
+          "text": "Zeit"
+        },
+        {
+          "start": 178.86,
+          "end": 179.92,
+          "text": "Hand"
+        },
+        {
+          "start": 179.92,
+          "end": 180.18,
+          "text": "in"
+        },
+        {
+          "start": 180.18,
+          "end": 180.52,
+          "text": "Hand"
+        },
+        {
+          "start": 180.52,
+          "end": 180.84,
+          "text": "am"
+        },
+        {
+          "start": 183.74,
+          "end": 184.66,
+          "text": "Endlich"
+        },
+        {
+          "start": 184.66,
+          "end": 185.4,
+          "text": "wieder"
+        },
+        {
+          "start": 185.4,
+          "end": 186.58,
+          "text": "vereint"
+        },
+        {
+          "start": 187.68,
+          "end": 188.6,
+          "text": "Mh,"
+        },
+        {
+          "start": 188.6,
+          "end": 189.16,
+          "text": "mh,"
+        },
+        {
+          "start": 189.22,
+          "end": 189.54,
+          "text": "mh,"
+        },
+        {
+          "start": 189.54,
+          "end": 189.94,
+          "text": "mh,"
+        },
+        {
+          "start": 189.98,
+          "end": 190.12,
+          "text": "mh,"
+        },
+        {
+          "start": 190.16,
+          "end": 190.28,
+          "text": "mh,"
+        },
+        {
+          "start": 190.38,
+          "end": 190.58,
+          "text": "mh,"
+        },
+        {
+          "start": 190.64,
+          "end": 192.66,
+          "text": "mh,"
+        },
+        {
+          "start": 192.66,
+          "end": 194.3,
+          "text": "mh,"
+        },
+        {
+          "start": 194.3,
+          "end": 195.04,
+          "text": "mh,"
+        },
+        {
+          "start": 195.04,
+          "end": 195.16,
+          "text": "mh,"
+        },
+        {
+          "start": 195.16,
+          "end": 195.28,
+          "text": "mh,"
+        },
+        {
+          "start": 195.4,
+          "end": 197.14,
+          "text": "mh,"
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b1/day-14/Lernen an jedem Ort.mp3",
+      "trackId": "r2-b1-day-14-b64_TGVybmVuIGFuIGplZGVtIE9ydC5tcDM",
+      "recordingSha256": "f7e5041500bdf2d246187ca0cc6b86a361a19fefaf20d47e0c775f12d60a1ac1",
+      "duration": 126.0,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "assignmentKey": "B1-5.14",
+      "draftTitle": "Lernen an jedem Ort",
+      "lyrics": "[Verse 1]\nLetztes Jahr begann mein Kurs,\njeden Abend nach der Arbeit.\nMit dem Fahrrad fuhr ich hin,\nmeine Bücher stets dabei.\nWir saßen alle in der Klasse,\nlernten Wörter, schrieben Texte.\nWenn ich etwas nicht verstand,\nhalf mir jemand nebenan.\n[Chorus]\nHeute hier, morgen dort,\nlernen kann ich an jedem Ort.\nOb allein oder zu zweit,\nfür mein Ziel nehm ich mir Zeit.\n[Verse 2]\nEines Tages kam ich spät,\ndenn ich musste länger arbeiten.\nMein Lehrer gab mir einen Tipp:\n„Du kannst auch online lernen.“\nAm Anfang fand ich alles leicht,\nich konnte überall lernen.\nDoch ohne meine Klassenfreunde\nfehlte mir die Motivation.\n[Chorus]\nHeute hier, morgen dort,\nlernen kann ich an jedem Ort.\nOb allein oder zu zweit,\nfür mein Ziel nehm ich mir Zeit.\nMit dem Bildschirm, mit dem Buch,\nbeides hilft mir beim Versuch.\nMal zu Hause, mal im Raum,\njeden Tag verfolg ich meinen Traum.\n[Outro]\nOb digital oder traditionell,\nich lerne weiter, langsam oder schnell.",
+      "cues": [
+        {
+          "start": 17.7,
+          "end": 19.88,
+          "text": "Letztes Jahr begann mein Kurs,"
+        },
+        {
+          "start": 19.88,
+          "end": 21.46,
+          "text": "jeden Abend nach der Arbeit."
+        },
+        {
+          "start": 21.46,
+          "end": 25.0,
+          "text": "Mit dem Fahrrad fuhr ich hin,"
+        },
+        {
+          "start": 25.0,
+          "end": 26.92,
+          "text": "meine Bücher stets dabei."
+        },
+        {
+          "start": 26.92,
+          "end": 29.6,
+          "text": "Wir saßen alle in der Klasse,"
+        },
+        {
+          "start": 29.6,
+          "end": 32.38,
+          "text": "lernten Wörter, schrieben Texte."
+        },
+        {
+          "start": 32.66,
+          "end": 34.24,
+          "text": "Wenn ich etwas nicht verstand,"
+        },
+        {
+          "start": 34.24,
+          "end": 35.66,
+          "text": "half mir jemand nebenan."
+        },
+        {
+          "start": 37.0,
+          "end": 38.7,
+          "text": "Heute hier, morgen dort,"
+        },
+        {
+          "start": 39.3,
+          "end": 41.64,
+          "text": "lernen kann ich an jedem Ort."
+        },
+        {
+          "start": 41.64,
+          "end": 44.22,
+          "text": "Ob allein oder zu zweit,"
+        },
+        {
+          "start": 44.22,
+          "end": 46.58,
+          "text": "für mein Ziel nehm ich mir Zeit."
+        },
+        {
+          "start": 56.6,
+          "end": 58.3,
+          "text": "Eines Tages kam ich spät,"
+        },
+        {
+          "start": 59.28,
+          "end": 60.7,
+          "text": "denn ich musste länger arbeiten."
+        },
+        {
+          "start": 60.7,
+          "end": 63.42,
+          "text": "Mein Lehrer gab mir einen Tipp:"
+        },
+        {
+          "start": 64.0,
+          "end": 65.54,
+          "text": "„Du kannst auch online lernen.“"
+        },
+        {
+          "start": 65.54,
+          "end": 68.32,
+          "text": "Am Anfang fand ich alles leicht,"
+        },
+        {
+          "start": 68.82,
+          "end": 70.88,
+          "text": "ich konnte überall lernen."
+        },
+        {
+          "start": 70.88,
+          "end": 73.2,
+          "text": "Doch ohne meine Klassenfreunde"
+        },
+        {
+          "start": 73.2,
+          "end": 75.28,
+          "text": "fehlte mir die Motivation."
+        },
+        {
+          "start": 76.0,
+          "end": 77.6,
+          "text": "Heute hier, morgen dort,"
+        },
+        {
+          "start": 78.0,
+          "end": 80.68,
+          "text": "lernen kann ich an jedem Ort."
+        },
+        {
+          "start": 80.68,
+          "end": 83.18,
+          "text": "Ob allein oder zu zweit,"
+        },
+        {
+          "start": 83.2,
+          "end": 85.5,
+          "text": "für mein Ziel nehm ich mir Zeit."
+        },
+        {
+          "start": 85.5,
+          "end": 87.92,
+          "text": "Mit dem Bildschirm, mit dem Buch,"
+        },
+        {
+          "start": 88.76,
+          "end": 90.38,
+          "text": "beides hilft mir beim Versuch."
+        },
+        {
+          "start": 90.38,
+          "end": 92.58,
+          "text": "Mal zu Hause, mal im Raum,"
+        },
+        {
+          "start": 92.58,
+          "end": 96.58,
+          "text": "jeden Tag verfolg ich meinen Traum."
+        },
+        {
+          "start": 111.18,
+          "end": 113.34,
+          "text": "Ob digital oder traditionell,"
+        },
+        {
+          "start": 114.82,
+          "end": 119.82,
+          "text": "ich lerne weiter, langsam oder schnell."
+        }
+      ],
+      "matchCoverage": 0.832,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 30
+    },
+    {
+      "objectKey": "music/c1/day-05/Was morgen zählt.mp3",
+      "trackId": "r2-c1-day-05-b64_V2FzIG1vcmdlbiB6w6RobHQubXAz",
+      "recordingSha256": "fc9d22680278fc71035427fa455cfb84e7f26a15d77867117e07b1aae04c8684",
+      "duration": 136.824,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "referenceOnly": true,
+      "assignmentKey": "C1-1.5",
+      "draftTitle": "Was morgen zählt",
+      "lyrics": "[Verse 1]\nDie Stellen bleiben unbesetzt,\nder Arbeitsmarkt gerät unter Druck.\nWer heute auf Weiterbildung setzt,\nblickt morgen voller Mut zurück.\n\n[Chorus]\nWas morgen zählt, ist, was wir lernen.\nNeue Wege, neue Perspektiven.\nWas morgen zählt, ist unser Wissen.\nWir dürfen keine Chance missen.\n\n[Verse 2]\nWährend die Nachfrage weiter steigt,\nfehlt es an qualifiziertem Personal.\nDer demografische Wandel zeigt,\nWeiterbildung ist zentral.\n\nAnstatt nur auf Nachwuchs zu warten,\nsollten Betriebe Chancen schaffen.\nWer gezielt in Bildung investiert,\nprofitiert von dem, was daraus wird.\n\n[Chorus]\nWas morgen zählt, ist, was wir lernen.\nNeue Wege, neue Perspektiven.\nWas morgen zählt, ist unser Wissen.\nWir dürfen keine Chance missen.\n\nOb Umschulung oder Qualifikation,\nBildung bleibt die beste Investition.\nWas morgen zählt, liegt in unserer Hand.\nGemeinsam stärken wir das Land.\n\n[Outro]\nLebenslang lernen, bereit für den Wandel.\nDie Zukunft entsteht durch unser Handeln.",
+      "cues": [
+        {
+          "start": 12.37,
+          "end": 14.19,
+          "text": "Die Stellen bleiben unbesetzt,"
+        },
+        {
+          "start": 14.25,
+          "end": 17.43,
+          "text": "der Arbeitsmarkt gerät unter Druck."
+        },
+        {
+          "start": 18.49,
+          "end": 20.89,
+          "text": "Wer heute auf Weiterbildung setzt,"
+        },
+        {
+          "start": 21.89,
+          "end": 23.95,
+          "text": "blickt morgen voller Mut zurück."
+        },
+        {
+          "start": 25.17,
+          "end": 27.95,
+          "text": "Was morgen zählt, ist, was wir lernen."
+        },
+        {
+          "start": 28.65,
+          "end": 32.61,
+          "text": "Neue Wege, neue Perspektiven."
+        },
+        {
+          "start": 32.61,
+          "end": 34.71,
+          "text": "Was morgen zählt, ist unser Wissen."
+        },
+        {
+          "start": 35.31,
+          "end": 38.01,
+          "text": "Wir dürfen keine Chance missen."
+        },
+        {
+          "start": 39.77,
+          "end": 43.47,
+          "text": "Während die Nachfrage weiter steigt,"
+        },
+        {
+          "start": 43.47,
+          "end": 46.11,
+          "text": "fehlt es an qualifiziertem Personal."
+        },
+        {
+          "start": 46.77,
+          "end": 49.67,
+          "text": "Der demografische Wandel zeigt,"
+        },
+        {
+          "start": 50.95,
+          "end": 52.86,
+          "text": "Weiterbildung ist zentral."
+        },
+        {
+          "start": 53.29,
+          "end": 56.57,
+          "text": "Anstatt nur auf Nachwuchs zu warten,"
+        },
+        {
+          "start": 56.93,
+          "end": 59.85,
+          "text": "sollten Betriebe Chancen schaffen."
+        },
+        {
+          "start": 59.85,
+          "end": 63.39,
+          "text": "Wer gezielt in Bildung investiert,"
+        },
+        {
+          "start": 63.89,
+          "end": 66.95,
+          "text": "profitiert von dem, was daraus wird."
+        },
+        {
+          "start": 66.95,
+          "end": 69.07,
+          "text": "Was morgen zählt, ist, was wir lernen."
+        },
+        {
+          "start": 69.07,
+          "end": 73.79,
+          "text": "Neue Wege, neue Perspektiven."
+        },
+        {
+          "start": 73.79,
+          "end": 75.89,
+          "text": "Was morgen zählt, ist unser Wissen."
+        },
+        {
+          "start": 75.89,
+          "end": 79.13,
+          "text": "Wir dürfen keine Chance missen."
+        },
+        {
+          "start": 80.88,
+          "end": 84.32,
+          "text": "Ob Umschulung oder Qualifikation,"
+        },
+        {
+          "start": 84.35,
+          "end": 87.43,
+          "text": "Bildung bleibt die beste Investition."
+        },
+        {
+          "start": 87.43,
+          "end": 89.73,
+          "text": "Was morgen zählt, liegt in unserer Hand."
+        },
+        {
+          "start": 91.84,
+          "end": 94.46,
+          "text": "Gemeinsam stärken wir das Land."
+        },
+        {
+          "start": 95.04,
+          "end": 99.22,
+          "text": "Lebenslang lernen, bereit für den Wandel."
+        },
+        {
+          "start": 101.48,
+          "end": 106.56,
+          "text": "Die Zukunft entsteht durch unser Handeln."
+        }
+      ],
+      "matchCoverage": 0.903,
+      "weakestLineCoverage": 0.5,
+      "totalLines": 26
+    },
+    {
+      "objectKey": "music/b1/day-06/Stadt oder Land.mp3",
+      "trackId": "r2-b1-day-06-b64_U3RhZHQgb2RlciBMYW5kLm1wMw",
+      "recordingSha256": "83ef72a569db83cec60ea105473df01cbbec3f7ec8b5a0e3223cc1df214eae8a",
+      "duration": 196.8,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "lyrics": "Wo fühlst du dich zu Hause?\nIn der Stadt ist immer was los, die\nHäuser sind modern und pros,\nes gibt vieles, Was mir gefällt\nMenschen aus der ganzen Welt Stadt, Tod, Allland\nWo fühl ich mich wo?\nWo fühl ich mich zu Haus?\nAuf dem Land ist es ruhiger und das\nLeben oft günstiger Ich mag die Luft, die\nsauber ist und die Natur, die man vermisst\nDie Stadt hat mehr zu bieten,\ndoch oft sind höher die Mieten.\nIch suche einen Ort für mich,\nan dem ich wirklich glücklich bin.\nStadt oder Land,\nwo fühle ich mich wohl?\nStadt oder Land,\nwo fühle ich mich zu Haus?\nHier die Straßen,\ndort die Natur Hier das Leben, dort die\nRuhe pur Stadt oder Land,\nwo fühle ich mich zu Haus?\nOb in der Stadt,\nauf dem Land?\nMein Glück liegt in meiner Hand",
+      "cues": [
+        {
+          "start": 15.42,
+          "end": 17.94,
+          "text": "Wo fühlst du dich zu Hause?"
+        },
+        {
+          "start": 34.02,
+          "end": 40.06,
+          "text": "In der Stadt ist immer was los, die"
+        },
+        {
+          "start": 40.06,
+          "end": 42.26,
+          "text": "Häuser sind modern und pros,"
+        },
+        {
+          "start": 43.8,
+          "end": 47.86,
+          "text": "es gibt vieles, Was mir gefällt"
+        },
+        {
+          "start": 50.26,
+          "end": 55.48,
+          "text": "Menschen aus der ganzen Welt Stadt, Tod, Allland"
+        },
+        {
+          "start": 58.14,
+          "end": 60.8,
+          "text": "Wo fühl ich mich wo?"
+        },
+        {
+          "start": 69.26,
+          "end": 71.66,
+          "text": "Wo fühl ich mich zu Haus?"
+        },
+        {
+          "start": 76.92,
+          "end": 83.44,
+          "text": "Auf dem Land ist es ruhiger und das"
+        },
+        {
+          "start": 83.44,
+          "end": 89.44,
+          "text": "Leben oft günstiger Ich mag die Luft, die"
+        },
+        {
+          "start": 89.44,
+          "end": 96.56,
+          "text": "sauber ist und die Natur, die man vermisst"
+        },
+        {
+          "start": 96.56,
+          "end": 101.26,
+          "text": "Die Stadt hat mehr zu bieten,"
+        },
+        {
+          "start": 101.94,
+          "end": 106.62,
+          "text": "doch oft sind höher die Mieten."
+        },
+        {
+          "start": 108.46,
+          "end": 112.34,
+          "text": "Ich suche einen Ort für mich,"
+        },
+        {
+          "start": 113.94,
+          "end": 117.38,
+          "text": "an dem ich wirklich glücklich bin."
+        },
+        {
+          "start": 117.38,
+          "end": 119.82,
+          "text": "Stadt oder Land,"
+        },
+        {
+          "start": 120.98,
+          "end": 125.32,
+          "text": "wo fühle ich mich wohl?"
+        },
+        {
+          "start": 127.98,
+          "end": 130.66,
+          "text": "Stadt oder Land,"
+        },
+        {
+          "start": 131.7,
+          "end": 136.22,
+          "text": "wo fühle ich mich zu Haus?"
+        },
+        {
+          "start": 141.06,
+          "end": 142.84,
+          "text": "Hier die Straßen,"
+        },
+        {
+          "start": 143.5,
+          "end": 149.28,
+          "text": "dort die Natur Hier das Leben, dort die"
+        },
+        {
+          "start": 149.28,
+          "end": 154.92,
+          "text": "Ruhe pur Stadt oder Land,"
+        },
+        {
+          "start": 156.0,
+          "end": 160.62,
+          "text": "wo fühle ich mich zu Haus?"
+        },
+        {
+          "start": 163.18,
+          "end": 165.72,
+          "text": "Ob in der Stadt,"
+        },
+        {
+          "start": 167.12,
+          "end": 168.88,
+          "text": "auf dem Land?"
+        },
+        {
+          "start": 174.3,
+          "end": 179.36,
+          "text": "Mein Glück liegt in meiner Hand"
+        }
+      ],
+      "referenceOnly": true,
+      "transcriptionStatus": "automatic",
+      "wordTimestamps": [
+        {
+          "start": 15.42,
+          "end": 16.26,
+          "text": "Wo"
+        },
+        {
+          "start": 16.26,
+          "end": 16.78,
+          "text": "fühlst"
+        },
+        {
+          "start": 16.78,
+          "end": 16.92,
+          "text": "du"
+        },
+        {
+          "start": 16.92,
+          "end": 17.18,
+          "text": "dich"
+        },
+        {
+          "start": 17.18,
+          "end": 17.52,
+          "text": "zu"
+        },
+        {
+          "start": 17.52,
+          "end": 17.94,
+          "text": "Hause?"
+        },
+        {
+          "start": 34.02,
+          "end": 34.82,
+          "text": "In"
+        },
+        {
+          "start": 34.82,
+          "end": 35.04,
+          "text": "der"
+        },
+        {
+          "start": 35.04,
+          "end": 35.38,
+          "text": "Stadt"
+        },
+        {
+          "start": 35.38,
+          "end": 35.74,
+          "text": "ist"
+        },
+        {
+          "start": 35.74,
+          "end": 36.06,
+          "text": "immer"
+        },
+        {
+          "start": 36.06,
+          "end": 36.34,
+          "text": "was"
+        },
+        {
+          "start": 36.34,
+          "end": 37.18,
+          "text": "los,"
+        },
+        {
+          "start": 37.58,
+          "end": 40.06,
+          "text": "die"
+        },
+        {
+          "start": 40.06,
+          "end": 40.38,
+          "text": "Häuser"
+        },
+        {
+          "start": 40.38,
+          "end": 40.78,
+          "text": "sind"
+        },
+        {
+          "start": 40.78,
+          "end": 41.36,
+          "text": "modern"
+        },
+        {
+          "start": 41.36,
+          "end": 41.78,
+          "text": "und"
+        },
+        {
+          "start": 41.78,
+          "end": 42.26,
+          "text": "pros,"
+        },
+        {
+          "start": 43.8,
+          "end": 45.52,
+          "text": "es"
+        },
+        {
+          "start": 45.52,
+          "end": 45.7,
+          "text": "gibt"
+        },
+        {
+          "start": 45.7,
+          "end": 46.34,
+          "text": "vieles,"
+        },
+        {
+          "start": 46.34,
+          "end": 46.54,
+          "text": "Was"
+        },
+        {
+          "start": 46.54,
+          "end": 46.86,
+          "text": "mir"
+        },
+        {
+          "start": 46.86,
+          "end": 47.86,
+          "text": "gefällt"
+        },
+        {
+          "start": 50.26,
+          "end": 50.76,
+          "text": "Menschen"
+        },
+        {
+          "start": 50.76,
+          "end": 51.28,
+          "text": "aus"
+        },
+        {
+          "start": 51.28,
+          "end": 51.58,
+          "text": "der"
+        },
+        {
+          "start": 51.58,
+          "end": 52.04,
+          "text": "ganzen"
+        },
+        {
+          "start": 52.04,
+          "end": 53.04,
+          "text": "Welt"
+        },
+        {
+          "start": 53.04,
+          "end": 54.02,
+          "text": "Stadt,"
+        },
+        {
+          "start": 54.22,
+          "end": 54.5,
+          "text": "Tod,"
+        },
+        {
+          "start": 54.66,
+          "end": 55.48,
+          "text": "Allland"
+        },
+        {
+          "start": 58.14,
+          "end": 58.64,
+          "text": "Wo"
+        },
+        {
+          "start": 58.64,
+          "end": 59.64,
+          "text": "fühl"
+        },
+        {
+          "start": 59.64,
+          "end": 59.86,
+          "text": "ich"
+        },
+        {
+          "start": 59.86,
+          "end": 60.08,
+          "text": "mich"
+        },
+        {
+          "start": 60.08,
+          "end": 60.8,
+          "text": "wo?"
+        },
+        {
+          "start": 69.26,
+          "end": 69.76,
+          "text": "Wo"
+        },
+        {
+          "start": 69.76,
+          "end": 70.22,
+          "text": "fühl"
+        },
+        {
+          "start": 70.22,
+          "end": 70.44,
+          "text": "ich"
+        },
+        {
+          "start": 70.44,
+          "end": 70.66,
+          "text": "mich"
+        },
+        {
+          "start": 70.66,
+          "end": 71.04,
+          "text": "zu"
+        },
+        {
+          "start": 71.04,
+          "end": 71.66,
+          "text": "Haus?"
+        },
+        {
+          "start": 76.92,
+          "end": 77.84,
+          "text": "Auf"
+        },
+        {
+          "start": 77.84,
+          "end": 78.12,
+          "text": "dem"
+        },
+        {
+          "start": 78.12,
+          "end": 78.6,
+          "text": "Land"
+        },
+        {
+          "start": 78.6,
+          "end": 79.16,
+          "text": "ist"
+        },
+        {
+          "start": 79.16,
+          "end": 79.36,
+          "text": "es"
+        },
+        {
+          "start": 79.36,
+          "end": 79.98,
+          "text": "ruhiger"
+        },
+        {
+          "start": 79.98,
+          "end": 83.16,
+          "text": "und"
+        },
+        {
+          "start": 83.16,
+          "end": 83.44,
+          "text": "das"
+        },
+        {
+          "start": 83.44,
+          "end": 83.82,
+          "text": "Leben"
+        },
+        {
+          "start": 83.82,
+          "end": 84.2,
+          "text": "oft"
+        },
+        {
+          "start": 84.2,
+          "end": 85.0,
+          "text": "günstiger"
+        },
+        {
+          "start": 85.0,
+          "end": 86.76,
+          "text": "Ich"
+        },
+        {
+          "start": 86.76,
+          "end": 87.0,
+          "text": "mag"
+        },
+        {
+          "start": 87.0,
+          "end": 87.36,
+          "text": "die"
+        },
+        {
+          "start": 87.36,
+          "end": 87.84,
+          "text": "Luft,"
+        },
+        {
+          "start": 88.22,
+          "end": 89.44,
+          "text": "die"
+        },
+        {
+          "start": 89.44,
+          "end": 89.88,
+          "text": "sauber"
+        },
+        {
+          "start": 89.88,
+          "end": 90.5,
+          "text": "ist"
+        },
+        {
+          "start": 90.5,
+          "end": 93.5,
+          "text": "und"
+        },
+        {
+          "start": 93.5,
+          "end": 93.72,
+          "text": "die"
+        },
+        {
+          "start": 93.72,
+          "end": 94.08,
+          "text": "Natur,"
+        },
+        {
+          "start": 94.08,
+          "end": 94.54,
+          "text": "die"
+        },
+        {
+          "start": 94.54,
+          "end": 94.9,
+          "text": "man"
+        },
+        {
+          "start": 94.9,
+          "end": 96.56,
+          "text": "vermisst"
+        },
+        {
+          "start": 96.56,
+          "end": 98.86,
+          "text": "Die"
+        },
+        {
+          "start": 98.86,
+          "end": 99.06,
+          "text": "Stadt"
+        },
+        {
+          "start": 99.06,
+          "end": 99.36,
+          "text": "hat"
+        },
+        {
+          "start": 99.36,
+          "end": 99.82,
+          "text": "mehr"
+        },
+        {
+          "start": 99.82,
+          "end": 100.66,
+          "text": "zu"
+        },
+        {
+          "start": 100.66,
+          "end": 101.26,
+          "text": "bieten,"
+        },
+        {
+          "start": 101.94,
+          "end": 104.28,
+          "text": "doch"
+        },
+        {
+          "start": 104.28,
+          "end": 104.56,
+          "text": "oft"
+        },
+        {
+          "start": 104.56,
+          "end": 104.82,
+          "text": "sind"
+        },
+        {
+          "start": 104.82,
+          "end": 105.5,
+          "text": "höher"
+        },
+        {
+          "start": 105.5,
+          "end": 106.0,
+          "text": "die"
+        },
+        {
+          "start": 106.0,
+          "end": 106.62,
+          "text": "Mieten."
+        },
+        {
+          "start": 108.46,
+          "end": 109.68,
+          "text": "Ich"
+        },
+        {
+          "start": 109.68,
+          "end": 110.14,
+          "text": "suche"
+        },
+        {
+          "start": 110.14,
+          "end": 110.58,
+          "text": "einen"
+        },
+        {
+          "start": 110.58,
+          "end": 111.24,
+          "text": "Ort"
+        },
+        {
+          "start": 111.24,
+          "end": 111.58,
+          "text": "für"
+        },
+        {
+          "start": 111.58,
+          "end": 112.34,
+          "text": "mich,"
+        },
+        {
+          "start": 113.94,
+          "end": 114.4,
+          "text": "an"
+        },
+        {
+          "start": 114.4,
+          "end": 114.62,
+          "text": "dem"
+        },
+        {
+          "start": 114.62,
+          "end": 115.0,
+          "text": "ich"
+        },
+        {
+          "start": 115.0,
+          "end": 115.52,
+          "text": "wirklich"
+        },
+        {
+          "start": 115.52,
+          "end": 116.14,
+          "text": "glücklich"
+        },
+        {
+          "start": 116.14,
+          "end": 117.38,
+          "text": "bin."
+        },
+        {
+          "start": 117.38,
+          "end": 118.6,
+          "text": "Stadt"
+        },
+        {
+          "start": 118.6,
+          "end": 119.16,
+          "text": "oder"
+        },
+        {
+          "start": 119.16,
+          "end": 119.82,
+          "text": "Land,"
+        },
+        {
+          "start": 120.98,
+          "end": 123.56,
+          "text": "wo"
+        },
+        {
+          "start": 123.56,
+          "end": 124.18,
+          "text": "fühle"
+        },
+        {
+          "start": 124.18,
+          "end": 124.42,
+          "text": "ich"
+        },
+        {
+          "start": 124.42,
+          "end": 124.64,
+          "text": "mich"
+        },
+        {
+          "start": 124.64,
+          "end": 125.32,
+          "text": "wohl?"
+        },
+        {
+          "start": 127.98,
+          "end": 129.34,
+          "text": "Stadt"
+        },
+        {
+          "start": 129.34,
+          "end": 129.94,
+          "text": "oder"
+        },
+        {
+          "start": 129.94,
+          "end": 130.66,
+          "text": "Land,"
+        },
+        {
+          "start": 131.7,
+          "end": 133.4,
+          "text": "wo"
+        },
+        {
+          "start": 133.4,
+          "end": 134.78,
+          "text": "fühle"
+        },
+        {
+          "start": 134.78,
+          "end": 135.02,
+          "text": "ich"
+        },
+        {
+          "start": 135.02,
+          "end": 135.22,
+          "text": "mich"
+        },
+        {
+          "start": 135.22,
+          "end": 135.62,
+          "text": "zu"
+        },
+        {
+          "start": 135.62,
+          "end": 136.22,
+          "text": "Haus?"
+        },
+        {
+          "start": 141.06,
+          "end": 142.14,
+          "text": "Hier"
+        },
+        {
+          "start": 142.14,
+          "end": 142.3,
+          "text": "die"
+        },
+        {
+          "start": 142.3,
+          "end": 142.84,
+          "text": "Straßen,"
+        },
+        {
+          "start": 143.5,
+          "end": 144.3,
+          "text": "dort"
+        },
+        {
+          "start": 144.3,
+          "end": 144.76,
+          "text": "die"
+        },
+        {
+          "start": 144.76,
+          "end": 145.36,
+          "text": "Natur"
+        },
+        {
+          "start": 145.36,
+          "end": 147.52,
+          "text": "Hier"
+        },
+        {
+          "start": 147.52,
+          "end": 147.8,
+          "text": "das"
+        },
+        {
+          "start": 147.8,
+          "end": 148.24,
+          "text": "Leben,"
+        },
+        {
+          "start": 148.54,
+          "end": 148.76,
+          "text": "dort"
+        },
+        {
+          "start": 148.76,
+          "end": 149.28,
+          "text": "die"
+        },
+        {
+          "start": 149.28,
+          "end": 150.48,
+          "text": "Ruhe"
+        },
+        {
+          "start": 150.48,
+          "end": 151.04,
+          "text": "pur"
+        },
+        {
+          "start": 151.04,
+          "end": 153.54,
+          "text": "Stadt"
+        },
+        {
+          "start": 153.54,
+          "end": 154.14,
+          "text": "oder"
+        },
+        {
+          "start": 154.14,
+          "end": 154.92,
+          "text": "Land,"
+        },
+        {
+          "start": 156.0,
+          "end": 158.54,
+          "text": "wo"
+        },
+        {
+          "start": 158.54,
+          "end": 159.0,
+          "text": "fühle"
+        },
+        {
+          "start": 159.0,
+          "end": 159.24,
+          "text": "ich"
+        },
+        {
+          "start": 159.24,
+          "end": 159.46,
+          "text": "mich"
+        },
+        {
+          "start": 159.46,
+          "end": 159.86,
+          "text": "zu"
+        },
+        {
+          "start": 159.86,
+          "end": 160.62,
+          "text": "Haus?"
+        },
+        {
+          "start": 163.18,
+          "end": 164.54,
+          "text": "Ob"
+        },
+        {
+          "start": 164.54,
+          "end": 164.92,
+          "text": "in"
+        },
+        {
+          "start": 164.92,
+          "end": 165.18,
+          "text": "der"
+        },
+        {
+          "start": 165.18,
+          "end": 165.72,
+          "text": "Stadt,"
+        },
+        {
+          "start": 167.12,
+          "end": 167.62,
+          "text": "auf"
+        },
+        {
+          "start": 167.62,
+          "end": 167.96,
+          "text": "dem"
+        },
+        {
+          "start": 167.96,
+          "end": 168.88,
+          "text": "Land?"
+        },
+        {
+          "start": 174.3,
+          "end": 175.64,
+          "text": "Mein"
+        },
+        {
+          "start": 175.64,
+          "end": 176.22,
+          "text": "Glück"
+        },
+        {
+          "start": 176.22,
+          "end": 177.72,
+          "text": "liegt"
+        },
+        {
+          "start": 177.72,
+          "end": 178.1,
+          "text": "in"
+        },
+        {
+          "start": 178.1,
+          "end": 178.6,
+          "text": "meiner"
+        },
+        {
+          "start": 178.6,
+          "end": 179.36,
+          "text": "Hand"
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b1/day-18/Fällt durch andere Türen Licht.mp3",
+      "trackId": "r2-b1-day-18-b64_RsOkbGx0IGR1cmNoIGFuZGVyZSBUw7xyZW4gTGljaHQubXAz",
+      "recordingSha256": "6176b31692e2eb9b4329d880a1d5a0cb46ca056d91a690d2c776556784b99e6e",
+      "duration": 123.624,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "lyrics": "Ich wollte hoch hinaus, doch manchmal blieb ich\nstehen Nicht alles lief nach Plan,\ndas musste ich verstehen Nicht jeder Traum wird\ndoch ich gebe mein Bestes Was auch immer\nmorgen kommt, ich verliere meinen Mut mehr\nManze Chancen sind vorbei,\nandere warten noch auf mich\nManchmal muss ich etwas ändern,\ndenn das Leben ändert sich\nAuch wenn ich mein Ziel verfehle, war die\nMühe nicht umsonst Ich bin stolz auf meine\nReise, weil ich jeden Tag dazu lerne Nicht\njeder Traum wird wahr,\ndoch ich gebe mein Bestes Was auch immer\nmorgen kaum,\nich verliere mein Mut Ich muss nicht alles\num glücklich zu sein Auch wenn ein Traum\nzerbricht, fällt durch andere Türen nicht\nIch kann nicht alles lenken\nDoch ich kann mir Hoffnung schenken",
+      "cues": [
+        {
+          "start": 9.54,
+          "end": 14.3,
+          "text": "Ich wollte hoch hinaus, doch manchmal blieb ich"
+        },
+        {
+          "start": 14.3,
+          "end": 17.72,
+          "text": "stehen Nicht alles lief nach Plan,"
+        },
+        {
+          "start": 18.76,
+          "end": 22.78,
+          "text": "das musste ich verstehen Nicht jeder Traum wird"
+        },
+        {
+          "start": 24.44,
+          "end": 28.0,
+          "text": "doch ich gebe mein Bestes Was auch immer"
+        },
+        {
+          "start": 28.0,
+          "end": 32.12,
+          "text": "morgen kommt, ich verliere meinen Mut mehr"
+        },
+        {
+          "start": 43.78,
+          "end": 45.64,
+          "text": "Manze Chancen sind vorbei,"
+        },
+        {
+          "start": 47.0,
+          "end": 48.56,
+          "text": "andere warten noch auf mich"
+        },
+        {
+          "start": 49.4,
+          "end": 51.48,
+          "text": "Manchmal muss ich etwas ändern,"
+        },
+        {
+          "start": 52.64,
+          "end": 54.26,
+          "text": "denn das Leben ändert sich"
+        },
+        {
+          "start": 55.1,
+          "end": 58.76,
+          "text": "Auch wenn ich mein Ziel verfehle, war die"
+        },
+        {
+          "start": 58.76,
+          "end": 62.22,
+          "text": "Mühe nicht umsonst Ich bin stolz auf meine"
+        },
+        {
+          "start": 62.22,
+          "end": 66.58,
+          "text": "Reise, weil ich jeden Tag dazu lerne Nicht"
+        },
+        {
+          "start": 66.58,
+          "end": 68.24,
+          "text": "jeder Traum wird wahr,"
+        },
+        {
+          "start": 69.7,
+          "end": 73.12,
+          "text": "doch ich gebe mein Bestes Was auch immer"
+        },
+        {
+          "start": 73.12,
+          "end": 73.92,
+          "text": "morgen kaum,"
+        },
+        {
+          "start": 75.16,
+          "end": 79.18,
+          "text": "ich verliere mein Mut Ich muss nicht alles"
+        },
+        {
+          "start": 80.66,
+          "end": 85.26,
+          "text": "um glücklich zu sein Auch wenn ein Traum"
+        },
+        {
+          "start": 85.26,
+          "end": 88.94,
+          "text": "zerbricht, fällt durch andere Türen nicht"
+        },
+        {
+          "start": 96.28,
+          "end": 99.48,
+          "text": "Ich kann nicht alles lenken"
+        },
+        {
+          "start": 107.34,
+          "end": 110.82,
+          "text": "Doch ich kann mir Hoffnung schenken"
+        }
+      ],
+      "referenceOnly": true,
+      "transcriptionStatus": "automatic",
+      "wordTimestamps": [
+        {
+          "start": 9.54,
+          "end": 10.42,
+          "text": "Ich"
+        },
+        {
+          "start": 10.42,
+          "end": 10.66,
+          "text": "wollte"
+        },
+        {
+          "start": 10.66,
+          "end": 11.16,
+          "text": "hoch"
+        },
+        {
+          "start": 11.16,
+          "end": 11.74,
+          "text": "hinaus,"
+        },
+        {
+          "start": 12.18,
+          "end": 13.22,
+          "text": "doch"
+        },
+        {
+          "start": 13.22,
+          "end": 13.52,
+          "text": "manchmal"
+        },
+        {
+          "start": 13.52,
+          "end": 14.04,
+          "text": "blieb"
+        },
+        {
+          "start": 14.04,
+          "end": 14.3,
+          "text": "ich"
+        },
+        {
+          "start": 14.3,
+          "end": 14.8,
+          "text": "stehen"
+        },
+        {
+          "start": 14.8,
+          "end": 16.12,
+          "text": "Nicht"
+        },
+        {
+          "start": 16.12,
+          "end": 16.38,
+          "text": "alles"
+        },
+        {
+          "start": 16.38,
+          "end": 16.8,
+          "text": "lief"
+        },
+        {
+          "start": 16.8,
+          "end": 17.06,
+          "text": "nach"
+        },
+        {
+          "start": 17.06,
+          "end": 17.72,
+          "text": "Plan,"
+        },
+        {
+          "start": 18.76,
+          "end": 18.9,
+          "text": "das"
+        },
+        {
+          "start": 18.9,
+          "end": 19.26,
+          "text": "musste"
+        },
+        {
+          "start": 19.26,
+          "end": 19.6,
+          "text": "ich"
+        },
+        {
+          "start": 19.6,
+          "end": 20.4,
+          "text": "verstehen"
+        },
+        {
+          "start": 20.98,
+          "end": 21.42,
+          "text": "Nicht"
+        },
+        {
+          "start": 21.42,
+          "end": 21.9,
+          "text": "jeder"
+        },
+        {
+          "start": 21.9,
+          "end": 22.48,
+          "text": "Traum"
+        },
+        {
+          "start": 22.48,
+          "end": 22.78,
+          "text": "wird"
+        },
+        {
+          "start": 24.44,
+          "end": 24.76,
+          "text": "doch"
+        },
+        {
+          "start": 24.76,
+          "end": 24.94,
+          "text": "ich"
+        },
+        {
+          "start": 24.94,
+          "end": 25.16,
+          "text": "gebe"
+        },
+        {
+          "start": 25.16,
+          "end": 25.46,
+          "text": "mein"
+        },
+        {
+          "start": 25.46,
+          "end": 27.14,
+          "text": "Bestes"
+        },
+        {
+          "start": 27.14,
+          "end": 27.58,
+          "text": "Was"
+        },
+        {
+          "start": 27.58,
+          "end": 27.74,
+          "text": "auch"
+        },
+        {
+          "start": 27.74,
+          "end": 28.0,
+          "text": "immer"
+        },
+        {
+          "start": 28.0,
+          "end": 28.4,
+          "text": "morgen"
+        },
+        {
+          "start": 28.4,
+          "end": 29.16,
+          "text": "kommt,"
+        },
+        {
+          "start": 29.58,
+          "end": 30.38,
+          "text": "ich"
+        },
+        {
+          "start": 30.38,
+          "end": 30.84,
+          "text": "verliere"
+        },
+        {
+          "start": 30.84,
+          "end": 31.2,
+          "text": "meinen"
+        },
+        {
+          "start": 31.2,
+          "end": 31.62,
+          "text": "Mut"
+        },
+        {
+          "start": 31.62,
+          "end": 32.12,
+          "text": "mehr"
+        },
+        {
+          "start": 43.78,
+          "end": 44.6,
+          "text": "Manze"
+        },
+        {
+          "start": 44.6,
+          "end": 45.04,
+          "text": "Chancen"
+        },
+        {
+          "start": 45.04,
+          "end": 45.18,
+          "text": "sind"
+        },
+        {
+          "start": 45.18,
+          "end": 45.64,
+          "text": "vorbei,"
+        },
+        {
+          "start": 47.0,
+          "end": 47.44,
+          "text": "andere"
+        },
+        {
+          "start": 47.44,
+          "end": 47.76,
+          "text": "warten"
+        },
+        {
+          "start": 47.76,
+          "end": 48.06,
+          "text": "noch"
+        },
+        {
+          "start": 48.06,
+          "end": 48.32,
+          "text": "auf"
+        },
+        {
+          "start": 48.32,
+          "end": 48.56,
+          "text": "mich"
+        },
+        {
+          "start": 49.4,
+          "end": 50.22,
+          "text": "Manchmal"
+        },
+        {
+          "start": 50.22,
+          "end": 50.5,
+          "text": "muss"
+        },
+        {
+          "start": 50.5,
+          "end": 50.7,
+          "text": "ich"
+        },
+        {
+          "start": 50.7,
+          "end": 51.02,
+          "text": "etwas"
+        },
+        {
+          "start": 51.02,
+          "end": 51.48,
+          "text": "ändern,"
+        },
+        {
+          "start": 52.64,
+          "end": 52.98,
+          "text": "denn"
+        },
+        {
+          "start": 52.98,
+          "end": 53.14,
+          "text": "das"
+        },
+        {
+          "start": 53.14,
+          "end": 53.4,
+          "text": "Leben"
+        },
+        {
+          "start": 53.4,
+          "end": 53.86,
+          "text": "ändert"
+        },
+        {
+          "start": 53.86,
+          "end": 54.26,
+          "text": "sich"
+        },
+        {
+          "start": 55.1,
+          "end": 55.78,
+          "text": "Auch"
+        },
+        {
+          "start": 55.78,
+          "end": 55.96,
+          "text": "wenn"
+        },
+        {
+          "start": 55.96,
+          "end": 56.14,
+          "text": "ich"
+        },
+        {
+          "start": 56.14,
+          "end": 56.28,
+          "text": "mein"
+        },
+        {
+          "start": 56.28,
+          "end": 56.48,
+          "text": "Ziel"
+        },
+        {
+          "start": 56.48,
+          "end": 57.22,
+          "text": "verfehle,"
+        },
+        {
+          "start": 57.36,
+          "end": 58.6,
+          "text": "war"
+        },
+        {
+          "start": 58.6,
+          "end": 58.76,
+          "text": "die"
+        },
+        {
+          "start": 58.76,
+          "end": 59.1,
+          "text": "Mühe"
+        },
+        {
+          "start": 59.1,
+          "end": 59.32,
+          "text": "nicht"
+        },
+        {
+          "start": 59.32,
+          "end": 60.12,
+          "text": "umsonst"
+        },
+        {
+          "start": 60.12,
+          "end": 61.4,
+          "text": "Ich"
+        },
+        {
+          "start": 61.4,
+          "end": 61.52,
+          "text": "bin"
+        },
+        {
+          "start": 61.52,
+          "end": 61.86,
+          "text": "stolz"
+        },
+        {
+          "start": 61.86,
+          "end": 61.96,
+          "text": "auf"
+        },
+        {
+          "start": 61.96,
+          "end": 62.22,
+          "text": "meine"
+        },
+        {
+          "start": 62.22,
+          "end": 62.86,
+          "text": "Reise,"
+        },
+        {
+          "start": 62.86,
+          "end": 64.06,
+          "text": "weil"
+        },
+        {
+          "start": 64.06,
+          "end": 64.24,
+          "text": "ich"
+        },
+        {
+          "start": 64.24,
+          "end": 64.54,
+          "text": "jeden"
+        },
+        {
+          "start": 64.54,
+          "end": 64.74,
+          "text": "Tag"
+        },
+        {
+          "start": 64.74,
+          "end": 65.08,
+          "text": "dazu"
+        },
+        {
+          "start": 65.08,
+          "end": 65.98,
+          "text": "lerne"
+        },
+        {
+          "start": 65.98,
+          "end": 66.58,
+          "text": "Nicht"
+        },
+        {
+          "start": 66.58,
+          "end": 67.04,
+          "text": "jeder"
+        },
+        {
+          "start": 67.04,
+          "end": 67.56,
+          "text": "Traum"
+        },
+        {
+          "start": 67.56,
+          "end": 67.88,
+          "text": "wird"
+        },
+        {
+          "start": 67.88,
+          "end": 68.24,
+          "text": "wahr,"
+        },
+        {
+          "start": 69.7,
+          "end": 69.88,
+          "text": "doch"
+        },
+        {
+          "start": 69.88,
+          "end": 70.04,
+          "text": "ich"
+        },
+        {
+          "start": 70.04,
+          "end": 70.28,
+          "text": "gebe"
+        },
+        {
+          "start": 70.28,
+          "end": 70.58,
+          "text": "mein"
+        },
+        {
+          "start": 70.58,
+          "end": 72.32,
+          "text": "Bestes"
+        },
+        {
+          "start": 72.32,
+          "end": 72.68,
+          "text": "Was"
+        },
+        {
+          "start": 72.68,
+          "end": 72.88,
+          "text": "auch"
+        },
+        {
+          "start": 72.88,
+          "end": 73.12,
+          "text": "immer"
+        },
+        {
+          "start": 73.12,
+          "end": 73.54,
+          "text": "morgen"
+        },
+        {
+          "start": 73.54,
+          "end": 73.92,
+          "text": "kaum,"
+        },
+        {
+          "start": 75.16,
+          "end": 75.5,
+          "text": "ich"
+        },
+        {
+          "start": 75.5,
+          "end": 75.94,
+          "text": "verliere"
+        },
+        {
+          "start": 75.94,
+          "end": 76.26,
+          "text": "mein"
+        },
+        {
+          "start": 76.26,
+          "end": 76.7,
+          "text": "Mut"
+        },
+        {
+          "start": 77.26,
+          "end": 77.8,
+          "text": "Ich"
+        },
+        {
+          "start": 77.8,
+          "end": 78.64,
+          "text": "muss"
+        },
+        {
+          "start": 78.64,
+          "end": 78.84,
+          "text": "nicht"
+        },
+        {
+          "start": 78.84,
+          "end": 79.18,
+          "text": "alles"
+        },
+        {
+          "start": 80.66,
+          "end": 81.28,
+          "text": "um"
+        },
+        {
+          "start": 81.28,
+          "end": 81.74,
+          "text": "glücklich"
+        },
+        {
+          "start": 81.74,
+          "end": 82.0,
+          "text": "zu"
+        },
+        {
+          "start": 82.0,
+          "end": 82.48,
+          "text": "sein"
+        },
+        {
+          "start": 82.48,
+          "end": 84.1,
+          "text": "Auch"
+        },
+        {
+          "start": 84.1,
+          "end": 84.36,
+          "text": "wenn"
+        },
+        {
+          "start": 84.36,
+          "end": 84.58,
+          "text": "ein"
+        },
+        {
+          "start": 84.58,
+          "end": 85.26,
+          "text": "Traum"
+        },
+        {
+          "start": 85.26,
+          "end": 85.94,
+          "text": "zerbricht,"
+        },
+        {
+          "start": 86.34,
+          "end": 86.78,
+          "text": "fällt"
+        },
+        {
+          "start": 86.78,
+          "end": 86.96,
+          "text": "durch"
+        },
+        {
+          "start": 86.96,
+          "end": 87.32,
+          "text": "andere"
+        },
+        {
+          "start": 87.32,
+          "end": 88.32,
+          "text": "Türen"
+        },
+        {
+          "start": 88.32,
+          "end": 88.94,
+          "text": "nicht"
+        },
+        {
+          "start": 96.28,
+          "end": 97.34,
+          "text": "Ich"
+        },
+        {
+          "start": 97.34,
+          "end": 98.4,
+          "text": "kann"
+        },
+        {
+          "start": 98.4,
+          "end": 98.6,
+          "text": "nicht"
+        },
+        {
+          "start": 98.6,
+          "end": 98.84,
+          "text": "alles"
+        },
+        {
+          "start": 98.84,
+          "end": 99.48,
+          "text": "lenken"
+        },
+        {
+          "start": 107.34,
+          "end": 108.4,
+          "text": "Doch"
+        },
+        {
+          "start": 108.4,
+          "end": 109.46,
+          "text": "ich"
+        },
+        {
+          "start": 109.46,
+          "end": 109.62,
+          "text": "kann"
+        },
+        {
+          "start": 109.62,
+          "end": 109.84,
+          "text": "mir"
+        },
+        {
+          "start": 109.84,
+          "end": 110.14,
+          "text": "Hoffnung"
+        },
+        {
+          "start": 110.14,
+          "end": 110.82,
+          "text": "schenken"
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b1/day-21/Das ist meine Zeit.mp3",
+      "trackId": "r2-b1-day-21-b64_RGFzIGlzdCBtZWluZSBaZWl0Lm1wMw",
+      "recordingSha256": "acc287b79bd03d0b9c14c9298c14a5b10ccd4768bca23b19713e1c9b57617740",
+      "duration": 147.144,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "lyrics": "Früher wohnte ich bei meinen Eltern, jeden Abendassen\nwir zusammen.\nDoch ich wollte selbst entscheiden und mein eigenes\nLeben gestalten\nDas ist mein Leben, das ist meine Zeit\nIch gehe meinen eigenen Weg in verneuers Bereits\nMit zwei Freunden such ich in meine Wege\nWir halten die Miete jeden Monat\nManchmal haben wir uns gestritten\nDoch wir haben auch viel gelacht\nHeute wohne ich lieber allein Und genieße meine\nVielleicht gründe ich mal eine Familie\nDoch dafür brauche ich noch Zeit\nDas ist mein Leben, das ist meine Zeit\nIch gehe meinen eigenen Weg, ich bin für\nNeues bereit\nDas ist mein Leben, das ist meine Zeit\nIch gehe meinen eigenen Weg, mein Herz ist\ndafür bereit\nOb allein oder zu zweit Für mein Glück\nnähne ich mir Zeit",
+      "cues": [
+        {
+          "start": 12.92,
+          "end": 20.68,
+          "text": "Früher wohnte ich bei meinen Eltern, jeden Abendassen"
+        },
+        {
+          "start": 20.68,
+          "end": 21.82,
+          "text": "wir zusammen."
+        },
+        {
+          "start": 24.6,
+          "end": 31.34,
+          "text": "Doch ich wollte selbst entscheiden und mein eigenes"
+        },
+        {
+          "start": 31.34,
+          "end": 33.54,
+          "text": "Leben gestalten"
+        },
+        {
+          "start": 36.0,
+          "end": 39.2,
+          "text": "Das ist mein Leben, das ist meine Zeit"
+        },
+        {
+          "start": 41.56,
+          "end": 46.5,
+          "text": "Ich gehe meinen eigenen Weg in verneuers Bereits"
+        },
+        {
+          "start": 46.5,
+          "end": 51.72,
+          "text": "Mit zwei Freunden such ich in meine Wege"
+        },
+        {
+          "start": 52.5,
+          "end": 56.74,
+          "text": "Wir halten die Miete jeden Monat"
+        },
+        {
+          "start": 58.86,
+          "end": 62.02,
+          "text": "Manchmal haben wir uns gestritten"
+        },
+        {
+          "start": 64.24,
+          "end": 68.14,
+          "text": "Doch wir haben auch viel gelacht"
+        },
+        {
+          "start": 70.12,
+          "end": 78.48,
+          "text": "Heute wohne ich lieber allein Und genieße meine"
+        },
+        {
+          "start": 80.18,
+          "end": 84.98,
+          "text": "Vielleicht gründe ich mal eine Familie"
+        },
+        {
+          "start": 86.98,
+          "end": 91.28,
+          "text": "Doch dafür brauche ich noch Zeit"
+        },
+        {
+          "start": 92.96,
+          "end": 96.36,
+          "text": "Das ist mein Leben, das ist meine Zeit"
+        },
+        {
+          "start": 98.52,
+          "end": 101.64,
+          "text": "Ich gehe meinen eigenen Weg, ich bin für"
+        },
+        {
+          "start": 101.64,
+          "end": 103.16,
+          "text": "Neues bereit"
+        },
+        {
+          "start": 104.56,
+          "end": 107.78,
+          "text": "Das ist mein Leben, das ist meine Zeit"
+        },
+        {
+          "start": 110.08,
+          "end": 113.1,
+          "text": "Ich gehe meinen eigenen Weg, mein Herz ist"
+        },
+        {
+          "start": 113.1,
+          "end": 114.86,
+          "text": "dafür bereit"
+        },
+        {
+          "start": 116.0,
+          "end": 121.98,
+          "text": "Ob allein oder zu zweit Für mein Glück"
+        },
+        {
+          "start": 121.98,
+          "end": 124.7,
+          "text": "nähne ich mir Zeit"
+        }
+      ],
+      "referenceOnly": true,
+      "transcriptionStatus": "automatic",
+      "wordTimestamps": [
+        {
+          "start": 12.92,
+          "end": 14.12,
+          "text": "Früher"
+        },
+        {
+          "start": 14.12,
+          "end": 14.5,
+          "text": "wohnte"
+        },
+        {
+          "start": 14.5,
+          "end": 14.82,
+          "text": "ich"
+        },
+        {
+          "start": 14.82,
+          "end": 15.12,
+          "text": "bei"
+        },
+        {
+          "start": 15.12,
+          "end": 15.72,
+          "text": "meinen"
+        },
+        {
+          "start": 15.72,
+          "end": 16.26,
+          "text": "Eltern,"
+        },
+        {
+          "start": 16.86,
+          "end": 19.8,
+          "text": "jeden"
+        },
+        {
+          "start": 19.8,
+          "end": 20.68,
+          "text": "Abendassen"
+        },
+        {
+          "start": 20.68,
+          "end": 20.98,
+          "text": "wir"
+        },
+        {
+          "start": 20.98,
+          "end": 21.82,
+          "text": "zusammen."
+        },
+        {
+          "start": 24.6,
+          "end": 25.44,
+          "text": "Doch"
+        },
+        {
+          "start": 25.44,
+          "end": 25.76,
+          "text": "ich"
+        },
+        {
+          "start": 25.76,
+          "end": 26.12,
+          "text": "wollte"
+        },
+        {
+          "start": 26.12,
+          "end": 26.88,
+          "text": "selbst"
+        },
+        {
+          "start": 26.88,
+          "end": 27.76,
+          "text": "entscheiden"
+        },
+        {
+          "start": 27.76,
+          "end": 29.7,
+          "text": "und"
+        },
+        {
+          "start": 29.7,
+          "end": 30.06,
+          "text": "mein"
+        },
+        {
+          "start": 30.06,
+          "end": 31.34,
+          "text": "eigenes"
+        },
+        {
+          "start": 31.34,
+          "end": 32.1,
+          "text": "Leben"
+        },
+        {
+          "start": 32.1,
+          "end": 33.54,
+          "text": "gestalten"
+        },
+        {
+          "start": 36.0,
+          "end": 36.84,
+          "text": "Das"
+        },
+        {
+          "start": 36.84,
+          "end": 37.02,
+          "text": "ist"
+        },
+        {
+          "start": 37.02,
+          "end": 37.3,
+          "text": "mein"
+        },
+        {
+          "start": 37.3,
+          "end": 37.7,
+          "text": "Leben,"
+        },
+        {
+          "start": 37.84,
+          "end": 37.98,
+          "text": "das"
+        },
+        {
+          "start": 37.98,
+          "end": 38.16,
+          "text": "ist"
+        },
+        {
+          "start": 38.16,
+          "end": 38.52,
+          "text": "meine"
+        },
+        {
+          "start": 38.52,
+          "end": 39.2,
+          "text": "Zeit"
+        },
+        {
+          "start": 41.56,
+          "end": 42.4,
+          "text": "Ich"
+        },
+        {
+          "start": 42.4,
+          "end": 42.64,
+          "text": "gehe"
+        },
+        {
+          "start": 42.64,
+          "end": 43.0,
+          "text": "meinen"
+        },
+        {
+          "start": 43.0,
+          "end": 43.52,
+          "text": "eigenen"
+        },
+        {
+          "start": 43.52,
+          "end": 43.94,
+          "text": "Weg"
+        },
+        {
+          "start": 43.94,
+          "end": 44.34,
+          "text": "in"
+        },
+        {
+          "start": 44.34,
+          "end": 45.4,
+          "text": "verneuers"
+        },
+        {
+          "start": 45.4,
+          "end": 46.5,
+          "text": "Bereits"
+        },
+        {
+          "start": 46.5,
+          "end": 48.26,
+          "text": "Mit"
+        },
+        {
+          "start": 48.26,
+          "end": 48.54,
+          "text": "zwei"
+        },
+        {
+          "start": 48.54,
+          "end": 49.2,
+          "text": "Freunden"
+        },
+        {
+          "start": 49.2,
+          "end": 49.64,
+          "text": "such"
+        },
+        {
+          "start": 49.64,
+          "end": 50.04,
+          "text": "ich"
+        },
+        {
+          "start": 50.04,
+          "end": 50.5,
+          "text": "in"
+        },
+        {
+          "start": 50.5,
+          "end": 51.12,
+          "text": "meine"
+        },
+        {
+          "start": 51.12,
+          "end": 51.72,
+          "text": "Wege"
+        },
+        {
+          "start": 52.5,
+          "end": 53.1,
+          "text": "Wir"
+        },
+        {
+          "start": 53.1,
+          "end": 53.5,
+          "text": "halten"
+        },
+        {
+          "start": 53.5,
+          "end": 54.28,
+          "text": "die"
+        },
+        {
+          "start": 54.28,
+          "end": 54.76,
+          "text": "Miete"
+        },
+        {
+          "start": 54.76,
+          "end": 55.64,
+          "text": "jeden"
+        },
+        {
+          "start": 55.64,
+          "end": 56.74,
+          "text": "Monat"
+        },
+        {
+          "start": 58.86,
+          "end": 60.04,
+          "text": "Manchmal"
+        },
+        {
+          "start": 60.04,
+          "end": 60.58,
+          "text": "haben"
+        },
+        {
+          "start": 60.58,
+          "end": 60.78,
+          "text": "wir"
+        },
+        {
+          "start": 60.78,
+          "end": 61.16,
+          "text": "uns"
+        },
+        {
+          "start": 61.16,
+          "end": 62.02,
+          "text": "gestritten"
+        },
+        {
+          "start": 64.24,
+          "end": 65.42,
+          "text": "Doch"
+        },
+        {
+          "start": 65.42,
+          "end": 65.68,
+          "text": "wir"
+        },
+        {
+          "start": 65.68,
+          "end": 66.26,
+          "text": "haben"
+        },
+        {
+          "start": 66.26,
+          "end": 66.56,
+          "text": "auch"
+        },
+        {
+          "start": 66.56,
+          "end": 66.96,
+          "text": "viel"
+        },
+        {
+          "start": 66.96,
+          "end": 68.14,
+          "text": "gelacht"
+        },
+        {
+          "start": 70.12,
+          "end": 71.3,
+          "text": "Heute"
+        },
+        {
+          "start": 71.3,
+          "end": 71.98,
+          "text": "wohne"
+        },
+        {
+          "start": 71.98,
+          "end": 72.24,
+          "text": "ich"
+        },
+        {
+          "start": 72.24,
+          "end": 72.6,
+          "text": "lieber"
+        },
+        {
+          "start": 72.6,
+          "end": 74.18,
+          "text": "allein"
+        },
+        {
+          "start": 74.18,
+          "end": 75.54,
+          "text": "Und"
+        },
+        {
+          "start": 75.54,
+          "end": 76.48,
+          "text": "genieße"
+        },
+        {
+          "start": 76.48,
+          "end": 78.48,
+          "text": "meine"
+        },
+        {
+          "start": 80.18,
+          "end": 81.28,
+          "text": "Vielleicht"
+        },
+        {
+          "start": 81.28,
+          "end": 82.16,
+          "text": "gründe"
+        },
+        {
+          "start": 82.16,
+          "end": 82.56,
+          "text": "ich"
+        },
+        {
+          "start": 82.56,
+          "end": 82.88,
+          "text": "mal"
+        },
+        {
+          "start": 82.88,
+          "end": 83.84,
+          "text": "eine"
+        },
+        {
+          "start": 83.84,
+          "end": 84.98,
+          "text": "Familie"
+        },
+        {
+          "start": 86.98,
+          "end": 87.98,
+          "text": "Doch"
+        },
+        {
+          "start": 87.98,
+          "end": 88.54,
+          "text": "dafür"
+        },
+        {
+          "start": 88.54,
+          "end": 89.18,
+          "text": "brauche"
+        },
+        {
+          "start": 89.18,
+          "end": 89.68,
+          "text": "ich"
+        },
+        {
+          "start": 89.68,
+          "end": 90.04,
+          "text": "noch"
+        },
+        {
+          "start": 90.04,
+          "end": 91.28,
+          "text": "Zeit"
+        },
+        {
+          "start": 92.96,
+          "end": 93.96,
+          "text": "Das"
+        },
+        {
+          "start": 93.96,
+          "end": 94.18,
+          "text": "ist"
+        },
+        {
+          "start": 94.18,
+          "end": 94.44,
+          "text": "mein"
+        },
+        {
+          "start": 94.44,
+          "end": 94.82,
+          "text": "Leben,"
+        },
+        {
+          "start": 94.96,
+          "end": 95.1,
+          "text": "das"
+        },
+        {
+          "start": 95.1,
+          "end": 95.22,
+          "text": "ist"
+        },
+        {
+          "start": 95.22,
+          "end": 95.66,
+          "text": "meine"
+        },
+        {
+          "start": 95.66,
+          "end": 96.36,
+          "text": "Zeit"
+        },
+        {
+          "start": 98.52,
+          "end": 99.52,
+          "text": "Ich"
+        },
+        {
+          "start": 99.52,
+          "end": 99.76,
+          "text": "gehe"
+        },
+        {
+          "start": 99.76,
+          "end": 100.12,
+          "text": "meinen"
+        },
+        {
+          "start": 100.12,
+          "end": 100.62,
+          "text": "eigenen"
+        },
+        {
+          "start": 100.62,
+          "end": 101.04,
+          "text": "Weg,"
+        },
+        {
+          "start": 101.32,
+          "end": 101.34,
+          "text": "ich"
+        },
+        {
+          "start": 101.34,
+          "end": 101.44,
+          "text": "bin"
+        },
+        {
+          "start": 101.44,
+          "end": 101.64,
+          "text": "für"
+        },
+        {
+          "start": 101.64,
+          "end": 102.36,
+          "text": "Neues"
+        },
+        {
+          "start": 102.36,
+          "end": 103.16,
+          "text": "bereit"
+        },
+        {
+          "start": 104.56,
+          "end": 105.44,
+          "text": "Das"
+        },
+        {
+          "start": 105.44,
+          "end": 105.6,
+          "text": "ist"
+        },
+        {
+          "start": 105.6,
+          "end": 105.86,
+          "text": "mein"
+        },
+        {
+          "start": 105.86,
+          "end": 106.24,
+          "text": "Leben,"
+        },
+        {
+          "start": 106.46,
+          "end": 106.52,
+          "text": "das"
+        },
+        {
+          "start": 106.52,
+          "end": 106.66,
+          "text": "ist"
+        },
+        {
+          "start": 106.66,
+          "end": 107.1,
+          "text": "meine"
+        },
+        {
+          "start": 107.1,
+          "end": 107.78,
+          "text": "Zeit"
+        },
+        {
+          "start": 110.08,
+          "end": 110.96,
+          "text": "Ich"
+        },
+        {
+          "start": 110.96,
+          "end": 111.2,
+          "text": "gehe"
+        },
+        {
+          "start": 111.2,
+          "end": 111.58,
+          "text": "meinen"
+        },
+        {
+          "start": 111.58,
+          "end": 112.04,
+          "text": "eigenen"
+        },
+        {
+          "start": 112.04,
+          "end": 112.48,
+          "text": "Weg,"
+        },
+        {
+          "start": 112.58,
+          "end": 112.8,
+          "text": "mein"
+        },
+        {
+          "start": 112.8,
+          "end": 112.96,
+          "text": "Herz"
+        },
+        {
+          "start": 112.96,
+          "end": 113.1,
+          "text": "ist"
+        },
+        {
+          "start": 113.1,
+          "end": 113.68,
+          "text": "dafür"
+        },
+        {
+          "start": 113.68,
+          "end": 114.86,
+          "text": "bereit"
+        },
+        {
+          "start": 116.0,
+          "end": 116.88,
+          "text": "Ob"
+        },
+        {
+          "start": 116.88,
+          "end": 117.32,
+          "text": "allein"
+        },
+        {
+          "start": 117.32,
+          "end": 118.04,
+          "text": "oder"
+        },
+        {
+          "start": 118.04,
+          "end": 118.48,
+          "text": "zu"
+        },
+        {
+          "start": 118.48,
+          "end": 119.56,
+          "text": "zweit"
+        },
+        {
+          "start": 120.16,
+          "end": 121.08,
+          "text": "Für"
+        },
+        {
+          "start": 121.08,
+          "end": 121.42,
+          "text": "mein"
+        },
+        {
+          "start": 121.42,
+          "end": 121.98,
+          "text": "Glück"
+        },
+        {
+          "start": 121.98,
+          "end": 123.62,
+          "text": "nähne"
+        },
+        {
+          "start": 123.62,
+          "end": 123.98,
+          "text": "ich"
+        },
+        {
+          "start": 123.98,
+          "end": 124.2,
+          "text": "mir"
+        },
+        {
+          "start": 124.2,
+          "end": 124.7,
+          "text": "Zeit"
+        }
+      ]
+    },
+    {
+      "objectKey": "music/c1/day-04/Gemeinsam heißt nicht immer.mp3",
+      "trackId": "r2-c1-day-04-b64_R2VtZWluc2FtIGhlacOfdCBuaWNodCBpbW1lci5tcDM",
+      "recordingSha256": "1d6cdad3811c4a9785fec2443419bb50146a37cb325b4da96bee60e79cc11cea",
+      "duration": 192.84,
+      "timingStatus": "estimated",
+      "timingMethod": "Whisper German word timestamps; teacher listening review required",
+      "lyrics": "Am Ende unserer langen Sitzung Lackt der Konflikt\nnoch unterm Tisch\nWir nannten ihn ein Missverständnis Obwohl jeder wusste,\nworum es ging\nGemeinsam heißt nicht immer einig Vertrauen wächst durch\nWir müssen Widerspruch ertragen Auch wenn uns keine\nAntwort bleibt\nUnterschiede sind keine Grenzen, wenn man einander wirklich\nversteht Wir tragen selbst die schweren Fragen, die\nhatte drei Termine übernommen Ich sprach von Gleichheit\nund Vergasstil,\nals sie die Zahlen offenlegte\nErkannte ich, was ich übersehen hatte\nAus Vorwürfen wurden Argumente,\naus Schweigen wurde ein Gespräch Wir verteilten die\nstatt auf unserem Recht zu stehen\nGemeinsam heißt nicht immer einig, Vertrauen wächst durch\nEhrlichkeit Wir müssen Widerspruch ertragen,\nauch wenn uns keine Antwort bleibt Unterschiede sind\nkeine Grenzen, wenn man einander wirklich versteht Wir\ntragen selbst die schweren Fragen Es\nist keine Nieder\nEin Perspektiv wechselt kein Verlust Wer eigene Fehler\neingestehen kann Schafft Traum für gegenseitiges Vertrauen Gemeinsam\nheißt nicht immer ähnlich Auch Zweifel dürfen sichtbar\nsein Nicht jede Spannung muss verschwinden Doch niemand\nbleibt damit alle Wir lernen Grenzen anzuerkennen Und\nVerantwortung zu teilen Denn wahre Zusammenarbeit entsteht, wenn\nverschaffen Die letzte Runde dauerte länger Doch keiner\nwollte früher gehen Danach war der Tisch nicht\nmehr so groß Denn wir begannen uns zu\nverstehen Ich\nder Schein der Meinung",
+      "cues": [
+        {
+          "start": 1.39,
+          "end": 5.51,
+          "text": "Am Ende unserer langen Sitzung Lackt der Konflikt"
+        },
+        {
+          "start": 5.51,
+          "end": 7.01,
+          "text": "noch unterm Tisch"
+        },
+        {
+          "start": 8.16,
+          "end": 12.31,
+          "text": "Wir nannten ihn ein Missverständnis Obwohl jeder wusste,"
+        },
+        {
+          "start": 12.75,
+          "end": 13.63,
+          "text": "worum es ging"
+        },
+        {
+          "start": 14.97,
+          "end": 19.65,
+          "text": "Gemeinsam heißt nicht immer einig Vertrauen wächst durch"
+        },
+        {
+          "start": 21.39,
+          "end": 26.25,
+          "text": "Wir müssen Widerspruch ertragen Auch wenn uns keine"
+        },
+        {
+          "start": 26.25,
+          "end": 27.75,
+          "text": "Antwort bleibt"
+        },
+        {
+          "start": 28.77,
+          "end": 33.27,
+          "text": "Unterschiede sind keine Grenzen, wenn man einander wirklich"
+        },
+        {
+          "start": 33.27,
+          "end": 38.47,
+          "text": "versteht Wir tragen selbst die schweren Fragen, die"
+        },
+        {
+          "start": 42.09,
+          "end": 46.35,
+          "text": "hatte drei Termine übernommen Ich sprach von Gleichheit"
+        },
+        {
+          "start": 46.35,
+          "end": 47.39,
+          "text": "und Vergasstil,"
+        },
+        {
+          "start": 49.05,
+          "end": 50.65,
+          "text": "als sie die Zahlen offenlegte"
+        },
+        {
+          "start": 51.57,
+          "end": 54.25,
+          "text": "Erkannte ich, was ich übersehen hatte"
+        },
+        {
+          "start": 55.13,
+          "end": 58.07,
+          "text": "Aus Vorwürfen wurden Argumente,"
+        },
+        {
+          "start": 58.85,
+          "end": 63.41,
+          "text": "aus Schweigen wurde ein Gespräch Wir verteilten die"
+        },
+        {
+          "start": 65.13,
+          "end": 67.85,
+          "text": "statt auf unserem Recht zu stehen"
+        },
+        {
+          "start": 68.51,
+          "end": 73.75,
+          "text": "Gemeinsam heißt nicht immer einig, Vertrauen wächst durch"
+        },
+        {
+          "start": 73.75,
+          "end": 78.35,
+          "text": "Ehrlichkeit Wir müssen Widerspruch ertragen,"
+        },
+        {
+          "start": 79.51,
+          "end": 83.83,
+          "text": "auch wenn uns keine Antwort bleibt Unterschiede sind"
+        },
+        {
+          "start": 83.83,
+          "end": 89.75,
+          "text": "keine Grenzen, wenn man einander wirklich versteht Wir"
+        },
+        {
+          "start": 89.75,
+          "end": 92.01,
+          "text": "tragen selbst die schweren Fragen Es"
+        },
+        {
+          "start": 108.65,
+          "end": 109.55,
+          "text": "ist keine Nieder"
+        },
+        {
+          "start": 111.08,
+          "end": 115.38,
+          "text": "Ein Perspektiv wechselt kein Verlust Wer eigene Fehler"
+        },
+        {
+          "start": 115.38,
+          "end": 122.32,
+          "text": "eingestehen kann Schafft Traum für gegenseitiges Vertrauen Gemeinsam"
+        },
+        {
+          "start": 122.32,
+          "end": 126.74,
+          "text": "heißt nicht immer ähnlich Auch Zweifel dürfen sichtbar"
+        },
+        {
+          "start": 126.74,
+          "end": 132.46,
+          "text": "sein Nicht jede Spannung muss verschwinden Doch niemand"
+        },
+        {
+          "start": 132.46,
+          "end": 138.7,
+          "text": "bleibt damit alle Wir lernen Grenzen anzuerkennen Und"
+        },
+        {
+          "start": 138.7,
+          "end": 144.88,
+          "text": "Verantwortung zu teilen Denn wahre Zusammenarbeit entsteht, wenn"
+        },
+        {
+          "start": 146.73,
+          "end": 152.79,
+          "text": "verschaffen Die letzte Runde dauerte länger Doch keiner"
+        },
+        {
+          "start": 152.79,
+          "end": 157.13,
+          "text": "wollte früher gehen Danach war der Tisch nicht"
+        },
+        {
+          "start": 157.13,
+          "end": 160.37,
+          "text": "mehr so groß Denn wir begannen uns zu"
+        },
+        {
+          "start": 160.37,
+          "end": 161.89,
+          "text": "verstehen Ich"
+        },
+        {
+          "start": 169.38,
+          "end": 170.76,
+          "text": "der Schein der Meinung"
+        }
+      ],
+      "referenceOnly": true,
+      "transcriptionStatus": "automatic",
+      "wordTimestamps": [
+        {
+          "start": 1.39,
+          "end": 1.79,
+          "text": "Am"
+        },
+        {
+          "start": 1.79,
+          "end": 2.13,
+          "text": "Ende"
+        },
+        {
+          "start": 2.13,
+          "end": 2.59,
+          "text": "unserer"
+        },
+        {
+          "start": 2.59,
+          "end": 3.25,
+          "text": "langen"
+        },
+        {
+          "start": 3.25,
+          "end": 4.17,
+          "text": "Sitzung"
+        },
+        {
+          "start": 4.17,
+          "end": 4.87,
+          "text": "Lackt"
+        },
+        {
+          "start": 4.87,
+          "end": 4.97,
+          "text": "der"
+        },
+        {
+          "start": 4.97,
+          "end": 5.51,
+          "text": "Konflikt"
+        },
+        {
+          "start": 5.51,
+          "end": 5.87,
+          "text": "noch"
+        },
+        {
+          "start": 5.87,
+          "end": 6.51,
+          "text": "unterm"
+        },
+        {
+          "start": 6.51,
+          "end": 7.01,
+          "text": "Tisch"
+        },
+        {
+          "start": 8.16,
+          "end": 8.61,
+          "text": "Wir"
+        },
+        {
+          "start": 8.61,
+          "end": 8.95,
+          "text": "nannten"
+        },
+        {
+          "start": 8.95,
+          "end": 9.27,
+          "text": "ihn"
+        },
+        {
+          "start": 9.27,
+          "end": 9.53,
+          "text": "ein"
+        },
+        {
+          "start": 9.53,
+          "end": 10.91,
+          "text": "Missverständnis"
+        },
+        {
+          "start": 10.91,
+          "end": 11.41,
+          "text": "Obwohl"
+        },
+        {
+          "start": 11.41,
+          "end": 11.69,
+          "text": "jeder"
+        },
+        {
+          "start": 11.69,
+          "end": 12.31,
+          "text": "wusste,"
+        },
+        {
+          "start": 12.75,
+          "end": 13.13,
+          "text": "worum"
+        },
+        {
+          "start": 13.13,
+          "end": 13.35,
+          "text": "es"
+        },
+        {
+          "start": 13.35,
+          "end": 13.63,
+          "text": "ging"
+        },
+        {
+          "start": 14.97,
+          "end": 15.87,
+          "text": "Gemeinsam"
+        },
+        {
+          "start": 15.87,
+          "end": 16.09,
+          "text": "heißt"
+        },
+        {
+          "start": 16.09,
+          "end": 16.33,
+          "text": "nicht"
+        },
+        {
+          "start": 16.33,
+          "end": 16.71,
+          "text": "immer"
+        },
+        {
+          "start": 16.71,
+          "end": 17.93,
+          "text": "einig"
+        },
+        {
+          "start": 17.93,
+          "end": 19.11,
+          "text": "Vertrauen"
+        },
+        {
+          "start": 19.11,
+          "end": 19.45,
+          "text": "wächst"
+        },
+        {
+          "start": 19.45,
+          "end": 19.65,
+          "text": "durch"
+        },
+        {
+          "start": 21.39,
+          "end": 22.15,
+          "text": "Wir"
+        },
+        {
+          "start": 22.15,
+          "end": 22.51,
+          "text": "müssen"
+        },
+        {
+          "start": 22.51,
+          "end": 23.23,
+          "text": "Widerspruch"
+        },
+        {
+          "start": 23.23,
+          "end": 24.23,
+          "text": "ertragen"
+        },
+        {
+          "start": 24.23,
+          "end": 25.55,
+          "text": "Auch"
+        },
+        {
+          "start": 25.55,
+          "end": 25.79,
+          "text": "wenn"
+        },
+        {
+          "start": 25.79,
+          "end": 25.99,
+          "text": "uns"
+        },
+        {
+          "start": 25.99,
+          "end": 26.25,
+          "text": "keine"
+        },
+        {
+          "start": 26.25,
+          "end": 26.83,
+          "text": "Antwort"
+        },
+        {
+          "start": 26.83,
+          "end": 27.75,
+          "text": "bleibt"
+        },
+        {
+          "start": 28.77,
+          "end": 29.61,
+          "text": "Unterschiede"
+        },
+        {
+          "start": 29.61,
+          "end": 29.73,
+          "text": "sind"
+        },
+        {
+          "start": 29.73,
+          "end": 30.15,
+          "text": "keine"
+        },
+        {
+          "start": 30.15,
+          "end": 30.99,
+          "text": "Grenzen,"
+        },
+        {
+          "start": 31.27,
+          "end": 31.91,
+          "text": "wenn"
+        },
+        {
+          "start": 31.91,
+          "end": 32.13,
+          "text": "man"
+        },
+        {
+          "start": 32.13,
+          "end": 32.73,
+          "text": "einander"
+        },
+        {
+          "start": 32.73,
+          "end": 33.27,
+          "text": "wirklich"
+        },
+        {
+          "start": 33.27,
+          "end": 34.35,
+          "text": "versteht"
+        },
+        {
+          "start": 34.35,
+          "end": 35.65,
+          "text": "Wir"
+        },
+        {
+          "start": 35.65,
+          "end": 36.01,
+          "text": "tragen"
+        },
+        {
+          "start": 36.01,
+          "end": 36.31,
+          "text": "selbst"
+        },
+        {
+          "start": 36.31,
+          "end": 36.53,
+          "text": "die"
+        },
+        {
+          "start": 36.53,
+          "end": 36.93,
+          "text": "schweren"
+        },
+        {
+          "start": 36.93,
+          "end": 37.69,
+          "text": "Fragen,"
+        },
+        {
+          "start": 37.99,
+          "end": 38.47,
+          "text": "die"
+        },
+        {
+          "start": 42.09,
+          "end": 42.37,
+          "text": "hatte"
+        },
+        {
+          "start": 42.37,
+          "end": 42.71,
+          "text": "drei"
+        },
+        {
+          "start": 42.71,
+          "end": 43.23,
+          "text": "Termine"
+        },
+        {
+          "start": 43.23,
+          "end": 44.19,
+          "text": "übernommen"
+        },
+        {
+          "start": 44.19,
+          "end": 45.39,
+          "text": "Ich"
+        },
+        {
+          "start": 45.39,
+          "end": 45.63,
+          "text": "sprach"
+        },
+        {
+          "start": 45.63,
+          "end": 45.85,
+          "text": "von"
+        },
+        {
+          "start": 45.85,
+          "end": 46.35,
+          "text": "Gleichheit"
+        },
+        {
+          "start": 46.35,
+          "end": 46.47,
+          "text": "und"
+        },
+        {
+          "start": 46.47,
+          "end": 47.39,
+          "text": "Vergasstil,"
+        },
+        {
+          "start": 49.05,
+          "end": 49.23,
+          "text": "als"
+        },
+        {
+          "start": 49.23,
+          "end": 49.47,
+          "text": "sie"
+        },
+        {
+          "start": 49.47,
+          "end": 49.61,
+          "text": "die"
+        },
+        {
+          "start": 49.61,
+          "end": 50.01,
+          "text": "Zahlen"
+        },
+        {
+          "start": 50.01,
+          "end": 50.65,
+          "text": "offenlegte"
+        },
+        {
+          "start": 51.57,
+          "end": 52.19,
+          "text": "Erkannte"
+        },
+        {
+          "start": 52.19,
+          "end": 52.65,
+          "text": "ich,"
+        },
+        {
+          "start": 52.67,
+          "end": 52.81,
+          "text": "was"
+        },
+        {
+          "start": 52.81,
+          "end": 53.07,
+          "text": "ich"
+        },
+        {
+          "start": 53.07,
+          "end": 53.81,
+          "text": "übersehen"
+        },
+        {
+          "start": 53.81,
+          "end": 54.25,
+          "text": "hatte"
+        },
+        {
+          "start": 55.13,
+          "end": 55.97,
+          "text": "Aus"
+        },
+        {
+          "start": 55.97,
+          "end": 56.55,
+          "text": "Vorwürfen"
+        },
+        {
+          "start": 56.55,
+          "end": 56.93,
+          "text": "wurden"
+        },
+        {
+          "start": 56.93,
+          "end": 58.07,
+          "text": "Argumente,"
+        },
+        {
+          "start": 58.85,
+          "end": 59.33,
+          "text": "aus"
+        },
+        {
+          "start": 59.33,
+          "end": 59.71,
+          "text": "Schweigen"
+        },
+        {
+          "start": 59.71,
+          "end": 60.13,
+          "text": "wurde"
+        },
+        {
+          "start": 60.13,
+          "end": 60.55,
+          "text": "ein"
+        },
+        {
+          "start": 60.55,
+          "end": 61.51,
+          "text": "Gespräch"
+        },
+        {
+          "start": 61.51,
+          "end": 62.49,
+          "text": "Wir"
+        },
+        {
+          "start": 62.49,
+          "end": 63.19,
+          "text": "verteilten"
+        },
+        {
+          "start": 63.19,
+          "end": 63.41,
+          "text": "die"
+        },
+        {
+          "start": 65.13,
+          "end": 65.45,
+          "text": "statt"
+        },
+        {
+          "start": 65.45,
+          "end": 65.77,
+          "text": "auf"
+        },
+        {
+          "start": 65.77,
+          "end": 66.01,
+          "text": "unserem"
+        },
+        {
+          "start": 66.01,
+          "end": 66.73,
+          "text": "Recht"
+        },
+        {
+          "start": 66.73,
+          "end": 67.13,
+          "text": "zu"
+        },
+        {
+          "start": 67.13,
+          "end": 67.85,
+          "text": "stehen"
+        },
+        {
+          "start": 68.51,
+          "end": 69.95,
+          "text": "Gemeinsam"
+        },
+        {
+          "start": 69.95,
+          "end": 70.17,
+          "text": "heißt"
+        },
+        {
+          "start": 70.17,
+          "end": 70.39,
+          "text": "nicht"
+        },
+        {
+          "start": 70.39,
+          "end": 70.87,
+          "text": "immer"
+        },
+        {
+          "start": 70.87,
+          "end": 72.47,
+          "text": "einig,"
+        },
+        {
+          "start": 72.47,
+          "end": 73.25,
+          "text": "Vertrauen"
+        },
+        {
+          "start": 73.25,
+          "end": 73.57,
+          "text": "wächst"
+        },
+        {
+          "start": 73.57,
+          "end": 73.75,
+          "text": "durch"
+        },
+        {
+          "start": 73.75,
+          "end": 74.95,
+          "text": "Ehrlichkeit"
+        },
+        {
+          "start": 74.95,
+          "end": 75.31,
+          "text": "Wir"
+        },
+        {
+          "start": 75.31,
+          "end": 76.63,
+          "text": "müssen"
+        },
+        {
+          "start": 76.63,
+          "end": 77.31,
+          "text": "Widerspruch"
+        },
+        {
+          "start": 77.31,
+          "end": 78.35,
+          "text": "ertragen,"
+        },
+        {
+          "start": 79.51,
+          "end": 79.61,
+          "text": "auch"
+        },
+        {
+          "start": 79.61,
+          "end": 79.89,
+          "text": "wenn"
+        },
+        {
+          "start": 79.89,
+          "end": 80.07,
+          "text": "uns"
+        },
+        {
+          "start": 80.07,
+          "end": 80.35,
+          "text": "keine"
+        },
+        {
+          "start": 80.35,
+          "end": 81.01,
+          "text": "Antwort"
+        },
+        {
+          "start": 81.01,
+          "end": 81.59,
+          "text": "bleibt"
+        },
+        {
+          "start": 81.59,
+          "end": 83.69,
+          "text": "Unterschiede"
+        },
+        {
+          "start": 83.69,
+          "end": 83.83,
+          "text": "sind"
+        },
+        {
+          "start": 83.83,
+          "end": 84.19,
+          "text": "keine"
+        },
+        {
+          "start": 84.19,
+          "end": 85.09,
+          "text": "Grenzen,"
+        },
+        {
+          "start": 85.63,
+          "end": 85.97,
+          "text": "wenn"
+        },
+        {
+          "start": 85.97,
+          "end": 86.21,
+          "text": "man"
+        },
+        {
+          "start": 86.21,
+          "end": 86.77,
+          "text": "einander"
+        },
+        {
+          "start": 86.77,
+          "end": 87.37,
+          "text": "wirklich"
+        },
+        {
+          "start": 87.37,
+          "end": 88.51,
+          "text": "versteht"
+        },
+        {
+          "start": 88.51,
+          "end": 89.75,
+          "text": "Wir"
+        },
+        {
+          "start": 89.75,
+          "end": 90.11,
+          "text": "tragen"
+        },
+        {
+          "start": 90.11,
+          "end": 90.43,
+          "text": "selbst"
+        },
+        {
+          "start": 90.43,
+          "end": 90.65,
+          "text": "die"
+        },
+        {
+          "start": 90.65,
+          "end": 91.03,
+          "text": "schweren"
+        },
+        {
+          "start": 91.03,
+          "end": 91.69,
+          "text": "Fragen"
+        },
+        {
+          "start": 91.69,
+          "end": 92.01,
+          "text": "Es"
+        },
+        {
+          "start": 108.65,
+          "end": 108.79,
+          "text": "ist"
+        },
+        {
+          "start": 108.79,
+          "end": 109.11,
+          "text": "keine"
+        },
+        {
+          "start": 109.11,
+          "end": 109.55,
+          "text": "Nieder"
+        },
+        {
+          "start": 111.08,
+          "end": 111.32,
+          "text": "Ein"
+        },
+        {
+          "start": 111.32,
+          "end": 112.18,
+          "text": "Perspektiv"
+        },
+        {
+          "start": 112.18,
+          "end": 112.62,
+          "text": "wechselt"
+        },
+        {
+          "start": 112.62,
+          "end": 112.86,
+          "text": "kein"
+        },
+        {
+          "start": 112.86,
+          "end": 113.6,
+          "text": "Verlust"
+        },
+        {
+          "start": 113.6,
+          "end": 114.28,
+          "text": "Wer"
+        },
+        {
+          "start": 114.28,
+          "end": 114.8,
+          "text": "eigene"
+        },
+        {
+          "start": 114.8,
+          "end": 115.38,
+          "text": "Fehler"
+        },
+        {
+          "start": 115.38,
+          "end": 116.36,
+          "text": "eingestehen"
+        },
+        {
+          "start": 116.36,
+          "end": 116.66,
+          "text": "kann"
+        },
+        {
+          "start": 117.13,
+          "end": 117.64,
+          "text": "Schafft"
+        },
+        {
+          "start": 117.64,
+          "end": 118.16,
+          "text": "Traum"
+        },
+        {
+          "start": 118.16,
+          "end": 118.5,
+          "text": "für"
+        },
+        {
+          "start": 118.5,
+          "end": 119.52,
+          "text": "gegenseitiges"
+        },
+        {
+          "start": 119.52,
+          "end": 120.42,
+          "text": "Vertrauen"
+        },
+        {
+          "start": 120.42,
+          "end": 122.32,
+          "text": "Gemeinsam"
+        },
+        {
+          "start": 122.32,
+          "end": 122.56,
+          "text": "heißt"
+        },
+        {
+          "start": 122.56,
+          "end": 122.78,
+          "text": "nicht"
+        },
+        {
+          "start": 122.78,
+          "end": 123.24,
+          "text": "immer"
+        },
+        {
+          "start": 123.24,
+          "end": 124.08,
+          "text": "ähnlich"
+        },
+        {
+          "start": 124.71,
+          "end": 125.22,
+          "text": "Auch"
+        },
+        {
+          "start": 125.22,
+          "end": 125.72,
+          "text": "Zweifel"
+        },
+        {
+          "start": 125.72,
+          "end": 126.02,
+          "text": "dürfen"
+        },
+        {
+          "start": 126.02,
+          "end": 126.74,
+          "text": "sichtbar"
+        },
+        {
+          "start": 126.74,
+          "end": 127.28,
+          "text": "sein"
+        },
+        {
+          "start": 127.28,
+          "end": 128.74,
+          "text": "Nicht"
+        },
+        {
+          "start": 128.74,
+          "end": 129.08,
+          "text": "jede"
+        },
+        {
+          "start": 129.08,
+          "end": 129.6,
+          "text": "Spannung"
+        },
+        {
+          "start": 129.6,
+          "end": 129.9,
+          "text": "muss"
+        },
+        {
+          "start": 129.9,
+          "end": 130.88,
+          "text": "verschwinden"
+        },
+        {
+          "start": 130.88,
+          "end": 132.14,
+          "text": "Doch"
+        },
+        {
+          "start": 132.14,
+          "end": 132.46,
+          "text": "niemand"
+        },
+        {
+          "start": 132.46,
+          "end": 132.78,
+          "text": "bleibt"
+        },
+        {
+          "start": 132.78,
+          "end": 133.2,
+          "text": "damit"
+        },
+        {
+          "start": 133.2,
+          "end": 133.78,
+          "text": "alle"
+        },
+        {
+          "start": 133.78,
+          "end": 135.5,
+          "text": "Wir"
+        },
+        {
+          "start": 135.5,
+          "end": 135.9,
+          "text": "lernen"
+        },
+        {
+          "start": 135.9,
+          "end": 136.34,
+          "text": "Grenzen"
+        },
+        {
+          "start": 136.34,
+          "end": 137.58,
+          "text": "anzuerkennen"
+        },
+        {
+          "start": 137.58,
+          "end": 138.7,
+          "text": "Und"
+        },
+        {
+          "start": 138.7,
+          "end": 139.68,
+          "text": "Verantwortung"
+        },
+        {
+          "start": 139.68,
+          "end": 140.36,
+          "text": "zu"
+        },
+        {
+          "start": 140.36,
+          "end": 141.16,
+          "text": "teilen"
+        },
+        {
+          "start": 141.16,
+          "end": 142.3,
+          "text": "Denn"
+        },
+        {
+          "start": 142.3,
+          "end": 142.72,
+          "text": "wahre"
+        },
+        {
+          "start": 142.72,
+          "end": 143.8,
+          "text": "Zusammenarbeit"
+        },
+        {
+          "start": 143.8,
+          "end": 144.72,
+          "text": "entsteht,"
+        },
+        {
+          "start": 144.76,
+          "end": 144.88,
+          "text": "wenn"
+        },
+        {
+          "start": 146.73,
+          "end": 147.67,
+          "text": "verschaffen"
+        },
+        {
+          "start": 147.67,
+          "end": 149.05,
+          "text": "Die"
+        },
+        {
+          "start": 149.05,
+          "end": 149.39,
+          "text": "letzte"
+        },
+        {
+          "start": 149.39,
+          "end": 149.81,
+          "text": "Runde"
+        },
+        {
+          "start": 149.81,
+          "end": 150.47,
+          "text": "dauerte"
+        },
+        {
+          "start": 150.47,
+          "end": 151.13,
+          "text": "länger"
+        },
+        {
+          "start": 151.13,
+          "end": 152.41,
+          "text": "Doch"
+        },
+        {
+          "start": 152.41,
+          "end": 152.79,
+          "text": "keiner"
+        },
+        {
+          "start": 152.79,
+          "end": 153.17,
+          "text": "wollte"
+        },
+        {
+          "start": 153.17,
+          "end": 153.61,
+          "text": "früher"
+        },
+        {
+          "start": 153.61,
+          "end": 154.63,
+          "text": "gehen"
+        },
+        {
+          "start": 154.63,
+          "end": 156.15,
+          "text": "Danach"
+        },
+        {
+          "start": 156.15,
+          "end": 156.31,
+          "text": "war"
+        },
+        {
+          "start": 156.31,
+          "end": 156.49,
+          "text": "der"
+        },
+        {
+          "start": 156.49,
+          "end": 156.89,
+          "text": "Tisch"
+        },
+        {
+          "start": 156.89,
+          "end": 157.13,
+          "text": "nicht"
+        },
+        {
+          "start": 157.13,
+          "end": 157.37,
+          "text": "mehr"
+        },
+        {
+          "start": 157.37,
+          "end": 157.57,
+          "text": "so"
+        },
+        {
+          "start": 157.57,
+          "end": 158.15,
+          "text": "groß"
+        },
+        {
+          "start": 158.15,
+          "end": 158.43,
+          "text": "Denn"
+        },
+        {
+          "start": 158.43,
+          "end": 158.69,
+          "text": "wir"
+        },
+        {
+          "start": 158.69,
+          "end": 159.51,
+          "text": "begannen"
+        },
+        {
+          "start": 159.51,
+          "end": 160.07,
+          "text": "uns"
+        },
+        {
+          "start": 160.07,
+          "end": 160.37,
+          "text": "zu"
+        },
+        {
+          "start": 160.37,
+          "end": 161.05,
+          "text": "verstehen"
+        },
+        {
+          "start": 161.05,
+          "end": 161.89,
+          "text": "Ich"
+        },
+        {
+          "start": 169.38,
+          "end": 169.58,
+          "text": "der"
+        },
+        {
+          "start": 169.58,
+          "end": 170.16,
+          "text": "Schein"
+        },
+        {
+          "start": 170.16,
+          "end": 170.32,
+          "text": "der"
+        },
+        {
+          "start": 170.32,
+          "end": 170.76,
+          "text": "Meinung"
+        }
+      ]
     }
   ]
 }
