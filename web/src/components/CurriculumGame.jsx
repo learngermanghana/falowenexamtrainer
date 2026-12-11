@@ -5,7 +5,8 @@ import StoryAdventure from "./StoryAdventure.jsx";
 import B1StoryAdventure from "./B1StoryAdventure.jsx";
 import { getB1Story } from "../data/b1StoryCatalog.js";
 import GameCompletion from "./GameCompletion.jsx";
-import { A1_DAY_ONE_EPISODE, A1_STORY_SERIES } from "../data/storySeries.js";
+import { A1_STORY_SERIES } from "../data/storySeries.js";
+import { getFocusedA1Story } from "./A1DayOneAdventure/focusedStories";
 import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
 import React,{lazy,Suspense} from "react";
@@ -55,12 +56,12 @@ export function getGameIdentity(chapter,topic){
 export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy}){
  const identity=getGameIdentity(chapter,topic);
  const b1Story=getB1Story(identity);
- const focusedA1Story=identity===A1_DAY_ONE_EPISODE.lessonId;
+ const focusedA1Story=Boolean(getFocusedA1Story(identity));
  const kind=CHAPTER_ADVENTURES[identity];
  let character="kwame";
  if(storageKey)try{character=getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{}
  let game;
- if(focusedA1Story)game=<A1DayOneAdventure/>;
+ if(focusedA1Story)game=<A1DayOneAdventure identity={identity} storageKey={storageKey}/>;
  else if(b1Story)game=<B1StoryAdventure episode={b1Story} characters={storyCatalog.characters} storageKey={storageKey} storage={typeof window!=="undefined"?window.localStorage:undefined} completion={<GameCompletion participation/>}/>;
  else if(A1_STARTER[identity])game=<A1StarterWorld id={identity} storageKey={storageKey}/>;
  else if(A2_PLANNING[identity])game=<A2PlanningMission id={identity} storageKey={storageKey}/>;
