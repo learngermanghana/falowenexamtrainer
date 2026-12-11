@@ -4,6 +4,10 @@ import {MemoryRouter} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
 import {nextCurriculumGame} from "../data/curriculumGameCards";
+import {newShop} from "../data/falowenSupermarket";
+import {newAdventure} from "../data/falowenCityAdventures";
+import {newGame,MISSIONS} from "../data/falowenCity";
+import {VISUAL_GAMES} from "../data/a1VisualGames";
 import {ReadingStudentContext} from "../services/savedReadingPhrases";
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
@@ -95,6 +99,37 @@ test("a legacy completion offers navigation without inventing an accuracy score"
  expect(await screen.findByRole("link", { name: "Next level" })).toBeVisible();
  expect(screen.queryByRole("img", { name: /out of 3 stars/ })).not.toBeInTheDocument();
  expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:A1-2")).toBeNull();
+});
+
+test.each([
+ ["A1-3",":shop:v1",()=>newShop(true)],
+ ["A1-8",":station:v1",()=>newAdventure("station",true)],
+ ["A1-11","",()=>({...newGame(),best:MISSIONS.length})],
+ ["A1-2.3",":a1-chapters:v1:visual:v1",()=>({"A1-2.3":{next:VISUAL_GAMES["A1-2.3"].rounds.length,best:true}})],
+ ["A1-12.1",":a1-chapters:v1:visual:v1",()=>({"A1-12.1":{next:0,best:true}})],
+ ["A1-2",":a1-chapters:v1",()=>({"A1-2":{next:0,best:true}})]
+])("restores %s from its historical completion store without awarding stars",async(identity,suffix,fixture)=>{
+ const key="falowen:city:v1:one";
+ localStorage.setItem(key+suffix,JSON.stringify(fixture()));
+ const view=mount("/campus/games?chapter="+identity);
+ expect(await screen.findByRole("heading",{name:"Geschafft, Lukas!"})).toBeVisible();
+ expect(screen.getByRole("link",{name:"Next level"})).toBeVisible();
+ expect(screen.queryByRole("img",{name:/out of 3 stars/})).not.toBeInTheDocument();
+ expect(localStorage.getItem(key+":rewards:v1:"+identity)).toBeNull();
+ click("Noch einmal spielen");
+ expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","0");
+ view.unmount();
+ mount("/campus/games?chapter="+identity);
+ expect(await screen.findByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","0");
+ expect(screen.queryByRole("heading",{name:"Geschafft, Lukas!"})).not.toBeInTheDocument();
+});
+
+test("restores a reward-only legacy completion without altering existing stars",async()=>{
+ const key="falowen:city:v1:one:rewards:v1:A1-0.1";
+ localStorage.setItem(key,"2");
+ mount("/campus/games?chapter=A1-0.1");
+ expect(await screen.findByRole("heading",{name:"Geschafft, Lukas!"})).toBeVisible();
+ expect(localStorage.getItem(key)).toBe("2");
 });
 
 test("recommendations preserve both chapters on A1 Day 16 and stop at the last activity", () => {
