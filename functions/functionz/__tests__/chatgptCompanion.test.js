@@ -550,7 +550,8 @@ describe("Original A1 grammar page retrieval", () => {
     expect(one.filter(b => b.type === "multipleChoice")).toHaveLength(10);
     const two = lessonContentResponse("A1", 2, "grammar").material.orderedNotes;
     expect(two.find(b => b.type === "table" && b.headers?.includes("Pronoun")).rows[0])
-      .toEqual(["ich", "I", "lerne", "heiße", "bin"]);
+      .toEqual(["ich", "I"]);
+    expect(two.find(b => b.type === "table" && b.headers?.includes("Pronoun")).headers).toEqual(["Pronoun", "English"]);
     const three = lessonContentResponse("A1", 3, "grammar").material.orderedNotes;
     expect(three.filter(b => b.type === "multipleChoice")).toHaveLength(8);
     expect(three.some(b => b.text === "3) Three W-words for simple questions")).toBe(true);
