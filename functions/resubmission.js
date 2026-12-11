@@ -181,8 +181,10 @@ const assignmentMatches = (data = {}, context = {}) => {
 const getSubmissionText = (data = {}) =>
   cleanText(data.submissionText || data.answer || data.workContent || data.text, 12000);
 
+const { isVoidedReassessment, isActiveScoreProjection, reconcileAttemptCounter } = require("./reassessmentPolicy");
+
 const isAttemptDocument = (data = {}) => {
-  if (data.reassessmentVoided === true || normalize(data.status) === "voided_reassessment") return false;
+  if (isVoidedReassessment(data)) return false;
   if (!getSubmissionText(data)) return false;
   const status = normalize(data.status || data.reviewStatus || data.result);
   const attempt = toFiniteNumber(data.attempt || data.attemptNumber);
@@ -402,9 +404,11 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
     };
 
     const matchingSubmissions = studentSubmissionsSnap.docs
-      .map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }))
+      .map((docSnap) => ({ ...docSnap.data(), id: docSnap.id }))
       .filter((row) => assignmentMatches(row, context));
-    const attemptDocuments = matchingSubmissions.filter(isAttemptDocument);
+    const voided = matchingSubmissions.filter(isVoidedReassessment);
+    const activeSubmissions = matchingSubmissions.filter(row => !isVoidedReassessment(row));
+    const attemptDocuments = activeSubmissions.filter(isAttemptDocument);
 
     if (!attemptDocuments.length) {
       throw new HttpsError(
@@ -418,10 +422,10 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
       data.studentCode,
     ]);
     const scoreRows = (await loadScoreRows({ db, studentCodes: trustedStudentCodes })).filter((row) =>
-      assignmentMatches(row, context)
+      assignmentMatches(row, context) && isActiveScoreProjection(row, matchingSubmissions)
     );
 
-    const reviewedRows = [...matchingSubmissions, ...scoreRows]
+    const reviewedRows = [...activeSubmissions, ...scoreRows]
       .map((row) => ({ row, score: getReviewedScore(row), millis: resultMillis(row) }))
       .filter((entry) => typeof entry.score === "number")
       .sort((left, right) => right.millis - left.millis);
@@ -433,7 +437,7 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
       (entry) => entry.score < PASS_THRESHOLD_SCORE && Math.abs(entry.score - validated.previousScore) < 0.01
     );
     const hasPassed =
-      matchingSubmissions.some(isPassed) ||
+      activeSubmissions.some(isPassed) ||
       scoreRows.some(isPassed) ||
       (typeof bestReviewedScore === "number" && bestReviewedScore >= PASS_THRESHOLD_SCORE);
 
@@ -451,7 +455,7 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
       .map((row) => toFiniteNumber(row.attemptNumber || row.attempt))
       .filter((value) => typeof value === "number" && value > 0);
     const explicitAttemptMax = explicitAttemptNumbers.length ? Math.max(...explicitAttemptNumbers) : 0;
-    const historicalAttempts = Math.max(1, explicitAttemptMax || attemptDocuments.length);
+    const historicalAttempts = voided.length ? attemptDocuments.length : Math.max(1, explicitAttemptMax || attemptDocuments.length);
     const latestSubmissionMillis = Math.max(...attemptDocuments.map(submissionMillis), 0);
     const earliestSubmissionMillis = attemptDocuments.reduce((earliest, row) => {
       const millis = submissionMillis(row);
@@ -480,7 +484,7 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
     }
     const duplicateInHistory = Boolean(
       incomingFingerprint &&
-        matchingSubmissions.some(
+        activeSubmissions.some(
           (row) => cleanText(row.submissionFingerprint, 400) === incomingFingerprint
         )
     );
@@ -503,19 +507,28 @@ exports.submitAssignmentResubmission = onCall({ region: "europe-west1" }, async 
     return await db.runTransaction(async (transaction) => {
       const counterSnap = await transaction.get(counterRef);
       const counter = counterSnap.data() || {};
-      const attempts = Math.max(Number(counter.attempts || 0), historicalAttempts);
+      // Re-read the assignment's history inside the transaction when a void exists.
+      // This prevents a stale client or concurrent retry from spending a restored
+      // allowance twice. Ordinary histories retain their legacy counter behavior.
+      if (voided.length) {
+        const current = await transaction.get(submissionsRef.where("studentId", "==", authUid));
+        const signature = rows => JSON.stringify(rows.map(row => [row.id, isVoidedReassessment(row), row.markingStatus || "", row.score ?? row.finalScore ?? null]).sort((a,b) => String(a[0]).localeCompare(String(b[0]))));
+        const currentMatching = current.docs.map(snap => ({ ...snap.data(), id: snap.id })).filter(row => assignmentMatches(row, context));
+        if (signature(currentMatching) !== signature(matchingSubmissions)) throw new HttpsError("failed-precondition", "Your assignment history changed. Refresh before resubmitting.");
+      }
+      const { attempts, useCounterReview } = reconcileAttemptCounter({ attemptDocuments, voided, counter, historicalAttempts });
       if(validated.familyRetry && attempts>historicalAttempts)throw new HttpsError("failed-precondition","Your latest attempt changed. Refresh before resubmitting.");
       const serverLatestSubmissionMillis = Math.max(
         latestSubmissionMillis,
-        toMillis(counter.lastSubmittedAt),
-        toMillis(counter.updatedAt)
+        useCounterReview ? toMillis(counter.lastSubmittedAt) : 0,
+        useCounterReview ? toMillis(counter.updatedAt) : 0
       );
 
-      if (counter.passed === true) {
+      if (useCounterReview && counter.passed === true) {
         throw new HttpsError("failed-precondition", "This assignment is already passed, so resubmission is disabled.");
       }
       if (
-        incomingFingerprint &&
+        incomingFingerprint && useCounterReview &&
         cleanText(counter.lastSubmissionFingerprint, 400) === incomingFingerprint
       ) {
         throw new HttpsError(
