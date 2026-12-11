@@ -906,6 +906,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   }, [automaticSubmissionId, user?.uid]);
   const [recentSubmissions, setRecentSubmissions] = useState([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [reassessments, setReassessments] = useState([]);
   const [publishedReview, setPublishedReview] = useState(null);
   const [submissionDataLoaded, setSubmissionDataLoaded] = useState(false);
   const [timedAutoSubmitCheck, setTimedAutoSubmitCheck] = useState(0);
@@ -1380,6 +1381,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         const submissionsById = new Map(submissionSnapshot.docs.map(entry => [entry.id, entry]));
         selectedSnapshot.docs.forEach(entry => submissionsById.set(entry.id, entry));
 
+        setReassessments(Array.from(submissionsById.values()).map(entry => entry.data() || {}).filter(isVoidedReassessment));
         const entries = Array.from(submissionsById.values())
           .map((entry) => {
             const data = entry.data() || {};
@@ -2853,6 +2855,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
 
         {status.error ? <InfoBox tone="error">{status.error}</InfoBox> : null}
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
+        {!isSelectedLocked && reassessments.some(isSameSelectedAssignment) ? <InfoBox tone="success"><strong>Reassessment available</strong><p>{reassessments.find(isSameSelectedAssignment)?.reassessmentMessage || "Your tutor has reopened this assignment."} Your previous attempt will not count against your academic record.</p></InfoBox> : null}
         {automaticSubmissionId ? <AutomaticMarkingStatus result={automaticResult} delayed={automaticResultDelayed} /> : null}
 
         {hasSelectedAssignment && (isSelectedLocked || confirmationLocked) && Number(selectedDayNumber) >= 1 && Number(selectedDayNumber) <= 28 &&
