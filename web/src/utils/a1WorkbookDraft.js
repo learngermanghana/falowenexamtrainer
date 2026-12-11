@@ -7,6 +7,7 @@ const normalizeAssignmentKey = (value = "") =>
 // Changed reading exercises must not reuse answers to the former questions.
 // Retain sections whose questions have not changed.
 const READING_REVISIONS = {
+  "A1-0.2_1.1": { revision: "a1-day2-alphabet-pronouns-v3", sections: { "teil-3": 5, "teil-4": 5 } },
   "A1-2": { revision: "a1-day4-number-form-words-speaking-v2", sections: { "teil-1": 5, "teil-2": 5, "teil-3": 0 } },
   "A1-12.1": { revision: "a1-12.1-bahnhof-hoeren-v3", sections: { "teil-1": 5, "teil-2": 0, "teil-3": 5 } },
   "A1-4": { revision: "a1-4-goethe-speaking-v3", sections: { "teil-2": 0, "teil-3": 5 } },
@@ -153,7 +154,9 @@ export const buildA1WorkbookSubmissionText = ({ assignment, draft } = {}) => {
         : section.text ? String(section.text).trim() : answerLines.join("\n");
       if (!body) return "";
       const normalizedAssignment = String(assignment.assignmentKey || "").toUpperCase();
-      const exerciseVersion = normalizedAssignment === "A1-12.1" && key === "teil-1"
+      const exerciseVersion = normalizedAssignment === "A1-0.2_1.1" && key === "teil-1"
+        ? "A1-DAY2-ALPHABET-PRONOUNS-V3\n"
+        : normalizedAssignment === "A1-12.1" && key === "teil-1"
         ? "A1-12.1-BAHNHOF-HOEREN-V3\n"
         : normalizedAssignment === "A1-4" && key === "teil-3"
         ? "A1-4-LISTENING-V2\n"
