@@ -1,5 +1,4 @@
 import React, {useEffect, useId, useRef, useState} from "react";
-import {Link, useInRouterContext} from "react-router-dom";
 import GameCompletion from "../GameCompletion";
 import {AdventureAction, AdventureEnglishHelp, AdventureEnglishToggle, AdventureProgress, AdventureWorld} from "../FocusedStoryAdventure";
 import {A1_STORY_SERIES} from "../../data/storySeries";
@@ -27,8 +26,7 @@ function restoreGame(key, storageKey, identity, total) {
   return START;
 }
 
-export default function A1DayOneAdventure({identity = "A1-0.1", storageKey, practicePath}) {
-  const inRouter = useInRouterContext();
+export default function A1DayOneAdventure({identity = "A1-0.1", storageKey}) {
   const {episode, scenes, recap, closing, closingEn} = getFocusedA1Story(identity);
   const key = storageKey ? storageKey + ":focused-a1:v1:" + identity : null;
   const [game, setGame] = useState(() => restoreGame(key, storageKey, identity, scenes.length));
@@ -132,9 +130,6 @@ export default function A1DayOneAdventure({identity = "A1-0.1", storageKey, prac
           </div>
         </section>
       </div>
-      {practicePath && (inRouter
-        ? <Link className="a1-practice-link" to={practicePath}>Vertiefung spielen</Link>
-        : <a className="a1-practice-link" href={practicePath}>Vertiefung spielen</a>)}
     </div>
   </section>;
 }

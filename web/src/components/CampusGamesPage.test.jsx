@@ -229,38 +229,27 @@ test("the Day 1 workbook Game tab opens the same focused adventure", async () =>
  expect(onBackToStudy).toHaveBeenCalledTimes(1);
 });
 
-test("Vertiefung opens the original directions mission and returns to the focused story progress", async () => {
- mount("/campus/games?chapter=A1-11");
+test("old A1 practice bookmarks open the focused adventure and preserve progress", async () => {
+ const view=mount("/campus/games?chapter=A1-11");
  await screen.findByRole("button",{name:"Biegen Sie links ab."});
- click("Biegen Sie links ab.");
- click("Weiter");
-
- const practice=screen.getByRole("link",{name:"Vertiefung spielen"});
- expect(practice).toHaveAttribute("href","/campus/games?chapter=A1-11&mode=practice");
- fireEvent.click(practice);
- fireEvent.click(await screen.findByRole("button",{name:"Abenteuer starten"}));
- click("← links");
- click("Weiter zur Mission");
- fireEvent.click(await screen.findByRole("button",{name:"Abenteuer starten"}));
- expect(await screen.findByRole("button",{name:"Links",exact:true})).toBeVisible();
-
- fireEvent.click(screen.getByRole("link",{name:"Zurück zum Abenteuer"}));
+ click("Biegen Sie links ab."); click("Weiter");
+ view.unmount();
+ mount("/campus/games?chapter=A1-11&mode=practice");
  expect(await screen.findByRole("button",{name:"Rauchen verboten."})).toBeVisible();
  expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("link",{name:"Zurück zum Abenteuer"})).not.toBeInTheDocument();
 });
 
-test("the workbook link opens the same Vertiefung route and keeps the canonical lesson return link", async () => {
- render(<MemoryRouter initialEntries={["/campus/course/lesson/A1/12?chapter=8"]}>
-  <Routes>
-   <Route path="/campus/course/lesson/A1/12" element={<ReadingStudentContext.Provider value="one">
-    <LessonGamePanel level="A1" day={12} assignmentKey="A1-8"/>
-   </ReadingStudentContext.Provider>}/>
-   <Route path="/campus/games" element={<CampusGamesPage/>}/>
-  </Routes>
- </MemoryRouter>);
- expect(await screen.findByRole("link",{name:"Vertiefung spielen"})).toHaveAttribute("href","/campus/games?chapter=A1-8&mode=practice");
- fireEvent.click(screen.getByRole("link",{name:"Vertiefung spielen"}));
- expect(await screen.findByRole("button",{name:"Abenteuer starten"})).toBeVisible();
+test("A1 workbook and old station practice bookmarks use only the focused adventure", async () => {
+ const view=render(<MemoryRouter><ReadingStudentContext.Provider value="one">
+ <LessonGamePanel level="A1" day={12} assignmentKey="A1-8"/>
+ </ReadingStudentContext.Provider></MemoryRouter>);
+ expect(await screen.findByRole("progressbar",{name:"Spielfortschritt"})).toBeVisible();
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+ view.unmount();
+ mount("/campus/games?chapter=A1-8&mode=practice");
+ expect(await screen.findByRole("progressbar",{name:"Spielfortschritt"})).toBeVisible();
  expect(screen.getByRole("link",{name:"Back to lesson"})).toHaveAttribute("href","/campus/course/lesson/A1/12?chapter=8");
 });
 
@@ -309,27 +298,22 @@ test("the focused B1 story records its choices and awards participation at the d
  expect(screen.getByRole("link",{name:"Next level"})).toHaveAttribute("href","/campus/games?level=B1&day=2");
 });
 
-test("B1 Vertiefung restores the existing budget mission and returns to the saved story scene", async () => {
- const storageKey="falowen:city:v1:one";
- localStorage.setItem(storageKey+":b1-story:v1:B1:4",JSON.stringify({stage:3,seen:[0,1,2],choice:1,plan:[0,1],basket:[1]}));
- mount("/campus/games?level=B1&day=4");
+test("old B1 practice bookmarks resume the new story rather than the budget mission", async () => {
+ const view=mount("/campus/games?level=B1&day=4");
  await screen.findByRole("button",{name:"WG",exact:true});
- click("WG");
- click("Weiter");
- const practice=screen.getByRole("link",{name:"Vertiefung spielen"});
- expect(practice).toHaveAttribute("href","/campus/games?level=B1&day=4&mode=practice");
- fireEvent.click(practice);
- expect(await screen.findByRole("heading",{name:"Wohnbudget"})).toBeVisible();
- expect(screen.getByRole("button",{name:/WG-Zimmer · 430/})).toHaveAttribute("aria-pressed","true");
- fireEvent.click(screen.getByRole("link",{name:"Zurück zum Abenteuer"}));
+ click("WG"); click("Weiter");
+ view.unmount();
+ mount("/campus/games?level=B1&day=4&mode=practice");
  expect(await screen.findByRole("heading",{name:"Das Gespräch"})).toBeVisible();
  expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("link",{name:"Zurück zum Abenteuer"})).not.toBeInTheDocument();
 });
 
-test("B1 workbook games open the focused episode with the matching practice link", async () => {
+test("B1 workbook games open only the focused episode", async () => {
  render(<MemoryRouter><ReadingStudentContext.Provider value="one">
   <LessonGamePanel level="B1" day={2} assignmentKey="B1-1.2"/>
  </ReadingStudentContext.Provider></MemoryRouter>);
  expect(await screen.findByRole("heading",{name:"Ein Freund in Not"})).toBeVisible();
- expect(screen.getByRole("link",{name:"Vertiefung spielen"})).toHaveAttribute("href","/campus/games?level=B1&day=2&mode=practice");
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
 });
