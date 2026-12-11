@@ -36,3 +36,24 @@ assert.deepEqual(
 );
 
 console.log("A1-B1 resubmission policy contract passed.");
+
+const { isVoidedReassessment, isActiveScoreProjection, reconcileAttemptCounter } = require("../reassessmentPolicy");
+const voided = {id:"old",reassessmentVoided:true,attempt:1,score:90,reassessmentGrantedAt:"2026-12-11T09:00:00Z"};
+const second = {id:"second",attempt:2,submittedAt:"2026-12-11T08:00:00Z",score:45};
+const third = {id:"third",attempt:3,submittedAt:"2026-12-11T08:30:00Z",score:50};
+assert.equal(isVoidedReassessment(voided),true);
+const restored = reconcileAttemptCounter({attemptDocuments:[second,third],voided:[voided],counter:{attempts:3,lastSubmissionId:"third"},historicalAttempts:3});
+assert.equal(restored.attempts,2);
+assert.equal(evaluateResubmissionPolicy({score:50,attempts:restored.attempts}).allowed,true);
+assert.equal(evaluateResubmissionPolicy({score:50,attempts:restored.attempts}).nextAttempt,3);
+assert.equal(reconcileAttemptCounter({attemptDocuments:[second],voided:[voided],counter:{attempts:3,passed:true,lastSubmissionId:"old"}}).useCounterReview,false);
+assert.equal(reconcileAttemptCounter({attemptDocuments:[second],counter:{attempts:3},historicalAttempts:1}).attempts,3);
+assert.equal(isActiveScoreProjection({submissionId:"old",score:90},[voided,second]),false);
+assert.equal(isActiveScoreProjection({submissionPath:"submissions/old",score:90},[voided,second]),false);
+assert.equal(isActiveScoreProjection({submissionId:"second",score:45},[voided,second]),true);
+assert.equal(isActiveScoreProjection({score:90,date:"2026-12-11T08:15:00Z"},[voided,second]),false);
+assert.equal(isActiveScoreProjection({score:90},[voided]),false);
+const replacement = {id:"replacement",attempt:1,submittedAt:"2026-12-11T10:00:00Z"};
+assert.equal(isActiveScoreProjection({score:65,date:"2026-12-11T10:30:00Z"},[voided,replacement]),true);
+assert.equal(isActiveScoreProjection({score:90,reassessmentVoided:true},[]),false);
+console.log("Voided reassessment counter and grade projection contracts passed.");

@@ -7,6 +7,7 @@ import { InfoBox } from "./ui";
 import { useTimedAssignment } from "./SharedTimedAssignment";
 import { SUBMISSION_COOLDOWN_MS, resolveSubmissionCooldownDeadline } from "../utils/submissionCooldown";
 import { findOwnedSubmissionLock } from "../services/submissionLockService";
+import { isActiveScoreProjection } from "../utils/reassessmentPolicy";
 import { getSubmissionSaveError } from "../utils/submissionSaveError";
 import ExamReadinessBadge from "./ExamReadinessBadge";
 import AutomaticMarkingStatus from "./AutomaticMarkingStatus";
@@ -1381,7 +1382,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         const submissionsById = new Map(submissionSnapshot.docs.map(entry => [entry.id, entry]));
         selectedSnapshot.docs.forEach(entry => submissionsById.set(entry.id, entry));
 
-        setReassessments(Array.from(submissionsById.values()).map(entry => entry.data() || {}).filter(isVoidedReassessment));
+        setReassessments(Array.from(submissionsById.values()).map(entry => ({ ...(entry.data() || {}), id: entry.id })).filter(isVoidedReassessment));
         const entries = Array.from(submissionsById.values())
           .map((entry) => {
             const data = entry.data() || {};
@@ -1601,12 +1602,19 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   );
 
   const selectedResubmissionCount = useMemo(() => {
+    if (reassessments.some(isSameSelectedAssignment)) {
+      // The earliest remaining valid attempt is the first official attempt,
+      // even when its historical status is "resubmitted".
+      const activeCount = recentSubmissions.filter(entry => isSameSelectedAssignment(entry) && !isVoidedReassessment(entry) &&
+        (isSubmissionAttemptStatus(entry.status) || Number(entry.attemptNumber || entry.attempt || 0) > 0)).length;
+      return Math.max(0, activeCount - 1);
+    }
     return recentSubmissions.reduce((count, entry) => {
       if (safeLower(entry?.status) !== "resubmitted") return count;
 
       return isSameSelectedAssignment(entry) ? count + 1 : count;
     }, 0);
-  }, [isSameSelectedAssignment, recentSubmissions]);
+  }, [isSameSelectedAssignment, recentSubmissions, reassessments]);
 
   const selectedSubmissionAttemptCount = useMemo(() => {
     return recentSubmissions.reduce((count, entry) => {
@@ -1628,7 +1636,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       (isSubmissionAttemptStatus(entry.status) || Number(entry.attemptNumber || entry.attempt || 0) > 0));
     if (!attempts.length) return null;
     const latestAttempt = attempts.slice().sort((a, b) =>
-      (Number(b.attemptNumber || b.attempt || 0) - Number(a.attemptNumber || a.attempt || 0)) ||
+      (reassessments.some(isSameSelectedAssignment) ? 0 : Number(b.attemptNumber || b.attempt || 0) - Number(a.attemptNumber || a.attempt || 0)) ||
       ((toDateValue(b.resubmittedAt || b.submittedAt || b.createdAt)?.getTime() || 0) -
         (toDateValue(a.resubmittedAt || a.submittedAt || a.createdAt)?.getTime() || 0))
     )[0];
@@ -1636,6 +1644,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     const latestTime = toDateValue(latestAttempt.resubmittedAt || latestAttempt.submittedAt || latestAttempt.createdAt)?.getTime() || 0;
     const reviewedRows = publishedReview.rows.filter(row => {
       if (!isSameSelectedAssignment(row)) return false;
+      if (!isActiveScoreProjection(row, [...attempts, ...reassessments.filter(isSameSelectedAssignment)])) return false;
       if (row.submissionId) return row.submissionId === latestAttempt.id;
       const number = Number(row.attemptNumber || row.attempt || row.attempt_number || 0);
       if (number) return number === latestNumber;
@@ -1654,7 +1663,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       return Math.max(...reviewedRows.map(row => getSubmissionScore(row) ?? -1));
     }
     return getLatestSubmissionScore(reviewedRows);
-  }, [isSameSelectedAssignment, recentSubmissions, publishedReview, selectedCanonicalAssignmentKey, user?.uid]);
+  }, [isSameSelectedAssignment, recentSubmissions, publishedReview, selectedCanonicalAssignmentKey, user?.uid, reassessments]);
 
   const selectedAssignmentPassedFromSubmission = useMemo(() => {
     if (typeof latestSelectedAssignmentScore === "number") {

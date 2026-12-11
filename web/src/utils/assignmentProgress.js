@@ -1,6 +1,7 @@
 import { getCourseScheduleAssignmentMetadata } from "../data/assignmentMetadata";
 import { getCurriculumEntriesForLevel } from "../data/curriculumManifest";
 import { resolveAssignmentCanonicalKey } from "./assignmentIdentity";
+import { isVoidedReassessment, isActiveScoreProjection } from "./reassessmentPolicy";
 
 export const PASS_MARK = 60;
 const ASSIGNMENT_PROGRESS_DEBUG = String(process.env.REACT_APP_ASSIGNMENT_PROGRESS_DEBUG || "").trim() === "1";
@@ -119,7 +120,7 @@ export const resolveAssignmentStatus = ({
   resultRecords,
   passMark = PASS_MARK,
 }) => {
-  const results = Array.isArray(resultRecords) ? resultRecords : resultRecords ? [resultRecords] : [];
+  const results = (Array.isArray(resultRecords) ? resultRecords : resultRecords ? [resultRecords] : []).filter(row => !isVoidedReassessment(row));
   const manualOverrides = results
     .filter((row) => row?.scoreOverrideAuthoritative === true || row?.manualScoreOverride === true || row?.manuallyEdited === true)
     .sort((a, b) => {
@@ -182,7 +183,7 @@ export const resolveAssignmentStatus = ({
       : null;
 
   const hasDraft = Boolean(draftRecord);
-  const hasSubmission = Boolean(submissionRecord);
+  const hasSubmission = Boolean(submissionRecord && !isVoidedReassessment(submissionRecord));
   const hasResult = scored.length > 0 || hasExplicitPassed || hasExplicitFailed || hasExplicitSubmitted;
 
   const authoritativeScore = latestScored?.score ?? null;
@@ -250,7 +251,18 @@ export const mergeAssignmentProgress = ({
   const normalizedStudentCode = String(studentCode || "").trim().toLowerCase();
   const curriculum = Array.isArray(curriculumEntries) ? curriculumEntries : [];
   const drafts = Array.isArray(firestoreDrafts) ? firestoreDrafts : [];
-  const submissions = Array.isArray(firestoreSubmissions) ? firestoreSubmissions.filter(row => row?.reassessmentVoided !== true && row?.status !== "voided_reassessment") : [];
+  const allSubmissions = (Array.isArray(firestoreSubmissions) ? firestoreSubmissions : []).filter(row => {
+    const code = String(row?.studentCode || row?.studentcode || "").trim().toLowerCase();
+    return !normalizedStudentCode || !code || code === normalizedStudentCode;
+  });
+  const submissions = allSubmissions.filter(row => !isVoidedReassessment(row));
+  const submissionHistory = new Map();
+  allSubmissions.forEach(row => {
+    const level = inferResultLevel(row);
+    const canonical = resolveAssignmentIdWithFallback({ assignmentId: row.canonicalAssignmentKey || row.assignmentId || row.assignment_id || row.assignmentKey, level, assignmentTitle: row.assignmentTitle || row.title });
+    const key = remapDayAliasToCanonicalAssignmentId({ canonicalAssignmentId: canonical, level });
+    if (key) submissionHistory.set(key, [...(submissionHistory.get(key) || []), row]);
+  });
   const results = Array.isArray(sheetResults) ? sheetResults : [];
 
   if (ASSIGNMENT_PROGRESS_DEBUG) {
@@ -359,6 +371,7 @@ export const mergeAssignmentProgress = ({
       level,
     });
 
+    if (!isActiveScoreProjection(result, submissionHistory.get(canonicalForMerge) || [])) return;
     const bucket = ensureBucket(canonicalForMerge, { level });
     if (!bucket) return;
     bucket.resultRecords.push(result);
