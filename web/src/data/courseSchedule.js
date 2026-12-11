@@ -1300,9 +1300,9 @@ const RAW_COURSE_SCHEDULES = {
       day: 2,
       topic: "Freunde fürs Leben (Übung) 1.2",
       chapter: "1.2",
-      goal: "Freundschaften und wichtige Eigenschaften beschreiben.",
+      goal: "Freundschaften mit passenden Adjektiven beschreiben und Meinungen mit weil, denn und deshalb begründen.",
       instruction: "Schau das Video, wiederhole die Grammatik und mache die Aufgabe.",
-      grammar_topic: "Präteritum – Vergangene Erlebnisse erzählen",
+      grammar_topic: "Adjektive und Adjektivendungen – weil, denn und deshalb",
       assignment: true,
       lesen_hören: {
         video: "https://youtu.be/piJE4ucYFuc",
