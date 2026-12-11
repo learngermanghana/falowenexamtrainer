@@ -40,15 +40,28 @@ describe("A1 Day 2 unified foundations assignment", () => {
   });
 });
 
-test("V3 tags new submissions and does not reuse V2 Teil 3 or Teil 4 drafts", () => {
+test("V3 tags new submissions and does not reuse V2 Teil 2, Teil 3 or Teil 4 drafts", () => {
   const assignment = A1_ASSIGNMENT_REGISTRY["A1-0.2_1.1"];
-  const sections = { "teil-1": { answers: {1: "B"} }, "teil-3": { answers: {1: "A"} }, "teil-4": { answers: {1: "lerne"} }, "teil-5": { text: "Ich heisse Anna." } };
+  const sections = { "teil-1": { answers: {1: "B"} }, "teil-2": { answers: {1: "C"} }, "teil-3": { answers: {1: "A"} }, "teil-4": { answers: {1: "lerne"} }, "teil-5": { text: "Ich heisse Anna." } };
   const old = buildA1WorkbookSubmissionText({ assignment, draft: { assignmentKey: assignment.assignmentKey, sections } });
   expect(old).toContain("A1-DAY2-ALPHABET-PRONOUNS-V3");
+  expect(old).not.toContain("TEIL 2");
   expect(old).not.toContain("TEIL 3");
   expect(old).not.toContain("TEIL 4");
   expect(old).toContain("Ich heisse Anna.");
   const next = buildA1WorkbookSubmissionText({ assignment, draft: { assignmentKey: assignment.assignmentKey, readingRevision: "a1-day2-alphabet-pronouns-v3", sections: { ...sections, "teil-4": { answers: {1: "A"} } } } });
   expect(next).toContain("TEIL 4\n1. A");
   expect(validateA1CanonicalSubmissionCompleteness({ assignmentKey: assignment.assignmentKey, text: old.replace("A1-DAY2-ALPHABET-PRONOUNS-V3", "") }).ok).toBe(false);
+});
+
+describe("A1 Day 2 personal pronoun notes", () => {
+  test("introduces singular subject pronouns and formal Sie without plural rows or conjugation lessons", () => {
+    const source = fs.readFileSync(path.join(__dirname, "A1Day2UnifiedGrammarPage.js"), "utf8");
+    expect(source).toContain("Personalpronomen · Personal Pronouns");
+    const rows = [...source.matchAll(/^  \["([^"]+)",/gm)].map(match => match[1]);
+    expect(rows).toEqual(["ich", "du", "er", "sie", "es", "Sie"]);
+    expect(source).not.toContain("Das deutsche Alphabet");
+    expect(source).not.toContain("Erste Verben im Präsens");
+    expect(source).toContain("du oder Sie?");
+  });
 });
