@@ -5,12 +5,10 @@ import {Link,useSearchParams} from "react-router-dom";
 import {getChapterCards,gameSearchParams} from "../data/curriculumGameCards";
 export {getChapterCards} from "../data/curriculumGameCards";
 import {getTopicGame,TOPIC_GAME_LEVELS} from "../data/topicGames";
-import {missionById,restoreChapterProgress,chapterProgress} from "../data/a1ChapterGames";
+import {missionById} from "../data/a1ChapterGames";
+import {hasA1LegacyCompletion} from "../data/a1LegacyCompletion";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import CurriculumGame from "./CurriculumGame";
-import {restoreVisualProgress,visualProgress} from "../data/a1VisualGames";
-import {restoreCity,MISSIONS} from "../data/falowenCity";
-import {restoreShop} from "../data/falowenSupermarket";
 import {restoreAdventure} from "../data/falowenCityAdventures";
 import "./CurriculumGames.css";
 import {A1_STARTER} from "../data/a1StarterWorlds";
@@ -27,19 +25,14 @@ const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 function GameLibrary({level,storageKey,onLevel,onPlay}){
  const [filter,setFilter]=useState("");
  const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
- const progress=restoreChapterProgress(read(storageKey+":a1-chapters:v1"));
- const visual=restoreVisualProgress(read(storageKey+":a1-chapters:v1:visual:v1"));
  function isComplete(c){
   if(readGameStars(storageKey,c.id))return true;
   if(c.id==="A2:8")return readRestaurantBest(storageKey);
   if(WORLDS[c.id])return readWorldBest(storageKey,c.id);
-  if(c.id==="A1-3")return restoreShop(read(storageKey+":shop:v1")).best;
-  if(c.id==="A1-8")return restoreAdventure("station",read(storageKey+":station:v1")).best;
-  if(c.id==="A1-11")return restoreCity(read(storageKey)).best===MISSIONS.length;
+  if(c.mission)return hasA1LegacyCompletion(storageKey,c.id);
   if(c.id==="A2:11")return readRailBest(storageKey)||restoreAdventure("station",read(storageKey+":A2:11:station:v1")).best;
   if(c.id==="A2:13")return read(storageKey+":A2:13:best")==="true";
-  if(["A1-2.3","A1-12.1"].includes(c.id))return visualProgress(visual,c.id).best;
-  return Boolean(c.mission&&chapterProgress(progress,c.id).best);
+  return false;
  }
  const all=getChapterCards(level);
  const {completed,xp,stars}=summarizeRewards(all,storageKey,isComplete);

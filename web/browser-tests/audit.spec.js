@@ -11,7 +11,7 @@ const engines = [
   ["detective", ".a1-scene--room"],
   ["café", ".a1-scene--cafe"],
   ["park", ".kasus-park"],
-  ["A1 day one story", "[data-a1-day-one]"],
+  ["A1 focused story", "[data-focused-a1]"],
   ["A1 starter", ".a1-starter-world"],
   ["A1 visual", ".a1-visual-game"],
   ["A1 speaking", ".a1-speaking-studio"],
@@ -59,9 +59,6 @@ test("each registered game renders and accepts an initial interaction", async ({
       }, entry.id);
       const heading = page.locator(`article[data-game=${JSON.stringify(entry.id)}]`);
       await enterGame(heading, entry.id);
-      if (entry.id === "A1-3") {
-        await heading.getByRole("button", { name: /Supermarkt betreten/ }).click({ timeout: 6000 });
-      }
       if (entry.id.endsWith(":clothing")) await heading.getByRole("button", { name: "Play visual game" }).click({ timeout: 6000 });
       await heading.locator(engineSelector).first().waitFor({ timeout: 6000 });
       const mounted = await heading.locator(engineSelector).evaluateAll((nodes, selectors) =>
