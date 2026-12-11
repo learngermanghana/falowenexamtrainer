@@ -31,4 +31,20 @@ const isActiveScoreProjection = (row, submissions = []) => {
   return reviewTime > lastVoid && active.some(work => submittedAt(work) > lastVoid && submittedAt(work) <= reviewTime);
 };
 
-export { isVoidedReassessment, isActiveScoreProjection };
+const attemptOrdinal = row => Math.max(0, ...[row?.attemptNumber, row?.attempt, row?.attempt_number, row?.originalAttemptNumber, row?.reassessmentOriginalAttempt].map(value => Number.isSafeInteger(Number(value)) ? Number(value) : 0));
+const reviewMatchesAttempt = (row, latest, history = []) => {
+  if (!latest || !isActiveScoreProjection(row, history)) return false;
+  const explicit = submissionId(row);
+  if (explicit) return explicit === workId(latest);
+  const ordinal = attemptOrdinal(row);
+  const latestOrdinal = attemptOrdinal(latest);
+  const voided = history.some(isVoidedReassessment);
+  if (ordinal && (ordinal !== latestOrdinal || history.filter(work => attemptOrdinal(work) === ordinal).length !== 1)) return false;
+  const reviewTime = reviewedAt(row);
+  const submitTime = submittedAt(latest);
+  // A reassessed assignment never uses an undated, unlinked review to unlock a retry.
+  if (voided) return Boolean(submitTime && reviewTime >= submitTime);
+  return ordinal ? true : latestOrdinal === 1 || Boolean(submitTime && reviewTime >= submitTime);
+};
+
+export { isVoidedReassessment, isActiveScoreProjection, reviewMatchesAttempt };

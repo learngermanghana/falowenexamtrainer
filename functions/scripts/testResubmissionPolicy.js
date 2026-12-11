@@ -57,3 +57,18 @@ const replacement = {id:"replacement",attempt:1,submittedAt:"2026-12-11T10:00:00
 assert.equal(isActiveScoreProjection({score:65,date:"2026-12-11T10:30:00Z"},[voided,replacement]),true);
 assert.equal(isActiveScoreProjection({score:90,reassessmentVoided:true},[]),false);
 console.log("Voided reassessment counter and grade projection contracts passed.");
+
+const { nextAttemptOrdinal, reviewMatchesAttempt } = require("../reassessmentPolicy");
+assert.equal(nextAttemptOrdinal({attemptDocuments:[second,third],voided:[voided],counter:{attempts:3},attempts:2}),4);
+assert.equal(nextAttemptOrdinal({attemptDocuments:[second],voided:[voided],counter:{attempts:2},attempts:1}),3);
+assert.equal(nextAttemptOrdinal({attemptDocuments:[second],voided:[voided],counter:{attempts:1,lastAttemptNumber:7},attempts:1}),8);
+const pending = {id:"pending",attemptNumber:3,submittedAt:"2026-12-11T10:00:00Z"};
+const reused = {...pending,attemptNumber:2};
+const oldReview = {submissionPath:"submissions/second",attemptNumber:2,score:45,date:"2026-12-11T10:30:00Z"};
+assert.equal(reviewMatchesAttempt(oldReview,pending,[voided,second,pending]),false);
+assert.equal(reviewMatchesAttempt(oldReview,reused,[voided,second,reused]),false);
+assert.equal(reviewMatchesAttempt({attemptNumber:2,score:45,date:"2026-12-11T10:30:00Z"},reused,[voided,second,reused]),false);
+assert.equal(reviewMatchesAttempt({submission_id:"pending",score:49},pending,[voided,second,pending]),true);
+assert.equal(reviewMatchesAttempt({submission_path:"submissions/pending",score:49},pending,[voided,second,pending]),true);
+assert.equal(reviewMatchesAttempt({attemptNumber:3,score:49,date:"2026-12-11T09:30:00Z"},pending,[voided,second,pending]),false);
+console.log("Unique attempt ordinal and review provenance contracts passed.");

@@ -7,7 +7,7 @@ import { InfoBox } from "./ui";
 import { useTimedAssignment } from "./SharedTimedAssignment";
 import { SUBMISSION_COOLDOWN_MS, resolveSubmissionCooldownDeadline } from "../utils/submissionCooldown";
 import { findOwnedSubmissionLock } from "../services/submissionLockService";
-import { isActiveScoreProjection } from "../utils/reassessmentPolicy";
+import { reviewMatchesAttempt } from "../utils/reassessmentPolicy";
 import { getSubmissionSaveError } from "../utils/submissionSaveError";
 import ExamReadinessBadge from "./ExamReadinessBadge";
 import AutomaticMarkingStatus from "./AutomaticMarkingStatus";
@@ -587,7 +587,9 @@ const toNumericScore = (value) => {
 const isVoidedReassessment = entry => entry?.reassessmentVoided === true || safeLower(entry?.status) === "voided_reassessment";
 
 const getSubmissionScore = (entry) =>
-  isVoidedReassessment(entry) ? null : toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade ?? entry?.previousScore);
+  // previousScore belongs to the earlier marked attempt. It must never be treated
+  // as the score of a newly submitted attempt that is still awaiting review.
+  isVoidedReassessment(entry) ? null : toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade);
 
 const isSubmissionAttemptStatus = (status) =>
   ["submitted", "resubmitted", "pending_review", "pending", "awaiting_review", "passed", "failed"].includes(safeLower(status));
@@ -1627,10 +1629,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   }, [isSameSelectedAssignment, recentSubmissions]);
 
   const latestSelectedAssignmentScore = useMemo(() => {
-    const submissionScore = getLatestSubmissionScore(recentSubmissions, isSameSelectedAssignment);
+    const hasReassessment = reassessments.some(isSameSelectedAssignment);
+    const submissionScore = hasReassessment ? null : getLatestSubmissionScore(recentSubmissions, isSameSelectedAssignment);
     if (submissionScore !== null) return submissionScore;
-    if (publishedReview?.uid !== user?.uid ||
-        publishedReview?.assignmentKey !== normalizeAssignmentIdentity(selectedCanonicalAssignmentKey)) return null;
 
     const attempts = recentSubmissions.filter(entry => isSameSelectedAssignment(entry) &&
       (isSubmissionAttemptStatus(entry.status) || Number(entry.attemptNumber || entry.attempt || 0) > 0));
@@ -1640,18 +1641,16 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       ((toDateValue(b.resubmittedAt || b.submittedAt || b.createdAt)?.getTime() || 0) -
         (toDateValue(a.resubmittedAt || a.submittedAt || a.createdAt)?.getTime() || 0))
     )[0];
-    const latestNumber = Number(latestAttempt.attemptNumber || latestAttempt.attempt || attempts.length);
-    const latestTime = toDateValue(latestAttempt.resubmittedAt || latestAttempt.submittedAt || latestAttempt.createdAt)?.getTime() || 0;
+    if (hasReassessment) {
+      const currentScore = getSubmissionScore(latestAttempt);
+      if (currentScore !== null) return currentScore;
+    }
+    if (publishedReview?.uid !== user?.uid ||
+        publishedReview?.assignmentKey !== normalizeAssignmentIdentity(selectedCanonicalAssignmentKey)) return null;
+    const history = [...attempts, ...reassessments.filter(isSameSelectedAssignment)];
     const reviewedRows = publishedReview.rows.filter(row => {
       if (!isSameSelectedAssignment(row)) return false;
-      if (!isActiveScoreProjection(row, [...attempts, ...reassessments.filter(isSameSelectedAssignment)])) return false;
-      if (row.submissionId) return row.submissionId === latestAttempt.id;
-      const number = Number(row.attemptNumber || row.attempt || row.attempt_number || 0);
-      if (number) return number === latestNumber;
-      // Legacy projections without an attempt id must not unlock a later
-      // unreviewed resubmission using an older attempt's mark.
-      const reviewedAt = toDateValue(row.markedAt || row.scoredAt || row.updatedAt || row.date || row.createdAt)?.getTime() || 0;
-      return latestNumber === 1 || Boolean(latestTime && reviewedAt >= latestTime);
+      return reviewMatchesAttempt(row, latestAttempt, history);
     }).map(row => ({
       ...row,
       score: row.score ?? row.finalScore ?? row.percentage ?? row.mark ?? row.grade,
@@ -1670,6 +1669,13 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       return latestSelectedAssignmentScore >= PASS_THRESHOLD_SCORE;
     }
 
+    // Reassessment status belongs to the current attempt, never an earlier review.
+    if (reassessments.some(isSameSelectedAssignment)) {
+      const latest = recentSubmissions.filter(entry => isSameSelectedAssignment(entry) && !isVoidedReassessment(entry))
+        .sort((a,b) => (toDateValue(b.resubmittedAt || b.submittedAt || b.createdAt)?.getTime() || 0) -
+          (toDateValue(a.resubmittedAt || a.submittedAt || a.createdAt)?.getTime() || 0))[0];
+      return ["approved", "pass", "passed", "complete", "completed"].includes(safeLower(latest?.reviewStatus || latest?.result));
+    }
     const latestReviewedEntry = recentSubmissions.find((entry) => {
       if (!isSameSelectedAssignment(entry)) return false;
       const normalizedStatus = safeLower(entry?.reviewStatus || entry?.result);
@@ -1677,7 +1683,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     });
     const normalizedStatus = safeLower(latestReviewedEntry?.reviewStatus || latestReviewedEntry?.result);
     return ["approved", "pass", "passed", "complete", "completed"].includes(normalizedStatus);
-  }, [isSameSelectedAssignment, latestSelectedAssignmentScore, recentSubmissions]);
+  }, [isSameSelectedAssignment, latestSelectedAssignmentScore, recentSubmissions, reassessments]);
 
   const rawSelectedScore = latestSelectedAssignmentScore;
   const {
@@ -2797,7 +2803,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       setResubmissionStatus({
         loading: false,
         error: "",
-        success: `Resubmission sent successfully. Attempts used: ${result.attempt || selectedResubmissionCount + 2}/3. Your teacher will mark and save the submitted work.`,
+        success: `Resubmission sent successfully. Attempts used: ${result.attemptsUsed || selectedSubmissionAttemptCount + 1}/3. Your teacher will mark and save the submitted work.`,
       });
       triggerInteractionFeedback({
         sound: "success",
