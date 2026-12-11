@@ -1,5 +1,5 @@
 import storyCatalog from "../data/a1StoryCatalog.js";
-import React,{useState} from "react";
+import React,{lazy,Suspense,useState} from "react";
 import {useAuth} from "../context/AuthContext";
 import {Link,useSearchParams} from "react-router-dom";
 import {getChapterCards,gameSearchParams} from "../data/curriculumGameCards";
@@ -20,6 +20,9 @@ import GameScene,{sceneKind} from "./GameScene";
 import {readGameStars,summarizeRewards} from "../data/gameRewards";
 import {WORLDS,readWorldBest,readRestaurantBest,readRailBest} from "../data/curriculumGameMetadata";
 
+import {C1_STORY_ID,C1_STORY_PATH,C1_STORY_TITLE} from "../data/c1StoryAdventure";
+
+const C1StoryAdventure = lazy(() => import("./C1StoryAdventure/C1StoryAdventure"));
 const LEVELS=["A1",...TOPIC_GAME_LEVELS];
 function GameLibrary({level,storageKey,onLevel,onPlay}){
  const [filter,setFilter]=useState("");
@@ -42,11 +45,16 @@ function GameLibrary({level,storageKey,onLevel,onPlay}){
  const {completed,xp,stars}=summarizeRewards(all,storageKey,isComplete);
  const recommended=all.find(c=>!c.practice&&!isComplete(c));
  const cards=all.filter(c=>!filter||String(c.day)===filter);
+ const storyAction=readGameStars(storageKey,C1_STORY_ID) ? "Erneut spielen" : "Spielen";
  return <section className="curriculum-library" aria-label="Falowen Games">
   <header><small>FALOWEN SPIELWELT</small><h1>Spielen. Lernen. Entdecken.</h1><p>Choose a chapter and practise its German. All activities are optional and ungraded.</p></header>
   <div className="curriculum-levels" role="group" aria-label="Course level">{LEVELS.map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>{setFilter("");onLevel(l);}}>{l}</button>)}</div>
   <div className="curriculum-library-toolbar"><h2>{level} · Chapter games</h2><label>Lesson day <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All days</option>{[...new Set(all.map(c=>c.day))].map(d=><option value={d} key={d}>Day {d}</option>)}</select></label></div>
   {!filter&&<div className="world-library-summary"><div><strong>{completed} / {all.length} activities with saved completion</strong><progress aria-label="Saved game completions" value={completed} max={all.length||1}/><small>On this device · not course progress</small><div className="game-reward-stats"><strong>{xp} XP</strong><strong>{stars} best stars</strong></div><small>100 XP per completed chapter. Replays never add duplicate XP. Older games may not have stars.</small></div>{recommended&&<div><small>Recommended mission · Day {recommended.day}</small><h3>{recommended.title}</h3><button type="button" onClick={()=>onPlay(recommended)}>Start recommended mission</button></div>}</div>}
+  {level==="C1" && !filter && <article className="c1-story-library-card" lang="de">
+    <div><small>Story Adventures · C1</small><h2>{C1_STORY_TITLE}</h2><p>Begleite Lukas Weber durch drei Szenen und entscheide, was mit der Stadtteilbibliothek geschieht.</p></div>
+    <Link to={C1_STORY_PATH} aria-label={`${storyAction}: ${C1_STORY_TITLE}`}>{storyAction}</Link>
+  </article>}
   {[[false,"Interactive Games"],[true,"Quick Practice"]].map(([practice,label])=>{const group=cards.filter(c=>Boolean(c.practice)===practice);return group.length?<section className="game-library-group" key={label}><h2>{label} <small>{group.length}</small></h2><p>{practice?"Short chapter exercises for grammar and vocabulary.":"Explore objects, solve missions and practise German in context."}</p><div className={practice?"quick-practice-grid":"curriculum-game-grid"}>{group.map((c,i)=><article key={c.id} className="curriculum-game-card">
    {practice?<div className="quick-practice-day">{level} · Day {c.day}</div>:<div className={"curriculum-game-art tone-"+(i%4)}><span>{level} · Day {c.day}</span>{A1_STARTER[c.id]?<div className="visual-cover-symbol" aria-hidden="true">{A1_STARTER[c.id].icon}</div>:A2_PLANNING[c.id]?<div className="visual-cover-symbol" aria-hidden="true">{A2_PLANNING[c.id].icon}</div>:A2_VISUAL[c.id]?<div className="visual-cover-symbol" aria-hidden="true">{({"A2:1":"👥","A2:2":"🔎","A2:3":"🎒","A2:4":"☕","A2:5":"🧗","A2:6":"🛋️","A2:7":"🏠"})[c.id]}</div>:<GameScene kind={sceneKind(c.id+" "+c.title+" "+c.topic)} compact/>}</div>}
    <div className="curriculum-game-details"><small>Chapter {c.chapter}</small><h3>{c.title}</h3><p>{c.topic}</p>
@@ -67,6 +75,11 @@ export default function CampusGamesPage(){
  const level=chapter?"A1":topic?.level||(LEVELS.includes(search.get("level"))?search.get("level"):LEVELS.includes(enrolled)?enrolled:"A1");
  if(!user?.uid)return null;
  const storageKey="falowen:city:v1:"+user.uid;
+ if (search.get("level")==="C1" && search.get("story")===C1_STORY_ID) {
+  return <div key={user.uid} className="curriculum-games-shell">
+   <Suspense fallback={<p role="status">Abenteuer wird geladen …</p>}><C1StoryAdventure storageKey={storageKey}/></Suspense>
+  </div>;
+ }
  return <div key={user.uid} className="curriculum-games-shell">
  {chapter||topic?<><div className="curriculum-library-toolbar"><button type="button" onClick={()=>setSearch({level})}>← All chapter games</button><Link to={`/campus/course/lesson/${level}/${lessonDay}${chapter ? `?chapter=${encodeURIComponent(chapter.chapter)}` : ""}`}>Back to lesson</Link></div>
  <p className="curriculum-game-context">{level} · Day {chapter?.day||topic.day} · {chapter?.title||getChapterCards(level).find(c=>c.day===topic.day)?.topic}</p>

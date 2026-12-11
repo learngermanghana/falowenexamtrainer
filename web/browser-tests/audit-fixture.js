@@ -1,5 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
+import C1StoryAdventure from "../src/components/C1StoryAdventure/C1StoryAdventure.jsx";
 import CityLocationAdventure from "../src/components/CityLocationAdventure.jsx";
 import { VISUAL_GAMES } from "../src/data/a1VisualGames.js";
 import CurriculumGame from "../src/components/CurriculumGame.jsx";
@@ -40,6 +42,11 @@ if (clothingChapter) games.push({
 });
 const root = createRoot(document.querySelector("#root"));
 window.gameAudit = {
+  openC1Story() {
+    root.render(React.createElement(MemoryRouter, { key: "c1-story" },
+      React.createElement("article", { className: "curriculum-games-shell" },
+        React.createElement(C1StoryAdventure, { storageKey: "audit:c1-story" }))));
+  },
   openCityLayout() {
     root.render(React.createElement("article", { className: "city-games", key: "city-layout", style: { width: "100%", maxWidth: 860, padding: 8 } }, React.createElement(CityLocationAdventure, {kind:"station",storageKey:"audit:responsive-station",character:"kwame",onBest:()=>{}})));
   },
