@@ -2,7 +2,7 @@ const route = (day, view) => `/campus/course/lesson/B1/${day}?view=${view}`;
 
 const B1_RESOURCE_OVERRIDES = Object.freeze({
   1: Object.freeze({ chapter: "1.1", grammarBook: route(1, "grammar"), workbook: route(1, "workbook"), aiVideo: "https://youtu.be/vStrXxfGBEs" }),
-  2: Object.freeze({ chapter: "1.2", grammarBook: route(2, "grammar"), workbook: route(2, "workbook"), aiVideo: "https://youtu.be/Skl0FjF5JBg" }),
+  2: Object.freeze({ chapter: "1.2", grammarBook: route(2, "grammar"), workbook: route(2, "workbook"), aiVideo: "https://youtu.be/uyj1X_QysZo" }),
   3: Object.freeze({ chapter: "1.3", grammarBook: route(3, "grammar"), workbook: route(3, "workbook"), aiVideo: "https://youtu.be/n6eCMJRWTy8" }),
   4: Object.freeze({
     chapter: "2.4",
