@@ -93,3 +93,20 @@
 .a1-day-one .world[data-location="station"] { --scene-icon:"🚆"; --scene-sky:#9ba8b7; --scene-ground:#706c76; }
 .a1-day-one .world[data-location="cafe"] { --scene-icon:"☕"; --scene-sky:#b28b74; --scene-ground:#6e594c; }
 .a1-day-one .world[data-location="clinic"] { --scene-icon:"🏥"; --scene-sky:#a6b9bd; --scene-ground:#71898b; }
+
+
+.a1-day-one .a1-practice-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--gold-light);
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.a1-day-one .a1-practice-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
