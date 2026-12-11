@@ -3,6 +3,8 @@ import path from "path";
 import { A1_ASSIGNMENT_ORDER, A1_ASSIGNMENT_REGISTRY } from "../data/a1AssignmentRegistry";
 import { getA1CanonicalLesson, getA1CanonicalLessonForLegacyRoute } from "../data/a1CanonicalLessonCatalog";
 import { getA1TutorDraftProfile } from "../data/a1TutorDraftProfiles";
+import { buildA1WorkbookSubmissionText } from "../utils/a1WorkbookDraft";
+import { validateA1CanonicalSubmissionCompleteness } from "./A1CanonicalSubmissionPanel";
 
 describe("A1 Day 2 unified foundations assignment", () => {
   test("has one current assignment and keeps old identities readable", () => {
@@ -32,5 +34,21 @@ describe("A1 Day 2 unified foundations assignment", () => {
     expect(source).toContain("du, ihr oder Sie?");
     expect(source).toContain("kah – ah – tay – tset – ay");
     expect(source).not.toContain("DeE6LKXyLWs");
+    expect(source).not.toContain("Teil 4 · Verbkonjugation");
+    expect(source).toContain("Teil 4 · Buchstabieren");
+    expect(profile.sections["teil-4"].items.every(item => item.type === "choice")).toBe(true);
   });
+});
+
+test("V3 tags new submissions and does not reuse V2 Teil 3 or Teil 4 drafts", () => {
+  const assignment = A1_ASSIGNMENT_REGISTRY["A1-0.2_1.1"];
+  const sections = { "teil-1": { answers: {1: "B"} }, "teil-3": { answers: {1: "A"} }, "teil-4": { answers: {1: "lerne"} }, "teil-5": { text: "Ich heisse Anna." } };
+  const old = buildA1WorkbookSubmissionText({ assignment, draft: { assignmentKey: assignment.assignmentKey, sections } });
+  expect(old).toContain("A1-DAY2-ALPHABET-PRONOUNS-V3");
+  expect(old).not.toContain("TEIL 3");
+  expect(old).not.toContain("TEIL 4");
+  expect(old).toContain("Ich heisse Anna.");
+  const next = buildA1WorkbookSubmissionText({ assignment, draft: { assignmentKey: assignment.assignmentKey, readingRevision: "a1-day2-alphabet-pronouns-v3", sections: { ...sections, "teil-4": { answers: {1: "A"} } } } });
+  expect(next).toContain("TEIL 4\n1. A");
+  expect(validateA1CanonicalSubmissionCompleteness({ assignmentKey: assignment.assignmentKey, text: old.replace("A1-DAY2-ALPHABET-PRONOUNS-V3", "") }).ok).toBe(false);
 });
