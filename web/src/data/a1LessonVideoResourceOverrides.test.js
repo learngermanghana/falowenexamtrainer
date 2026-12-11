@@ -73,7 +73,7 @@ test("A1 Day 4 keeps only Kapitel 2 German Numbers AI video", () => {
   expect(numberVideos[0]).toEqual(
     expect.objectContaining({
       title: "Kapitel 2 · German Numbers · AI video",
-      url: "https://youtu.be/jb2NDRJPit0",
+      url: "https://youtu.be/t_t5vxVvGyc",
     }),
   );
   expect(lesson.resources.videos.some((video) => video.title === "Kapitel 2 · Zahlen · AI video")).toBe(false);
