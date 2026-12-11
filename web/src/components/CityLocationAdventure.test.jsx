@@ -2,11 +2,17 @@ import React from "react";
 import {render,screen,fireEvent,within} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import CityLocationAdventure from "./CityLocationAdventure";
-import CampusGamesPage from "./CampusGamesPage";
+import CurriculumGame from "./CurriculumGame";
+import {missionById} from "../data/a1ChapterGames";
+// Legacy engines are covered directly; student routes now always open focused games.
+function LegacyGameFixture(){
+ const {user}=useAuth();
+ return <CurriculumGame key={user.uid} chapter={missionById("A1-8")} storageKey={"falowen:city:v1:"+user.uid} a1Practice/>;
+}
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"}});});
-const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8&mode=practice"]}><CampusGamesPage/></MemoryRouter>);
+const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8&mode=practice"]}><LegacyGameFixture/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 async function enterStationStory() {
  fireEvent.click(await screen.findByRole("button",{name:"Abenteuer starten"}));
@@ -49,6 +55,6 @@ test("train timetable and ticket mission is embedded in its A1 chapter without m
 test("station progress is account scoped",async()=>{
  localStorage.setItem("falowen:city:v1:one:station:v1",JSON.stringify({stage:"done",selection:"ic208",best:true}));
  const view=mount();await enterStationStory();
- useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8&mode=practice"]}><CampusGamesPage/></MemoryRouter>);await enterStationStory();
+ useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-8&mode=practice"]}><LegacyGameFixture/></MemoryRouter>);await enterStationStory();
  expect(screen.getByRole("button",{name:"Eine Fahrkarte nach Berlin, bitte."})).toBeVisible();
 });
