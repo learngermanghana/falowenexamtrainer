@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { courseSchedules } from "./courseSchedule";
 import { alignB1CurriculumEntries } from "./b1CurriculumAlignment";
 import { getB1LessonResourceOverride } from "./b1LessonResourceOverrides";
 
@@ -7,6 +8,15 @@ const componentSource = (file) =>
   fs.readFileSync(path.join(process.cwd(), "src", "components", file), "utf8");
 
 describe("B1 Course Book cleanup · Days 1-6", () => {
+  test("B1 Day 2 schedule agrees with the official friendship grammar page", () => {
+    const day2 = courseSchedules.B1.find((entry) => Number(entry.day) === 2);
+    expect(day2.grammar_topic).toBe("Adjektive und Adjektivendungen – weil, denn und deshalb");
+    expect(day2.goal).toContain("weil, denn und deshalb");
+    const grammar = componentSource("B1Day2FreundeFuersLebenGrammarNotesPage.js");
+    expect(grammar).toContain("Adjektive und weil-Sätze");
+    expect(grammar).toContain("denn und deshalb");
+  });
+
   test("all first six B1 days resolve grammar and workbook resources inside Falowen", () => {
     for (let day = 1; day <= 6; day += 1) {
       const override = getB1LessonResourceOverride(day);
