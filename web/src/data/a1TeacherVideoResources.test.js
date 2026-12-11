@@ -240,12 +240,12 @@ describe("standardized A1 teacher videos", () => {
   });
 
   test("chapter lookup returns only the canonical resources for that chapter", () => {
-    expect(getA1TeacherVideoResources(2, "0.2")).toEqual([]);
+    expect(getA1TeacherVideoResources(2, "0.2").map(item => item.url)).toEqual(["https://youtu.be/pe01wPE4w7g"]);
     expect(getA1TeacherVideoResources(2, "1.1")).toHaveLength(0);
   });
 
   test("returns all teacher resources for a multi-chapter A1 day when chapter is omitted", () => {
-    expect(getA1TeacherVideoResources(2)).toEqual([]);
+    expect(getA1TeacherVideoResources(2).map(item => item.url)).toEqual(["https://youtu.be/pe01wPE4w7g"]);
   });
 });
 
