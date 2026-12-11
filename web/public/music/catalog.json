@@ -1,8 +1,27 @@
 {
-  "version": 18,
+  "version": 19,
   "updated": "2026-12-11",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
+    {
+      "id": "r2-b1-day-18-b64_RsOkbGx0IGR1cmNoIGFuZGVyZSBUw7xyZW4gTGljaHQubXAz",
+      "title": "Fällt durch andere Türen Licht",
+      "level": "B1",
+      "day": 18,
+      "assignmentKey": "B1-6.18",
+      "topic": "Wege zum Wunschberuf",
+      "type": "Learning song",
+      "language": "German",
+      "genre": "Tropical Afro-Pop",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-18-b64_RsOkbGx0IGR1cmNoIGFuZGVyZSBUw7xyZW4gTGljaHQubXAz",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-18/Fällt durch andere Türen Licht.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
     {
       "id": "r2-b1-day-06-b64_U3RhZHQgb2RlciBMYW5kLm1wMw",
       "title": "Stadt oder Land?",
