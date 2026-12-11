@@ -303,7 +303,8 @@ const missingSheetLinks = b1Manifest
   .filter((entry) => !String(entry.answer_url || "").trim() || !String(entry.sheet_url || "").trim())
   .map((entry) => entry.assignmentId);
 
-const allowedMissingSheetLinks = new Set();
+// B1-1.2 uses the embedded versioned key; its retired external answer sheet is not current.
+const allowedMissingSheetLinks = new Set(["B1-1.2"]);
 for (const id of missingSheetLinks) {
   if (!allowedMissingSheetLinks.has(id)) fail("Answer sheets", `new missing answer-sheet link: ${id}`);
 }

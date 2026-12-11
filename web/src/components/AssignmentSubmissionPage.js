@@ -1128,7 +1128,6 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   const buildSubmissionPayload = useCallback(
     (statusLabel) => {
       const answerKeySource = resolveAnswerKeySource(answerKeyRegistry, selectedCanonicalAssignmentKey);
-      const savedText = stampB1Day2Listening(selectedCanonicalAssignmentKey || selectedAssignmentId, form.submissionText.trim());
 
       return {
       program: "german",
@@ -1151,9 +1150,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         : null,
       chapterKey: buildChapterKey(form.assignmentTitle),
       submissionLink: null,
-      submissionText: savedText,
-      answer: savedText,
-      workContent: savedText,
+      submissionText: form.submissionText.trim(),
+      answer: form.submissionText.trim(),
+      workContent: form.submissionText.trim(),
       studentEmail: user?.email || "",
       studentId: user?.uid || "",
       studentCode,
@@ -1203,6 +1202,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
 
       await ensureCourseSubmissionAccess(user, { force: statusLabel !== "draft" });
       const submissionPayload = buildSubmissionPayload(statusLabel);
+      const versionedText = stampB1Day2Listening(submissionPayload.canonicalAssignmentKey, submissionPayload.submissionText);
+      Object.assign(submissionPayload, { submissionText: versionedText, answer: versionedText, workContent: versionedText });
 
       // Drafts: deterministic doc ID -> no duplicates
       if (statusLabel === "draft") {
@@ -1553,7 +1554,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     if (assignmentChanged) {
       setForm((prev) => ({
         ...prev,
-        submissionText: migrateB1Day2Draft(draft?.canonicalAssignmentKey || draft?.assignmentKey || selectedCanonicalAssignmentKey || selectedAssignmentId, draft?.submissionText || ""),
+        submissionText: draft?.submissionText || "",
         confirmed: false,
       }));
       setStatus((prev) => ({ ...prev, error: "", success: "" }));

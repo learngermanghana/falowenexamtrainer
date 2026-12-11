@@ -129,6 +129,11 @@ describe("A2 + B1 learner-facing QA · Days 1–28", () => {
 
       expect(dayEntries.length).toBeGreaterThanOrEqual(28);
       dayEntries.forEach((entry) => {
+        if (entry.assignment_id === "B1-1.2" && entry.workbookVersion === "B1-1.2-HOEREN-V2") {
+          expect(Object.keys(entry.answers.teil4)).toHaveLength(5);
+          expect(entry.workbookRevisions["b1-day2-legacy"]).toBeTruthy();
+          return;
+        }
         expect(String(entry.answer_url || "").trim()).not.toBe("");
         expect(String(entry.sheet_url || "").trim()).not.toBe("");
       });
