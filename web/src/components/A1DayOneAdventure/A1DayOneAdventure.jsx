@@ -4,6 +4,7 @@ import {AdventureAction, AdventureEnglishHelp, AdventureEnglishToggle, Adventure
 import {A1_STORY_SERIES} from "../../data/storySeries";
 import {playAdvance, playAnswer} from "../gameAudio";
 import {getFocusedA1Story} from "./focusedStories";
+import {hasA1LegacyCompletion} from "../../data/a1LegacyCompletion";
 import "./A1DayOneAdventure.css";
 
 const START = {index: 0, result: null, errors: 0};
@@ -19,10 +20,9 @@ function restoreGame(key, storageKey, identity, total) {
           [null, "correct", "retry"].includes(saved.result) &&
           (saved.index !== total || saved.result === null)) return saved;
     }
-    const legacy = JSON.parse(localStorage.getItem(storageKey + ":a1-chapters:v1") || "{}")[identity];
-    if (identity !== "A1-0.1" && legacy?.best === true && legacy.next === total)
-      return {index:total, result:null, errors:null};
   } catch {}
+  if (hasA1LegacyCompletion(storageKey, identity))
+    return {index:total, result:null, errors:null};
   return START;
 }
 
