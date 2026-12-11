@@ -15,7 +15,7 @@ import { SWAHILI_GAME_WORLDS } from "../src/data/swahili/gameWorlds.js";
 
 const german = (id, level, day, title, props) => ({
   id, level, day, title, language: "de",
-  render: (a1Practice) => React.createElement(CurriculumGame, { ...props, a1Practice, storageKey: "audit:" + id }),
+  render: (practice) => React.createElement(CurriculumGame, { ...props, a1Practice:practice, b1Practice:practice, storageKey: "audit:" + id }),
 });
 const swahili = (level, day, world) => ({
   id: "sw:" + level + ":" + (day ?? "general"), level, day, title: world.title, language: "sw",
@@ -51,9 +51,9 @@ window.gameAudit = {
     root.render(React.createElement("article", { className: "city-games", key: "city-layout", style: { width: "100%", maxWidth: 860, padding: 8 } }, React.createElement(CityLocationAdventure, {kind:"station",storageKey:"audit:responsive-station",character:"kwame",onBest:()=>{}})));
   },
   inventory: games.map(({ render, ...metadata }) => metadata),
-  open(id, a1Practice = id.endsWith(":clothing")) {
+  open(id, practice = id.endsWith(":clothing")) {
     const game = games.find(entry => entry.id === id);
     if (!game) throw new Error("Unknown game " + id);
-    root.render(React.createElement("article", { key: id, "data-game": id }, game.render(a1Practice)));
+    root.render(React.createElement("article", { key: id, "data-game": id }, game.render(practice)));
   },
 };

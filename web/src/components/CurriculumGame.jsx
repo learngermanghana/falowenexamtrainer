@@ -8,6 +8,7 @@ import GameCompletion from "./GameCompletion.jsx";
 import { A1_STORY_SERIES } from "../data/storySeries.js";
 import { getFocusedA1Story } from "./A1DayOneAdventure/focusedStories";
 import { getA1PracticePath } from "../data/a1Practice";
+import { getB1PracticePath } from "../data/b1Practice";
 import GameInstructions from "./GameInstructions";
 import GameSoundFrame from "./GameSoundFrame.jsx";
 import React,{lazy,Suspense} from "react";
@@ -20,6 +21,7 @@ import {getCharacter} from "../data/falowenSupermarket";
 import "./CampusGamesPage.css";
 import "./CurriculumGames.css";
 
+const B1FocusedAdventure=lazy(()=>import("./B1FocusedAdventure/B1FocusedAdventure"));
 const A1DayOneAdventure=lazy(()=>import("./A1DayOneAdventure/A1DayOneAdventure"));
 const A1StarterWorld=lazy(()=>import("./A1StarterWorld"));
 const A2PlanningMission=lazy(()=>import("./A2PlanningMission"));
@@ -54,9 +56,10 @@ class GameLoadBoundary extends React.Component {
 export function getGameIdentity(chapter,topic){
  return chapter?.id || (topic ? topic.level+":"+topic.day : "");
 }
-export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy,a1Practice=false}){
+export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy,a1Practice=false,b1Practice=false}){
  const identity=getGameIdentity(chapter,topic);
  const b1Story=getB1Story(identity);
+ const focusedB1Story=Boolean(b1Story && !b1Practice);
  const practicePath=storageKey && getA1PracticePath(chapter?.id);
  const focusedA1Story=Boolean(getFocusedA1Story(identity)) && !(a1Practice && practicePath);
  const kind=CHAPTER_ADVENTURES[identity];
@@ -64,6 +67,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy,a
  if(storageKey)try{character=getCharacter(localStorage.getItem(storageKey+":character")).id;}catch{}
  let game;
  if(focusedA1Story)game=<A1DayOneAdventure identity={identity} storageKey={storageKey} practicePath={practicePath}/>;
+ else if(focusedB1Story)game=<B1FocusedAdventure episode={b1Story} characters={storyCatalog.characters} storageKey={storageKey} practicePath={storageKey && getB1PracticePath(topic)}/>;
  else if(b1Story)game=<B1StoryAdventure episode={b1Story} characters={storyCatalog.characters} storageKey={storageKey} storage={typeof window!=="undefined"?window.localStorage:undefined} completion={<GameCompletion participation/>}/>;
  else if(A1_STARTER[identity])game=<A1StarterWorld id={identity} storageKey={storageKey}/>;
  else if(A2_PLANNING[identity])game=<A2PlanningMission id={identity} storageKey={storageKey}/>;
@@ -93,7 +97,7 @@ export default function CurriculumGame({chapter,topic,storageKey,onBackToStudy,a
      </GameCompletionContext.Provider>
    </GameLoadBoundary>
  );
- if (focusedA1Story) return panel;
+ if (focusedA1Story || focusedB1Story) return panel;
  return (
    <GameSoundFrame className="curriculum-game-player city-games" level={topic?.level || (chapter ? "A1" : null)} day={chapter?.day || topic?.day} streamlined={["A2", "B1", "B2", "C1"].includes(level)} key={storageKey + ":" + identity}>
      {!b1Story && !["B2","C1"].includes(level) && <GameInstructions level={level}>{instructionsByGame.get(game.type)}</GameInstructions>}
