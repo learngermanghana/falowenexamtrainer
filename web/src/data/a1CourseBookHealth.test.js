@@ -119,7 +119,7 @@ describe("A1 Course Book health", () => {
       if (day === 2) continue; // New unified Day 2 video is not available yet.
       expect(getA1TeacherVideoResources(day).length).toBeGreaterThan(0);
     }
-    expect(getA1TeacherVideoResources(2)).toHaveLength(0);
+    expect(getA1TeacherVideoResources(2).map(item => item.url)).toEqual(["https://youtu.be/pe01wPE4w7g"]);
     expect(getA1TeacherVideoResources(23)).toHaveLength(0);
   });
 
