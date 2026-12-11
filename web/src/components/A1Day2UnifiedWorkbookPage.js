@@ -19,18 +19,18 @@ const formalityQuiz = [
   ["5. You are asking two customers politely: Woher kommen _____?", ["A) ihr", "B) du", "C) Sie"]],
 ];
 const pronounQuiz = [
-  ["1. ___ lerne Deutsch.", ["A) Ich", "B) Du", "C) Er", "D) Wir"]],
-  ["2. ___ wohnst in Accra.", ["A) Wir", "B) Er", "C) Du", "D) Sie (she)"]],
-  ["3. Maria ist meine Freundin. ___ heißt Maria.", ["A) Ich", "B) Sie", "C) Wir", "D) Ihr"]],
-  ["4. Kojo und ich lernen Deutsch. ___ lernen Deutsch.", ["A) Wir", "B) Du", "C) Er", "D) Ihr"]],
-  ["5. Wie heißen ___? (formal, one person)", ["A) du", "B) er", "C) Sie", "D) ich"]],
+  ["1. Which German personal pronoun means I?", ["A) ich", "B) du", "C) er", "D) wir"]],
+  ["2. Which pronoun replaces Peter (he)?", ["A) sie", "B) er", "C) es", "D) ihr"]],
+  ["3. Which pronoun replaces Anna (she)?", ["A) wir", "B) du", "C) sie", "D) er"]],
+  ["4. Which pronoun replaces Peter und ich (we)?", ["A) er", "B) ihr", "C) sie", "D) wir"]],
+  ["5. Which pronoun replaces das Kind (it)?", ["A) du", "B) es", "C) er", "D) ich"]],
 ];
-const verbs = [
-  "1. Ich ___ Deutsch. (lernen)",
-  "2. Du ___ in Accra. (wohnen)",
-  "3. Er ___ Kojo. (heißen)",
-  "4. Wir ___ aus Ghana. (kommen)",
-  "5. Sie ___ Lehrerin. (sein; sie = she)",
+const spellingQuiz = [
+  ["1. Which sequence spells Haus?", ["A) H-A-U-S", "B) H-U-A-S", "C) H-A-S-U", "D) A-H-U-S"]],
+  ["2. Which sequence spells Lina?", ["A) L-N-I-A", "B) L-I-N-A", "C) L-I-A-N", "D) I-L-N-A"]],
+  ["3. Which letter is O-Umlaut?", ["A) Ä", "B) Ü", "C) Ö", "D) ß"]],
+  ["4. Which sequence spells Name?", ["A) N-M-A-E", "B) M-A-N-E", "C) N-A-E-M", "D) N-A-M-E"]],
+  ["5. Which letter has the German letter name veh?", ["A) W", "B) V", "C) F", "D) U"]],
 ];
 
 const MultipleChoice = ({ items }) => (
@@ -48,11 +48,11 @@ export default function A1Day2UnifiedWorkbookPage() {
   return (
     <A1TutorMarkedWorkbookShell
       fallbackAssignmentKey="A1-0.2_1.1"
-      title="A1 · Day 2 · Alphabet, Pronouns and First Verbs"
+      title="A1 · Day 2 · Alphabet and Personal Pronouns"
       subtitle="One combined assignment · Five sections · 100 marks"
-      assignmentIntro="Complete every section and use Review & Submit once. Each of the five parts is worth 20 marks. Earlier Kapitel 0.2 and 1.1 submissions remain separate historical records."
+      assignmentIntro="Complete every section and use Review & Submit once. Each of the five parts is worth 20 marks. Verb conjugation is taught on Day 3. Earlier submissions keep their original marking key. If you started an older draft, answer the updated Teil 3 and Teil 4 again."
       submitTitle="Submit A1 · Day 2 Combined Assignment"
-      submitDescription="Include all five parts in your submission: Teil 1 (1–5), Teil 2 formality (1–5), Teil 3 (1–5), Teil 4 (1–5), then your Teil 5 short text. This is a new assignment; previous chapter scores are not transferred."
+      submitDescription="Include all five parts in your submission: Teil 1 (1–5), Teil 2 formality (1–5), Teil 3 (1–5), Teil 4 (1–5), then your Teil 5 guided introduction. This is a new assignment; previous chapter scores are not transferred."
     >
       <section style={block}>
         <h2 style={{ margin: 0 }}>Teil 1 · Alphabet und Buchstabieren — 20 Punkte</h2>
@@ -67,17 +67,24 @@ export default function A1Day2UnifiedWorkbookPage() {
       </section>
       <section style={block}>
         <h2 style={{ margin: 0 }}>Teil 3 · Personalpronomen — 20 Punkte</h2>
-        <p style={{ margin: 0 }}>Choose the correct personal pronoun for each sentence.</p>
+        <p style={{ margin: 0 }}>Choose the pronoun that matches the person or English meaning. You do not need to conjugate verbs.</p>
         <MultipleChoice items={pronounQuiz} />
       </section>
       <section style={block}>
-        <h2 style={{ margin: 0 }}>Teil 4 · Verbkonjugation — 20 Punkte</h2>
-        <p style={{ margin: 0 }}>Write the correct present-tense form of the verb in brackets. Do not write the full sentence.</p>
-        {verbs.map(item => <div key={item} style={question}><strong>{item}</strong></div>)}
+        <h2 style={{ margin: 0 }}>Teil 4 · Buchstabieren — 20 Punkte</h2>
+        <p style={{ margin: 0 }}>Choose the correctly spelled word or German letter.</p>
+        <MultipleChoice items={spellingQuiz} />
       </section>
       <section style={block}>
         <h2 style={{ margin: 0 }}>Teil 5 · Erste Sätze — 20 Punkte</h2>
-        <p style={{ margin: 0 }}>Write four short, correct German sentences: (1) greet the reader, (2) say your name, (3) say where you live, (4) say that you are learning German. Include one spelled-out name (for example A – M – A). Use the correct personal pronoun and verb in each sentence.</p>
+        <p style={{ margin: 0 }}>Answer each prompt using the ready-made phrases below. Full verb conjugation is not required yet.</p>
+        <ol style={{ margin: 0, paddingLeft: 24, lineHeight: 1.8 }}>
+          <li>Begrüßen Sie Ihren Lehrer. (Greet your teacher.)</li>
+          <li>Wie heißen Sie? (What is your name?)</li>
+          <li>Wo wohnen Sie? (Where do you live?)</li>
+          <li>Welche Sprache lernen Sie? (Which language are you learning?)</li>
+          <li>Buchstabieren Sie Ihren Namen. (Spell your name.)</li>
+        </ol>
         <div style={{ ...question, background: "#eff6ff" }}>Example structure only: Hallo! Ich heiße … / Ich wohne … / Ich lerne … Do not copy this example as your full response.</div>
       </section>
     </A1TutorMarkedWorkbookShell>
