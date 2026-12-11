@@ -1,5 +1,5 @@
-import catalog from "../../data/a1StoryCatalog";
-import {scenes as dayOneScenes, recap as dayOneRecap} from "./story";
+import catalog from "../../data/a1StoryCatalog.js";
+import {scenes as dayOneScenes, recap as dayOneRecap} from "./story.js";
 
 // Each row is a short bilingual situation, a meaningful German choice and a
 // specific correction. The order of the correct option varies across scenes.
@@ -29,7 +29,7 @@ const rows = {
  ["Das Brot kostet 3 Euro, der Saft 2 Euro. Wie viel kostet beides?","Bread costs 3 euros, juice 2 euros. How much are both?","5 Euro","6 Euro","3 plus 2 ist 5.","3 plus 2 is 5."],
  ["Du möchtest ein Brot bestellen. Was sagst du?","You want to order a loaf of bread. What do you say?","Ich möchte ein Brot.","Ich möchte eine Brot.","Brot ist neutral: ein Brot.","Brot is neuter: ein Brot."]],
  "A1-4": [
- ["Ein Gast kommt aus Spanien. Welche Sprache spricht er hier?","A guest comes from Spain. Which language does he speak here?","Spanisch","Spanien","Spanien ist ein Land, Spanisch eine Sprache.","Spain is a country; Spanish is a language."],
+ ["Ein Gast kommt aus Spanien. Er spricht die Landessprache. Welche Sprache spricht er?","A guest comes from Spain and speaks the national language. Which language does he speak?","Spanisch","Spanien","Spanien ist ein Land, Spanisch eine Sprache.","Spain is a country; Spanish is a language."],
  ["Du fragst Anna nach ihrer Herkunft.","You ask Anna where she is from.","Woher kommst du?","Wo wohnst du?","Woher fragt nach der Herkunft.","Woher asks about origin."],
  ["Ein Gast kommt aus Ghana. Was sagt er?","A guest is from Ghana. What does he say?","Ich komme aus Ghana.","Ich komme in Ghana.","Für die Herkunft verwenden wir aus.","Use aus for origin."]],
  "A1-5": [
@@ -51,7 +51,7 @@ const rows = {
  "A1-3.5": [
  ["Eine Fahrkarte kostet 7 Euro. Ihr braucht zwei.","A ticket costs 7 euros. You need two.","14 Euro","17 Euro","Zweimal sieben ist vierzehn.","Two times seven is fourteen."],
  ["Du möchtest die Uhrzeit wissen.","You want to know the time.","Wie spät ist es?","Wie viel ist es?","Wie spät? fragt nach der Uhrzeit.","Wie spät? asks the time."],
- ["Du möchtest wissen, ob Anna Zeit hat.","You want to know whether Anna has time.","Hast du Zeit?","Du hast Zeit?","Eine Ja-Nein-Frage beginnt hier mit dem Verb.","A yes/no question starts with the verb here."]],
+ ["Du möchtest wissen, ob Anna Zeit hat. Wähle die Ja-Nein-Frage mit dem Verb am Anfang.","You want to know whether Anna has time. Choose the yes/no question with the verb first.","Hast du Zeit?","Du hast Zeit?","Eine Ja-Nein-Frage beginnt hier mit dem Verb.","A yes/no question starts with the verb here."]],
  "A1-3.6": [
  ["Du hast heute Unterricht. Du musst zur Schule.","You have class today. You must go to school.","Ich muss zur Schule gehen.","Ich will zur Schule gehe.","Muss + Infinitiv am Ende: gehen.","Muss takes the infinitive gehen at the end."],
  ["Anna fragt, ob du Deutsch sprechen kannst.","Anna asks whether you can speak German.","Ich kann Deutsch sprechen.","Ich kann spreche Deutsch.","Kann + Infinitiv sprechen am Ende.","Kann takes the infinitive sprechen at the end."],
@@ -156,7 +156,7 @@ export function getFocusedA1Story(identity) {
    start:positions[index],destination:positions[index+1],
    situation:index===0?storyEpisode.intro:"Lukas macht weiter.",
    situationEn:index===0?storyEpisode.introEn:"Lukas continues.",
-   speaker:"Aufgabe",line,lineEn,prompt:"Wähle die passende Antwort.",promptEn:"Choose the appropriate answer.",
+   speaker:"Mission",line,lineEn,prompt:"Wähle die passende Antwort.",promptEn:"Choose the appropriate answer.",
    choices:flip?options.reverse():options,answer:flip?1:0,
    reply:retry,replyEn:retryEn,retry,retryEn};
  });
