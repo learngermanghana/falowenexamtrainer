@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
 import FalowenRadioTabContent from "./FalowenRadioTabContent";
-import { getA1Day2UnifiedAiVideo } from "../data/lessonVideoDictionary";
 import { getLessonRadioResource } from "../data/lessonRadioDictionary";
 import { getB1Day5RadioResource } from "../data/b1Day5Media";
 import { getB2C1RadioResource } from "../data/b2C1LessonMediaOverrides";
@@ -162,8 +161,6 @@ const RadioFirstWorkbookGate = ({ level, day, children, resource = null, courseB
 
   if (hasEnteredWorkbook) return children;
 
-  const day2AiVideo = String(level).toUpperCase() === "A1" && Number(day) === 2 ? getA1Day2UnifiedAiVideo() : null;
-
   const handleContinue = () => {
     courseDebug("radioGate:continueClick", {
       level: String(level || "").toUpperCase(),
@@ -231,11 +228,6 @@ const RadioFirstWorkbookGate = ({ level, day, children, resource = null, courseB
         persistCompletionInUrl={false}
         onContinue={handleContinue}
       >{radioActivities}</FalowenRadioTabContent>}
-      {day2AiVideo && <section style={{ ...styles.card, display: "grid", gap: 6 }} aria-label="Day 2 AI lesson resource">
-        <strong>AI lesson video</strong>
-        <p style={{ margin: 0 }}>After Falowen Radio, watch the explanation in your workbook or open it on YouTube.</p>
-        <a href={day2AiVideo.url} target="_blank" rel="noreferrer" style={{ color: "#1d4ed8", fontWeight: 800, width: "fit-content" }}>Watch AI lesson · German Alphabet, Personal Pronouns and First Verbs</a>
-      </section>}
     </div>
   );
 };
