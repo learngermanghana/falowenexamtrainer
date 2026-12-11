@@ -4,7 +4,7 @@ import { buildA1RecordingSubmission } from "../utils/a1RecordingSubmission";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { collection, db, doc, getDoc, serverTimestamp, setDoc, writeBatch } from "../firebase";
+import { collection, db, doc, getDoc, getDocs, query, where, serverTimestamp, setDoc, writeBatch } from "../firebase";
 import { styles } from "../styles";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { findOwnedSubmissionDraft, findOwnedSubmissionLock } from "../services/submissionLockService";
@@ -166,6 +166,7 @@ const VerifiedCloudDraftSubmissionPage = ({
   const [ready, setReady] = useState(false);
   const [locked, setLocked] = useState(false);
   const [lockData, setLockData] = useState(null);
+  const [reassessment, setReassessment] = useState(null);
   const [status, setStatus] = useState({ loading: false, error: "", success: "" });
   const [pendingRemoteDraft, setPendingRemoteDraft] = useState(null);
   const [cloudState, setCloudState] = useState(() => makeInitialCloudState(draftDocId));
@@ -463,6 +464,7 @@ const VerifiedCloudDraftSubmissionPage = ({
     setReady(false);
     setLocked(false);
     setLockData(null);
+    setReassessment(null);
     setStatus({ loading: false, error: "", success: "" });
     setCloudState(makeInitialCloudState(draftDocId));
 
@@ -498,6 +500,11 @@ const VerifiedCloudDraftSubmissionPage = ({
           return;
         }
 
+        // The old submission is retained for audit, not treated as an attempt.
+        try {
+          const previous = await getDocs(query(collection(db, SUBMISSION_COLLECTION), where("studentId", "==", user.uid), where("canonicalAssignmentKey", "==", assignmentKey)));
+          if (!cancelled) setReassessment(previous.docs.map(entry => entry.data()).filter(entry => entry.reassessmentVoided === true).sort((a,b)=>String(b.reassessmentGrantedAt || "").localeCompare(String(a.reassessmentGrantedAt || "")))[0] || null);
+        } catch { /* a missing notice must not block the unlocked workbook */ }
         await loadCloudDraft({ source: "initial-open", force: true });
       } catch (error) {
         if (cancelled) return;
@@ -516,7 +523,7 @@ const VerifiedCloudDraftSubmissionPage = ({
     return () => {
       cancelled = true;
     };
-  }, [draftDocId, loadCloudDraft, user?.uid]);
+  }, [draftDocId, loadCloudDraft, user?.uid, assignmentKey]);
 
   useEffect(() => {
     if (!ready || locked || !db || !user?.uid) return undefined;
@@ -1016,6 +1023,7 @@ const VerifiedCloudDraftSubmissionPage = ({
 
         {status.error ? <InfoBox tone="error">{status.error}</InfoBox> : null}
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
+        {!locked && reassessment ? <InfoBox tone="success"><strong>Reassessment available</strong><p>{reassessment.reassessmentMessage || "Your tutor has reopened this assignment."} Your previous attempt will not count against your academic record.</p></InfoBox> : null}
 
         <form data-a1-recorded-speaking={assignmentKey === "A1-5.9" ? "true" : undefined} style={{ display: "grid", gap: compact ? 10 : 12 }} onSubmit={handleSubmit}>
           {!compact ? (

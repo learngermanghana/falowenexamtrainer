@@ -583,8 +583,10 @@ const toNumericScore = (value) => {
   return null;
 };
 
+const isVoidedReassessment = entry => entry?.reassessmentVoided === true || safeLower(entry?.status) === "voided_reassessment";
+
 const getSubmissionScore = (entry) =>
-  toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade ?? entry?.previousScore);
+  isVoidedReassessment(entry) ? null : toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade ?? entry?.previousScore);
 
 const isSubmissionAttemptStatus = (status) =>
   ["submitted", "resubmitted", "pending_review", "pending", "awaiting_review", "passed", "failed"].includes(safeLower(status));
@@ -904,6 +906,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   }, [automaticSubmissionId, user?.uid]);
   const [recentSubmissions, setRecentSubmissions] = useState([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [reassessments, setReassessments] = useState([]);
   const [publishedReview, setPublishedReview] = useState(null);
   const [submissionDataLoaded, setSubmissionDataLoaded] = useState(false);
   const [timedAutoSubmitCheck, setTimedAutoSubmitCheck] = useState(0);
@@ -1378,6 +1381,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         const submissionsById = new Map(submissionSnapshot.docs.map(entry => [entry.id, entry]));
         selectedSnapshot.docs.forEach(entry => submissionsById.set(entry.id, entry));
 
+        setReassessments(Array.from(submissionsById.values()).map(entry => entry.data() || {}).filter(isVoidedReassessment));
         const entries = Array.from(submissionsById.values())
           .map((entry) => {
             const data = entry.data() || {};
@@ -1403,6 +1407,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           })
           .filter((entry) => {
             const entryLevel = normalizeLevel(entry.level || selectedSubmitLevel);
+            if (isVoidedReassessment(entry)) return false;
             return entryLevel === "GENERAL" || accessibleSubmitLevels.includes(entryLevel);
           });
         // Published Results can contain a tutor mark even when the original
@@ -1605,7 +1610,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
 
   const selectedSubmissionAttemptCount = useMemo(() => {
     return recentSubmissions.reduce((count, entry) => {
-      if (!isSameSelectedAssignment(entry)) return count;
+      if (isVoidedReassessment(entry) || !isSameSelectedAssignment(entry)) return count;
       if (isSubmissionAttemptStatus(entry?.status) || Number(entry?.attempt || entry?.attemptNumber || 0) > 0) {
         return count + 1;
       }
@@ -2850,6 +2855,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
 
         {status.error ? <InfoBox tone="error">{status.error}</InfoBox> : null}
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
+        {!isSelectedLocked && reassessments.some(isSameSelectedAssignment) ? <InfoBox tone="success"><strong>Reassessment available</strong><p>{reassessments.find(isSameSelectedAssignment)?.reassessmentMessage || "Your tutor has reopened this assignment."} Your previous attempt will not count against your academic record.</p></InfoBox> : null}
         {automaticSubmissionId ? <AutomaticMarkingStatus result={automaticResult} delayed={automaticResultDelayed} /> : null}
 
         {hasSelectedAssignment && (isSelectedLocked || confirmationLocked) && Number(selectedDayNumber) >= 1 && Number(selectedDayNumber) <= 28 &&
