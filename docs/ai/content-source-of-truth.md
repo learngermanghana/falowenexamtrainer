@@ -203,3 +203,8 @@ The current source is `functions/functionz/professionalContent.json` (authentica
 
 ### International class time display and Kiswahili brochure links
 Canonical UTC session instants remain authoritative for countdowns, join windows and calendar exports. Learner next-class cards display the class IANA timezone plus device-local time when different. The full timetable defaults to the class timezone and offers a device-zone view; month grouping follows that view. Legacy classes use Africa/Accra. Public brochure schedules label their class timezone. Published Kiswahili listings are linkable by slug and remain enquiry-only, outside the German checkout selector. No public cohort eligibility, payment, enrollment, or Firestore changes are introduced. Release alongside the Admin international scheduling and brochure-sharing PR.
+
+
+## German B1 Day 2 classroom Hören
+
+The Admin presenter for `B1-1.2` uses the teacher-supplied private R2 recording `b1/day-02/falowen-b1-hoeren-freunde-furs-leben.mp3` through the staff-only `/api/course-media/classroom/b1/2/audio-url` signer. The exact allowlisted key is in `server/courseMusic.cjs`; German teaching-slide permission is required. The classroom question/evidence bank is owned by Admin. The learner workbook, scored Teil 4, music, and answer keys are unchanged. Production playback must be checked after the two repositories are released.
