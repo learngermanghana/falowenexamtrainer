@@ -34,3 +34,15 @@ describe("A1 Day 2 unified foundations assignment", () => {
     expect(source).not.toContain("DeE6LKXyLWs");
   });
 });
+
+describe("A1 Day 2 personal pronoun notes", () => {
+  test("introduces singular subject pronouns and formal Sie without plural rows or conjugation lessons", () => {
+    const source = fs.readFileSync(path.join(__dirname, "A1Day2UnifiedGrammarPage.js"), "utf8");
+    expect(source).toContain("Personalpronomen · Personal Pronouns");
+    const rows = [...source.matchAll(/^  \["([^"]+)",/gm)].map(match => match[1]);
+    expect(rows).toEqual(["ich", "du", "er", "sie", "es", "Sie"]);
+    expect(source).not.toContain("Das deutsche Alphabet");
+    expect(source).not.toContain("Erste Verben im Präsens");
+    expect(source).toContain("du oder Sie?");
+  });
+});
