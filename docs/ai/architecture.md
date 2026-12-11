@@ -14,7 +14,7 @@
 | Tutor/Admin `admin.falowen.app` | Separate **falowenadmin** React/Vite + Firebase Functions repo; do not edit it by changing learner docs alone |
 | Media and classes | Signed R2 object access, Firestore, Firebase Auth, class/cohort data with server-side identity checks |
 
-### A1 Day 1 Story Adventures
+### A1 Story Adventures
 
 The learner Games library and Day 1 workbook Game tab both use **Lukas' erster
 Schultag** for the existing `A1-0.1` chapter. Learners greet Frau Hoffmann,
@@ -23,6 +23,17 @@ and incorrect choices give a short explanation and allow a retry. Optional
 English help and the recap use the same focused screen layout as C1. The
 chapter retains the existing device-local game reward key and links back to
 the lesson and forward to the next chapter.
+
+All 23 A1 chapter games (Days 1–22, including both Day 16 chapters) use the
+same focused player in the learner Games library and workbook. The bilingual
+scene data in `focusedStories.js` follows the existing A1 story catalogue.
+Each chapter has three choices, immediate explanatory feedback, movement,
+English assistance, a recap and replay. The new device-local progress key
+is scoped to the existing learner storage key and chapter identity. Existing
+reward keys are unchanged; a completed legacy chapter may open its recap
+without assigning an invented accuracy score. The old game components remain
+available for direct legacy/classroom uses. Other levels and assignments are
+unchanged.
 
 ### C1 Story Adventures
 
