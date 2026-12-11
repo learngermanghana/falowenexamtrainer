@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import CurriculumGame from "../src/components/CurriculumGame";
 import AdvancedGameScene from "../src/components/AdvancedGameScene";
+import { missionById } from "../src/data/a1ChapterGames";
 
 function AdvancedScenes() {
   const [step, setStep] = React.useState(0);
@@ -21,7 +22,8 @@ createRoot(document.querySelector("#root")).render(
   advanced
     ? React.createElement(AdvancedScenes)
     : React.createElement(CurriculumGame, {
-      chapter: { id: "A1-3", day: 3 },
+      chapter: missionById("A1-3"),
+      a1Practice: true,
       storageKey: "browser-test:supermarket",
     }),
 );

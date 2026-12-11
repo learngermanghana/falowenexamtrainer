@@ -1,6 +1,6 @@
 import React from "react";
 import {render,screen,fireEvent,within} from "@testing-library/react";
-import {MemoryRouter} from "react-router-dom";
+import {MemoryRouter,Route,Routes} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
 import {nextCurriculumGame} from "../data/curriculumGameCards";
@@ -225,4 +225,50 @@ test("the Day 1 workbook Game tab opens the same focused adventure", async () =>
  click("Abenteuer abschließen");
  click("Back to study");
  expect(onBackToStudy).toHaveBeenCalledTimes(1);
+});
+
+test("Vertiefung opens the original directions mission and returns to the focused story progress", async () => {
+ mount("/campus/games?chapter=A1-11");
+ await screen.findByRole("button",{name:"Biegen Sie links ab."});
+ click("Biegen Sie links ab.");
+ click("Weiter");
+
+ const practice=screen.getByRole("link",{name:"Vertiefung spielen"});
+ expect(practice).toHaveAttribute("href","/campus/games?chapter=A1-11&mode=practice");
+ fireEvent.click(practice);
+ fireEvent.click(await screen.findByRole("button",{name:"Abenteuer starten"}));
+ click("← links");
+ click("Weiter zur Mission");
+ fireEvent.click(await screen.findByRole("button",{name:"Abenteuer starten"}));
+ expect(await screen.findByRole("button",{name:"Links",exact:true})).toBeVisible();
+
+ fireEvent.click(screen.getByRole("link",{name:"Zurück zum Abenteuer"}));
+ expect(await screen.findByRole("button",{name:"Rauchen verboten."})).toBeVisible();
+ expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
+});
+
+test("the workbook link opens the same Vertiefung route and keeps the canonical lesson return link", async () => {
+ render(<MemoryRouter initialEntries={["/campus/course/lesson/A1/12?chapter=8"]}>
+  <Routes>
+   <Route path="/campus/course/lesson/A1/12" element={<ReadingStudentContext.Provider value="one">
+    <LessonGamePanel level="A1" day={12} assignmentKey="A1-8"/>
+   </ReadingStudentContext.Provider>}/>
+   <Route path="/campus/games" element={<CampusGamesPage/>}/>
+  </Routes>
+ </MemoryRouter>);
+ expect(await screen.findByRole("link",{name:"Vertiefung spielen"})).toHaveAttribute("href","/campus/games?chapter=A1-8&mode=practice");
+ fireEvent.click(screen.getByRole("link",{name:"Vertiefung spielen"}));
+ expect(await screen.findByRole("button",{name:"Abenteuer starten"})).toBeVisible();
+ expect(screen.getByRole("link",{name:"Back to lesson"})).toHaveAttribute("href","/campus/course/lesson/A1/12?chapter=8");
+});
+
+test("practice mode keeps Day 1 focused and requires the ordinary Campus sign-in", async () => {
+ const view=mount("/campus/games?chapter=A1-0.1&mode=practice");
+ expect(await screen.findByRole("heading",{name:"Guten Morgen!"})).toBeVisible();
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+ view.unmount();
+ useAuth.mockReturnValue({user:null});
+ mount("/campus/games?chapter=A1-3&mode=practice");
+ expect(screen.queryByRole("link",{name:"Zurück zum Abenteuer"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("button",{name:"Abenteuer starten"})).not.toBeInTheDocument();
 });

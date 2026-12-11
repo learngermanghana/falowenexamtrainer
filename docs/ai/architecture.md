@@ -31,8 +31,10 @@ Each chapter has three choices, immediate explanatory feedback, movement,
 English assistance, a recap and replay. The new device-local progress key
 is scoped to the existing learner storage key and chapter identity. Existing
 reward keys are unchanged; a completed legacy chapter may open its recap
-without assigning an invented accuracy score. The old game components remain
-available for direct legacy/classroom uses. Other levels and assignments are
+without assigning an invented accuracy score. **Vertiefung spielen** opens the
+original chapter mission at `/campus/games?chapter=<id>&mode=practice` with its
+existing local progress. The focused story and the original mission have
+separate in-progress saves. Day 1 uses its existing focused pilot. Other levels and assignments are
 unchanged.
 
 ### C1 Story Adventures
