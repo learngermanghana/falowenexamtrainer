@@ -477,3 +477,31 @@ test("voided course work does not mark an assignment submitted or failed", () =>
   const result = mergeAssignmentProgress({curriculumEntries:[{assignmentId:"A1-1.2",level:"A1",day:3}],firestoreDrafts:[],firestoreSubmissions:[{assignmentId:"A1-1.2",level:"A1",status:"voided_reassessment",reassessmentVoided:true,score:28}],sheetResults:[],studentCode:"student"});
   expect(JSON.stringify(result)).not.toMatch(/"status":"(?:submitted|failed)"/);
 });
+
+describe("reassessment score projections", () => {
+  const old = { id:"old-work", assignmentId:"A1-1.2", level:"A1", status:"voided_reassessment", reassessmentVoided:true, reassessmentGrantedAt:"2026-12-11T09:00:00Z", score:90 };
+  const replacement = { id:"new-work", assignmentId:"A1-1.2", level:"A1", status:"submitted", submittedAt:"2026-12-11T10:00:00Z" };
+  const merge = (submissions, results) => mergeAssignmentProgress({
+    curriculumEntries:[{assignmentId:"A1-1.2",level:"A1",day:3,assignment:true}],
+    firestoreDrafts:[],firestoreSubmissions:submissions,sheetResults:results,studentCode:"student",
+  }).find(row => row.assignmentId === "A1-1.2");
+  test.each([28,90])("old published score %s is hidden, even if a sheet row remains", score => {
+    const result = merge([old],[{assignmentId:"A1-1.2",submissionId:"old-work",score}]);
+    expect(result.status).toBe("not_started");
+    expect(result.bestScore).toBeNull();
+    expect(result.latestScore).toBeNull();
+  });
+  test("replacement remains submitted until it receives its own mark", () => {
+    const result = merge([old,replacement],[{assignmentId:"A1-1.2",submissionPath:"submissions/old-work",score:90,date:"2026-12-11T08:30:00Z"}]);
+    expect(result.status).toBe("submitted");
+    expect(result.bestScore).toBeNull();
+  });
+  test("new linked or dated result remains valid; old unlinked result cannot inflate best score", () => {
+    for (const projection of [{submissionId:"new-work"},{date:"2026-12-11T10:30:00Z"}]) {
+      const result = merge([old,replacement],[{assignmentId:"A1-1.2",score:90,date:"2026-12-11T08:30:00Z"},{assignmentId:"A1-1.2",score:48,...projection}]);
+      expect(result.status).toBe("failed");
+      expect(result.bestScore).toBe(48);
+      expect(result.latestScore).toBe(48);
+    }
+  });
+});
