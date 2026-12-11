@@ -16,3 +16,9 @@ test("review and delayed states never display an invented score", () => {
   rerender(<AutomaticMarkingStatus delayed />);
   expect(screen.getByRole("status")).toHaveTextContent("check Results later");
 });
+
+test("voided assessment shows a second chance, not a failure", () => {
+  render(<AutomaticMarkingStatus result={{markingStatus:"voided_reassessment",reassessmentVoided:true,finalScore:28}} />);
+  expect(screen.getByRole("status")).toHaveTextContent("Reassessment available");
+  expect(screen.getByRole("status")).not.toHaveTextContent("28/100");
+});
