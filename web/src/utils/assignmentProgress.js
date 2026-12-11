@@ -250,7 +250,7 @@ export const mergeAssignmentProgress = ({
   const normalizedStudentCode = String(studentCode || "").trim().toLowerCase();
   const curriculum = Array.isArray(curriculumEntries) ? curriculumEntries : [];
   const drafts = Array.isArray(firestoreDrafts) ? firestoreDrafts : [];
-  const submissions = Array.isArray(firestoreSubmissions) ? firestoreSubmissions : [];
+  const submissions = Array.isArray(firestoreSubmissions) ? firestoreSubmissions.filter(row => row?.reassessmentVoided !== true && row?.status !== "voided_reassessment") : [];
   const results = Array.isArray(sheetResults) ? sheetResults : [];
 
   if (ASSIGNMENT_PROGRESS_DEBUG) {
