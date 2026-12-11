@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import {
   buildCompletedRadioHref,
   buildCompletedRadioSearch,
@@ -151,4 +153,12 @@ describe("Radio link gating", () => {
   test("keeps the retired C1 Radio gate closed even on a formerly configured day", () => {
     expect(shouldShowRadioFirst("C1", 11)).toBe(false);
   });
+});
+
+ test("Radio gate never renders an AI lesson video; the workbook owns that resource", () => {
+  const gate = fs.readFileSync(path.join(__dirname, "RadioFirstWorkbookGate.js"), "utf8");
+  const media = fs.readFileSync(path.join(__dirname, "A1WorkbookMediaPanel.jsx"), "utf8");
+  expect(gate).not.toContain("getA1Day2UnifiedAiVideo");
+  expect(gate).not.toContain("AI lesson video");
+  expect(media).toContain("getA1Day2UnifiedAiVideo");
 });
