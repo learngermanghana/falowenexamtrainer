@@ -182,6 +182,7 @@ const getSubmissionText = (data = {}) =>
   cleanText(data.submissionText || data.answer || data.workContent || data.text, 12000);
 
 const isAttemptDocument = (data = {}) => {
+  if (data.reassessmentVoided === true || normalize(data.status) === "voided_reassessment") return false;
   if (!getSubmissionText(data)) return false;
   const status = normalize(data.status || data.reviewStatus || data.result);
   const attempt = toFiniteNumber(data.attempt || data.attemptNumber);
