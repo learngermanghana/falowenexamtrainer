@@ -1,5 +1,4 @@
 import React, {useEffect, useId, useRef, useState} from "react";
-import {Link, useInRouterContext} from "react-router-dom";
 import {B1_STORY_TITLE} from "../../data/b1StoryCatalog";
 import {B1_FOCUSED_HELP} from "../../data/b1FocusedHelp";
 import GameCompletion from "../GameCompletion";
@@ -73,8 +72,7 @@ function getScenes(episode, help) {
   ];
 }
 
-export default function B1FocusedAdventure({episode, characters, storageKey, practicePath}) {
-  const inRouter = useInRouterContext();
+export default function B1FocusedAdventure({episode, characters, storageKey}) {
   const help = B1_FOCUSED_HELP[episode.day];
   const scenes = getScenes(episode, help);
   const key = storageKey ? storageKey + ":focused-b1:v1:" + episode.id : null;
@@ -176,9 +174,6 @@ export default function B1FocusedAdventure({episode, characters, storageKey, pra
           </div>
         </section>
       </div>
-      {practicePath && (inRouter
-        ? <Link className="b1-practice-link" to={practicePath}>Vertiefung spielen</Link>
-        : <a className="b1-practice-link" href={practicePath}>Vertiefung spielen</a>)}
     </div>
   </section>;
 }
