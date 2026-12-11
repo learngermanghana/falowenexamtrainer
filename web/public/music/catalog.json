@@ -1,8 +1,27 @@
 {
-  "version": 17,
-  "updated": "2026-12-05",
+  "version": 18,
+  "updated": "2026-12-11",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
+    {
+      "id": "r2-b1-day-06-b64_U3RhZHQgb2RlciBMYW5kLm1wMw",
+      "title": "Stadt oder Land?",
+      "level": "B1",
+      "day": 6,
+      "assignmentKey": "B1-2.6",
+      "topic": "Leben in der Stadt oder auf dem Land?",
+      "type": "Learning song",
+      "language": "German",
+      "genre": "West African Highlife / Afro-Soul",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-06-b64_U3RhZHQgb2RlciBMYW5kLm1wMw",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-06/Stadt oder Land.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
     {
       "id": "r2-b2-day-01-b64_V2VuaWdlciBpc3QgbWVoci5tcDM",
       "title": "Weniger ist mehr",
