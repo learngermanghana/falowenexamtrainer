@@ -472,3 +472,8 @@ describe("toCourseTabStatus", () => {
     expect(toCourseTabStatus("not_started")).toBe("notStarted");
   });
 });
+
+test("voided course work does not mark an assignment submitted or failed", () => {
+  const result = mergeAssignmentProgress({curriculumEntries:[{assignmentId:"A1-1.2",level:"A1",day:3}],firestoreDrafts:[],firestoreSubmissions:[{assignmentId:"A1-1.2",level:"A1",status:"voided_reassessment",reassessmentVoided:true,score:28}],sheetResults:[],studentCode:"student"});
+  expect(JSON.stringify(result)).not.toMatch(/"status":"(?:submitted|failed)"/);
+});
