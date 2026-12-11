@@ -4,10 +4,11 @@ import {useAuth} from "../context/AuthContext";
 import {Link,useSearchParams} from "react-router-dom";
 import {getChapterCards,gameSearchParams} from "../data/curriculumGameCards";
 export {getChapterCards} from "../data/curriculumGameCards";
-import {getTopicGame,TOPIC_GAME_LEVELS} from "../data/topicGames";
+import {getTopicGame,getTopicGamePath,TOPIC_GAME_LEVELS} from "../data/topicGames";
 import {missionById} from "../data/a1ChapterGames";
 import {hasA1LegacyCompletion} from "../data/a1LegacyCompletion";
 import {getA1PracticePath} from "../data/a1Practice";
+import {getB1PracticePath} from "../data/b1Practice";
 import {normalizeCourseLevel} from "../utils/levelAccess";
 import CurriculumGame from "./CurriculumGame";
 import {restoreAdventure} from "../data/falowenCityAdventures";
@@ -64,7 +65,11 @@ export default function CampusGamesPage(){
  const [search,setSearch]=useSearchParams();
  const chapter=missionById(search.get("chapter"));
  const topic=getTopicGame(search.get("level"),search.get("day"));
- const a1Practice=search.get("mode")==="practice" && Boolean(getA1PracticePath(chapter?.id));
+ const practice=search.get("mode")==="practice";
+ const a1Practice=practice && Boolean(getA1PracticePath(chapter?.id));
+ const b1Practice=practice && !chapter && Boolean(getB1PracticePath(topic));
+ const storyPath=a1Practice ? "/campus/games?chapter="+encodeURIComponent(chapter.id)
+  : b1Practice ? getTopicGamePath(topic.level,topic.day) : null;
  const enrolled=normalizeCourseLevel(studentProfile?.level);
  const lessonDay=chapter?.day ?? topic?.day;
  const level=chapter?"A1":topic?.level||(LEVELS.includes(search.get("level"))?search.get("level"):LEVELS.includes(enrolled)?enrolled:"A1");
@@ -80,10 +85,10 @@ export default function CampusGamesPage(){
  <div className="curriculum-library-toolbar">
   <button type="button" onClick={()=>setSearch({level})}>← All chapter games</button>
   <Link to={`/campus/course/lesson/${level}/${lessonDay}${chapter ? `?chapter=${encodeURIComponent(chapter.chapter)}` : ""}`}>Back to lesson</Link>
-  {a1Practice && <Link to={"/campus/games?chapter="+encodeURIComponent(chapter.id)}>Zurück zum Abenteuer</Link>}
+  {storyPath && <Link to={storyPath} lang="de">Zurück zum Abenteuer</Link>}
  </div>
  <p className="curriculum-game-context">{level} · Day {chapter?.day||topic.day} · {chapter?.title||getChapterCards(level).find(c=>c.day===topic.day)?.topic}</p>
- <CurriculumGame chapter={chapter} topic={topic} storageKey={storageKey} a1Practice={a1Practice}/></>:
+ <CurriculumGame chapter={chapter} topic={topic} storageKey={storageKey} a1Practice={a1Practice} b1Practice={b1Practice}/></>:
  <GameLibrary key={level} level={level} storageKey={storageKey} onLevel={l=>setSearch({level:l})} onPlay={c=>setSearch(gameSearchParams(level,c))}/>}
  </div>;
 }

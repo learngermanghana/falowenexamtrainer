@@ -8,9 +8,9 @@ async function openGame(page, context, id) {
   });
   await page.goto("/browser-tests/audit.html");
   await page.waitForFunction(() => window.gameAudit);
-  const a1Practice = id.startsWith("A1-");
-  await page.evaluate(({game, practice}) => window.gameAudit.open(game, practice), {game:id, practice:a1Practice});
-  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id, a1Practice);
+  const practice = id.startsWith("A1-") || id.startsWith("B1:");
+  await page.evaluate(({game, practice}) => window.gameAudit.open(game, practice), {game:id, practice});
+  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id, practice);
 }
 
 async function walk(page, selector, click) {
@@ -274,7 +274,7 @@ test("A2 and B1 offer one task audio control and show the choices within the tab
   await expect(page.getByRole("button", { name: "Musik abspielen" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Leon/ })).toBeInViewport();
 
-  await page.evaluate(() => window.gameAudit.open("B1:1"));
+  await page.evaluate(() => window.gameAudit.open("B1:1", true));
   const story=page.locator(".b1-story-adventure");
   const begin=story.getByRole("button",{name:"Abenteuer starten",exact:true});
   await expect(begin).toBeInViewport();

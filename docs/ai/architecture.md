@@ -37,6 +37,17 @@ existing local progress. The focused story and the original mission have
 separate in-progress saves. Day 1 uses its existing focused pilot. Other levels and assignments are
 unchanged.
 
+### B1 Story Adventures
+
+The 27 regular German B1 chapter games use the focused player in Campus Games
+and in the workbook Game tab. The existing B1 story catalog supplies the clues,
+dialogue choices, consequences and plan items. Day 23 remains the dedicated
+speaking mock. A focused run saves its three decisions on the current device
+under the account and episode key and awards the existing participation star
+on completion. **Vertiefung spielen** opens the original B1 mission with its
+existing exploration, budget, writing or speaking activity and its separate
+local save. Learners can return to their focused run at the saved scene.
+
 ### C1 Story Adventures
 
 In Campus Games, **Die zweite Seite** is a standalone German C1 activity at

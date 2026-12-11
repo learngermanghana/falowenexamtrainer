@@ -4,6 +4,8 @@ import {MemoryRouter,Route,Routes} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
 import {nextCurriculumGame} from "../data/curriculumGameCards";
+import {B1_FOCUSED_HELP} from "../data/b1FocusedHelp";
+import {getB1Story} from "../data/b1StoryCatalog";
 import {newShop} from "../data/falowenSupermarket";
 import {newAdventure} from "../data/falowenCityAdventures";
 import {newGame,MISSIONS} from "../data/falowenCity";
@@ -271,4 +273,63 @@ test("practice mode keeps Day 1 focused and requires the ordinary Campus sign-in
  mount("/campus/games?chapter=A1-3&mode=practice");
  expect(screen.queryByRole("link",{name:"Zurück zum Abenteuer"})).not.toBeInTheDocument();
  expect(screen.queryByRole("button",{name:"Abenteuer starten"})).not.toBeInTheDocument();
+});
+
+test("the B1 game library matches the focused story content and leaves the speaking mock on its existing route", () => {
+ const cards=getChapterCards("B1");
+ expect(cards).toHaveLength(27);
+ expect(cards.map(card=>card.day)).not.toContain(23);
+ expect(cards.map(card=>card.day)).toEqual(Object.keys(B1_FOCUSED_HELP).map(Number));
+ for (const card of cards) {
+  const episode=getB1Story(card.id);
+  const english=B1_FOCUSED_HELP[card.day];
+  expect(episode.objects).toHaveLength(3);
+  expect(english.clues).toHaveLength(episode.objects.length);
+  expect(english.replies).toHaveLength(episode.choices.length);
+  expect(english.plans).toHaveLength(3);
+  expect(episode.plan.length).toBeGreaterThanOrEqual(3);
+ }
+});
+
+test("the focused B1 story records its choices and awards participation at the diary", async () => {
+ mount("/campus/games?level=B1&day=1");
+ expect(await screen.findByRole("heading",{name:"Ein Traum, der alles verändert"})).toBeVisible();
+ click("Handy");
+ expect(screen.getByText("Anna möchte über eure Zukunft sprechen.")).toBeVisible();
+ click("Weiter");
+ click("Ich würde zuerst selbstständiger werden.");
+ expect(screen.getByText("Eine eigene Wohnung wäre ein guter Anfang.")).toBeVisible();
+ click("Weiter");
+ click("Eigene Wohnung");
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:B1:1")).toBeNull();
+ click("Zum Tagebuch");
+ expect(screen.getByRole("heading",{name:"Dein Tagebuch"})).toBeVisible();
+ expect(screen.getByRole("list",{name:"Deine Entscheidungen"})).toHaveTextContent("Eigene Wohnung");
+ expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:B1:1")).toBe("1");
+ expect(screen.getByRole("link",{name:"Next level"})).toHaveAttribute("href","/campus/games?level=B1&day=2");
+});
+
+test("B1 Vertiefung restores the existing budget mission and returns to the saved story scene", async () => {
+ const storageKey="falowen:city:v1:one";
+ localStorage.setItem(storageKey+":b1-story:v1:B1:4",JSON.stringify({stage:3,seen:[0,1,2],choice:1,plan:[0,1],basket:[1]}));
+ mount("/campus/games?level=B1&day=4");
+ await screen.findByRole("button",{name:"WG",exact:true});
+ click("WG");
+ click("Weiter");
+ const practice=screen.getByRole("link",{name:"Vertiefung spielen"});
+ expect(practice).toHaveAttribute("href","/campus/games?level=B1&day=4&mode=practice");
+ fireEvent.click(practice);
+ expect(await screen.findByRole("heading",{name:"Wohnbudget"})).toBeVisible();
+ expect(screen.getByRole("button",{name:/WG-Zimmer · 430/})).toHaveAttribute("aria-pressed","true");
+ fireEvent.click(screen.getByRole("link",{name:"Zurück zum Abenteuer"}));
+ expect(await screen.findByRole("heading",{name:"Das Gespräch"})).toBeVisible();
+ expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
+});
+
+test("B1 workbook games open the focused episode with the matching practice link", async () => {
+ render(<MemoryRouter><ReadingStudentContext.Provider value="one">
+  <LessonGamePanel level="B1" day={2} assignmentKey="B1-1.2"/>
+ </ReadingStudentContext.Provider></MemoryRouter>);
+ expect(await screen.findByRole("heading",{name:"Ein Freund in Not"})).toBeVisible();
+ expect(screen.getByRole("link",{name:"Vertiefung spielen"})).toHaveAttribute("href","/campus/games?level=B1&day=2&mode=practice");
 });
