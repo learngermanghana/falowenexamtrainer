@@ -59,7 +59,7 @@ test("A1 Day 3 uses Kapitel 1.2 assignment AI video", () => {
   expectRequestedAiVideo(3, {
     chapter: "1.2",
     title: "Kapitel 1.2 · Assignment for day 3 · AI video",
-    url: "https://youtu.be/LyfFDU0U_7U",
+    url: "https://youtu.be/_2T9Q_uUfC8",
   });
 });
 

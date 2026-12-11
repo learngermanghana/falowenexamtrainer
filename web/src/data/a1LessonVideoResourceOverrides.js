@@ -152,8 +152,8 @@ export const applyA1LessonVideoResourceOverrides = (dictionary = {}) => {
         chapter: "1.2",
         title: "Kapitel 1.2 · Assignment for day 3 · AI video",
         description:
-          "AI video lesson for the Day 3 Kapitel 1.2 assignment on introducing yourself.",
-        url: "https://youtu.be/LyfFDU0U_7U",
+          "AI video lesson for the Day 3 Kapitel 1.2 assignment on personal pronouns, present-tense verb conjugation and introducing yourself.",
+        url: "https://youtu.be/_2T9Q_uUfC8",
       },
     ],
   };
