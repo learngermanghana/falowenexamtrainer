@@ -283,11 +283,15 @@ export default function GuidedWritingWorkspace({
   const [copyMessage, setCopyMessage] = useState("");
 
   const compactAdvanced = ["B2", "C1"].includes(String(config.level || "").toUpperCase());
-  const explicitType = compactAdvanced ? String(config.writingTaskType || "").toLowerCase() : "";
-  const explicitOpinion = /opinion essay|meinungsbeitrag|stellungnahme|erörterung|forumsbeitrag|diskussionsbeitrag|argumentation/.test(explicitType);
+  const explicitType = compactAdvanced ? String(config.writingTaskType || config.taskType || "").toLowerCase() : "";
+  const actualPrompt = compactAdvanced ? String(config.writingTopic || config.prompt || "").toLowerCase() : "";
+  const opinionPattern = /opinion essay|meinungsbeitrag|stellungnahme|erörterung|forumsbeitrag|diskussionsbeitrag|argumentation/;
+  const promptOpinion = opinionPattern.test(actualPrompt);
+  const promptFormal = /(?:schreiben|verfassen) sie (?:eine[nr]? )?(?:formelle[nr]? )?(?:e-mail|brief|nachricht)|sie schreiben (?:eine[nr]? )?(?:formelle[nr]? )?(?:e-mail|brief|nachricht)/.test(actualPrompt);
+  const explicitOpinion = opinionPattern.test(explicitType);
   const explicitFormal = !explicitOpinion && /formal|formell|e-mail|email|letter|brief/.test(explicitType);
-  const opinionMode = explicitOpinion || (!explicitFormal && isOpinionWritingTask(config));
-  const formalMode = !opinionMode && (explicitFormal || isFormalWritingTask(config));
+  const opinionMode = compactAdvanced ? (promptOpinion || (!promptFormal && (explicitOpinion || !explicitFormal))) : isOpinionWritingTask(config);
+  const formalMode = compactAdvanced ? !opinionMode : isFormalWritingTask(config);
   const forcedSingleBoxMode = usesSingleWritingAndAnalysisBox(config);
   const singleBoxMode = formalMode || opinionMode || forcedSingleBoxMode;
   const showPlanningNotes = !isAdvancedWritingLevel(config.level);
