@@ -12,17 +12,17 @@ const quiz = [
   ["4. Which character represents a double 's' sound and is called scharfes S?", ["A) Ä", "B) Ö", "C) Ü", "D) ß"]],
 ];
 const formalityQuiz = [
-  ["1. You are speaking formally to a teacher or business partner. Which pronoun do you use?", ["A) du", "B) ihr", "C) Sie"]],
-  ["2. You are talking to your best friend at university. Which pronoun do you use?", ["A) du", "B) ihr", "C) Sie"]],
-  ["3. You are addressing a group of three close friends. Which pronoun do you use?", ["A) du", "B) ihr", "C) Sie"]],
+  ["1. You are speaking formally to a teacher or business partner. Which pronoun do you use?", ["A) du", "B) er", "C) Sie"]],
+  ["2. You are talking to your best friend at university. Which pronoun do you use?", ["A) du", "B) er", "C) Sie"]],
+  ["3. You are talking about a male friend. Which pronoun means he?", ["A) du", "B) er", "C) Sie"]],
   ["4. Guten Tag, Frau Müller! Wie heißen _____?", ["A) du", "B) Sie", "C) sie"]],
-  ["5. You are asking two customers politely: Woher kommen _____?", ["A) ihr", "B) du", "C) Sie"]],
+  ["5. You are asking one customer politely: Woher kommen _____?", ["A) er", "B) du", "C) Sie"]],
 ];
 const pronounQuiz = [
-  ["1. Which German personal pronoun means I?", ["A) ich", "B) du", "C) er", "D) wir"]],
-  ["2. Which pronoun replaces Peter (he)?", ["A) sie", "B) er", "C) es", "D) ihr"]],
-  ["3. Which pronoun replaces Anna (she)?", ["A) wir", "B) du", "C) sie", "D) er"]],
-  ["4. Which pronoun replaces Peter und ich (we)?", ["A) er", "B) ihr", "C) sie", "D) wir"]],
+  ["1. Which German personal pronoun means I?", ["A) ich", "B) du", "C) er", "D) es"]],
+  ["2. Which pronoun replaces Peter (he)?", ["A) sie", "B) er", "C) es", "D) ich"]],
+  ["3. Which pronoun replaces Anna (she)?", ["A) ich", "B) du", "C) sie", "D) er"]],
+  ["4. Which pronoun means you when speaking to a close friend?", ["A) er", "B) es", "C) sie", "D) du"]],
   ["5. Which pronoun replaces das Kind (it)?", ["A) du", "B) es", "C) er", "D) ich"]],
 ];
 const spellingQuiz = [
@@ -50,7 +50,7 @@ export default function A1Day2UnifiedWorkbookPage() {
       fallbackAssignmentKey="A1-0.2_1.1"
       title="A1 · Day 2 · Alphabet and Personal Pronouns"
       subtitle="One combined assignment · Five sections · 100 marks"
-      assignmentIntro="Complete every section and use Review & Submit once. Each of the five parts is worth 20 marks. Verb conjugation is taught on Day 3. Earlier submissions keep their original marking key. If you started an older draft, answer the updated Teil 3 and Teil 4 again."
+      assignmentIntro="Complete every section and use Review & Submit once. Each of the five parts is worth 20 marks. Verb conjugation is taught on Day 3. Earlier submissions keep their original marking key. If you started an older draft, answer the updated Teil 2, Teil 3 and Teil 4 again."
       submitTitle="Submit A1 · Day 2 Combined Assignment"
       submitDescription="Include all five parts in your submission: Teil 1 (1–5), Teil 2 formality (1–5), Teil 3 (1–5), Teil 4 (1–5), then your Teil 5 guided introduction. This is a new assignment; previous chapter scores are not transferred."
     >
@@ -61,8 +61,8 @@ export default function A1Day2UnifiedWorkbookPage() {
         <div style={question}><strong>5. Which letter is A with two dots above it (as in Apfel → Äpfel)?</strong><span>Write the German letter or its name (A-Umlaut) in your answer box below.</span></div>
       </section>
       <section style={block}>
-        <h2 style={{ margin: 0 }}>Teil 2 · du, ihr oder Sie? — 20 Punkte</h2>
-        <p style={{ margin: 0 }}>Übung 4 · Formality & Context Choice. Choose du, ihr, or Sie for each situation. Use formal Sie when speaking politely, including to more than one customer.</p>
+        <h2 style={{ margin: 0 }}>Teil 2 · du oder Sie? — 20 Punkte</h2>
+        <p style={{ margin: 0 }}>Übung 4 · Formality & Context Choice. Choose the pronoun for each situation. Use formal Sie when speaking politely.</p>
         <MultipleChoice items={formalityQuiz} />
       </section>
       <section style={block}>
