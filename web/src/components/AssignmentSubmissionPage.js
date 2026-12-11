@@ -587,7 +587,9 @@ const toNumericScore = (value) => {
 const isVoidedReassessment = entry => entry?.reassessmentVoided === true || safeLower(entry?.status) === "voided_reassessment";
 
 const getSubmissionScore = (entry) =>
-  isVoidedReassessment(entry) ? null : toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade ?? entry?.previousScore);
+  // previousScore belongs to the earlier marked attempt. It must never be treated
+  // as the score of a newly submitted attempt that is still awaiting review.
+  isVoidedReassessment(entry) ? null : toNumericScore(entry?.score ?? entry?.finalScore ?? entry?.mark ?? entry?.grade);
 
 const isSubmissionAttemptStatus = (status) =>
   ["submitted", "resubmitted", "pending_review", "pending", "awaiting_review", "passed", "failed"].includes(safeLower(status));
@@ -1667,6 +1669,13 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       return latestSelectedAssignmentScore >= PASS_THRESHOLD_SCORE;
     }
 
+    // Reassessment status belongs to the current attempt, never an earlier review.
+    if (reassessments.some(isSameSelectedAssignment)) {
+      const latest = recentSubmissions.filter(entry => isSameSelectedAssignment(entry) && !isVoidedReassessment(entry))
+        .sort((a,b) => (toDateValue(b.resubmittedAt || b.submittedAt || b.createdAt)?.getTime() || 0) -
+          (toDateValue(a.resubmittedAt || a.submittedAt || a.createdAt)?.getTime() || 0))[0];
+      return ["approved", "pass", "passed", "complete", "completed"].includes(safeLower(latest?.reviewStatus || latest?.result));
+    }
     const latestReviewedEntry = recentSubmissions.find((entry) => {
       if (!isSameSelectedAssignment(entry)) return false;
       const normalizedStatus = safeLower(entry?.reviewStatus || entry?.result);
@@ -1674,7 +1683,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     });
     const normalizedStatus = safeLower(latestReviewedEntry?.reviewStatus || latestReviewedEntry?.result);
     return ["approved", "pass", "passed", "complete", "completed"].includes(normalizedStatus);
-  }, [isSameSelectedAssignment, latestSelectedAssignmentScore, recentSubmissions]);
+  }, [isSameSelectedAssignment, latestSelectedAssignmentScore, recentSubmissions, reassessments]);
 
   const rawSelectedScore = latestSelectedAssignmentScore;
   const {
