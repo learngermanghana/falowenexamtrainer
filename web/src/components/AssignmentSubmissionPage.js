@@ -1270,7 +1270,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       // Preview (use local time immediately)
       setPreview({
         assignmentTitle: form.assignmentTitle,
-        submissionText: trimmedText,
+        submissionText: versionedText,
         createdAt: nowLocal,
         assignmentId: selectedAssignmentId,
         canonicalAssignmentKey: selectedCanonicalAssignmentKey || selectedAssignmentId,

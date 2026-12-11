@@ -8,5 +8,5 @@ export function stampB1Day2Listening(key,text="") {
 export function migrateB1Day2Draft(key,text="") {
   if (!isDay2(key) || !text.trim() || hasMarker(text)) return text;
   // Legacy free-form drafts are not silently reinterpreted as the new answers.
-  return text.replace(/^\s*(?:teil|part)\s*4(?:[^\n]*)\n[\s\S]*$/im,"TEIL 4").trim();
+  return text.replace(/^[ \t]*(?:teil|part)[ \t]*4\b[^\n]*(?:\n[\s\S]*|$)/im,"TEIL 4").trim();
 }
