@@ -8,8 +8,9 @@ async function openGame(page, context, id) {
   });
   await page.goto("/browser-tests/audit.html");
   await page.waitForFunction(() => window.gameAudit);
-  await page.evaluate(game => window.gameAudit.open(game), id);
-  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id);
+  const a1Practice = id.startsWith("A1-");
+  await page.evaluate(({game, practice}) => window.gameAudit.open(game, practice), {game:id, practice:a1Practice});
+  await enterGame(page.locator(`article[data-game=${JSON.stringify(id)}]`), id, a1Practice);
 }
 
 async function walk(page, selector, click) {

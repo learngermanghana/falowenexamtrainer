@@ -1,12 +1,12 @@
 import {getB1Story} from "../src/data/b1StoryCatalog.js";
 import storyCatalog from "../src/data/a1StoryCatalog.js";
-import { A1_DAY_ONE_EPISODE } from "../src/data/storySeries.js";
+import {getFocusedA1Story} from "../src/components/A1DayOneAdventure/focusedStories.js";
 
 // Exercise the real story UI, not a test-only bypass. The correct response
 // comes from the same curriculum catalog that the game renders.
-export async function enterGame(root, id) {
+export async function enterGame(root, id, a1Practice = id.endsWith(":clothing")) {
   const identity = id.replace(/:clothing$/, "");
-  if (identity === A1_DAY_ONE_EPISODE.lessonId) return;
+  if (!a1Practice && getFocusedA1Story(identity)) return;
   if (getB1Story(identity)) {
     await root.locator(".b1-story-adventure").getByRole("button", {name:"Abenteuer starten",exact:true}).click({timeout:6000});
     await root.locator(".b1-story-world").waitFor({timeout:6000});
