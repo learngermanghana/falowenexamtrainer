@@ -30,13 +30,13 @@ function prepare(unit,body){
   }else if(task?.type==="form"){
    const values={};const fieldMax=task.extra?taskMax/2:taskMax;
    for(const field of task.fields){const value=textAnswer(answer?.[field.id],300);values[field.id]=value;const correct=matches(value,field.accepted);part.objective+=correct?fieldMax/task.fields.length:0;part.details.push({label:field.label,answer:value,correct,accepted:field.accepted});}
-   if(task.extra){values.extra=textAnswer(answer?.extra);const item={id:id+":extra",max:taskMax-fieldMax,instruction:task.extra.prompt,situation:task.situation||"",model:task.extra.model,checklist:["Respond to the requested situation accurately and politely"],answer:values.extra};written.push(item);part.written.push(item.id);}
+   if(task.extra){values.extra=textAnswer(answer?.extra);const item={id:id+":extra",kind:"writing",max:taskMax-fieldMax,instruction:task.extra.prompt,situation:task.situation||"",model:task.extra.model,checklist:["Respond to the requested situation accurately and politely"],answer:values.extra};written.push(item);part.written.push(item.id);}
    row.answer=values;
   }else if(task?.type==="choice"){
    if(!Number.isInteger(answer)||answer<0||answer>=task.options.length)fail("Choose a response for every multiple-choice task.");
    row.answer=answer;const correct=answer===task.correct;part.objective+=correct?taskMax:0;part.details.push({label:task.title,answer:task.options[answer],correct,accepted:[task.options[task.correct]]});
   }else if(task?.type==="text"){
-   row.answer=textAnswer(answer);const item={id:id+":writing",max:taskMax,instruction:task.instruction,situation:task.situation||"",model:task.model,checklist:task.checklist,answer:row.answer};written.push(item);part.written.push(item.id);
+   row.answer=textAnswer(answer);const item={id:id+":writing",kind:"writing",max:taskMax,instruction:task.instruction,situation:task.situation||"",model:task.model,checklist:task.checklist,answer:row.answer};written.push(item);part.written.push(item.id);
   }else if(task)fail("Unsupported task type.",500);
   if(grammar){row.grammar={};grammar.items.forEach((item,i)=>{const value=textAnswer(grammarAnswer?.[i],400);row.grammar[i]=value;const correct=matches(value,item.accepted);part.objective+=correct?grammarMax/grammar.items.length:0;part.details.push({label:item.prompt,answer:value,correct,accepted:item.accepted});});}
   clean[id]=row;parts.push(part);
@@ -58,12 +58,18 @@ async function mark(prepared,chat){
  const parts=prepared.parts.map(p=>{const writing=p.written.map(id=>grades.get(id));return {id:p.id,title:p.title,score:round(p.objective+writing.reduce((n,w)=>n+w.score,0)),max:20,objective:round(p.objective),details:p.details,writing};});
  const score=round(parts.reduce((n,p)=>n+p.score,0));
  if(!Number.isFinite(score)||score<0||score>100)throw Error("Invalid total");
- return {score,passed:score>=PASS,parts};
+ const items=parts.flatMap(part=>part.writing);
+ const minimums=["speaking","writing"].filter(kind=>{
+  const group=items.filter(item=>item.kind===kind);
+  return !group.length||group.reduce((sum,item)=>sum+item.score,0)*2<group.reduce((sum,item)=>sum+item.max,0);
+ });
+ return {score,passed:score>=PASS&&!minimums.length,minimums,parts};
 }
 const courseRef=(db,uid,id)=>db.collection("professionalMarking").doc(digest([uid,id]));
 function registerProfessionalMarking(app,{db,wrap,authorize,authorizePreview=()=>false,courseFor,enrolled,canReadCourse,chat}){
  const allowed=async(user,id)=>{const course=courseFor(id);if(!course||!await authorize(user,id))fail("Verified active course access required.",403);return course;};
  const route=handler=>wrap(async(req,res,user)=>{try{return await handler(req,res,user);}catch(e){if(e.status)return res.status(e.status).json({error:e.message});throw e;}});
+ require("./professionalDrafts").registerDrafts(app,{db,route,allowed,courseRef,getUnit,enrolled,canReadCourse,fail});
  app.get("/professional/results/:courseId",route(async(req,res,user)=>{
   const id=req.params.courseId;await allowed(user,id);const root=(await courseRef(db,user.uid,id).get()).data();
   return res.json({results:root?.results||{}});

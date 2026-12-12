@@ -72,3 +72,23 @@ test("Healthcare Day 8 requires the new spoken handover and grades it with the e
   fixture.restore();
  }
 });
+
+test("every chapter and final requires independent speaking and writing performance",async()=>{
+ for(const c of require("./professionalContent.json").courses){
+  for(const b of [...c.chapters,c.finalAssessment]){
+   if(b.tasks){
+    expect(b.assessmentMode).toBe("workplace");
+    expect(b.tasks.map(t=>t.type)).toEqual(["speaking","text","text","text","text"]);
+   }
+   const unit=getUnit(c,b.id),p=prepare(unit,answer(unit));
+   const simulate=weak=>mark(p,async()=>JSON.stringify({items:p.written.map(w=>{
+    const zero=w.kind===weak;
+    return {id:w.id,content:zero?0:5,language:zero?0:3,register:zero?0:2,feedback:"Feedback",example:"Beispiel"};
+   })}));
+   for(const kind of ["speaking","writing"]){
+    expect(await simulate(kind)).toMatchObject({passed:false,minimums:[kind]});
+   }
+   expect(await simulate(null)).toMatchObject({passed:true,score:100});
+  }
+ }
+});

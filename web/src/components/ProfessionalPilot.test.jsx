@@ -53,3 +53,22 @@ test("complete workplace assignment submits one request without optional grammar
  expect(req).toHaveBeenCalledWith("/professional/preview-mark-chapter",{courseId:course.id,unitId:ch.id,answers,grammarAnswers:{}});
  expect(await screen.findByRole("heading",{name:"Preview passed"})).toBeInTheDocument();
 });
+
+test.each(require("../../../functions/functionz/professionalContent.json").courses.map(c=>[c.id,c]))(
+ "%s restores paid work and sends a single complete chapter for marking",async(id,course)=>{
+  const ch=course.chapters[2];
+  const answers=Object.fromEntries(ch.tasks.map(t=>[t.id,t.type==="speaking"?{
+   version:t.speaking.version||1,turns:t.speaking.turns.map(turn=>({transcript:turn.hint,receipt:"a".repeat(64)}))
+  }:t.model]));
+  const request=jest.fn(async path=>path.startsWith("/professional/draft/")?
+   {revision:1,draft:{answers,reviewed:{},grammarAnswers:{},grammarReviewed:{}}}:
+   {result:{unitId:ch.id,score:82,passed:true,number:1,parts:[]}});
+  render(<ProfessionalChapter production embedded uid="sync-test" course={course} chapterIndex={2} setChapterIndex={jest.fn()} markingRequest={request} onMarked={jest.fn()}/>);
+  await screen.findByText("Saved to your account");
+  fireEvent.click(screen.getByRole("button",{name:"Review & mark with AI"}));
+  expect(screen.getByLabelText("Your response in German")).toHaveValue(ch.tasks[4].model);
+  fireEvent.click(screen.getByRole("button",{name:"Mark with AI"}));
+  expect(request).toHaveBeenLastCalledWith("/professional/mark-chapter",{courseId:id,unitId:ch.id,answers,grammarAnswers:{}});
+  expect(request).toHaveBeenCalledTimes(2);
+  await screen.findByRole("button",{name:"Mark with AI"});
+ });

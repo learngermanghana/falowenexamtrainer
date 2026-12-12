@@ -37,7 +37,8 @@ function registerProfessionalSpeech(app,{db,wrap,courseFor,authorize}){
     if(prior?.status==="complete")return {transcript:prior.transcript};
     if(prior?.status==="pending"&&prior.until>now)fail("Transcription is still processing. Retry this same recording shortly.",409);
     const daily=account.data()?.speechDay===day?Number(account.data()?.speechCount||0):0,total=Number(global.data()?.count||0);
-    if(daily>=20||total>=speechLimit())fail("Speaking transcription allowance reached. Your saved answers are preserved.",429);
+    if(total>=speechLimit())fail("Shared speaking allowance reached. Resets on the first day of next month at 00:00 UTC. Your confirmed turns are saved.",429);
+    if(daily>=20)fail("Course speaking allowance reached. Try again at 00:00 UTC. Confirmed turns are saved.",429);
     tx.set(root,{uid:user.uid,courseId,speechDay:day,speechCount:daily+1},{merge:true});
     tx.set(budget,{count:total+1},{merge:true});
     tx.set(ref,{uid:user.uid,taskId,version,turn,status:"pending",until:now+LEASE,token});
@@ -57,10 +58,21 @@ function registerProfessionalSpeech(app,{db,wrap,courseFor,authorize}){
     });
     return res.json({receipt:id,transcript});
    }catch(e){
-    await db.runTransaction(async tx=>{const pending=await tx.get(ref);if(pending.data()?.token===token)tx.set(ref,{status:"failed",until:0},{merge:true});}).catch(()=>{});
+    await db.runTransaction(async tx=>{
+     const [pending,account,usage]=await Promise.all([tx.get(ref),tx.get(root),tx.get(budget)]);
+     if(pending.data()?.token!==token||pending.data()?.status!=="pending")return;
+     tx.set(ref,{status:"failed",until:0},{merge:true});
+     if(account.data()?.speechDay===day)tx.set(root,{speechCount:Math.max(0,(account.data().speechCount||0)-1)},{merge:true});
+     if(usage.exists)tx.set(budget,{count:Math.max(0,(usage.data().count||0)-1)},{merge:true});
+    }).catch(()=>{});
     return res.status(503).json({error:"Technical transcription error. Retry the same recording; no graded attempt was counted."});
    }
   }catch(e){if(e.status)return res.status(e.status).json({error:e.message});throw e;}
  }));
 }
-module.exports={registerProfessionalSpeech,validateSpeechReceipts,findTask};
+async function speechCapacity(db){
+ const month=new Date().toISOString().slice(0,7);
+ const snapshot=await db.collection("professionalSpeechBudget").doc(month).get();
+ return {month,limit:speechLimit(),used:Number(snapshot.data()?.count||0)};
+}
+module.exports={speechCapacity,registerProfessionalSpeech,validateSpeechReceipts,findTask};

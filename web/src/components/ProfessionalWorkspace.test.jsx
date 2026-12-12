@@ -50,5 +50,6 @@ test("saved graded scores still drive progress and assessment gate",async()=>{
  expect(screen.getByText("1/1 chapters passed")).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Final Assessment",exact:true}));
  expect(screen.getByText("Final")).toBeInTheDocument();
+ expect(await screen.findByText("Account sync ready")).toBeInTheDocument();
  expect(screen.queryByText(/Pass every chapter first/)).not.toBeInTheDocument();
 });
