@@ -38,6 +38,8 @@ function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
     try {
       const identity=await getAuthedUser(req);
       if(!identity) return res.status(401).json({error:"Sign in again."});
+      // Reject every B2 preview before legacy validation; never trust client publication flags.
+      if (String(req.body?.level || "").toUpperCase() === "B2") return res.status(403).json({error:"Kiswahili B2 is not open for submissions yet."});
       const work=normalizeWorkbook(req.body);
       if(!work) return res.status(400).json({error:"Invalid workbook submission."});
       // B2 is in tutor review; preview access must never create official work.
