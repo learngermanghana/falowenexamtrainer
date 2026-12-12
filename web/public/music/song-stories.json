@@ -170,12 +170,6 @@
       "focusDe": "Über Freundschaft, Veränderungen und persönliche Erfahrungen sprechen.",
       "focusEn": "Talk about friendship, changes, and personal experiences."
     },
-    "music/b1/day-03/Ein kleiner Erfolg.mp3": {
-      "storyDe": "Deutschlernen beginnt nicht immer leicht: Fehler und Unsicherheit gehören dazu. Ein kleiner Lernerfolg macht Mut, weiterzumachen.",
-      "storyEn": "Learning German is not always easy at first: mistakes and uncertainty are part of it. A small achievement brings the courage to keep going.",
-      "focusDe": "Lernfortschritte, Herausforderungen und Gefühle beschreiben.",
-      "focusEn": "Describe learning progress, challenges, and feelings."
-    },
     "music/b1/day-04/Ort zum Leben.mp3": {
       "storyDe": "Auf der Suche nach einer neuen Wohnung zählt nicht nur der Preis. Die Geschichte zeigt den Wunsch nach einem hellen Ort, an dem man sich zu Hause fühlt.",
       "storyEn": "When searching for a new home, the price is not the only thing that matters. The story captures the wish for a bright place where one feels at home.",
@@ -247,6 +241,12 @@
       "storyEn": "Paul is the singer’s best friend. The song describes friends, a dog and everyday objects using simple verbs.",
       "focusDe": "Übe sein, werden und bleiben mit dem Nominativ sowie treffen, lieben, haben, brauchen, kaufen, suchen, finden, sehen, besuchen, mögen und nehmen mit einem Akkusativobjekt.",
       "focusEn": "Practise sein, werden and bleiben with nominative complements, and common verbs with accusative objects."
+    },
+    "music/b1/day-03/Wo ein Wille ist.mp3": {
+      "storyDe": "Eine Person verfolgt ihren Traum trotz Rückschlägen und Zweifeln. Sie nimmt ihr Leben selbst in die Hand und ist am Ende stolz auf ihren Erfolg.",
+      "storyEn": "A person pursues a dream despite setbacks and doubts, takes charge of their life, and is proud of their success.",
+      "focusDe": "Redewendungen über Mut, Ausdauer und Erfolg verstehen und eigene Erfahrungen erzählen.",
+      "focusEn": "Understand idioms about courage, perseverance and success, and describe your own experiences."
     }
   },
   "byTrackId": {
