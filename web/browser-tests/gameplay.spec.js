@@ -373,7 +373,7 @@ test("A2 railway accepts keyboard platform selection", async ({ page, context })
   await expect(page.getByText(/Zieh die Figur zum Ziel/)).toBeVisible();
   await page.getByRole("button", { name: "Gleis 2", exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status").filter({hasText:"Du bist eingestiegen."})).toHaveText("Du bist eingestiegen.");
+  await expect(page.getByRole("status").filter({ hasText: /^Du bist eingestiegen\.$/ })).toHaveText("Du bist eingestiegen.");
 });
 
  test("B2 career decision supports keyboard tap and one confirm action",async ({page,context})=>{
