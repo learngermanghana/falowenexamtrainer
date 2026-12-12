@@ -183,12 +183,12 @@ test("advanced adventure English help, reconsideration and saved progress are lo
  fireEvent.click(screen.getByRole("button",{name:"English help"}));
  expect(screen.getByText(/Distinguish the available evidence/)).toBeVisible();
  fireEvent.click(screen.getByRole("button",{name:weak[0]}));
- fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
+ fireEvent.click(screen.getByRole("button",{name:/^Antwort bestätigen/}));
  fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));
- expect(screen.getByRole("button",{name:"Antwort bestätigen"})).toBeDisabled();
+ expect(screen.getByRole("button",{name:/^Antwort bestätigen/})).toBeDisabled();
  fireEvent.click(screen.getByRole("button",{name:world.rounds[0].choices[0][0]}));
- fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
- fireEvent.click(screen.getByRole("button",{name:"Weiter"}));
+ fireEvent.click(screen.getByRole("button",{name:/^Antwort bestätigen/}));
+ fireEvent.click(screen.getByRole("button",{name:/^Weiter/}));
  view.unmount();
  render(<DecisionWorld id={id} storageKey="restore-advanced"/>);
  expect(screen.getByText("Seite 2/4")).toBeVisible();
