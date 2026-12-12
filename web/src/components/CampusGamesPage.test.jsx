@@ -1,9 +1,10 @@
 import React from "react";
-import {render,screen,fireEvent,within} from "@testing-library/react";
-import {MemoryRouter,Route,Routes} from "react-router-dom";
+import {render,screen,fireEvent} from "@testing-library/react";
+import {MemoryRouter} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
 import {nextCurriculumGame} from "../data/curriculumGameCards";
+import {A2_FOCUSED_DAYS,getFocusedA2Story} from "../data/a2FocusedStories";
 import {B1_FOCUSED_HELP} from "../data/b1FocusedHelp";
 import {getB1Story} from "../data/b1StoryCatalog";
 import {newShop} from "../data/falowenSupermarket";
@@ -21,13 +22,10 @@ test("defaults to enrolled level, shows chapter days and no standalone city mode
  expect(screen.getByText("A2 · Day 13")).toBeVisible();expect(screen.getByText("Chapter 5.13")).toBeVisible();
  expect(screen.queryByText(/Missionspass|Falowen City/)).not.toBeInTheDocument();
  fireEvent.change(screen.getByLabelText("Lesson day"),{target:{value:"13"}});
- expect(screen.getAllByRole("article")).toHaveLength(1);click("Play Job Challenge");
- expect(await screen.findByRole("heading",{name:"Job Challenge"})).toBeVisible();
- const help = screen.getByText("How to play · English").closest("details");
- expect(help).not.toHaveAttribute("open");
- fireEvent.click(within(help).getByText("How to play · English"));
- expect(help).toHaveAttribute("open");
- expect(within(help).getByText(/choose the document or response/)).toBeVisible();
+ expect(screen.getAllByRole("article")).toHaveLength(1);click("Play Eine Stärke zeigen");
+ expect(await screen.findByRole("heading",{name:"Eine Stärke zeigen"})).toBeVisible();
+ click("English help");
+ expect(screen.getByText(/You arrive at a job interview/)).toBeVisible();
  click(/All chapter games/);click("A1");
  expect(getChapterCards("A1").filter(c=>c.day===16)).toHaveLength(2);
 });
@@ -42,22 +40,20 @@ test("directions story preserves account-scoped movement and retries",async()=>{
  resumed.rerender(<MemoryRouter initialEntries={[url]}><CampusGamesPage/></MemoryRouter>);
  expect(await screen.findByRole("button",{name:"Biegen Sie links ab."})).toBeVisible();
 });
-test("job mission changes the dialogue after each relevant document and is identical in the workbook",async()=>{
- const backToStudy = jest.fn();
+test("A2 workbook opens the new job interview and supports retry, completion and replay",async()=>{
+ const backToStudy=jest.fn();
  render(<MemoryRouter><ReadingStudentContext.Provider value="one"><LessonGamePanel level="A2" day={13} onBackToStudy={backToStudy}/></ReadingStudentContext.Provider></MemoryRouter>);
- expect(screen.getByRole("heading",{name:"Job Challenge"})).toBeVisible();
- click(/Kinokarte/);expect(screen.getByRole("status")).toHaveTextContent("Dokument mit Ihrer Ausbildung");
- click(/Lebenslauf/);click("Weiter zum Gespräch");
- expect(screen.getByText(/Warum arbeiten Sie gut im Team/)).toBeVisible();
- click(/Teamprojekt/);click("Weiter zum Gespräch");click(/Deutschkurs/);click("Weiter zum Gespräch");
- click(/Ich arbeite gern mit Kunden/);click("Weiter zum Gespräch");
- click(/Ja, am Samstag habe ich Zeit/);click("Weiter zum Gespräch");
- click(/Wie sieht ein typischer Arbeitstag/);click("Ergebnis ansehen");
- expect(screen.getByRole("status")).toHaveTextContent("Einladung zur nächsten Runde");
- expect(screen.getByRole("img", { name: "2 out of 3 stars" })).toBeVisible();
- click("Back to study");
- expect(backToStudy).toHaveBeenCalledTimes(1);
- click("Erneut spielen");expect(screen.getByText(/Haben Sie Ihren Lebenslauf dabei/)).toBeVisible();
+ expect(await screen.findByRole("heading",{name:"Eine Stärke zeigen"})).toBeVisible();
+ const {scenes}=getFocusedA2Story("A2:13");
+ click(scenes[0].choices[1-scenes[0].answer].text); click("Noch einmal versuchen");
+ for(const [index,scene] of scenes.entries()){
+  click(scene.choices[scene.answer].text);
+  click(index===2?"Abenteuer abschließen":"Weiter");
+ }
+ expect(screen.getByRole("heading",{name:"Geschafft, Lukas!"})).toBeVisible();
+ expect(screen.getByRole("img",{name:"2 out of 3 stars"})).toBeVisible();
+ click("Back to study"); expect(backToStudy).toHaveBeenCalledTimes(1);
+ click("Noch einmal spielen");expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","0");
 });
 test("A1 deep links remain accessible above A1 and no unauthenticated library is rendered",async()=>{
  useAuth.mockReturnValue({user:{uid:"one"},studentProfile:{level:"B1"}});
@@ -315,5 +311,27 @@ test("B1 workbook games open only the focused episode", async () => {
   <LessonGamePanel level="B1" day={2} assignmentKey="B1-1.2"/>
  </ReadingStudentContext.Provider></MemoryRouter>);
  expect(await screen.findByRole("heading",{name:"Ein Freund in Not"})).toBeVisible();
+ expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+});
+
+test("A2 library has 27 focused games; the speaking mock is unchanged",()=>{
+ const cards=getChapterCards("A2");
+ expect(cards.map(card=>card.day)).toEqual(A2_FOCUSED_DAYS);
+ expect(cards.every(card=>!card.practice)).toBe(true);
+ expect(getFocusedA2Story("A2:22")).toBeNull();
+ for(const card of cards){
+  const story=getFocusedA2Story(card.id);
+  expect(story.scenes).toHaveLength(3);
+  expect(story.scenes.every(scene=>scene.choices[scene.answer]?.text && scene.choices.every(choice=>choice.en) && scene.replyEn)).toBe(true);
+ }
+});
+test("A2 deep link restores the focused scene without a legacy practice button",async()=>{
+ const url="/campus/games?level=A2&day=3";const view=mount(url);
+ const story=getFocusedA2Story("A2:3");
+ await screen.findByRole("button",{name:story.scenes[0].choices[story.scenes[0].answer].text});
+ click(story.scenes[0].choices[story.scenes[0].answer].text);click("Weiter");
+ view.unmount();mount(url+"&mode=practice");
+ expect(await screen.findByRole("button",{name:story.scenes[1].choices[story.scenes[1].answer].text})).toBeVisible();
+ expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
  expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
 });

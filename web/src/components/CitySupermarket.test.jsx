@@ -1,11 +1,17 @@
 import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
-import CampusGamesPage from "./CampusGamesPage";
+import CurriculumGame from "./CurriculumGame";
+import {missionById} from "../data/a1ChapterGames";
+// Legacy engines are covered directly; student routes now always open focused games.
+function LegacyGameFixture(){
+ const {user}=useAuth();
+ return <CurriculumGame key={user.uid} chapter={missionById("A1-3")} storageKey={"falowen:city:v1:"+user.uid} a1Practice/>;
+}
 import {useAuth} from "../context/AuthContext";
 jest.mock("../context/AuthContext",()=>({useAuth:jest.fn()}));
 beforeEach(()=>{localStorage.clear();useAuth.mockReturnValue({user:{uid:"one"}});});
-const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3&mode=practice"]}><CampusGamesPage/></MemoryRouter>);
+const mount=()=>render(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3&mode=practice"]}><LegacyGameFixture/></MemoryRouter>);
 const click=name=>fireEvent.click(screen.getByRole("button",{name}));
 async function openShopStory(){
  await screen.findByRole("button",{name:"Abenteuer starten"});
@@ -41,6 +47,6 @@ test("character selection, shopping basket, checkout and receipt resume without 
 test("shopping saves stay isolated by account",async()=>{
  localStorage.setItem("falowen:city:v1:one:shop:v1",JSON.stringify({stage:"basket",items:[1,2,1,0,0,0],best:false}));
  const view=mount();await openShopStory();click("Abenteuer starten");expect(screen.getByLabelText("Milch Menge")).toHaveTextContent("2");
- useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3&mode=practice"]}><CampusGamesPage/></MemoryRouter>);
+ useAuth.mockReturnValue({user:{uid:"two"}});view.rerender(<MemoryRouter initialEntries={["/campus/games?chapter=A1-3&mode=practice"]}><LegacyGameFixture/></MemoryRouter>);
  await openShopStory();click("Abenteuer starten");click(/Supermarkt betreten/);expect(screen.getByText("Guten Tag! Kann ich Ihnen helfen?")).toBeInTheDocument();
 });

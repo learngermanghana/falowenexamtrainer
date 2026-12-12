@@ -1,5 +1,6 @@
 import {getLessonsByLevel} from "./lessonCatalog";
 import {getTopicGame} from "./topicGames";
+import {getFocusedA2Story} from "./a2FocusedStories";
 import {getB1Story} from "./b1StoryCatalog.js";
 import {A1_GAME_MISSIONS} from "./a1ChapterGames";
 import {getFocusedA1Story} from "../components/A1DayOneAdventure/focusedStories";
@@ -15,7 +16,7 @@ export function getChapterCards(level){
  if(level==="A1")return A1_GAME_MISSIONS.map(m=>({id:m.id,day:m.day,chapter:m.chapter,topic:m.title,title:getFocusedA1Story(m.id)?.episode.title||m.name,icon:m.icon,mission:m,practice:false}));
  return [...new Map(getLessonsByLevel(level).filter(l=>getTopicGame(level,l.day)).map(l=>[l.day,l])).values()].sort((a,b)=>a.day-b.day).map(l=>{
   const topic=getTopicGame(level,l.day),id=level+":"+l.day;
-  const story=getB1Story(id);
+  const story=getB1Story(id) || getFocusedA2Story(id)?.episode;
   if(story)return {id,day:l.day,chapter:l.chapter,topic:l.title,title:story.title,icon:iconFor(l.title),scenario:topic,practice:false};
   return {id,day:l.day,chapter:l.chapter,topic:l.title,title:A2_PLANNING[id]?.title||A2_VISUAL[id]?.title||getDecisionWorld(id)?.title||WORLDS[id]?.title||titles[id]||(topic.environment?"Scham am Fluss":topic.title),icon:iconFor(l.title+" "+topic.title),scenario:topic,practice:!A2_PLANNING[id]&&!A2_VISUAL[id]&&!interactive.has(id)&&!getDecisionWorld(id)&&!topic.environment};
  });

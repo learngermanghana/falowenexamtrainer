@@ -16,6 +16,7 @@ const engines = [
   ["A1 visual", ".a1-visual-game"],
   ["A1 speaking", ".a1-speaking-studio"],
   ["A1 challenge", ".a1-active-mission"],
+  ["A2 focused story", "[data-focused-a2]"],
   ["A2 visual", ".a2-visual-mission"],
   ["A2 planning", ".planning-mission"],
   ["railway", ".rail-journey"],
@@ -33,6 +34,7 @@ const engines = [
 ];
 const engineSelector = engines.map(([, selector]) => selector).join(",");
 const inputs = [
+  "[data-focused-a2] .command",
   ".b1-story-controls button.story-primary", ".city-dialogue .city-option", ".city-controls button", ".sw-market-products button", ".a1-state button", ".a1-scene button:not([data-game-silent])",
   ".kasus-bank button", ".starter-tile-bank button", ".starter-clock-controls button", ".a1-day-one .actions button", "[data-focused-b1] .actions button",
   ".visual-mission-grid button", ".decision-options button", ".topic-game-options button", ".world-options button", ".rail-board button",

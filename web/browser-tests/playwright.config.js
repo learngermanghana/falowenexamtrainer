@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const webkitSpecs = /(?:sound|reference-bank|c1-story-adventure|a1-day-one-story|a1-focused-stories|a2-focused-stories|b1-focused-stories)\.spec\.js/;
+
 export default defineConfig({
   testDir: ".",
   timeout: 60_000,
@@ -13,8 +15,8 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } } },
     { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } } },
     ...(process.env.FALOWEN_TEST_WEBKIT ? [
-      { name: "webkit-desktop", testMatch: /(?:sound|reference-bank|c1-story-adventure|a1-day-one-story|a1-focused-stories|b1-focused-stories)\.spec\.js/, use: { ...devices["Desktop Safari"] } },
-      { name: "webkit-iphone", testMatch: /(?:sound|reference-bank|c1-story-adventure|a1-day-one-story|a1-focused-stories|b1-focused-stories)\.spec\.js/, use: { ...devices["iPhone 15"] } },
+      { name: "webkit-desktop", testMatch: webkitSpecs, use: { ...devices["Desktop Safari"] } },
+      { name: "webkit-iphone", testMatch: webkitSpecs, use: { ...devices["iPhone 15"] } },
     ] : []),
   ],
   webServer: {

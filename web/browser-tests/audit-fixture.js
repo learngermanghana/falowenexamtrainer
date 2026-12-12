@@ -15,7 +15,7 @@ import { SWAHILI_GAME_WORLDS } from "../src/data/swahili/gameWorlds.js";
 
 const german = (id, level, day, title, props) => ({
   id, level, day, title, language: "de",
-  render: (practice) => React.createElement(CurriculumGame, { ...props, a1Practice:practice, b1Practice:practice, storageKey: "audit:" + id }),
+  render: (practice) => React.createElement(CurriculumGame, { ...props, a1Practice:practice, b1Practice:practice, a2LegacyForTest:practice, storageKey: "audit:" + id }),
 });
 const swahili = (level, day, world) => ({
   id: "sw:" + level + ":" + (day ?? "general"), level, day, title: world.title, language: "sw",
