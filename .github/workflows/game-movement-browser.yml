@@ -31,7 +31,16 @@ jobs:
       - run: npm ci --prefix web
       - run: npm ci
         working-directory: web/browser-tests
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Install Chromium and WebKit
+        run: |
+          # Playwright's system dependencies come from Ubuntu. The runner's
+          # optional Microsoft feed has returned 403 during apt-get update.
+          for source in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            if grep -qsF 'https://packages.microsoft.com/ubuntu/24.04/prod' "$source"; then
+              sudo mv -- "$source" "$RUNNER_TEMP/"
+            fi
+          done
+          npx playwright install --with-deps chromium webkit
         working-directory: web/browser-tests
       - run: npm test
         working-directory: web/browser-tests
