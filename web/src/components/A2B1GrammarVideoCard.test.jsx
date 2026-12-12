@@ -32,6 +32,15 @@ describe("A2/B1 grammar notes without duplicate AI video cards", () => {
     expect(urls).toContain(aiUrl);
   });
 
+  test("B1 Day 2 uses the approved teacher lecture alongside the AI explanation", () => {
+    const lesson = normalizeA2B1Lesson({ day: 2, chapter: "1.2" }, "B1");
+    expect(lesson.resources.teacherVideo?.url).toBe("https://youtu.be/7iDWajwOj6M");
+    const urls = lesson.resources.videos.map(video => video.url);
+    expect(urls).toContain("https://youtu.be/7iDWajwOj6M");
+    expect(urls).toContain("https://youtu.be/uyj1X_QysZo");
+    expect(urls).not.toContain("https://youtu.be/Br-ISFAAfoI");
+  });
+
   test("B1 Day 13 keeps its reviewed grammar teaching content", async () => {
     renderWithRouter(<A2B1GrammarNotesTab level="B1" day={13} />);
     expect(await screen.findByText(/5[.] Struktur für einen Meinungsaufsatz/i)).toBeVisible();

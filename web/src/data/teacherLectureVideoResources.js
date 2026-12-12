@@ -40,7 +40,7 @@ const TEACHER_LECTURE_VIDEO_ENTRIES = {
   },
   B1: {
     1: [{ chapter: "1.1", topic: "Traumwelt", tutor_lecture_video: "https://youtu.be/r5GnxPz1sMU" }],
-    2: [{ chapter: "1.2", topic: "Freunde fürs Leben", tutor_lecture_video: "https://youtu.be/Br-ISFAAfoI" }],
+    2: [{ chapter: "1.2", topic: "Freunde fürs Leben", tutor_lecture_video: "https://youtu.be/7iDWajwOj6M" }],
     3: [{ chapter: "1.3", topic: "Erfolgsgeschichten", tutor_lecture_video: "https://youtu.be/qosa1oXKZE4" }],
     4: [{ chapter: "2.4", topic: "Wohnung suchen", tutor_lecture_video: "https://youtu.be/FiC2obM4qHU" }],
     5: [{ chapter: "2.5", topic: "Der Besichtigungstermin", tutor_lecture_video: "https://youtu.be/OJmM8BUTN3k" }],
