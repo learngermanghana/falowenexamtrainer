@@ -1,76 +1,87 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { db, doc, getDoc } from "../firebase";
-import { SWAHILI_B2_CURRICULUM, SWAHILI_B2_PILOT as lesson } from "../data/swahili/b2Curriculum";
-import { saveSwahiliWorkbook } from "../services/swahiliWorkbookService";
-import { getCurrentSwahiliReview } from "../utils/swahiliWorkbookReview";
+import { SWAHILI_B2_PILOT } from "../data/swahili/b2Curriculum";
+import lessons from "../data/swahili/b2GuidePreview.json";
+import { SwahiliLessonTabs, SwahiliWorkbookNavigation, useSwahiliWorkbookTab } from "./SwahiliWorkbookNavigation";
 import "./SwahiliCourseBook.css";
 
-const tabs = [["overview","Mada"],["vocabulary","Msamiati"],["grammar","Sarufi"],["reading","Kusoma"],["speaking","Kuzungumza"],["writing","Kuandika"],["review","Marudio"],["submit","Kazi"]];
-const empty = () => ({essay:"",reading:{}});
-const wordCount = value => String(value || "").trim().split(/\s+/).filter(Boolean).length;
-export const isB2PilotComplete = draft => wordCount(draft.essay) >= 80 && lesson.questions.every(([id])=>String(draft.reading[id]||"").trim());
-export default function SwahiliB2PilotWorkbook() {
-  const {user} = useAuth();
-  const location = useLocation();
-  // Tutor validation is pending. Preview access never grants official submission rights.\n  const canSubmit = false;
-  const uid = user?.uid;
-  const key = canSubmit ? "swahili-b2-day-1:"+uid : "";
-  const [tab,setTab] = useState(new URLSearchParams(location.search).get("view")==="submit"?"submit":"overview");
-  const [draft,setDraft] = useState(empty);
-  const [review,setReview] = useState(null);
-  const [submitted,setSubmitted] = useState(false);
-  const [loading,setLoading] = useState(canSubmit);
-  const [saving,setSaving] = useState(false);
-  const [notice,setNotice] = useState("");
-  const [storageNotice,setStorageNotice] = useState("");
-  const [confirmed,setConfirmed] = useState(false);
-  const lock = useRef(false);
-  useEffect(()=>{
-    let active=true;
-    setDraft(empty()); setReview(null); setSubmitted(false); setConfirmed(false); setNotice(""); setLoading(canSubmit);
-    if (!canSubmit || !db) {setLoading(false);return;}
-    let local=null;
-    try {local=JSON.parse(sessionStorage.getItem(key)||"null");}catch{}
-    Promise.all([getDoc(doc(db,"users",uid,"swahiliLessons","b2-day-1")),getDoc(doc(db,"swahiliTeacherReviews",uid+"_b2-day-1"))]).then(([work,mark])=>{
-      if(!active)return;
-      const saved=work.data();
-      setDraft({essay:typeof local?.essay==="string"?local.essay:saved?.writing?.essay||"",reading:{...saved?.readingAnswers,...local?.reading}});
-      setSubmitted(work.exists());setReview(getCurrentSwahiliReview(saved,mark.data()));
-    }).catch(()=>{if(active){setNotice("Kazi ya awali haikuweza kupakiwa. Fungua ukurasa tena kabla ya kuwasilisha.");}}).finally(()=>{if(active)setLoading(false);});
-    return ()=>{active=false;};
-  },[key,uid,canSubmit]);
-  function update(next) {
-    setDraft(next);setConfirmed(false);
-    if(key)try{sessionStorage.setItem(key,JSON.stringify(next));setStorageNotice("Rasimu imehifadhiwa katika kivinjari hiki.");}catch{setStorageNotice("Rasimu haikuweza kuhifadhiwa.");}
+const root="/campus/course/swahili/b2";
+const wordCount=value=>String(value||"").trim().split(/\s+/).filter(Boolean).length;
+export const isB2PilotComplete=draft=>wordCount(draft.essay)>=80&&SWAHILI_B2_PILOT.questions.every(([id])=>String(draft.reading?.[id]||"").trim());
+const ranges={1:[100,120],3:[150,180],5:[100,120],7:[180,200],9:[120,150],11:[200,220],13:[100,120],14:[120,150],15:[220,250],17:[100,120],18:[100,120],20:[100,120]};
+const readingDays=[1,5,9,13,17], listeningDays=[2,6,10,14,18], speakingDays=[4,8,12,16,20], oralDays=[2,6,10];
+const string=v=>typeof v==="string"?v:"";
+const empty=()=>({readingAnswers:{},listeningAnswers:{},writing:{},oralNotes:"",savedAt:null});
+export function getB2PracticeFields(day){
+  if(day===19)return [{id:"argument",label:"A · Hoja",range:[220,250]},{id:"message",label:"B · Ujumbe rasmi",range:[100,120]}];
+  if(day===20)return [{id:"minutes",label:"Kumbukumbu ya uamuzi",range:ranges[day]}];
+  if([14,18].includes(day))return [{id:"summary",label:"Muhtasari",range:ranges[day]}];
+  if(readingDays.includes(day)||[3,7,11,15].includes(day))return [{id:"essay",label:readingDays.includes(day)?"Maandishi ya kujibu":"Jibu lako",range:ranges[day]}];
+  return [];
+}
+function restore(key,lesson){
+  if(!key)return empty();
+  try {
+    const raw=JSON.parse(sessionStorage.getItem(key)||"null");
+    if(!raw)return empty();
+    const draft=empty();
+    for(const question of lesson.questions){
+      const bucket=lesson.skill==="Kusikiliza"?"listeningAnswers":"readingAnswers";
+      draft[bucket][question.id]=string(raw[bucket]?.[question.id]??(bucket==="readingAnswers"?raw.reading?.[question.id]:undefined));
+    }
+    for(const field of getB2PracticeFields(lesson.day))draft.writing[field.id]=string(raw.writing?.[field.id]??(field.id==="essay"?raw.essay:undefined));
+    draft.oralNotes=string(raw.oralNotes);
+    draft.savedAt=typeof raw.savedAt==="number"&&Number.isFinite(raw.savedAt)?raw.savedAt:null;
+    return draft;
+  }catch{return empty();}
+}
+function Source({lesson}){
+  if(lesson.stimulus.type==="audio")return <div role="status"><h3>{lesson.stimulus.title}</h3><p>Sauti iliyoidhinishwa bado haipatikani. Mkufunzi anaweza kusoma kifungu mara mbili darasani. Nakala ya kusikiliza haionyeshwi hapa.</p></div>;
+  return <><h3>{lesson.stimulus.title}</h3><div style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",lineHeight:1.7}}>{lesson.stimulus.text}</div></>;
+}
+function PracticeWorkbook({lesson,uid}){
+  const navigate=useNavigate();
+  const day=lesson.day,isReading=readingDays.includes(day),isListening=listeningDays.includes(day),isSpeaking=speakingDays.includes(day),isOral=oralDays.includes(day);
+  const fields=getB2PracticeFields(day),bucket=isListening?"listeningAnswers":"readingAnswers";
+  const key=uid?lesson.lessonId+":practice:v1:"+uid:"";
+  const tabs=[{key:"references",label:"Mada na malengo"},{key:"grammar",label:"Sarufi"},{key:"vocabulary",label:"Msamiati"},...(isReading?[{key:"lesen",label:"Kusoma"}]:[]),...(isListening?[{key:"hoeren",label:"Kusikiliza"}]:[]),...(isSpeaking||isOral?[{key:"sprechen",label:"Kuzungumza"}]:[]),...(fields.length?[{key:"schreiben",label:"Kuandika"}]:[]),{key:"submit",label:"Kagua kazi"}];
+  const [tab,selectTab]=useSwahiliWorkbookTab(tabs);
+  const [draft,setDraft]=useState(()=>restore(key,lesson));
+  const [notice,setNotice]=useState("");
+  const [hideGloss,setHideGloss]=useState(false);
+  function update(next){
+    const saved={...next,savedAt:Date.now()};setDraft(saved);
+    try{if(!key)throw Error("No account");sessionStorage.setItem(key,JSON.stringify(saved));setNotice("Rasimu imehifadhiwa katika kivinjari hiki.");}catch{setNotice("Rasimu haikuweza kuhifadhiwa katika kivinjari hiki.");}
   }
-  async function submit() {
-    if(!canSubmit||loading||lock.current||!confirmed||!isB2PilotComplete(draft)||notice.startsWith("Kazi ya awali"))return;
-    lock.current=true;setSaving(true);setNotice("");
-    try{
-      await saveSwahiliWorkbook(user,{program:"swahili",level:"B2",day:1,lessonId:"swahili-b2-day-1",title:SWAHILI_B2_CURRICULUM[0].title,writing:{essay:draft.essay.trim()},readingAnswers:draft.reading,listeningAnswers:{}});
-      setSubmitted(true);setReview(null);setConfirmed(false);setNotice("Kazi imewasilishwa kwa mkufunzi.");
-      try{sessionStorage.removeItem(key);}catch{}
-    }catch(error){setNotice(error.message||"Imeshindikana kuwasilisha kazi. Jaribu tena.");}
-    finally{lock.current=false;setSaving(false);}
-  }
+  const answerQuestions=()=>lesson.questions.map((q,i)=><label key={q.id} className="swahili-book__exercise">{i+1}. {q.prompt}<textarea rows={3} value={draft[bucket][q.id]||""} onChange={e=>update({...draft,[bucket]:{...draft[bucket],[q.id]:e.target.value}})}/></label>);
+  const writingFields=()=>fields.map(field=><label key={field.id} className="swahili-book__exercise">{field.label}<textarea rows={10} value={draft.writing[field.id]||""} onChange={e=>update({...draft,writing:{...draft.writing,[field.id]:e.target.value}})}/><span>Maneno: {wordCount(draft.writing[field.id])} · Lengo: {field.range.join("–")}</span></label>);
   return <main className="swahili-book" lang="sw">
     <Link to="/campus/course">← Kitabu cha kozi</Link>
-    <h1>B2 · Sura 1.1 — {SWAHILI_B2_CURRICULUM[0].title}</h1>
-    <p>Ujuzi mkuu: Kusoma · Moduli 1 · Kazi inayokaguliwa na mkufunzi</p>
-    <nav aria-label="Sehemu za somo" className="swahili-book__grid">{tabs.map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} className="swahili-book__button swahili-book__button--soft" onClick={()=>setTab(id)}>{label}</button>)}</nav>
-    <section className="swahili-book__card swahili-book__activity">
-      {tab==="overview"&&<><h2>Malengo ya somo</h2><ul>{lesson.goals.map(goal=><li key={goal}>{goal}</li>)}</ul><p>Jifunze msamiati na sarufi, soma makala, jibu maswali, jadili na mkufunzi, kisha andika pendekezo.</p></>}
-      {tab==="vocabulary"&&<><h2>Msamiati wa B2</h2><div className="swahili-book__grid">{lesson.vocab.map(([term,meaning,example])=><article className="swahili-book__tile" key={term}><strong>{term}</strong><p lang="en">{meaning}</p><p>{example}</p></article>)}</div></>}
-      {tab==="grammar"&&<><h2>Sarufi</h2>{lesson.grammar.map(g=><article key={g.title}><h3>{g.title}</h3><p>{g.explanation}</p><ul>{g.examples.map(e=><li key={e}>{e}</li>)}</ul><p><strong>Zoezi:</strong> {g.practice}</p><details><summary>Dokezo</summary>{g.hint}</details></article>)}</>}
-      {tab==="reading"&&<><h2>{lesson.readingTitle}</h2>{lesson.reading.map(p=><p key={p}>{p}</p>)}<h3>Maswali ya ufahamu</h3>{lesson.questions.map(([id,q],i)=><label key={id} className="swahili-book__exercise">{i+1}. {q}<textarea rows={3} value={draft.reading[id]||""} disabled={loading||saving} onChange={e=>update({...draft,reading:{...draft.reading,[id]:e.target.value}})}/></label>)}</>}
-      {tab==="speaking"&&<><h2>Kuzungumza</h2><p>{lesson.speaking.guide}</p><h3>{lesson.speaking.question}</h3><ul>{lesson.speaking.ideas.map(i=><li key={i}>{i}</li>)}</ul><p>Mazoezi haya yanaongozwa na mkufunzi; si alama ya mtihani wa kuzungumza.</p></>}
-      {tab==="writing"&&<><h2>Kuandika pendekezo</h2><p>{lesson.writing.prompt}</p><h3>Misemo ya kukusaidia</h3><ul>{lesson.writing.guide.map(g=><li key={g}>{g}</li>)}</ul><label>Jibu lako<textarea rows={10} value={draft.essay} disabled={loading||saving} onChange={e=>update({...draft,essay:e.target.value})}/></label><p>Maneno: {wordCount(draft.essay)} · Lengo: 100–120</p></>}
-      {tab==="review"&&<><h2>Marudio</h2><ul>{lesson.review.map(r=><li key={r}>{r}</li>)}</ul><p>Rudia sarufi na uangalie kama majibu yako yana ushahidi wa makala.</p></>}
-      {tab==="submit"&&<><h2>Kagua na wasilisha kazi</h2><p>Majibu matano ya kusoma na pendekezo la maandishi yanahitajika. Kazi itakaguliwa na mkufunzi.</p>{lesson.questions.map(([id,q])=><div key={id}><strong>{q}</strong><p style={{whiteSpace:"pre-wrap"}}>{draft.reading[id]||"—"}</p></div>)}<h3>Pendekezo ({wordCount(draft.essay)} maneno)</h3><p style={{whiteSpace:"pre-wrap"}}>{draft.essay||"—"}</p>{review&&<div role="status"><strong>{review.status==="needs_revision"?"Marekebisho yanahitajika":"Kazi imekaguliwa"} · {review.score}/100</strong><p style={{whiteSpace:"pre-wrap"}}>{review.feedback}</p></div>}{!canSubmit?<p>Hili ni somo la ukaguzi wa mkufunzi. Uwasilishaji utafunguliwa baada ya maudhui kuidhinishwa.</p>:<><label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Nimekagua kazi yangu.</label><button type="button" className="swahili-book__button" disabled={loading||saving||!confirmed||!isB2PilotComplete(draft)||notice.startsWith("Kazi ya awali")} onClick={submit}>{saving?"Inawasilishwa…":submitted?"Wasilisha tena":"Wasilisha kazi"}</button><p>Angalau maneno 80 yanahitajika ili kuwasilisha; lengo ni 100–120.</p></>}</>}
-      {storageNotice&&<p role="status">{storageNotice}</p>}{notice&&<p role="status">{notice}</p>}
+    <h1>B2 · Sura {lesson.chapter} — {lesson.title}</h1>
+    <p>Ujuzi mkuu: {lesson.skill} · Moduli {Math.ceil(day/5)} · Mazoezi ya ukaguzi wa mkufunzi</p>
+    <nav aria-label="Chagua sura ya B2"><label>Somo <select value={day} onChange={e=>{navigate(root+"/day-"+Number(e.target.value));}}>{lessons.map(l=><option key={l.day} value={l.day}>{l.chapter} · {l.title}</option>)}</select></label></nav>
+    <SwahiliLessonTabs tabs={tabs} activeTab={tab} onChange={selectTab} ariaLabel="Sehemu za somo" level="B2" day={day} preview/>
+    <section className="swahili-book__card swahili-book__activity" role="tabpanel" tabIndex={-1}>
+      {tab==="references"&&<><h2>Malengo ya somo</h2><p lang="en">{lesson.goals}</p><h3>Kazi ya mazoezi</h3><p>{lesson.assignmentPrompt}</p>{lesson.checkpoint&&<p>Tathmini ya moduli {lesson.checkpoint} · bado haijafunguliwa.</p>}</>}
+      {tab==="grammar"&&<><h2>Sarufi · {lesson.grammar.focus}</h2><p>{lesson.grammar.explanation}</p><p>Tumia sarufi hii katika kazi ya somo.</p></>}
+      {tab==="vocabulary"&&<><h2>Msamiati na misemo · {lesson.vocab.length}</h2><button type="button" className="swahili-book__button swahili-book__button--soft" onClick={()=>setHideGloss(v=>!v)}>{hideGloss?"Onyesha tafsiri":"Ficha tafsiri"}</button><div className="swahili-book__grid">{lesson.vocab.map(v=><article key={v.term} className="swahili-book__tile"><strong>{v.term}</strong>{!hideGloss&&<p lang="en">{v.gloss}</p>}<p>{v.example}</p></article>)}</div><p lang="en">{lesson.vocabPractice}</p></>}
+      {tab==="lesen"&&<><h2>Kusoma</h2><Source lesson={lesson}/><h3>Maswali ya ufahamu</h3>{answerQuestions()}</>}
+      {tab==="hoeren"&&<><h2>Kusikiliza</h2><Source lesson={lesson}/><h3>Maswali ya ufahamu</h3>{answerQuestions()}</>}
+      {tab==="sprechen"&&<><h2>Kuzungumza</h2>{isSpeaking&&<Source lesson={lesson}/>}<p>{lesson.assignmentPrompt}</p><p>Mazoezi ya mdomo yanahitaji mkufunzi au rekodi iliyoidhinishwa. Maelezo haya si ushahidi wa mtihani.</p><label>Vidokezo vya maandalizi<textarea rows={8} value={draft.oralNotes} onChange={e=>update({...draft,oralNotes:e.target.value})}/></label></>}
+      {tab==="schreiben"&&<><h2>Kuandika</h2>{!isListening&&<Source lesson={lesson}/>}<p>{lesson.assignmentPrompt}</p>{writingFields()}</>}
+      {tab==="submit"&&<><h2>Kagua kazi yako</h2><p>{lesson.assignmentPrompt}</p>{lesson.questions.map(q=><div key={q.id}><strong>{q.prompt}</strong><p style={{whiteSpace:"pre-wrap"}}>{draft[bucket][q.id]||"—"}</p></div>)}{fields.map(field=><div key={field.id}><h3>{field.label} · {wordCount(draft.writing[field.id])} maneno</h3><p style={{whiteSpace:"pre-wrap"}}>{draft.writing[field.id]||"—"}</p></div>)}{(isOral||isSpeaking)&&<p>Ushahidi wa mdomo bado unahitajika kutoka kwa mkufunzi.</p>}<p role="status">Hii ni rasimu ya mazoezi tu. Uwasilishaji rasmi na alama bado havijafunguliwa.</p></>}
+      {notice&&<p role="status">{notice}</p>}{draft.savedAt&&<p>Rasimu · {new Date(draft.savedAt).toLocaleTimeString()}</p>}
     </section>
-    <div className="swahili-book__grid">{tabs.findIndex(([id])=>id===tab)>0&&<button type="button" onClick={()=>setTab(tabs[tabs.findIndex(([id])=>id===tab)-1][0])}>← Iliyotangulia</button>}{tab!=="submit"&&<button type="button" onClick={()=>setTab(tabs[tabs.findIndex(([id])=>id===tab)+1][0])}>Inayofuata →</button>}</div>
+    <SwahiliWorkbookNavigation tabs={tabs} activeTab={tab} onChange={selectTab}/>
+    <nav className="swahili-workbook-actions" aria-label="Sura zinazofuata">{day>1&&<Link to={root+"/day-"+(day-1)}>← Sura iliyotangulia</Link>}{day<20&&<Link to={root+"/day-"+(day+1)}>Sura inayofuata →</Link>}</nav>
   </main>;
+}
+export default function SwahiliB2PilotWorkbook(){
+  const {user}=useAuth();
+  const {daySlug}=useParams();
+  const day=daySlug===undefined?1:/^day-(?:[1-9]|1[0-9]|20)$/.test(daySlug)?Number(daySlug.slice(4)):0;
+  const lesson=lessons.find(l=>l.day===day);
+  if(!lesson)return <main className="swahili-book"><h1>Somo halipatikani</h1><Link to="/campus/course">Kitabu cha kozi</Link></main>;
+  return <PracticeWorkbook key={String(user?.uid)+":"+lesson.lessonId} uid={user?.uid} lesson={lesson}/>;
 }

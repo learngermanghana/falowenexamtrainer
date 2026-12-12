@@ -1,5 +1,5 @@
 // Owner-only, browser-memory course navigation. Never use this as a payment or server entitlement.
-const LEVELS = Object.freeze({german:Object.freeze(["A1","A2","B1","B2","C1","C2"]),swahili:Object.freeze(["A1","A2","B1"])});
+const LEVELS = Object.freeze({german:Object.freeze(["A1","A2","B1","B2","C1","C2"]),swahili:Object.freeze(["A1","A2","B1","B2"])});
 export const ownerTestingLevels = program => LEVELS[program] || [];
 export const isCourseTestingOwner = user => Boolean(user?.uid && user.emailVerified === true && String(user.email||"").trim().toLowerCase()==="moxflex@gmail.com");
 export function activeOwnerTestingLevel({user,program,selection,studentProfile,browseOnly=false}){

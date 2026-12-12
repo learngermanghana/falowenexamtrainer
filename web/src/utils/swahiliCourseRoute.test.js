@@ -66,3 +66,5 @@ test("B1 accepts new chapter URLs and historical workbook links",()=>{
   for(const day of [18,19,20,26,27,28]) expect(isSwahiliCampusLesson(`/campus/course/swahili/b1/day-${day}`)).toBe(true);
   expect(isSwahiliCampusLesson("/campus/course/swahili/b1/day-21")).toBe(false);
 });
+
+test("B2 chapter URLs are bounded to the 20-chapter syllabus",()=>{for(let day=1;day<=20;day++)expect(isSwahiliCampusLesson("/campus/course/swahili/b2/day-"+day)).toBe(true);for(const day of ["0","21","01","2/submit"])expect(isSwahiliCampusLesson("/campus/course/swahili/b2/day-"+day)).toBe(false);});

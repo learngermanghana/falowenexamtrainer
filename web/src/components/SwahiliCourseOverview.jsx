@@ -33,6 +33,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const level = levelChoice?.uid === uid && levelChoice?.enrollment === enrollment && levels.includes(levelChoice?.level)
     ? levelChoice.level : defaultLevel;
   const personal = Boolean(!preview && uid);
+  const b2PracticePreview = personal && level === "B2" && testingLevel === "B2";
   const { records: allRecords, failed } = useSwahiliProgress(uid, personal);
   const records = allRecords?.filter(row => row.level === level) ?? null;
   const { lessons: LESSONS, published: PUBLISHED, required: ASSIGNMENTS, completed, reviewed, known: submissionKnown, next, percent, allSubmitted } = summarizeSwahiliLevel(level, records);
@@ -56,7 +57,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const visible = LESSONS.filter((lesson) => {
     const record = records?.find((entry) => entry.day === lesson.day);
     const published = lesson.published;
-    const matchesFilter = filter === "all" || (filter === "available" && published) ||
+    const matchesFilter = filter === "all" || (filter === "available" && (published || b2PracticePreview)) ||
       (filter === "next" && lesson === next) ||
       (filter === "toDo" && published && !lesson.practiceOnly && (record?.submitted !== true || record.review?.status === "needs_revision")) ||
       (filter === "needsRevision" && published && record?.review?.status === "needs_revision");
@@ -79,7 +80,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
           <div className="course-book-hero-copy">
             <p style={book.heroEyebrow}>Kiswahili {level} · Tutor guided</p>
             <h2 style={book.heroTitle}>Kitabu cha Kozi ya Kiswahili</h2>
-            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : "Workbooks for this level are in preparation."}</p>
+            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : b2PracticePreview ? "All 20 chapters are available for owner practice preview. No official assignments are open." : "Workbooks for this level are in preparation."}</p>
           </div>
           <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={book.heroActions}>
             {levelSelector}
@@ -126,7 +127,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
         <div style={book.toolbarTop}>
           <div>
             <h3 style={{ margin: 0, fontSize: 18 }}>Lessons</h3>
-            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visible.filter(lesson => lesson.day > 0).length} shown from {LESSONS.filter(lesson => lesson.day > 0).length} {level} units · {PUBLISHED.length} available</p>
+            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visible.filter(lesson => lesson.day > 0).length} shown from {LESSONS.filter(lesson => lesson.day > 0).length} {level} units · {b2PracticePreview ? LESSONS.length + " practice previews" : PUBLISHED.length + " available"}</p>
           </div>
           <div className="course-book-filter-row" role="group" aria-label="Course Book lesson filters" style={book.filterRow}>
             {FILTERS.map(({ key, label }) => (
@@ -143,7 +144,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
       {visible.map((lesson) => {
         const published = lesson.published;
         const record = published ? records?.find(({ day }) => day === lesson.day) : null;
-        const badge = !published ? "Coming soon" : record?.submitted ? {
+        const badge = !published ? (b2PracticePreview ? "Tutor-review preview" : "Coming soon") : record?.submitted ? {
           reviewed: "Reviewed",
           needs_revision: "Needs revision",
         }[record.review?.status] || "Submitted" : record?.submitted === false ? "Not started" : "Available";
@@ -183,7 +184,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
                 </div>
               </div>
               <div className="course-book-lesson-actions" style={book.lessonActions}>
-                {published ? <Link to={lessonPath(lesson)} style={primaryLink}>{level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
+                {published || b2PracticePreview ? <Link to={lessonPath(lesson)} style={primaryLink}>{b2PracticePreview ? "Open practice preview" : level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
                   <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={`Somo la ${lesson.day} coming soon`}>Coming soon · In preparation</span>}
               </div>
             </div>
