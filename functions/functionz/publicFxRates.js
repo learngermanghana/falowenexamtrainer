@@ -6,6 +6,7 @@ const FX_DOC = "systemConfig/falowenPublicUsdGhs";
 const FX_SOURCE = "https://open.er-api.com/v6/latest/USD";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LOCK_MS = 60 * 1000;
+const RETRY_MS = 5 * 60 * 1000;
 const MAX_FALLBACK_AGE_MS = 30 * DAY_MS;
 
 const validRate = value => {
@@ -42,7 +43,7 @@ function registerPublicFxRoutes(app, { admin }) {
     try {
       const initial = await ref.get();
       const cached = normalizeRate(initial.data());
-      if (cached && now - cached.fetchedAtMs < DAY_MS) {
+      if (cached?.ghsToEur && now - cached.fetchedAtMs < DAY_MS) {
         return res.json(formatPublicRate(cached, false));
       }
 
@@ -51,7 +52,7 @@ function registerPublicFxRoutes(app, { admin }) {
         const snapshot = await tx.get(ref);
         const current = normalizeRate(snapshot.data());
         const leaseUntil = Number(snapshot.data()?.refreshLeaseUntil || 0);
-        if (current && now - current.fetchedAtMs < DAY_MS) return;
+        if (current?.ghsToEur && now - current.fetchedAtMs < DAY_MS) return;
         if (leaseUntil > now) return;
         tx.set(ref, { refreshLeaseUntil: now + LOCK_MS }, { merge: true });
         acquired = true;
@@ -68,18 +69,19 @@ function registerPublicFxRoutes(app, { admin }) {
           const usdToGhs = validRate(payload?.rates?.GHS);
           const usdToEur = validRate(payload?.rates?.EUR);
           if (payload?.result !== "success" || !usdToGhs) throw new Error("Invalid rate response");
+          if (!usdToEur && cached?.ghsToEur) throw new Error("EUR quote unavailable");
           const fetchedAtMs = Date.now();
           const providerUpdatedAt = Number(payload.time_last_update_unix) > 0
             ? new Date(Number(payload.time_last_update_unix) * 1000).toISOString()
             : null;
-          await ref.set({ usdToGhs, usdToEur, fetchedAtMs, providerUpdatedAt, refreshLeaseUntil: 0,
+          await ref.set({ usdToGhs, usdToEur, fetchedAtMs, providerUpdatedAt, refreshLeaseUntil: usdToEur ? 0 : Date.now() + RETRY_MS,
             provider: "ExchangeRate-API", refreshCadence: "daily",
             lastUpdatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
           const fresh = normalizeRate({ usdToGhs, usdToEur, fetchedAtMs, providerUpdatedAt });
           return res.json(formatPublicRate(fresh, false));
         } catch (error) {
           console.warn("Falowen FX rate update failed; retaining previous quote", String(error?.message || error));
-          await ref.set({ refreshLeaseUntil: 0 }, { merge: true }).catch(() => {});
+          await ref.set({ refreshLeaseUntil: Date.now() + RETRY_MS }, { merge: true }).catch(() => {});
         }
       }
 
