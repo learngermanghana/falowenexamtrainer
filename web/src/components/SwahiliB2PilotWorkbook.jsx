@@ -16,7 +16,7 @@ export default function SwahiliB2PilotWorkbook() {
   const location = useLocation();
   // Tutor validation is pending. Preview access never grants official submission rights.\n  const canSubmit = false;
   const uid = user?.uid;
-  const key = canSubmit ? "swahili-b2-day-1:"+uid : "";
+  const key = uid ? "swahili-b2-day-1:practice:v1:"+uid : "";
   const [tab,setTab] = useState(new URLSearchParams(location.search).get("view")==="submit"?"submit":"overview");
   const [draft,setDraft] = useState(empty);
   const [review,setReview] = useState(null);
@@ -30,9 +30,12 @@ export default function SwahiliB2PilotWorkbook() {
   useEffect(()=>{
     let active=true;
     setDraft(empty()); setReview(null); setSubmitted(false); setConfirmed(false); setNotice(""); setLoading(canSubmit);
-    if (!canSubmit || !db) {setLoading(false);return;}
     let local=null;
-    try {local=JSON.parse(sessionStorage.getItem(key)||"null");}catch{}
+    try {if(key)local=JSON.parse(sessionStorage.getItem(key)||"null");}catch{}
+    if (!canSubmit || !db) {
+      if (local && typeof local.essay === "string" && local.reading && typeof local.reading === "object" && !Array.isArray(local.reading)) setDraft({essay:local.essay,reading:Object.fromEntries(lesson.questions.map(([id])=>[id,typeof local.reading[id]==="string"?local.reading[id]:""]))});
+      setLoading(false);return;
+    }
     Promise.all([getDoc(doc(db,"users",uid,"swahiliLessons","b2-day-1")),getDoc(doc(db,"swahiliTeacherReviews",uid+"_b2-day-1"))]).then(([work,mark])=>{
       if(!active)return;
       const saved=work.data();
