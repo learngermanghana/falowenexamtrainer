@@ -202,10 +202,6 @@
       "trackId": "r2-b1-day-02-b64_RnJldW5kc2NoYWZ0IGFtIEZsdXNzLm1wMw"
     },
     {
-      "objectKey": "music/b1/day-03/Ein kleiner Erfolg.mp3",
-      "trackId": "r2-b1-day-03-b64_RWluIGtsZWluZXIgRXJmb2xnLm1wMw"
-    },
-    {
       "objectKey": "music/b1/day-04/Ort zum Leben.mp3",
       "trackId": "r2-b1-day-04-b64_T3J0IHp1bSBMZWJlbi5tcDM"
     },
@@ -282,5 +278,10 @@
     "gemeinsam-schaffen-wir-das",
     "schritt-fuer-schritt"
   ],
-  "pendingRecordings": []
+  "pendingRecordings": [
+    {
+      "objectKey": "music/b1/day-03/Wo ein Wille ist.mp3",
+      "trackId": "r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM"
+    }
+  ]
 }
