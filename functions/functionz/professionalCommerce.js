@@ -55,7 +55,8 @@ function registerProfessionalRoutes(app,{admin,getAuthedUser,findStudentByCodeOr
  }));
  app.get("/professional/owner-preview",wrap(async(req,res,user)=>{
   if(!ownerPreview(user))return res.status(403).json({error:"Owner testing access only."});
-  return res.json({courses});
+  const capacity=await require("./professionalSpeech").speechCapacity(db).catch(()=>null);
+  return res.json({courses,capacity});
  }));
  app.get("/professional/content/:courseId",wrap(async(req,res,user)=>{
   const id=req.params.courseId;
