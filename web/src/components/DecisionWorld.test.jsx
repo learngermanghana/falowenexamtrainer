@@ -94,7 +94,7 @@ test("C1 media game keeps evidence inline and completes with one main action",()
   fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
   expect(screen.getByRole("status",{name:"Folge deiner Entscheidung"})).toHaveFocus();
   expect(screen.queryByRole("group",{name:"Wähle eine Antwort"})).toBeNull();
-  expect(container.querySelectorAll("button")).toHaveLength(1);
+  expect(container.querySelectorAll(".actions .command-primary")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button",{name:i===2?"Bilanz ansehen":"Weiter"}));
  }
  expect(screen.getByRole("heading",{name:"Mission abgeschlossen!"})).toHaveFocus();
@@ -146,13 +146,13 @@ test("C1 lifelong learning game distinguishes completion rate from causes",()=>{
   expect(screen.getByText("Seite "+(i+1)+"/4")).toBeVisible();
   fireEvent.click(screen.getByRole("button",{name:world.rounds[i].choices[0][0]}));
   fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
-  expect(container.querySelectorAll("button")).toHaveLength(1);
+  expect(container.querySelectorAll(".actions .command-primary")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button",{name:i===2?"Bilanz ansehen":"Weiter"}));
  }
  expect(screen.getByText("Seite 4/4")).toBeVisible();
  expect(screen.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeVisible();
  expect(container.querySelector("details,textarea,input,select")).toBeNull();
- expect(container.querySelectorAll("button")).toHaveLength(1);
+ expect(container.querySelectorAll(".actions .command-primary")).toHaveLength(1);
  expect(readGameStars("sweep",id)).toBe(1);
  });
 
@@ -165,12 +165,32 @@ test.each(Array.from({length:28},(_,i)=>i+1))("B2 day %i is three tap-only round
   expect(screen.getByText("Seite "+(i+1)+"/4")).toBeVisible();
   fireEvent.click(screen.getByRole("button",{name:world.rounds[i].choices[0][0]}));
   fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
-  expect(container.querySelectorAll("button")).toHaveLength(1);
+  expect(container.querySelectorAll(".actions .command-primary")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button",{name:i===2?"Bilanz ansehen":"Weiter"}));
  }
  expect(screen.getByText("Seite 4/4")).toBeVisible();
  expect(screen.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeVisible();
  expect(container.querySelector("details,textarea,input,select")).toBeNull();
- expect(container.querySelectorAll("button")).toHaveLength(1);
+ expect(container.querySelectorAll(".actions .command-primary")).toHaveLength(1);
  expect(readGameStars("b2-sweep",id)).toBe(1);
+});
+
+test("advanced adventure English help, reconsideration and saved progress are local",()=>{
+ const id="C1:3",world=getDecisionWorld(id);
+ const weak=world.rounds[0].choices.reduce((a,b)=>a[1].reduce((x,y)=>x+y,0)<b[1].reduce((x,y)=>x+y,0)?a:b);
+ const view=render(<DecisionWorld id={id} storageKey="restore-advanced"/>);
+ expect(view.container.querySelector(".focused-story-adventure .lukas img")).toBeTruthy();
+ fireEvent.click(screen.getByRole("button",{name:"English help"}));
+ expect(screen.getByText(/Distinguish the available evidence/)).toBeVisible();
+ fireEvent.click(screen.getByRole("button",{name:weak[0]}));
+ fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
+ fireEvent.click(screen.getByRole("button",{name:"Andere Entscheidung ausprobieren"}));
+ expect(screen.getByRole("button",{name:"Antwort bestätigen"})).toBeDisabled();
+ fireEvent.click(screen.getByRole("button",{name:world.rounds[0].choices[0][0]}));
+ fireEvent.click(screen.getByRole("button",{name:"Antwort bestätigen"}));
+ fireEvent.click(screen.getByRole("button",{name:"Weiter"}));
+ view.unmount();
+ render(<DecisionWorld id={id} storageKey="restore-advanced"/>);
+ expect(screen.getByText("Seite 2/4")).toBeVisible();
+ expect(readGameStars("restore-advanced",id)).toBe(0);
 });
