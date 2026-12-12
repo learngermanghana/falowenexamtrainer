@@ -57,7 +57,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const visible = LESSONS.filter((lesson) => {
     const record = records?.find((entry) => entry.day === lesson.day);
     const published = lesson.published;
-    const matchesFilter = filter === "all" || (filter === "available" && published) ||
+    const matchesFilter = filter === "all" || (filter === "available" && (published || b2PracticePreview)) ||
       (filter === "next" && lesson === next) ||
       (filter === "toDo" && published && !lesson.practiceOnly && (record?.submitted !== true || record.review?.status === "needs_revision")) ||
       (filter === "needsRevision" && published && record?.review?.status === "needs_revision");
@@ -80,7 +80,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
           <div className="course-book-hero-copy">
             <p style={book.heroEyebrow}>Kiswahili {level} · Tutor guided</p>
             <h2 style={book.heroTitle}>Kitabu cha Kozi ya Kiswahili</h2>
-            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : "Workbooks for this level are in preparation."}</p>
+            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : b2PracticePreview ? "All 20 chapters are available for owner practice preview. No official assignments are open." : "Workbooks for this level are in preparation."}</p>
           </div>
           <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={book.heroActions}>
             {levelSelector}
@@ -127,7 +127,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
         <div style={book.toolbarTop}>
           <div>
             <h3 style={{ margin: 0, fontSize: 18 }}>Lessons</h3>
-            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visible.filter(lesson => lesson.day > 0).length} shown from {LESSONS.filter(lesson => lesson.day > 0).length} {level} units · {PUBLISHED.length} available</p>
+            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visible.filter(lesson => lesson.day > 0).length} shown from {LESSONS.filter(lesson => lesson.day > 0).length} {level} units · {b2PracticePreview ? LESSONS.length + " practice previews" : PUBLISHED.length + " available"}</p>
           </div>
           <div className="course-book-filter-row" role="group" aria-label="Course Book lesson filters" style={book.filterRow}>
             {FILTERS.map(({ key, label }) => (
