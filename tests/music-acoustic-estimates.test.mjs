@@ -39,7 +39,7 @@ test('API serves an explicit estimate without pretending the draft words were ap
 
 test('all course timing drafts validate without promoting automatic transcripts to approved lyrics',()=>{
  const approved=require('../web/public/music/approved-recording-lyrics.json');
- assert.equal(estimates.recordings.length,44);
+ assert.equal(estimates.recordings.length,45);
  assert.equal(estimates.recordings.filter(p=>p.transcriptionStatus==='automatic').length,23);
  const keys=new Set();
  for(const row of estimates.recordings){
@@ -55,7 +55,7 @@ test('all course timing drafts validate without promoting automatic transcripts 
  }
 });
 
-test('timing coverage tracks 68 aligned course recordings, one pending replacement and two class songs',()=>{
+test('timing coverage tracks 69 aligned course recordings, one pending replacement and two class songs',()=>{
  const manifest=require('../web/public/music/timing-coverage.json');
  const known=[...require('../web/public/music/timings.json').recordings,
   ...require('../web/public/music/approved-recording-lyrics.json').recordings,
@@ -65,7 +65,7 @@ test('timing coverage tracks 68 aligned course recordings, one pending replaceme
   require('../web/public/music/b1-day-12-detour-timing.json')];
  const drafts=require('../web/public/music/studio-drafts.json').tracks;
  const classes=require('../web/public/music/class-timings.json').recordings;
- assert.equal(manifest.courseRecordings.length,68);
+ assert.equal(manifest.courseRecordings.length,69);
  assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/b1/day-03/Ein kleiner Erfolg.mp3'));
  assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/b1/day-03/Träume warten auf mich.mp3'));
  assert.deepEqual(manifest.pendingRecordings.map(p=>p.objectKey),['music/b1/day-03/Träume warten auf mich.mp3']);
@@ -144,4 +144,29 @@ test('newly aligned public MP3s expose complete estimated cues through the lyric
     cues.map(cue=>cue.text),row.objectKey);
   }
  }
+});
+
+test('B1 Day 22 follows the new Hand in Hand recording without borrowing another song’s cues', async()=>{
+ const key='music/b1/day-22/Hand in Hand.mp3';
+ const trackId='r2-b1-day-22-b64_SGFuZCBpbiBIYW5kLm1wMw';
+ const catalog=require('../web/public/music/catalog.json');
+ assert.deepEqual(catalog.tracks.filter(t=>t.level==='B1'&&t.day===22).map(t=>t.objectKey),[key]);
+ const pack=estimates.recordings.find(row=>row.objectKey===key);
+ assert.equal(pack.assignmentKey,'B1-7.22');
+ assert.match(pack.recordingSha256,/^b846a4ae/);
+ const result=res();
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:trackId}},result);
+ assert.equal(result.code,200);
+ assert.equal(result.body.timingStatus,'estimated');
+ assert.equal(result.body.referenceOnly,true);
+ const cues=validateCues(result.body.cues,result.body.lyrics);
+ assert.equal(cues.length,30);
+ const sections=result.body.lyrics.split(/\n\n(?=\[)/).map(x=>x.split('\n').filter(line=>line.trim()&&!line.startsWith('[')));
+ assert.deepEqual(sections.map(x=>x.length),[8,4,8,8,2]);
+ assert.deepEqual(sections[3], [...sections[1],...sections[1]]);
+ assert.equal(activeLyricIndex(cues,0),-1);
+ assert.equal(activeLyricIndex(cues,52),-1);
+ assert.equal(activeLyricIndex(cues,152),-1);
+ cues.forEach(({start,end},i)=>assert.equal(activeLyricIndex(cues,(start+end)/2),i));
+ assert.deepEqual(result.body.englishTranslation.lines.map(x=>x.de),cues.map(x=>x.text));
 });

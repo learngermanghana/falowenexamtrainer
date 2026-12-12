@@ -1,8 +1,27 @@
 {
-  "version": 21,
+  "version": 22,
   "updated": "2026-12-12",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
+    {
+      "id": "r2-b1-day-22-b64_SGFuZCBpbiBIYW5kLm1wMw",
+      "title": "Hand in Hand",
+      "level": "B1",
+      "day": 22,
+      "assignmentKey": "B1-7.22",
+      "topic": "Was ist dir in einer Beziehung wichtig?",
+      "type": "Learning song",
+      "language": "German",
+      "genre": "West African Highlife / Afro-Soul",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-22-b64_SGFuZCBpbiBIYW5kLm1wMw",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-22/Hand in Hand.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
     {
       "id": "r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz",
       "title": "Wo ein Wille ist",
