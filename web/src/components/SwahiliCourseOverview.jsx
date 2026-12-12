@@ -33,6 +33,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
   const level = levelChoice?.uid === uid && levelChoice?.enrollment === enrollment && levels.includes(levelChoice?.level)
     ? levelChoice.level : defaultLevel;
   const personal = Boolean(!preview && uid);
+  const b2PracticePreview = personal && level === "B2" && testingLevel === "B2";
   const { records: allRecords, failed } = useSwahiliProgress(uid, personal);
   const records = allRecords?.filter(row => row.level === level) ?? null;
   const { lessons: LESSONS, published: PUBLISHED, required: ASSIGNMENTS, completed, reviewed, known: submissionKnown, next, percent, allSubmitted } = summarizeSwahiliLevel(level, records);
@@ -143,7 +144,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
       {visible.map((lesson) => {
         const published = lesson.published;
         const record = published ? records?.find(({ day }) => day === lesson.day) : null;
-        const badge = !published ? "Coming soon" : record?.submitted ? {
+        const badge = !published ? (b2PracticePreview ? "Tutor-review preview" : "Coming soon") : record?.submitted ? {
           reviewed: "Reviewed",
           needs_revision: "Needs revision",
         }[record.review?.status] || "Submitted" : record?.submitted === false ? "Not started" : "Available";
@@ -183,7 +184,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
                 </div>
               </div>
               <div className="course-book-lesson-actions" style={book.lessonActions}>
-                {published ? <Link to={lessonPath(lesson)} style={primaryLink}>{level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
+                {published || b2PracticePreview ? <Link to={lessonPath(lesson)} style={primaryLink}>{b2PracticePreview ? "Open practice preview" : level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
                   <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={`Somo la ${lesson.day} coming soon`}>Coming soon · In preparation</span>}
               </div>
             </div>
