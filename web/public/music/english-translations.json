@@ -10940,6 +10940,298 @@
           "en": "to take one's time"
         }
       ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/b2/day-01/Weniger ist mehr.mp3",
+      "level": "B2",
+      "day": 1,
+      "assignmentKey": "B2-1.1",
+      "draftTitle": "Weniger ist mehr",
+      "lines": [
+        {
+          "de": "Oh, weniger ist mehr",
+          "en": "Oh, less is more"
+        },
+        {
+          "de": "Unsere Erde braucht uns sehr",
+          "en": "Our Earth needs us very much."
+        },
+        {
+          "de": "Wir können etwas ändern,",
+          "en": "We can change something"
+        },
+        {
+          "de": "indem wir Müll vermeiden.",
+          "en": "by avoiding waste."
+        },
+        {
+          "de": "Wir können Ressourcen schonen,",
+          "en": "We can conserve resources"
+        },
+        {
+          "de": "um unsere Welt zu schützen.",
+          "en": "to protect our world."
+        },
+        {
+          "de": "Ich nehme meine Tasche mit,",
+          "en": "I take my bag with me"
+        },
+        {
+          "de": "verzichte gern auf Plastik.",
+          "en": "and gladly do without plastic."
+        },
+        {
+          "de": "Ich benutze Mehrwegflaschen,",
+          "en": "I use reusable bottles"
+        },
+        {
+          "de": "statt neue Flaschen zu kaufen.",
+          "en": "instead of buying new bottles."
+        },
+        {
+          "de": "Dadurch, dass wir Dinge reparieren,",
+          "en": "By repairing things,"
+        },
+        {
+          "de": "müssen wir weniger produzieren.",
+          "en": "we need to produce less."
+        },
+        {
+          "de": "Wir können etwas ändern,",
+          "en": "We can change something"
+        },
+        {
+          "de": "indem wir Müll vermeiden.",
+          "en": "by avoiding waste."
+        },
+        {
+          "de": "Wir können Ressourcen schonen,",
+          "en": "We can conserve resources"
+        },
+        {
+          "de": "um unsere Welt zu schützen.",
+          "en": "to protect our world."
+        },
+        {
+          "de": "Wir übernehmen Verantwortung,",
+          "en": "We take responsibility"
+        },
+        {
+          "de": "damit die Erde sauber bleibt.",
+          "en": "so that the Earth stays clean."
+        },
+        {
+          "de": "Wir leisten einen kleinen Beitrag,",
+          "en": "We make a small contribution"
+        },
+        {
+          "de": "der uns die Zukunft schöner macht.",
+          "en": "that makes our future brighter."
+        },
+        {
+          "de": "Wir planen unseren Einkauf,",
+          "en": "We plan our shopping"
+        },
+        {
+          "de": "sodass weniger übrig bleibt.",
+          "en": "so that less is left over."
+        },
+        {
+          "de": "Wir verwenden Dinge wieder,",
+          "en": "We reuse things,"
+        },
+        {
+          "de": "wodurch weniger Müll entsteht.",
+          "en": "which results in less waste."
+        },
+        {
+          "de": "Wir treffen bewusste Entscheidungen,",
+          "en": "We make conscious decisions"
+        },
+        {
+          "de": "ergreifen nachhaltige Maßnahmen.",
+          "en": "and take sustainable measures."
+        },
+        {
+          "de": "Nicht alles muss neu sein,",
+          "en": "Not everything has to be new;"
+        },
+        {
+          "de": "auch alte Dinge können wertvoll sein.",
+          "en": "old things can be valuable too."
+        },
+        {
+          "de": "Wie? Indem wir Müll vermeiden.",
+          "en": "How? By avoiding waste."
+        },
+        {
+          "de": "Wozu? Um die Umwelt zu schützen.",
+          "en": "For what purpose? To protect the environment."
+        },
+        {
+          "de": "Mit welcher Folge? Weniger Abfall.",
+          "en": "With what result? Less waste."
+        },
+        {
+          "de": "Gemeinsam können wir etwas bewirken.",
+          "en": "Together we can make a difference."
+        },
+        {
+          "de": "Wir können etwas ändern,",
+          "en": "We can change something"
+        },
+        {
+          "de": "indem wir Müll vermeiden.",
+          "en": "by avoiding waste."
+        },
+        {
+          "de": "Wir können Ressourcen schonen,",
+          "en": "We can conserve resources"
+        },
+        {
+          "de": "um unsere Welt zu schützen.",
+          "en": "to protect our world."
+        },
+        {
+          "de": "Wir übernehmen Verantwortung,",
+          "en": "We take responsibility"
+        },
+        {
+          "de": "damit die Erde sauber bleibt.",
+          "en": "so that the Earth stays clean."
+        },
+        {
+          "de": "Wir leisten einen kleinen Beitrag,",
+          "en": "We make a small contribution"
+        },
+        {
+          "de": "für eine bessere Zukunft.",
+          "en": "for a better future."
+        },
+        {
+          "de": "Oh, weniger ist mehr.",
+          "en": "Oh, less is more."
+        },
+        {
+          "de": "Eine neue Zukunft schaffen wir.",
+          "en": "We are creating a new future."
+        }
+      ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/c1/day-05/Was morgen zählt.mp3",
+      "level": "C1",
+      "day": 5,
+      "assignmentKey": "C1-1.5",
+      "draftTitle": "Was morgen zählt",
+      "lines": [
+        {
+          "de": "Die Stellen bleiben unbesetzt,",
+          "en": "Positions remain vacant,"
+        },
+        {
+          "de": "der Arbeitsmarkt gerät unter Druck.",
+          "en": "the labour market is coming under pressure."
+        },
+        {
+          "de": "Wer heute auf Weiterbildung setzt,",
+          "en": "Those who invest in further training today"
+        },
+        {
+          "de": "blickt morgen voller Mut zurück.",
+          "en": "will look back tomorrow with courage."
+        },
+        {
+          "de": "Was morgen zählt, ist, was wir lernen.",
+          "en": "What matters tomorrow is what we learn."
+        },
+        {
+          "de": "Neue Wege, neue Perspektiven.",
+          "en": "New paths, new perspectives."
+        },
+        {
+          "de": "Was morgen zählt, ist unser Wissen.",
+          "en": "What matters tomorrow is our knowledge."
+        },
+        {
+          "de": "Wir dürfen keine Chance missen.",
+          "en": "We must not miss any opportunity."
+        },
+        {
+          "de": "Während die Nachfrage weiter steigt,",
+          "en": "While demand continues to rise,"
+        },
+        {
+          "de": "fehlt es an qualifiziertem Personal.",
+          "en": "there is a shortage of qualified personnel."
+        },
+        {
+          "de": "Der demografische Wandel zeigt,",
+          "en": "Demographic change shows"
+        },
+        {
+          "de": "Weiterbildung ist zentral.",
+          "en": "that further training is essential."
+        },
+        {
+          "de": "Anstatt nur auf Nachwuchs zu warten,",
+          "en": "Instead of simply waiting for young talent,"
+        },
+        {
+          "de": "sollten Betriebe Chancen schaffen.",
+          "en": "companies should create opportunities."
+        },
+        {
+          "de": "Wer gezielt in Bildung investiert,",
+          "en": "Those who invest purposefully in education"
+        },
+        {
+          "de": "profitiert von dem, was daraus wird.",
+          "en": "benefit from what comes of it."
+        },
+        {
+          "de": "Was morgen zählt, ist, was wir lernen.",
+          "en": "What matters tomorrow is what we learn."
+        },
+        {
+          "de": "Neue Wege, neue Perspektiven.",
+          "en": "New paths, new perspectives."
+        },
+        {
+          "de": "Was morgen zählt, ist unser Wissen.",
+          "en": "What matters tomorrow is our knowledge."
+        },
+        {
+          "de": "Wir dürfen keine Chance missen.",
+          "en": "We must not miss any opportunity."
+        },
+        {
+          "de": "Ob Umschulung oder Qualifikation,",
+          "en": "Whether retraining or gaining qualifications,"
+        },
+        {
+          "de": "Bildung bleibt die beste Investition.",
+          "en": "education remains the best investment."
+        },
+        {
+          "de": "Was morgen zählt, liegt in unserer Hand.",
+          "en": "What matters tomorrow is in our hands."
+        },
+        {
+          "de": "Gemeinsam stärken wir das Land.",
+          "en": "Together we strengthen the country."
+        },
+        {
+          "de": "Lebenslang lernen, bereit für den Wandel.",
+          "en": "Lifelong learning, ready for change."
+        },
+        {
+          "de": "Die Zukunft entsteht durch unser Handeln.",
+          "en": "The future is shaped by our actions."
+        }
+      ]
     }
   ],
   "transcripts": [
@@ -14858,6 +15150,567 @@
         {
           "de": "You",
           "en": "[Unclear ending]"
+        }
+      ]
+    },
+    {
+      "source": "automatic-transcript",
+      "objectKey": "music/b1/day-13/Hand in Hand am Rhein.mp3",
+      "recordingSha256": "07408de6cd4b64fdcab017c662fa55c88e0a5e5514687b25419a86703e9ed01b",
+      "level": "B1",
+      "day": 13,
+      "lines": [
+        {
+          "de": "Sie trafen sich in Köln, an einem Wintertag,",
+          "en": "They met in Cologne on a winter's day,"
+        },
+        {
+          "de": "er verpasste seinen Zug.",
+          "en": "he missed his train."
+        },
+        {
+          "de": "Und sie lächelt ihnen Am Ende sieht die",
+          "en": "And she smiles [unclear words] in the end [unfinished]"
+        },
+        {
+          "de": "Auch wenn uns vieles trennt",
+          "en": "Even if much separates us"
+        },
+        {
+          "de": "Was verloren schien",
+          "en": "What seemed lost"
+        },
+        {
+          "de": "Kann von neuem beginnen",
+          "en": "Can begin anew"
+        },
+        {
+          "de": "Er fand Arbeit im Auslach,",
+          "en": "He found work [unclear, possibly abroad],"
+        },
+        {
+          "de": "sie blieb allein zurück.",
+          "en": "she stayed behind alone."
+        },
+        {
+          "de": "Am Anfang lief er täglich an,",
+          "en": "At first he [unclear action] every day,"
+        },
+        {
+          "de": "oh doch langsam schwammt ihr Glück.",
+          "en": "oh, but slowly her happiness [unclear verb]."
+        },
+        {
+          "de": "3 Jahre später kam er heim Sie trafen",
+          "en": "Three years later he came home. They met"
+        },
+        {
+          "de": "sich am Rhein",
+          "en": "by the Rhine."
+        },
+        {
+          "de": "Er nahm sie in den Arm Sie wollte",
+          "en": "He took her in his arms. She wanted"
+        },
+        {
+          "de": "bei ihm sein",
+          "en": "to be with him."
+        },
+        {
+          "de": "Am Ende sieht die Liebe,",
+          "en": "In the end [unclear verb] love,"
+        },
+        {
+          "de": "auch wenn uns vieles trennt.",
+          "en": "even if much separates us."
+        },
+        {
+          "de": "Was verloren schien,",
+          "en": "What seemed lost"
+        },
+        {
+          "de": "kann von neuem beginnen.",
+          "en": "can begin anew."
+        },
+        {
+          "de": "Liebe braucht manchmal Zeit.",
+          "en": "Love sometimes needs time."
+        },
+        {
+          "de": "Liebe braucht manchmal Mut, nicht jede Trennung ist",
+          "en": "Love sometimes needs courage; not every separation is"
+        },
+        {
+          "de": "das Ende.",
+          "en": "the end."
+        },
+        {
+          "de": "Manchmal wird alles gut.",
+          "en": "Sometimes everything turns out well."
+        },
+        {
+          "de": "Am Ende sieht die Liebe,",
+          "en": "In the end [unclear verb] love,"
+        },
+        {
+          "de": "auch wenn uns vieles trennt",
+          "en": "even if much separates us"
+        },
+        {
+          "de": "Was verloren schien,",
+          "en": "What seemed lost"
+        },
+        {
+          "de": "kann von neuem Beginn Oh, die Liebe bleibt",
+          "en": "can begin anew [unclear ending]. Oh, love remains"
+        },
+        {
+          "de": "auch nach langer Zeit Hand in Hand am",
+          "en": "even after a long time. Hand in hand by the [unfinished]"
+        },
+        {
+          "de": "Endlich wieder vereint",
+          "en": "Finally reunited"
+        },
+        {
+          "de": "Mh, mh, mh, mh, mh, mh, mh, mh,",
+          "en": "Mm, mm, mm, mm, mm, mm, mm, mm,"
+        },
+        {
+          "de": "mh, mh, mh, mh, mh,",
+          "en": "mm, mm, mm, mm, mm,"
+        }
+      ]
+    },
+    {
+      "source": "automatic-transcript",
+      "objectKey": "music/b1/day-06/Stadt oder Land.mp3",
+      "recordingSha256": "83ef72a569db83cec60ea105473df01cbbec3f7ec8b5a0e3223cc1df214eae8a",
+      "level": "B1",
+      "day": 6,
+      "lines": [
+        {
+          "de": "Wo fühlst du dich zu Hause?",
+          "en": "Where do you feel at home?"
+        },
+        {
+          "de": "In der Stadt ist immer was los, die",
+          "en": "There is always something going on in the city; the"
+        },
+        {
+          "de": "Häuser sind modern und pros,",
+          "en": "buildings are modern and [unclear adjective],"
+        },
+        {
+          "de": "es gibt vieles, Was mir gefällt",
+          "en": "there are many things I like,"
+        },
+        {
+          "de": "Menschen aus der ganzen Welt Stadt, Tod, Allland",
+          "en": "people from all over the world. [Unclear refrain]"
+        },
+        {
+          "de": "Wo fühl ich mich wo?",
+          "en": "Where do I feel [unclear ending]?"
+        },
+        {
+          "de": "Wo fühl ich mich zu Haus?",
+          "en": "Where do I feel at home?"
+        },
+        {
+          "de": "Auf dem Land ist es ruhiger und das",
+          "en": "In the countryside it is quieter and"
+        },
+        {
+          "de": "Leben oft günstiger Ich mag die Luft, die",
+          "en": "life is often cheaper. I like the air, which"
+        },
+        {
+          "de": "sauber ist und die Natur, die man vermisst",
+          "en": "is clean, and the nature one misses."
+        },
+        {
+          "de": "Die Stadt hat mehr zu bieten,",
+          "en": "The city has more to offer,"
+        },
+        {
+          "de": "doch oft sind höher die Mieten.",
+          "en": "but rents are often higher."
+        },
+        {
+          "de": "Ich suche einen Ort für mich,",
+          "en": "I am looking for a place for myself"
+        },
+        {
+          "de": "an dem ich wirklich glücklich bin.",
+          "en": "where I am truly happy."
+        },
+        {
+          "de": "Stadt oder Land,",
+          "en": "City or countryside,"
+        },
+        {
+          "de": "wo fühle ich mich wohl?",
+          "en": "where do I feel comfortable?"
+        },
+        {
+          "de": "Stadt oder Land,",
+          "en": "City or countryside,"
+        },
+        {
+          "de": "wo fühle ich mich zu Haus?",
+          "en": "where do I feel at home?"
+        },
+        {
+          "de": "Hier die Straßen,",
+          "en": "The streets here,"
+        },
+        {
+          "de": "dort die Natur Hier das Leben, dort die",
+          "en": "nature there; life here, there"
+        },
+        {
+          "de": "Ruhe pur Stadt oder Land,",
+          "en": "pure peace. City or countryside,"
+        },
+        {
+          "de": "wo fühle ich mich zu Haus?",
+          "en": "where do I feel at home?"
+        },
+        {
+          "de": "Ob in der Stadt,",
+          "en": "Whether in the city"
+        },
+        {
+          "de": "auf dem Land?",
+          "en": "or in the countryside?"
+        },
+        {
+          "de": "Mein Glück liegt in meiner Hand",
+          "en": "My happiness is in my own hands."
+        }
+      ]
+    },
+    {
+      "source": "automatic-transcript",
+      "objectKey": "music/b1/day-18/Fällt durch andere Türen Licht.mp3",
+      "recordingSha256": "6176b31692e2eb9b4329d880a1d5a0cb46ca056d91a690d2c776556784b99e6e",
+      "level": "B1",
+      "day": 18,
+      "lines": [
+        {
+          "de": "Ich wollte hoch hinaus, doch manchmal blieb ich",
+          "en": "I wanted to aim high, but sometimes I stood"
+        },
+        {
+          "de": "stehen Nicht alles lief nach Plan,",
+          "en": "still. Not everything went according to plan;"
+        },
+        {
+          "de": "das musste ich verstehen Nicht jeder Traum wird",
+          "en": "I had to understand that. Not every dream comes [unfinished]"
+        },
+        {
+          "de": "doch ich gebe mein Bestes Was auch immer",
+          "en": "but I do my best. Whatever"
+        },
+        {
+          "de": "morgen kommt, ich verliere meinen Mut mehr",
+          "en": "tomorrow brings, I lose my courage [unclear ending]."
+        },
+        {
+          "de": "Manze Chancen sind vorbei,",
+          "en": "Some opportunities are gone,"
+        },
+        {
+          "de": "andere warten noch auf mich",
+          "en": "others are still waiting for me."
+        },
+        {
+          "de": "Manchmal muss ich etwas ändern,",
+          "en": "Sometimes I have to change something,"
+        },
+        {
+          "de": "denn das Leben ändert sich",
+          "en": "because life changes."
+        },
+        {
+          "de": "Auch wenn ich mein Ziel verfehle, war die",
+          "en": "Even if I miss my goal, the"
+        },
+        {
+          "de": "Mühe nicht umsonst Ich bin stolz auf meine",
+          "en": "effort was not in vain. I am proud of my"
+        },
+        {
+          "de": "Reise, weil ich jeden Tag dazu lerne Nicht",
+          "en": "journey because I learn something every day. Not"
+        },
+        {
+          "de": "jeder Traum wird wahr,",
+          "en": "every dream comes true,"
+        },
+        {
+          "de": "doch ich gebe mein Bestes Was auch immer",
+          "en": "but I do my best. Whatever"
+        },
+        {
+          "de": "morgen kaum,",
+          "en": "[unclear wording about tomorrow],"
+        },
+        {
+          "de": "ich verliere mein Mut Ich muss nicht alles",
+          "en": "I lose my courage [transcript may be incomplete]. I do not have to [unfinished]"
+        },
+        {
+          "de": "um glücklich zu sein Auch wenn ein Traum",
+          "en": "to be happy. Even if a dream"
+        },
+        {
+          "de": "zerbricht, fällt durch andere Türen nicht",
+          "en": "breaks apart, [unclear words about other doors]."
+        },
+        {
+          "de": "Ich kann nicht alles lenken",
+          "en": "I cannot control everything,"
+        },
+        {
+          "de": "Doch ich kann mir Hoffnung schenken",
+          "en": "but I can give myself hope."
+        }
+      ]
+    },
+    {
+      "source": "automatic-transcript",
+      "objectKey": "music/b1/day-21/Das ist meine Zeit.mp3",
+      "recordingSha256": "acc287b79bd03d0b9c14c9298c14a5b10ccd4768bca23b19713e1c9b57617740",
+      "level": "B1",
+      "day": 21,
+      "lines": [
+        {
+          "de": "Früher wohnte ich bei meinen Eltern, jeden Abendassen",
+          "en": "I used to live with my parents; every evening [unclear wording]"
+        },
+        {
+          "de": "wir zusammen.",
+          "en": "we ate together [contextual reading]."
+        },
+        {
+          "de": "Doch ich wollte selbst entscheiden und mein eigenes",
+          "en": "But I wanted to make my own decisions and shape my own"
+        },
+        {
+          "de": "Leben gestalten",
+          "en": "life."
+        },
+        {
+          "de": "Das ist mein Leben, das ist meine Zeit",
+          "en": "This is my life, this is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg in verneuers Bereits",
+          "en": "I go my own way [unclear ending]."
+        },
+        {
+          "de": "Mit zwei Freunden such ich in meine Wege",
+          "en": "With two friends [unclear wording]."
+        },
+        {
+          "de": "Wir halten die Miete jeden Monat",
+          "en": "We [unclear verb] the rent every month."
+        },
+        {
+          "de": "Manchmal haben wir uns gestritten",
+          "en": "Sometimes we argued,"
+        },
+        {
+          "de": "Doch wir haben auch viel gelacht",
+          "en": "but we also laughed a lot."
+        },
+        {
+          "de": "Heute wohne ich lieber allein Und genieße meine",
+          "en": "Today I prefer living alone and enjoy my [unfinished]"
+        },
+        {
+          "de": "Vielleicht gründe ich mal eine Familie",
+          "en": "Perhaps I will start a family someday,"
+        },
+        {
+          "de": "Doch dafür brauche ich noch Zeit",
+          "en": "but I still need time for that."
+        },
+        {
+          "de": "Das ist mein Leben, das ist meine Zeit",
+          "en": "This is my life, this is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg, ich bin für",
+          "en": "I go my own way; I am ready for"
+        },
+        {
+          "de": "Neues bereit",
+          "en": "new things."
+        },
+        {
+          "de": "Das ist mein Leben, das ist meine Zeit",
+          "en": "This is my life, this is my time."
+        },
+        {
+          "de": "Ich gehe meinen eigenen Weg, mein Herz ist",
+          "en": "I go my own way; my heart is"
+        },
+        {
+          "de": "dafür bereit",
+          "en": "ready for it."
+        },
+        {
+          "de": "Ob allein oder zu zweit Für mein Glück",
+          "en": "Whether alone or together, for my happiness"
+        },
+        {
+          "de": "nähne ich mir Zeit",
+          "en": "I take time [unclear verb in transcript]."
+        }
+      ]
+    },
+    {
+      "source": "automatic-transcript",
+      "objectKey": "music/c1/day-04/Gemeinsam heißt nicht immer.mp3",
+      "recordingSha256": "1d6cdad3811c4a9785fec2443419bb50146a37cb325b4da96bee60e79cc11cea",
+      "level": "C1",
+      "day": 4,
+      "lines": [
+        {
+          "de": "Am Ende unserer langen Sitzung Lackt der Konflikt",
+          "en": "At the end of our long meeting, the conflict [unclear verb]"
+        },
+        {
+          "de": "noch unterm Tisch",
+          "en": "was still under the table."
+        },
+        {
+          "de": "Wir nannten ihn ein Missverständnis Obwohl jeder wusste,",
+          "en": "We called it a misunderstanding, although everyone knew"
+        },
+        {
+          "de": "worum es ging",
+          "en": "what it was about."
+        },
+        {
+          "de": "Gemeinsam heißt nicht immer einig Vertrauen wächst durch",
+          "en": "Together does not always mean agreeing. Trust grows through [unfinished]"
+        },
+        {
+          "de": "Wir müssen Widerspruch ertragen Auch wenn uns keine",
+          "en": "We must tolerate disagreement, even when no"
+        },
+        {
+          "de": "Antwort bleibt",
+          "en": "answer remains for us."
+        },
+        {
+          "de": "Unterschiede sind keine Grenzen, wenn man einander wirklich",
+          "en": "Differences are not boundaries if people truly"
+        },
+        {
+          "de": "versteht Wir tragen selbst die schweren Fragen, die",
+          "en": "understand one another. We carry the difficult questions ourselves, [unfinished]"
+        },
+        {
+          "de": "hatte drei Termine übernommen Ich sprach von Gleichheit",
+          "en": "had taken on three appointments. I spoke of equality"
+        },
+        {
+          "de": "und Vergasstil,",
+          "en": "and [unclear word],"
+        },
+        {
+          "de": "als sie die Zahlen offenlegte",
+          "en": "when she disclosed the figures,"
+        },
+        {
+          "de": "Erkannte ich, was ich übersehen hatte",
+          "en": "I realized what I had overlooked."
+        },
+        {
+          "de": "Aus Vorwürfen wurden Argumente,",
+          "en": "Accusations became arguments,"
+        },
+        {
+          "de": "aus Schweigen wurde ein Gespräch Wir verteilten die",
+          "en": "silence became a conversation. We distributed the [unfinished]"
+        },
+        {
+          "de": "statt auf unserem Recht zu stehen",
+          "en": "instead of insisting on being right."
+        },
+        {
+          "de": "Gemeinsam heißt nicht immer einig, Vertrauen wächst durch",
+          "en": "Together does not always mean agreeing. Trust grows through"
+        },
+        {
+          "de": "Ehrlichkeit Wir müssen Widerspruch ertragen,",
+          "en": "honesty. We must tolerate disagreement,"
+        },
+        {
+          "de": "auch wenn uns keine Antwort bleibt Unterschiede sind",
+          "en": "even when no answer remains for us. Differences are"
+        },
+        {
+          "de": "keine Grenzen, wenn man einander wirklich versteht Wir",
+          "en": "not boundaries if people truly understand each other. We"
+        },
+        {
+          "de": "tragen selbst die schweren Fragen Es",
+          "en": "carry the difficult questions ourselves. It"
+        },
+        {
+          "de": "ist keine Nieder",
+          "en": "is not a defeat [unfinished word]."
+        },
+        {
+          "de": "Ein Perspektiv wechselt kein Verlust Wer eigene Fehler",
+          "en": "A change of perspective is no loss [unclear wording]. Anyone who can admit their own mistakes"
+        },
+        {
+          "de": "eingestehen kann Schafft Traum für gegenseitiges Vertrauen Gemeinsam",
+          "en": "creates room [unclear word] for mutual trust. Together"
+        },
+        {
+          "de": "heißt nicht immer ähnlich Auch Zweifel dürfen sichtbar",
+          "en": "does not always mean being alike. Doubts may also become visible."
+        },
+        {
+          "de": "sein Nicht jede Spannung muss verschwinden Doch niemand",
+          "en": "Not every tension has to disappear. But nobody"
+        },
+        {
+          "de": "bleibt damit alle Wir lernen Grenzen anzuerkennen Und",
+          "en": "[unclear words]. We learn to acknowledge boundaries and"
+        },
+        {
+          "de": "Verantwortung zu teilen Denn wahre Zusammenarbeit entsteht, wenn",
+          "en": "share responsibility. For true cooperation arises when"
+        },
+        {
+          "de": "verschaffen Die letzte Runde dauerte länger Doch keiner",
+          "en": "[unclear fragment]. The last round lasted longer, but nobody"
+        },
+        {
+          "de": "wollte früher gehen Danach war der Tisch nicht",
+          "en": "wanted to leave early. Afterwards the table was no"
+        },
+        {
+          "de": "mehr so groß Denn wir begannen uns zu",
+          "en": "longer so large, because we began to"
+        },
+        {
+          "de": "verstehen Ich",
+          "en": "understand one another. I"
+        },
+        {
+          "de": "der Schein der Meinung",
+          "en": "[unclear ending about opinion]."
         }
       ]
     }
