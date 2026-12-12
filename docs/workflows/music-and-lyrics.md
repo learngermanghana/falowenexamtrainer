@@ -372,3 +372,22 @@ recording's cue, with motion disabled when the listener prefers reduced motion.
 The compilation at `/music/lyric-videos/index.html` includes nine draft lyric videos, chapter markers and a downloadable German SRT. Five tracks use automatic captions and four use the available lyric text with draft timings.
 
 The player uses the existing estimate registry. Two exact-text reference packs passed the acoustic gates. Five word-derived packs are labelled automatic. The other two tracks retain untimed lyrics in the player while their draft timings remain available in the compilation.
+
+
+## Story-led public music discovery and now-playing navigation
+
+The public music home shows up to three distinct randomly selected published
+songs, preferring existing curated editorial stories for the selected language.
+The cards use existing artwork, story text and separate Play / Lyrics & words
+actions. The recommendations are discovery picks, not measured popularity
+rankings. Picks remain stable during the initial dynamic library refresh.
+No new artwork generation, analytics read or AI call is required.
+
+The song detail replaces its Save song action with a direct Lyrics & words
+shortcut; library favourites and existing local saves remain available.
+The active song title and artwork in the persistent player open its lyric tab
+without replacing the current audio source, resetting playback position or
+rebuilding the queue. The lyric tab remains accessible when no text is
+published and explains that limitation. Newly loaded lyrics and next-track
+navigation retain the selected learning tab when available. Existing recording,
+cue, translation and practice verification rules remain unchanged.
