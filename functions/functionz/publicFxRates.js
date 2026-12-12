@@ -1,6 +1,6 @@
 "use strict";
 
-// One shared daily USD/GHS quote for Falowen pricing displays.
+// One shared daily USD/GHS/EUR quote for Falowen pricing displays.
 // GHS prices and Paystack transactions remain authoritative.
 const FX_DOC = "systemConfig/falowenPublicUsdGhs";
 const FX_SOURCE = "https://open.er-api.com/v6/latest/USD";
@@ -20,6 +20,7 @@ const normalizeRate = data => {
     baseCurrency: "USD",
     quoteCurrency: "GHS",
     usdToGhs,
+    ...(validRate(data?.usdToEur) ? { usdToEur: validRate(data.usdToEur), ghsToEur: validRate(data.usdToEur) / usdToGhs } : {}),
     ghsToUsd: 1 / usdToGhs,
     fetchedAt: new Date(fetchedAtMs).toISOString(),
     fetchedAtMs,
@@ -65,15 +66,16 @@ function registerPublicFxRoutes(app, { admin }) {
           if (!response.ok) throw new Error("FX upstream returned " + response.status);
           const payload = await response.json();
           const usdToGhs = validRate(payload?.rates?.GHS);
+          const usdToEur = validRate(payload?.rates?.EUR);
           if (payload?.result !== "success" || !usdToGhs) throw new Error("Invalid rate response");
           const fetchedAtMs = Date.now();
           const providerUpdatedAt = Number(payload.time_last_update_unix) > 0
             ? new Date(Number(payload.time_last_update_unix) * 1000).toISOString()
             : null;
-          await ref.set({ usdToGhs, fetchedAtMs, providerUpdatedAt, refreshLeaseUntil: 0,
+          await ref.set({ usdToGhs, usdToEur, fetchedAtMs, providerUpdatedAt, refreshLeaseUntil: 0,
             provider: "ExchangeRate-API", refreshCadence: "daily",
             lastUpdatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
-          const fresh = normalizeRate({ usdToGhs, fetchedAtMs, providerUpdatedAt });
+          const fresh = normalizeRate({ usdToGhs, usdToEur, fetchedAtMs, providerUpdatedAt });
           return res.json(formatPublicRate(fresh, false));
         } catch (error) {
           console.warn("Falowen FX rate update failed; retaining previous quote", String(error?.message || error));
