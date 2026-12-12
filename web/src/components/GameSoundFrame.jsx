@@ -1,3 +1,4 @@
+import {GameNotice, useGameToast} from "./GameToast";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getMuted, subscribeToGameReaction, getSoundRevision, playGameSound, setMuted, subscribeToMute } from "./gameAudio.js";
 
@@ -6,6 +7,7 @@ import "./GameExperience.css";
 import "./CompactGameLayout.css";
 
 export default function GameSoundFrame({ as: Element = "div", children, language = "de", level, day, streamlined = false, ...props }) {
+  const [toast, notify] = useGameToast(language);
   const swahili = language === "sw";
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const clickRevision = useRef(null);
@@ -24,8 +26,11 @@ export default function GameSoundFrame({ as: Element = "div", children, language
   const interaction = useRef(false);
   const [reaction, setReaction] = useState(null);
   useEffect(() => subscribeToGameReaction((kind, revision) => {
-    if (interaction.current || frame.current?.contains(document.activeElement)) setReaction(previous => ({kind, revision, streak: kind === "success" ? (previous?.streak || 0) + 1 : 0}));
-  }), []);
+    if (interaction.current || frame.current?.contains(document.activeElement)) {
+      notify(kind);
+      setReaction(previous => ({kind, revision, streak: kind === "success" ? (previous?.streak || 0) + 1 : 0}));
+    }
+  }), [notify]);
 
   function captureClick(event) {
     interaction.current = true;
@@ -84,7 +89,8 @@ export default function GameSoundFrame({ as: Element = "div", children, language
         </details>
       ) : toolbar}
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
-      {children}
+      {toast}
+      <GameNotice.Provider value={notify}>{children}</GameNotice.Provider>
     </Element>
   );
 }

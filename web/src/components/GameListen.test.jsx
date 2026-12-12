@@ -10,7 +10,7 @@ test("never selects remote or non-German voices",()=>{
 test("unavailable speech preserves a readable fallback",()=>{
  render(<GameListen text="Guten Tag"/>);
  expect(screen.queryByRole("button",{name:/Anhören/})).not.toBeInTheDocument();
- expect(screen.getByText(/Lokales Audio nicht verfügbar/)).toBeVisible();
+ expect(screen.getByText(/Keine lokale Stimme – lies den Text/)).toBeVisible();
 });
 test("speaks only with a local voice and cancels when the prompt changes",()=>{
  const original=Object.getOwnPropertyDescriptor(window,"speechSynthesis"),originalUtterance=Object.getOwnPropertyDescriptor(window,"SpeechSynthesisUtterance");

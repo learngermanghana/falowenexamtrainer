@@ -1,3 +1,4 @@
+import {useGameToast} from "../GameToast";
 import React, {useEffect, useId, useRef, useState} from "react";
 import {B1_STORY_TITLE} from "../../data/b1StoryCatalog";
 import {B1_FOCUSED_HELP} from "../../data/b1FocusedHelp";
@@ -73,6 +74,7 @@ function getScenes(episode, help) {
 }
 
 export default function B1FocusedAdventure({episode, characters, storageKey}) {
+  const [toast, notify] = useGameToast();
   const help = B1_FOCUSED_HELP[episode.day];
   const scenes = getScenes(episode, help);
   const key = storageKey ? storageKey + ":focused-b1:v1:" + episode.id : null;
@@ -103,6 +105,7 @@ export default function B1FocusedAdventure({episode, characters, storageKey}) {
 
   function choose(option) {
     interacted.current = true;
+    notify(index === 0 ? "clue" : "choice");
     playAdvance(false);
     setProgress(current => current.reviewing || current.picks.length !== index
       ? current : {picks: [...current.picks, option], reviewing: true});
@@ -110,16 +113,19 @@ export default function B1FocusedAdventure({episode, characters, storageKey}) {
 
   function advance() {
     interacted.current = true;
+    notify(picks.length === scenes.length ? "complete" : null);
     playAdvance(picks.length === scenes.length);
     setProgress(current => ({...current, reviewing: false}));
   }
 
   function replay() {
     interacted.current = true;
+    notify(null);
     setProgress(START);
   }
 
   return <section className="focused-story-adventure b1-focused-adventure" data-focused-b1={episode.id} lang="de" aria-labelledby={titleId}>
+    {toast}
     <header className="site-header">
       <div className="header-inner">
         <p className="eyebrow"><span className="level">B1</span>{B1_STORY_TITLE}</p>
