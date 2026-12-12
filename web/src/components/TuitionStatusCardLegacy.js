@@ -5,7 +5,7 @@ import { computeTuitionStatus, MIN_INSTALLMENT_GHS } from "../data/levelFees";
 import { isPaymentsEnabled } from "../lib/featureFlags";
 import { useAuth } from "../context/AuthContext";
 import { formatCurrency } from "../lib/formatters";
-import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
+import { useFalowenUsdGhsRate, indicativeCurrencyText } from "../lib/falowenFxRate";
 import { calculateSharedPaystackFee } from "../lib/paystackFeePolicy";
 import { savePaymentAttempt } from "../lib/paymentAttempt";
 
@@ -199,12 +199,12 @@ const TuitionStatusCard = ({
     paymentPurpose,
   ]);
 
-  // GHS always determines the Paystack charge. USD is a display estimate only.
+  // GHS always determines the Paystack charge. EUR and USD are display estimates only.
   const usdUnderPrice = (ghsAmount) => {
-    const amountUsd = approximateUsd(ghsAmount, fxQuote);
+    const amountUsd = indicativeCurrencyText(ghsAmount, fxQuote);
     return amountUsd ? (
       <small style={{ display: "block", textAlign: "right", color: "#64748b", fontSize: 12, fontWeight: 400 }}>
-        ≈ {amountUsd} USD
+        {amountUsd}
       </small>
     ) : null;
   };
@@ -232,7 +232,7 @@ const TuitionStatusCard = ({
         <strong>{formatCheckoutMoney(feeBreakdown.checkoutAmount)}{usdUnderPrice(feeBreakdown.checkoutAmount)}</strong>
       </div>
       <p style={{ ...styles.helperText, margin: 0, fontSize: 11 }}>
-        Falowen covers the other half of the estimated Paystack fee. GHS is the payable amount; USD is an indicative conversion.
+        Falowen covers the other half of the estimated Paystack fee. GHS is the payable amount; EUR and USD are indicative conversions.
       </p>
     </div>
   ) : null;
@@ -317,18 +317,18 @@ const TuitionStatusCard = ({
           <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
             <div style={styles.metaRow}>
               <span>{t("accountSettings.tuition.tuition")}</span>
-              <strong>{formatMoney(summary.tuitionFee)}{approximateUsd(summary.tuitionFee, fxQuote) && <small style={{display:"block",textAlign:"right",color:"#64748b",fontSize:12}}>≈ {approximateUsd(summary.tuitionFee, fxQuote)} USD</small>}</strong>
+              <strong>{formatMoney(summary.tuitionFee)}{usdUnderPrice(summary.tuitionFee)}</strong>
             </div>
             <div style={styles.metaRow}>
               <span>{t("accountSettings.tuition.paidSoFar")}</span>
-              <strong>{formatMoney(summary.paidAmount)}{approximateUsd(summary.paidAmount, fxQuote) && <small style={{display:"block",textAlign:"right",color:"#64748b",fontSize:12}}>≈ {approximateUsd(summary.paidAmount, fxQuote)} USD</small>}</strong>
+              <strong>{formatMoney(summary.paidAmount)}{usdUnderPrice(summary.paidAmount)}</strong>
             </div>
             <div style={styles.metaRow}>
               <span>{t("accountSettings.tuition.balanceRemaining")}</span>
-              <strong>{formatMoney(summary.balanceDue)}{approximateUsd(summary.balanceDue, fxQuote) && <small style={{display:"block",textAlign:"right",color:"#64748b",fontSize:12}}>≈ {approximateUsd(summary.balanceDue, fxQuote)} USD</small>}</strong>
+              <strong>{formatMoney(summary.balanceDue)}{usdUnderPrice(summary.balanceDue)}</strong>
             </div>
           </div>
-          {fxQuote && <p style={{ ...styles.helperText, margin:"7px 0 0", fontSize:12 }}>USD figures are indicative using the cached rate dated {new Date(fxQuote.fetchedAt).toLocaleDateString("en-GB")}. Paystack charges in GHS; card exchange rates may differ.</p>}
+          {fxQuote && <p style={{ ...styles.helperText, margin:"7px 0 0", fontSize:12 }}>EUR and USD figures are indicative using the cached rate dated {new Date(fxQuote.fetchedAt).toLocaleDateString("en-GB")}. Paystack charges in GHS; card exchange rates may differ.</p>}
         </>
       ) : description ? (
         <p style={{ ...styles.helperText, margin: 0 }}>{description}</p>

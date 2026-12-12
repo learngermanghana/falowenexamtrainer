@@ -1,3 +1,4 @@
+import {GameNotice} from "./GameToast";
 import DestinationWalk from "./DestinationWalk";
 import C1FocusedGame from "./C1FocusedGame";
 import GameEnglishHelp from "./GameEnglishHelp.jsx";
@@ -97,6 +98,7 @@ function LegacyDecisionWorld({ id, storageKey, world, language }) {
   const [revision,setRevision]=useState(0);
   const [strategyVersion,setStrategyVersion]=useState(0);
   function toggleEvidence(item){setChosenEvidence(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);}
+  const notify = React.useContext(GameNotice);
   const [selected, setSelected] = useState(null);
   const [branchAnswer,setBranchAnswer]=useState(null);
   const [branches,setBranches]=useState([]);
@@ -135,6 +137,7 @@ function LegacyDecisionWorld({ id, storageKey, world, language }) {
     if (!selected || done || advanced.current === history.length) return;
     advanced.current = history.length;
     if(focused)setFocusStep(true);
+    notify(null);
     playAdvance(lastRound);
     setHistory(old => [...old, selected]);
     if(advancedDebate)setStrategyReplies(old=>[...old,challenge&&strategyAnswer!==null?challenge.responses[strategyAnswer]:null]);
@@ -195,7 +198,7 @@ function LegacyDecisionWorld({ id, storageKey, world, language }) {
           <C1EvidenceLab world={world} annotations={annotations} onAnnotate={annotate}/>
         </details>
       )}
-      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} data-game-destination="" onClick={() => { setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
+      {!selected ? <div className="decision-options" role="group" aria-label="Wähle eine Antwort">{round.choices.map(choice=><button type="button" key={choice[0]} data-game-destination="" onClick={() => { notify("choice"); setSelected(choice); setFocusStep(true); }}>{choice[0]}</button>)}</div> : <>
         <div ref={feedbackRef} tabIndex={-1} role="status" aria-label={copy.result} className="interview-dialogue"><strong>{selected[0]}</strong><p>{selected[2]}</p>{immersive && <B1Impact labels={world.labels} choice={selected}/>}</div>
         <div className="decision-round-actions">
           <button type="button" onClick={advance}>{lastRound ? copy.finish : copy.next}</button>
@@ -302,7 +305,7 @@ function LegacyDecisionWorld({ id, storageKey, world, language }) {
         <div className="decision-options">
           {round.choices.map(choice => (
             <button type="button" key={choice[0]} aria-pressed={selected === choice} disabled={Boolean(selected)}
-              onClick={() => setSelected(choice)}>{choice[0]}</button>
+              onClick={() => { notify("choice"); setSelected(choice); }}>{choice[0]}</button>
           ))}
         </div>
         {selected && <>

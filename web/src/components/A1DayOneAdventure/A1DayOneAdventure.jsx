@@ -1,3 +1,4 @@
+import {useGameToast} from "../GameToast";
 import React, {useEffect, useId, useRef, useState} from "react";
 import GameCompletion from "../GameCompletion";
 import {AdventureAction, AdventureEnglishHelp, AdventureEnglishToggle, AdventureProgress, AdventureWorld} from "../FocusedStoryAdventure";
@@ -27,6 +28,7 @@ function restoreGame(key, storageKey, identity, total) {
 }
 
 export default function A1DayOneAdventure({identity = "A1-0.1", storageKey}) {
+  const [toast, notify] = useGameToast();
   const {episode, scenes, recap, closing, closingEn} = getFocusedA1Story(identity);
   const key = storageKey ? storageKey + ":focused-a1:v1:" + identity : null;
   const [game, setGame] = useState(() => restoreGame(key, storageKey, identity, scenes.length));
@@ -60,6 +62,7 @@ export default function A1DayOneAdventure({identity = "A1-0.1", storageKey}) {
     if (result || finished) return;
     played.current = true;
     const isCorrect = option === scene.answer;
+    notify(isCorrect ? "success" : "retry");
     playAnswer(isCorrect);
     setGame(current => current.result ? current : {
       ...current, result: isCorrect ? "correct" : "retry",
@@ -69,11 +72,13 @@ export default function A1DayOneAdventure({identity = "A1-0.1", storageKey}) {
 
   function advance() {
     if (!result || finished) return;
+    notify(correct && lastScene ? "complete" : null);
     if (correct) playAdvance(lastScene);
     setGame(current => ({...current, index: index + Number(correct), result: null}));
   }
 
   return <section className="focused-story-adventure a1-day-one" data-a1-day-one={identity === "A1-0.1" ? "" : undefined} data-focused-a1={identity} lang="de" aria-labelledby={titleId}>
+    {toast}
     <header className="site-header">
       <div className="header-inner">
         <p className="eyebrow"><span className="level">A1</span><span>{A1_STORY_SERIES.title}</span></p>
@@ -118,7 +123,7 @@ export default function A1DayOneAdventure({identity = "A1-0.1", storageKey}) {
 
           <div className="actions">
             {finished ? <>
-              <AdventureAction onClick={() => setGame(START)} english={english && "Play again"}>Noch einmal spielen</AdventureAction>
+              <AdventureAction onClick={() => { notify(null); setGame(START); }} english={english && "Play again"}>Noch einmal spielen</AdventureAction>
               <GameCompletion errors={errors} />
             </> : result ? <AdventureAction onClick={advance}
               english={english && (wrong ? "Try again" : lastScene ? "Finish the adventure" : "Continue")}>

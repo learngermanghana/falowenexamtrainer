@@ -73,10 +73,18 @@
 
   function getFeeData() {
     const rows = Array.from(document.querySelectorAll("#stats .stat"));
-    const full = rows[0]?.querySelector("b")?.textContent?.trim() || "GHS 0";
-    const installment = rows[2]?.querySelector("b")?.textContent?.trim()
-      || rows[1]?.querySelector("b")?.textContent?.replace(/\s*first payment/i, "").trim()
-      || "GHS 0";
+    const course = window.currentBrochureCourse;
+    const fee = Number(course?.tuitionGhs);
+    const minimum = Number(window.FalowenClassBrochureData?.payment?.minimumInstallmentGhs);
+    if (Number.isFinite(fee) && fee > 0 && Number.isFinite(minimum) && minimum > 0) {
+      const installmentAmount = Math.min(fee, minimum);
+      const balanceAmount = Math.max(0, fee - installmentAmount);
+      const format = value => "GHS " + value.toLocaleString("en-GH");
+      const estimates = value => window.FalowenBrochureCurrencyEstimates?.(value) || "";
+      return { full: format(fee), installment: format(installmentAmount), balance: format(balanceAmount), fullEstimate: estimates(fee), installmentEstimate: estimates(installmentAmount), balanceEstimate: estimates(balanceAmount) };
+    }
+    const full = rows[0]?.querySelector("b")?.textContent?.trim() || "Fee to confirm";
+    const installment = rows[1]?.querySelector("b")?.textContent?.replace(/\s*first payment/i, "").trim() || "Fee to confirm";
     const paymentCards = Array.from(document.querySelectorAll(".payment-option"));
     const installmentText = paymentCards[1]?.textContent || "";
     const balanceMatch = installmentText.match(/balance(?: of)?\s+(GHS\s*[\d,]+)/i)
@@ -136,7 +144,7 @@
     const signupUrl = document.getElementById("mainSignupCta")?.href
       || document.querySelector("a[href^='/signup']")?.href
       || `${window.location.origin}/signup/`;
-    const { full, installment, balance } = getFeeData();
+    const { full, installment, balance, fullEstimate, installmentEstimate, balanceEstimate } = getFeeData();
     const course = window.currentBrochureCourse || {};
     const policy = getCoursePolicy();
     const academyProfile = getAcademyProfile();
@@ -155,6 +163,7 @@
       full,
       installment,
       balance,
+      fullEstimate, installmentEstimate, balanceEstimate,
       policy,
       academyProfile,
       mapsUrl,
@@ -225,7 +234,7 @@
         </header>
         <div class="pdf-hero"><div class="pdf-kicker">LIVE KISWAHILI PROGRAM</div><h1>Learn Kiswahili with Falowen</h1><p>Explore your class schedule, course fee and registration details.</p></div>
         <section class="pdf-class-card"><div><div class="pdf-small-label">YOUR SELECTED CLASS</div><h2>${escapeHtml(data.classTitle)}</h2><p>${escapeHtml(data.mode)}</p></div><div class="pdf-meta-row">${facts.map(item=>`<span>${escapeHtml(item)}</span>`).join("")}</div></section>
-        <section class="pdf-price-card recommended"><strong>Full course fee</strong><div class="pdf-price">${escapeHtml(data.full)}</div><p>${escapeHtml(data.usd)}${data.usd?" · ":""}Payment currency: GHS. Contact admissions for payment arrangements.</p></section>
+        <section class="pdf-price-card recommended"><strong>Full course fee</strong><div class="pdf-price">${escapeHtml(data.full)}</div><p>${escapeHtml([data.eur,data.usd].filter(Boolean).join(" · "))}${data.eur||data.usd?" · ":""}Payment currency: GHS. Contact admissions for payment arrangements.</p></section>
         <section class="pdf-panel"><div class="pdf-section-title"><span>Weekly timetable</span><small>${escapeHtml(data.timezone)}</small></div><table class="pdf-table"><thead><tr><th>Day</th><th>Time</th><th>Mode</th></tr></thead><tbody>${rows}</tbody></table></section>
         ${highlights?`<section class="pdf-panel"><div class="pdf-section-title"><span>Course highlights</span></div><ul>${highlights}</ul></section>`:""}
         <section class="pdf-cta"><div><strong>Register for ${escapeHtml(data.classTitle)}</strong><span>${escapeHtml(data.signupUrl)}</span></div><div class="pdf-cta-url">www.falowen.app</div></section>
@@ -301,13 +310,15 @@
             <span class="pdf-price-tag">BEST VALUE</span>
             <strong>Full course fee</strong>
             <div class="pdf-price">${escapeHtml(data.full)}</div>
+            ${data.fullEstimate ? `<p>${escapeHtml(data.fullEstimate)} · indicative; payable in GHS.</p>` : ""}
             <p>Includes ${fullAccessMonths} months of Falowen access for lessons, revision and exam preparation.</p>
           </div>
           <div class="pdf-price-card">
             <span class="pdf-price-tag neutral">INSTALLMENT PLAN</span>
             <strong>Start with</strong>
             <div class="pdf-price">${escapeHtml(data.installment)}</div>
-            <p>Activates ${installmentAccessMonths} month of access. Pay ${escapeHtml(data.balance)} before the first access period ends to keep access active.</p>
+            ${data.installmentEstimate ? `<p>${escapeHtml(data.installmentEstimate)} · indicative; payable in GHS.</p>` : ""}
+            <p>Activates ${installmentAccessMonths} month of access. Pay ${escapeHtml(data.balance)}${data.balanceEstimate ? ` (${escapeHtml(data.balanceEstimate)}, indicative)` : ""} before the first access period ends to keep access active.</p>
           </div>
         </section>
 
@@ -563,12 +574,12 @@
     const fee = getFeeData();
     if (options[0]) {
       const heading = options[0].querySelector("strong");
-      if (heading) heading.textContent = `Full course fee: ${fee.full}`;
+      if (heading) heading.textContent = `Full course fee: ${fee.full}${fee.fullEstimate ? ` (${fee.fullEstimate}, indicative)` : ""}`;
     }
     if (options[1]) {
       const paragraph = options[1].querySelector("p");
       const months = Number(getCoursePolicy().installmentAccessMonths || 1);
-      if (paragraph) paragraph.textContent = `This activates ${months} month of Falowen access. Pay ${fee.balance} before that access period ends to keep your course and platform access active.`;
+      if (paragraph) paragraph.textContent = `This activates ${months} month of Falowen access. Pay ${fee.balance}${fee.balanceEstimate ? ` (${fee.balanceEstimate}, indicative)` : ""} before that access period ends to keep your course and platform access active.`;
     }
   }
 

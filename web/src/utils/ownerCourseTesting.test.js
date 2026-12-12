@@ -5,7 +5,7 @@ const input={user:owner,program:"german",selection,studentProfile:{level:"A2",pa
 test("verified owner may inspect any German level without modifying the profile",()=>{
   expect(activeOwnerTestingLevel(input)).toBe("C2");
   expect(ownerTestingLevels("german")).toEqual(["A1","A2","B1","B2","C1","C2"]);
-  expect(ownerTestingLevels("swahili")).toEqual(["A1","A2","B1"]);
+  expect(ownerTestingLevels("swahili")).toEqual(["A1","A2","B1","B2"]);
   expect(input.studentProfile).toEqual({level:"A2",paid:2800});
 });
 test("non-owner, unverified user, other session, other language and exam-only or browse accounts cannot enable testing",()=>{
@@ -32,3 +32,5 @@ test("route exception is limited to chosen language and level of Course Book, no
   expect(isOwnerTestingCoursePath("/campus/course/swahili/day-5","A1","swahili")).toBe(true);
   expect(isOwnerTestingCoursePath("/campus/course/swahili/day-5","B1","swahili")).toBe(false);
 });
+
+test("verified Swahili owner can preview B2 but not exams",()=>{expect(activeOwnerTestingLevel({...input,program:"swahili",selection:{...selection,program:"swahili",level:"B2"}})).toBe("B2");expect(isOwnerTestingCoursePath("/campus/course/swahili/b2/day-20","B2","swahili")).toBe(true);expect(isOwnerTestingCoursePath("/campus/course/swahili/b2/mock-exam","B2","swahili")).toBe(false);});

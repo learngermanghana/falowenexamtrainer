@@ -2,6 +2,7 @@ import React,{useState} from "react";
 import {legacyUpgradeOverlap} from "../utils/levelUpgradeBilling";
 import {getBackendUrl} from "../services/backendUrl";
 import {calculateSharedPaystackFee} from "../lib/paystackFeePolicy";
+import {useFalowenUsdGhsRate, indicativeCurrencyText} from "../lib/falowenFxRate";
 
 function moneyCents(value) {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || !Number.isSafeInteger(Math.round(value * 100)) || Math.abs(value * 100 - Math.round(value * 100)) > 0.000001) return null;
@@ -23,7 +24,9 @@ const title=row=>(row.program==="swahili"?"Kiswahili":"German")+" "+row.level;
 const date=v=>v?String(v).slice(0,10):"Not set";
 const money=n=>new Intl.NumberFormat("en-GH",{style:"currency",currency:"GHS",maximumFractionDigits:2}).format(n);
 const order=["A1","A2","B1","B2","C1","C2"];
-function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile}){
+function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile,fxQuote}){
+ const estimate=n=>indicativeCurrencyText(n,fxQuote);
+ const withEstimate=n=>money(n)+(estimate(n)?" ("+estimate(n)+")":"");
  const balance=ledgerBalance(row);
  const due=balance===null?null:balance/100;
  const overlap=legacyUpgradeOverlap(studentProfile,row);
@@ -60,15 +63,15 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile}){
  };
  return <article className="fw-billing-level" data-level-billing={row.id}>
   <header><h3>{title(row)}</h3><span className="fw-account-pill" style={{background:due===0?"#e7f6ed":"#fff4df",color:due===0?"#166534":"#92400e"}}>{due===null?"Fee to confirm":due===0?"Fully paid":overdue?"Payment overdue":"Payment due"}</span></header>
-  <div className="fw-billing-due"><small>Outstanding balance</small><strong>{due===null?"Not confirmed":money(due)}</strong></div>
+  <div className="fw-billing-due"><small>Outstanding balance</small><strong>{due===null?"Not confirmed":money(due)}</strong>{due!==null&&estimate(due)&&<small>{estimate(due)}</small>}</div>
   {payable&&<div className="fw-billing-action">
    {paymentsEnabled?<><button className="fw-billing-pay" type="button" disabled={!valid||busy} onClick={pay}>{busy?"Opening Paystack…":valid?"Pay Now · "+money(selected):"Pay Now"}</button>
-   {fee&&<small>Secure Paystack checkout · Total charged {money(fee.checkoutAmount)} including your {money(fee.studentFeeContribution)} fee share.</small>}
+   {fee&&<small>Secure Paystack checkout · Total charged {withEstimate(fee.checkoutAmount)} including your {withEstimate(fee.studentFeeContribution)} fee share.</small>}
    {due>2000&&<details onToggle={e=>{setCustom(e.currentTarget.open);setAmount("");}}><summary>Pay part of the balance instead</summary><label>Tuition amount (GHS)<input type="number" min="2000" max={due} step=".01" value={amount} onChange={e=>setAmount(e.target.value)}/></label><small>Minimum GH₵2,000, or pay the remaining balance.</small></details>}
    {error&&<p role="alert">{error}</p>}</>:<p>Online payment is temporarily unavailable. Contact Falowen for assistance.</p>}
   </div>}
   {overlap&&due>0?<p role="alert">Payment needs verification: an earlier upgrade is still open. Contact Falowen to reconcile your payment record before checkout. <a href="mailto:info@falowen.app">Contact billing support</a></p>:due>0&&!payable&&<p>Contact Falowen about this {row.status} enrollment before paying.</p>}
-  <div className="fw-billing-breakdown"><div><small>Tuition</small><strong>{row.tuitionFee==null?"Not set":money(row.tuitionFee)}</strong></div><div><small>Already paid</small><strong>{row.paid==null?"Not set":money(row.paid)}</strong></div></div>
+  <div className="fw-billing-breakdown"><div><small>Tuition</small><strong>{row.tuitionFee==null?"Not set":money(row.tuitionFee)}</strong>{row.tuitionFee!=null&&estimate(row.tuitionFee)&&<small>{estimate(row.tuitionFee)}</small>}</div><div><small>Already paid</small><strong>{row.paid==null?"Not set":money(row.paid)}</strong>{row.paid!=null&&estimate(row.paid)&&<small>{estimate(row.paid)}</small>}</div></div>
   {percent!==null&&<><progress aria-label={title(row)+" tuition paid"} value={percent} max={100}/><small>{percent}% paid</small></>}
   <div className="fw-billing-dates"><span>Payment deadline: <strong>{date(row.paymentDeadline)}</strong></span><span>Contract: {date(row.contractStart)} to {date(row.contractEnd)} · {row.status}</span>{blocked?<small>Course access paused. {managed?"Full payment restores upgrade access and extends the contract; additional installments do not restart temporary access.":"Payment does not extend an expired contract automatically."}</small>:granted?<small>{row.contractEnd&&row.contractEnd<new Date().toISOString().slice(0,10)?"Previous course · revision access retained":"Course access available"}</small>:null}</div>
   <details className="fw-billing-transactions" onToggle={e=>{if(e.currentTarget.open&&history===null&&!historyBusy)loadHistory();}}><summary>Transaction history</summary>
@@ -77,7 +80,8 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile}){
  </article>;
 }
 export default function LevelBillingPanel({rows,user,paymentsEnabled,blockedLevels=[],grantedLevels=[],studentProfile}){
+ const fxQuote=useFalowenUsdGhsRate();
  const sorted=[...rows].sort((a,b)=>Number(ledgerBalance(b)>0)-Number(ledgerBalance(a)>0)||order.indexOf(b.level)-order.indexOf(a.level));
- return <section className="fw-account-billing" aria-label="Payments and billing"><div><h2>Payments &amp; billing</h2><p>See what you owe and pay the correct course directly.</p></div>{sorted.map(row=><LevelCard key={row.id} row={row} user={user} paymentsEnabled={paymentsEnabled} blocked={blockedLevels.includes(row.level)} granted={grantedLevels.includes(row.level)} studentProfile={studentProfile}/>)}
- <small>Payments are confirmed by Paystack. Your tuition balance updates after confirmation. Need help? <a href="mailto:info@falowen.app">Contact Falowen</a>.</small></section>;
+ return <section className="fw-account-billing" aria-label="Payments and billing"><div><h2>Payments &amp; billing</h2><p>See what you owe and pay the correct course directly.</p></div>{sorted.map(row=><LevelCard key={row.id} row={row} user={user} paymentsEnabled={paymentsEnabled} blocked={blockedLevels.includes(row.level)} granted={grantedLevels.includes(row.level)} studentProfile={studentProfile} fxQuote={fxQuote}/>)}
+ <small>Actual payments are in GHS. EUR and USD are estimates only; card exchange rates may differ. Payments are confirmed by Paystack. Your tuition balance updates after confirmation. Need help? <a href="mailto:info@falowen.app">Contact Falowen</a>.</small></section>;
 }

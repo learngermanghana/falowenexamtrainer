@@ -67,9 +67,9 @@ test('timing coverage tracks 68 aligned course recordings, one pending replaceme
  const classes=require('../web/public/music/class-timings.json').recordings;
  assert.equal(manifest.courseRecordings.length,68);
  assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/b1/day-03/Ein kleiner Erfolg.mp3'));
- assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/b1/day-03/Wo ein Wille ist.mp3'));
- assert.deepEqual(manifest.pendingRecordings.map(p=>p.objectKey),['music/b1/day-03/Wo ein Wille ist.mp3']);
- assert.ok(!known.some(p=>p.objectKey==='music/b1/day-03/Wo ein Wille ist.mp3'),'No unverified timing for replacement');
+ assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/b1/day-03/Träume warten auf mich.mp3'));
+ assert.deepEqual(manifest.pendingRecordings.map(p=>p.objectKey),['music/b1/day-03/Träume warten auf mich.mp3']);
+ assert.ok(!known.some(p=>p.objectKey==='music/b1/day-03/Träume warten auf mich.mp3'),'No unverified timing for replacement');
  assert.ok(manifest.courseRecordings.some(p=>p.objectKey==='music/a1/day-09/Mein Bester Freund.mp3'));
  assert.ok(!manifest.courseRecordings.some(p=>p.objectKey==='music/a1/day-09/Der kleine Hund.mp3'));
  for(const track of manifest.courseRecordings){

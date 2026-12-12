@@ -1,3 +1,4 @@
+import {useGameToast} from "../GameToast";
 import React, {useEffect, useRef, useState} from "react";
 import {Link} from "react-router-dom";
 import {C1_STORY_ID, C1_STORY_TITLE} from "../../data/c1StoryAdventure";
@@ -15,6 +16,7 @@ function prefersEnglish() {
 }
 
 export default function C1StoryAdventure({storageKey}) {
+  const [toast, notify] = useGameToast();
   const [game, setGame] = useState(INITIAL_GAME);
   const [english, setEnglish] = useState(prefersEnglish);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -65,6 +67,7 @@ export default function C1StoryAdventure({storageKey}) {
   }
 
   function choose(option) {
+    notify("choice");
     setGame(current => current.phase === "choice"
       ? {...current, phase: "feedback", decisions: [...current.decisions, option]}
       : current);
@@ -72,6 +75,7 @@ export default function C1StoryAdventure({storageKey}) {
 
   function advance() {
     if (phase !== "feedback") return;
+    notify(lastScene ? "complete" : null);
     if (lastScene) {
       setSaveFailed(Boolean(storageKey) && !saveGameStars(storageKey, C1_STORY_ID, 1));
       setGame(current => ({...current, phase: "complete"}));
@@ -81,6 +85,7 @@ export default function C1StoryAdventure({storageKey}) {
   }
 
   function restart() {
+    notify(null);
     setSaveFailed(false);
     setGame(INITIAL_GAME);
   }
@@ -89,6 +94,7 @@ export default function C1StoryAdventure({storageKey}) {
   const kicker = complete ? "Abenteuer abgeschlossen" : phase === "feedback" ? "Deine Entscheidung" : `Szene ${index + 1} · ${scene.area}`;
 
   return <section className="focused-story-adventure c1-library-adventure" lang="de" aria-labelledby="c1-adventure-title">
+    {toast}
     <header className="site-header">
       <div className="header-inner">
         <Link className="adventure-back" to="/campus/games?level=C1">Zurück zu den C1-Spielen</Link>

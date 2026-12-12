@@ -52,22 +52,26 @@
     return (Array.isArray(c.meetingDays)?c.meetingDays:[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>s.day+" "+s.startTime+"–"+s.endTime).join(" · ")||"Schedule to be announced";
   }
   function zone(c) {return c.timezone||"Africa/Accra";}
-  let usdRate=0;
+  let usdRate=0, eurRate=0;
   function tuition(c) {return c.language==="swahili"&&c.level==="A1"?3000:Number(c.tuitionGhs);}
   function fee(c) {return tuition(c)>0?"GHS "+tuition(c).toLocaleString("en-GH"):"Fee on enquiry";}
   function usd(c) {return usdRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(tuition(c)/usdRate)+" USD (indicative)":"";}
+  function eur(c) {return eurRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(tuition(c)*eurRate)+" EUR (indicative)":"";}
+  function estimates(c) {return [eur(c),usd(c)].filter(Boolean).join(" · ");}
   function showFee(parent,c) {
     add(parent,"strong","uc-fee",fee(c));
-    const estimate=add(parent,"small","uc-muted uc-usd",usd(c));
+    const estimate=add(parent,"small","uc-muted uc-usd",estimates(c));
     estimate.dataset.tuition=String(tuition(c));
-    estimate.hidden=!usd(c);
+    estimate.hidden=!estimates(c);
   }
   if(typeof window.fetch==="function") window.fetch("/api/fx/usd-ghs").then(response=>response.ok?response.json():null).then(quote=>{
     const rate=Number(quote?.usdToGhs);
     if(!Number.isFinite(rate)||rate<=0)return;
     usdRate=rate;
+    const eurQuote=Number(quote?.ghsToEur);
+    eurRate=Number.isFinite(eurQuote)&&eurQuote>0?eurQuote:0;
     document.querySelectorAll(".uc-usd").forEach(el=>{
-      el.textContent=usd({tuitionGhs:Number(el.dataset.tuition)});
+      el.textContent=estimates({tuitionGhs:Number(el.dataset.tuition)});
       el.hidden=!el.textContent;
     });
   }).catch(()=>{});
@@ -137,11 +141,11 @@
     link(actions,"uc-button","Register",registrationUrl(c));
     link(actions,"uc-button uc-outline","Enquire on WhatsApp",enquiryUrl(c));
     const download=add(actions,"button","uc-button uc-outline","Download brochure");download.type="button";download.id="downloadBrochureButton";
-    window.FalowenPublicBrochureData=()=>({language:"Kiswahili",level:c.level,classTitle:c.title,full:fee(c),usd:usd(c),dates:dates(c),timezone:zone(c),location:c.location||"",mode:c.format||"Live class",teacher:c.teacherName||"",sessions:c.totalSessions||0,sessionMinutes:c.sessionMinutes||0,meetings:(c.meetingDays||[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>({day:s.day,time:s.startTime+"–"+s.endTime})),highlights:Array.isArray(c.highlights)?c.highlights:[],signupUrl:new URL(registrationUrl(c),location.origin).href});
+    window.FalowenPublicBrochureData=()=>({language:"Kiswahili",level:c.level,classTitle:c.title,full:fee(c),usd:usd(c),eur:eur(c),dates:dates(c),timezone:zone(c),location:c.location||"",mode:c.format||"Live class",teacher:c.teacherName||"",sessions:c.totalSessions||0,sessionMinutes:c.sessionMinutes||0,meetings:(c.meetingDays||[]).filter(s=>s.day&&s.startTime&&s.endTime).map(s=>({day:s.day,time:s.startTime+"–"+s.endTime})),highlights:Array.isArray(c.highlights)?c.highlights:[],signupUrl:new URL(registrationUrl(c),location.origin).href});
     const copy=add(actions,"button","uc-button uc-outline","Copy class details");copy.type="button";
     const notice=add(details,"p","uc-muted","");notice.setAttribute("role","status");
-    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),usd(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
-    add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; USD is an indicative conversion. Contact admissions for payment and enrolment support.");
+    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),estimates(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
+    add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; EUR and USD are indicative conversions. Contact admissions for payment and enrolment support.");
     language="swahili";placement(content);
   }
   function showCatalogue(data,rows) {

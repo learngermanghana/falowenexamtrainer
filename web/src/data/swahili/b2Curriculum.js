@@ -6,8 +6,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusoma",
     "objective": "Kutathmini mapendekezo ya kupunguza taka katika mtaa.",
     "grammar": "Upatanisho wa ngeli; kwa + kitenzi-jina; ili + hali ya utegemezi",
-    "assignment": "Soma makala na andika pendekezo la maneno 100 kwa viongozi.",
-    "status": "tutor-review"
+    "assignment": "Jibu maswali matano. Waandikie viongozi wa mtaa pendekezo la maneno 100–120. Eleza tatizo, pendekeza hatua mbili na utumie ushahidi kutoka kwenye makala. Tumia kwa na ili kueleza njia na lengo. Utawezaje kupima mafanikio?",
+    "status": "tutor-review",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 2,
@@ -16,8 +19,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusikiliza",
     "objective": "Kufafanua mitazamo inayokinzana kuhusu tabianchi.",
     "grammar": "Sababu na matokeo; sentensi rejeshi",
-    "assignment": "Toa muhtasari wa sauti wa sekunde 90.",
-    "status": "coming-soon"
+    "assignment": "Sikiliza mahojiano mara mbili na ujibu maswali matano. Rekodi muhtasari wa sekunde 90 kwa kikundi cha wakulima. Taja hoja ya kila msemaji na sababu yake, eneo la makubaliano na jambo ambalo bado halijathibitishwa.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 3,
@@ -26,8 +32,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuandika",
     "objective": "Kueleza changamoto za afya na kupendekeza hatua.",
     "grammar": "Kauli ya kutendwa; inapaswa; ni muhimu kwamba",
-    "assignment": "Andika makala ya maneno 150–180.",
-    "status": "coming-soon"
+    "assignment": "Andika makala ya maneno 150–180 kwa jarida la mtaa. Eleza changamoto moja na sababu mbili. Toa mfano, pendekeza hatua mbili na ueleze faida inayotarajiwa na kikwazo kimoja. Tumia kauli ya kutendwa inapofaa.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 4,
@@ -36,8 +45,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuzungumza",
     "objective": "Kulinganisha njia za usafiri na kujadili suluhisho.",
     "grammar": "Kuliko; kadiri... ndivyo; masharti -ki-",
-    "assignment": "Wasilisha mada kwa dakika 3 na jadili na mkufunzi.",
-    "status": "coming-soon"
+    "assignment": "Pendekeza njia ya kwenda hospitalini kwa dakika 3. Linganisha gharama, muda na ufikivu kwa makundi mawili. Kisha jadiliana na mwenzako kwa dakika 4. Uliza swali, jibu pingamizi na mkubaliane kuhusu sharti moja.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 5,
@@ -46,9 +58,12 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusoma",
     "objective": "Kutathmini athari za huduma kwa makundi mbalimbali.",
     "grammar": "Upatanisho wa mahali; rejeshi za amba-",
-    "assignment": "Linganisha vifungu viwili; tathmini ya moduli 1.",
+    "assignment": "Soma mitazamo yote miwili. Jibu maswali matano kisha andika maneno 100–120 kwa kamati. Eleza hoja ya kila upande, sehemu wanayokubaliana na pendekezo lako. Taja taarifa moja inayohitajika kabla ya kuamua.",
     "status": "coming-soon",
-    "checkpoint": 1
+    "checkpoint": 1,
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 6,
@@ -57,8 +72,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusikiliza",
     "objective": "Kufuata mjadala kuhusu fursa za elimu.",
     "grammar": "Hali ya utegemezi -e; kwamba/kuwa",
-    "assignment": "Linganisha mitazamo na toa muhtasari wa mdomo.",
-    "status": "coming-soon"
+    "assignment": "Jibu maswali matano. Toa muhtasari wa dakika 2 kwa mwajiri. Linganisha mapendekezo ya Asha na Juma, fafanua kikwazo cha kila njia na utaje ushahidi ambao bado unahitajika. Tofautisha taarifa na ushauri.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 7,
@@ -67,8 +85,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuandika",
     "objective": "Kuandika maombi rasmi na kueleza ustahiki.",
     "grammar": "Kauli ya kutendea; maombi ya heshima",
-    "assignment": "Andika barua pepe rasmi ya maneno 180–200.",
-    "status": "coming-soon"
+    "assignment": "Andika barua pepe rasmi ya maneno 180–200 kwa mratibu. Omba nafasi ya mafunzo. Onyesha kwa mifano jinsi ujuzi wako katika maeneo mawili utakavyosaidia shughuli za kituo. Eleza lini unapatikana na uombe hatua inayofuata.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 8,
@@ -77,8 +98,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuzungumza",
     "objective": "Kutathmini hatari za biashara na kujibu pingamizi.",
     "grammar": "Kauli ya kutendesha; -ki-, -nge-, -ngali-",
-    "assignment": "Wasilisha wazo la biashara na ujibu maswali.",
-    "status": "coming-soon"
+    "assignment": "Wasilisha wazo la biashara kwa dakika 3. Taja mteja, hitaji, ushahidi, bei na gharama. Jadili kwa dakika 5 hatari na mshirika wako. Kubaliana naye kuhusu badiliko moja na ueleze jambo ambalo lingebadili uamuzi wako.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 9,
@@ -87,8 +111,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusoma",
     "objective": "Kulinganisha chaguzi za matumizi kwa ushahidi.",
     "grammar": "Ingawa; licha ya; hata kama; upatanisho",
-    "assignment": "Soma ripoti na jedwali la bajeti.",
-    "status": "coming-soon"
+    "assignment": "Jibu maswali matano. Mwandikie Amina maneno 120–150. Linganisha njia mbili kwa kutumia angalau takwimu mbili na vipimo vyake. Jadili pendekezo la rafiki yake, toa ushauri wako na utaje jambo linalohitaji kuhakikiwa.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 10,
@@ -97,9 +124,12 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusikiliza",
     "objective": "Kutambua misimamo kuhusu teknolojia na ajira.",
     "grammar": "Nyakati; hali; vitenzi visaidizi vya kuwa",
-    "assignment": "Linganisha hoja za jopo; tathmini ya moduli 2.",
+    "assignment": "Jibu maswali matano. Rekodi taarifa ya dakika 2 kwa wafanyakazi wapya. Linganisha hoja za Rehema na Omari, eleza faida moja na changamoto moja, kisha pendekeza jambo la kufuatilia.",
     "status": "coming-soon",
-    "checkpoint": 2
+    "checkpoint": 2,
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 11,
@@ -108,8 +138,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuandika",
     "objective": "Kujadili lugha na utambulisho kwa hoja.",
     "grammar": "Kauli ya kutendeana; kiambishi ji-; ilhali",
-    "assignment": "Andika makala ya maoni ya maneno 200–220.",
-    "status": "coming-soon"
+    "assignment": "Andika makala ya maoni ya maneno 200–220 kwa jarida la klabu. Je, klabu itumie lugha moja katika kila shughuli? Toa mfano, jadili faida na changamoto, jibu hoja tofauti na upendekeze utaratibu unaoheshimu washiriki.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 12,
@@ -118,8 +151,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuzungumza",
     "objective": "Kutathmini uaminifu wa habari.",
     "grammar": "Kauli taarifa; kwa mujibu wa; kwamba",
-    "assignment": "Eleza mbinu za kuhakiki taarifa na ujibu pingamizi.",
-    "status": "coming-soon"
+    "assignment": "Eleza kwa dakika 3 jinsi ya kuhakiki ujumbe huu. Taja chanzo na hatua mbili za uhakiki. Jadili kwa dakika 5 na mwenzako anayeamini ujumbe huo. Rekebisha dai kwa heshima na eleza mtakachofanya mkipata habari mpya.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 13,
@@ -128,8 +164,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusoma",
     "objective": "Kufafanua mtazamo na maadili katika simulizi.",
     "grammar": "-ka- dhidi ya -li-; rejeshi za wakati",
-    "assignment": "Soma kifungu na andika muhtasari.",
-    "status": "coming-soon"
+    "assignment": "Jibu maswali matano. Andika muhtasari wa maneno 100–120 kwa klabu ya fasihi. Eleza kilichotokea, mabadiliko ya mtazamo wa msimulizi na sababu yake. Tenganisha tukio na tafsiri yako.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 14,
@@ -138,8 +177,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusikiliza",
     "objective": "Kutofautisha uzoefu binafsi na madai mapana.",
     "grammar": "Tangu; kabla ya; baada ya; vitenzi visaidizi",
-    "assignment": "Linganisha simulizi mbili.",
-    "status": "coming-soon"
+    "assignment": "Sikiliza simulizi mbili. Jibu maswali matano, kisha andika maneno 120–150 kwa kituo kinachopokea wakazi wapya. Eleza changamoto ya kila mtu, msaada aliopata, jambo linalofanana na mpaka wa hitimisho lako.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 15,
@@ -148,9 +190,12 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuandika",
     "objective": "Kuandika pendekezo kwa taasisi ya umma.",
     "grammar": "Kauli ya kutendwa; aidha; hata hivyo",
-    "assignment": "Andika pendekezo la maneno 220–250; tathmini ya moduli 3.",
+    "assignment": "Iandikie halmashauri pendekezo rasmi la maneno 220–250. Eleza tatizo kwa ushahidi, linganisha njia mbili, taja kikwazo na uombe hatua maalumu. Pendekeza anayewajibika, muda wa jaribio na namna ya kupima matokeo.",
     "status": "coming-soon",
-    "checkpoint": 3
+    "checkpoint": 3,
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 16,
@@ -159,8 +204,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuzungumza",
     "objective": "Kutetea msimamo kuhusu faragha.",
     "grammar": "Kukubali na kupinga; wajibu na uwezekano; rejeshi",
-    "assignment": "Wasilisha mada ya dakika 4 na jadili.",
-    "status": "coming-soon"
+    "assignment": "Kwa dakika 4, tetea utaratibu wa kuchapisha picha za kikundi. Taja faida, hatari, wajibu wa mratibu na chaguo la anayekataa. Jadili kwa dakika 3 na mwenzako. Kubaliana kuhusu hatua ya kuchukua leo.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 17,
@@ -169,8 +217,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusoma",
     "objective": "Kulinganisha ripoti na kutathmini ushahidi.",
     "grammar": "Uundaji wa nomino; kauli ya kutendwa",
-    "assignment": "Soma vyanzo viwili chini ya muda.",
-    "status": "coming-soon"
+    "assignment": "Katika dakika 20 soma taarifa mbili na ujibu maswali matano. Kisha tumia dakika 15 kuandika maneno 100–120 kwa kamati. Taja matokeo, mpaka wa ushahidi na hatua ya kufuatilia kabla ya kupanua mradi.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 18,
@@ -179,8 +230,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kusikiliza",
     "objective": "Kutathmini mitazamo na kufikia maridhiano.",
     "grammar": "Masharti; sababu; matokeo; madhumuni",
-    "assignment": "Sikiliza mjadala na fafanua misimamo.",
-    "status": "coming-soon"
+    "assignment": "Sikiliza mjadala mara mbili na ujibu maswali matano. Andika taarifa ya maneno 100–120 kwa kamati. Eleza hoja za pande tatu, pendekeza hatua mbili zinazolingana na utaje sharti la kupima kama makubaliano yanafaa.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 19,
@@ -189,8 +243,11 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuandika",
     "objective": "Kuunganisha taarifa na kujenga hoja.",
     "grammar": "Muunganiko; huenda; inawezekana; ngeli",
-    "assignment": "Andika hoja ya maneno 220–250 kwa kutumia ushahidi.",
-    "status": "coming-soon"
+    "assignment": "A. Andika hoja ya maneno 220–250. Je, ushirikiano upe kipaumbele vifaa au mafunzo ya wakufunzi? Tumia taarifa moja kutoka kila chanzo, jibu pingamizi na utetee uamuzi. B. Mwandikie mshirika ujumbe rasmi wa maneno 100–120. Eleza uamuzi, omba ufafanuzi na pendekeza hatua inayofuata.",
+    "status": "coming-soon",
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   },
   {
     "day": 20,
@@ -199,9 +256,12 @@ export const SWAHILI_B2_CURRICULUM = [
     "skill": "Kuzungumza",
     "objective": "Kuunganisha taarifa, hoja na upatanishi.",
     "grammar": "Mapitio ya ngeli, nyakati, rejeshi na kauli",
-    "assignment": "Mada ya dakika 4 na mjadala wa dakika 6; tathmini ya moduli 4.",
+    "assignment": "Tumia vyanzo viwili kutetea mradi mmoja kwa dakika 4. Jadili kwa dakika 6 na mwenzako kuhusu bajeti, kipaumbele na kipimo cha mafanikio. Kisha andika maneno 100–120 ukitaja ushahidi, uamuzi na jambo ambalo halijatatuliwa.",
     "status": "coming-soon",
-    "checkpoint": 4
+    "checkpoint": 4,
+    "contentVersion": 1,
+    "assignmentVersion": 1,
+    "submissionEnabled": false
   }
 ];
 export const SWAHILI_B2_PILOT = {

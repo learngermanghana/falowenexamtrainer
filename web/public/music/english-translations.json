@@ -10865,7 +10865,7 @@
     },
     {
       "source": "course-draft",
-      "objectKey": "music/b1/day-03/Wo ein Wille ist.mp3",
+      "objectKey": "music/b1/day-03/Träume warten auf mich.mp3",
       "level": "B1",
       "day": 3,
       "assignmentKey": "B1-1.3",
@@ -10886,6 +10886,22 @@
         {
           "de": "doch ich ließ den Kopf nicht hängen.",
           "en": "but I did not lose heart."
+        },
+        {
+          "de": "Wo ein Wille ist, ist auch ein Weg,",
+          "en": "Where there's a will, there's a way,"
+        },
+        {
+          "de": "auch wenn mir vieles im Wege steht.",
+          "en": "even when many obstacles stand in my way."
+        },
+        {
+          "de": "Ich gebe nicht auf, ich glaube an mich,",
+          "en": "I won't give up; I believe in myself,"
+        },
+        {
+          "de": "denn meine Träume warten auf mich.",
+          "en": "because my dreams are waiting for me."
         },
         {
           "de": "Wo ein Wille ist, ist auch ein Weg,",
@@ -10952,28 +10968,28 @@
           "en": "because my dreams are waiting for me."
         },
         {
-          "de": "Meine Mühe hat sich ausgezahlt,",
-          "en": "My efforts have paid off,"
+          "de": "Wo ein Wille ist, ist auch ein Weg,",
+          "en": "Where there's a will, there's a way,"
         },
         {
-          "de": "ich habe nie den Mut verloren.",
-          "en": "I never lost courage."
+          "de": "auch wenn mir vieles im Wege steht.",
+          "en": "even when many obstacles stand in my way."
         },
         {
-          "de": "Heute bin ich stolz auf mich,",
-          "en": "Today I am proud of myself,"
+          "de": "Ich gebe nicht auf, ich glaube an mich,",
+          "en": "I won't give up; I believe in myself,"
         },
         {
-          "de": "das ist meine Erfolgsgeschichte.",
-          "en": "this is my success story."
+          "de": "denn meine Träume warten auf mich.",
+          "en": "because my dreams are waiting for me."
         },
         {
-          "de": "Oh, jeder Traum hat seinen Preis,",
-          "en": "Oh, every dream comes at a price,"
+          "de": "Träume warten auf mich …",
+          "en": "Dreams are waiting for me …"
         },
         {
-          "de": "doch wer nicht aufgibt, kommt ans Ziel.",
-          "en": "but those who don't give up reach their goal."
+          "de": "Oh, Träume warten auf mich …",
+          "en": "Oh, dreams are waiting for me …"
         }
       ],
       "vocabulary": [
@@ -11000,10 +11016,6 @@
         {
           "de": "sein Leben selbst in die Hand nehmen",
           "en": "to take charge of one's life"
-        },
-        {
-          "de": "sich auszahlen",
-          "en": "to pay off"
         }
       ]
     }

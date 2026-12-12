@@ -128,9 +128,10 @@ test('B1 Day 1 retires the earlier take and serves the new recording’s estimat
 test('B1 Day 3 replaces the old recording without inheriting its timings', () => {
  const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
  const oldKey='music/b1/day-03/Ein kleiner Erfolg.mp3';
- const key='music/b1/day-03/Wo ein Wille ist.mp3';
- const id='r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM';
+ const key='music/b1/day-03/Träume warten auf mich.mp3';
+ const id='r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz';
  assert.equal(musicTrackFromKey(oldKey),null);
+ assert.equal(musicTrackFromKey("music/b1/day-03/Wo ein Wille ist.mp3"),null);
  assert.equal(musicTrackFromKey(key).id,id);
  assert.equal(musicKeyFromAutoId(id),key);
  const catalog=require('../web/public/music/catalog.json');
@@ -147,12 +148,16 @@ test('B1 Day 3 replaces the old recording without inheriting its timings', () =>
 
 test('B1 Day 3 lyrics API returns exact bilingual reference without fabricated timing', async () => {
  const result=res();
- const key='music/b1/day-03/Wo ein Wille ist.mp3';
- await createLyricsHandler({env:{}})({method:'GET',query:{track:'r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM'}},result);
+ const key='music/b1/day-03/Träume warten auf mich.mp3';
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:'r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz'}},result);
  assert.equal(result.code,200);
  assert.equal(result.body.objectKey,key);
  assert.equal(result.body.referenceOnly,true);
  assert.equal(result.body.cues.length,0);
- assert.equal(lyricLines(result.body.lyrics).length,26);
+ const sections=result.body.lyrics.split(/\n\n(?=\[)/).map(lyricLines);
+ assert.deepEqual(sections.map(lines=>lines.length),[4,8,8,8,2]);
+ assert.deepEqual(sections[1],sections[3]);
+ assert.deepEqual(sections[1].slice(0,4),sections[1].slice(4));
+ assert.doesNotMatch(result.body.lyrics,/Meine Mühe/);
  assert.deepEqual(result.body.englishTranslation.lines.map(line=>line.de),lyricLines(result.body.lyrics));
 });
