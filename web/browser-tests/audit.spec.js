@@ -16,6 +16,7 @@ const engines = [
   ["A1 visual", ".a1-visual-game"],
   ["A1 speaking", ".a1-speaking-studio"],
   ["A1 challenge", ".a1-active-mission"],
+  ["A2 focused story", "[data-focused-a2]"],
   ["A2 visual", ".a2-visual-mission"],
   ["A2 planning", ".planning-mission"],
   ["railway", ".rail-journey"],
