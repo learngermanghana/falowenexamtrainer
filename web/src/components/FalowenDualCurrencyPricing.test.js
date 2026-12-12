@@ -1,10 +1,20 @@
 import fs from "fs";
 import path from "path";
+import { approximateEur, indicativeCurrencyText } from "../lib/falowenFxRate";
 
 const project = path.resolve(__dirname, "..", "..", "..");
 const read = (relative) => fs.readFileSync(path.join(project, relative), "utf8");
 
-describe("Falowen displays dollars without changing cedi payment amounts", () => {
+describe("Falowen displays euros and dollars without changing cedi payment amounts", () => {
+  it("calculates both estimates from a shared quote and omits unavailable rates", () => {
+    const quote = { usdToGhs: 12, ghsToEur: 0.075 };
+    expect(approximateEur(2000, quote)).toBe("€150.00");
+    expect(indicativeCurrencyText(2000, quote)).toContain("€150.00 EUR");
+    expect(indicativeCurrencyText(2000, quote)).toContain("USD");
+    expect(indicativeCurrencyText(2000, { usdToGhs: 12 })).not.toContain("EUR");
+    expect(indicativeCurrencyText(2000, null)).toBe("");
+    expect(indicativeCurrencyText(null, quote)).toBe("");
+  });
   it("serves one cached public rate, never a rate per visitor", () => {
     const source = read("functions/functionz/publicFxRates.js");
     expect(source).toContain('const DAY_MS = 24 * 60 * 60 * 1000');
