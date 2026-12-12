@@ -1,8 +1,27 @@
 {
-  "version": 20,
-  "updated": "2026-12-11",
+  "version": 21,
+  "updated": "2026-12-12",
   "description": "Teacher-approved published course music. Strictly music/ R2 keys; no private Hören recordings or storage credentials.",
   "tracks": [
+    {
+      "id": "r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM",
+      "title": "Wo ein Wille ist",
+      "level": "B1",
+      "day": 3,
+      "assignmentKey": "B1-1.3",
+      "topic": "Erfolgsgeschichten",
+      "type": "Learning song",
+      "language": "German",
+      "genre": "West African Highlife / Afro-Soul",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/b1/day-03/Wo ein Wille ist.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
     {
       "id": "r2-b1-day-21-b64_RGFzIGlzdCBtZWluZSBaZWl0Lm1wMw",
       "title": "Das ist meine Zeit",
