@@ -45,6 +45,7 @@ async function room({nativeShare,clipboardFails=false,multiple=false}={}){
  const track=catalog.tracks[0];
  const dom=new JSDOM(read('web/public/music/index.html'),{url:'https://music.falowen.app/?track='+track.id,runScripts:'outside-only'});
  const w=dom.window;
+ w.HTMLElement.prototype.scrollIntoView = () => {};
  Object.assign(w,{friendSongKey,friendGrammar,friendGrammarParts,coverForTrack,resolveRecordingLesson,songStoryForTrack,buildPlaybackQueue,advancePlaybackQueue,lyricLines,validateCues,activeLyricIndex,matchingEnglishTranslation,matchingDraftEnglishTranslation,matchingTranscriptEnglishTranslation,matchMedia:()=>({matches:true}),fetch:async url=>({ok:true,json:async()=>String(url).includes('catalog.json')?{tracks:multiple?catalog.tracks.filter(row=>!row.retired):[track]}:String(url).includes('music-library')?{ok:true,tracks:[]}:String(url).includes('english-translations')?{recordings:[],drafts:[]}:String(url).includes('song-stories')?{byObjectKey:{},byTrackId:{}}:{lessons:{},recordings:[],tracks:[]}})});
  const copied=[];Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{if(clipboardFails)throw Error('denied');copied.push(value);}}});
  if(nativeShare)w.navigator.share=nativeShare;
@@ -108,4 +109,49 @@ test('back/forward recognises base64 IDs in older HTML song links',async()=>{
  w.dispatchEvent(new w.PopStateEvent('popstate'));
  assert.equal(w.document.getElementById('detail-title').textContent,track.title);
  assert.ok(w.document.getElementById('audio').paused);dom.window.close();
+});
+
+test('three distinct discovery cards use artwork, existing stories and direct lyrics actions',async()=>{
+ const {dom,w}=await room({multiple:true});const d=w.document;
+ const cards=[...d.querySelectorAll('#featured-cards .featured-card')];
+ assert.equal(cards.length,3);
+ assert.equal(new Set(cards.map(card=>card.dataset.trackId)).size,3);
+ assert.ok(cards.every(card=>card.querySelector('img')?.getAttribute('src') && card.querySelector('.featured-story').textContent));
+ assert.equal(d.getElementById('featured-play'),null);
+ assert.equal(d.getElementById('detail-favorite'),null);
+ cards[0].querySelector('.featured-card-lyrics').click();
+ assert.equal(d.getElementById('audio').dataset.trackId,cards[0].dataset.trackId);
+ assert.equal(d.getElementById('detail-lyrics').hidden,false);
+ assert.equal(d.querySelector('[data-tab="lyrics"]').getAttribute('aria-pressed'),'true');
+ dom.window.close();
+});
+test('now-playing title and cover reopen lyrics without replacing audio or restarting playback',async()=>{
+ const {dom,w,track}=await room({multiple:true});const d=w.document;
+ const audio=d.getElementById('audio');
+ let plays=0;audio.play=()=>{plays++;return Promise.resolve();};
+ d.getElementById('detail-play').click();
+ assert.equal(plays,1);
+ const src=audio.src;audio.currentTime=42;
+ d.getElementById('back-library').click();
+ d.getElementById('now-playing-link').click();
+ assert.equal(d.getElementById('song-detail').hidden,false);
+ assert.equal(d.getElementById('detail-lyrics').hidden,false);
+ assert.equal(audio.src,src);
+ assert.equal(audio.currentTime,42);
+ assert.equal(plays,1);
+ d.getElementById('back-library').click();
+ d.getElementById('player-cover').click();
+ assert.equal(d.getElementById('detail-title').textContent,track.title);
+ assert.equal(d.getElementById('detail-lyrics').hidden,false);
+ assert.equal(audio.currentTime,42);
+ assert.equal(plays,1);
+ dom.window.close();
+});
+test('lyrics access stays visible when a recording has no published lyrics',async()=>{
+ const {dom,w}=await room();const d=w.document;
+ d.getElementById('detail-lyrics-open').click();
+ assert.equal(d.getElementById('detail-lyrics').hidden,false);
+ assert.match(d.getElementById('lyrics-text').textContent,/not available yet/);
+ assert.equal(d.getElementById('follow-lyrics').disabled,true);
+ dom.window.close();
 });
