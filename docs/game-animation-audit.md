@@ -1,5 +1,7 @@
 # Falowen game animation coverage
 
+Learner games show a temporary, non-blocking toast for answer feedback and completion, even with sound muted. Open-ended story choices acknowledge the action without awarding points.
+
 Reference releases are [learner PR #3999](https://github.com/learngermanghana/falowenexamtrainer/pull/3999) and [classroom PR #1936](https://github.com/learngermanghana/falowenadmin/pull/1936).
 
 The inventory covers **161 learner registrations** in desktop and emulated mobile Chromium. Each row records the first click or tap only. Separate engine tests exercise rendered animation and gameplay in representative missions. Later rounds, installed device voices, authenticated production routes, and physical devices have limited or no coverage in this audit.
