@@ -143,3 +143,16 @@ test('B1 Day 3 replaces the old recording without inheriting its timings', () =>
  assert.deepEqual(translation.lines.map(t=>t.de),draft.lyrics.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!/^\[.*\]$/.test(s)));
  assert.ok(!require('../web/public/music/estimated-timings.json').recordings.some(t=>t.objectKey===oldKey||t.objectKey===key));
 });
+
+
+test('B1 Day 3 lyrics API returns exact bilingual reference without fabricated timing', async () => {
+ const result=res();
+ const key='music/b1/day-03/Wo ein Wille ist.mp3';
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:'r2-b1-day-03-b64_V28gZWluIFdpbGxlIGlzdC5tcDM'}},result);
+ assert.equal(result.code,200);
+ assert.equal(result.body.objectKey,key);
+ assert.equal(result.body.referenceOnly,true);
+ assert.equal(result.body.cues.length,0);
+ assert.equal(lyricLines(result.body.lyrics).length,26);
+ assert.deepEqual(result.body.englishTranslation.lines.map(line=>line.de),lyricLines(result.body.lyrics));
+});
