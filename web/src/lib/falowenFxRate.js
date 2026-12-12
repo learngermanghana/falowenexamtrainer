@@ -43,3 +43,16 @@ export const approximateUsd = (ghs, quote) => {
     minimumFractionDigits: 2, maximumFractionDigits: 2
   });
 };
+
+// Both estimates use the same display-only daily quote. Missing EUR never blocks GHS checkout.
+export const approximateEur = (ghs, quote) => {
+  const value = Number(ghs);
+  const rate = Number(quote?.ghsToEur);
+  if (ghs == null || !Number.isFinite(value) || value < 0 || !Number.isFinite(rate) || rate <= 0) return null;
+  return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value * rate);
+};
+
+export const indicativeCurrencyText = (ghs, quote) => [
+  approximateEur(ghs, quote) ? `≈ ${approximateEur(ghs, quote)} EUR` : "",
+  approximateUsd(ghs, quote) ? `≈ ${approximateUsd(ghs, quote)} USD` : "",
+].filter(Boolean).join(" · ");
