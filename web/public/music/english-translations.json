@@ -8219,84 +8219,6 @@
     },
     {
       "source": "course-draft",
-      "objectKey": "music/b1/day-03/Ein kleiner Erfolg.mp3",
-      "level": "B1",
-      "day": 3,
-      "assignmentKey": "B1-1.3",
-      "draftTitle": "Mein erster kleiner Erfolg",
-      "lines": [
-        {
-          "de": "Als Sara ihren ersten Kurs begann,",
-          "en": "When Sara started her first class,"
-        },
-        {
-          "de": "konnte sie kaum einen Satz sagen.",
-          "en": "she could barely say a sentence."
-        },
-        {
-          "de": "Sie machte Fehler und schämte sich,",
-          "en": "She made mistakes and felt embarrassed,"
-        },
-        {
-          "de": "obwohl sie jeden Abend fleißig übte.",
-          "en": "although she practised hard every evening."
-        },
-        {
-          "de": "Ein kleiner Erfolg verändert viel,",
-          "en": "A little success changes a lot,"
-        },
-        {
-          "de": "auch wenn noch nicht alles gelingt.",
-          "en": "even if not everything works yet."
-        },
-        {
-          "de": "Ich bleibe dran und glaube an mich.",
-          "en": "I keep going and believe in myself."
-        },
-        {
-          "de": "Eines Tages hielt sie einen kurzen Vortrag.",
-          "en": "One day, she gave a short presentation."
-        },
-        {
-          "de": "Sie zitterte, doch sie sprach bis zum Schluss.",
-          "en": "She was shaking, but spoke to the end."
-        },
-        {
-          "de": "Die Gruppe hörte aufmerksam zu.",
-          "en": "The group listened attentively."
-        },
-        {
-          "de": "Danach sagte jemand: Das hast du gut gemacht.",
-          "en": "Afterwards, someone said: You did that well."
-        },
-        {
-          "de": "Ein kleiner Erfolg verändert viel,",
-          "en": "A little success changes a lot,"
-        },
-        {
-          "de": "auch wenn noch nicht alles gelingt.",
-          "en": "even if not everything works yet."
-        },
-        {
-          "de": "Ich bleibe dran und glaube an mich.",
-          "en": "I keep going and believe in myself."
-        },
-        {
-          "de": "Sara ging lächelnd nach Hause.",
-          "en": "Sara went home smiling."
-        },
-        {
-          "de": "Sie wusste, dass Übung wirklich hilft.",
-          "en": "She knew that practice really helps."
-        },
-        {
-          "de": "Mit Falowen wachsen meine Sätze und mein Mut.",
-          "en": "With Falowen, my sentences and my courage grow."
-        }
-      ]
-    },
-    {
-      "source": "course-draft",
       "objectKey": "music/b1/day-07/Unser Mittelweg.mp3",
       "level": "B1",
       "day": 7,
@@ -10938,6 +10860,150 @@
         {
           "de": "sich Zeit nehmen",
           "en": "to take one's time"
+        }
+      ]
+    },
+    {
+      "source": "course-draft",
+      "objectKey": "music/b1/day-03/Wo ein Wille ist.mp3",
+      "level": "B1",
+      "day": 3,
+      "assignmentKey": "B1-1.3",
+      "draftTitle": "Wo ein Wille ist",
+      "lines": [
+        {
+          "de": "Ich hatte einen großen Traum,",
+          "en": "I had a big dream,"
+        },
+        {
+          "de": "doch viele glaubten an mich kaum.",
+          "en": "but hardly anyone believed in me."
+        },
+        {
+          "de": "Ich musste oft von vorne anfangen,",
+          "en": "I often had to start all over again,"
+        },
+        {
+          "de": "doch ich ließ den Kopf nicht hängen.",
+          "en": "but I did not lose heart."
+        },
+        {
+          "de": "Wo ein Wille ist, ist auch ein Weg,",
+          "en": "Where there's a will, there's a way,"
+        },
+        {
+          "de": "auch wenn mir vieles im Wege steht.",
+          "en": "even when many obstacles stand in my way."
+        },
+        {
+          "de": "Ich gebe nicht auf, ich glaube an mich,",
+          "en": "I won't give up; I believe in myself,"
+        },
+        {
+          "de": "denn meine Träume warten auf mich.",
+          "en": "because my dreams are waiting for me."
+        },
+        {
+          "de": "Ich ging durch Höhen und Tiefen,",
+          "en": "I went through highs and lows,"
+        },
+        {
+          "de": "während andere noch schliefen.",
+          "en": "while others were still asleep."
+        },
+        {
+          "de": "Ich biss die Zähne zusammen,",
+          "en": "I gritted my teeth and persevered,"
+        },
+        {
+          "de": "auch wenn neue Zweifel kamen.",
+          "en": "even when new doubts arose."
+        },
+        {
+          "de": "Ich sprang über meinen Schatten,",
+          "en": "I overcame my fears,"
+        },
+        {
+          "de": "statt auf bessere Zeiten zu warten.",
+          "en": "instead of waiting for better times."
+        },
+        {
+          "de": "Ich nahm mein Leben selbst in die Hand,",
+          "en": "I took my life into my own hands,"
+        },
+        {
+          "de": "bis ich endlich meinen Weg fand.",
+          "en": "until I finally found my way."
+        },
+        {
+          "de": "Wo ein Wille ist, ist auch ein Weg,",
+          "en": "Where there's a will, there's a way,"
+        },
+        {
+          "de": "auch wenn mir vieles im Wege steht.",
+          "en": "even when many obstacles stand in my way."
+        },
+        {
+          "de": "Ich gebe nicht auf, ich glaube an mich,",
+          "en": "I won't give up; I believe in myself,"
+        },
+        {
+          "de": "denn meine Träume warten auf mich.",
+          "en": "because my dreams are waiting for me."
+        },
+        {
+          "de": "Meine Mühe hat sich ausgezahlt,",
+          "en": "My efforts have paid off,"
+        },
+        {
+          "de": "ich habe nie den Mut verloren.",
+          "en": "I never lost courage."
+        },
+        {
+          "de": "Heute bin ich stolz auf mich,",
+          "en": "Today I am proud of myself,"
+        },
+        {
+          "de": "das ist meine Erfolgsgeschichte.",
+          "en": "this is my success story."
+        },
+        {
+          "de": "Oh, jeder Traum hat seinen Preis,",
+          "en": "Oh, every dream comes at a price,"
+        },
+        {
+          "de": "doch wer nicht aufgibt, kommt ans Ziel.",
+          "en": "but those who don't give up reach their goal."
+        }
+      ],
+      "vocabulary": [
+        {
+          "de": "den Kopf nicht hängen lassen",
+          "en": "not to lose heart"
+        },
+        {
+          "de": "Wo ein Wille ist, ist auch ein Weg.",
+          "en": "Where there's a will, there's a way."
+        },
+        {
+          "de": "durch Höhen und Tiefen gehen",
+          "en": "to go through highs and lows"
+        },
+        {
+          "de": "die Zähne zusammenbeißen",
+          "en": "to grit one's teeth and persevere"
+        },
+        {
+          "de": "über seinen Schatten springen",
+          "en": "to overcome one's inhibitions"
+        },
+        {
+          "de": "sein Leben selbst in die Hand nehmen",
+          "en": "to take charge of one's life"
+        },
+        {
+          "de": "sich auszahlen",
+          "en": "to pay off"
         }
       ]
     }
@@ -13906,78 +13972,6 @@
         {
           "de": "Gespräch",
           "en": "conversation matters."
-        }
-      ]
-    },
-    {
-      "objectKey": "music/b1/day-03/Ein kleiner Erfolg.mp3",
-      "recordingSha256": "5ea00a32422c74d91b4b6c30ff7d1d6a5d2d11b3ba04cd3713f1d23867a82f52",
-      "source": "automatic-transcript",
-      "translationMethod": "Assistant-authored English of the displayed automatic German transcript; unclear source fragments are marked, not audio-verified.",
-      "lines": [
-        {
-          "de": "Als Sauer ihren ersten Kurs begann,",
-          "en": "When Sauer [unclear name] began her first course,"
-        },
-        {
-          "de": "konnte sie kaum meinen Satz sagen,",
-          "en": "she could barely say my sentence [unclear transcript],"
-        },
-        {
-          "de": "sie machte Fehler und schämte sich obwohl sie",
-          "en": "she made mistakes and felt ashamed, although she"
-        },
-        {
-          "de": "jeden Abend fleißig übte Ein kleiner Erfolg verändert",
-          "en": "practised diligently every evening. A small success changes"
-        },
-        {
-          "de": "viel, auch wenn noch nicht alles geliebt Ich",
-          "en": "a lot, even if not everything is loved yet [unclear transcript]. I"
-        },
-        {
-          "de": "bleibe dran und glaube an mich",
-          "en": "keep going and believe in myself."
-        },
-        {
-          "de": "Eines Tages hielt sie einen kurzen Vortrag, sie",
-          "en": "One day she gave a short presentation. She"
-        },
-        {
-          "de": "zitterte doch sich brach bis zum Schluss Die",
-          "en": "trembled but spoke [unclear transcript] until the end. The"
-        },
-        {
-          "de": "Gruppe hörte aufmerksam zu, danach sagte jemand, das",
-          "en": "group listened attentively. Afterwards someone said"
-        },
-        {
-          "de": "hast du gut gemacht Ein kleiner Erfolg verändert",
-          "en": "you did that well. A small success changes"
-        },
-        {
-          "de": "viel Auch wenn noch nicht alles gelingt Ich",
-          "en": "a lot. Even if not everything works yet, I"
-        },
-        {
-          "de": "bleibe dran",
-          "en": "keep going"
-        },
-        {
-          "de": "Und glaube an mich",
-          "en": "and believe in myself."
-        },
-        {
-          "de": "Sarah ging löschen nach Hause Sie wusste das",
-          "en": "Sarah went [unclear transcript] home. She knew that"
-        },
-        {
-          "de": "Übung geglichen Mit verloren Wachsern Mine is it's",
-          "en": "[unclear transcript: practice …]"
-        },
-        {
-          "de": "all my mood",
-          "en": "[unclear transcript: all my mood]"
         }
       ]
     },
