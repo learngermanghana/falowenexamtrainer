@@ -146,6 +146,7 @@
     const notice=add(details,"p","uc-muted","");notice.setAttribute("role","status");
     copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText([c.title,dates(c),meetings(c)+" ("+zone(c)+")",fee(c),estimates(c),new URL(brochureUrl(c),location.origin).href].join("\n"));notice.textContent="Class details copied.";}catch{notice.textContent="Please copy the class details manually.";}});
     add(details,"p","uc-muted","Register for Kiswahili through the Falowen signup page. All fees are in Ghana cedis; EUR and USD are indicative conversions. Contact admissions for payment and enrolment support.");
+    window.FalowenBrochureVideo?.mountAfter(details, "swahili");
     language="swahili";placement(content);
   }
   function showCatalogue(data,rows) {

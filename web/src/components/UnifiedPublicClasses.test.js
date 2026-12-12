@@ -3,6 +3,7 @@ import path from "path";
 import {waitFor,fireEvent,screen} from "@testing-library/dom";
 
 const source=fs.readFileSync(path.resolve(__dirname,"../../public/classes/unified-catalogue.js"),"utf8");
+const videoSource=fs.readFileSync(path.resolve(__dirname,"../../public/classes/brochure-video.js"),"utf8");
 const common={level:"A1",publicVisible:true,registrationOpen:true,startDate:"2099-01-07",endDate:"2099-03-18",status:"upcoming",meetingDays:[{day:"Thursday",startTime:"19:00",endTime:"20:00"}]};
 const german={...common,slug:"a1-freiburg",title:"A1 Freiburg",language:"German",timezone:"Africa/Accra",tuitionGhs:3000};
 const swahili={...common,slug:"swahili-a1-dar",title:"Kiswahili A1 Dar",language:"Swahili",timezone:"Europe/Berlin"};
@@ -13,13 +14,15 @@ function mount(url,data=catalogue){
  window.FalowenUnifiedCatalogueMode=true;
  window.FalowenLoadClassCatalog=jest.fn().mockResolvedValue(data);
  window.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({usdToGhs:12})});
+ window.eval(videoSource);
  window.eval(source);
 }
-afterEach(()=>{delete window.fetch;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
+afterEach(()=>{delete window.FalowenBrochureVideo;delete window.fetch;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
 
 test("both languages use one catalogue and filter placement links and use Kiswahili registration",async()=>{
  mount("/classes/");
  await screen.findByRole("heading",{name:"Kiswahili A1 Dar"});
+ expect(document.getElementById("falowenBrochureVideo")).toBeNull();
  expect(screen.getByRole("heading",{name:"A1 Freiburg"})).toBeTruthy();
  expect(screen.queryByText("Private Hamburg")).toBeNull();
  expect(screen.queryByText("Closed class")).toBeNull();
@@ -47,6 +50,14 @@ test.each(["/classes/swahili/swahili-a1-dar/","/classes/#swahili-a1-dar","/class
  expect(screen.getByText(/Class time zone: Europe\/Berlin/)).toBeTruthy();
  expect(screen.getByRole("link",{name:"Register"}).getAttribute("href")).toContain("program=swahili");
  expect(screen.getByRole("button",{name:"Download brochure"})).toBeTruthy();
+ const video=document.getElementById("falowenBrochureVideo");
+ expect(video.previousElementSibling.querySelector("#downloadBrochureButton")).toBeTruthy();
+ expect(video).toHaveTextContent("Supported by Learn Swahili with Doctor Ruth.");
+ expect(video.querySelector("img")).toHaveAttribute("src","/classes/brochure-video-kiswahili.jpg");
+ expect(video.querySelector("iframe")).toBeNull();
+ fireEvent.click(screen.getByRole("button",{name:"Play: Learn Kiswahili with Falowen"}));
+ expect(video.querySelector("iframe")).toHaveAttribute("src","https://www.youtube-nocookie.com/embed/FPVNvowPoEg?autoplay=1&playsinline=1&rel=0");
+ expect(video.querySelector("a")).toHaveAttribute("href","https://www.youtube.com/watch?v=FPVNvowPoEg");
  expect(window.FalowenPublicBrochureData()).toMatchObject({language:"Kiswahili",full:"GHS 3,000",timezone:"Europe/Berlin"});
  await screen.findByText(/250\.00 USD/);
  expect(screen.getByRole("link",{name:"Enquire on WhatsApp"}).getAttribute("href")).toContain("wa.me");
@@ -55,6 +66,7 @@ test("unpublished class detail fails closed",async()=>{
  mount("/classes/swahili/private/");
  await screen.findByRole("heading",{name:"Class unavailable"});
  expect(screen.queryByText("Private Hamburg")).toBeNull();
+ expect(document.getElementById("falowenBrochureVideo")).toBeNull();
 });
 test("fallback does not show unverified Swahili dates",async()=>{
  mount("/classes/?language=swahili",{...catalogue,catalogSource:"fallback"});

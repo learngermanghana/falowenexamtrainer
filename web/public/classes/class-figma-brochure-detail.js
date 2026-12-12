@@ -216,6 +216,7 @@
 
     document.body.insertBefore(nav, page);
     document.body.insertBefore(hero, page);
+    window.FalowenBrochureVideo?.mountAfter(hero, "german");
     window.__falowenFigmaBrochure = {
       update: function (course) {
         if (!course || !course.level) return;
