@@ -391,3 +391,7 @@ rebuilding the queue. The lyric tab remains accessible when no text is
 published and explains that limitation. Newly loaded lyrics and next-track
 navigation retain the selected learning tab when available. Existing recording,
 cue, translation and practice verification rules remain unchanged.
+
+## English coverage for the December music additions
+
+Seven missing exact-line translation packs were added: B1 Days 6, 13, 18 and 21, B2 Day 1 and C1 Days 4 and 5. Five are automatic transcript translations bound to the recording fingerprint; two are reference drafts bound to the exact recording key and assignment. Unclear recognition is marked in English rather than silently changing the German lyrics. Existing cue and review status remain unchanged. Coverage tests include the newer library estimate registry and explicitly published course drafts. No playback-time translation requests are introduced.

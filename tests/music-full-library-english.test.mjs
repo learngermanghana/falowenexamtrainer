@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { matchingTranscriptEnglishTranslation } from '../web/public/music/english-translations.js';
+import { matchingDraftEnglishTranslation, matchingTranscriptEnglishTranslation } from '../web/public/music/english-translations.js';
 const require = createRequire(import.meta.url);
 const translations = require('../web/public/music/english-translations.json');
-const estimates = require('../web/public/music/estimated-timings.json').recordings;
+const estimates = [
+  ...require('../web/public/music/estimated-timings.json').recordings,
+  ...require('../web/public/music/library-timing-estimates.json').recordings,
+];
 const approved = require('../web/public/music/approved-recording-lyrics.json').recordings;
 const { validateEstimate, withEnglishTranslation } = require('../server/musicLyrics.cjs');
 
@@ -27,4 +30,22 @@ test('every valid estimated recording has complete exact-line English, including
     checked++;
   }
   assert.ok(checked >= 40, `Unexpected coverage regression: ${checked}`);
+});
+
+test('every explicitly published course draft has exact-line English for the browser', () => {
+  const drafts = require('../web/public/music/studio-drafts.json').tracks;
+  let count = 0;
+  for (const row of drafts.filter(item => item.recordingObjectKey && (item.publishUntimedReference || item.publishEstimatedReference))) {
+    const track = {objectKey:row.recordingObjectKey,level:row.level,day:row.day};
+    const pack = {referenceOnly:true,lyrics:row.lyrics,assignmentKey:row.assignmentKey,draftTitle:row.title};
+    const translation = matchingDraftEnglishTranslation(translations,track,pack);
+    // A recording-bound translation with identical text also works via the API.
+    const api = withEnglishTranslation({...pack,objectKey:track.objectKey});
+    assert.ok(translation || api.englishTranslation,track.objectKey);
+    const lines = row.lyrics.replace(/\\n/g,'\n').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!/^\[.*\]$/.test(s));
+    assert.deepEqual((translation || api.englishTranslation).lines.map(x=>x.de),lines,track.objectKey);
+    if(translation) assert.equal(matchingDraftEnglishTranslation(translations,track,{...pack,lyrics:pack.lyrics+'\nChanged words'}),null);
+    count++;
+  }
+  assert.ok(count>=17);
 });
