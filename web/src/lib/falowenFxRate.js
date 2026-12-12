@@ -52,7 +52,7 @@ export const approximateEur = (ghs, quote) => {
   return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value * rate);
 };
 
-export const indicativeCurrencyText = (ghs, quote) => [
+export const indicativeCurrencyText = (ghs, quote) => ghs == null ? "" : [
   approximateEur(ghs, quote) ? `≈ ${approximateEur(ghs, quote)} EUR` : "",
   approximateUsd(ghs, quote) ? `≈ ${approximateUsd(ghs, quote)} USD` : "",
 ].filter(Boolean).join(" · ");
