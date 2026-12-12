@@ -133,7 +133,7 @@ test("C1 Day 3 has four focused screens and no expandable panels or text inputs"
     await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
     await game.getByRole("button",{name:"Antwort bestätigen"}).click();
     await expect(game.getByRole("status",{name:"Folge deiner Entscheidung"})).toBeFocused();
-    await expect(game.getByRole("button")).toHaveCount(1);
+    await expect(game.locator(".actions .command-primary")).toHaveCount(1);
     await game.getByRole("button",{name:action,exact:true}).click();
   }
   await expect(game.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeFocused();
@@ -230,17 +230,20 @@ test("B2 Day 22 confirms three decisions and walks to completion", async ({ page
   const game=page.locator("[data-b2-focused]");
   const answer=game.getByRole("button", {name:/Könnten Sie mir bis Freitag mitteilen/});
   await answer.click();
-  await walk(page, ".advanced-scene-view .game-motion-position", () => game.getByRole("button",{name:"Antwort bestätigen"}).click());
+  const actor=game.locator(".lukas");
+   const initial=await actor.evaluate(el=>parseFloat(getComputedStyle(el).left));
+   await game.getByRole("button",{name:"Antwort bestätigen"}).click();
+   await expect.poll(()=>actor.evaluate(el=>parseFloat(getComputedStyle(el).left))).toBeGreaterThan(initial+5);
   await expect(game.getByRole("button",{name:"Weiter",exact:true})).toBeVisible();
   await game.getByRole("button",{name:"Weiter",exact:true}).click();
   for(const action of ["Weiter","Bilanz ansehen"]){
     await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
     await game.getByRole("button",{name:"Antwort bestätigen"}).click();
-    await expect(game.getByRole("button")).toHaveCount(1);
+    await expect(game.locator(".actions .command-primary")).toHaveCount(1);
     await game.getByRole("button",{name:action,exact:true}).click();
   }
   await expect(game.getByRole("heading",{name:"Mission abgeschlossen!"})).toBeVisible();
-  await expect(page.locator(".advanced-game-scene .avatar-art")).toHaveAttribute("data-expression","happy");
+  await expect(game.locator(".world")).toHaveClass(/arrived/);
   await expect(game.locator("details,textarea,input,select")).toHaveCount(0);
 });
 
