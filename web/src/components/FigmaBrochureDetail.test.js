@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 
 const source = fs.readFileSync(path.resolve(__dirname, "../../public/classes/class-figma-brochure-detail.js"), "utf8");
+const videoSource = fs.readFileSync(path.resolve(__dirname, "../../public/classes/brochure-video.js"), "utf8");
 const css = fs.readFileSync(path.resolve(__dirname, "../../public/classes/class-figma-brochure-detail.css"), "utf8");
 
 test("published A1 and self-learning brochures render class-owned fees, modes, dates and links", () => {
@@ -21,11 +22,20 @@ test("published A1 and self-learning brochures render class-owned fees, modes, d
     ],
   };
   // JS executes against the same DOM/event API used by the public brochure.
+  window.eval(videoSource);
   Function(source)();
   window.currentBrochureCourse = a1;
   window.dispatchEvent(new CustomEvent("falowen:brochure-rendered", { detail: { course: a1 } }));
 
   expect(document.querySelectorAll("#figmaBrochureHero")).toHaveLength(1);
+  const video = document.getElementById("falowenBrochureVideo");
+  expect(video.previousElementSibling.id).toBe("figmaBrochureHero");
+  expect(video.querySelector("iframe")).toBeNull();
+  expect(video.querySelector("img")).toHaveAttribute("src", "/classes/brochure-video-german.jpg");
+  expect(video.querySelector("button")).toHaveAccessibleName("Play: Learn German with Falowen");
+  video.querySelector("button").click();
+  expect(video.querySelector("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/rBEsmVImPYo?autoplay=1&playsinline=1&rel=0");
+  expect(video.querySelector("a")).toHaveAttribute("href", "https://www.youtube.com/watch?v=rBEsmVImPYo");
   expect(document.getElementById("figmaBrochureCourse")).toHaveTextContent("A1 STUTTGART KLASSE");
   expect(document.getElementById("figmaBrochureHeading")).toHaveTextContent("Start speaking German with confidence.");
   expect(document.getElementById("figmaBrochurePrice")).toHaveTextContent("GHS 3,000");
@@ -52,6 +62,7 @@ test("published A1 and self-learning brochures render class-owned fees, modes, d
   window.currentBrochureCourse = b2;
   window.dispatchEvent(new CustomEvent("falowen:brochure-rendered", { detail: { course: b2 } }));
   expect(document.querySelectorAll("#figmaBrochureHero")).toHaveLength(1);
+  expect(document.querySelectorAll("#falowenBrochureVideo")).toHaveLength(1);
   expect(document.getElementById("figmaBrochureHeading")).toHaveTextContent("Learn German on your schedule.");
   expect(document.getElementById("figmaBrochureStatus")).toHaveTextContent("START ANYTIME");
   expect(document.getElementById("figmaBrochurePrice")).toHaveTextContent("GHS 2,500");
@@ -66,6 +77,7 @@ test("published A1 and self-learning brochures render class-owned fees, modes, d
   expect(css).toContain("body.figma-brochure-detail.figma-brochure-has-full-schedule #meeting-times-section");
   expect(css).toContain(".figma-brochure-hero-actions #downloadBrochureButton");
 
+  delete window.FalowenBrochureVideo;
   document.body.innerHTML = "";
   document.body.className = "";
   window.history.replaceState(null, "", "/");
@@ -102,4 +114,7 @@ test("detail presentation does not show on the public class chooser", () => {
   expect(source).toContain("event?.detail?.course || window.currentBrochureCourse");
   expect(source).toContain("target.origin === window.location.origin");
   expect(source).not.toContain("fetch(");
+  const page = fs.readFileSync(path.resolve(__dirname, "../../public/classes/index.html"), "utf8");
+  expect(page).toContain('/classes/brochure-video.js?v=1');
+  expect(page).not.toMatch(/<iframe/i);
 });

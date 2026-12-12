@@ -4,6 +4,7 @@ on:
     paths:
       - 'web/public/classes/**'
       - 'web/src/components/UnifiedPublicClasses.test.js'
+      - 'web/src/components/FigmaBrochureDetail.test.js'
       - 'web/src/components/Placement*.js'
       - 'web/src/components/Placement*.jsx'
       - 'functions/functionz/routes/publicClasses.js'
@@ -21,5 +22,5 @@ jobs:
       - run: node --test tests/public-swahili-classes.test.mjs
       - run: npm ci
         working-directory: web
-      - run: npx jest --runInBand src/components/UnifiedPublicClasses.test.js src/components/PlacementFunnelNextStep.program.test.jsx src/components/PlacementTestPage2026.test.jsx src/components/PlacementTestPage.figmaLayout.test.jsx src/components/ClassBrochurePublicExperience.test.js
+      - run: npx jest --runInBand src/components/UnifiedPublicClasses.test.js src/components/FigmaBrochureDetail.test.js src/components/PlacementFunnelNextStep.program.test.jsx src/components/PlacementTestPage2026.test.jsx src/components/PlacementTestPage.figmaLayout.test.jsx src/components/ClassBrochurePublicExperience.test.js
         working-directory: web
