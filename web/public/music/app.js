@@ -104,6 +104,7 @@ if (embedded && window.parent !== window && audio) {
 let selected = null;
 let category = "all";
 let featured = null;
+const featuredIdsByLanguage = new Map();
 const publishedLyrics = new Map();
 const lyricsRequests = new Set();
 let renderedCues = [];
@@ -155,15 +156,7 @@ function isFavorite(id) { return favorites.includes(id); }
 function toggleFavorite(id) {
   favorites = isFavorite(id) ? favorites.filter(value => value !== id) : [id, ...favorites].slice(0, 100);
   saveIds(FAV_KEY, favorites);
-  updateDetailFavorite();
   renderCatalog();
-}
-function updateDetailFavorite() {
-  const button = byId("detail-favorite");
-  if (!button) return;
-  const saved = Boolean(selected && isFavorite(selected.id));
-  button.textContent = saved ? "♥ Saved" : "♡ Save song";
-  button.setAttribute("aria-pressed", String(saved));
 }
 function rememberPlayed(id) {
   listeningHistory = [id, ...listeningHistory.filter(value => value !== id)].slice(0, 30);
@@ -348,6 +341,7 @@ function setPlayer(track, start = false) {
       photo.onerror=()=>{cover.replaceChildren();cover.textContent="♫";};cover.append(photo);}
   }
   byId("now-title").textContent = track.title;
+  for (const id of ["player-cover", "now-playing-link"]) byId(id).setAttribute("aria-label", "Open lyrics and words for " + track.title);
   byId("now-meta").textContent = [track.level === "ALL" ? "All levels" : track.level, track.day ? "Day " + track.day : track.type].join(" · ");
   byId("player-error").textContent = "";
   audio.playbackRate = Number(byId("speed").value) || 1;
@@ -362,26 +356,74 @@ function setPlayer(track, start = false) {
   }
 }
 function populateFeatured() {
-  featured = catalog.find(track => track.featured && track.category === "lesson") || catalog.find(track => track.category === "lesson") || catalog[0] || null;
-  document.querySelector(".hero-resume")?.remove();
+  const root = byId("featured-cards");
   const prompt = byId("featured-description");
-  if (featured) {
-    prompt.textContent = "Featured: " + featured.title + " · " + (featured.level === "ALL" ? featured.type : featured.level + " · Day " + featured.day) + ". Learn through the recording and a short activity.";
-    byId("featured-play").disabled = false;
-    byId("play-all").disabled = false;
-  } else {
-    prompt.textContent = "New approved songs will appear here.";
-    byId("featured-play").disabled = true;
-    byId("play-all").disabled = true;
+  // Choose without replacement from the existing published catalogue.
+  // Prefer curated song stories, then use the remaining approved lesson songs.
+  // Retain the picks during the initial discovery refresh and filter changes.
+  const saved = featuredIdsByLanguage.get(musicLanguage) || [];
+  const picks = saved.map(id => catalog.find(track => track.id === id)).filter(Boolean);
+  const used = new Set(picks.map(track => track.id));
+  const pool = catalog.filter(track => !used.has(track.id));
+  const groups = [pool.filter(track => storyForTrack(track).curated),
+    pool.filter(track => track.category === "lesson" && !storyForTrack(track).curated),
+    pool.filter(track => track.category !== "lesson" && !storyForTrack(track).curated)];
+  for (const group of groups) {
+    while (picks.length < 3 && group.length) {
+      const [track] = group.splice(Math.floor(Math.random() * group.length), 1);
+      if (!used.has(track.id)) { picks.push(track); used.add(track.id); }
+    }
   }
+  featuredIdsByLanguage.set(musicLanguage, picks.map(track => track.id));
+  featured = picks[0] || null;
+  root.replaceChildren();
+  for (const track of picks) {
+    const story = storyForTrack(track);
+    const card = el("article", "featured-card");
+    card.dataset.trackId = track.id;
+    const imageLink = el("a", "featured-art");
+    const href = songUrl(track);
+    imageLink.href = href.pathname + href.search;
+    imageLink.setAttribute("aria-label", "Read lyrics and story for " + track.title);
+    imageLink.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault(); openSongLyrics(track);
+    });
+    const src = coverForTrack(track);
+    const fallback = el("span", "featured-art-fallback", "♫");
+    fallback.setAttribute("aria-hidden", "true");
+    imageLink.append(fallback);
+    if (src) {
+      const photo = el("img", "featured-photo");
+      photo.src = src; photo.alt = ""; photo.width = 900; photo.height = 600;
+      photo.loading = "lazy";
+      photo.onerror = () => { photo.remove(); fallback.hidden = false; };
+      fallback.hidden = true; imageLink.append(photo);
+    }
+    const meta = el("span", "featured-kicker", track.level === "ALL" ? track.type : track.level + " · Day " + track.day);
+    imageLink.append(meta);
+    const body = el("div", "featured-body");
+    const title = el("h3", "", track.title);
+    const description = el("p", "featured-story", story.storyEn);
+    const actions = el("div", "featured-card-actions");
+    const play = el("button", "featured-card-play", "▶ Play");
+    play.type = "button"; play.setAttribute("aria-label", "Play " + track.title);
+    play.addEventListener("click", () => showSong(track, true, true, "lyrics"));
+    const lyrics = el("button", "featured-card-lyrics", "Lyrics & words ↗");
+    lyrics.type = "button"; lyrics.addEventListener("click", () => openSongLyrics(track));
+    actions.append(play, lyrics); body.append(title, description, actions); card.append(imageLink, body); root.append(card);
+  }
+  prompt.textContent = picks.length ? "" : "New approved songs will appear here.";
+  byId("play-all").disabled = !featured;
+  document.querySelector(".hero-resume")?.remove();
   try {
     const recentId = localStorage.getItem("falowen_music_recent");
     const recent = catalog.find(track => track.id === recentId);
     if (recent) {
       const resume = el("button", "hero-secondary hero-resume", "Continue: " + recent.title + " ↗");
       resume.type = "button";
-      resume.addEventListener("click", () => showSong(recent, false, true));
-      byId("featured-play").after(resume);
+      resume.addEventListener("click", () => openSongLyrics(recent));
+      byId("play-all").after(resume);
     }
   } catch {}
 }
@@ -509,7 +551,7 @@ function moveTrack(direction = 1) {
   if (document.hidden) {
     pendingBackgroundDetail = true;
   } else {
-    if (!byId("song-detail").hidden) renderDetail(track);
+    if (!byId("song-detail").hidden) renderDetail(track, activeDetailTab());
     history.replaceState({trackId: track.id}, "", songUrl(track).pathname + songUrl(track).search);
   }
 }
@@ -589,7 +631,7 @@ audio.addEventListener("ended", () => { if (!audio.loop) moveTrack(1); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !pendingBackgroundDetail || !selected) return;
   pendingBackgroundDetail = false;
-  if (!byId("song-detail").hidden) renderDetail(selected);
+  if (!byId("song-detail").hidden) renderDetail(selected, activeDetailTab());
   history.replaceState({trackId: selected.id}, "", songUrl(selected).pathname + songUrl(selected).search);
 });
 byId("next-track")?.addEventListener("click", () => moveTrack(1));
@@ -597,7 +639,7 @@ byId("previous-track")?.addEventListener("click", () => moveTrack(-1));
 function setTab(name) {
   if (!["listen", "lyrics", "practice"].includes(name)) return;
   const lesson = selected && lyricsFor(selected);
-  if (!lesson && name !== "listen") return;
+  if (!lesson && name === "practice") return;
   if (name !== "listen" && document.querySelector('[data-tab="' + name + '"]').hidden) return;
   if (name === "practice" && !lesson.practiceQuestions?.length && !lessonFor(selected)?.questions) return;
   document.querySelectorAll(".lesson-tabs button").forEach(button => {
@@ -730,7 +772,7 @@ async function loadPublishedLyrics(track) {
     publishedLyrics.set(track.id, data);
     if (selected?.id === track.id) {
       const tab = document.querySelector('.lesson-tabs button[aria-pressed="true"]')?.dataset.tab || "listen";
-      renderDetail(track); setTab(track.id === "swahili-a1-day-12" && tab === "listen" ? "lyrics" : tab);
+      if (!byId("song-detail").hidden) renderDetail(track, track.id === "swahili-a1-day-12" && tab === "listen" ? "lyrics" : tab);
     }
   } catch { lyricsRequests.delete(track.id); /* A manual refresh may retry. */ }
 }
@@ -805,14 +847,18 @@ function checkAnswers() {
     ? correct + " of " + questions.length + " correct. Practise again whenever you like."
     : answered + " of " + questions.length + " answered. Finish the remaining question(s).";
 }
-function renderBehindTheSong(track) {
-  const swahili = track.musicLanguage === "swahili";
-  const story = swahili && !editorialStories?.byObjectKey?.[track.objectKey] ? {
+function storyForTrack(track) {
+  const story = songStoryForTrack(track,editorialStories);
+  return track.musicLanguage === "swahili" && !story.curated ? {
     storyDe: "Sikiliza wimbo, kisha usome maneno yake.",
     storyEn: "Listen to the song, then read its lyrics.",
     focusDe: "Chagua mstari mmoja na ueleze maana yake.",
     focusEn: "Choose one line and explain what it means.",
-  } : songStoryForTrack(track,editorialStories);
+  } : story;
+}
+function renderBehindTheSong(track) {
+  const swahili = track.musicLanguage === "swahili";
+  const story = storyForTrack(track);
   byId("story-language-heading").textContent = swahili ? "Kuhusu wimbo" : "Die Idee hinter dem Song";
   byId("story-focus-heading").textContent = swahili ? "Utakachojifunza" : "Das lernst du";
   byId("story-language-heading").lang = byId("story-focus-heading").lang = swahili ? "sw" : "de";
@@ -822,7 +868,10 @@ function renderBehindTheSong(track) {
   byId("story-focus-de").textContent=story.focusDe;
   byId("story-focus-en").textContent=story.focusEn;
 }
-function renderDetail(track) {
+function activeDetailTab() {
+  return document.querySelector('.lesson-tabs button[aria-pressed="true"]')?.dataset.tab || "listen";
+}
+function renderDetail(track, preferredTab = null) {
   const lesson = lessonFor(track);
   const lyricPack = publishedLyrics.get(track.id) || (lesson?.assignmentKey === track.assignmentKey ? lesson : null) || referenceLyricsFor(track);
   const hasLyrics = Boolean(lyricPack?.lyrics);
@@ -837,7 +886,6 @@ function renderDetail(track) {
       detailCover.onerror=()=>{detailCover.hidden=true;};}}
 
   byId("song-detail").dataset.level = String(track.level || "all").toLowerCase();
-  updateDetailFavorite();
   byId("detail-meta").textContent = [track.topic, track.genre || track.type, track.language].join(" · ");
   renderBehindTheSong(track);
   byId("listen-prompt").textContent = hasLesson
@@ -863,7 +911,7 @@ function renderDetail(track) {
     : "Answer from the recording. These are free practice questions, not an exam score.";
   byId("lesson-vocabulary").hidden = !hasLesson;
   for (const tab of ["lyrics","practice"]) {
-    document.querySelector('[data-tab="' + tab + '"]').hidden = tab === "lyrics" ? !hasLyrics : !hasLesson && !hasSwahiliPractice;
+    document.querySelector('[data-tab="' + tab + '"]').hidden = tab === "practice" && !hasLesson && !hasSwahiliPractice;
   }
   if (hasSwahiliPractice) {
     renderSwahiliPractice(swahiliPractice);
@@ -876,14 +924,22 @@ function renderDetail(track) {
   }
   renderedCues = []; highlightedLine = -1;
   if (hasLyrics) renderLyrics(hasLesson ? {...lesson, ...lyricPack} : lyricPack);
+  else {
+    byId("lyrics-text").replaceChildren(el("p", "detail-note", "Lyrics are not available yet for this recording. You can keep listening."));
+    byId("follow-lyrics").disabled = true; byId("follow-lyrics").checked = false;
+    byId("show-english").disabled = true; byId("show-english").checked = false;
+    byId("follow-label").textContent = "Line highlighting unavailable";
+    byId("english-status").textContent = "";
+  }
   loadPublishedLyrics(track);
   byId("song-detail").hidden = false;
-  setTab(track.id === "swahili-a1-day-12" && hasLyrics ? "lyrics" : "listen");
+  const tab = preferredTab || (track.id === "swahili-a1-day-12" && hasLyrics ? "lyrics" : "listen");
+  setTab(tab === "practice" && !hasLesson && !hasSwahiliPractice ? "listen" : tab);
   document.title = track.title + " · Falowen Music";
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = "Listen to " + track.title + " on Falowen Music" + (hasLesson ? ", read German lyrics and practise listening." : ".");
 }
-function showSong(track, autoplay = false, navigate = true) {
+function showSong(track, autoplay = false, navigate = true, preferredTab = null) {
   if (selected?.id !== track.id) showEnglish = track.level === "A1";
   if (musicLanguage !== track.musicLanguage) {
     musicLanguage = track.musicLanguage;
@@ -892,11 +948,19 @@ function showSong(track, autoplay = false, navigate = true) {
   selected = track;
   // The marketing hero belongs to the discovery page, not the listening view.
   document.body.classList.add("song-detail-open");
-  rebuildPlaybackQueue(track);
-  setPlayer(track, autoplay);
-  renderDetail(track);
+  // Opening the already-playing song is navigation only: preserve its audio,
+  // position, speed, repeat and shuffle queue.
+  if (current?.id !== track.id || autoplay) {
+    rebuildPlaybackQueue(track);
+    setPlayer(track, autoplay);
+  }
+  renderDetail(track, preferredTab);
   if (navigate && location.pathname + location.search !== songUrl(track).pathname + songUrl(track).search) history.pushState({ trackId: track.id }, "", songUrl(track).pathname + songUrl(track).search);
-  byId("song-detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  byId(preferredTab === "lyrics" ? "detail-lyrics" : "song-detail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function openSongLyrics(track = current) {
+  if (!track) return;
+  showSong(track, false, true, "lyrics");
 }
 function closeDetail(navigate = true) {
   selected = null;
@@ -935,7 +999,6 @@ byId("clear").addEventListener("click", () => {
   genreInput.value = "";
   renderCatalog();
 });
-byId("featured-play").addEventListener("click", () => { if (featured) showSong(featured, true); });
 byId("play-all").addEventListener("click", () => {
   const first = featured || catalog[0];
   if (!first) return;
@@ -952,7 +1015,9 @@ byId("lyrics-next").addEventListener("click", () => setTab("practice"));
 byId("check-answers").addEventListener("click", checkAnswers);
 byId("share").addEventListener("click", () => shareCurrent(current || selected));
 byId("detail-share").addEventListener("click", () => shareCurrent(selected || current));
-byId("detail-favorite").addEventListener("click", () => { if (selected) toggleFavorite(selected.id); });
+byId("detail-lyrics-open").addEventListener("click", () => { if (selected) openSongLyrics(selected); });
+byId("now-playing-link").addEventListener("click", () => openSongLyrics(current));
+byId("player-cover").addEventListener("click", () => openSongLyrics(current));
 byId("follow-lyrics").addEventListener("change", () => { followLyrics=byId("follow-lyrics").checked; highlightedLine = -2; updateLyricHighlight(); });
 byId("show-english").addEventListener("change", () => {
   showEnglish = byId("show-english").checked;
@@ -1050,6 +1115,5 @@ Promise.all([
 }).catch(error => {
   byId("library-status").textContent = error.message;
   byId("song-count").textContent = "Unavailable";
-  byId("featured-play").disabled = true;
   byId("play-all").disabled = true;
 });
