@@ -296,7 +296,8 @@
           register.textContent = "Register now →";
           registerNav.textContent = "Register now →";
         }
-        priceNote.textContent = "Full fee in Ghana cedis. See fees, installment options and terms below.";
+        var estimates = cost > 0 && window.FalowenBrochureCurrencyEstimates?.(cost);
+        priceNote.textContent = (estimates ? estimates + " · indicative. " : "") + "Full fee in Ghana cedis. See fees, installment options and terms below.";
       }
     };
   }

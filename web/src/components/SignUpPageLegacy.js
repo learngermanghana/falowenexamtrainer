@@ -17,7 +17,7 @@ import { isPaymentsEnabled } from "../lib/featureFlags";
 import { useToast } from "../context/ToastContext";
 import PasswordGuidance from "./PasswordGuidance";
 import { formatCurrency } from "../lib/formatters";
-import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
+import { useFalowenUsdGhsRate, indicativeCurrencyText } from "../lib/falowenFxRate";
 import ProfessionalPrice from "./ProfessionalPrice";
 import {professionalCatalogue} from "../data/professionalIndustries";
 import "./SignupCourseChoices.css";
@@ -1109,12 +1109,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               },
               {
                 value: "full",
-                title: t("signupDetails.fullFeeTitle", { amount: `${formatMoney(tuitionFeeForLevel)}${approximateUsd(tuitionFeeForLevel, fxQuote) ? ` (≈ ${approximateUsd(tuitionFeeForLevel, fxQuote)} USD)` : ""}` }),
+                title: t("signupDetails.fullFeeTitle", { amount: `${formatMoney(tuitionFeeForLevel)}${indicativeCurrencyText(tuitionFeeForLevel, fxQuote) ? ` (${indicativeCurrencyText(tuitionFeeForLevel, fxQuote)})` : ""}` }),
                 copy: t("signupDetails.fullFeeDescription"),
               },
               {
                 value: "part",
-                title: t("signupDetails.partFeeTitle", { amount: `${formatMoney(MIN_INITIAL_PAYMENT)}${approximateUsd(MIN_INITIAL_PAYMENT, fxQuote) ? ` (≈ ${approximateUsd(MIN_INITIAL_PAYMENT, fxQuote)} USD)` : ""}` }),
+                title: t("signupDetails.partFeeTitle", { amount: `${formatMoney(MIN_INITIAL_PAYMENT)}${indicativeCurrencyText(MIN_INITIAL_PAYMENT, fxQuote) ? ` (${indicativeCurrencyText(MIN_INITIAL_PAYMENT, fxQuote)})` : ""}` }),
                 copy: t("signupDetails.partFeeDescription"),
               },
             ].map((option) => {
@@ -1146,6 +1146,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               );
             })}
           </div>
+          <small>EUR and USD are indicative estimates only. Tuition and Paystack charges remain in GHS; card exchange rates may differ.</small>
           <select
             id="initial-payment-amount"
             value={paymentOption}
@@ -1171,7 +1172,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             paystackLink={tuitionSummary.paystackLink}
             showPaymentAction={false}
             title={t("signupDetails.tuitionTitle")}
-            description={t("signupDetails.tuitionDescription", { level: selectedLevel, amount: `${formatMoney(tuitionSummary.tuitionFee)}${approximateUsd(tuitionSummary.tuitionFee, fxQuote) ? ` (≈ ${approximateUsd(tuitionSummary.tuitionFee, fxQuote)} USD)` : ""}` })}
+            description={t("signupDetails.tuitionDescription", { level: selectedLevel, amount: `${formatMoney(tuitionSummary.tuitionFee)}${indicativeCurrencyText(tuitionSummary.tuitionFee, fxQuote) ? ` (${indicativeCurrencyText(tuitionSummary.tuitionFee, fxQuote)})` : ""}` })}
           />
           </>}
           </>}

@@ -19,7 +19,7 @@ import { toDate, toDateMs } from "../lib/dateUtils";
 import { hasClearedBalance, normalizePaymentStatus } from "../lib/paymentStatus";
 import { shouldOfferTuitionPayment } from "../utils/tuitionPaymentVisibility";
 import { formatCurrency } from "../lib/formatters";
-import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
+import { useFalowenUsdGhsRate, indicativeCurrencyText } from "../lib/falowenFxRate";
 import { getNextLevel, getTuitionFeeForLevel } from "../data/levelFees";
 import { clearPaymentAttempt, getPaymentAttempt } from "../lib/paymentAttempt";
 import { getTrialLifecycleState } from "../lib/trialAccess";
@@ -52,8 +52,8 @@ const AccountSettings = () => {
   const hasComplimentaryAccess = isApprovedUniversityStudent(studentProfile);
   const fxQuote = useFalowenUsdGhsRate();
   const usdBelow = (value) => {
-    const estimated = approximateUsd(value, fxQuote);
-    return estimated ? <small style={{display:"block",fontWeight:400,fontSize:12,color:"#64748b",marginTop:3}}>≈ {estimated} USD</small> : null;
+    const estimated = indicativeCurrencyText(value, fxQuote);
+    return estimated ? <small style={{display:"block",fontWeight:400,fontSize:12,color:"#64748b",marginTop:3}}>{estimated}</small> : null;
   };
   const locale = i18n.language;
   const numberFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
@@ -1080,7 +1080,7 @@ const AccountSettings = () => {
               {t("accountSettings.upgrade.description", {
                 currentLevel: levelUpgrade.currentLevel,
                 nextLevel: levelUpgrade.nextLevel,
-                amount: `${formatMoney(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel))}${approximateUsd(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel), fxQuote) ? ` (≈ ${approximateUsd(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel), fxQuote)} USD)` : ""}`,
+                amount: `${formatMoney(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel))}${indicativeCurrencyText(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel), fxQuote) ? ` (${indicativeCurrencyText(levelUpgrade.nextTuitionFee || getTuitionFeeForLevel(levelUpgrade.nextLevel), fxQuote)})` : ""}`,
               })}
             </p>
 

@@ -9,6 +9,10 @@ describe("Falowen display-only currency rates", () => {
     const normalized = normalizeRate({ usdToGhs: 11.7, fetchedAtMs: 1720000000000 });
     expect(normalized.ghsToUsd).toBeCloseTo(1/11.7);
     expect(normalized.refreshCadence).toBe("daily");
+    expect(normalized).not.toHaveProperty("ghsToEur");
+    const cross = normalizeRate({ usdToGhs: 12, usdToEur: 0.9, fetchedAtMs: 1720000000000 });
+    expect(cross.ghsToEur).toBeCloseTo(0.075);
+    expect(normalizeRate({ usdToGhs: 12, usdToEur: 0, fetchedAtMs: 1720000000000 })).not.toHaveProperty("ghsToEur");
   });
 
   const makeRoute = (initial) => {
@@ -41,11 +45,25 @@ describe("Falowen display-only currency rates", () => {
   };
 
   test("serves cached quote without contacting upstream", async () => {
-    const cached = makeRoute({ usdToGhs: 12, fetchedAtMs: Date.now()-DAY_MS/2 });
+    const cached = makeRoute({ usdToGhs: 12, usdToEur: 0.9, fetchedAtMs: Date.now()-DAY_MS/2 });
     const result = await cached.call();
     expect(result.json).toMatchObject({ usdToGhs:12, stale:false, displayOnly:true });
     expect(result.json.ghsToUsd).toBeCloseTo(1/12);
+    expect(result.json.ghsToEur).toBeCloseTo(0.075);
     expect(result.json).not.toHaveProperty("fetchedAtMs");
+  });
+  test("refreshes a legacy USD-only cached quote to populate EUR on demand", async () => {
+    const previousFetch = global.fetch;
+    global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ result: "success", rates: { GHS: 12, EUR: 0.9 } }) }));
+    try {
+      const cached = makeRoute({ usdToGhs: 12, fetchedAtMs: Date.now()-DAY_MS/2 });
+      const result = await cached.call();
+      expect(result.json.ghsToEur).toBeCloseTo(0.075);
+      expect(cached.getState().usdToEur).toBe(0.9);
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+      await cached.call();
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+    } finally { global.fetch = previousFetch; }
   });
   test("keeps old rate if refresh already in progress", async () => {
     const cached = makeRoute({ usdToGhs: 12, fetchedAtMs: Date.now()-2*DAY_MS, refreshLeaseUntil:Date.now()+30000 });
