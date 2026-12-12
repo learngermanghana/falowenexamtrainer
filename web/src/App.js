@@ -1010,7 +1010,7 @@ const AppShell = ({
           <Route path="/campus/professional/preview/*" element={testingOwner && testingProgram === "german" ? <React.Suspense fallback={<p>Loading professional pilot…</p>}><ProfessionalPilot key={user.uid} uid={user.uid} user={user} /></React.Suspense> : <Navigate to="/campus/course" replace />} />
           <Route path="/campus/professional/healthcare" element={testingOwner && testingProgram === "german" ? <React.Suspense fallback={<p>Loading professional pilot…</p>}><Navigate to="/campus/professional/preview/healthcare" replace /></React.Suspense> : <Navigate to="/campus/course" replace />} />
           <Route path="/campus/course/preview/:level" element={<NextLevelPreviewPage />} />
-          <Route path="/campus/course/swahili/b2/day-1" element={
+          <Route path="/campus/course/swahili/b2/:daySlug" element={
             isStaff || (testingCoursePath && testingProgram==="swahili" && testingLevel==="B2")
               ? <SwahiliB2PilotWorkbook key={user?.uid} /> : <Navigate to="/campus/course" replace />
           } />
