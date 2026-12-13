@@ -20,7 +20,7 @@ Kiswahili A1 Day 13 uses **Tunasoma Saa Pamoja** in the Music tab. The owner's s
 
 
 ## Student experience
-- Curriculum games can optionally play a matching public catalog lesson song at low volume, separately from game sound effects. Playback starts only on request, pauses for other media or game listening, and stops on leaving the game. Game soundtrack playback is not workbook listening credit or assessment.
+- Curriculum games can optionally play a matching public catalog lesson song at low volume, separately from game sound effects. Playback starts only on request; after opting in, the preference is remembered in that browser so the soundtrack can continue across chapters. It pauses for other media or game listening and stops on leaving the game. Game soundtrack playback is not workbook listening credit or assessment.
 - A1 English toggle defaults on when a matching published translation exists; A2/B1 defaults off. German remains primary.
 - Translation does not invoke a paid model during playback.
 - Music is optional/ungraded in workbooks. Lyric display must not affect timers, answers, marks or Submit.
