@@ -4,8 +4,8 @@ import { styles } from "../styles";
 import B1InlineWritingAnalyser from "./B1InlineWritingAnalyser";
 import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
 import { getB1WritingTask } from "../data/b1WritingTasks";
-import { getWritingPattern, suggestWritingStyle } from "../data/consistentWritingPatterns";
-import { A2_FORMAL_LETTER_TEMPLATE, A2_INFORMAL_LETTER_TEMPLATE } from "./A2WritingWorkspaceSupport";
+import { suggestWritingStyle } from "../data/consistentWritingPatterns";
+import { GUIDED_WRITING_TEMPLATES, getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 
 const textareaStyle = {
   width: "100%",
@@ -50,25 +50,12 @@ function getLetterGreeting(style, prompt) {
 
   const name = prompt.match(/\b(?:E-Mail|Brief) an ([A-ZÄÖÜ][a-zäöüß-]+):/)
     || prompt.match(/\b(?:Freund(?:in)?|Schwester|Bruder) ([A-ZÄÖÜ][a-zäöüß-]+)\b/);
-  return `Hallo ${name?.[1] || "[Name]"},`;
+  return `Hallo ${name?.[1] || "[write your friend's first name]"},`;
 }
 
 function getTemplateText(level, style, prompt) {
-  if (style === "opinion") {
-    return getWritingCheatSheet("B1", 1)
-      .find(({ id }) => id === "b1-opinion-text-template")
-      .items.map(({ meaning }) => meaning).join("\n\n");
-  }
-
-  const greeting = getLetterGreeting(style, prompt);
-  if (level === "A2") {
-    const template = style === "formal" ? A2_FORMAL_LETTER_TEMPLATE : A2_INFORMAL_LETTER_TEMPLATE;
-    return greeting + template.slice(template.indexOf("\n\n"));
-  }
-
-  const [, opening, ...body] = getWritingPattern(style).steps;
-  const openingText = opening.text[0].toLowerCase() + opening.text.slice(1);
-  return [greeting, openingText, body.slice(0, -1).map(({ text }) => text).join("\n"), body.at(-1).text].join("\n\n");
+  const greeting = style === "opinion" ? undefined : getLetterGreeting(style, prompt);
+  return getGuidedWritingTemplate(level, style, greeting);
 }
 
 function WritingTemplateControl({ level, prompt, onInsert }) {
@@ -81,6 +68,12 @@ function WritingTemplateControl({ level, prompt, onInsert }) {
       <button type="button" style={styles.secondaryButton} onClick={() => onInsert(getTemplateText(level, selected, prompt))}>
         Insert template
       </button>
+      <details key={selected} style={{ flexBasis: "100%" }}>
+        <summary style={{ cursor: "pointer" }}>See a German example</summary>
+        <div style={{ whiteSpace: "pre-line", lineHeight: 1.6 }}>
+          {GUIDED_WRITING_TEMPLATES[level][selected].map(({ example }) => example).join("\n\n")}
+        </div>
+      </details>
     </div>
   );
 }
@@ -496,6 +489,8 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
         {level === "B1" && <B1WritingSupport day={writingContext.day} />}
 
         <WritingTemplateControl key={`${level}:${taskIdentity}:${prompt}`} level={level} prompt={prompt} onInsert={insertTemplate} />
+
+        <p style={{ margin: 0, color: "#475569" }}>Replace each English prompt in brackets with German. Answer every point in the task before you analyse your text.</p>
 
         <textarea
           aria-label={`${level} German writing draft`}

@@ -1,3 +1,4 @@
+import { getGuidedWritingTemplate } from "./guidedWritingTemplates";
 import {
   B2_WRITE_DAYS,
   B2_WRITING_TASKS,
@@ -38,31 +39,23 @@ describe("B2 Goethe-style writing tasks", () => {
     });
   });
 
-  test("opinion template is only a short starter scaffold", () => {
+  test("the opinion editor uses the English-guided B2 scaffold", () => {
     const template = getB2WritingTask(4).starterTemplate;
-    expect(template.split(/\n\n/)).toHaveLength(4);
-    expect(template).toContain("In der heutigen Zeit wird oft über ... diskutiert. Meiner Meinung nach ...");
-    expect(template).toContain("Ein wichtiger Grund dafür ist, dass ...");
-    expect(template).toContain("Eine andere Möglichkeit wäre, ... Ein Vorteil davon ist, dass ...");
-    expect(template).toContain("Zusammenfassend lässt sich sagen, dass ...");
-    expect(template).not.toContain("Ein weiterer Grund ist, dass ...");
-    expect(template).not.toContain("Natürlich gibt es auch andere Meinungen");
-    expect(template).not.toContain("Gegenargument");
-    expect(template).not.toContain("eigene Position stärken");
+    expect(template).toBe(getGuidedWritingTemplate("B2", "opinion"));
+    expect(template.split(/\n\n/)).toHaveLength(5);
+    expect(template).toContain("[explain why you take this position");
+    expect(template).toContain("[describe a specific alternative using zu + infinitive]");
+    expect(template).toContain("Zusammenfassend lässt sich sagen");
   });
 
-  test("formal template uses a short opening, open body and B2 closing", () => {
+  test("the formal editor prompts for all four task points", () => {
     const template = getB2WritingTask(28).starterTemplate;
-    expect(template).toContain("Sehr geehrte Frau ... / Sehr geehrter Herr ...");
-    expect(template).toContain("ich wende mich an Sie, da ...");
-    expect(template).toContain("Falls Sie weitere Informationen benötigen, stehe ich Ihnen gerne zur Verfügung.");
-    expect(template).toContain("Ich bedanke mich im Voraus für Ihre Unterstützung und freue mich auf Ihre Rückmeldung.");
+    expect(template).toBe(getGuidedWritingTemplate("B2", "formal"));
+    expect(template).toContain("Betreff: [name the issue briefly]");
+    for (const point of ["first", "second", "third", "fourth"]) {
+      expect(template).toContain(`address the ${point} task point`);
+    }
     expect(template).toContain("Mit freundlichen Grüßen");
-    expect(template).not.toContain("ich bitte um Verständnis, weil ...");
-    expect(template).not.toContain("Zurzeit ...");
-    expect(template).not.toContain("Für die kommenden Tage schlage ich vor, dass ...");
-    expect(template).not.toContain("Mir ist bewusst, dass ...");
-    expect(template).not.toContain("[Inhaltspunkt");
   });
 
   test("Day 4 and Day 28 keep the requested exam wording", () => {

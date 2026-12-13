@@ -1,35 +1,10 @@
 import React, { useState } from "react";
 import { styles } from "../styles";
 
-export const A2_FORMAL_LETTER_TEMPLATE = `Sehr geehrte Damen und Herren,
-Sehr geehrte Frau [Name] / Sehr geehrter Herr [Name],
+import { GUIDED_WRITING_TEMPLATES, getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 
-ich schreibe Ihnen, weil [Grund].
-
-Ich möchte Ihnen mitteilen, dass [Information 1]. Außerdem [Information 2].
-
-Könnten Sie mir bitte [Bitte oder Frage]?
-
-Vielen Dank im Voraus.
-
-Mit freundlichen Grüßen
-[Ihr Name]`;
-
-export const A2_INFORMAL_LETTER_TEMPLATE = `Liebe/r [Name],
-Hallo [Name],
-
-wie geht es dir? Ich hoffe, es geht dir gut.
-
-Ich schreibe dir, weil [Grund].
-
-Ich möchte dir erzählen, dass [Information 1]. Außerdem [Information 2].
-
-Wie geht es dir? / Was meinst du dazu? / Kannst du mir bitte antworten?
-
-Ich freue mich auf deine Antwort.
-
-Viele Grüße
-[Dein Name]`;
+export const A2_FORMAL_LETTER_TEMPLATE = getGuidedWritingTemplate("A2", "formal");
+export const A2_INFORMAL_LETTER_TEMPLATE = getGuidedWritingTemplate("A2", "informal");
 
 const LETTER_TYPES = [
   {
@@ -147,6 +122,12 @@ const TemplateCard = ({ type }) => (
     >
       {type.template}
     </pre>
+    <details>
+      <summary>German example</summary>
+      <div style={{ whiteSpace: "pre-line", lineHeight: 1.6 }}>
+        {GUIDED_WRITING_TEMPLATES.A2[type.key].map(({ example }) => example).join("\n\n")}
+      </div>
+    </details>
   </section>
 );
 

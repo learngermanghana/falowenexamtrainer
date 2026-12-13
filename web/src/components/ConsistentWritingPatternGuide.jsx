@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getWritingCheatSheet } from "../data/writingCheatSheets";
+import { GUIDED_WRITING_TEMPLATES } from "../data/guidedWritingTemplates";
 import {
   getOpinionStructureChecks,
   getWritingPattern,
@@ -49,14 +49,9 @@ export default function ConsistentWritingPatternGuide({
 
   const available = STEPS.filter(([id]) => id !== "opinion" || normalizedLevel === "B1");
   const selected = style === "opinion" && normalizedLevel !== "B1" ? "informal" : style;
-  const letter = getWritingPattern(selected);
-  const opinion = selected === "opinion"
-    ? getWritingCheatSheet("B1", 1).find((item) => item.id === "b1-opinion-text-template")
-    : null;
-  const steps = letter?.steps || opinion?.items.map(({phrase,label,meaning}) => ({
-    label: phrase || label,
-    text: meaning,
-  })) || [];
+  const guided = GUIDED_WRITING_TEMPLATES[normalizedLevel]?.[selected];
+  const steps = guided?.map(({ phrase, meaning }) => ({ label: phrase, text: meaning }))
+    || getWritingPattern(selected)?.steps || [];
   const displayedSteps = compactA1 && normalizedLevel === "A1"
     ? steps.map(({label, text: value}) => ({
         label,

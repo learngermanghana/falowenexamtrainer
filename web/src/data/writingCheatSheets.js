@@ -1,5 +1,5 @@
 import { C1_OPINION_TEMPLATE_CHEAT_SHEET_ITEMS } from "./c1ApprovedOpinionEssayTemplate";
-import { LETTER_PATTERNS } from "./consistentWritingPatterns";
+import { GUIDED_WRITING_TEMPLATES } from "./guidedWritingTemplates";
 import { C1_FORMAL_EMAIL_TEMPLATE } from "./c1FormalEmailTemplate";
 
 export const C1_WRITING_CHEAT_SHEET = [
@@ -113,26 +113,13 @@ export const B2_WRITING_CHEAT_SHEET = [
     id: "b2-opinion-text-template",
     title: "OPINION ESSAY · Use this for Meinung, Diskussion, Vor- und Nachteile",
     layout: "template",
-    items: [
-      { phrase: "Einleitung", meaning: "Das Thema [Thema] gewinnt heutzutage zunehmend an Bedeutung und wird in der Gesellschaft kontrovers diskutiert. Meines Erachtens [Ihre Meinung], zumal [Begründung]." },
-      { phrase: "Vorteile", meaning: "Einerseits spricht dafür, dass [Vorteil]. Ein wesentlicher Vorteil besteht darin, dass [weitere Information]." },
-      { phrase: "Nachteile", meaning: "Andererseits darf nicht außer Acht gelassen werden, dass [Nachteil]. Als Beispiel lässt sich [Beispiel] anführen." },
-      { phrase: "Eigene Position", meaning: "Unter Abwägung beider Seiten bin ich der Auffassung, dass [Ihre abschließende Meinung]." },
-      { phrase: "Schluss", meaning: "Zusammenfassend lässt sich festhalten, dass [Thema] sowohl positive als auch negative Auswirkungen haben kann. Daher sollte [Empfehlung]." },
-    ],
+    items: GUIDED_WRITING_TEMPLATES.B2.opinion,
   },
   {
     id: "b2-formal-letter-template",
     title: "FORMAL LETTER · Use this for enquiries, complaints, applications or official emails",
     layout: "template",
-    items: [
-      { phrase: "Betreff", meaning: "Betreff: [Ihr Anliegen]" },
-      { phrase: "Anrede", meaning: "Sehr geehrte Damen und Herren,\nSehr geehrte Frau [Name] / Sehr geehrter Herr [Name]," },
-      { phrase: "Einleitung", meaning: "ich schreibe Ihnen, weil ich [Anliegen] klären möchte." },
-      { phrase: "Hauptteil", meaning: "Zunächst möchte ich sagen, dass [Punkt 1]. Außerdem ist für mich wichtig, dass [Punkt 2]." },
-      { phrase: "Bitte", meaning: "Könnten Sie mir bitte mitteilen, ob/wann/wie [Frage]?" },
-      { phrase: "Schluss", meaning: "Ich freue mich auf Ihre Antwort.\n\nMit freundlichen Grüßen\n[Ihr Name]" },
-    ],
+    items: GUIDED_WRITING_TEMPLATES.B2.formal,
   },
 ];
 
@@ -169,24 +156,20 @@ export const B1_WRITING_CHEAT_SHEET = [
     id: "b1-opinion-text-template",
     title: "OPINION ESSAY · Use this for Meinung, Forum, Vor- und Nachteile",
     layout: "template",
-    items: [
-      { phrase: "Einleitung", meaning: "Heutzutage ist das Thema [Thema] ein sehr wichtiges Thema in unserem Leben. Ich bin der Meinung, dass [Ihre Meinung], weil [Begründung]." },
-      { phrase: "Vorteile", meaning: "Einerseits gibt es viele Vorteile. Zum Beispiel kann/können [Modalverb/Verb + weitere Information]." },
-      { phrase: "Nachteile", meaning: "Andererseits gibt es auch Nachteile. Ein Beispiel dafür ist/sind [Nomen], wie [weitere Information]." },
-      { phrase: "Eigene Meinung", meaning: "Ich glaube, dass [Ihre abschließende Meinung]." },
-      { phrase: "Schluss", meaning: "Zusammenfassend lässt sich sagen, dass [Thema] unser Leben positiv oder negativ beeinflussen kann." },
-    ],
+    items: GUIDED_WRITING_TEMPLATES.B1.opinion,
   },
   {
     id: "b1-formal-letter-template",
     title: "FORMAL LETTER · Use this for Vermieter, Schule, Firma, Amt or official emails",
     layout: "template",
-    items: LETTER_PATTERNS.formal.steps.map(({ label, text }) => ({ phrase: label, meaning: text })),  },
+    items: GUIDED_WRITING_TEMPLATES.B1.formal,
+  },
   {
     id: "b1-informal-letter-template",
     title: "INFORMAL LETTER · Use this for friends, family or personal messages",
     layout: "template",
-    items: LETTER_PATTERNS.informal.steps.map(({ label, text }) => ({ phrase: label, meaning: text })),  },
+    items: GUIDED_WRITING_TEMPLATES.B1.informal,
+  },
 ];
 
 export const A2_WRITING_CHEAT_SHEET = [
@@ -223,13 +206,13 @@ export const A2_WRITING_CHEAT_SHEET = [
     id: "a2-informal-letter-template",
     title: "A2 INFORMAL LETTER · Repeat the same opening and cover all three points",
     layout: "template",
-    items: LETTER_PATTERNS.informal.steps.map(({ label, text }) => ({ phrase: label, meaning: text })),
+    items: GUIDED_WRITING_TEMPLATES.A2.informal,
   },
   {
     id: "a2-formal-letter-template",
     title: "A2 FORMAL LETTER · Use Sie/Ihnen and the same three-point structure",
     layout: "template",
-    items: LETTER_PATTERNS.formal.steps.map(({ label, text }) => ({ phrase: label, meaning: text })),
+    items: GUIDED_WRITING_TEMPLATES.A2.formal,
   },
 ];
 
