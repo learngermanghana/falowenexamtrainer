@@ -32,6 +32,10 @@ const readingPartLabel = (key) => {
 
 // Local Lesen history provides denominators. Backend copies store only points
 // per Teil; A1 and A2 practice sets use 5 questions in each Teil.
+export const C1_LESEN_PARTS = Object.freeze([
+  { from: 1, to: 8 }, { from: 9, to: 15 }, { from: 16, to: 23 }, { from: 24, to: 30 },
+]);
+
 export const normalizeReadingPartScores = (row = {}) => {
   const parts = row.sectionScores;
   if (Array.isArray(parts)) {
@@ -49,11 +53,21 @@ export const normalizeReadingPartScores = (row = {}) => {
   const knownEvenSize = expected > 0 && total === expected * 5 &&
     entries.length === expected &&
     entries.every(([key]) => Boolean(readingPartLabel(key)));
+  // The published C1 samples save raw points; unlike A1/A2, not every Teil
+  // has the same number of questions. Do not apply this to other C1 sets.
+  const knownC1Sample = level === "C1" && /^c1-reading-sample-0[1-8]$/.test(row.setId || "") &&
+    total === C1_LESEN_PARTS.at(-1).to && entries.length === C1_LESEN_PARTS.length &&
+    new Set(entries.map(([key]) => readingPartLabel(key)).filter(Boolean)).size === C1_LESEN_PARTS.length;
+  const inferredTotal = key => {
+    if (knownEvenSize) return 5;
+    const part = knownC1Sample && C1_LESEN_PARTS[Number(readingPartLabel(key).slice(-1)) - 1];
+    return part ? part.to - part.from + 1 : null;
+  };
   return entries.map(([key, value]) => ({
     label: readingPartLabel(key),
     score: finite(typeof value === "object" && value !== null ? value.score : value),
     total: finite(typeof value === "object" && value !== null
-      ? value.total ?? value.maxScore : knownEvenSize ? 5 : null),
+      ? value.total ?? value.maxScore : inferredTotal(key)),
   })).filter((part) => part.label && part.score !== null && part.total > 0);
 };
 
@@ -134,7 +148,10 @@ export const buildExamRoomCoach = ({
     if (String(row?.level || "").toUpperCase() !== selectedLevel) return;
     const section = normalizedSection(row);
     if (section !== "mixed" && !EXAM_SKILLS.some((skill) => skill.key === section)) return;
-    if (row.assessed === false || ["draft", "in_progress", "incomplete", "unassessed", "not_assessed", "pending"].includes(String(row.status || "").toLowerCase())) return;
+    const status = String(row.status || "").toLowerCase();
+    if (row.assessed === false || ["draft", "in_progress", "incomplete", "unassessed", "not_assessed", "pending"].includes(status)) return;
+    if (selectedLevel === "C1" && (row.verified === false ||
+      ["technical_error", "error", "failed_to_score", "pending_review", "awaiting_review", "tutor_review_required"].includes(status.replace(/[ -]+/g, "_")))) return;
     const percent = scorePercent(row);
     if (percent === null) return;
     const uniqueKey = String(row?.attemptId || row?.examRoomAttemptId || row?.id || "");

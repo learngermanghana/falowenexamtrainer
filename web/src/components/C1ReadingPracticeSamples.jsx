@@ -8,9 +8,9 @@ import {getReadingPracticeStudentKey,getReadingReadinessLabel,getWeakestReadingS
 import tests from "../data/c1ReadingPdfTests1to8.json";
 import "./B1FinalMockExamPage.css";
 import "./AdvancedReadingPractice.css";
+import { C1_LESEN_PARTS as PARTS } from "../lib/examRoomCoach";
 
 export const C1_READING_PRACTICE_SAMPLES=tests;
-const PARTS=[{from:1,to:8},{from:9,to:15},{from:16,to:23},{from:24,to:30}];
 const DURATION=65*60;
 const cleanSourceText = text => String(text || "")
  .replace(/<\/?b>/gi, "")

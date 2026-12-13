@@ -41,6 +41,19 @@ export default function ExamsOverviewPage({ dateInLevelPicker = false, allowExam
     [currentLevel, cloudResults, localReading],
   );
   const nextActivity = examNextActivity(coach, trialExam);
+  const showC1Next = currentLevel === "C1" && !isTrial;
+  const c1CheckingHistory = Boolean(idToken && user?.uid && (loading || cloudHistory.key !== historyKey));
+  const c1Focus = !c1CheckingHistory && !loadIssue && coach.attempts.length ? nextActivity : null;
+  const c1Skill = c1Focus?.title || "Lesen";
+  const c1Part = /^Teil [1-4]$/.test(c1Focus?.weakPart || "") ? c1Focus.weakPart : "";
+  const c1Route = c1Focus?.route || "/exams/lesen";
+  const c1Reason = c1CheckingHistory
+    ? "Checking your saved results. You can open Lesen in the meantime."
+    : loadIssue
+      ? "Saved results could not load. You can still start with Lesen."
+      : c1Focus
+        ? c1Focus.reason + (c1Part ? ` Focus on ${c1Part} when you open a practice set.` : "")
+        : "Start with a C1 reading sample to get your first practice score.";
   const revisionFocus = !loading && !loadIssue ? getExamRevisionFocus(coach) : null;
   const completedSkills = Object.fromEntries(Object.entries({lesen:"lesen",hoeren:"horen",schreiben:"writing",sprechen:"speaking"}).filter(([key])=>coach.latestBySection[key]).map(([key,section])=>[section,safeExamPart(coach.weakParts[key])]));
   const explainLock = (title, event) => openLock(examLockInfo({ title, trialExam, level: currentLevel, examOnly: studentProfile?.accountType === "exam_only" }), event);
@@ -78,11 +91,22 @@ export default function ExamsOverviewPage({ dateInLevelPicker = false, allowExam
         <h2>Your {currentLevel} exam room</h2>
         {user?.uid && !dateInLevelPicker && <PersonalExamCountdown key={historyKey} uid={user.uid} level={currentLevel} compact />}
       </header>
+      {showC1Next && (
+        <section className="exam-room-c1-next" aria-labelledby="exam-room-c1-next-heading">
+          <div>
+            <h3 id="exam-room-c1-next-heading">What to practise next</h3>
+            <p>{c1Reason}</p>
+          </div>
+          <button type="button" onClick={() => openPractice(c1Route, `C1 ${c1Skill} practice opened.`)}>
+            Practise C1 {c1Skill} <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      )}
       {allowExamStudyPartner && !isTrial && <ExamStudyPartner key={historyKey} level={currentLevel} section="overview" revisionFocus={revisionFocus} completedSkills={completedSkills} />}
 
       <button
         type="button"
-        className="exam-room-mock-entry"
+        className={showC1Next ? "exam-room-mock-entry exam-room-mock-entry--secondary" : "exam-room-mock-entry"}
         aria-label={hasFullMock && !trialExam ? "Start or resume a full mock exam" : "Browse available exam practice"}
         onClick={() => openPractice("/exams/mocks", "Mock Exams opened successfully.")}
       >
@@ -102,7 +126,7 @@ export default function ExamsOverviewPage({ dateInLevelPicker = false, allowExam
         <div className="exam-room-skills-grid">
           {EXAM_SKILLS.map((skill) => {
             const last = coach.latestBySection[skill.key];
-            const suggested = !trialExam && coach.attempts.length > 0 && coach.focus.key === skill.key;
+            const suggested = !showC1Next && !trialExam && coach.attempts.length > 0 && coach.focus.key === skill.key;
             return (
               <button
                 key={skill.key}
