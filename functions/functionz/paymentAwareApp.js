@@ -897,7 +897,7 @@ app.use(async (req, res, next) => {
       return next();
     }
     const allowed = [
-      /^\/course-media\/a1\/osd-listening$/,
+      /^\/course-media\/(?:a1|a2)\/osd-listening$/,
       /^\/(?:a1|a2|b1|b2)-mock\/attempt\/(?:start|save)$/,
       /^\/(?:writing|speaking)\/(?:a1|a2|b1|b2)-mock-score$/,
       /^\/course-media\/(?:a1|a2|b1|b2)\/(?:mock-audio-url|exam-hoeren-audio-url)$/,

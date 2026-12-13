@@ -66,7 +66,7 @@ export default function OsdRoom({
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
   if (level === "A2" && !locked && section === "speaking") return <OsdA2Speaking key={uid} uid={uid} />;
   if (level === "A1" && !locked && section === "speaking") return <OsdA1Speaking key={uid} uid={uid} />;
-  if ((level === "A1" || (level === "A2" && section !== "horen")) && !locked)
+  if ((level === "A1" || level === "A2") && !locked)
     return (
       <OsdPractice level={level} key={uid+":"+level+":"+section}
         uid={uid}

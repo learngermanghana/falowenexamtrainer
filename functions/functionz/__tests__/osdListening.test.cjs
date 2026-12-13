@@ -25,3 +25,22 @@ test("15 answers are scored without including keys in the public questions",()=>
  answers[0]="4";
  assert.equal(score(answers),null);
 });
+
+test("A2 signs only the supplied lowercase filenames",()=>{
+ const {signOsdA2Listening}=require("../r2CourseAudio");
+ const env={R2_ACCOUNT_ID:"example",R2_ACCESS_KEY_ID:"local",R2_SECRET_ACCESS_KEY:"test",R2_AUDIO_BUCKET:"example"};
+ for(const part of [1,2,3]) assert.equal(new URL(signOsdA2Listening(part,env).url).pathname,`/osd/A2/mock-01/teil-${part}.mp3`);
+ for(const part of [0,4,"1",null,1.5]) assert.equal(signOsdA2Listening(part,env),null);
+});
+
+test("A2 scores unordered selections and equivalent short answers",()=>{
+ const {score}=require("../osdA2Listening");
+ const parts=require("../../../web/src/data/osdA2Listening.json");
+ assert.deepEqual(parts.map(p=>p.questions.length),[1,5,3]);
+ assert.doesNotMatch(JSON.stringify(parts),/evidence|answer|correctIndices/);
+ const answers=[[4,3,1,0],"am Samstag","09:00","3","feste Wanderschuhe","Bergblick",[0,1,2,3],[0,1,2,4],[1,2,3]];
+ assert.equal(score(answers).points,30);
+ answers[0]=[0,1,3,4,5];
+ assert.equal(score(answers).points,20);
+ for(const invalid of [[],[1,1],[8],"0",null]) assert.equal(score([invalid,...answers.slice(1)]),null);
+});

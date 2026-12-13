@@ -14,6 +14,7 @@ const a1Modules = {
 };
 const a2Modules = {
   lesen: ["Lesen", 30, 30],
+  horen: ["Hören", null, 30],
   writing: ["Schreiben", 30, 15],
   speaking: ["Sprechen", 15, 25],
 };
@@ -332,7 +333,7 @@ export default function OsdPractice({
     : a2
       ? a2Sets
       : mockSets;
-  const listeningOnly = !a2 && section === "horen";
+  const listeningOnly = section === "horen";
   const key =
     uid &&
     (a2
@@ -362,7 +363,7 @@ export default function OsdPractice({
   const { answers = [], result } = attempt;
   const count = doneCount(records[index], index);
   const total = skillsFor(index).length;
-  const required = { lesen: a2 ? 15 : 16, horen: 15, writing: 6, speaking: 3 }[
+  const required = { lesen: a2 ? 15 : 16, horen: a2 ? 9 : 15, writing: 6, speaking: 3 }[
     skill
   ];
   const filled = answers.filter((v) =>
@@ -397,7 +398,7 @@ export default function OsdPractice({
         const feedback = await requestListening(idToken, {
           action: "score",
           answers,
-        });
+        }, level);
         save(index, skill, { ...attempt, result: feedback });
         heading.current?.focus();
         return;
@@ -460,7 +461,7 @@ export default function OsdPractice({
         </h2>
         {!active && (
           <p>
-            {a2 && readingOnly
+            {a2 && listeningOnly ? "3 Aufgaben · 9 Fragen · 30 Punkte" : a2 && readingOnly
               ? "3 Aufgaben · 30 Minuten · 30 Punkte · Übungsziel 15 Punkte"
               : a2
                 ? individual
@@ -468,7 +469,7 @@ export default function OsdPractice({
                     " Min. · " +
                     modules[section][2] +
                     " Punkte · Aufgaben aus den Modellsätzen, separater Fortschritt"
-                  : "Lesen 30 Min. · Schreiben 30 Min. · Sprechen ca. 10–15 Min."
+                  : "Lesen 30 Min. · Schreiben 30 Min. · Sprechen ca. 10–15 Min. · Hören in Modellsatz 1"
                 : listeningOnly
                   ? "3 Aufgaben · 15 Fragen · 30 Punkte"
                   : readingOnly
@@ -534,7 +535,7 @@ export default function OsdPractice({
                   {listeningOnly
                     ? records[i]?.horen?.result
                       ? "✓ " + records[i].horen.result.points + " / 30 Punkte"
-                      : "15 Fragen"
+                      : a2 ? "9 Fragen" : "15 Fragen"
                     : readingOnly
                       ? records[i]?.lesen?.result
                         ? "✓ " + records[i].lesen.result.points + " / 30 Punkte"
@@ -553,7 +554,7 @@ export default function OsdPractice({
                 </small>
                 <h3>
                   {listeningOnly
-                    ? "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
+                    ? a2 ? "Freizeitprogramm am Wochenende · Ein gemeinsamer Ausflug · Freizeit in der Nachbarschaft" : "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
                     : paper.title}
                 </h3>
                 <div className="za-actions">
@@ -614,7 +615,7 @@ export default function OsdPractice({
                   ? result.points +
                     " / 30 Übungspunkte · " +
                     result.correct.filter(Boolean).length +
-                    " von 15 richtig"
+                    " von " + required + " richtig"
                   : skill === "lesen"
                     ? result.points +
                       " / 30 Übungspunkte · Jede Aufgabe zählt 10 Punkte."
@@ -644,7 +645,7 @@ export default function OsdPractice({
                 writing: Writing,
                 speaking: a2 ? A2Speaking : Speaking,
               }[skill],
-              { paper: sets[index], index, answers, change, result, idToken },
+              { paper: sets[index], index, answers, change, result, idToken, level },
             )}
           </fieldset>
           {error && <p role="alert">{error}</p>}
