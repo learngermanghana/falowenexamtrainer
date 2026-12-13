@@ -18,7 +18,7 @@ export async function loadReferenceBank(uid) {
     .sort((a, b) => a.day - b.day);
 }
 
-export async function saveReferenceEntry(user, entry, { onlyIfMissing = false } = {}) {
+export async function saveReferenceEntry(user, entry, { onlyIfMissing = false, replaceUnsourcedLegacy = false } = {}) {
   if (!user?.uid || !isReferenceEntry(entry)) throw new Error("There is no usable revision summary for this assignment.");
   await ensureCourseSubmissionAccess(user);
   const ref = doc(db, COLLECTION, referenceEntryId(user.uid, entry));
@@ -34,7 +34,9 @@ export async function saveReferenceEntry(user, entry, { onlyIfMissing = false } 
     if (sameMaterials && (!sourceMarkedAt || (sourceMarkedAt === previousMarkedAt && entry.sourceAttemptId === previous.sourceAttemptId))) return "already saved";
     // Legacy full summaries have no source timestamp. Do not replace them with an
     // undated or older extractive fallback if the original attempt is unknown.
-    if (previous && !previousMarkedAt && !previous.recovered && entry.recovered && !sameMaterials &&
+    // An explicit sync from Saved Texts can confirm the replacement; a known
+    // newer source still wins, regardless of how the save was triggered.
+    if (!(replaceUnsourcedLegacy && sourceMarkedAt) && previous && !previousMarkedAt && !previous.recovered && entry.recovered && !sameMaterials &&
         sourceMarkedAt <= (previous.updatedAt?.toMillis?.() || 0)) return "already saved";
     const { day, assignmentKey, topic, materials, version, language, level } = entry;
     transaction.set(ref, {

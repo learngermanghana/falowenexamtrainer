@@ -1,6 +1,6 @@
 import { C1_FORMAL_EMAIL_TEMPLATE, C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
-import { referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
+import { latestMarkedReferenceEntries, newestMarkedAttemptFirst, referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
 import { saveReferenceEntry } from "../services/referenceBank";
 import { getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
@@ -344,6 +344,12 @@ export default function GuidedWritingWorkspace({
   const nextQuestion = questions.find((question) => !question.complete);
   const motivationMessage = getMotivationMessage({ completeCount, totalQuestions: questions.length, totalMissingWords });
   const lessonDay = inferDay(config, storageKey);
+  const latestSavedReference = useMemo(() => {
+    if (!referenceRequest({ user: { uid: userId }, level: config.level, day: lessonDay, program: studentProfile?.program })) return null;
+    return latestMarkedReferenceEntries(writingHistory.filter(attempt =>
+      attempt.userId === userId && Number(attempt.day) === lessonDay,
+    ))[0] || null;
+  }, [config.level, lessonDay, studentProfile?.program, userId, writingHistory]);
   const promptText = getMainWritingPrompt(config);
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
@@ -929,8 +935,17 @@ export default function GuidedWritingWorkspace({
         ) : null}
         <WritingHistorySection
           title="Saved Texts"
-          entries={writingHistory}
+          entries={[...writingHistory].sort((a, b) => newestMarkedAttemptFirst(b, a))}
           level={config.level}
+          renderAttemptAction={latestSavedReference ? (attempt) =>
+            String(attempt.id) === latestSavedReference.sourceAttemptId ? (
+              <SaveReferenceBankButton
+                result={{ uid: userId, entry: latestSavedReference, key: latestSavedReference.sourceAttemptId }}
+                day={lessonDay}
+                explicitSync
+                revisionPath={`/campus/course/lesson/C1/${lessonDay}?view=revision`}
+              />
+            ) : null : undefined}
           onOpen={(entry) =>
             update((old) => ({
               ...old,

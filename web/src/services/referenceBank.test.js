@@ -79,3 +79,24 @@ test("new source with identical revision content preserves the existing review s
   expect(await saveReferenceEntry(user, { ...entry, sourceMarkedAt: 2000, sourceAttemptId: "b" })).toBe("updated");
   expect(tx.set.mock.calls[0][1]).toMatchObject({ sourceMarkedAt: 2000, revision });
 });
+
+test("explicit saved-attempt sync can repair an unsourced legacy summary without losing notes", async () => {
+  const legacy = { ...entry, updatedAt: { toMillis: () => 4000 }, personalNotes: "Keep me", revision: { step: 2, dueAt: 5000 } };
+  const next = {
+    ...entry, sourceMarkedAt: 3000, sourceAttemptId: "latest", recovered: true,
+    materials: { ...entry.materials, original: [{ ...point, claim: "Neues Argument" }], vocabulary: [], phrases: [] },
+  };
+  const guarded = transactionWith(legacy);
+  expect(await saveReferenceEntry(user, next)).toBe("already saved");
+  expect(guarded.set).not.toHaveBeenCalled();
+
+  const direct = transactionWith(legacy);
+  expect(await saveReferenceEntry(user, next, { replaceUnsourcedLegacy: true })).toBe("updated");
+  expect(direct.set.mock.calls[0][1]).toMatchObject({
+    personalNotes: "Keep me", sourceMarkedAt: 3000, sourceAttemptId: "latest", revision: { step: 0 },
+  });
+
+  const newer = transactionWith({ ...legacy, sourceMarkedAt: 5000, sourceAttemptId: "newer" });
+  expect(await saveReferenceEntry(user, next, { replaceUnsourcedLegacy: true })).toBe("already up to date");
+  expect(newer.set).not.toHaveBeenCalled();
+});

@@ -9,6 +9,7 @@ import { styles } from "../styles";
 import "./ReferenceBank.css";
 
 const dateLabel = time => new Date(time).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+const markedDateLabel = time => new Date(time).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 const searchKey = value => value.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ß", "ss");
 
 function Materials({ entry, argumentsOnly = false, quick = false }) {
@@ -227,7 +228,7 @@ export default function ReferenceBank({ user }) {
               <header>
                 <p>Day {entry.day} · {status} · {entry.revision.step}/4 reviews{entry.revision.dueAt ? ` · Review ${dateLabel(entry.revision.dueAt)}` : ""}</p>
                 <h3 lang="de">{entry.topic}</h3>
-                {entry.sourceMarkedAt && <p>Latest marked work: {dateLabel(entry.sourceMarkedAt)}</p>}
+                {entry.sourceMarkedAt && <p>Latest marked work: {markedDateLabel(entry.sourceMarkedAt)}</p>}
                 {entry.recovered && <p>Recovered excerpts from your marked text (not an AI summary).</p>}
                 {revisionThemes(entry).length > 0 && <p>Related themes: {revisionThemes(entry).map(name => <button key={name} type="button" style={styles.secondaryButton} onClick={() => {setTheme(name); setDay(""); setTopic(""); setMode("all");}}>{name}</button>)}</p>}
               </header>

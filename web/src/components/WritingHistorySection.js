@@ -35,7 +35,7 @@ export const buildWritingHistoryRecord = ({ userId, studentCode, level, day, les
   };
 };
 
-export default function WritingHistorySection({ title = "Writing History", entries = [], level, onOpen }) {
+export default function WritingHistorySection({ title = "Writing History", entries = [], level, onOpen, renderAttemptAction }) {
   const [expandedFeedback, setExpandedFeedback] = useState({});
 
   return (
@@ -56,6 +56,7 @@ export default function WritingHistorySection({ title = "Writing History", entri
             </div>
             <p style={{ margin: 0, whiteSpace: "pre-wrap", color: "#334155" }}>{String(entry.originalLetter || entry.originalText || "").slice(0, 360)}</p>
             <button type="button" style={{ ...styles.secondaryButton, width: "fit-content" }} onClick={() => onOpen?.(entry)}>Open this attempt</button>
+            {renderAttemptAction?.(entry)}
             <div>
               <button
                 type="button"

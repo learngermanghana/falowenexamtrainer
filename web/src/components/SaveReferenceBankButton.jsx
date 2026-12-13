@@ -13,21 +13,27 @@ function referenceSaveMessage(error) {
       : error?.message || "Could not save this entry. Try again.";
 }
 
-function SaveReferenceBankAction({ entry, user, pendingSave }) {
+function SaveReferenceBankAction({ entry, user, pendingSave, explicitSync, revisionPath }) {
   const [state, setState] = useState({ busy: false, saved: false, message: "" });
 
   const save = useCallback(async () => {
     setState({ busy: true, saved: false, message: "" });
     try {
-      const result = await saveReferenceEntry(user, entry);
-      setState({ busy: false, saved: true, message: `Reference Bank entry ${result}.` });
+      const result = await (explicitSync
+        ? saveReferenceEntry(user, entry, { replaceUnsourcedLegacy: true })
+        : saveReferenceEntry(user, entry));
+      const message = explicitSync && result === "already up to date"
+        ? "Revision already uses a newer marked attempt."
+        : `Reference Bank entry ${result}.`;
+      setState({ busy: false, saved: true, message });
     } catch (error) {
       const message = referenceSaveMessage(error);
       setState({ busy: false, saved: false, message });
     }
-  }, [entry, user]);
+  }, [entry, explicitSync, user]);
 
   useEffect(() => {
+    if (explicitSync) return;
     if (!pendingSave) { save(); return; }
     let active = true;
     setState({ busy: true, saved: false, message: "" });
@@ -37,21 +43,21 @@ function SaveReferenceBankAction({ entry, user, pendingSave }) {
       if (active) setState({ busy: false, saved: false, message: referenceSaveMessage(error) });
     });
     return () => { active = false; };
-  }, [pendingSave, save]);
+  }, [explicitSync, pendingSave, save]);
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
       {state.saved
-        ? <Link to="/campus/course?referenceBank=1">Open Reference Bank</Link>
+        ? <Link to={revisionPath || "/campus/course?referenceBank=1"}>{explicitSync ? "Open lesson Revision" : "Open Reference Bank"}</Link>
         : <button type="button" style={styles.secondaryButton} onClick={save} disabled={state.busy}>
-            {state.busy ? "Saving…" : "Save to Reference Bank"}
+            {state.busy ? "Saving…" : explicitSync ? "Sync this attempt to Revision" : "Save to Reference Bank"}
           </button>}
       <span role="status">{state.message}</span>
     </div>
   );
 }
 
-export default function SaveReferenceBankButton({ result, day }) {
+export default function SaveReferenceBankButton({ result, day, explicitSync = false, revisionPath }) {
   const { user } = useAuth();
   if (!user?.uid || user.uid !== result?.uid || result.entry?.day !== day || !isReferenceEntry(result.entry)) return null;
-  return <SaveReferenceBankAction key={result.key} entry={result.entry} user={user} pendingSave={result.pendingSave} />;
+  return <SaveReferenceBankAction key={result.key} entry={result.entry} user={user} pendingSave={result.pendingSave} explicitSync={explicitSync} revisionPath={revisionPath} />;
 }
