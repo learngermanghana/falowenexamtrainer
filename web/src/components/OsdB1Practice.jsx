@@ -1,3 +1,5 @@
+import { ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import React, {useRef, useState} from "react";
 import {Timer} from "./OsdA1";
 import lesen from "../data/osdB1Lesen.json";
@@ -94,10 +96,9 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
       <p>{minutes} Minuten {variant?.details[section] || (oral ? "Vorbereitung · ca. 15 Minuten Gespräch" : reading ? "· 5 Teile · 29 Antworten · 30 Übungspunkte" : "· 3 Aufgaben · Selbstkontrolle")}</p>
     </header>
     {unsaved && <p role="alert">Fortschritt konnte nicht gespeichert werden.</p>}
-    {!paper ? <div className="za-grid">{sets.map((set,n)=>
-      <article key={n}><small>ÜBUNG {n+1}</small><h3>{set.title}</h3>
-        <button onClick={()=>open(n)}>{records[n]?.result ? "✓ Auswertung" : records[n] ? "Weiter" : label+" starten"}</button>
-      </article>)}</div> : <>
+    {!paper ? <div style={examLibraryListStyle}>{sets.map((set,n)=>
+      <ExamLibraryCard key={n} title={set.title} badge={"ÜBUNG " + (n+1)}
+        actions={<button type="button" style={records[n]?.result ? styles.secondaryButton : styles.primaryButton} onClick={()=>open(n)}>{records[n]?.result ? "✓ Auswertung" : records[n] ? "Weiter" : label+" starten"}</button>} />)}</div> : <>
       <div className="za-actions">
         <button disabled={busy} onClick={mock ? onBack : ()=>open(null)}>← {variant ? "Zur Übersicht" : mock ? "Alle Modellsätze" : "Alle Übungen"}</button>
         {!result && record.start && <Timer start={record.start} minutes={minutes}/>}
@@ -108,7 +109,7 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
       {mock && result && (next ? <button onClick={next.open}>Weiter zu {next.label} →</button> : <strong>{variant?.finishedLabel || "✓ Modellsatz abgeschlossen"}</strong>)}
       <fieldset disabled={busy}>
         <div className="za-actions">{paper.parts.map((p,n)=>
-          <button key={n} aria-pressed={part===n} onClick={()=>go(n)} style={part===n?{background:"#922238",color:"white"}:{}}>
+          <button key={n} aria-pressed={part===n} onClick={()=>go(n)} style={part===n?styles.navButtonActive:styles.navButton}>
             {section==="writing"?"Aufgabe":"Teil"} {n+1} · {answers.slice(offset(n),offset(n+1)).filter(filled).length}/{offset(n+1)-offset(n)}
           </button>)}</div>
         <article key={part}>
