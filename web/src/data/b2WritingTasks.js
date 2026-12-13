@@ -1,4 +1,4 @@
-import { getGuidedWritingTemplate } from "./guidedWritingTemplates";
+import { getGuidedWritingTemplate } from "./guidedWritingTemplates.js";
 
 const OPINION_NOTE = "Denken Sie an eine Einleitung und einen Schluss. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind. Schreiben Sie mindestens 150 Wörter.";
 const FORMAL_NOTE = "Achten Sie auf eine passende Anrede und einen passenden Schluss. Bearbeiten Sie alle vier Inhaltspunkte klar und höflich. Schreiben Sie mindestens 100 Wörter.";
