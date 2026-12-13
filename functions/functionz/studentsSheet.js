@@ -143,6 +143,30 @@ async function getColumnValues(sheets, sheetId, tabName, colIdx0) {
   return values.map((r) => (r && r[0] ? String(r[0]).trim() : ""));
 }
 
+// Retrieve all identity columns in one round trip, preserving row offsets
+// and optional columns. Never cache identities across writes or row deletion.
+async function getIdentityColumnValues(sheets, sheetId, tabName, columns) {
+  const present = columns.map((column,index)=>({column,index})).filter(x=>x.column !== null && x.column !== undefined);
+  const result = columns.map(()=>[]);
+  if (!present.length) return result;
+  // Compatibility with restricted/test clients lacking the batch endpoint.
+  if (typeof sheets.spreadsheets.values.batchGet !== "function") {
+    for (const {column,index} of present) result[index] = await getColumnValues(sheets,sheetId,tabName,column);
+    return result;
+  }
+  const ranges = present.map(({column})=>{
+    const a1 = colToA1(column);
+    return `${tabName}!${a1}2:${a1}`;
+  });
+  const response = await sheets.spreadsheets.values.batchGet({spreadsheetId:sheetId,ranges,majorDimension:"ROWS"});
+  const valueRanges = response.data?.valueRanges;
+  if (!Array.isArray(valueRanges) || valueRanges.length !== present.length) throw new Error("Students sheet identity batch returned incomplete ranges");
+  present.forEach(({index},offset)=>{
+    result[index] = (valueRanges[offset].values || []).map(row=>row?.[0]?String(row[0]).trim():"");
+  });
+  return result;
+}
+
 async function getTabSheetId(sheets, spreadsheetId, tabName) {
   const meta = await sheets.spreadsheets.get({
     spreadsheetId,
@@ -370,13 +394,9 @@ async function upsertStudentToSheet(student) {
   }
 
   // Build indexes to locate existing rows (only by columns that exist)
-  const studentCodes = await getColumnValues(sheets, sheetId, tabName, colStudentCode);
-
-  let uids = [];
-  if (colUid !== null) uids = await getColumnValues(sheets, sheetId, tabName, colUid);
-
-  let emails = [];
-  if (colEmail !== null) emails = await getColumnValues(sheets, sheetId, tabName, colEmail);
+  const [studentCodes, uids, emails] = await getIdentityColumnValues(
+    sheets, sheetId, tabName, [colStudentCode, colUid, colEmail]
+  );
 
   // Row number in sheet (1-based; row 1 is header). Data rows start at row 2.
   const targetStudentCode = String(student.studentCode || student.studentcode || "").trim();
@@ -690,6 +710,7 @@ async function recoverOrphanedExpiredTrialRows({db,auth,now=Date.now()}={}) {
 }
 
 module.exports = {
+  getIdentityColumnValues,
   recoverOrphanedExpiredTrialRows,
   upsertStudentToSheet,
   appendStudentToStudentsSheetSafely,
