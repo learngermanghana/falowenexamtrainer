@@ -1,3 +1,5 @@
+import { ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import React, { useState, useEffect, useRef } from "react";
 import OsdListening, { requestListening } from "./OsdListening";
 import readingSets from "../data/osdA1Reading.json";
@@ -522,57 +524,24 @@ export default function OsdPractice({
               Browser.
             </p>
           )}
-          <div className="za-grid">
-            {(listeningOnly ? sets.slice(0, 1) : sets).map((paper, i) => (
-              <article key={i}>
-                <small>
-                  {listeningOnly
-                    ? "ÜBUNG"
-                    : readingOnly
-                      ? "LESETEST"
-                      : "MODELLSATZ"}{" "}
-                  {i + 1} ·{" "}
-                  {listeningOnly
-                    ? records[i]?.horen?.result
-                      ? "✓ " + records[i].horen.result.points + " / 30 Punkte"
-                      : a2 ? "9 Fragen" : "15 Fragen"
-                    : readingOnly
-                      ? records[i]?.lesen?.result
-                        ? "✓ " + records[i].lesen.result.points + " / 30 Punkte"
-                        : a2
-                          ? "30 Min."
-                          : "25 Min."
-                      : individual
-                        ? records[i]?.[section]?.result
-                          ? "✓ Abgeschlossen"
-                          : modules[section][1] + " Min."
-                        : doneCount(records[i], i) === skillsFor(i).length
-                          ? "✓ Abgeschlossen"
-                          : doneCount(records[i], i) +
-                            " / " +
-                            skillsFor(i).length}
-                </small>
-                <h3>
-                  {listeningOnly
-                    ? a2 ? "Freizeitprogramm am Wochenende · Ein gemeinsamer Ausflug · Freizeit in der Nachbarschaft" : "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
-                    : paper.title}
-                </h3>
-                <div className="za-actions">
-                  {list
-                    .filter((s) => skillsFor(i).includes(s))
-                    .map((s) => (
-                      <button key={s} onClick={() => open(i, s)}>
-                        {modules[s][0]}
-                        {records[i]?.[s]?.result
-                          ? " ✓"
-                          : records[i]?.[s]
-                            ? " · Weiter"
-                            : ""}
-                      </button>
-                    ))}
-                </div>
-              </article>
-            ))}
+          <div style={examLibraryListStyle}>
+            {(listeningOnly ? sets.slice(0, 1) : sets).map((paper, i) => {
+              const status = listeningOnly
+                ? records[i]?.horen?.result ? "✓ " + records[i].horen.result.points + " / 30 Punkte" : a2 ? "9 Fragen" : "15 Fragen"
+                : readingOnly ? records[i]?.lesen?.result ? "✓ " + records[i].lesen.result.points + " / 30 Punkte" : a2 ? "30 Min." : "25 Min."
+                : individual ? records[i]?.[section]?.result ? "✓ Abgeschlossen" : modules[section][1] + " Min."
+                : doneCount(records[i], i) === skillsFor(i).length ? "✓ Abgeschlossen" : doneCount(records[i], i) + " / " + skillsFor(i).length;
+              const title = listeningOnly
+                ? a2 ? "Freizeitprogramm am Wochenende · Ein gemeinsamer Ausflug · Freizeit in der Nachbarschaft" : "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
+                : paper.title;
+              return <ExamLibraryCard key={i} title={title}
+                badge={(listeningOnly ? "ÜBUNG" : readingOnly ? "LESETEST" : "MODELLSATZ") + " " + (i + 1) + " · " + status}
+                actions={list.filter(s => skillsFor(i).includes(s)).map(s => (
+                  <button type="button" style={records[i]?.[s]?.result ? styles.secondaryButton : styles.primaryButton} key={s} onClick={() => open(i, s)}>
+                    {modules[s][0]}{records[i]?.[s]?.result ? " ✓" : records[i]?.[s] ? " · Weiter" : ""}
+                  </button>
+                ))} />;
+            })}
           </div>
         </>
       ) : (
