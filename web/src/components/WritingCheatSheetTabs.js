@@ -103,7 +103,8 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
   const [writeView, setWriteView] = useState("task");
   const normalizedLevel = String(level || "").trim().toUpperCase();
   const isA2 = normalizedLevel === "A2";
-  const writingCheatSheet = getWritingCheatSheet(level, day);
+  const writingCheatSheet = getWritingCheatSheet(level, day)
+    .filter(({ layout }) => !isA2 || layout !== "template");
   const writingVideo = getWritingVideoResource(level, day);
   const writingVideoEmbed = getYouTubeEmbedUrl(writingVideo?.url);
   const hasWritingVideo = Boolean(writingVideo?.url);

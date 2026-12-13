@@ -2,6 +2,7 @@ import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import ConsistentWritingPatternGuide from "../components/ConsistentWritingPatternGuide";
 import { LETTER_PATTERNS, suggestWritingStyle, getOpinionStructureChecks } from "./consistentWritingPatterns";
+import { GUIDED_WRITING_TEMPLATES } from "./guidedWritingTemplates";
 import { getWritingCheatSheet } from "./writingCheatSheets";
 import fs from "fs";
 import path from "path";
@@ -22,13 +23,14 @@ test("A1–B1 use one repeatable informal and formal opening, three-point progre
   expect(formal).toContain("Mit freundlichen Grüßen");
 });
 
-test("A2 and B1 cheat sheets reuse identical templates rather than inventing new openings", () => {
+test("A2 and B1 cheat sheets use their own shared English-guided templates", () => {
   for(const level of ["A2","B1"]) {
     const sheets=getWritingCheatSheet(level,1);
     for(const style of ["formal","informal"]) {
       const t=sheets.find(x=>x.id===`${level.toLowerCase()}-${style}-letter-template`);
       expect(t?.layout).toBe("template");
-      expect(t.items).toEqual(LETTER_PATTERNS[style].steps.map(({label,text})=>({phrase:label,meaning:text})));
+      expect(t.items).toBe(GUIDED_WRITING_TEMPLATES[level][style]);
+      expect(t.items.every(({example}) => example && !example.includes("["))).toBe(true);
     }
   }
   const b1Essay=getWritingCheatSheet("B1",1).find(x=>x.id==="b1-opinion-text-template");
@@ -46,7 +48,7 @@ test("writing style can be switched, and B1 opinion essay gets a structure-only 
   expect(within(check).getByText(/5\/5 cues found/)).toBeInTheDocument();
   expect(within(check).getByText(/not your exam score/i)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:"Formal letter"}));
-  expect(screen.getByText(/Ich hoffe, es geht Ihnen gut/)).toBeVisible();
+  expect(screen.getByText(/explain the purpose of the message/)).toBeVisible();
   expect(screen.queryByRole("region",{name:"B1 opinion essay structure check"})).not.toBeInTheDocument();
 });
 

@@ -2,6 +2,7 @@ import { C1_FORMAL_EMAIL_TEMPLATE, C1_FORMAL_LETTER_OPTIONS } from "../data/c1Fo
 import SaveReferenceBankButton from "./SaveReferenceBankButton";
 import { referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
 import { saveReferenceEntry } from "../services/referenceBank";
+import { getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
@@ -227,6 +228,10 @@ const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
   if (formalMode && String(config?.level || '').toUpperCase() === 'C1') return C1_FORMAL_EMAIL_TEMPLATE.map(item => item.meaning).join('\n\n');
   if (opinionMode && String(config?.level || "").toUpperCase() === "C1") return config?.opinionTemplate || C1_OPINION_ESSAY_TEMPLATE;
   if (config?.starterTemplate) return config.starterTemplate;
+  if (String(config?.level || "").toUpperCase() === "B2") {
+    if (formalMode) return config?.formalTemplate || getGuidedWritingTemplate("B2", "formal");
+    return (opinionMode ? config?.opinionTemplate : config?.template) || getGuidedWritingTemplate("B2", "opinion");
+  }
   if (formalMode) return config?.formalTemplate || FORMAL_LETTER_TEMPLATE;
   if (opinionMode) {
     const isC1 = String(config?.level || "").trim().toUpperCase() === "C1"
@@ -830,6 +835,10 @@ export default function GuidedWritingWorkspace({
               }}
             />
           </div>
+        ) : null}
+
+        {compactAdvanced && templateText && String(config?.level || "").toUpperCase() === "B2" ? (
+          <p style={{ margin: 0, color: "#475569" }}>Replace the English prompts in brackets with German. Adapt the template to cover all four task points.</p>
         ) : null}
 
         {compactAdvanced && templateText ? (

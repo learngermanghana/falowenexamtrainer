@@ -91,6 +91,7 @@ describe("B1WritingWorkspace", () => {
 
     expect(germanDraft.value).not.toContain("Anrede:");
     expect(germanDraft.value).toMatch(/^Sehr geehrte Frau Wolmer,/);
+    expect(germanDraft.value).toContain("[explain the purpose of the message");
     expect(germanDraft.value).toContain("Mit freundlichen Grüßen");
     expect(screen.getByTestId("analyse-text")).toHaveAttribute("data-text", expect.stringContaining("Sehr geehrte Frau Wolmer"));
   });
@@ -122,6 +123,7 @@ describe("B1WritingWorkspace", () => {
     const draft = screen.getByLabelText("A2 German writing draft");
     expect(draft.value).toMatch(/^Sehr geehrter Herr Asadu,\n\nich schreibe Ihnen/);
     expect(draft.value).not.toMatch(/Alter Anfang|Sehr geehrte Damen und Herren/);
+    expect(draft.value).toContain("[say why you are writing; put the verb last]");
     expect(screen.queryByText(/your own version/i)).not.toBeInTheDocument();
     fireEvent.change(picker, { target: { value: "informal" } });
     fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
@@ -133,7 +135,20 @@ describe("B1WritingWorkspace", () => {
     render(<B1WritingWorkspace writingContext={{ level: "B1", day: 1 }} />);
     expect(screen.getByRole("combobox", { name: "Writing template" })).toHaveValue("opinion");
     fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
-    expect(screen.getByLabelText("B1 German writing draft").value).toMatch(/^Heutzutage ist das Thema/);
+    const draft = screen.getByLabelText("B1 German writing draft").value;
+    expect(draft).toMatch(/^Heutzutage ist das Thema/);
+    expect(draft).toContain("[give one advantage; start with the verb]");
+    expect(draft).toContain("Zusammenfassend lässt sich sagen");
+  });
+
+  test("the German example follows the selected letter register", () => {
+    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 4 }} />);
+    fireEvent.click(screen.getByText("See a German example"));
+    expect(screen.getByText(/ich mich für Ihren Deutschkurs interessiere/)).toBeVisible();
+    fireEvent.change(screen.getByRole("combobox", { name: "Writing template" }), { target: { value: "informal" } });
+    fireEvent.click(screen.getByText("See a German example"));
+    expect(screen.getByText(/Kannst du einen Salat mitbringen/)).toBeVisible();
+    expect(screen.queryByText(/ich mich für Ihren Deutschkurs interessiere/)).not.toBeInTheDocument();
   });
 
   test("keeps the planning box and shared writing analyser connected to the draft", () => {

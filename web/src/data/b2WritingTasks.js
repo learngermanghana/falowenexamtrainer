@@ -1,27 +1,10 @@
+import { getGuidedWritingTemplate } from "./guidedWritingTemplates.js";
+
 const OPINION_NOTE = "Denken Sie an eine Einleitung und einen Schluss. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind. Schreiben Sie mindestens 150 Wörter.";
 const FORMAL_NOTE = "Achten Sie auf eine passende Anrede und einen passenden Schluss. Bearbeiten Sie alle vier Inhaltspunkte klar und höflich. Schreiben Sie mindestens 100 Wörter.";
 
-const opinionTemplate = `In der heutigen Zeit wird oft über ... diskutiert. Meiner Meinung nach ...
-
-Ein wichtiger Grund dafür ist, dass ...
-
-Eine andere Möglichkeit wäre, ... Ein Vorteil davon ist, dass ...
-
-Zusammenfassend lässt sich sagen, dass ...`;
-
-const formalTemplate = `Betreff: ...
-
-Sehr geehrte Frau ... / Sehr geehrter Herr ...,
-
-ich wende mich an Sie, da ...
-
-...
-
-Falls Sie weitere Informationen benötigen, stehe ich Ihnen gerne zur Verfügung.
-Ich bedanke mich im Voraus für Ihre Unterstützung und freue mich auf Ihre Rückmeldung.
-
-Mit freundlichen Grüßen
-...`;
+const opinionTemplate = getGuidedWritingTemplate("B2", "opinion");
+const formalTemplate = getGuidedWritingTemplate("B2", "formal");
 
 export const B2_WRITE_DAYS = Object.freeze([4, 8, 12, 16, 20, 24, 28]);
 
