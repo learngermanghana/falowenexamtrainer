@@ -98,3 +98,11 @@
 .exam-room-mock-entry--secondary:hover { background:#f8fafc; }
 .exam-room-mock-entry--secondary .exam-room-mock-copy > span:not(.exam-room-mock-action) { color:#475569; }
 .exam-room-mock-entry--secondary .exam-room-mock-action { background:#eff6ff; }
+
+.osd-room { padding: clamp(16px, 4vw, 32px); background: white; color: #18324c; border: 1px solid #dbe5ee; border-radius: 18px; line-height: 1.6; }
+.osd-room article { background: #f3f8fb; padding: 16px; margin: 16px 0; border-radius: 12px; }
+.osd-room h3 { margin-top: 0; }
+.osd-room summary { cursor: pointer; color: #15568a; font-weight: 600; }
+.osd-room button { padding: 12px; background: #125778; color: white; border: none; border-radius: 10px; cursor: pointer; }
+.osd-skills { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 10px; }
+.osd-room footer { border-top: 1px solid #dbe5ee; padding-top: 14px; font-size: .9rem; }

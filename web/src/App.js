@@ -240,6 +240,7 @@ import PaymentComplete from "./components/PaymentComplete";
 import LiveSpeakPage from "./components/LiveSpeakPage";
 import MyExamFilePage from "./components/MyExamFilePage";
 import SwahiliExamSection from "./components/SwahiliExamSection";
+import OsdRoom, {resources as osdLevels, useLocalChoice} from "./components/OsdRoom";
 import ExamsOverviewPage from "./components/ExamsOverviewPage";
 import PersonalExamCountdown from "./components/PersonalExamCountdown";
 import MockExamLibraryPage from "./components/MockExamLibraryPage";
@@ -1650,6 +1651,9 @@ const ExamArea = ({ onBack }) => {
     if (!isSwahili && trialExam && visibleLevels.length && level !== visibleLevels[0]) setLevel(visibleLevels[0]);
   }, [isSwahili, trialExam, level, visibleLevels[0], setLevel]);
 
+  const [provider, chooseProvider] = useLocalChoice(user?.uid && !isSwahili ? "falowen:exam-provider:"+user.uid : null, "goethe");
+  const canChooseProvider = !isSwahili && visibleLevels.includes(level) && Boolean(osdLevels[level]);
+  const osd = canChooseProvider && provider === "osd" && !sampleId && !["question","vocab"].includes(section);
   const lastVisitStorageKey = "falowen_exam_last_visit";
   const lastSectionStorageKey = "falowen_exam_last_section";
 
@@ -1681,7 +1685,7 @@ const ExamArea = ({ onBack }) => {
   }, [examSection, navigate, section, isSwahili, sampleId]);
 
   useEffect(() => {
-    if (isSwahili) return;
+    if (isSwahili || osd) return;
     try {
       const stored = localStorage.getItem(lastVisitStorageKey);
       const parsed = stored ? JSON.parse(stored) : {};
@@ -1694,7 +1698,7 @@ const ExamArea = ({ onBack }) => {
     } catch (error) {
       console.warn("Failed to store exam last visit metadata", error);
     }
-  }, [examSection, lastSectionStorageKey, lastVisitStorageKey, isSwahili]);
+  }, [examSection, lastSectionStorageKey, lastVisitStorageKey, isSwahili, osd]);
 
 
   const tabs = [
@@ -1755,6 +1759,18 @@ const ExamArea = ({ onBack }) => {
     <>
       {lockDialog}
       <div style={{ display: "grid", gap: 10, marginBottom: 12 }}>
+        {canChooseProvider && <div role="group" aria-label="Exam provider" style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
+          <strong>Prepare for</strong>
+          {["goethe","osd"].map(id => {
+            const active = osd === (id === "osd");
+            return <button key={id} type="button" aria-pressed={active}
+              style={active ? styles.navButtonActive : styles.navButton}
+              onClick={() => {
+                chooseProvider(id);
+                if (!active || sampleId) navigate("/exams/overview");
+              }}>{id === "osd" ? "ÖSD Zertifikat" : "Goethe-Zertifikat"}</button>;
+          })}
+        </div>}
         <div className="nav-row exam-nav-row" style={{ ...styles.nav, justifyContent: "flex-start", marginBottom: 0 }}>
           <button style={styles.secondaryButton} onClick={() => { announceExamSuccess("Home opened successfully."); onBack(); }}>
             {t("appNav.backHome")}
@@ -1827,16 +1843,16 @@ const ExamArea = ({ onBack }) => {
               </button>
             ))}
           </div>
-            {!isSwahili && examSection === "overview" && user?.uid && <PersonalExamCountdown key={user.uid + ":" + level} uid={user.uid} level={level} compact />}
+            {!osd && !isSwahili && examSection === "overview" && user?.uid && <PersonalExamCountdown key={user.uid + ":" + level} uid={user.uid} level={level} compact />}
           </div>
           <small style={{ ...styles.helperText, margin: 0 }}>
             Practise at your current level or any lower level.
           </small>
         </div>
 
-        {allowExamStudyPartner && ["lesen", "horen"].includes(examSection) && <ExamStudyPartner key={`${level}:${examSection}`} level={level} section={examSection} />}
+        {!osd && allowExamStudyPartner && ["lesen", "horen"].includes(examSection) && <ExamStudyPartner key={`${level}:${examSection}`} level={level} section={examSection} />}
 
-        {!isSwahili && activeExamHero && examSection !== "speaking" ? (
+        {!osd && !isSwahili && activeExamHero && examSection !== "speaking" ? (
           <section
             style={{
               ...styles.card,
@@ -1862,7 +1878,7 @@ const ExamArea = ({ onBack }) => {
         ) : null}
       </div>
 
-      {isSwahili ? <SwahiliExamSection level={level} section={examSection} /> : <>
+      {osd ? <OsdRoom key={user?.uid+":"+level+":"+examSection} uid={user?.uid} level={level} section={examSection} navigate={navigate} locked={Boolean(trialExam)} /> : isSwahili ? <SwahiliExamSection level={level} section={examSection} /> : <>
       {examSection === "overview" ? <ExamsOverviewPage dateInLevelPicker allowExamStudyPartner={allowExamStudyPartner} /> : null}
       {examSection === "mocks" ? <MockExamLibraryPage /> : null}
       {examSection === "question" ? <QuestionOfDayPage /> : null}
