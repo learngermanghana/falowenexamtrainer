@@ -1763,7 +1763,7 @@ const ExamArea = ({ onBack }) => {
       return;
     }
     if (!isSwahili) chooseProvider(osd ? "osd" : "goethe");
-    navigate(`/exams/${tab.key}`);
+    navigate(`/exams/${tab.key}${osd ? "?provider=osd" : ""}`);
   };
 
   const selectProvider = id => {
@@ -1870,7 +1870,7 @@ const ExamArea = ({ onBack }) => {
 
         {!osd && allowExamStudyPartner && ["lesen", "horen"].includes(examSection) && <ExamStudyPartner key={`${level}:${examSection}`} level={level} section={examSection} />}
 
-        {!osd && !isSwahili && activeExamHero && examSection !== "speaking" ? (
+        {!isSwahili && activeExamHero && examSection !== "speaking" ? (
           <section
             style={{
               ...styles.card,
@@ -1889,7 +1889,7 @@ const ExamArea = ({ onBack }) => {
             aria-label={`${activeExamHero.label} hero banner`}
           >
             <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: "uppercase", opacity: 0.92 }}>
-              Falowen Exam Coach
+              {osd ? "Falowen · ÖSD exam preparation" : "Falowen Exam Coach"}
             </p>
             <h2 style={{ margin: 0 }}>{activeExamHero.label}</h2>
           </section>
