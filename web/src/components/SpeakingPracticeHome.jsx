@@ -1,9 +1,9 @@
 import React from "react";
 
-export default function SpeakingPracticeHome({level,teil,guides={},lockedTeil,history={},ready,onSelectPart,onStart}) {
+export default function SpeakingPracticeHome({level,teil,guides={},lockedTeil,history={},provider="Goethe-Institut",ready,onSelectPart,onStart}) {
   const parts=Object.entries(guides).filter(([part])=>!lockedTeil || part===lockedTeil);
   return <section className="speaking-practice-home" aria-label="Choose speaking practice">
-    <header><span className="speaking-eyebrow">DEIN RAUM ZUM DEUTSCHSPRECHEN · {level}</span>
+    <header><span className="speaking-eyebrow">DEIN RAUM ZUM DEUTSCHSPRECHEN · {provider==="ÖSD" ? "ÖSD " : ""}{level}</span>
       <h2 lang="de">In Ruhe üben.<br/>Sicherer sprechen.</h2>
       <p>Choose one part or practise the whole speaking exam.</p></header>
     {!lockedTeil ? <section className="speaking-full-exam" aria-label="Full speaking exam">
@@ -27,13 +27,13 @@ export default function SpeakingPracticeHome({level,teil,guides={},lockedTeil,hi
     <button className="speaking-start-part" type="button" disabled={!ready || !parts.some(([part])=>part===teil)} onClick={()=>onStart(false)}>Practise selected part · Teil {teil} →</button>
     {!ready ? <p role="status">Loading your speaking progress…</p> : null}
     {Object.values(history).some(item=>item.level===level) ? <details className="speaking-result-part">
-      <summary>Review previous speaking feedback</summary>
+      <summary>{provider==="ÖSD" ? "Review previous self-assessments" : "Review previous speaking feedback"}</summary>
       {Object.values(history).filter(item=>item.level===level).sort((a,b)=>String(b.completedAt).localeCompare(String(a.completedAt))).map(item=><details key={item.taskId}>
         <summary>{item.teil} · {item.topic} · {new Date(item.completedAt).toLocaleDateString()}</summary>
         <p className="speaking-result-feedback">{item.feedback}</p>
       </details>)}
     </details> : null}
-    <small className="speaking-practice-footnote">Falowen speaking practice · Independent of Goethe-Institut</small>
+    <small className="speaking-practice-footnote">Falowen speaking practice · Independent of {provider}</small>
   </section>;
 }
 
