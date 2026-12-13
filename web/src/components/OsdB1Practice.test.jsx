@@ -75,3 +75,18 @@ test("B1 mock 1 progresses across three modules independently of individual work
   expect(screen.queryByText("8 Modellsätze")).toBeNull();
  } finally {global.fetch=original}
 });
+
+test("ÖSD exam file uses its own learner and level records and date", () => {
+  localStorage.setItem("falowen:osd:B1:lesen:v1:learner", JSON.stringify({0:{result:{points:12}}}));
+  const {rerender}=render(room("file"));
+  expect(screen.getByRole("heading",{name:"B1 ÖSD practice history"})).toBeInTheDocument();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","25");
+  expect(screen.getByText("1 reviewed practices · 1/4 skills practised")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("ÖSD B1 exam date"),{target:{value:"2027-01-15"}});
+  expect(localStorage.getItem("falowen:osd:learner:B1:date")).toBe("2027-01-15");
+  rerender(room("overview"));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","25");
+  rerender(room("file",false,"other"));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","0");
+  expect(screen.getByLabelText("ÖSD B1 exam date")).toHaveValue("");
+});
