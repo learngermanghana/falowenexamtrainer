@@ -58,7 +58,11 @@ const skills = {
 // Provider-specific browser progress. Never combine ÖSD self-checks with Goethe scores.
 const overviewSkillKeys = { lesen: "lesen", horen: "hoeren", writing: "schreiben", speaking: "sprechen" };
 
-export function readOsdOverviewProgress(uid, level, checkedSkills = [], storage = typeof window !== "undefined" ? window.localStorage : null) {
+export function readOsdOverviewProgress(uid, level, checkedSkills = [], storage) {
+  if (storage === undefined) {
+    try { storage = typeof window !== "undefined" ? window.localStorage : null; }
+    catch { storage = null; }
+  }
   const covered = new Set(checkedSkills.filter(skill => Object.hasOwn(overviewSkillKeys, skill)));
   let reviewCount = 0;
   const read = suffix => {
