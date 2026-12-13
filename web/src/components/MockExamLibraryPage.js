@@ -1,3 +1,4 @@
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
 import MockAttemptHistory, {historyMockId} from "./MockAttemptHistory";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
@@ -59,14 +60,10 @@ export default function MockExamLibraryPage() {
   return (
     <div style={{ display: "grid", gap: 12 }}>
       {lockDialog}
-      <section style={styles.card}>
-        <h2 style={{ ...styles.sectionTitle, margin: "6px 0" }}>{level} Mock Exams</h2>
-        <p style={{ ...styles.helperText, margin: 0 }}>
-          {mocks.some((mock) => mock.mode === "full" && mock.status === "ready") ? "Choose a mock or practise one skill." : "No complete mock is published yet. Choose a skill to practise."}
-        </p>
+      <ExamLibraryHeader title={level + " Mock Exams"} description={mocks.some((mock) => mock.mode === "full" && mock.status === "ready") ? "Choose a mock or practise one skill." : "No complete mock is published yet. Choose a skill to practise."}>
         {trialExam?.accessError && <div role="status"><p>We could not verify your exam access. Retry before making any payment.</p><button type="button" style={styles.secondaryButton} onClick={trialExam.retryAccess}>Retry access check</button></div>}
         {trialExam?.locked && !trialExam.accessError && <a href="/mock/payment">Choose a payment option</a>}
-      </section>
+      </ExamLibraryHeader>
 
       {examOnly && !trialExam && ownedLevels.includes(level) && <section style={styles.card}>
         <strong>Your {level} monthly access · practise in any order</strong>
@@ -84,39 +81,23 @@ export default function MockExamLibraryPage() {
         </div>
       </section>}
       {loadingOwned ? <section style={styles.card}>Checking your monthly exam access…</section> : mocks.length ? (
-        <section style={{ display: "grid", gap: 12 }}>
+        <section style={examLibraryListStyle}>
           {mocks.map((mock) => (
-            <article key={mock.id} style={{ ...styles.card, margin: 0 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "flex-start" }}>
-                <div style={{ maxWidth: 720 }}>
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                    <h3 style={{ margin: 0 }}>{mock.shortTitle || mock.title}</h3>
-                    {!(mock.mode === "full" && mock.status === "ready" && mock.id !== "a2-mock-02") && <span style={styles.badge}>{statusLabel(mock.status, mock)}</span>}
-                  </div>
-                  <p style={{ ...styles.helperText, margin: "8px 0 0", fontSize: 12 }}>
-                    {mock.durationLabel} · {(mock.sections || []).join(" · ")}
-                  </p>
-                  {mock.mode === "kombi" ? (
-                    <p style={{ ...styles.helperText, margin: "8px 0 0" }}>
-                      {mock.sections?.includes("Hören") ? "Four modules · 100 points" : "Three modules · 75 points; Hören not included."}
-                    </p>
-                  ) : mock.mode !== "full" && mock.id !== "a2-mock-02" && mock.id !== "b1-mock-02" ? (
-                    <p style={{ ...styles.helperText, margin: "8px 0 0" }}>
-                      Section practice does not generate a complete mock score.
-                    </p>
-                  ) : null}
-                </div>
-                {["A1","A2","B1"].includes(level) && (mock.mode === "full" || mock.mode === "kombi" || mock.id === "b1-mock-02") && (!trialExam || (!trialExam.locked && !trialExam.accessError && mock.id === trialExam.id)) ? (
+            <ExamLibraryCard key={mock.id}
+              title={mock.shortTitle || mock.title}
+              badge={!(mock.mode === "full" && mock.status === "ready" && mock.id !== "a2-mock-02") ? statusLabel(mock.status, mock) : null}
+              description={mock.durationLabel + " · " + (mock.sections || []).join(" · ")}
+              detail={mock.mode === "kombi" ? (mock.sections?.includes("Hören") ? "Four modules · 100 points" : "Three modules · 75 points; Hören not included.") : mock.mode !== "full" && mock.id !== "a2-mock-02" && mock.id !== "b1-mock-02" ? "Section practice does not generate a complete mock score." : null}
+              actions={<>{["A1","A2","B1"].includes(level) && (mock.mode === "full" || mock.mode === "kombi" || mock.id === "b1-mock-02") && (!trialExam || (!trialExam.locked && !trialExam.accessError && mock.id === trialExam.id)) ? (
                   <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
                     <button type="button" style={styles.secondaryButton} onClick={()=>navigate(mock.route+"?mode=practice")}>Practice Mode</button>
                     <button type="button" style={styles.primaryButton} onClick={()=>navigate(mock.route+"?mode=timed")}>Timed Exam Mode</button>
                   </div>
                 ) : <button type="button" style={trialExam && (trialExam.locked || trialExam.accessError || mock.id !== trialExam.id) ? styles.secondaryButton : styles.primaryButton} onClick={event => { if (trialExam && (trialExam.locked || trialExam.accessError || mock.id !== trialExam.id)) { openLock(examLockInfo({ title: mock.shortTitle || mock.title, trialExam, level, examOnly }), event); return; } announceExamSuccess(`${mock.shortTitle || mock.title} opened successfully.`); navigate(mock.route); }}>
                   {trialExam && (trialExam.locked || trialExam.accessError || mock.id !== trialExam.id) ? "🔒 Locked" : mock.mode === "full" || mock.mode === "kombi" ? "Begin" : mock.id === "a2-mock-02" ? "Open A2 Mock 2" : mock.status === "planned" ? "Browse exam skills" : "Open practice section"}
-                </button>}
-              </div>
+                </button>}</>}>
               {user?.uid && historyMockId(mock) && (!trialExam || (!trialExam.locked && !trialExam.accessError && mock.id===trialExam.id)) ? <MockAttemptHistory key={`${user.uid}:${mock.id}`} user={user} mockId={historyMockId(mock)} onPractice={()=>navigate(mock.route+"?mode=practice")}/> : null}
-            </article>
+            </ExamLibraryCard>
           ))}
         </section>
       ) : (
