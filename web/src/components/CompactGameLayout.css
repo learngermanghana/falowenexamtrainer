@@ -1,7 +1,7 @@
 [data-game-compact].city-games{padding:12px;border-radius:14px}
 [data-game-compact] .game-compact-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 [data-game-compact] .game-compact-toolbar button{padding:6px 10px;font-size:.85rem;min-height:36px}
-[data-game-compact] .game-soundtrack{margin:0;gap:6px}
+[data-game-compact] .game-soundtrack{margin:0;gap:6px;align-items:center}[data-game-compact] .game-soundtrack-controls{position:absolute;right:0;top:calc(100% + 4px);z-index:6}
 [data-game-compact] .game-instructions{padding:7px 10px;margin:0 0 8px;font-size:.88rem}
 [data-game-compact] :is(.world-mission,.interview-game,.planning-main){gap:8px;max-width:100%}
 [data-game-compact] :is(.world-mission,.interview-game)>header h2{font-size:clamp(1.25rem,2vw,1.6rem);margin:3px 0}
