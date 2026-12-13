@@ -150,6 +150,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     rollupOptions: {
+      input: ["index.html", "learn-german-with-games.html"],
       output: {
         manualChunks: splitVendorChunk,
       },
