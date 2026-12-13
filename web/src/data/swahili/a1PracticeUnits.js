@@ -2493,7 +2493,7 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     "chapter": "Somo la 13",
     "title": "Kutaja Saa na Shughuli za Kila Siku",
     "contentVersion": 4,
-    "objective": "Tell time in Kiswahili and describe daily routines using present and habitual forms.",
+    "objective": "Tell at least five times in Kiswahili, describe daily routines, compare -na- and hu-, and connect actions using sequencing words.",
     "grammar": "Saa, wakati uliopo -na-, wakati wa mazoea hu- na mpangilio",
     "practiceOnly": false,
     "rule": "Swahili clock hours are counted from around 6 a.m. and 6 p.m.; saa moja asubuhi is 7 a.m.",
@@ -2520,7 +2520,7 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     "grammarSections": [
       {
         "title": "Kutaja saa · The Swahili clock",
-        "rule": "Count from 6 a.m./p.m. The conventional 12-hour clock is six hours different. Say the part of day to avoid ambiguity.",
+        "rule": "The conventional 12-hour clock is six hours different: for 7–12 subtract six; for 1–5 add six; 6 becomes 12. Minutes stay unchanged when converting the hour. Add the part of day. For kasoro use the next hour.",
         "examples": [
           {
             "swahili": "saa kumi na mbili asubuhi",
@@ -2557,24 +2557,70 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
         ]
       },
       {
-        "title": "Dakika · Minutes and parts of the day",
-        "rule": "Use na robo for quarter past, na nusu for half past, kasoro robo for quarter to the named hour, and na dakika for minutes past.",
+        "title": "Sehemu za siku · Parts of the day",
+        "rule": "These time ranges are approximate classroom guides from Dr. Ruth. The same Swahili hour can refer to morning or night.",
         "examples": [
           {
-            "swahili": "saa nane na robo mchana",
-            "english": "2:15 p.m."
+            "swahili": "alfajiri",
+            "english": "Dawn (approximately 05:00–05:59)"
           },
           {
-            "swahili": "saa tisa na nusu alasiri",
-            "english": "3:30 p.m."
+            "swahili": "asubuhi",
+            "english": "Morning (06:00–11:59)"
           },
           {
-            "swahili": "saa kumi na moja kasoro robo jioni",
-            "english": "4:45 p.m."
+            "swahili": "mchana",
+            "english": "Midday / early afternoon (12:00–14:59)"
+          },
+          {
+            "swahili": "alasiri",
+            "english": "Late afternoon (15:00–16:59)"
+          },
+          {
+            "swahili": "jioni",
+            "english": "Evening (17:00–18:59)"
+          },
+          {
+            "swahili": "usiku",
+            "english": "Night (19:00–04:59)"
+          }
+        ]
+      },
+      {
+        "title": "Dakika · Minutes and parts of the day",
+        "rule": "Kamili = on the hour; na robo = 15 minutes past; na nusu = 30 minutes past; na dakika = minutes past. For kasoro robo or kasoro dakika name the next Swahili hour and subtract the minutes remaining.",
+        "examples": [
+          {
+            "swahili": "saa moja kamili asubuhi",
+            "english": "07:00"
+          },
+          {
+            "swahili": "saa mbili na robo asubuhi",
+            "english": "08:15"
+          },
+          {
+            "swahili": "saa moja na nusu asubuhi",
+            "english": "07:30"
+          },
+          {
+            "swahili": "saa kumi na moja kasoro robo alasiri",
+            "english": "16:45"
           },
           {
             "swahili": "saa tatu na dakika kumi na mbili asubuhi",
-            "english": "9:12 a.m."
+            "english": "09:12"
+          },
+          {
+            "swahili": "saa tisa kasoro dakika ishirini mchana",
+            "english": "14:40"
+          },
+          {
+            "swahili": "saa nne na nusu asubuhi",
+            "english": "10:30"
+          },
+          {
+            "swahili": "saa kumi na moja kasoro dakika tano alfajiri",
+            "english": "04:55 (near dawn)"
           }
         ]
       },
@@ -2632,7 +2678,7 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       },
       {
         "title": "Mpangilio · Sequencing",
-        "rule": "Use kwanza, halafu, kisha and mwishowe to describe activities in order.",
+        "rule": "Connect actions with na (and), kwanza (first), kisha (then), halafu (after that), baadaye (later), mwisho or mwishowe (finally).",
         "examples": [
           {
             "swahili": "Kwanza, ninaamka.",
@@ -2649,6 +2695,74 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
           {
             "swahili": "Mwishowe, ninalala.",
             "english": "Finally, I sleep."
+          },
+          {
+            "swahili": "Ninaoga na ninavaa.",
+            "english": "I shower and get dressed."
+          },
+          {
+            "swahili": "Baadaye, ninaenda kazini.",
+            "english": "Later, I go to work."
+          },
+          {
+            "swahili": "Mwisho wa siku, ninalala.",
+            "english": "At the end of the day, I sleep."
+          }
+        ]
+      },
+      {
+        "title": "-na- na hu- · Compare now and habitual actions",
+        "rule": "-na- changes with the subject. It can also describe routines with kila siku. hu- does not take a subject prefix; use the subject separately.",
+        "examples": [
+          {
+            "swahili": "Ninaamka sasa.",
+            "english": "I am waking up now."
+          },
+          {
+            "swahili": "Mimi huamka kila siku.",
+            "english": "I wake up every day."
+          },
+          {
+            "swahili": "Wewe huamka kila siku.",
+            "english": "You wake up every day."
+          },
+          {
+            "swahili": "Yeye huamka kila siku.",
+            "english": "He/she wakes up every day."
+          }
+        ]
+      },
+      {
+        "title": "Shughuli na saa · Daily activities",
+        "rule": "Use a full sentence to connect an activity with its time.",
+        "examples": [
+          {
+            "swahili": "Ninaamka saa kumi na mbili asubuhi.",
+            "english": "I wake up at 06:00."
+          },
+          {
+            "swahili": "Ninaswaki meno.",
+            "english": "I brush my teeth."
+          },
+          {
+            "swahili": "Ninaoga na ninavaa nguo.",
+            "english": "I shower and get dressed."
+          },
+          {
+            "swahili": "Ninakula kifungua kinywa saa moja asubuhi.",
+            "english": "I eat breakfast at 07:00."
+          },
+          {
+            "swahili": "Ninaenda chuo saa moja na nusu asubuhi.",
+            "english": "I go to university at 07:30."
+          },
+          {
+            "swahili": "Alasiri ninafanya kazi za shule.",
+            "english": "In the late afternoon I do schoolwork."
+          },
+          {
+            "swahili": "Ninalala saa nne usiku.",
+            "english": "I sleep at 22:00."
           }
         ]
       }
@@ -2789,6 +2903,30 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       {
         "sw": "kila siku",
         "en": "every day"
+      },
+      {
+        "sw": "kuswaki meno",
+        "en": "to brush teeth"
+      },
+      {
+        "sw": "kwenda chuo",
+        "en": "to go to university"
+      },
+      {
+        "sw": "kufanya kazi za shule",
+        "en": "to do schoolwork"
+      },
+      {
+        "sw": "kasoro dakika",
+        "en": "minutes to the next hour"
+      },
+      {
+        "sw": "baadaye",
+        "en": "later"
+      },
+      {
+        "sw": "mwisho",
+        "en": "end / finally"
       }
     ],
     "speaking": "Siku Yangu: describe your typical day using times and sequence words.",
@@ -2798,11 +2936,11 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       "stages": [
         {
           "title": "Asubuhi",
-          "instruction": "Ask when your partner wakes up and what they do before school or work."
+          "instruction": "Act out one morning activity; your partner guesses in Kiswahili. Then interview your partner using the questions below."
         },
         {
           "title": "Mchana na jioni",
-          "instruction": "Ask about lunch, returning home and bedtime."
+          "instruction": "Ask about daytime activities, evening and bedtime; report one answer using Mwenzangu ana…"
         },
         {
           "title": "Siku Yangu",
@@ -2825,6 +2963,26 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
         {
           "swahili": "Ninalala saa nne usiku.",
           "english": "I sleep at 10 p.m."
+        },
+        {
+          "swahili": "Unakula nini asubuhi?",
+          "english": "What do you eat in the morning?"
+        },
+        {
+          "swahili": "Unaenda wapi mchana?",
+          "english": "Where do you go in the daytime?"
+        },
+        {
+          "swahili": "Unafanya nini jioni?",
+          "english": "What do you do in the evening?"
+        },
+        {
+          "swahili": "Unalala saa ngapi?",
+          "english": "What time do you go to sleep?"
+        },
+        {
+          "swahili": "Mwenzangu anaamka saa moja asubuhi.",
+          "english": "My partner wakes up at 7 a.m."
         }
       ],
       "challenge": "Student exchange scenario: tell a Tanzanian partner about your usual weekday, using times and sequencing words."
@@ -2837,7 +2995,8 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
           "Say when you wake up.",
           "Describe breakfast, school or work, and lunch.",
           "Explain what you do in the evening and when you sleep.",
-          "Use kwanza, halafu, kisha and mwishowe."
+          "Use kwanza, halafu, kisha and mwishowe.",
+          "Warm-up: write five sentences with at least two times, then extend to the full 6–8 sentence assignment with four times."
         ],
         "phrases": [
           "Kwa kawaida, mimi huamka …",
@@ -2955,7 +3114,7 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     },
     "referencePractice": {
       "heading": "Marudio · Saa na shughuli",
-      "instruction": "Practise the phrases before your Siku Yangu presentation.",
+      "instruction": "Practise the phrases, read the short Asha model from Dr. Ruth and try answering before checking the model answers. This is extra practice, not a replacement for the graded reading.",
       "phrases": [
         {
           "swahili": "Sasa ni saa ngapi?",
@@ -2968,6 +3127,26 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
         {
           "swahili": "Kwa kawaida huamka mapema.",
           "english": "Usually I wake early."
+        },
+        {
+          "swahili": "Asha anaamka saa kumi na mbili kamili asubuhi. Anaoga na anavaa nguo. Anakula kifungua kinywa saa moja kamili asubuhi. Anaenda chuo saa moja na nusu. Alasiri anafanya kazi za shule. Analala saa tatu kamili usiku.",
+          "english": "Asha wakes up at exactly 6 a.m. She showers and gets dressed. She eats breakfast at 7 a.m. She goes to university at 7:30 a.m. In the late afternoon she does schoolwork. She goes to sleep at 9 p.m."
+        },
+        {
+          "swahili": "Asha anaamka saa ngapi? — Saa kumi na mbili asubuhi.",
+          "english": "What time does Asha wake up? — 06:00."
+        },
+        {
+          "swahili": "Asha anakula kifungua kinywa saa ngapi? — Saa moja asubuhi.",
+          "english": "What time does Asha eat breakfast? — 07:00."
+        },
+        {
+          "swahili": "Asha anafanya nini alasiri? — Anafanya kazi za shule.",
+          "english": "What does Asha do in the late afternoon? — Schoolwork."
+        },
+        {
+          "swahili": "Asha analala saa ngapi? — Saa tatu usiku.",
+          "english": "What time does Asha sleep? — 21:00."
         }
       ]
     }
