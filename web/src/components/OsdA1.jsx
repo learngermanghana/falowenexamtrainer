@@ -1,4 +1,4 @@
-import { ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
 import { styles } from "../styles";
 import React, { useState, useEffect, useRef } from "react";
 import OsdListening, { requestListening } from "./OsdListening";
@@ -438,12 +438,7 @@ export default function OsdPractice({
     !readingOnly &&
     !listeningOnly &&
     skillsFor(index).find((s) => !records[index]?.[s]?.result);
-  return (
-    <section className="osd-room za" lang="de">
-      <header ref={heading} tabIndex={-1}>
-        <small>FALOWEN &nbsp; / &nbsp; ÖSD ZERTIFIKAT {level}</small>
-        <h2>
-          {active
+  const pageTitle = active
             ? listeningOnly
               ? "Hören · Übung 1"
               : (readingOnly ? "Lesetest " : "Modellsatz ") +
@@ -459,11 +454,8 @@ export default function OsdPractice({
                   : individual
                     ? modules[section][0] + " · 8 Einzelübungen"
                     : "8 Modellsätze · " +
-                      (modules[section]?.[0] || "Prüfungstraining")}
-        </h2>
-        {!active && (
-          <p>
-            {a2 && listeningOnly ? "3 Aufgaben · 9 Fragen · 30 Punkte" : a2 && readingOnly
+                      (modules[section]?.[0] || "Prüfungstraining");
+  const pageDescription = a2 && listeningOnly ? "3 Aufgaben · 9 Fragen · 30 Punkte" : a2 && readingOnly
               ? "3 Aufgaben · 30 Minuten · 30 Punkte · Übungsziel 15 Punkte"
               : a2
                 ? individual
@@ -476,10 +468,14 @@ export default function OsdPractice({
                   ? "3 Aufgaben · 15 Fragen · 30 Punkte"
                   : readingOnly
                     ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
-                    : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
-          </p>
-        )}
-      </header>
+                    : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1";
+  return (
+    <section className={active ? "osd-room za" : undefined} style={active ? undefined : examLibraryListStyle} lang="de">
+      {active ? <header ref={heading} tabIndex={-1}>
+        <small>FALOWEN / ÖSD ZERTIFIKAT {level}</small>
+        <h2>{pageTitle}</h2>
+      </header> : <ExamLibraryHeader ref={heading} tabIndex={-1}
+        eyebrow={"FALOWEN / ÖSD ZERTIFIKAT " + level} title={pageTitle} description={pageDescription} />}
       {storageError && (
         <p role="alert">
           Speichern im Browser nicht möglich. Bitte bleiben Sie auf dieser
