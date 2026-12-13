@@ -240,6 +240,7 @@ import PaymentComplete from "./components/PaymentComplete";
 import LiveSpeakPage from "./components/LiveSpeakPage";
 import MyExamFilePage from "./components/MyExamFilePage";
 import SwahiliExamSection from "./components/SwahiliExamSection";
+import { ExamEntry, ExamTesting } from "./components/ExamEntry";
 import OsdRoom, {resources as osdLevels, useLocalChoice} from "./components/OsdRoom";
 import ExamsOverviewPage from "./components/ExamsOverviewPage";
 import PersonalExamCountdown from "./components/PersonalExamCountdown";
@@ -729,7 +730,7 @@ function App() {
   }
 
   return (
-    <ExamProvider>
+    <ExamProvider allowExamTesting={campusProgram === "german" && location.pathname.startsWith("/exams/")}>
       <AppShell
         isStaff={isStaff}
         allowedSections={allowedSections}
@@ -1627,7 +1628,8 @@ const ExamArea = ({ onBack }) => {
   const { t } = useTranslation();
   const { section, practiceLevel = "", sampleId = "" } = useParams();
   const navigate = useNavigate();
-  const { level: germanLevel, setLevel: setGermanLevel, accessibleLevels } = useExam();
+  const { level: germanLevel, setLevel: setGermanLevel, accessibleLevels, canTestExams, testingLevel, setTestingLevel } = useExam();
+  const examLocation = useLocation();
   const { studentProfile, user, idToken } = useAuth();
   const isSwahili = getCampusProgram(studentProfile) === "swahili";
   const swahiliLevelOrder = ["A1","A2","B1"];
@@ -1651,8 +1653,12 @@ const ExamArea = ({ onBack }) => {
     if (!isSwahili && trialExam && visibleLevels.length && level !== visibleLevels[0]) setLevel(visibleLevels[0]);
   }, [isSwahili, trialExam, level, visibleLevels[0], setLevel]);
 
-  const [provider, chooseProvider] = useLocalChoice(user?.uid && !isSwahili ? "falowen:exam-provider:"+user.uid : null, "goethe");
+  const [savedProvider, chooseProvider] = useLocalChoice(user?.uid && !isSwahili ? "falowen:exam-provider:"+user.uid : null, "goethe");
   const canChooseProvider = !isSwahili && visibleLevels.includes(level) && Boolean(osdLevels[level]);
+  const requestedProvider = new URLSearchParams(examLocation.search).get("provider");
+  const explicitProvider = ["goethe","osd"].includes(requestedProvider) ? requestedProvider : "";
+  const showEntry = !isSwahili && section === "overview" && !sampleId && !explicitProvider;
+  const provider = explicitProvider || savedProvider;
   const osd = canChooseProvider && provider === "osd" && !sampleId && !["question","vocab"].includes(section);
   const lastVisitStorageKey = "falowen_exam_last_visit";
   const lastSectionStorageKey = "falowen_exam_last_section";
@@ -1685,7 +1691,7 @@ const ExamArea = ({ onBack }) => {
   }, [examSection, navigate, section, isSwahili, sampleId]);
 
   useEffect(() => {
-    if (isSwahili || osd) return;
+    if (isSwahili || osd || showEntry) return;
     try {
       const stored = localStorage.getItem(lastVisitStorageKey);
       const parsed = stored ? JSON.parse(stored) : {};
@@ -1698,7 +1704,7 @@ const ExamArea = ({ onBack }) => {
     } catch (error) {
       console.warn("Failed to store exam last visit metadata", error);
     }
-  }, [examSection, lastSectionStorageKey, lastVisitStorageKey, isSwahili, osd]);
+  }, [examSection, lastSectionStorageKey, lastVisitStorageKey, isSwahili, osd, showEntry]);
 
 
   const tabs = [
@@ -1752,12 +1758,25 @@ const ExamArea = ({ onBack }) => {
     if (tabLocked(tab.key)) { openLock(examLockInfo({ title: tab.label, trialExam, level, examOnly: studentProfile?.accountType === "exam_only" }), event); return; }
     if (examSection === tab.key && !sampleId) return;
     announceExamSuccess(`${tab.label} opened successfully.`);
+    if (!isSwahili && tab.key === "overview") {
+      navigate("/exams/overview?provider=" + (osd ? "osd" : "goethe"));
+      return;
+    }
+    if (!isSwahili) chooseProvider(osd ? "osd" : "goethe");
     navigate(`/exams/${tab.key}`);
   };
 
+  const selectProvider = id => {
+    chooseProvider(id);
+    navigate("/exams/overview?provider=" + id);
+  };
+  const testingControl = canTestExams && !isSwahili && !trialExam &&
+    <ExamTesting level={testingLevel} onChange={setTestingLevel}/>;
+  if (showEntry) return <ExamEntry onBack={onBack} onChoose={selectProvider}>{testingControl}</ExamEntry>;
   return (
     <>
       {lockDialog}
+      {testingControl}
       <div style={{ display: "grid", gap: 10, marginBottom: 12 }}>
         {canChooseProvider && <div role="group" aria-label="Exam provider" style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
           <strong>Prepare for</strong>
@@ -1766,8 +1785,7 @@ const ExamArea = ({ onBack }) => {
             return <button key={id} type="button" aria-pressed={active}
               style={active ? styles.navButtonActive : styles.navButton}
               onClick={() => {
-                chooseProvider(id);
-                if (!active || sampleId) navigate("/exams/overview");
+                if (!active || sampleId) selectProvider(id);
               }}>{id === "osd" ? "ÖSD Zertifikat" : "Goethe-Zertifikat"}</button>;
           })}
         </div>}
@@ -1846,7 +1864,7 @@ const ExamArea = ({ onBack }) => {
             {!osd && !isSwahili && examSection === "overview" && user?.uid && <PersonalExamCountdown key={user.uid + ":" + level} uid={user.uid} level={level} compact />}
           </div>
           <small style={{ ...styles.helperText, margin: 0 }}>
-            Practise at your current level or any lower level.
+            {testingLevel ? "Developer preview · A1–C2" : "Practise at your current level or any lower level."}
           </small>
         </div>
 
