@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getBackendUrl } from "../services/backendUrl";
 import { MOCK_EXAM_CATALOG } from "../data/mockExamCatalog";
-import { useFalowenUsdGhsRate, approximateUsd } from "../lib/falowenFxRate";
+import { useFalowenUsdGhsRate, indicativeCurrencyText } from "../lib/falowenFxRate";
 import { calculateSharedPaystackFee } from "../lib/paystackFeePolicy";
 import { getTuitionFeeForLevel } from "../data/levelFees";
 import "./PaymentOptions.css";
@@ -47,6 +47,7 @@ export function PaymentNavigation() {
 
 export function PaymentOptionsPage() {
   const { user, studentProfile, loading } = useAuth();
+  const fxQuote = useFalowenUsdGhsRate();
   const [catalog, setCatalog] = useState([]);
   useEffect(() => {
     let mounted = true;
@@ -72,6 +73,7 @@ export function PaymentOptionsPage() {
     <div className="fw-plans-grid">
       <section className="fw-plan fw-plan--course"><h2>Full Course</h2>
         <div className="fw-plan-price">{currentTuition > 0 ? format(currentTuition) : "View tuition"}</div>
+        {currentTuition > 0 && indicativeCurrencyText(currentTuition, fxQuote) && <p className="fw-plan-subtitle">{indicativeCurrencyText(currentTuition, fxQuote)} · indicative, payment in GHS</p>}
         <p className="fw-plan-subtitle">6 months of platform access</p>
         <ul><li>Live classes</li><li>Course Book</li><li>Exam preparation</li><li>Tutor feedback</li></ul>
         <p className="fw-plan-note">Your existing payments and balance remain on your account. Class pricing and payment options are confirmed before checkout.</p>
@@ -79,6 +81,7 @@ export function PaymentOptionsPage() {
       </section>
       <section className="fw-plan fw-plan--exam"><h2>Exam Preparation</h2>
         <div className="fw-plan-price">{examPackage ? format(examPackage.priceGhs) : "Monthly subscription"}</div>
+        {examPackage && indicativeCurrencyText(examPackage.priceGhs, fxQuote) && <p className="fw-plan-subtitle">{indicativeCurrencyText(examPackage.priceGhs, fxQuote)} · indicative, payment in GHS</p>}
         <p className="fw-plan-subtitle">{examPackage ? `per ${examPackage.days} days · ${level}` : "30 days of access"}</p>
         <ul><li>Available full mock exams</li><li>All four exam skills</li><li>AI assessment where available</li><li>Saved progress where available</li></ul>
         <p className="fw-plan-note">Exam subscriptions and course tuition are separate payments. Final fees are shown before payment.</p>
@@ -94,13 +97,15 @@ export function MockExamSignupPage() {
     if (!loading && !user) {
       const level = new URLSearchParams(window.location.search).get("level");
       const url = new URL("https://www.falowen.app/signup");
+      url.searchParams.set("program", "german");
+      url.searchParams.set("courseType", "exam_preparation");
       if (safeLevels.has(String(level || "").toUpperCase())) url.searchParams.set("level", level.toUpperCase());
       window.location.replace(url.href);
     }
   }, [loading, user]);
   if (loading) return <p role="status">Loading your account…</p>;
   if (user) return <Navigate to="/exams/mocks" replace />;
-  return <main style={card}><p>Opening Falowen signup…</p><a href="https://www.falowen.app/signup">Continue to signup</a></main>;
+  return <main style={card}><p>Opening Falowen signup…</p><a href="https://www.falowen.app/signup?program=german&courseType=exam_preparation">Continue to signup</a></main>;
 }
 
 export function MockExamCheckoutPage({ paymentReturn = false }) {
@@ -155,15 +160,15 @@ export function MockExamCheckoutPage({ paymentReturn = false }) {
     {selectedPackage ? <div style={{ padding:22, border:"2px solid #0b776e", borderRadius:14, margin:"18px 0", background:"#f3fbf7" }}>
       <strong>One plan · {level} Monthly Access</strong>
       <div style={{fontSize:34,fontWeight:900,marginTop:10}}>{format(selectedPackage.priceGhs)} <small style={{fontSize:14,fontWeight:600}}>/ 30 days</small></div>
-      {approximateUsd(selectedPackage.priceGhs, fxQuote) && <p style={{color:"#52695e",margin:"6px 0",fontSize:15}}>
-        ≈ {approximateUsd(selectedPackage.priceGhs, fxQuote)} USD (indicative · rate checked {new Date(fxQuote.fetchedAt).toLocaleDateString("en-GB")})
+      {indicativeCurrencyText(selectedPackage.priceGhs, fxQuote) && <p style={{color:"#52695e",margin:"6px 0",fontSize:15}}>
+        {indicativeCurrencyText(selectedPackage.priceGhs, fxQuote)} (indicative{Number.isFinite(Date.parse(fxQuote?.fetchedAt)) ? " · rate checked " + new Date(fxQuote.fetchedAt).toLocaleDateString("en-GB") : ""})
       </p>}
       <p style={{marginBottom:5}}>✓ Every published mock exam at {level}</p>
       <p style={{marginBottom:5}}>✓ Practise individual Teile and all four skills in any order</p>
       <p style={{marginBottom:5}}>✓ Results and saved progress where available</p>
       <p style={{fontSize:13,color:"#546b62"}}>Renew manually to extend your access. No automatic monthly charge. Newly published practice at your level is included during your active subscription.</p>
     </div> : <p role="status">Monthly practice for {level} is being prepared. Try again if the subscription plan has not loaded.</p>}
-    {selectedPackage && <p style={{fontSize:13,color:"#64748b"}}>Paystack charges in GHS. Your total including the shared processing-fee contribution is <strong>{format(checkoutFees?.checkoutAmount || 0)}</strong>{approximateUsd(checkoutFees?.checkoutAmount, fxQuote) ? ` (≈ ${approximateUsd(checkoutFees.checkoutAmount, fxQuote)} USD)` : ""}. Your bank determines the final foreign-currency charge.</p>}
+    {selectedPackage && <p style={{fontSize:13,color:"#64748b"}}>Paystack charges in GHS. Your total including the shared processing-fee contribution is <strong>{format(checkoutFees?.checkoutAmount || 0)}</strong>{indicativeCurrencyText(checkoutFees?.checkoutAmount, fxQuote) ? ` (${indicativeCurrencyText(checkoutFees.checkoutAmount, fxQuote)} · indicative)` : ""}. Your bank determines the final foreign-currency charge.</p>}
     {error && <p role="alert" style={{color:"#b42318"}}>{error}</p>}
     <button disabled={!selectedPackage || working} onClick={buy} style={{...button, opacity: !selectedPackage || working ? .55 : 1}}>
       {working ? "Opening secure checkout…" : selectedPackage ? `Subscribe for 30 days · ${format(checkoutFees.checkoutAmount)} total` : "Not yet available"}

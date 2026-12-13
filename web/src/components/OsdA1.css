@@ -1,5 +1,9 @@
 .osd-room.za {
-  border-top: 5px solid #ac1835;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+  color: #0f172a;
   overflow-wrap: anywhere;
 }
 .za header {
@@ -9,7 +13,7 @@
 }
 .za header small,
 .za article small {
-  color: #9a1733;
+  color: #2563eb;
   font-weight: 750;
   letter-spacing: 0.05em;
 }
@@ -70,8 +74,18 @@
 .za button {
   min-height: 44px;
   font: inherit;
-  padding: 8px 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
 }
+.za button[aria-pressed=false] { background: #f9fafb; color: #0f172a; border: 1px solid #d1d5db; }
+.za button:focus-visible, .za a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.za .za-actions > button:disabled { cursor: not-allowed; }
+.za article { border: 1px solid #e5e7eb; border-radius: 12px; background: #f9fafb; }
+.za [role=timer] { font-variant-numeric: tabular-nums; color: #1e40af; }
+@media (max-width: 600px) { .osd-room.za { padding: 12px; } .za .za-actions { align-items: stretch; } .za .za-row select { max-width: 100%; } }
 .za button:disabled {
   opacity: 0.55;
   cursor: default;

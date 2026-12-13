@@ -48,17 +48,17 @@ describe("Exams Room section navigation", () => {
   });
 
   test("Overview preserves scored progress with one mock entry and direct skill navigation", () => {
-    expect(overviewSource).toContain("Your {currentLevel} exam room");
+    expect(overviewSource).toContain("Your {isOsd ? \"ÖSD \" : \"\"}{currentLevel} exam room");
     expect(overviewSource).toContain("buildExamRoomCoach");
     expect(overviewSource).toContain("Exam skill practice coverage");
     expect(overviewSource).toContain("getMockExamsForLevel");
     expect(overviewSource).toContain('onClick={() => openPractice("/exams/mocks", "Mock Exams opened successfully.")}');
-    expect(overviewSource).toContain('aria-label={(trialExam ? "Locked: " : "Practise ") + skill.title}');
-    expect(overviewSource).toContain("trialExam ? explainLock(skill.title, event) : openPractice(skill.path,");
+    expect(overviewSource).toContain('aria-label={(isTrial ? "Locked: " : "Practise ") + skill.title}');
+    expect(overviewSource).toContain("isTrial ? explainLock(skill.title, event) : openPractice(skill.path,");
     expect(overviewSource).not.toContain('aria-label="Daily warm-up"');
     expect(overviewSource).not.toContain('loadDailyWarmupProgress');
     expect(overviewSource).toContain('className="exam-room-skill-action"');
-    expect(overviewSource).toContain('onClick={event => trialExam ? explainLock("Exam File", event) : openPractice("/exams/file", "My Exam File opened successfully.")}');
+    expect(overviewSource).toContain('onClick={event => isTrial ? explainLock("Exam File", event) : openPractice("/exams/file", "My Exam File opened successfully.")}');
     expect(overviewSource).not.toContain("PRACTICE_SECTIONS");
     expect(appSource).toContain('role="group" aria-label="Choose exam practice level"');
     expect(appSource).toContain('visibleLevels.map((option)');

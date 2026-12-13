@@ -1,3 +1,5 @@
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import React, { useState, useEffect, useRef } from "react";
 import OsdListening, { requestListening } from "./OsdListening";
 import readingSets from "../data/osdA1Reading.json";
@@ -436,12 +438,7 @@ export default function OsdPractice({
     !readingOnly &&
     !listeningOnly &&
     skillsFor(index).find((s) => !records[index]?.[s]?.result);
-  return (
-    <section className="osd-room za" lang="de">
-      <header ref={heading} tabIndex={-1}>
-        <small>FALOWEN &nbsp; / &nbsp; ÖSD ZERTIFIKAT {level}</small>
-        <h2>
-          {active
+  const pageTitle = active
             ? listeningOnly
               ? "Hören · Übung 1"
               : (readingOnly ? "Lesetest " : "Modellsatz ") +
@@ -457,11 +454,8 @@ export default function OsdPractice({
                   : individual
                     ? modules[section][0] + " · 8 Einzelübungen"
                     : "8 Modellsätze · " +
-                      (modules[section]?.[0] || "Prüfungstraining")}
-        </h2>
-        {!active && (
-          <p>
-            {a2 && listeningOnly ? "3 Aufgaben · 9 Fragen · 30 Punkte" : a2 && readingOnly
+                      (modules[section]?.[0] || "Prüfungstraining");
+  const pageDescription = a2 && listeningOnly ? "3 Aufgaben · 9 Fragen · 30 Punkte" : a2 && readingOnly
               ? "3 Aufgaben · 30 Minuten · 30 Punkte · Übungsziel 15 Punkte"
               : a2
                 ? individual
@@ -474,10 +468,14 @@ export default function OsdPractice({
                   ? "3 Aufgaben · 15 Fragen · 30 Punkte"
                   : readingOnly
                     ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
-                    : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
-          </p>
-        )}
-      </header>
+                    : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1";
+  return (
+    <section className={active ? "osd-room za" : undefined} style={active ? undefined : examLibraryListStyle} lang="de">
+      {active ? <header ref={heading} tabIndex={-1}>
+        <small>FALOWEN / ÖSD ZERTIFIKAT {level}</small>
+        <h2>{pageTitle}</h2>
+      </header> : <ExamLibraryHeader ref={heading} tabIndex={-1}
+        eyebrow={"FALOWEN / ÖSD ZERTIFIKAT " + level} title={pageTitle} description={pageDescription} />}
       {storageError && (
         <p role="alert">
           Speichern im Browser nicht möglich. Bitte bleiben Sie auf dieser
@@ -522,57 +520,24 @@ export default function OsdPractice({
               Browser.
             </p>
           )}
-          <div className="za-grid">
-            {(listeningOnly ? sets.slice(0, 1) : sets).map((paper, i) => (
-              <article key={i}>
-                <small>
-                  {listeningOnly
-                    ? "ÜBUNG"
-                    : readingOnly
-                      ? "LESETEST"
-                      : "MODELLSATZ"}{" "}
-                  {i + 1} ·{" "}
-                  {listeningOnly
-                    ? records[i]?.horen?.result
-                      ? "✓ " + records[i].horen.result.points + " / 30 Punkte"
-                      : a2 ? "9 Fragen" : "15 Fragen"
-                    : readingOnly
-                      ? records[i]?.lesen?.result
-                        ? "✓ " + records[i].lesen.result.points + " / 30 Punkte"
-                        : a2
-                          ? "30 Min."
-                          : "25 Min."
-                      : individual
-                        ? records[i]?.[section]?.result
-                          ? "✓ Abgeschlossen"
-                          : modules[section][1] + " Min."
-                        : doneCount(records[i], i) === skillsFor(i).length
-                          ? "✓ Abgeschlossen"
-                          : doneCount(records[i], i) +
-                            " / " +
-                            skillsFor(i).length}
-                </small>
-                <h3>
-                  {listeningOnly
-                    ? a2 ? "Freizeitprogramm am Wochenende · Ein gemeinsamer Ausflug · Freizeit in der Nachbarschaft" : "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
-                    : paper.title}
-                </h3>
-                <div className="za-actions">
-                  {list
-                    .filter((s) => skillsFor(i).includes(s))
-                    .map((s) => (
-                      <button key={s} onClick={() => open(i, s)}>
-                        {modules[s][0]}
-                        {records[i]?.[s]?.result
-                          ? " ✓"
-                          : records[i]?.[s]
-                            ? " · Weiter"
-                            : ""}
-                      </button>
-                    ))}
-                </div>
-              </article>
-            ))}
+          <div style={examLibraryListStyle}>
+            {(listeningOnly ? sets.slice(0, 1) : sets).map((paper, i) => {
+              const status = listeningOnly
+                ? records[i]?.horen?.result ? "✓ " + records[i].horen.result.points + " / 30 Punkte" : a2 ? "9 Fragen" : "15 Fragen"
+                : readingOnly ? records[i]?.lesen?.result ? "✓ " + records[i].lesen.result.points + " / 30 Punkte" : a2 ? "30 Min." : "25 Min."
+                : individual ? records[i]?.[section]?.result ? "✓ Abgeschlossen" : modules[section][1] + " Min."
+                : doneCount(records[i], i) === skillsFor(i).length ? "✓ Abgeschlossen" : doneCount(records[i], i) + " / " + skillsFor(i).length;
+              const title = listeningOnly
+                ? a2 ? "Freizeitprogramm am Wochenende · Ein gemeinsamer Ausflug · Freizeit in der Nachbarschaft" : "Alltag in der Stadt · Wohnungsbesichtigung · Lieblingsorte"
+                : paper.title;
+              return <ExamLibraryCard key={i} title={title}
+                badge={(listeningOnly ? "ÜBUNG" : readingOnly ? "LESETEST" : "MODELLSATZ") + " " + (i + 1) + " · " + status}
+                actions={list.filter(s => skillsFor(i).includes(s)).map(s => (
+                  <button type="button" style={records[i]?.[s]?.result ? styles.secondaryButton : styles.primaryButton} key={s} onClick={() => open(i, s)}>
+                    {modules[s][0]}{records[i]?.[s]?.result ? " ✓" : records[i]?.[s] ? " · Weiter" : ""}
+                  </button>
+                ))} />;
+            })}
           </div>
         </>
       ) : (

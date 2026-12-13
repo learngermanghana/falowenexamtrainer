@@ -1,7 +1,11 @@
 import React from "react";
 import {render,screen,fireEvent} from "@testing-library/react";
 import OsdRoom from "./OsdRoom";
-const room=(section,locked=false,uid="learner")=><OsdRoom uid={uid} level="B1" section={section} locked={locked} idToken="test"/>;
+import { MemoryRouter } from "react-router-dom";
+jest.mock("../context/ExamContext", () => ({ useExam: () => ({ level: "B1" }) }));
+jest.mock("../context/AuthContext", () => ({ useAuth: () => ({}) }));
+jest.mock("./PersonalExamCountdown", () => () => null);
+const room=(section,locked=false,uid="learner")=><MemoryRouter><OsdRoom key={uid + ":" + section} uid={uid} level="B1" section={section} locked={locked} idToken="test"/></MemoryRouter>;
 beforeEach(()=>localStorage.clear());
 test.each([["lesen","Lesen",5],["writing","Schreiben",3],["speaking","Sprechen",3]])("%s is independent with eight sets",async(section,label,parts)=>{
  const original=global.fetch;
@@ -24,7 +28,9 @@ test.each([["lesen","Lesen",5],["writing","Schreiben",3],["speaking","Sprechen",
   expect(await screen.findByText(section==="lesen"?/29 von 29/:/Beispieltext/)).toBeTruthy();
   expect(global.fetch).toHaveBeenCalledWith("/api/osd-b1/review",expect.anything());
   rerender(room("overview"));
-  expect(screen.getByText(/1\/4 skills/)).toBeTruthy();
+  expect(screen.getByRole("heading",{name:"Your ÖSD B1 exam room"})).toBeInTheDocument();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","25");
+  expect(screen.getByText("1/4")).toBeInTheDocument();
   rerender(room(section,false,"other"));
   expect(screen.queryByText(/Auswertung/)).toBeNull();
   rerender(room(section,true));
@@ -68,4 +74,19 @@ test("B1 mock 1 progresses across three modules independently of individual work
   rerender(room("mocks",true));
   expect(screen.queryByText("8 Modellsätze")).toBeNull();
  } finally {global.fetch=original}
+});
+
+test("ÖSD exam file uses its own learner and level records and date", () => {
+  localStorage.setItem("falowen:osd:B1:lesen:v1:learner", JSON.stringify({0:{result:{points:12}}}));
+  const {rerender}=render(room("file"));
+  expect(screen.getByRole("heading",{name:"B1 ÖSD practice history"})).toBeInTheDocument();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","25");
+  expect(screen.getByText("1 reviewed practices · 1/4 skills practised")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("ÖSD B1 exam date"),{target:{value:"2027-01-15"}});
+  expect(localStorage.getItem("falowen:osd:learner:B1:date")).toBe("2027-01-15");
+  rerender(room("overview"));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","25");
+  rerender(room("file",false,"other"));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","0");
+  expect(screen.getByLabelText("ÖSD B1 exam date")).toHaveValue("");
 });

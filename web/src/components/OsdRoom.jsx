@@ -1,3 +1,5 @@
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import ExamsOverviewPage from "./ExamsOverviewPage";
 import OsdB2Mock from "./OsdB2Mock";
 import OsdB1Mocks from "./OsdB1Mocks";
@@ -121,6 +123,35 @@ export default function OsdRoom({
     const progress = locked ? { completedSkills: [], reviewCount: 0 } : readOsdOverviewProgress(uid, level, completed);
     return <ExamsOverviewPage osdOverview={{ level, locked, date, setDate, ...progress, ...osdOverviewContent(level) }} />;
   }
+  if (section === "file" && !locked) {
+    const progress = readOsdOverviewProgress(uid, level, completed);
+    const completedTitles = Object.fromEntries(Object.keys(overviewSkillKeys).map((key, index) => [overviewSkillKeys[key], ["Lesen", "Hören", "Schreiben", "Sprechen"][index]]));
+    return <section style={examLibraryListStyle}>
+      <ExamLibraryHeader eyebrow="Exams Room practice history" title={level + " ÖSD practice history"}
+        description="Your ÖSD practice and self-checks are separate from Goethe results and are saved on this device only." />
+      <ExamLibraryCard title="Your progress" description={progress.reviewCount + " reviewed practices · " + progress.completedSkills.length + "/4 skills practised"}>
+        <div className="exam-room-coverage" style={{marginTop: 12}}>
+          <div className="exam-room-coverage-heading"><span>Skill coverage</span><strong>{progress.completedSkills.length * 25}%</strong></div>
+          <div className="exam-room-coverage-track" role="progressbar" aria-label="ÖSD skill practice coverage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.completedSkills.length * 25}>
+            <div className="exam-room-coverage-fill" style={{width: progress.completedSkills.length * 25 + "%"}} />
+          </div>
+        </div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:12}}>
+          {Object.entries(completedTitles).map(([skill,title]) => <span key={skill} style={styles.badge}>{title} · {progress.completedSkills.includes(skill) ? "Practised" : "Not yet practised"}</span>)}
+        </div>
+        <p style={styles.helperText}>Coverage records practice, not an exam pass or official grade.</p>
+      </ExamLibraryCard>
+      <ExamLibraryHeader eyebrow="ÖSD exam hub" title="Registration and exam structure"
+        description="Find the official model set and record your booked exam date. Official dates, fees and registration are confirmed by ÖSD or the exam centre.">
+        <div className="exam-room-date-control" style={{marginTop:12}}>
+          <label>ÖSD {level} exam date <input type="date" value={date} onChange={event=>setDate(event.target.value)} /></label>
+          {date && <button type="button" className="exam-room-text-action" onClick={()=>setDate("")}>Clear date</button>}
+        </div>
+        <p style={styles.helperText}>Personal reminder · saved on this device only, not a booking.</p>
+        <a style={{...styles.primaryButton,...styles.primaryButtonLink}} href={"https://osd.at/en/portfolio-item/" + resources[level] + "/"} target="_blank" rel="noreferrer">Open official ÖSD {level} materials ↗</a>
+      </ExamLibraryHeader>
+    </section>;
+  }
   if (level === "B2" && uid && !locked && section === "mocks")
     return <OsdB2Mock key={uid} uid={uid} idToken={idToken} />;
   if (level === "B1" && !locked && section === "mocks")
@@ -151,7 +182,7 @@ export default function OsdRoom({
     </a>
   );
   return (
-    <section className="osd-room">
+    <section className="osd-room" style={{...styles.card,margin:0}}>
       <small>ÖSD Zertifikat {level} · Independent preparation</small>
       {skill ? (
         <>
@@ -174,18 +205,6 @@ export default function OsdRoom({
               }
             />{" "}
             I practised this skill
-          </label>
-        </>
-      ) : section === "file" && !locked ? (
-        <>
-          <h2>Exam file and date</h2>
-          <label>
-            ÖSD {level} exam date{" "}
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
           </label>
         </>
       ) : section === "mocks" ? (
