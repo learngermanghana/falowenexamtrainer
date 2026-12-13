@@ -1,0 +1,226 @@
+[
+  {
+    "expected": [
+      "5",
+      "3",
+      "4",
+      "2",
+      "1",
+      "a",
+      "b",
+      "c",
+      "b",
+      "a",
+      "D",
+      "B",
+      "C",
+      "E",
+      "A"
+    ],
+    "form": [
+      "Carlos",
+      "12.08.1991 / Madrid",
+      "Westbahnstraße 15, 1070 Wien",
+      "Business English",
+      "SEPA-Überweisung"
+    ],
+    "example": "Liebe Frau Sommer, vielen Dank für die nette Einladung zum Sommerfest unserer Firma! Ich komme sehr gerne. Kann ich etwas zum Essen mitbringen? Ich könnte einen frischen Kartoffelsalat und Nachspeise machen. Wann beginnt das Fest am Freitag genau? Viele Grüße, Carlos Gomez",
+    "dialog": "Prüfer: Ein Abschiedsgeschenk für einen Kollegen kaufen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "1",
+      "3",
+      "5",
+      "2",
+      "4",
+      "b",
+      "c",
+      "a",
+      "a",
+      "a",
+      "D",
+      "E",
+      "B",
+      "C",
+      "A"
+    ],
+    "form": [
+      "Sarah",
+      "04.11.1993 / Bristol",
+      "Herrengasse 12/4, 8010 Graz",
+      "01. September",
+      "Ja, ein Hund"
+    ],
+    "example": "Lieber Herr Berg, ich möchte Sie informieren, dass ich am Samstag umziehe. Es wird wegen der Kisten wahrscheinlich etwas laut im Treppenhaus sein. Das tut mir sehr leid! Wenn alles fertig ist, lade ich Sie herzlich auf einen Kaffee ein. Viele Grüße, Sarah Jenkins",
+    "dialog": "Prüfer: Ein Nachbarschaftsfest im Garten organisieren. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "2",
+      "1",
+      "3",
+      "5",
+      "4",
+      "b",
+      "a",
+      "b",
+      "b",
+      "a",
+      "C",
+      "D",
+      "B",
+      "E",
+      "A"
+    ],
+    "form": [
+      "David",
+      "20. Juli",
+      "2 Personen",
+      "Leih-Wanderstöcke",
+      "Kreditkarte"
+    ],
+    "example": "Lieber Thomas, ich hatte am Wochenende einen tollen Ausflug an den Wörthersee! Das Wetter war super. Ich bin viel geschwommen und wir haben ein schönes Picknick am Strand gemacht. Hast du nächste Woche Zeit? Wollen wir zusammen hinfahren? Viele Grüße, David",
+    "dialog": "Prüfer: Einen Wochenendausflug nach Salzburg planen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "2",
+      "1",
+      "3",
+      "4",
+      "5",
+      "a",
+      "b",
+      "c",
+      "a",
+      "b",
+      "B",
+      "D",
+      "A",
+      "C",
+      "E"
+    ],
+    "form": [
+      "Elena",
+      "19.05.1989",
+      "Landstraße 12, Linz",
+      "Keine",
+      "Monats-Abo"
+    ],
+    "example": "Liebe Frau Weiss, leider bin ich krank geworden und habe Fieber. Ich kann am Mittwoch nicht zum Pilates-Kurs kommen. Der Arzt sagt, ich muss zwei Wochen Pause machen. Wann beginnt der nächste Kurs im nächsten Monat? Danke für die Info! Viele Grüße, Elena Popova",
+    "dialog": "Prüfer: Einen Kochabend mit Freunden organisieren. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "2",
+      "1",
+      "4",
+      "5",
+      "3",
+      "b",
+      "b",
+      "b",
+      "a",
+      "a",
+      "B",
+      "E",
+      "C",
+      "D",
+      "A"
+    ],
+    "form": [
+      "Ali",
+      "11.03.1987",
+      "Favoritenstraße 88/10, 1100 Wien",
+      "01. August",
+      "12 Monate"
+    ],
+    "example": "Sehr geehrter Herr Wagner, ich habe gestern das Laptop per Post erhalten. Leider funktioniert die Tastatur nicht richtig – einige Buchstaben schreiben nicht. Ich möchte das Gerät zurückschicken und bitte um die Rückerstattung des Kaufpreises von 150 Euro. Bitte antworten Sie mir. Mit freundlichen Grüßen, Ali Al-Mansoor",
+    "dialog": "Prüfer: Einen Computerkurs gemeinsam buchen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "2",
+      "1",
+      "3",
+      "4",
+      "5",
+      "b",
+      "b",
+      "a",
+      "a",
+      "b",
+      "D",
+      "E",
+      "C",
+      "A",
+      "B"
+    ],
+    "form": [
+      "Thomas",
+      "22.02.1985",
+      "Goethestraße 5, 8010 Graz",
+      "Winterjacke, blau, XL",
+      "Auf Rechnung"
+    ],
+    "example": "Sehr geehrte Damen und Herren, ich habe am Montag bei Ihnen eine blaue Winterjacke gekauft. Zu Hause habe ich bemerkt, dass am rechten Ärmel ein Knopf fehlt. Ich möchte die Jacke gerne gegen eine neue umtauschen. Wann kann ich im Geschäft vorbeikommen? Mit freundlichen Grüßen, Thomas Benesch",
+    "dialog": "Prüfer: Ein Geburtstagsgeschenk für einen Freund kaufen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "2",
+      "1",
+      "3",
+      "4",
+      "5",
+      "b",
+      "b",
+      "b",
+      "b",
+      "a",
+      "D",
+      "A",
+      "B",
+      "E",
+      "C"
+    ],
+    "form": [
+      "Maria",
+      "14.10.1990",
+      "18. August",
+      "Kategorie A, 2 Tickets",
+      "Kreditkarte"
+    ],
+    "example": "Liebe Frau Mayr, haben Sie am Samstagabend Zeit? Ich möchte gerne das Schlosskonzert Schönbrunn besuchen. Das Konzert beginnt um 19:30 Uhr. Wollen wir uns um 18:00 Uhr treffen und vorher ein Sandwich essen? Ich freue mich auf Ihre Antwort! Viele Grüße, Maria Conti",
+    "dialog": "Prüfer: Eine Geburtstagsüberraschung planen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!' "
+  },
+  {
+    "expected": [
+      "1",
+      "2",
+      "5",
+      "3",
+      "4",
+      "b",
+      "a",
+      "a",
+      "b",
+      "a",
+      "B",
+      "D",
+      "E",
+      "A",
+      "C"
+    ],
+    "form": [
+      "Janine",
+      "05.07.1992",
+      "Geburtsurkunde",
+      "Ungarisch → Deutsch",
+      "Ja, Eilservice"
+    ],
+    "example": "Sehr geehrte Damen und Herren, ich möchte mich über Ihre ÖSD A2 Abendsprachkurse informieren. Wann startet der nächste Kurs im September? Wie hoch sind die Gesamtkosten inklusive Kursbuch? Bitte senden Sie mir das Anmeldeformular per E-Mail zu. Vielen Dank! Mit freundlichen Grüßen, Janine Kovacs",
+    "dialog": "Prüfer: Einen Lerntag für die ÖSD-Prüfung planen. Kandidat schlägt konkrete Optionen vor: 'Ich schlage vor, dass wir...', 'Was hältst du davon, wenn...', 'Passt es dir am Samstag um 14 Uhr?', 'Einverstanden, so machen wir das!'"
+  }
+]

@@ -12,7 +12,7 @@ export function ExamEntry({onChoose,onBack,children}) {
     <div className="exam-entry-options">
       {[
         ["goethe","Goethe-Zertifikat","Practise individual skills or take a mock exam."],
-        ["osd","ÖSD Zertifikat","Try A1 mock exams or explore preparation materials for other levels."],
+        ["osd","ÖSD Zertifikat","Try A1 and A2 mock exams or explore preparation materials for other levels."],
       ].map(([id,title,description])=><button key={id} type="button" aria-label={title} onClick={()=>onChoose(id)}>
         <strong>{title}</strong><span>{description}</span>
         <b>Open {id==="osd"?"ÖSD":"Goethe"} <span aria-hidden="true">→</span></b>

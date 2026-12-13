@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
 import OsdListening, { requestListening } from "./OsdListening";
 import readingSets from "../data/osdA1Reading.json";
+import a2Sets from "../data/osdA2.json";
 import mockSets from "../data/osdA1.json";
 import "./OsdA1.css";
 
-const modules = {
+const a1Modules = {
   lesen: ["Lesen", 25, 30],
   horen: ["Hören", null, 30],
   writing: ["Schreiben", 20, 15],
   speaking: ["Sprechen", 10, 25],
 };
-const sections = Object.keys(modules);
+const a2Modules = {
+  lesen: ["Lesen", 30, 30],
+  writing: ["Schreiben", 30, 15],
+  speaking: ["Sprechen", 15, 25],
+};
 const letters = "ABCDEF";
-const skillsFor = (index) =>
-  index === 0 ? sections : sections.filter((s) => s !== "horen");
-const doneCount = (record, index) =>
-  skillsFor(index).filter((s) => record?.[s]?.result).length;
-
 function Timer({ start, minutes }) {
   const [now, tick] = useState(Date.now);
   useEffect(() => {
@@ -74,19 +74,57 @@ function Reading({ paper, answers, change, result }) {
       {paper.sit.map((s, i) =>
         question(letters[i] + " · " + s, i, Array.from("123456")),
       )}
-      <h3>Aufgabe 2 · Ja oder Nein?</h3>
-      <p>Lesen Sie die Texte. Stimmen die Aussagen?</p>
-      {paper.texts.map(([text, q1, q2], i) => (
-        <div key={i}>
-          <article>
-            <b>Text {i + 1}</b>
-            <br />
-            {text}
-          </article>
-          {question(q1, 5 + 2 * i, ["JA", "NEIN"])}
-          {question(q2, 6 + 2 * i, ["JA", "NEIN"])}
-        </div>
-      ))}
+      {paper.article ? (
+        <>
+          <h3>Aufgabe 2 · Zeitungstext</h3>
+          <p>Lesen Sie den Text und wählen Sie jeweils die richtige Antwort.</p>
+          <article>{paper.article}</article>
+          {paper.questions.map(([prompt, ...options], i) => (
+            <fieldset key={i}>
+              <legend>
+                <strong>
+                  {i + 1}. {prompt}
+                </strong>
+              </legend>
+              {options.map((option, n) => {
+                const letter = "abc"[n];
+                return (
+                  <label
+                    key={letter}
+                    style={{ display: "block", padding: "8px 0" }}
+                  >
+                    <input
+                      name={"a2-" + i}
+                      type="radio"
+                      disabled={!!result}
+                      checked={answers[5 + i] === letter}
+                      onChange={() => change(5 + i, letter)}
+                    />{" "}
+                    {letter}) {option}
+                    {result?.expected[5 + i] === letter && <b> ✓ Lösung</b>}
+                  </label>
+                );
+              })}
+            </fieldset>
+          ))}
+        </>
+      ) : (
+        <>
+          <h3>Aufgabe 2 · Ja oder Nein?</h3>
+          <p>Lesen Sie die Texte. Stimmen die Aussagen?</p>
+          {paper.texts.map(([text, q1, q2], i) => (
+            <div key={i}>
+              <article>
+                <b>Text {i + 1}</b>
+                <br />
+                {text}
+              </article>
+              {question(q1, 5 + 2 * i, ["JA", "NEIN"])}
+              {question(q2, 6 + 2 * i, ["JA", "NEIN"])}
+            </div>
+          ))}
+        </>
+      )}
       <h3>Aufgabe 3 · Schilder</h3>
       <p>
         Welche Beschreibung passt zu welchem Schild?{" "}
@@ -102,7 +140,7 @@ function Reading({ paper, answers, change, result }) {
       {paper.signs.map((s, i) =>
         question(
           i + 1 + " · " + s,
-          i + 11,
+          i + (paper.article ? 10 : 11),
           Array.from(letters.slice(0, paper.choices.length)),
         ),
       )}
@@ -138,7 +176,7 @@ function Writing({ paper, answers, change, result }) {
         </p>
       ))}
       <label>
-        Ihre E-Mail (ca. 30 Wörter)
+        Ihre E-Mail (ca. {paper.article ? "40–50" : "30"} Wörter)
         <textarea
           maxLength={3000}
           readOnly={!!result}
@@ -225,17 +263,70 @@ function Speaking({ paper, index, answers, change, result }) {
   );
 }
 
-export default function OsdA1({ uid, idToken, section, date, setDate }) {
+function A2Speaking({ paper, answers, change, result }) {
+  return (
+    <>
+      <p>Sprechen Sie laut. Üben Sie die Planung mit einer zweiten Person.</p>
+      {paper.speaking.map(([topic, prompt], i) => (
+        <article key={topic}>
+          <h3>
+            Teil {i + 1} · {topic} · {[6, 9, 10][i]} Punkte
+          </h3>
+          {prompt.split("•").map((line, j) => (
+            <p key={j}>
+              {j > 0 ? "• " : ""}
+              {line}
+            </p>
+          ))}
+          <label>
+            <input
+              type="checkbox"
+              disabled={!!result}
+              checked={!!answers[i]}
+              onChange={(e) => change(i, e.target.checked)}
+            />{" "}
+            Teil {i + 1} gesprochen
+          </label>
+        </article>
+      ))}
+      {result && (
+        <article>
+          <b>Redemittel für Teil 3</b>
+          <p>{result.dialog}</p>
+        </article>
+      )}
+    </>
+  );
+}
+
+export default function OsdPractice({
+  uid,
+  idToken,
+  section,
+  date,
+  setDate,
+  level = "A1",
+}) {
+  const a2 = level === "A2";
+  const modules = a2 ? a2Modules : a1Modules;
+  const sections = Object.keys(modules);
+  const individual = a2 && sections.includes(section);
+  const skillsFor = (index) =>
+    index === 0 ? sections : sections.filter((s) => s !== "horen");
+  const doneCount = (record, index) =>
+    skillsFor(index).filter((s) => record?.[s]?.result).length;
   const readingOnly = section === "lesen";
-  const sets = readingOnly ? readingSets : mockSets;
-  const listeningOnly = section === "horen";
+  const sets = a2 ? a2Sets : readingOnly ? readingSets : mockSets;
+  const listeningOnly = !a2 && section === "horen";
   const key =
     uid &&
-    (listeningOnly
-      ? "falowen:osd:A1:listening:v1:"
-      : readingOnly
-        ? "falowen:osd:A1:reading:v1:"
-        : "falowen:osd:A1:mock:v1:") + uid;
+    (a2
+      ? "falowen:osd:A2:" + (individual ? section : "mock") + ":v1:"
+      : listeningOnly
+        ? "falowen:osd:A1:listening:v1:"
+        : readingOnly
+          ? "falowen:osd:A1:reading:v1:"
+          : "falowen:osd:A1:mock:v1:") + uid;
   const [records, setRecords] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(key)) || {};
@@ -254,7 +345,9 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
   const { answers = [], result } = attempt;
   const count = doneCount(records[index], index);
   const total = skillsFor(index).length;
-  const required = { lesen: 16, horen: 15, writing: 6, speaking: 3 }[skill];
+  const required = { lesen: a2 ? 15 : 16, horen: 15, writing: 6, speaking: 3 }[
+    skill
+  ];
   const filled = answers.filter((v) =>
     typeof v === "string" ? v.trim() : v,
   ).length;
@@ -292,18 +385,21 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
         heading.current?.focus();
         return;
       }
-      const response = await fetch("/api/osd-a1/review", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + idToken,
+      const response = await fetch(
+        a2 ? "/api/osd-a2/review" : "/api/osd-a1/review",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + idToken,
+          },
+          body: JSON.stringify({
+            index,
+            section: !a2 && readingOnly ? "reading-only" : skill,
+            answers: skill === "lesen" ? answers : [],
+          }),
         },
-        body: JSON.stringify({
-          index,
-          section: readingOnly ? "reading-only" : skill,
-          answers: skill === "lesen" ? answers : [],
-        }),
-      });
+      );
       if (!response.ok) throw new Error();
       const feedback = await response.json();
       save(index, skill, { ...attempt, result: feedback });
@@ -318,13 +414,14 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
   }
   const list = sections.includes(section) ? [section] : sections;
   const nextSkill =
+    !individual &&
     !readingOnly &&
     !listeningOnly &&
     skillsFor(index).find((s) => !records[index]?.[s]?.result);
   return (
     <section className="osd-room za" lang="de">
       <header ref={heading} tabIndex={-1}>
-        <small>FALOWEN &nbsp; / &nbsp; ÖSD ZERTIFIKAT A1</small>
+        <small>FALOWEN &nbsp; / &nbsp; ÖSD ZERTIFIKAT {level}</small>
         <h2>
           {active
             ? listeningOnly
@@ -339,16 +436,25 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                 ? "Lesen · 8 Einzeltests"
                 : section === "file"
                   ? "Prüfungstermin & Fortschritt"
-                  : "8 Modellsätze · " +
-                    (modules[section]?.[0] || "Prüfungstraining")}
+                  : individual
+                    ? modules[section][0] + " · 8 Einzelübungen"
+                    : "8 Modellsätze · " +
+                      (modules[section]?.[0] || "Prüfungstraining")}
         </h2>
         {!active && (
           <p>
-            {listeningOnly
-              ? "3 Aufgaben · 15 Fragen · 30 Punkte"
-              : readingOnly
-                ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
-                : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
+            {a2
+              ? individual
+                ? modules[section][1] +
+                  " Min. · " +
+                  modules[section][2] +
+                  " Punkte · Aufgaben aus den Modellsätzen, separater Fortschritt"
+                : "Lesen 30 Min. · Schreiben 30 Min. · Sprechen ca. 10–15 Min."
+              : listeningOnly
+                ? "3 Aufgaben · 15 Fragen · 30 Punkte"
+                : readingOnly
+                  ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
+                  : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
           </p>
         )}
       </header>
@@ -379,13 +485,21 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
             <p>
               {
                 sets.filter((_, i) =>
-                  readingOnly
-                    ? records[i]?.lesen?.result
-                    : doneCount(records[i], i) === skillsFor(i).length,
+                  individual
+                    ? records[i]?.[section]?.result
+                    : readingOnly
+                      ? records[i]?.lesen?.result
+                      : doneCount(records[i], i) === skillsFor(i).length,
                 ).length
               }{" "}
-              von 8 {readingOnly ? "Lesetests" : "Modellsätzen"} abgeschlossen.
-              Antworten und Fortschritt bleiben in diesem Browser.
+              von 8{" "}
+              {readingOnly
+                ? "Lesetests"
+                : individual
+                  ? "Übungen"
+                  : "Modellsätzen"}{" "}
+              abgeschlossen. Antworten und Fortschritt bleiben in diesem
+              Browser.
             </p>
           )}
           <div className="za-grid">
@@ -405,12 +519,18 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                     : readingOnly
                       ? records[i]?.lesen?.result
                         ? "✓ " + records[i].lesen.result.points + " / 30 Punkte"
-                        : "25 Min."
-                      : doneCount(records[i], i) === skillsFor(i).length
-                        ? "✓ Abgeschlossen"
-                        : doneCount(records[i], i) +
-                          " / " +
-                          skillsFor(i).length}
+                        : a2
+                          ? "30 Min."
+                          : "25 Min."
+                      : individual
+                        ? records[i]?.[section]?.result
+                          ? "✓ Abgeschlossen"
+                          : modules[section][1] + " Min."
+                        : doneCount(records[i], i) === skillsFor(i).length
+                          ? "✓ Abgeschlossen"
+                          : doneCount(records[i], i) +
+                            " / " +
+                            skillsFor(i).length}
                 </small>
                 <h3>
                   {listeningOnly
@@ -460,13 +580,15 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                   ? "Hörübung abgeschlossen"
                   : readingOnly
                     ? "Lesetest abgeschlossen"
-                    : count === total
-                      ? "Modellsatz abgeschlossen"
-                      : modules[skill][0] +
-                        " abgeschlossen · " +
-                        count +
-                        "/" +
-                        total}
+                    : individual
+                      ? modules[skill][0] + " abgeschlossen"
+                      : count === total
+                        ? "Modellsatz abgeschlossen"
+                        : modules[skill][0] +
+                          " abgeschlossen · " +
+                          count +
+                          "/" +
+                          total}
               </strong>
               <p>
                 {skill === "horen"
@@ -479,13 +601,13 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                       " / 30 Übungspunkte · Jede Aufgabe zählt 10 Punkte."
                     : "Vergleichen Sie Ihre Antworten mit den Beispielen. Keine automatische Benotung."}
               </p>
-              {readingOnly && (
+              {(readingOnly || (a2 && skill === "lesen")) && (
                 <p>
                   {result.points >= 15
                     ? "Übungsziel erreicht"
                     : "Übungsziel: 15 Punkte"}{" "}
                   · {result.expected.filter((v, i) => v === answers[i]).length}{" "}
-                  von 16 richtig
+                  von {a2 ? 15 : 16} richtig
                 </p>
               )}
               {nextSkill && (
@@ -501,7 +623,7 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                 lesen: Reading,
                 horen: OsdListening,
                 writing: Writing,
-                speaking: Speaking,
+                speaking: a2 ? A2Speaking : Speaking,
               }[skill],
               { paper: sets[index], index, answers, change, result, idToken },
             )}
@@ -519,7 +641,9 @@ export default function OsdA1({ uid, idToken, section, date, setDate }) {
                     ? "Zur Hörübung"
                     : readingOnly
                       ? "Alle Lesetests"
-                      : "Alle Modellsätze"}
+                      : individual
+                        ? "Alle Übungen"
+                        : "Alle Modellsätze"}
                 </button>
                 <button
                   onClick={() => {

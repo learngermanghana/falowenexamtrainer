@@ -11,7 +11,7 @@ test("practice stays with the learner and level", () => {
   fireEvent.click(screen.getByRole("checkbox"));
   for (const args of [
     ["b", "B1"],
-    ["a", "A2"],
+    ["a", "B2"],
   ]) {
     rerender(room(...args));
     expect(screen.getByRole("checkbox").checked).toBe(false);
