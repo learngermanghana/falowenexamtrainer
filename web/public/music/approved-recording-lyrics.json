@@ -2,6 +2,15 @@
   "version": 1,
   "recordings": [
     {
+      "trackId": "swahili-a1-day-13",
+      "objectKey": "swahili/music/A1/day-13/Tunasoma Saa Pamoja.mp3.mpeg",
+      "title": "Tunasoma Saa Pamoja",
+      "lyrics": "[Intro]\nHabari gani rafiki!\nTunaimba, tunajifunza!\nTunasoma saa pamoja,\nShughuli za kila siku!\n\n[Chorus]\nSaa ngapi? Unafanya nini?\nAsubuhi mpaka usiku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Verse 1]\nSaa kumi na mbili asubuhi,\nNinaamka, ninajinyoosha.\nNinafanya mazoezi,\nNinaanza siku yangu!\n\nSaa kumi na mbili na robo,\nNinanawa uso, ninaswaki.\nSaa moja ninaoga,\nNinavaa, ninajiandaa!\n\nSaa moja na nusu asubuhi,\nNinakula kiamsha kinywa.\nSaa mbili kasorobo,\nNinaondoka kwenda shule!\n\n[Chorus]\nSaa ngapi? Unafanya nini?\nAsubuhi mpaka usiku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Verse 2]\nSaa mbili asubuhi,\nNinaanza masomo yangu.\nTunasoma, tunaandika,\nTunajifunza na marafiki!\n\nSaa nne na dakika kumi,\nNinamaliza kuandika.\nSaa nne na robo,\nTunapumzika kidogo!\n\nSaa saba mchana,\nNinakula chakula cha mchana.\nTunazungumza, tunacheka,\nTunafurahi na marafiki!\n\n[Bridge]\nNa robo—dakika kumi na tano!\nNa nusu—dakika thelathini!\nSaa tatu kasorobo—\nNi saa mbili na dakika\nArobaini na tano!\n\n[Verse 3]\nSaa tisa na nusu alasiri,\nNinarudi nyumbani.\nNinapumzika kidogo,\nNinazungumza na familia!\n\nSaa kumi na robo ninacheza,\nNinacheza na marafiki.\nSaa kumi na moja\nNa dakika ishirini,\nNinasoma kitabu changu!\n\nSaa mbili usiku,\nNinakula chakula cha usiku.\nSaa tatu kasorobo,\nNinaswaki, ninajiandaa!\n\nSaa tatu usiku,\nNinalala, ninapumzika.\nSiku yangu imekwisha,\nUsiku mwema, marafiki!\n\n[Final Chorus]\nTunaimba, tunajifunza,\nShughuli za kila siku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Outro]\nKuamka, kunawa, kuswaki, kuoga,\nKusoma, kucheza, kula, kulala!\nAsubuhi, mchana, jioni, usiku,\nHizi ni shughuli za kila siku!",
+      "source": "Owner-provided lyrics matching the embedded lyrics of the uploaded recording. No line timings have been approved.",
+      "recordingSha256": "fb47985e527717d33f209180627342c3c78069632ae932434b2a471faccd6c0e",
+      "timingStatus": "missing"
+    },
+    {
       "trackId": "swahili-a1-day-02",
       "objectKey": "swahili/music/A1/day-02/Salamu, Salamu.mp3",
       "title": "Salamu, Salamu",

@@ -52,3 +52,34 @@ test('Day 12 practice is served only with the matching public song lyrics', asyn
   const horen = await request({ key: 'swahili/A1/day-12/day-12.mp3' });
   assert.equal(horen.code, 404);
 });
+
+test('Day 13 playback and untimed lyrics use the exact public music key, separate from graded listening', async () => {
+  const {createLyricsHandler} = require('../server/musicLyrics.cjs');
+  const {swahiliMusicKey} = require('../server/swahiliMusic.cjs');
+  const track = catalog.tracks.find(row => row.id === 'swahili-a1-day-13');
+  assert.equal(track.objectKey, 'swahili/music/A1/day-13/Tunasoma Saa Pamoja.mp3.mpeg');
+  assert.equal(swahiliMusicKey(track.id), track.objectKey);
+  assert.equal(track.audioUrl, 'https://www.falowen.app/api/music?track=swahili-a1-day-13');
+  const handler = createLyricsHandler({env:{}});
+  async function request(query) {
+    const res = {
+      setHeader() {},
+      status(code) { this.code = code; return this; },
+      json(body) { return {code:this.code, body}; },
+    };
+    return handler({method:'GET', query}, res);
+  }
+  for (const query of [{track:track.id}, {key:track.objectKey}]) {
+    const {code, body} = await request(query);
+    assert.equal(code, 200);
+    assert.equal(body.objectKey, track.objectKey);
+    assert.equal(body.timingStatus, 'missing');
+    assert.deepEqual(body.cues, []);
+    assert.match(body.lyrics, /Habari gani rafiki!/);
+    assert.match(body.lyrics, /Saa nne na dakika kumi,/);
+    assert.equal(body.lyrics.match(/^\[Chorus\]$/gm).length, 2);
+    assert.equal(body.englishTranslation.lines.length, 66);
+    assert.equal(body.practiceQuestions, undefined);
+  }
+  assert.equal((await request({key:'swahili/A1/day-13/day-13.mp3'})).code, 404);
+});

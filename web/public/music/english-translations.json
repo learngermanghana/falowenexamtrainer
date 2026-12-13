@@ -3,6 +3,276 @@
   "description": "Editor-authored English for exact recording keys and matching German lines. Course-draft translations are separately bound to draft identity and remain explicitly unverified against the audio.",
   "recordings": [
     {
+      "objectKey": "swahili/music/A1/day-13/Tunasoma Saa Pamoja.mp3.mpeg",
+      "source": "English gloss of the owner-provided lyrics, matched line by line to this recording. Clock times in daily-routine verses are shown in conventional English.",
+      "lines": [
+        {
+          "de": "Habari gani rafiki!",
+          "en": "How are you, friend?"
+        },
+        {
+          "de": "Tunaimba, tunajifunza!",
+          "en": "We sing and learn!"
+        },
+        {
+          "de": "Tunasoma saa pamoja,",
+          "en": "We learn to tell the time together,"
+        },
+        {
+          "de": "Shughuli za kila siku!",
+          "en": "And talk about our daily activities!"
+        },
+        {
+          "de": "Saa ngapi? Unafanya nini?",
+          "en": "What time? What are you doing?"
+        },
+        {
+          "de": "Asubuhi mpaka usiku!",
+          "en": "From morning until night!"
+        },
+        {
+          "de": "Na robo, na nusu, kasorobo,",
+          "en": "Quarter past, half past, quarter to,"
+        },
+        {
+          "de": "Tunasoma saa pamoja!",
+          "en": "We learn to tell the time together!"
+        },
+        {
+          "de": "Saa kumi na mbili asubuhi,",
+          "en": "At six in the morning,"
+        },
+        {
+          "de": "Ninaamka, ninajinyoosha.",
+          "en": "I wake up and stretch."
+        },
+        {
+          "de": "Ninafanya mazoezi,",
+          "en": "I exercise,"
+        },
+        {
+          "de": "Ninaanza siku yangu!",
+          "en": "I start my day!"
+        },
+        {
+          "de": "Saa kumi na mbili na robo,",
+          "en": "At quarter past six,"
+        },
+        {
+          "de": "Ninanawa uso, ninaswaki.",
+          "en": "I wash my face and brush my teeth."
+        },
+        {
+          "de": "Saa moja ninaoga,",
+          "en": "At seven I shower,"
+        },
+        {
+          "de": "Ninavaa, ninajiandaa!",
+          "en": "I get dressed and get ready!"
+        },
+        {
+          "de": "Saa moja na nusu asubuhi,",
+          "en": "At half past seven in the morning,"
+        },
+        {
+          "de": "Ninakula kiamsha kinywa.",
+          "en": "I eat breakfast."
+        },
+        {
+          "de": "Saa mbili kasorobo,",
+          "en": "At quarter to eight,"
+        },
+        {
+          "de": "Ninaondoka kwenda shule!",
+          "en": "I leave for school!"
+        },
+        {
+          "de": "Saa ngapi? Unafanya nini?",
+          "en": "What time? What are you doing?"
+        },
+        {
+          "de": "Asubuhi mpaka usiku!",
+          "en": "From morning until night!"
+        },
+        {
+          "de": "Na robo, na nusu, kasorobo,",
+          "en": "Quarter past, half past, quarter to,"
+        },
+        {
+          "de": "Tunasoma saa pamoja!",
+          "en": "We learn to tell the time together!"
+        },
+        {
+          "de": "Saa mbili asubuhi,",
+          "en": "At eight in the morning,"
+        },
+        {
+          "de": "Ninaanza masomo yangu.",
+          "en": "I start my lessons."
+        },
+        {
+          "de": "Tunasoma, tunaandika,",
+          "en": "We read and write,"
+        },
+        {
+          "de": "Tunajifunza na marafiki!",
+          "en": "We learn with friends!"
+        },
+        {
+          "de": "Saa nne na dakika kumi,",
+          "en": "At ten past ten,"
+        },
+        {
+          "de": "Ninamaliza kuandika.",
+          "en": "I finish writing."
+        },
+        {
+          "de": "Saa nne na robo,",
+          "en": "At quarter past ten,"
+        },
+        {
+          "de": "Tunapumzika kidogo!",
+          "en": "We take a short break!"
+        },
+        {
+          "de": "Saa saba mchana,",
+          "en": "At one in the afternoon,"
+        },
+        {
+          "de": "Ninakula chakula cha mchana.",
+          "en": "I eat lunch."
+        },
+        {
+          "de": "Tunazungumza, tunacheka,",
+          "en": "We chat and laugh,"
+        },
+        {
+          "de": "Tunafurahi na marafiki!",
+          "en": "We have fun with friends!"
+        },
+        {
+          "de": "Na robo—dakika kumi na tano!",
+          "en": "Quarter past: fifteen minutes!"
+        },
+        {
+          "de": "Na nusu—dakika thelathini!",
+          "en": "Half past: thirty minutes!"
+        },
+        {
+          "de": "Saa tatu kasorobo—",
+          "en": "Quarter to three on the Swahili clock:"
+        },
+        {
+          "de": "Ni saa mbili na dakika",
+          "en": "It’s two on the Swahili clock plus"
+        },
+        {
+          "de": "Arobaini na tano!",
+          "en": "Forty-five minutes!"
+        },
+        {
+          "de": "Saa tisa na nusu alasiri,",
+          "en": "At half past three in the afternoon,"
+        },
+        {
+          "de": "Ninarudi nyumbani.",
+          "en": "I go home."
+        },
+        {
+          "de": "Ninapumzika kidogo,",
+          "en": "I rest for a little while,"
+        },
+        {
+          "de": "Ninazungumza na familia!",
+          "en": "I talk with my family!"
+        },
+        {
+          "de": "Saa kumi na robo ninacheza,",
+          "en": "At quarter past four I play,"
+        },
+        {
+          "de": "Ninacheza na marafiki.",
+          "en": "I play with my friends."
+        },
+        {
+          "de": "Saa kumi na moja",
+          "en": "At five"
+        },
+        {
+          "de": "Na dakika ishirini,",
+          "en": "And twenty minutes past,"
+        },
+        {
+          "de": "Ninasoma kitabu changu!",
+          "en": "I read my book!"
+        },
+        {
+          "de": "Saa mbili usiku,",
+          "en": "At eight in the evening,"
+        },
+        {
+          "de": "Ninakula chakula cha usiku.",
+          "en": "I eat dinner."
+        },
+        {
+          "de": "Saa tatu kasorobo,",
+          "en": "At quarter to nine,"
+        },
+        {
+          "de": "Ninaswaki, ninajiandaa!",
+          "en": "I brush my teeth and get ready!"
+        },
+        {
+          "de": "Saa tatu usiku,",
+          "en": "At nine at night,"
+        },
+        {
+          "de": "Ninalala, ninapumzika.",
+          "en": "I go to sleep and rest."
+        },
+        {
+          "de": "Siku yangu imekwisha,",
+          "en": "My day is over,"
+        },
+        {
+          "de": "Usiku mwema, marafiki!",
+          "en": "Good night, friends!"
+        },
+        {
+          "de": "Tunaimba, tunajifunza,",
+          "en": "We sing and learn,"
+        },
+        {
+          "de": "Shughuli za kila siku!",
+          "en": "Our daily activities!"
+        },
+        {
+          "de": "Na robo, na nusu, kasorobo,",
+          "en": "Quarter past, half past, quarter to,"
+        },
+        {
+          "de": "Tunasoma saa pamoja!",
+          "en": "We learn to tell the time together!"
+        },
+        {
+          "de": "Kuamka, kunawa, kuswaki, kuoga,",
+          "en": "Waking up, washing up, brushing teeth, showering,"
+        },
+        {
+          "de": "Kusoma, kucheza, kula, kulala!",
+          "en": "Studying, playing, eating, sleeping!"
+        },
+        {
+          "de": "Asubuhi, mchana, jioni, usiku,",
+          "en": "Morning, midday, evening, night,"
+        },
+        {
+          "de": "Hizi ni shughuli za kila siku!",
+          "en": "These are our daily activities!"
+        }
+      ]
+    },
+    {
       "objectKey": "swahili/music/A1/day-12/Angalia Kalenda.mp3.mpeg",
       "lines": [
         {

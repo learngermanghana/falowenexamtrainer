@@ -16,6 +16,8 @@ GitHub Actions can run a bounded CPU-only scan for candidate reports. Do not cop
 `timingStatus=estimated` is not the same as manually verified audio. Follow-lyrics highlighting and English text must continue to label estimates/drafts clearly.
 
 Swahili recordings use the same exact-line English registry. Their bilingual stories and learning prompts live in `song-stories.json`; the lyrics API includes the matching Swahili story for the teaching slides.
+Kiswahili A1 Day 13 uses **Tunasoma Saa Pamoja** in the Music tab. The owner's sung text is matched to the uploaded recording's embedded lyrics and exact R2 music key; the English lines use that same recording key and text. No timing cues are supplied. The graded Day 13 listening audio, task IDs and answers remain separate.
+
 
 ## Student experience
 - Curriculum games can optionally play a matching public catalog lesson song at low volume, separately from game sound effects. Playback starts only on request, pauses for other media or game listening, and stops on leaving the game. Game soundtrack playback is not workbook listening credit or assessment.

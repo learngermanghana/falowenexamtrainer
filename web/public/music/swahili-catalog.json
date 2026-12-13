@@ -1,6 +1,18 @@
 {
   "tracks": [
     {
+      "id": "swahili-a1-day-13",
+      "title": "Tunasoma Saa Pamoja",
+      "level": "A1",
+      "day": 13,
+      "topic": "Kutaja Saa na Shughuli za Kila Siku · Telling time and daily routines",
+      "language": "Swahili",
+      "type": "Lesson song",
+      "coursebook": true,
+      "objectKey": "swahili/music/A1/day-13/Tunasoma Saa Pamoja.mp3.mpeg",
+      "audioUrl": "https://www.falowen.app/api/music?track=swahili-a1-day-13"
+    },
+    {
       "id": "swahili-a1-day-12",
       "title": "Angalia Kalenda",
       "level": "A1",
