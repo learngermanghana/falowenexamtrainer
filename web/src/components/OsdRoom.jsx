@@ -1,3 +1,4 @@
+import ExamsOverviewPage from "./ExamsOverviewPage";
 import OsdB2Mock from "./OsdB2Mock";
 import OsdB1Mocks from "./OsdB1Mocks";
 import OsdB1Practice from "./OsdB1Practice";
@@ -54,6 +55,55 @@ const skills = {
   ],
 };
 
+// Provider-specific browser progress. Never combine ÖSD self-checks with Goethe scores.
+const overviewSkillKeys = { lesen: "lesen", horen: "hoeren", writing: "schreiben", speaking: "sprechen" };
+
+export function readOsdOverviewProgress(uid, level, checkedSkills = [], storage) {
+  if (storage === undefined) {
+    try { storage = typeof window !== "undefined" ? window.localStorage : null; }
+    catch { storage = null; }
+  }
+  const covered = new Set(checkedSkills.filter(skill => Object.hasOwn(overviewSkillKeys, skill)));
+  let reviewCount = 0;
+  const read = suffix => {
+    if (!uid || !storage) return [];
+    try { return Object.values(JSON.parse(storage.getItem("falowen:osd:" + level + ":" + suffix + uid)) || {}); }
+    catch { return []; }
+  };
+  const record = skill => { covered.add(skill); reviewCount += 1; };
+  if (level === "A1" || level === "A2") {
+    const a2 = level === "A2";
+    const groups = a2 ? ["mock:v1:", "reading:v2:", "horen:v1:", "writing:v1:"] : ["mock:v1:", "reading:v1:", "listening:v1:"];
+    groups.forEach(group => read(group).forEach(attempt => {
+      Object.keys(overviewSkillKeys).forEach(skill => { if (attempt?.[skill]?.result) record(skill); });
+    }));
+    read(a2 ? "speaking:v2:" : "speaking:v1:").forEach(entry => {
+      if (a2 ? typeof entry === "number" && Number.isFinite(entry) : Boolean(entry?.completedAt)) record("speaking");
+    });
+  } else if (level === "B1" || level === "B2") {
+    ["lesen", "writing", "speaking"].forEach(skill => {
+      (level === "B1" ? [skill + ":v1:", "mock:" + skill + ":v1:"] : ["mock:" + skill + ":v1:"])
+        .forEach(group => read(group).forEach(attempt => { if (attempt?.result) record(skill); }));
+    });
+  }
+  return { completedSkills: [...covered].map(skill => overviewSkillKeys[skill]), reviewCount };
+}
+
+const overviewContent = {
+  A1: { mock: "Eight ÖSD practice sets; listening is included in the first set.", descriptions: ["Eight reading tests", "A1 listening practice", "Writing tasks and model answers", "Speaking practice and self-checks"] },
+  A2: { mock: "Eight ÖSD practice sets; listening is included in the first set.", descriptions: ["Eight reading tests", "A2 listening practice", "Eight writing exercises", "Speaking practice and self-checks"] },
+  B1: { mock: "Eight practice sets with Lesen, Schreiben and Sprechen. Hören uses the official model set.", descriptions: ["Eight reading practice sets", "Official ÖSD listening materials", "Eight writing practice sets", "Eight speaking practice sets"] },
+  B2: { mock: "One practice set with Lesen, Schreiben and Sprechen. Hören uses the official model set.", descriptions: ["Official ÖSD reading materials", "Official ÖSD listening materials", "Official ÖSD writing materials", "Official ÖSD speaking materials"] },
+};
+export function osdOverviewContent(level) {
+  const content = overviewContent[level];
+  const descriptions = content?.descriptions || ["Official ÖSD reading materials", "Official ÖSD listening materials", "Official ÖSD writing materials", "Official ÖSD speaking materials"];
+  return {
+    mock: { available: Boolean(content), description: content?.mock || "Open the official ÖSD model exam materials." },
+    descriptions: Object.fromEntries(Object.values(overviewSkillKeys).map((skill, index) => [skill, descriptions[index]])),
+  };
+}
+
 export default function OsdRoom({
   uid,
   level,
@@ -67,6 +117,10 @@ export default function OsdRoom({
   const [date, setDate] = useLocalChoice(key && key + ":date", "");
   const completed = done.split(",").filter((id) => Object.hasOwn(skills, id));
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
+  if (section === "overview") {
+    const progress = locked ? { completedSkills: [], reviewCount: 0 } : readOsdOverviewProgress(uid, level, completed);
+    return <ExamsOverviewPage osdOverview={{ level, locked, date, setDate, ...progress, ...osdOverviewContent(level) }} />;
+  }
   if (level === "B2" && uid && !locked && section === "mocks")
     return <OsdB2Mock key={uid} uid={uid} idToken={idToken} />;
   if (level === "B1" && !locked && section === "mocks")

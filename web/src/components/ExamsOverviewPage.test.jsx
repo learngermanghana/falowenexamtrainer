@@ -203,3 +203,54 @@ test("locked Exam File shows an explanation and trial overview omits history and
   expect(mockNavigate).not.toHaveBeenCalled();
   expect(screen.getByRole("link",{name:"Pay now"})).toHaveAttribute("href","/mock/payment");
 });
+
+describe("ÖSD uses the same overview without Goethe data", () => {
+  const osdOverview = {
+    level: "B1", date: "2027-01-18", setDate: jest.fn(), locked: false,
+    mock: { available: true, description: "Eight practice sets with three skills." },
+    descriptions: { lesen: "Eight reading sets", hoeren: "Official listening materials", schreiben: "Eight writing sets", sprechen: "Eight speaking sets" },
+    completedSkills: ["lesen", "sprechen"], reviewCount: 3,
+  };
+  beforeEach(() => {
+    mockNavigate.mockClear();
+    mockAuth = { user: { uid: "osd-student" }, idToken: "test-token" };
+    mockReadingHistory = [{ id: "goethe-result", level: "B1", score: 30, total: 30 }];
+    loadExamRoomResults.mockReset();
+  });
+  it("keeps the shared mock and skill cards, provider routes and distinct progress", () => {
+    const { container } = render(<ExamsOverviewPage osdOverview={osdOverview} />);
+    expect(screen.getByRole("heading", { name: "Your ÖSD B1 exam room" })).toBeInTheDocument();
+    const mock = screen.getByRole("button", { name: "Start or resume ÖSD mock practice" });
+    expect(mock).toHaveClass("exam-room-mock-entry");
+    expect(mock).toHaveTextContent("Eight practice sets with three skills.");
+    fireEvent.click(mock);
+    expect(mockNavigate).toHaveBeenLastCalledWith("/exams/mocks?provider=osd");
+    expect(container.querySelectorAll(".exam-room-skill")).toHaveLength(4);
+    [["Lesen", "lesen"], ["Hören", "horen"], ["Schreiben", "writing"], ["Sprechen", "speaking"]].forEach(([title, path]) => {
+      fireEvent.click(screen.getByRole("button", { name: "Practise " + title }));
+      expect(mockNavigate).toHaveBeenLastCalledWith("/exams/" + path + "?provider=osd");
+    });
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50");
+    expect(screen.getByText("Reviewed practices")).toBeInTheDocument();
+    expect(screen.queryByText("Latest score")).not.toBeInTheDocument();
+    expect(screen.queryByText("Latest: 100%")).not.toBeInTheDocument();
+    expect(loadExamRoomResults).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("ÖSD exam date")).toHaveValue("2027-01-18");
+    fireEvent.change(screen.getByLabelText("ÖSD exam date"), { target: { value: "2027-02-10" } });
+    expect(osdOverview.setDate).toHaveBeenCalledWith("2027-02-10");
+    fireEvent.click(screen.getByRole("button", { name: "Exam File →" }));
+    expect(mockNavigate).toHaveBeenLastCalledWith("/exams/file?provider=osd");
+  });
+  it("does not advertise native mocks for unpublished levels", () => {
+    render(<ExamsOverviewPage osdOverview={{ ...osdOverview, level: "C1", mock: { available: false, description: "Official model materials." } }} />);
+    expect(screen.getByRole("button", { name: "Browse available ÖSD exam practice" })).toHaveTextContent("Official model materials.");
+    expect(screen.queryByRole("region", { name: "What to practise next" })).not.toBeInTheDocument();
+  });
+  it("preserves existing trial locks", () => {
+    render(<TrialExam.Provider value={{ locked: true, level: "B1" }}><ExamsOverviewPage osdOverview={{ ...osdOverview, locked: true }} /></TrialExam.Provider>);
+    fireEvent.click(screen.getByRole("button", { name: "Locked: Lesen" }));
+    expect(screen.getByRole("dialog", { name: "Locked: Lesen" })).toBeInTheDocument();
+    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(screen.queryByRole("region", { name: "Exam room progress" })).not.toBeInTheDocument();
+  });
+});
