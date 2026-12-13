@@ -54,3 +54,30 @@ test("A1 completes after three sections, persists and isolates learners",async()
  expect(screen.getByText(/1 von 8/)).toBeTruthy();
  }finally{global.fetch=original}
 });
+
+test("the Reading tab runs a standalone test without affecting full mocks",async()=>{
+ const original=global.fetch;
+ global.fetch=jest.fn(async(_,opts)=>{
+  const {answers,section}=JSON.parse(opts.body);
+  if(section!=="reading-only")throw new Error(section);
+  return {ok:true,json:async()=>({expected:answers,points:30})};
+ });
+ try{
+ const room=section=><OsdRoom key={section} uid="reader" level="A1" section={section}/>;
+ const {rerender}=render(room("lesen"));
+ expect(screen.getByText("Alltag & Freizeit")).toBeTruthy();
+ fireEvent.click(screen.getAllByText("Lesen")[0]);
+ const fields=screen.getAllByRole("combobox");
+ expect(fields).toHaveLength(16);
+ expect(fields[15].options.length).toBe(6);
+ fields.forEach(el=>fireEvent.change(el,{target:{value:el.options[1].value}}));
+ fireEvent.click(screen.getByText(/Lesen abschließen/));
+ expect(await screen.findByText(/Lesetest abgeschlossen/)).toBeTruthy();
+ expect(screen.queryByText(/Weiter zu Schreiben/)).toBeNull();
+ rerender(room("mocks"));
+ expect(screen.getByText(/0 von 8/)).toBeTruthy();
+ expect(screen.queryByText("Alltag & Freizeit")).toBeNull();
+ rerender(room("lesen"));
+ expect(screen.getByText(/1 von 8 Lesetests/)).toBeTruthy();
+ }finally{global.fetch=original}
+});

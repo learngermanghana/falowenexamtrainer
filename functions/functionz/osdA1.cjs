@@ -1,17 +1,29 @@
+const readingKeys = require("./osdA1ReadingKeys.json");
 const keys = require("./osdA1Review.json");
 
 // Practice feedback only. Never write official grades or certificates.
 function review(index, section, answers) {
-  if (!Number.isInteger(index) || !keys[index] || !Array.isArray(answers))
+  const standalone = section === "reading-only";
+  const bank = standalone ? readingKeys : keys;
+  if (!Number.isInteger(index) || !bank[index] || !Array.isArray(answers))
     return null;
-  const key = keys[index];
-  if (section === "lesen") {
+  const key = bank[index];
+  if (section === "lesen" || standalone) {
     const expected = [...key.ads, ...key.yn, ...key.signs];
     if (
       answers.length !== expected.length ||
       answers.some(
         (v, i) =>
-          !(i < 5 ? /^[1-6]$/ : i < 11 ? /^(JA|NEIN)$/ : /^[A-F]$/).test(v),
+          typeof v !== "string" ||
+          !(
+            i < 5
+              ? /^[1-6]$/
+              : i < 11
+                ? /^(JA|NEIN)$/
+                : standalone
+                  ? /^[A-E]$/
+                  : /^[A-F]$/
+          ).test(v),
       )
     )
       return null;
