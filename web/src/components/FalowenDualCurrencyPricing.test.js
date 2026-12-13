@@ -107,3 +107,15 @@ describe("minimal Exams landing page", () => {
     expect(targets["exam-fx-note"].textContent).toContain("temporarily unavailable");
   });
 });
+
+describe("exam checkout displays both currencies using its existing GHS amount", () => {
+  it("uses the shared quote for the plan and final payable total, not in the checkout payload", () => {
+    const checkout = read("web/src/components/MockExamCommerce.js");
+    expect(checkout).toContain("indicativeCurrencyText(examPackage.priceGhs, fxQuote)");
+    expect(checkout).toContain("indicativeCurrencyText(selectedPackage.priceGhs, fxQuote)");
+    expect(checkout).toContain("indicativeCurrencyText(checkoutFees.checkoutAmount, fxQuote)");
+    expect(checkout).toContain('body:{ level, packageId: "monthly" }');
+    expect(checkout).toContain("Paystack charges in GHS.");
+    expect(checkout).toContain('url.searchParams.set("courseType", "exam_preparation")');
+  });
+});
