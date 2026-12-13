@@ -1,4 +1,6 @@
 import React, {useState} from "react";
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import OsdB1Practice, {modules, recordKey, readRecords} from "./OsdB1Practice";
 import mocks from "../data/osdB1Mocks.json";
 
@@ -16,23 +18,19 @@ export default function OsdB1Mocks({uid,idToken,onComplete}) {
       onComplete={()=>onComplete(section)}
       next={next && {label:modules[next].label,open:()=>setActive({section:next,index})}}/>;
   }
-  return <section className="osd-room za" lang="de">
-    <header><small>FALOWEN / ÖSD ZERTIFIKAT B1</small>
-      <h2>8 Modellsätze</h2>
-      <p>Lesen 65 Min. · Schreiben 75 Min. · Sprechen ca. 15 Min.</p>
-    </header>
-    <div className="za-grid">{mocks.map(({title},index)=>{
+  return <section style={examLibraryListStyle} lang="de">
+    <ExamLibraryHeader eyebrow="FALOWEN / ÖSD ZERTIFIKAT B1" title="8 Modellsätze"
+      description="Lesen 65 Min. · Schreiben 75 Min. · Sprechen ca. 15 Min. · Hören ist nicht enthalten." />
+    {mocks.map(({title},index)=>{
       const count=skills.filter(s=>attempts[s][index]?.result).length;
-      return <article key={title}>
-        <small>MODELLSATZ {index+1} · {count===3?"✓ Abgeschlossen":count+" / 3"}</small>
-        <h3>{title}</h3>
-        <div className="za-actions">{skills.map(section=>{
+      return <ExamLibraryCard key={title} title={title}
+        badge={"MODELLSATZ "+(index+1)+" · "+(count===3?"✓ Abgeschlossen":count+" / 3")}
+        actions={skills.map(section=>{
           const attempt=attempts[section][index];
-          return <button key={section} onClick={()=>setActive({section,index})}>
+          return <button type="button" style={attempt?.result ? styles.secondaryButton : styles.primaryButton} key={section} onClick={()=>setActive({section,index})}>
             {modules[section].label}{attempt?.result ? " ✓" : attempt ? " · Weiter" : ""}
           </button>;
-        })}</div>
-      </article>;
-    })}</div>
+        })} />;
+    })}
   </section>;
 }
