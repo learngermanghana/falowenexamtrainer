@@ -19,7 +19,7 @@ export default function GameSoundtrack({level, day, language="de"}) {
           const url=new URL(song.audioUrl);
           return song.level===String(level).toUpperCase() && Number(song.day)===Number(day) &&
             song.coursebook!==false && (sw ? /swahili|kiswahili/i.test(song.language||"") : !/swahili|kiswahili/i.test(song.language||"")) &&
-            url.protocol==="https:" && !/(^|\\.)r2\\.cloudflarestorage\\.com$/i.test(url.hostname);
+            url.protocol==="https:" && !/(^|\.)r2\.cloudflarestorage\.com$/i.test(url.hostname);
         } catch {return false;}
       });
       if(!controller.signal.aborted)setTrack(matches[0]||null);
