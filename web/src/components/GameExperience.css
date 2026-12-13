@@ -9,6 +9,10 @@
 @keyframes game-retry{0%,100%{opacity:0}25%,75%{opacity:1;transform:translateX(3px)}50%{opacity:1;transform:translateX(-3px)}}
 @media(prefers-reduced-motion:reduce){.game-reaction{animation:none;display:none}}
 
+/* Gentle scene life uses CSS only and leaves gameplay timing and scoring untouched. */
+[data-game-audio] .game-scene-art .scene-motion{animation:game-scene-idle 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes game-scene-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+
 /* React to the existing game state; no timers, network or scoring changes. */
 [data-game-audio] :is(.game-scene-art,.rail-scene) .scene-motion{transform-box:fill-box;transform-origin:center}
 [data-game-audio][data-game-reaction="success"] .game-scene-art:not([data-scene-kind="rail"]) .scene-motion{animation:game-object-hop .45s ease-out}
