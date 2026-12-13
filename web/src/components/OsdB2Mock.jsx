@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { styles } from "../styles";
 import OsdB1Practice, { readRecords, recordKey } from "./OsdB1Practice";
 import mockSets from "../data/osdB2Mock.json";
 
@@ -53,24 +55,19 @@ export default function OsdB2Mock({ uid, idToken }) {
       next={next ? { label: practice.modules[next].label, open: () => setSection(next) } : null}
     />;
   }
-  return <section className="osd-room za" lang="de">
-    <header>
-      <small>FALOWEN / ÖSD B2 TRAINING</small>
-      <h2>B2-Übungsprüfung 1</h2>
-      <h3>{mockSets[0].title}</h3>
-      <p>Lesen 65 Min. · Schreiben 75 Min. · Sprechen ca. 15 Min.</p>
-      <p>Dieser Falowen-Übungssatz weicht vom offiziellen ÖSD-Format ab. Die Zeiten sind Richtwerte.</p>
-    </header>
-    <div className="za-actions">{skills.map(skill => (
-      <button type="button" key={skill} onClick={() => setSection(skill)}>
+  return <section style={examLibraryListStyle} lang="de">
+    <ExamLibraryHeader eyebrow="FALOWEN / ÖSD B2 TRAINING" title="B2-Übungsprüfung 1"
+      description="Dieser Falowen-Übungssatz weicht vom offiziellen ÖSD-Format ab. Die Zeiten sind Richtwerte." />
+    <ExamLibraryCard title={mockSets[0].title} description="Lesen 65 Min. · Schreiben 75 Min. · Sprechen ca. 15 Min."
+      badge={skills.filter(completed).length + " / 3 verfügbare Fertigkeiten geübt"}
+      actions={skills.map(skill => <button type="button" key={skill} style={completed(skill) ? styles.secondaryButton : styles.primaryButton} onClick={() => setSection(skill)}>
         {practice.modules[skill].label}{completed(skill) ? " ✓" : records[skill]?.[0] ? " · Weiter" : ""}
-      </button>
-    ))}</div>
-    <p role="status">{skills.filter(completed).length} / 3 verfügbare Fertigkeiten geübt</p>
-    <p><strong>Hören ist in diesem Übungssatz nicht enthalten.</strong>{" "}
-      <a href="https://osd.at/portfolio-item/osd-zertifikat-b2-zb2/" target="_blank" rel="noreferrer">
-        Offiziellen ÖSD-Modellsatz mit Audio öffnen ↗
-      </a>
-    </p>
+      </button>)}>
+      <p><strong>Hören ist in diesem Übungssatz nicht enthalten.</strong>{" "}
+        <a href="https://osd.at/portfolio-item/osd-zertifikat-b2-zb2/" target="_blank" rel="noreferrer">
+          Offiziellen ÖSD-Modellsatz mit Audio öffnen ↗
+        </a>
+      </p>
+    </ExamLibraryCard>
   </section>;
 }
