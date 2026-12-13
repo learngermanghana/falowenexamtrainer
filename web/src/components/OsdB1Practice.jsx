@@ -1,4 +1,4 @@
-import { ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
+import { ExamLibraryHeader, ExamLibraryCard, examLibraryListStyle } from "./ExamLibraryLayout";
 import { styles } from "../styles";
 import React, {useRef, useState} from "react";
 import {Timer} from "./OsdA1";
@@ -89,12 +89,15 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
   }
   const count=answers.filter(filled).length;
   const total=paper ? offset(paper.parts.length) : 0;
-  return <section className="osd-room za" lang="de">
-    <header ref={header} tabIndex={-1}>
-      <small>FALOWEN / {variant ? "ÖSD B2 TRAINING" : "ÖSD ZERTIFIKAT B1"}</small>
-      <h2>{mock && (variant ? "Übungsprüfung " : "Modellsatz ")+(index+1)+" · "}{label} · {paper ? paper.title : "8 Einzelübungen"}</h2>
-      <p>{minutes} Minuten {variant?.details[section] || (oral ? "Vorbereitung · ca. 15 Minuten Gespräch" : reading ? "· 5 Teile · 29 Antworten · 30 Übungspunkte" : "· 3 Aufgaben · Selbstkontrolle")}</p>
-    </header>
+  const title = (mock ? (variant ? "Übungsprüfung " : "Modellsatz ") + (index+1) + " · " : "") + label + " · " + (paper ? paper.title : "8 Einzelübungen");
+  const description = minutes + " Minuten " + (variant?.details[section] || (oral ? "Vorbereitung · ca. 15 Minuten Gespräch" : reading ? "· 5 Teile · 29 Antworten · 30 Übungspunkte" : "· 3 Aufgaben · Selbstkontrolle"));
+  const eyebrow = "FALOWEN / " + (variant ? "ÖSD B2 TRAINING" : "ÖSD ZERTIFIKAT B1");
+  return <section className={paper ? "osd-room za" : undefined} style={paper ? undefined : examLibraryListStyle} lang="de">
+    {paper ? <header ref={header} tabIndex={-1}>
+      <small>{eyebrow}</small>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </header> : <ExamLibraryHeader ref={header} tabIndex={-1} eyebrow={eyebrow} title={title} description={description} />}
     {unsaved && <p role="alert">Fortschritt konnte nicht gespeichert werden.</p>}
     {!paper ? <div style={examLibraryListStyle}>{sets.map((set,n)=>
       <ExamLibraryCard key={n} title={set.title} badge={"ÜBUNG " + (n+1)}
