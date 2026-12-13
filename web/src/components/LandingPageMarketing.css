@@ -17,7 +17,7 @@
 .falowen-home-brand-copy { display: grid; gap: 3px; line-height: 1; }
 .falowen-home-brand-name { font-size: 23px; font-weight: 900; letter-spacing: -.05em; }
 .falowen-home-brand-subtitle { color: #53647c; font-size: 9.5px; font-weight: 700; letter-spacing: 0; line-height: 1.25; white-space: nowrap; }
-.falowen-home-nav-links { display: flex; align-items: center; gap: 22px; }
+.falowen-home-nav-links { display: flex; align-items: center; gap: 14px; }
 .falowen-home-nav-links a { color: #35455e; text-decoration: none; font-size: 13px; font-weight: 750; }
 .falowen-home-nav-links a:hover, .falowen-home-footer a:hover { color: #174bbb; }
 .falowen-home-nav-actions { display: flex; align-items: center; gap: 9px; }
