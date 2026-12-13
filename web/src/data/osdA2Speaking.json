@@ -1,0 +1,338 @@
+[
+  {
+    "title": "Mein Lieblingsurlaub",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Maria Rossi. Ich komme aus Italien und wohne seit zwei Jahren in Wien. Ich spreche Italienisch, Englisch und Deutsch auf Niveau A2. Ich arbeite als Buchhalterin bei einer Firma. In meiner Freizeit wandere ich gerne und lese Bücher. In meinem letzten Urlaub war ich eine Woche in Tirol in den Bergen. Wenn ich einen Ausflug mache, fahre ich am liebsten mit dem Zug, weil das sehr bequem und entspannend ist.",
+    "follow": [
+      "Herr/Frau X, Sie haben gesagt, dass Sie gerne reisen. Wo waren Sie in Ihrem letzten Urlaub?",
+      "Welches Verkehrsmittel benutzen Sie am liebsten, wenn Sie einen Ausflug machen?"
+    ],
+    "questions": [
+      "Wohin fahren Sie am liebsten in den Urlaub?",
+      "Mit wem reisen Sie meistens?",
+      "Was machen Sie im Urlaub am liebsten (Aktivitäten)?",
+      "Warum gefällt Ihnen dieses Reiseziel so gut?"
+    ],
+    "speech": "Ich möchte heute über meinen Lieblingsurlaub sprechen. Am liebsten fahre ich im Sommer an den Wörthersee in Kärnten. Ich reise meistens zusammen mit meiner Familie oder mit zwei guten Freunden. Im Urlaub schwimme ich sehr gerne im See, fahre Fahrrad und mache abends Spaziergänge in der Natur. Manchmal besuchen wir auch historische Burgen in der Region. Dieses Reiseziel gefällt mir besonders gut, weil die Landschaft wunderschön ist, das Wasser sehr sauber ist und man dort perfekt entspannen kann. Vielen Dank für Ihre Aufmerksamkeit!",
+    "plan": "Ein Wochenendausflug nach Salzburg",
+    "context": "Sie und Ihr/e Partner/in möchten am kommenden Samstag gemeinsam einen Tagesausflug nach Salzburg machen. Planen Sie die Reise zusammen.",
+    "cues": [
+      "Wann abfahren? (Zug/Auto)",
+      "Was in Salzburg besichtigen?",
+      "Wo zu Mittag essen?",
+      "Was mitbringen / Treffpunkt?"
+    ],
+    "dialog": [
+      "Hallo Sarah! Hast du Lust, am Samstag zusammen einen Tagesausflug nach Salzburg zu machen?",
+      "Hallo Thomas! Ja, das ist eine super Idee! Wie wollen wir fahren? Mit dem Zug oder mit dem Auto?",
+      "Ich schlage vor, dass wir den ÖBB-Zug nehmen. Der Zug fährt um 08:00 Uhr am Hauptbahnhof ab.",
+      "Das passt mir gut. Der Zug ist bequem. Was wollen wir in Salzburg besichtigen?",
+      "Wir können die Festung Hohensalzburg und das Mozart-Geburtshaus besuchen. Was hältst du davon?",
+      "Ja, sehr gerne! Und wo essen wir zu Mittag? Kennst du ein gutes Restaurant?",
+      "Ja, in der Altstadt gibt es ein schönes traditionelles österreichisches Gasthaus. Ich kann einen Tisch reservieren.",
+      "Perfekt. Was müssen wir mitnehmen? Soll ich die Fahrkarten online kaufen?",
+      "Ja, kauf bitte die Zugtickets online. Ich nehme meine Kamera und Regenschirme mit. Treffen wir uns um 07:30 Uhr in der Bahnhofshalle?",
+      "Abgemacht! Dann bis Samstag um 07:30 Uhr!"
+    ]
+  },
+  {
+    "title": "Mein Beruf & Meine Arbeit",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Ich heiße Alex. Ich komme aus der Ukraine und lebe jetzt in Graz. Ich spreche Ukrainisch, Russisch und lerne Deutsch. Von Beruf bin ich IT-Techniker. In meiner Freizeit spiele ich gerne Fußball und koche. Meinen Geburtstag feiere ich meistens zu Hause mit meiner Familie und engen Freunden. Wir essen gemeinsam Kuchen. Das letzte Mal habe ich mir ein neues Buch über Fotografie gewünscht.",
+    "follow": [
+      "Wie feiern Sie normalerweise Ihren Geburtstag?",
+      "Welches Geschenk haben Sie sich das letzte Mal besonders gewünscht?"
+    ],
+    "questions": [
+      "Was ist Ihr Beruf oder was studieren/lernen Sie?",
+      "Wo arbeiten Sie und wie sind Ihre Arbeitszeiten?",
+      "Welche Aufgaben machen Sie täglich?",
+      "Was gefällt Ihnen an Ihrer Arbeit besonders gut?"
+    ],
+    "speech": "Mein Thema ist mein Beruf. Ich arbeite als IT-Techniker bei einem Softwareunternehmen in Graz. Meine Arbeitszeiten sind von Montag bis Freitag von 8 bis 17 Uhr. Jeden Tag repariere ich Computer, installiere neue Programme und helfe Kollegen bei technischen Problemen. An meiner Arbeit gefällt mir besonders gut, dass die Aufgaben sehr abwechslungsreich sind und das Arbeitsklima in unserem Team sehr freundlich ist.",
+    "plan": "Eine Überraschungs-Geburtstagsparty organisieren",
+    "context": "Ihr gemeinsamer Freund Markus hat nächsten Freitag Geburtstag. Sie möchten für ihn eine Überraschungsparty organisieren.",
+    "cues": [
+      "Wo feiern? (Wohnung / Restaurant / Park)",
+      "Wer kauft das Geschenk?",
+      "Was essen und trinken? (Kuchen / Snacks)",
+      "Wer lädt die Freunde ein?"
+    ],
+    "dialog": [
+      "Hallo Julia! Markus hat doch nächsten Freitag Geburtstag. Wollen wir eine Überraschungsparty für ihn planen?",
+      "Hallo Alex! Ja, tolle Idee! Wo sollen wir feiern? Bei dir in der Wohnung oder im Restaurant?",
+      "Ich schlage vor, dass wir bei mir zu Hause feiern. Da haben wir viel Platz und können Musik hören.",
+      "Einverstanden! Was ist mit dem Essen und den Getränken?",
+      "Ich kann eine große Torte backen und Snacks wie Pizza oder Salate vorbereiten. Kannst du die Getränke kaufen?",
+      "Ja, klar! Ich kaufe Fruchtsäfte, Mineralwasser und Bier. Wer lädt die anderen Freunde ein?",
+      "Ich erstelle heute eine WhatsApp-Gruppe und lade alle Kollegen ein.",
+      "Super. Und was schenken wir Markus? Er wünscht sich einen Gutschein für ein Sportgeschäft.",
+      "Sehr gut! Ich kaufe den Gutschein morgen. Wollen wir uns am Freitag um 17:00 Uhr zum Aufbauen treffen?",
+      "Ja, das passt perfekt. Bis Freitag um 17 Uhr!"
+    ]
+  },
+  {
+    "title": "Essen & Trinken im Alltag",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist David. Ich komme aus Ungarn und wohne in Salzburg. Ich spreche Ungarisch und Deutsch. Ich bin Mechaniker von Beruf. Meine Hobbys sind Radfahren und Kochen. Unter der Woche koche ich meistens abends zu Hause frische Gerichte. Mein liebstes österreichisches Gericht ist Wiener Schnitzel mit Kartoffelsalat.",
+    "follow": [
+      "Kochen Sie täglich selbst oder essen Sie manchmal in der Kantine?",
+      "Was ist Ihr absolut liebstes österreichisches Gericht?"
+    ],
+    "questions": [
+      "Was essen Sie normalerweise zum Frühstück?",
+      "Kochen Sie lieber selbst oder gehen Sie öfter ins Restaurant?",
+      "Was ist Ihr Lieblingsgericht und wer kocht es?",
+      "Wie wichtig ist gesunde Ernährung für Sie?"
+    ],
+    "speech": "Ich präsentiere das Thema Essen und Trinken. Zum Frühstück esse ich meistens Vollkornbrot mit Käse oder Butter und trinke einen Kaffee. Ich koche sehr gerne selbst zu Hause, weil es gesünder und günstiger ist als im Restaurant. Mein Lieblingsgericht ist Gulasch mit Knödeln, das meine Mutter immer kocht. Gesunde Ernährung ist mir wichtig, deshalb esse ich jeden Tag frisches Gemüse und Obst.",
+    "plan": "Ein gemeinsamer Kochabend bei Freunden",
+    "context": "Sie und Ihr/e Partner/in möchten am Samstagabend zusammen mit Freunden kochen. Planen Sie das Menü und den Einkauf.",
+    "cues": [
+      "Was kochen? (Vorspeise, Hauptspeise, Nachspeise)",
+      "Wann und wo einkaufen?",
+      "Wer bereitet was vor?",
+      "Uhrzeit des Treffens?"
+    ],
+    "dialog": [
+      "Hallo Maria! Wollen wir am Samstagabend zusammen mit unseren Freunden kochen?",
+      "Hallo David! Sehr gerne! Was möchten wir denn kochen? Hast du einen Vorschlag?",
+      "Wie wäre es mit Pasta mit hausgemachter Tomatensauce als Hauptspeise und Tiramisu als Nachspeise?",
+      "Das klingt lecker! Als Vorspeise könnten wir einen frischen grünen Salat machen.",
+      "Perfekt. Wann wollen wir die Zutaten einkaufen gehen?",
+      "Ich schlage vor, dass wir am Samstagnachmittag um 15:00 Uhr zum Supermarkt gehen.",
+      "Gute Idee. Ich kaufe das Gemüse und die Pasta. Kannst du die Zutaten für das Tiramisu besorgen?",
+      "Ja, das mache ich. Um wie viel Uhr sollen die Gäste zu dir kommen?",
+      "Ich denke, 18:30 Uhr ist eine gute Zeit. Dann haben wir genug Zeit zum Vorbereiten.",
+      "Ausgezeichnet! Dann treffen wir uns um 15 Uhr beim Supermarkt."
+    ]
+  },
+  {
+    "title": "Mein Wohnort & Meine Nachbarschaft",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Anna. Ich komme aus Polen und lebe seit einem Jahr in Innsbruck. Ich bin Studentin. Ich spreche Polnisch, Englisch und Deutsch. In Innsbruck fahre ich jeden Tag mit dem Fahrrad zur Universität. Ich kaufe Kleidung und Sportgeräte lieber im Geschäft, weil man die Sachen vor dem Kauf anprobieren und testen kann.",
+    "follow": [
+      "Wie oft fahren Sie in der Stadt mit dem Fahrrad?",
+      "Kaufen Sie Sportgeräte oder Kleidung lieber online oder im Geschäft?"
+    ],
+    "questions": [
+      "Wo wohnen Sie (Stadt/Dorf, Wohnung/Haus)?",
+      "Wie sieht Ihre Nachbarschaft aus?",
+      "Welche Einkaufsmöglichkeiten und Busverbindungen gibt es?",
+      "Was gefällt Ihnen an Ihrem Wohnort am besten?"
+    ],
+    "speech": "Mein Thema ist mein Wohnort. Ich wohne in Innsbruck in einer kleinen 2-Zimmer-Wohnung in der Nähe der Universität. Meine Nachbarschaft ist sehr ruhig und grün. Es gibt viele Bäume und einen kleinen Park. In der Nähe gibt es zwei Supermärkte, eine Bäckerei und eine Straßenbahnhaltestelle. An meinem Wohnort gefällt mir am besten, dass ich schnell in der Natur und in den Bergen bin.",
+    "plan": "Ein neues Fahrrad für einen Freund aussuchen",
+    "context": "Ihr Freund Michael braucht ein neues Fahrrad für den Arbeitsweg. Sie möchten ihm helfen, am Samstag ein passendes Rad zu kaufen.",
+    "cues": [
+      "In welches Fahrradgeschäft gehen?",
+      "Welches Budget / Welchen Fahrradtyp (Citybike/E-Bike)?",
+      "Treffpunkt und Uhrzeit am Samstag?",
+      "Danach etwas trinken gehen?"
+    ],
+    "dialog": [
+      "Hallo Anna! Michael hat erzählt, dass er am Samstag ein neues Fahrrad kaufen möchte. Gehen wir mit ihm mit?",
+      "Hallo Peter! Ja, sehr gerne. Weißt du, welches Fahrradgeschäft gut ist?",
+      "Ich kenne den 'Fahrrad-Profi' in der Innenstadt. Die haben eine große Auswahl an Citybikes und E-Bikes.",
+      "Super. Weißt du, wie viel Geld Michael ausgeben möchte?",
+      "Er möchte maximal 400 Euro für ein gut erhaltenes Trekking- oder Citybike ausgeben.",
+      "Das klingt vernünftig. Wann wollen wir uns am Samstag treffen?",
+      "Ich schlage vor, wir treffen uns um 10:00 Uhr vor dem Geschäft am Stephansplatz.",
+      "Das passt mir gut. Wollen wir nach dem Einkauf zusammen in ein Café gehen?",
+      "Ja, klar! Wir können im Café Central einen Kaffee trinken und Kuchen essen.",
+      "Toll, dann bis Samstag um 10 Uhr!"
+    ]
+  },
+  {
+    "title": "Sprachen lernen & Ausbildung",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Hassan. Ich komme aus Syrien und wohne in Linz. Ich lerne Deutsch, weil ich in Österreich als Krankenpfleger arbeiten möchte. Ich spreche Arabisch und Englisch. Neue Vokabeln lerne ich am besten mit Lernkarten auf dem Smartphone jeden Morgen im Bus.",
+    "follow": [
+      "Warum lernen Sie Deutsch und welche Sprache möchten Sie noch lernen?",
+      "Wie lernen Sie am besten neue Vokabeln?"
+    ],
+    "questions": [
+      "Welche Sprachen sprechen Sie?",
+      "Wo und wie lange lernen Sie schon Deutsch?",
+      "Was fällt Ihnen beim Deutschlernen leicht und was schwer?",
+      "Wofür brauchen Sie die deutsche Sprache in der Zukunft?"
+    ],
+    "speech": "Ich präsentiere das Thema Sprachen lernen. Ich spreche Arabisch als Muttersprache und Englisch. Deutsch lerne ich seit acht Monaten an der Volkshochschule in Linz. Das Lesen und Hörverstehen fällt mir relativ leicht, aber die Grammatik und das freie Sprechen sind noch manchmal schwer. In der Zukunft brauche ich Deutsch für meinen Beruf im Krankenhaus und für das Leben in Österreich.",
+    "plan": "Einen gemeinsamen Deutsch-Intensivkurs buchen",
+    "context": "Sie und Ihr/e Partner/in möchten nächsten Monat zusammen einen B1-Deutsch-Abendkurs besuchen. Planen Sie die Kursbuchung.",
+    "cues": [
+      "Welche Sprachschule wählen?",
+      "An welchen Wochentagen (Mo/Mi oder Di/Do)?",
+      "Wie zum Kurs fahren?",
+      "Gemeinsam vor dem Kurs lernen?"
+    ],
+    "dialog": [
+      "Hallo Hassan! Wollen wir nächsten Monat zusammen einen B1-Intensivkurs an der Volkshochschule buchen?",
+      "Hallo Karin! Ja, das ist ein guter Plan! Wann findet der Kurs statt?",
+      "Es gibt zwei Optionen: Montag und Mittwoch oder Dienstag und Donnerstag, jeweils von 18:00 bis 20:00 Uhr.",
+      "Mir passt Dienstag und Donnerstag besser, weil ich mittwochs lange arbeite. Passt dir das auch?",
+      "Ja, das geht bei mir auch gut. Wie wollen wir zur Sprachschule fahren?",
+      "Die Sprachschule ist nahe beim Bahnhof. Wir können mit der Straßenbahn Linie 1 fahren.",
+      "Perfekt. Wollen wir uns vor dem Unterricht um 17:15 Uhr in der Bibliothek treffen und Hausaufgaben machen?",
+      "Ja, das ist sehr hilfreich! Sollen wir die Kursanmeldung morgen online machen?",
+      "Ja, ich fülle das Formular morgen aus. Ich freue mich auf den Kurs!",
+      "Ich mich auch. Danke Karin!"
+    ]
+  },
+  {
+    "title": "Freizeit & Hobbys",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Elena. Ich komme aus Rumänien und wohne in Klagenfurt. Ich bin Ärztin von Beruf. Ich spreche Rumänisch, Englisch und Deutsch. Im Sommer laufe ich sehr gerne im Park und gehe im Wörthersee schwimmen. Ich mache lieber Sport im Team oder mit Freunden, weil das mehr Spaß macht.",
+    "follow": [
+      "Welche Sportart treiben Sie am liebsten im Sommer?",
+      "Machen Sie lieber Einzelsport oder Sport im Team?"
+    ],
+    "questions": [
+      "Was machen Sie in Ihrer Freizeit am liebsten?",
+      "Wie oft und wo üben Sie Ihr Hobby aus?",
+      "Machen Sie Ihr Hobby alleine oder mit anderen?",
+      "Warum ist dieses Hobby für Sie persönlich wichtig?"
+    ],
+    "speech": "Ich spreche heute über meine Hobbys. In meiner Freizeit mache ich sehr gerne Sport, besonders Laufen und Yoga. Ich laufe dreimal pro Woche abends nach der Arbeit im Stadtpark. Oft laufe ich zusammen mit einer Freundin. Dieses Hobby ist für mich sehr wichtig, weil ich nach einem langen Arbeitstag den Kopf frei bekomme und mich fit und gesund fühle.",
+    "plan": "Einen Sport- und Picknicknachmittag im Park organisieren",
+    "context": "Sie möchten am Sonntag bei schönem Wetter mit mehreren Freunden einen Sport- und Picknicknachmittag im Stadtpark veranstalten.",
+    "cues": [
+      "Welche Sportspiele mitbringen (Volleyball / Badminton / Fußball)?",
+      "Was zum Picknick zu essen/trinken mitnehmen?",
+      "Treffpunkt und Uhrzeit am Sonntag?",
+      "Ausweichplan bei Regen?"
+    ],
+    "dialog": [
+      "Hallo Elena! Am Sonntag soll das Wetter sehr schön werden. Wollen wir einen Sport- und Picknicknachmittag im Park organisieren?",
+      "Hallo Stefan! Super Idee! Welche Bälle oder Spiele sollen wir mitnehmen?",
+      "Ich habe ein Badminton-Set und einen Volleyball. Kannst du eine große Picknickdecke mitbringen?",
+      "Ja, klar. Ich nehme zwei Decken mit. Was bringen wir zum Essen und Trinken mit?",
+      "Ich kann Sandwichs, Obst und Wasser mitbringen. Kannst du einen Kuchen oder Kekse backen?",
+      "Ja, ich backe einen Apfelkuchen. Wann treffen wir uns am Sonntag?",
+      "Ich schlage vor um 14:00 Uhr beim Haupteingang vom Stadtpark.",
+      "Passt! Aber was machen wir, wenn es plötzlich regnet?",
+      "Falls es regnet, können wir zu mir nach Hause gehen und Brettspiele spielen.",
+      "Das ist ein guter Ausweichplan! Dann bis Sonntag um 14 Uhr!"
+    ]
+  },
+  {
+    "title": "Feste & Feiern in der Familie",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Sophie. Ich komme aus Frankreich und lebe in Wien. Ich arbeite im Marketing. Ich spreche Französisch, Englisch und Deutsch. Meinen Kollegen schenke ich am liebsten Gutscheine für Bücher, Blumen oder schöne Tassen. Ich kaufe Geschenke meistens in kleinen Geschäften in der Fußgängerzone.",
+    "follow": [
+      "Was schenken Sie Ihren Freunden oder Kollegen am liebsten?",
+      "Wo kaufen Sie Geschenke in Ihrer Stadt?"
+    ],
+    "questions": [
+      "Welche Feste feiern Sie im Jahr am liebsten?",
+      "Wie feiern Sie Weihnachten oder andere Familienfeste?",
+      "Was gibt es bei diesen Festen traditionell zu essen?",
+      "Welche Rolle spielen Geschenke dabei?"
+    ],
+    "speech": "Ich möchte über Feste in meiner Familie sprechen. Am liebsten feiere ich Weihnachten. Am 24. Dezember kommt die ganze Familie zusammen. Wir schmücken den Weihnachtsbaum, singen Lieder und essen traditionell gebratenen Fisch oder Pute mit Kartoffeln. Nach dem Essen packen wir die Geschenke aus. Mir gefällt besonders, dass an diesen Tagen die ganze Familie Zeit füreinander hat.",
+    "plan": "Ein Abschiedsgeschenk für eine Arbeitskollegin kaufen",
+    "context": "Ihre Kollegin Frau Kurz geht nächsten Monat in Pension. Sie und Ihr/e Partner/in möchten im Namen des Teams ein Geschenk kaufen.",
+    "cues": [
+      "Was schenken (Gutschein / Fotobuch / Blumen)?",
+      "Wie viel Geld sammelt man pro Person?",
+      "Wer kauft die Karte und unterschreibt?",
+      "Wann das Geschenk überreichen?"
+    ],
+    "dialog": [
+      "Hallo Sophie! Frau Kurz geht doch Ende des Monats in Pension. Wollen wir ein Abschiedsgeschenk von allen Kollegen organisieren?",
+      "Hallo Markus! Ja, unbedingt! Sie hat 20 Jahre in unserer Firma gearbeitet. Was wollen wir ihr schenken?",
+      "Ich schlage vor, wir gestalten ein Fotobuch mit Erinnerungsfotos aus der Firma und kaufen einen Reisegutschein.",
+      "Das ist ein wunderschönes Geschenk! Wie viel Geld wollen wir von den Kollegen einsammeln?",
+      "Ich denke, 10 Euro pro Person sind angemessen. Wir sind 15 Personen im Team.",
+      "Gut, dann haben wir 150 Euro. Wer kauft die Glückwunschkarte?",
+      "Ich kaufe heute die Karte und lege sie ins Pausenzimmer, damit alle unterschreiben können.",
+      "Perfekt. Wann überreichen wir das Geschenk? Bei der Abschiedsfeier am Donnerstagabend?",
+      "Ja, genau während der Ansprache um 17:00 Uhr.",
+      "Super, dann machen wir das so!"
+    ]
+  },
+  {
+    "title": "Natur, Wetter & Jahreszeiten",
+    "intro": [
+      "Name & Herkunft: Woher kommen Sie? Wie heißen Sie?",
+      "Wohnort: Wo und wie lange wohnen Sie schon in Österreich?",
+      "Sprachen: Welche Sprachen sprechen Sie?",
+      "Beruf / Ausbildung: Was machen Sie beruflich?",
+      "Hobbys & Freizeit: Was machen Sie gerne in Ihrer Freizeit?"
+    ],
+    "model": "Kandidat: Mein Name ist Lukas. Ich komme aus der Tschechischen Republik und lebe in Bregenz am Bodensee. Ich spreche Tschechisch, Englisch und Deutsch A2. Ich arbeite als Architekt. Am Wochenende gehe ich sehr gerne in den Vorarlberger Bergen wandern. Ich nehme immer feste Wanderschuhe, eine Regenjacke und ausreichend Wasser mit.",
+    "follow": [
+      "Gehen Sie gerne in den Bergen wandern?",
+      "Welche Kleidung und Ausrüstung nehmen Sie zum Wandern mit?"
+    ],
+    "questions": [
+      "Welche Jahreszeit mögen Sie am liebsten und warum?",
+      "Wie ist das Wetter meistens in Ihrer Heimatregion?",
+      "Was machen Sie bei schönem Sonnenschein am liebsten draußen?",
+      "Was machen Sie an einem verregneten Sonntag zu Hause?"
+    ],
+    "speech": "Mein Thema ist Natur und Jahreszeiten. Meine Lieblingsjahreszeit ist der Frühling, weil die Pflanzen blühen und die Temperaturen angenehm warm sind. Bei schönem Sonnenschein mache ich Ausflüge in die Natur oder gehe wandern. Wenn es am Sonntag regnet, bleibe ich gemütlich zu Hause, lese Bücher, koche eine warme Suppe oder sehe Filme an.",
+    "plan": "Eine gemeinsame Bergwanderung planen",
+    "context": "Sie und Ihr/e Partner/in möchten am Samstag eine Bergwanderung auf einen Aussichtsberg machen. Planen Sie die Tour.",
+    "cues": [
+      "Welchen Berg / Welche Route wählen?",
+      "Wann losfahren & Anreise (Bus/Bahn)?",
+      "Ausrüstung & Proviant (Wanderschuhe, Essen, Wasser)?",
+      "Rückkehr am Nachmittag?"
+    ],
+    "dialog": [
+      "Hallo Lukas! Hast du am Samstag Zeit für eine gemeinsame Bergwanderung auf den Pfänder?",
+      "Hallo Anna! Ja, sehr gerne! Das Wetter soll am Samstag sonnig und mild werden.",
+      "Super! Wie wollen wir anreisen? Mit dem Bus oder mit dem Zug?",
+      "Ich schlage vor, wir nehmen den Bus um 08:15 Uhr vom Bahnhof. Der Bus fährt direkt zur Talstation.",
+      "Einverstanden. Gehen wir zu Fuß hoch oder fahren wir mit der Seilbahn?",
+      "Wir können zu Fuß hochwandern und nachmittags mit der Seilbahn runterfahren. Was meinst du?",
+      "Guter Plan! Vergiss nicht, feste Wanderschuhe und eine Regenjacke einzupacken.",
+      "Ja, klar. Ich nehme auch 2 Liter Wasser, Äpfel und Brote für die Jause mit.",
+      "Perfekt! Wir sollten gegen 16:00 Uhr wieder unten im Tal sein.",
+      "Ausgezeichnet! Treffen wir uns um 08:00 Uhr am Busbahnhof!"
+    ]
+  }
+]

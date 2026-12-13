@@ -1,3 +1,4 @@
+import OsdA2Speaking from "./OsdA2Speaking";
 import OsdA1Speaking from "./OsdA1Speaking";
 import React, { useState } from "react";
 
@@ -63,6 +64,7 @@ export default function OsdRoom({
   const [date, setDate] = useLocalChoice(key && key + ":date", "");
   const completed = done.split(",").filter((id) => Object.hasOwn(skills, id));
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
+  if (level === "A2" && !locked && section === "speaking") return <OsdA2Speaking key={uid} uid={uid} />;
   if (level === "A1" && !locked && section === "speaking") return <OsdA1Speaking key={uid} uid={uid} />;
   if ((level === "A1" || (level === "A2" && section !== "horen")) && !locked)
     return (
