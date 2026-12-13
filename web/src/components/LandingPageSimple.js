@@ -371,7 +371,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
             <a href="/classes">{copy.navClasses}</a>
             <a href="/professional-german">{professionalMarketingNav(language)}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
-            <a href="/learn-german-with-games">{copy.navGame}</a>
+            <a href="/games">{copy.navGame}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
             <a href="/books">{copy.navBooks}</a>
             <a href="/partnerships">{copy.navPartnerships}</a>

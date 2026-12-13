@@ -109,3 +109,16 @@ describe("public SEO architecture", () => {
     expect(studyBuddy).toContain("/goethe-c1-preparation");
   });
 });
+
+test("short games URL serves the adventure and redirects legacy links", () => {
+  const {routes} = JSON.parse(read("../../vercel.json"));
+  const route = path => routes.find(r => r.src && new RegExp("^" + r.src + "$").test(path));
+  const url = "https://www.falowen.app/games";
+  for (const suffix of ["", "/", ".html"]) {
+    expect(route("/learn-german-with-games" + suffix)).toMatchObject({status:308, headers:{Location:url}});
+  }
+  const page = read(".." + route("/games").dest);
+  expect(page).toContain(`rel="canonical" href="${url}"`);
+  expect(page).toContain(`property="og:url" content="${url}"`);
+  expect(read("../public/sitemap.xml")).toContain(`<loc>${url}</loc>`);
+});

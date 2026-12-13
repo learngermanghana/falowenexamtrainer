@@ -37,7 +37,7 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
     fireEvent.click(slides.getByRole("button",{name:"Show slide 2"}));
     expect(screen.getByRole("link",{name:/German songs/i})).toHaveAttribute("href","https://music.falowen.app/");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 3"}));
-    expect(screen.getByRole("link",{name:/Explore German games/i})).toHaveAttribute("href","/learn-german-with-games");
+    expect(screen.getByRole("link",{name:/Explore German games/i})).toHaveAttribute("href","/games");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 4"}));
     expect(screen.getByRole("link",{name:/Take free placement test/i})).toHaveAttribute("href","/placement-test");
     fireEvent.click(slides.getByRole("button",{name:"Show slide 5"}));
@@ -65,16 +65,16 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
     renderHome();
     const nav=within(screen.getByRole("navigation",{name:"Falowen"}));
     expect(nav.getByRole("link",{name:"Music"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Game"})).toHaveAttribute("href","/learn-german-with-games");
+    expect(nav.getByRole("link",{name:"Game"})).toHaveAttribute("href","/games");
     fireEvent.change(screen.getByRole("combobox",{name:"Language"}),{target:{value:"de"}});
     await waitFor(()=>expect(nav.getByRole("link",{name:"Kommende Kurse"})).toHaveAttribute("href","/classes"));
     expect(nav.getByRole("link",{name:"Musik"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Spiel"})).toHaveAttribute("href","/learn-german-with-games");
+    expect(nav.getByRole("link",{name:"Spiel"})).toHaveAttribute("href","/games");
     expect(nav.getByRole("link",{name:"Bücher"})).toHaveAttribute("href","/books");
     fireEvent.change(screen.getByRole("combobox",{name:"Sprache"}),{target:{value:"fr"}});
     await waitFor(()=>expect(nav.getByRole("link",{name:"Prochains cours"})).toHaveAttribute("href","/classes"));
     expect(nav.getByRole("link",{name:"Musique"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Jeu"})).toHaveAttribute("href","/learn-german-with-games");
+    expect(nav.getByRole("link",{name:"Jeu"})).toHaveAttribute("href","/games");
     expect(nav.getByRole("link",{name:"Livres"})).toHaveAttribute("href","/books");
   });
 
