@@ -3,31 +3,38 @@
 export const C1_OPINION_TEMPLATE_SECTIONS = [
   {
     "phrase": "Einleitung",
-    "template": "Das Thema [Thema] gewinnt im öffentlichen Diskurs zunehmend an Bedeutung, da es tiefgreifende Auswirkungen auf [Bereich 1] sowie [Bereich 2] hat. Vor diesem Hintergrund vertrete ich die Auffassung, dass [eigene Position]."
+    "template": "Das Thema [name the topic] gewinnt im öffentlichen Diskurs zunehmend an Bedeutung, da es tiefgreifende Auswirkungen auf [name the first area affected] sowie [name the second area affected] hat. Vor diesem Hintergrund vertrete ich die Auffassung, dass [state your own position in a clause, with the verb at the end].",
+    "example": "Das Thema KI-Fortbildungen für Lehrkräfte gewinnt im öffentlichen Diskurs zunehmend an Bedeutung, da es sich sowohl auf die Unterrichtsqualität als auch auf die Chancengleichheit auswirkt. Vor diesem Hintergrund vertrete ich die Auffassung, dass Schulen ihren Lehrkräften eine praxisnahe Fortbildung anbieten sollten."
   },
   {
     "phrase": "1. Erklären (Bedeutung / Relevanz)",
-    "template": "In Anbetracht [Nomen im Genitiv] lässt sich festhalten, dass [Nomen] von zentraler Bedeutung ist, da [Begründung].",
-    "grammar": "In Anbetracht + Genitiv",
-    "example": "In Anbetracht der aktuellen Lage lässt sich festhalten, dass kulturelle Identität von zentraler Bedeutung ist, da …"
+    "template": "In Anbetracht [name the situation or factor you are considering, in the genitive] lässt sich festhalten, dass [state what you think is essential, as a singular noun phrase] von zentraler Bedeutung ist, da [explain why, with the verb at the end].",
+    "grammar": "In Anbetracht + Genitiv; da + Nebensatz",
+    "example": "In Anbetracht der zunehmenden Nutzung von KI im Schulalltag lässt sich festhalten, dass die kritische Prüfung KI-generierter Inhalte von zentraler Bedeutung ist, da solche Inhalte überzeugend wirken können, obwohl sie Fehler enthalten."
   },
   {
     "phrase": "2. Argumentieren (Beispiel)",
-    "template": "Diese Entwicklung lässt sich anschaulich am Beispiel [Nomen im Genitiv] verdeutlichen: [konkretes Beispiel].",
-    "grammar": "am Beispiel + Genitiv",
-    "example": "Diese Entwicklung lässt sich anschaulich am Beispiel der globalen Medien verdeutlichen: …"
+    "template": "Diese Entwicklung lässt sich anschaulich am Beispiel [name a person, organisation or case that illustrates your point, in the genitive] verdeutlichen: [describe what happens in this specific example].",
+    "grammar": "am Beispiel + Genitiv. Use Dieser Nutzen instead of Diese Entwicklung if you are illustrating a benefit, not a trend.",
+    "example": "Dieser Nutzen lässt sich anschaulich am Beispiel einer Deutschlehrerin verdeutlichen: Sie lässt sich von einer KI einen Lesetext auf B1-Niveau erstellen, prüft dessen Wortschatz und korrigiert sachliche Fehler, bevor sie den Text im Unterricht einsetzt."
   },
   {
     "phrase": "3. Gegenargumente (Einwände)",
-    "template": "Ungeachtet [Nomen im Genitiv] sprechen gewichtige Gründe gegen [Nomen im Akkusativ], da [Begründung].",
+    "template": "Ungeachtet [name the benefit you acknowledge, in the genitive] sprechen gewichtige Gründe gegen [name the proposal you are arguing against, in the accusative], da [explain your objection, with the verb at the end].",
     "grammar": "Ungeachtet + Genitiv; gegen + Akkusativ",
-    "example": "Ungeachtet vermeintlicher Vorteile sprechen gewichtige Gründe gegen eine einheitliche Weltkultur, da …"
+    "example": "Ungeachtet dieser Vorteile sprechen gewichtige Gründe gegen eine pauschale Einführung kostenpflichtiger KI-Abonnements, da die monatlichen Gebühren kleinere Schulen finanziell belasten können."
   },
   {
     "phrase": "4. Erläutern (Lösung / Alternative)",
-    "template": "Eine erfolgversprechende Möglichkeit zur [Nomen im Dativ mit optionalem Genitivattribut] besteht darin, [Maßnahme mit zu + Infinitiv].",
-    "grammar": "zur = zu der + Dativ (feminin); ein Genitivattribut kann folgen, z. B. zur Bewahrung der Vielfalt. Zu steht beim Infinitiv.",
-    "example": "Eine erfolgversprechende Möglichkeit zur Bewahrung der Vielfalt besteht darin, lokale Bildungsprojekte gezielt zu fördern."
+    "template": "Eine erfolgversprechende Möglichkeit zur [name the goal with a feminine noun in the dative; add a genitive phrase if needed] besteht darin, [say what should be done, using zu + infinitive].",
+    "grammar": "zur = zu der + Dativ (feminin), z. B. zur Senkung der Kosten. Use zum for a masculine or neuter noun; place zu with the infinitive.",
+    "example": "Eine erfolgversprechende Möglichkeit zur Senkung der Kosten besteht darin, zunächst kostenlose Werkzeuge in einer kleinen Pilotgruppe zu erproben und nur bei nachgewiesenem Nutzen Lizenzen zu erwerben."
+  },
+  {
+    "phrase": "Schluss (Fazit)",
+    "template": "Zusammenfassend lässt sich sagen, dass dieses Thema aus verschiedenen Perspektiven betrachtet werden sollte. [name the key takeaway as a singular noun or noun phrase] ist von großer Bedeutung. Jedoch sollten [name who should decide, using a plural subject] die Vorteile und Nachteile [specify which option they should weigh, e.g. with a genitive phrase] sorgfältig abwägen, um eine fundierte Entscheidung zu treffen.",
+    "grammar": "sollten + Subjekt im Plural + Infinitiv (abwägen); um … zu + Infinitiv.",
+    "example": "Zusammenfassend lässt sich sagen, dass dieses Thema aus verschiedenen Perspektiven betrachtet werden sollte. Weiterbildung ist von großer Bedeutung. Jedoch sollten Schulen die Vorteile und Nachteile kostenpflichtiger KI-Werkzeuge sorgfältig abwägen, um eine fundierte Entscheidung zu treffen."
   }
 ];
 
