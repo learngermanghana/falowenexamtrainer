@@ -1,0 +1,320 @@
+[
+  {
+    "title": "Arbeitswelt, Umwelt und Gesellschaft",
+    "lesen": [
+      {
+        "head": "Teil 1: Künstliche Intelligenz am Arbeitsplatz",
+        "text": "Lesen Sie die fünf Aussagen und ordnen Sie jede Aufgabe einer Person (A–E) zu.\n\nPerson A (Dr. Martin Vance, IT-Berater): Künstliche Intelligenz stellt keinen Ersatz für den Menschen dar, sondern ein hochgradig effizientes Werkzeug. Wer KI-Tools wie ChatGPT oder Copilot in tägliche Arbeitsprozesse integriert, spart wertvolle Stunden bei Routineaufgaben und kann sich auf strategische Entscheidungen konzentrieren.\n\nPerson B (Dr. Sabine Berger, Ethikrats-Mitglied): Der ungebremste Einsatz von Algorithmen birgt erhebliche Risiken hinsichtlich des Datenschutz- und Urheberrechts. Wenn sensible Unternehmensdaten ohne Überprüfung in KI-Systeme eingespeist werden, droht ein massiver Kontrollverlust.\n\nPerson C (Lukas Ebner, Gewerkschaftsvertreter): Wir beobachten mit großer Sorge, dass Unternehmen KI nutzen wollen, um Stellen im Verwaltungs- und Dienstleistungsbereich abzubauen. Die Politik muss dringend gesetzliche Schranken setzen, um Arbeitnehmerrechte zu schützen.\n\nPerson D (Prof. Dr. Elena Rossi, Arbeitspsychologin): KI kann monotone Analysearbeiten abnehmen, was die Arbeitszufriedenheit steigert. Allerdings warne ich vor einer Überforderung: Wenn Mitarbeiter ständig neue Software lernen müssen, steigt der psychische Druck.\n\nPerson E (Stefan Meier, Start-up-Gründer): Kleine und mittlere Unternehmen können durch KI endlich mit Großkonzernen konkurrieren. Wer sich dieser Technologie verschließt, wird innerhalb der nächsten fünf Jahre vom Markt verschwinden.",
+        "questions": [
+          {
+            "prompt": "1. Der Gesetzgeber muss eingreifen, um Beschäftigte vor Jobverlusten zu schützen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Die Nutzung von KI ist entscheidend für das wirtschaftliche Überleben von KMUs.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. KI-Software führt zu Zeiteinsparungen bei repetitiven Aufgaben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Der ständige Anpassungsdruck an neue Algorithmen erhöht die mentale Belastung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Die unkontrollierte Dateneingabe gefährdet Betriebsgeheimnisse und Persönlichkeitsrechte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Nachhaltige Mobilität",
+        "text": "Nachhaltige Mobilität: Wie europäische Metropolen das Auto verdrängen Immer mehr europäische Großstädte vollziehen einen radikalen Wandel in ihrer Verkehrspolitik. Während das Automobil im 20. Jahrhundert als Symbol für Wohlstand und individuelle Freiheit galt, leiden Städte heute unter verstopften Straßen, schlechter Luftqualität und hohem Lärmpegel. Um diesen Herausforderungen zu begegnen, setzen Metropolen wie Kopenhagen, Amsterdam und zunehmend auch Wien auf eine konsequente Bevorzugung von Radfahrern und öffentlichem Personennahverkehr (ÖPNV).\n\n Ein zentrales Element dieser Strategie ist der Rückbau von Fahrspuren zugunsten breiterer Radwege und Fußgängerzonen. Studien zeigen, dass ein ausgebautes Radwegenetz nicht nur die Emissionen senkt, sondern auch die lokale Wirtschaft belebt: Fußgänger und Radfahrer tätigen zwar kleinere Einkäufe, dafür aber häufiger in lokalen Geschäften der Innenstadt. Demgegenüber befürchten Handelsverbände Umsatzeinbußen, wenn Kunden nicht mehr direkt mit dem Pkw vor das Geschäft fahren können. Erste Daten aus Paris widerlegen jedoch diese Befürchtungen.\n\n Dennoch ist die Umstellung mit gesellschaftlichen Konflikten verbunden. Insbesondere Pendlern aus dem ländlichen Raum fehlt es häufig an zuverlässigen Alternativen. Solange Park-and-Ride-Systeme am Stadtrand nicht ausreichend ausgebaut sind und Züge nicht in kurzen Abständen fahren, bleibt das Auto für viele Menschen unverzichtbar. Experten plädieren daher für ein ganzheitliches Mobilitätskonzept, das den ÖPNV regional vernetzt und gleichzeitig Mikromobilität wie E-Scooter und Lastenräder einbindet.",
+        "questions": [
+          {
+            "prompt": "6. Welches Hauptproblem städtischer Verkehrspolitik wird im ersten Abschnitt genannt?",
+            "options": [
+              "a) Mangelnde finanzielle Mittel der Metropolen.",
+              "b) Hohe Umweltbelastung und verstopfte Infrastruktur durch Pkw.",
+              "c) Ein Rückgang der Fahrgastzahlen im ÖPNV."
+            ]
+          },
+          {
+            "prompt": "7. Welche wirtschaftliche Auswirkung haben Radwege laut Studien?",
+            "options": [
+              "a) Sie führen zu schweren Umsatzeinbußen im Einzelhandel.",
+              "b) Sie fördern häufigere Einkäufe in lokalen Stadtteilgeschäften.",
+              "c) Sie haben keinerlei Einfluss auf das Kaufverhalten der Bürger."
+            ]
+          },
+          {
+            "prompt": "8. Warum betrachten Handelsverbände autofreie Zonen kritisch?",
+            "options": [
+              "a) Sie sorgen sich um das Ausbleiben von Kunden, die mit dem Auto anreisen.",
+              "b) Sie befürchten höhere Lieferkosten für Waren.",
+              "c) Sie möchten keine Fußgängerzonen vor ihren Geschäften."
+            ]
+          },
+          {
+            "prompt": "9. Daten aus Paris belegen, dass...",
+            "options": [
+              "a) der Handel nach der Sperrung von Straßen kollabiert ist.",
+              "b) die Befürchtungen des Handels unbegründet waren.",
+              "c) die Bürger wieder mehr Autos kaufen."
+            ]
+          },
+          {
+            "prompt": "10. Welches Problem haben Pendler aus dem Umland?",
+            "options": [
+              "a) Sie wollen grundsätzlich nicht auf öffentliche Verkehrsmittel umsteigen.",
+              "b) Es fehlen oft adäquate Park-and-Ride-Angebote und hohe Zugtakte.",
+              "c) Züge im ländlichen Raum sind zu teuer."
+            ]
+          },
+          {
+            "prompt": "11. Was fordern Experten für eine erfolgreiche Verkehrswende?",
+            "options": [
+              "a) Ein komplettes Verbot aller privaten Fahrzeuge ab 2030.",
+              "b) Eine umfassende Vernetzung von ÖPNV, Park-and-Ride und Mikromobilität.",
+              "c) Den Ausschließlichen Fokus auf E-Automobile."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Work-Life-Integration",
+        "text": "Vom starren Feierabend zur flexiblen Lebensgestaltung Die traditionelle Abgrenzung zwischen Arbeitszeit und Freizeit löst sich in der modernen Arbeitswelt immer weiter auf. Während früher der Begriff 'Work-Life-Balance' ein klares Trennen zweier Welten forderte, sprechen Arbeitssoziologen heute zunehmend von 'Work-Life-Integration'. [12].\n\n Dank mobiler Endgeräte und Cloud-Lösungen ist das Büro nicht mehr an einen festen Ort gebunden. Mitarbeiter können morgens die Kinder zur Schule bringen, nachmittags arbeiten und abends dringende E-Mails beantworten. [13]. Kritiker betonen jedoch, dass diese ständige Erreichbarkeit zu einer schleichenden Entgrenzung führt. Wenn Arbeitnehmer auch im Urlaub Nachrichten checken, leidet die Erholung nachhaltig.\n\n Um Burnout-Erkrankungen vorzubeugen, führen vorausschauende Unternehmen klare digitale Spielregeln ein. [14]. So schalten manche Konzerne die E-Mail-Server nach 19 Uhr und am Wochenende automatisch ab. [15]. Gleichzeitig fordert die jüngere Generation der Arbeitnehmer mehr Eigenverantwortung bei der Arbeitszeitgestaltung.\n\n Abschließend lässt sich sagen, dass Flexibilität Vorteile bietet, solange die Gesundheit der Mitarbeiter geschützt bleibt. [16]. Führungskräfte tragen hierbei eine Vorbildfunktion. [17].\n\n Einzusetzende Sätze A–F:\nA: Dies ermöglicht eine individuelle Anpassung der Arbeitszeiten an die persönlichen Lebensumstände.\nB: Dadurch soll verhindert werden, dass Mitarbeiter in ihrer Freizeit unter ständiger Erwartungshaltung stehen.\nC: Dieses Konzept beschreibt das fließende Ineinandergreifen von beruflichen und privaten Aufgaben.\nD: Eine gesunde Balance erfordert Disziplin von Arbeitnehmern und klare Grenzziehungen vom Arbeitgeber.\nE: Solche Vereinbarungen legen fest, zu welchen Zeiten keine berufliche Kommunikation stattfinden darf.\nF: Wer als Chef nachts E-Mails versendet, erzeugt unbewusst Druck im gesamten Team.",
+        "questions": [
+          {
+            "prompt": "12. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          {
+            "prompt": "13. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          {
+            "prompt": "14. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          {
+            "prompt": "15. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          {
+            "prompt": "16. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          {
+            "prompt": "17. Welcher Satz gehört in diese Lücke?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Bedingungsloses Grundeinkommen",
+        "text": "Entscheiden Sie, ob die Aussage das bedingungslose Grundeinkommen befürwortet (JA) oder ablehnt (NEIN).",
+        "questions": [
+          {
+            "prompt": "18. Das Grundeinkommen nimmt Existenzängste und fördert dadurch Mut zu beruflicher Neuorientierung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "19. Ohne finanziellen Druck würden viele Menschen aufhören zu arbeiten, was das System unfinanzierbar macht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Es vereinfacht das komplexe Sozialsystem und spart Millionen an Verwaltungsbürokratie.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Eine solche Finanzierung führt zu massiven Steuererhöhungen für den Mittelstand.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Es ermöglicht Pflegepersonen und Ehrenamtlichen eine gerechte finanzielle Absicherung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leistungsträger der Gesellschaft werden durch hohe Abgaben demotiviert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Menschen gewinnen wieder Autonomie über ihre Lebens- und Zeitgestaltung zurück.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Die Erhöhung der Verbraucherpreise würde den finanziellen Vorteil rasch zunichtemachen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "26. Es stärkt die Verhandlungsposition von Arbeitnehmern gegenüber schlechten Arbeitsbedingungen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Gleitzeit und Telearbeit",
+        "text": "Betriebsvereinbarung Nr. 4/2026: Flexible Arbeitszeit und Homeoffice\n\n1. Geltungsbereich: Diese Vereinbarung gilt für alle voll- und teilzeitbeschäftigten Mitarbeiter der Firma TechnoSolar GmbH mit Ausnahme der Lehrlinge.\n\n2. Kernarbeitszeit: Die tägliche Rahmenarbeitszeit liegt zwischen 07:00 und 19:00 Uhr. Die verpflichtende Anwesenheit (online oder vor Ort) beträgt 09:30 bis 14:30 Uhr (Montag bis Donnerstag).\n\n3. Homeoffice-Kontingent: Mitarbeiter haben Anspruch auf bis zu 2 Tage Telearbeit pro Woche. Eine Ankündigung hat mindestens 48 Stunden im Voraus über das HR-Portal zu erfolgen.\n\n4. Zeiterfassung: Sämtliche Arbeitszeiten sind minutengenau über das digitale Erfassungssystem einzutragen. Mehrarbeit bedarf der vorherigen Genehmigung der Abteilungsleitung.",
+        "questions": [
+          {
+            "prompt": "27. Wer ist von dieser Betriebsvereinbarung ausgenommen?",
+            "options": [
+              "a) Teilzeitbeschäftigte.",
+              "b) Auszubildende (Lehrlinge).",
+              "c) Angestellte im Vertrieb."
+            ]
+          },
+          {
+            "prompt": "28. Wann müssen Mitarbeiter zwingend erreichbar sein?",
+            "options": [
+              "a) Mo–Do von 09:30 bis 14:30 Uhr.",
+              "b) Durchgehend von 07:00 bis 19:00 Uhr.",
+              "c) Nur am Freitag."
+            ]
+          },
+          {
+            "prompt": "29. Wie muss Homeoffice beantragt werden?",
+            "options": [
+              "a) Spontan per Telefon.",
+              "b) Mindestens 2 Tage vorher im HR-Portal.",
+              "c) Einmalig zu Jahresbeginn."
+            ]
+          },
+          {
+            "prompt": "30. Wann dürfen Überstunden gemacht werden?",
+            "options": [
+              "a) Jederzeit nach eigenem Ermessen.",
+              "b) Nur mit vorheriger Erlaubnis der Abteilungsleitung.",
+              "c) Gar nicht."
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Nachhaltiger Konsum (ca. 150 Wörter)",
+        "text": "Schreiben Sie einen Diskussionsbeitrag für ein Online-Forum: Wie plastikarm kann unser Alltag werden?\n\n• Äußern Sie Ihre Meinung zum aktuellen Plastikverbrauch.\n• Erklären Sie, warum Plastikvermeidung notwendig ist.\n• Geben Sie konkrete Beispiele für Alternativen im Alltag.\n• Nennen Sie Vor- und Nachteile des unverpackten Einkaufs."
+      },
+      {
+        "head": "Aufgabe 2: Beschwerde über ein Seminar (ca. 100 Wörter)",
+        "text": "Sie haben am Weiterbildungsseminar „Projektmanagement B2“ teilgenommen. Der Dozent fiel aus, die Technik funktionierte nicht und die Unterlagen waren unvollständig. Schreiben Sie eine formelle E-Mail an den Veranstalter.\n\n• Geben Sie den Grund Ihres Schreibens an.\n• Schildern Sie die Mängel.\n• Fordern Sie eine Entschädigung oder Rückerstattung.\n• Setzen Sie eine Frist."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1: Kurzvortrag über Kultur und Museen (ca. 4 Minuten)",
+        "text": "Sollten Museen und andere kulturelle Einrichtungen für alle kostenlos sein?\n\nStellen Sie das Thema vor, sprechen Sie über eigene Erfahrungen und die Situation in Ihrem Heimatland, wägen Sie Vor- und Nachteile ab und nennen Sie Ihr Fazit."
+      },
+      {
+        "head": "Teil 2: Diskussion über eine City-Maut (ca. 5 Minuten)",
+        "text": "Diskutieren Sie mit einer Partnerin oder einem Partner über die Einführung einer City-Maut für Innenstädte. Tauschen Sie Argumente aus, reagieren Sie auf Einwände und versuchen Sie, einen Kompromiss zu finden."
+      },
+      {
+        "head": "Teil 3: Entscheidung über eine Umweltkampagne (ca. 3 Minuten)",
+        "text": "Sie organisieren eine Umweltkampagne an Ihrer Sprachschule oder Universität. Vergleichen Sie drei Möglichkeiten und einigen Sie sich auf eine Aktion.\n\nA: Plakataktion auf dem Campus\nB: Ein Video für soziale Medien\nC: Ein Mitmach-Event mit Baumpflanzung"
+      }
+    ]
+  }
+]

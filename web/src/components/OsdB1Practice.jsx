@@ -18,20 +18,20 @@ const tips = {
     "Mir hat besonders gut gefallen, dass … Wie denkst du über …? Danke für die Frage."],
 };
 
-export const recordKey = (uid, section, mock) =>
-  uid && "falowen:osd:B1:" + (mock ? "mock:" : "") + section + ":v1:" + uid;
+export const recordKey = (uid, section, mock, level = "B1") =>
+  uid && "falowen:osd:" + level + ":" + (mock ? "mock:" : "") + section + ":v1:" + uid;
 
 export function readRecords(key) {
   try { return (key && JSON.parse(localStorage.getItem(key))) || {}; }
   catch { return {}; }
 }
 
-export default function OsdB1Practice({uid, section, idToken, onComplete, mockIndex, mockSets, onBack, onSave, next, initialRecords}) {
+export default function OsdB1Practice({uid, section, idToken, onComplete, mockIndex, mockSets, onBack, onSave, next, initialRecords, variant}) {
   const mock = Number.isInteger(mockIndex);
-  const {sets,label,minutes} = modules[section];
+  const {sets,label,minutes} = (variant?.modules || modules)[section];
   const reading = section === "lesen";
   const oral = section === "speaking";
-  const key = recordKey(uid,section,mock);
+  const key = recordKey(uid,section,mock,variant?.level);
   const [records,setRecords] = useState(() => initialRecords || readRecords(key));
   const [index,select] = useState(mock ? mockIndex : null);
   const [busy,setBusy] = useState(false);
@@ -73,14 +73,14 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
     setBusy(true);
     setError(false);
     try {
-      const response=await fetch("/api/osd-b1/review",{
+      const response=await fetch(variant?.endpoint || "/api/osd-b1/review",{
         method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},
         body:JSON.stringify({index,section:mock ? "mock-"+section : section,answers:reading?answers:[]}),
       });
       if(!response.ok) throw new Error();
       const feedback=await response.json();
       save(index,{...record,part:0,result:feedback});
-      onComplete();
+      onComplete?.();
       header.current?.focus();
     } catch { setError(true); }
     finally { setBusy(false); }
@@ -89,9 +89,9 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
   const total=paper ? offset(paper.parts.length) : 0;
   return <section className="osd-room za" lang="de">
     <header ref={header} tabIndex={-1}>
-      <small>FALOWEN / ÖSD ZERTIFIKAT B1</small>
-      <h2>{mock && "Modellsatz "+(index+1)+" · "}{label} · {paper ? paper.title : "8 Einzelübungen"}</h2>
-      <p>{minutes} Minuten {oral ? "Vorbereitung · ca. 15 Minuten Gespräch" : reading ? "· 5 Teile · 29 Antworten · 30 Übungspunkte" : "· 3 Aufgaben · Selbstkontrolle"}</p>
+      <small>FALOWEN / {variant ? "ÖSD B2 TRAINING" : "ÖSD ZERTIFIKAT B1"}</small>
+      <h2>{mock && (variant ? "Übungsprüfung " : "Modellsatz ")+(index+1)+" · "}{label} · {paper ? paper.title : "8 Einzelübungen"}</h2>
+      <p>{minutes} Minuten {variant?.details[section] || (oral ? "Vorbereitung · ca. 15 Minuten Gespräch" : reading ? "· 5 Teile · 29 Antworten · 30 Übungspunkte" : "· 3 Aufgaben · Selbstkontrolle")}</p>
     </header>
     {unsaved && <p role="alert">Fortschritt konnte nicht gespeichert werden.</p>}
     {!paper ? <div className="za-grid">{sets.map((set,n)=>
@@ -99,13 +99,13 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
         <button onClick={()=>open(n)}>{records[n]?.result ? "✓ Auswertung" : records[n] ? "Weiter" : label+" starten"}</button>
       </article>)}</div> : <>
       <div className="za-actions">
-        <button disabled={busy} onClick={mock ? onBack : ()=>open(null)}>← {mock ? "Alle Modellsätze" : "Alle Übungen"}</button>
+        <button disabled={busy} onClick={mock ? onBack : ()=>open(null)}>← {variant ? "Zur Übersicht" : mock ? "Alle Modellsätze" : "Alle Übungen"}</button>
         {!result && record.start && <Timer start={record.start} minutes={minutes}/>}
       </div>
       {result && <article role="status">{reading ?
         result.correct+" von "+total+" richtig · "+result.points+" / 30 Übungspunkte" :
         "Vergleichen Sie Ihre Antworten mit den Beispielen. Keine automatische Benotung."}</article>}
-      {mock && result && (next ? <button onClick={next.open}>Weiter zu {next.label} →</button> : <strong>✓ Modellsatz abgeschlossen</strong>)}
+      {mock && result && (next ? <button onClick={next.open}>Weiter zu {next.label} →</button> : <strong>{variant?.finishedLabel || "✓ Modellsatz abgeschlossen"}</strong>)}
       <fieldset disabled={busy}>
         <div className="za-actions">{paper.parts.map((p,n)=>
           <button key={n} aria-pressed={part===n} onClick={()=>go(n)} style={part===n?{background:"#922238",color:"white"}:{}}>
@@ -125,7 +125,7 @@ export default function OsdB1Practice({uid, section, idToken, onComplete, mockIn
               {result && <b>{result.expected[i]===answers[i]?"✓ Richtig":"Lösung: "+result.expected[i]}</b>}
             </label>;
           }) : <>
-            <details><summary>Redemittel</summary><p>{tips[section][part]}</p></details>
+            <details><summary>Redemittel</summary><p>{(variant?.tips || tips)[section][part]}</p></details>
             {oral ? <label className="za-row"><input type="checkbox" disabled={!!result} checked={!!answers[part]} onChange={e=>change(part,e.target.checked)}/>Ich habe diesen Teil laut geübt.</label> :
               <label>Ihr Text · {answers[part]?.match(/\S+/g)?.length || 0} Wörter
                 <textarea rows={9} readOnly={!!result} value={answers[part]||""} onChange={e=>change(part,e.target.value)}/>
