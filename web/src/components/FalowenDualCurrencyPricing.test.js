@@ -56,3 +56,54 @@ describe("Falowen displays euros and dollars without changing cedi payment amoun
     expect(mock).not.toContain('currency: "USD"');
   });
 });
+
+describe("minimal Exams landing page", () => {
+  const landing = read("web/public/exams-landing.html");
+
+  it("routes visitors into exam registration or login without public practice CTAs", () => {
+    expect(landing).toContain("Prepare. Practise.");
+    expect(landing).toContain("Pass your German exam.");
+    expect(landing).toContain("GH₵99");
+    expect(landing).toContain("30 days of exam practice");
+    expect(landing).toContain('href="/login/"');
+    expect(landing).toContain("signup?program=german&amp;courseType=exam_preparation");
+    expect(landing).not.toContain("/mock/free-hoeren");
+    expect(landing).not.toContain("#practice-guides");
+    expect(landing).not.toContain("#features");
+    expect(read("web/src/components/SignUpPageLegacy.js")).toContain('requestedExamPreparation ? "exam_preparation"');
+  });
+
+  it("accurately advertises only the existing trial levels and duration", () => {
+    const trials = JSON.parse(read("functions/functionz/trialExams.json"));
+    expect(Object.keys(trials)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    expect(landing).toContain("7-day free trial available for A1–C1");
+    expect(read("functions/functionz/mockCommerce.js")).toContain("Date.now() + 7 * 86400000");
+  });
+
+  async function runLandingFx(response) {
+    const targets = Object.fromEntries(["exam-eur-estimate", "exam-usd-estimate", "exam-fx-note"].map(id => [id, { textContent: "" }]));
+    const script = landing.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const fetchMock = jest.fn().mockResolvedValue(response);
+    new Function("document", "fetch", script)({ getElementById: id => targets[id] }, fetchMock);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(fetchMock).toHaveBeenCalledWith("/api/fx/usd-ghs");
+    return targets;
+  }
+
+  it("converts both currencies from one shared quote", async () => {
+    const targets = await runLandingFx({
+      ok: true,
+      json: async () => ({ usdToGhs: 12, ghsToEur: 0.075, fetchedAt: "2026-12-13T12:00:00Z" }),
+    });
+    expect(targets["exam-eur-estimate"].textContent).toBe("≈ €7.43 EUR");
+    expect(targets["exam-usd-estimate"].textContent).toBe("≈ $8.25 USD");
+    expect(targets["exam-fx-note"].textContent).toContain("payment in GHS");
+  });
+
+  it("does not invent amounts when the shared quote is unavailable", async () => {
+    const targets = await runLandingFx({ ok: false });
+    expect(targets["exam-eur-estimate"].textContent).toBe("");
+    expect(targets["exam-usd-estimate"].textContent).toBe("");
+    expect(targets["exam-fx-note"].textContent).toContain("temporarily unavailable");
+  });
+});
