@@ -1,0 +1,2666 @@
+[
+  {
+    "title": "Digitales Leben & Technologie",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Smartphones in der Schule. Lesen Sie 5 Blogbeiträge und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A (Markus): Verbot bringt nichts, Schüler nutzen Handys heimlich unter der Bank. Besser digital im Unterricht einbauen.\n\nPerson B (Sabine): Kinder sind ohne Handys viel konzentrierter und sprechen in den Pausen wieder miteinander.\n\nPerson C (Julian): Smartphones gehören heute zur Lebensrealität. Schulen müssen Medienkompetenz vermitteln.\n\nPerson D (Petra): Ablenkung durch Social Media schadet den Noten nachhaltig. Klare Regeln sind nötig.\n\nPerson E (Stefan): Ein Verbot während des Unterrichts ist sinnvoll, aber in den Pausen sollte es erlaubt sein.",
+        "questions": [
+          {
+            "prompt": "1. Handys sollten als Lernmittel genutzt werden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Pausen sollten ohne digitale Ablenkung stattfinden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Schule muss den Umgang mit digitalen Medien lehren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Ablenkung verschlechtert Lernleistungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Kompromiss zwischen Unterricht und Pause ist ideal.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Bargeldloses Bezahlen im Vormarsch' Immer mehr Österreicher zahlen Einkäufe mit Karte oder Smartphone. Besonders jüngere Generationen schätzen Schnelligkeit und Komfort. Dennoch bleibt Bargeld beliebt, vor allem bei Senioren und kleinen Beträgen beim Bäcker. Viele Kunden fragen sich jedoch, ob ihre Daten beim Bezahlen mit Karte sicher sind. Der Anteil digitaler Zahlungen steigt seit Jahren stetig. Fachleute raten den Geschäften, auch künftig beide Möglichkeiten anzubieten.",
+        "questions": [
+          {
+            "prompt": "6. Bargeldlos zahlen wird geschätzt wegen:",
+            "options": [
+              "a) Niedrigen Gebühren",
+              "b) Schnelligkeit & Komfort",
+              "c) Anonymität"
+            ]
+          },
+          {
+            "prompt": "7. Wer nutzt Bargeld weiterhin am häufigsten?",
+            "options": [
+              "a) Senioren",
+              "b) Studenten",
+              "c) Touristen"
+            ]
+          },
+          {
+            "prompt": "8. Kleine Beträge werden oft gezahlt beim:",
+            "options": [
+              "a) Supermarkt",
+              "b) Bäcker",
+              "c) Tankstelle"
+            ]
+          },
+          {
+            "prompt": "9. Die Hauptsorge bei Kartenzahlung ist:",
+            "options": [
+              "a) Zeitverlust",
+              "b) Datensicherheit",
+              "c) Hohe Zinsen"
+            ]
+          },
+          {
+            "prompt": "10. Der Trend zum bargeldlosen Zahlen:",
+            "options": [
+              "a) Stagniert",
+              "b) Steigt kontinuierlich",
+              "c) Fällt stark"
+            ]
+          },
+          {
+            "prompt": "11. Experten empfehlen:",
+            "options": [
+              "a) Bargeld abzuschaffen",
+              "b) Beide Zahlungsarten zu erhalten",
+              "c) Kartenzahlung zu verbieten"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · Laptop-Doktor Schnellservice\n\nB · Geduldige IT-Schulung für Senioren\n\nC · Top erhaltenes iPhone 11, 180€\n\nD · Zubehörmarkt Handys & Co.\n\nE · An- und Verkauf von Elektronik\n\nF · Python-Anfängerkurs abends\n\nG · Verleih von Zelten und Schlafsäcken für das Wochenende.\n\nH · Grafikprogramm Lizenz abzugeben",
+        "questions": [
+          {
+            "prompt": "12. Lisa sucht gebrauchtes Smartphone unter 200€",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom möchte Programmieren lernen",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Herr Berg sucht Reparatur für sein Notebook",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Anna will altes Tablet verkaufen",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Marco sucht Fotobearbeitungs-Software",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Nina sucht PC-Hilfe für Senior-Opa",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Paul braucht neues Ladekabel & Zubehör",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Künstliche Intelligenz im Arbeitsalltag' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Herr Huber: KI nimmt uns lästige Routinearbeiten ab.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Frau Mayr: Viele Arbeitsplätze gehen durch Automatisierung verloren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Herr Hofer: Menschliche Kreativität kann KI niemals ersetzen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Frau Berger: KI verbessert Effizienz in der Medizin spürbar.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Herr Kern: Kontrollverlust durch Algorithmen ist gefährlich.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Frau Gruber: KI vereinfacht Sprachenlernen und Übersetzungen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Herr Steiner: Die Entwicklung geht zu schnell und macht Angst.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "In der Stadtbibliothek können Mitglieder das WLAN kostenlos nutzen. Elektronische Bücher werden für zwei Wochen ausgeliehen. Wer länger lesen möchte, kann die Frist einmal im Internet verlängern. Nach Ablauf der Frist sperrt das System den Zugang automatisch.",
+        "questions": [
+          {
+            "prompt": "26. Die Leihfrist für E-Books beträgt:",
+            "options": [
+              "a) 7 Tage",
+              "b) 14 Tage",
+              "c) 30 Tage"
+            ]
+          },
+          {
+            "prompt": "27. Verlängerung ist möglich:",
+            "options": [
+              "a) Einmalig online",
+              "b) Gar nicht",
+              "c) Beliebig oft"
+            ]
+          },
+          {
+            "prompt": "28. Bei Fristüberschreitung entsteht:",
+            "options": [
+              "a) Automatische Sperre",
+              "b) 50€ Strafe",
+              "c) Hausverbot"
+            ]
+          },
+          {
+            "prompt": "29. WLAN-Nutzung in der Bibliothek ist:",
+            "options": [
+              "a) Für Mitglieder gratis",
+              "b) Gebührenpflichtig",
+              "c) Verboten"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Abschiedsparty eines Kollegen",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Brauchen Grundschulkinder eigene Smartphones?'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Terminabsage & Bitte um Umbuchung für Online-Seminar",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Gemeinsamer IT-Workshop für Sprachkursteilnehmer organisieren",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Online-Shopping vs. Einkaufen im Geschäft'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Umwelt, Natur & Nachhaltigkeit",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Autofreie Innenstädte. Ordnen Sie die 5 Aussagen den Personen A–E zu.\n\nPerson A (Claudia): Ohne Autos gibt es weniger Lärm und saubere Luft. Fußgängerzonen beleben den Handel.\n\nPerson B (Norbert): Ältere Menschen und Gehbehinderte sind auf das Auto angewiesen, um in die Stadt zu kommen.\n\nPerson C (Elena): Man muss den öffentlichen Verkehr ausbauen, bevor man Autos verbietet.\n\nPerson D (Florian): Handwerker und Lieferdienste brauchen weiterhin Ausnahmegenehmigungen.\n\nPerson E (Martin): Städte gehören den Menschen, nicht den Autos. Fahrradwege schaffen Lebensqualität.",
+        "questions": [
+          {
+            "prompt": "1. Lebensqualität steigt durch mehr Platz für Radfahrer.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Saubere Luft nützt dem Stadtzentrum.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Mobilitätseingeschränkte Personen brauchen Autozugang.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Ausbau von Bus & Bahn muss zuerst erfolgen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Gewerblicher Lieferverkehr benötigt Ausnahmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Verpackungsfrei Einkaufen im Trend' Unverpackt-Läden gewinnen in österreichischen Städten an Beliebtheit. Kunden bringen eigene Gläser und Stoffbeutel mit. Das spart Plastikmüll und schont die Umwelt. Vor allem junge Erwachsene und umweltbewusste Familien nutzen die Läden. Sie kaufen dort hauptsächlich trockene Lebensmittel und Bioprodukte. Das Wiegen der eigenen Behälter kostet manchmal zusätzliche Zeit. Im Herbst sollen weitere Geschäfte eröffnen.",
+        "questions": [
+          {
+            "prompt": "6. Hauptziel von Unverpackt-Läden:",
+            "options": [
+              "a) Müllreduzierung",
+              "b) Billige Preise",
+              "c) Längere Öffnungszeiten"
+            ]
+          },
+          {
+            "prompt": "7. Kunden bringen mit:",
+            "options": [
+              "a) Plastiktüten",
+              "b) Eigene Behälter",
+              "c) Einkaufswagen"
+            ]
+          },
+          {
+            "prompt": "8. Angeboten werden vor allem:",
+            "options": [
+              "a) Trockenwaren & Bio-Lebensmittel",
+              "b) Tiefkühlkost",
+              "c) Unterhaltungselektronik"
+            ]
+          },
+          {
+            "prompt": "9. Ein Nachteil ist manchmal:",
+            "options": [
+              "a) Schlechte Qualität",
+              "b) Höherer Zeitaufwand",
+              "c) Zu viel Plastik"
+            ]
+          },
+          {
+            "prompt": "10. Wer nutzt das Angebot besonders?",
+            "options": [
+              "a) Nur Senioren",
+              "b) Umweltbewusste Familien & junge Menschen",
+              "c) Touristen"
+            ]
+          },
+          {
+            "prompt": "11. Zukunftsaussicht:",
+            "options": [
+              "a) Weitere Filialöffnungen geplant",
+              "b) Schließung aller Läden",
+              "c) Staatliches Verbot"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · Pflanzentauschbörse am Samstag\n\nB · Damen- & Herrenräder günstig abzugeben\n\nC · Student hilft bei Gartenarbeit\n\nD · Tischler-Reparaturwerkstatt\n\nE · Solar-Powerbank neuwertig\n\nF · Bio-Gemüsekiste frei Haus\n\nG · Bio-Kompostwürmer gratis abzuholen\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Felix sucht gebrauchtes Fahrrad",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Sarah möchte Kompostwürmer für den Garten",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Herr Lang sucht Reparatur für Holzstühle",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Anna will Zimmerpflanzen tauschen",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Markus sucht Biokiste-Lieferservice",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Julia sucht Gartenarbeit-Helfer",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Paul sucht Solar-Ladegerät",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25: 'Verbot von Plastik-Einweggeschirr' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Frau Wolf: Endlich schützen wir unsere Meere vor Plastik.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Herr Braun: Pappbecher weichen zu schnell auf und schmecken schlecht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Frau Koch: Gastronomie hat höhere Kosten durch Mehrweg.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Herr Fink: Mehrwegsysteme sind die einzig nachhaltige Zukunft.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Frau Haas: Viele Alternativen sind auch nicht wirklich umweltfreundlich.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Herr Mayr: Ein gutes Gesetz, das längst überfällig war.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Frau Schwarz: Verdoppelt die Preise für Take-Away Essen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Der Stadtpark öffnet bei Sonnenaufgang und schließt bei Sonnenuntergang. Bitte nehmen Sie Ihren Hund an die Leine. Grillen dürfen Sie ausschließlich an den markierten Stellen. Sortieren Sie Ihre Abfälle an den Sammelstellen für Wertstoffe.",
+        "questions": [
+          {
+            "prompt": "26. Grillen ist erlaubt:",
+            "options": [
+              "a) Überall im Park",
+              "b) Nur auf gekennzeichneten Plätzen",
+              "c) Gar nicht"
+            ]
+          },
+          {
+            "prompt": "27. Hunde müssen geführt werden:",
+            "options": [
+              "a) An der Leine",
+              "b) Nur nachts",
+              "c) Gar nicht"
+            ]
+          },
+          {
+            "prompt": "28. Müllentsorgung erfolgt über:",
+            "options": [
+              "a) Wertstoff-Trennstationen",
+              "b) Liegenlassen",
+              "c) Verbrennen"
+            ]
+          },
+          {
+            "prompt": "29. Öffnungszeiten des Parks:",
+            "options": [
+              "a) Von Sonnenaufgang bis Sonnenuntergang",
+              "b) 24 Stunden",
+              "c) Nur sonntags"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Einladung zu einer gemeinsamen Radtour",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Erneuerbare Energien im Alltag'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Reklamation wegen beschädigter Bio-Lieferung",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Müllsammel-Aktion im Stadtpark organisieren",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Öffentlicher Verkehr vs. Eigenes Auto'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Arbeit & Karriere",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Homeoffice & Arbeitswelt. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: '4-Tage-Arbeitswoche' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist ein Betrieb, der schon am Donnerstag die Arbeitswoche beendet. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Hohe Preise",
+              "b) Höheres Umwelt- & Qualitätsbewusstsein",
+              "c) Gesetzlicher Zwang"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Billigere Importware",
+              "b) Kürzere Garantierechte",
+              "c) Mehr Transparenz & Qualität"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Werbung",
+              "b) Lange Anfahrtswege",
+              "c) Zuverlässigkeit & Service"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Den positiven Langzeiteffekt",
+              "b) Hohe finanzielle Risiken",
+              "c) Dass der Trend bald endet"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Befürwortend & steigend",
+              "b) Völlig bedeutungslos",
+              "c) Negativ"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Alles verbieten",
+              "b) Zukunftsorientierte Modelle fördern",
+              "c) Zu alten Methoden zurückkehren"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Bewerbungsfotos – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Buchhaltung für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Buchhaltung kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Bewerbungsfotos“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Buchhaltung lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Bürostuhl.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Drucker.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Buchhaltung einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: '4-Tage-Arbeitswoche' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Berufsmesse – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 1 Monat",
+              "b) 14 Tage",
+              "c) 3 Tage"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Telefonisch",
+              "b) Persönlich vor Ort",
+              "c) Das Online-Portal"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Sofortige Kündigung",
+              "b) Keine Konsequenz",
+              "c) Eine Bearbeitungsgebühr"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Studenten & Senioren",
+              "b) Nur Firmenkunden",
+              "c) Niemanden"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Erste Woche im neuen Job",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Flexible Arbeitszeiten'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Bewerbung um Praktikum",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Betriebsfeier organisieren",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Arbeiten im Ausland'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Gesundheit & Sport",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Vegetarische Ernährung. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Fitness-Trends' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist ein Sportverein mit Trainingsstunden im Park. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Höheres Umwelt- & Qualitätsbewusstsein",
+              "b) Gesetzlicher Zwang",
+              "c) Hohe Preise"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Kürzere Garantierechte",
+              "b) Mehr Transparenz & Qualität",
+              "c) Billigere Importware"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Lange Anfahrtswege",
+              "b) Zuverlässigkeit & Service",
+              "c) Werbung"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Hohe finanzielle Risiken",
+              "b) Dass der Trend bald endet",
+              "c) Den positiven Langzeiteffekt"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Völlig bedeutungslos",
+              "b) Negativ",
+              "c) Befürwortend & steigend"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Zukunftsorientierte Modelle fördern",
+              "b) Zu alten Methoden zurückkehren",
+              "c) Alles verbieten"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Laufanalyse – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Yoga für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Yoga kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Laufanalyse“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Yoga lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Heimtrainer.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Yoga einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Fitness-Trends' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Sportzentrum – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 14 Tage",
+              "b) 3 Tage",
+              "c) 1 Monat"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Persönlich vor Ort",
+              "b) Das Online-Portal",
+              "c) Telefonisch"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Keine Konsequenz",
+              "b) Eine Bearbeitungsgebühr",
+              "c) Sofortige Kündigung"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Nur Firmenkunden",
+              "b) Niemanden",
+              "c) Studenten & Senioren"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Marathon-Erlebnis",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Kochen vs. Fast Food'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Entschuldigung wegen Krankheit",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Sport-Wochenende planen",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Bedeutung von Sport'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Bildung & Medien",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Fremdsprachen im Alter. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Online-Universitäten' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist eine Hochschule mit digitalen Seminaren. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Gesetzlicher Zwang",
+              "b) Hohe Preise",
+              "c) Höheres Umwelt- & Qualitätsbewusstsein"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Mehr Transparenz & Qualität",
+              "b) Billigere Importware",
+              "c) Kürzere Garantierechte"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Zuverlässigkeit & Service",
+              "b) Werbung",
+              "c) Lange Anfahrtswege"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Dass der Trend bald endet",
+              "b) Den positiven Langzeiteffekt",
+              "c) Hohe finanzielle Risiken"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Negativ",
+              "b) Befürwortend & steigend",
+              "c) Völlig bedeutungslos"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Zu alten Methoden zurückkehren",
+              "b) Alles verbieten",
+              "c) Zukunftsorientierte Modelle fördern"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Lernberatung – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Spanisch für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Spanisch kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Lernberatung“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Spanisch lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Schreibtisch.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Laptop.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Spanisch einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Online-Universitäten' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Sprachschule – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 3 Tage",
+              "b) 1 Monat",
+              "c) 14 Tage"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Das Online-Portal",
+              "b) Telefonisch",
+              "c) Persönlich vor Ort"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Eine Bearbeitungsgebühr",
+              "b) Sofortige Kündigung",
+              "c) Keine Konsequenz"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Niemanden",
+              "b) Studenten & Senioren",
+              "c) Nur Firmenkunden"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: B1-Kurs Rückblick",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Noten in der Schule'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Anfrage VHS-Kursgebühren",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Kulturabend organisieren",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Sprachenlernen mit Apps'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Konsum & Mode",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Second-Hand-Kleidung. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Konsumverhalten' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist ein Geschäft, das gebrauchte Kleidung verkauft. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Hohe Preise",
+              "b) Höheres Umwelt- & Qualitätsbewusstsein",
+              "c) Gesetzlicher Zwang"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Billigere Importware",
+              "b) Kürzere Garantierechte",
+              "c) Mehr Transparenz & Qualität"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Werbung",
+              "b) Lange Anfahrtswege",
+              "c) Zuverlässigkeit & Service"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Den positiven Langzeiteffekt",
+              "b) Hohe finanzielle Risiken",
+              "c) Dass der Trend bald endet"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Befürwortend & steigend",
+              "b) Völlig bedeutungslos",
+              "c) Negativ"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Alles verbieten",
+              "b) Zukunftsorientierte Modelle fördern",
+              "c) Zu alten Methoden zurückkehren"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Farbberatung – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Nähen für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Nähen kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Farbberatung“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Nähen lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Wintermantel.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Nähmaschine.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Nähen einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Konsumverhalten' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Kleidertauschbörse – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 1 Monat",
+              "b) 14 Tage",
+              "c) 3 Tage"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Telefonisch",
+              "b) Persönlich vor Ort",
+              "c) Das Online-Portal"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Sofortige Kündigung",
+              "b) Keine Konsequenz",
+              "c) Eine Bearbeitungsgebühr"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Studenten & Senioren",
+              "b) Nur Firmenkunden",
+              "c) Niemanden"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Flohmarkt-Besuch",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Brauchen wir weniger Konsum?'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Beschwerdebrief wegen Defekt",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Nachbarschafts-Flohmarkt",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Markenkleidung Pro/Contra'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Wohnen & Verkehr",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: WG im Alter. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Mietpreise in Städten' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist eine Genossenschaft mit günstigen Mietwohnungen. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Höheres Umwelt- & Qualitätsbewusstsein",
+              "b) Gesetzlicher Zwang",
+              "c) Hohe Preise"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Kürzere Garantierechte",
+              "b) Mehr Transparenz & Qualität",
+              "c) Billigere Importware"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Lange Anfahrtswege",
+              "b) Zuverlässigkeit & Service",
+              "c) Werbung"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Hohe finanzielle Risiken",
+              "b) Dass der Trend bald endet",
+              "c) Den positiven Langzeiteffekt"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Völlig bedeutungslos",
+              "b) Negativ",
+              "c) Befürwortend & steigend"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Zukunftsorientierte Modelle fördern",
+              "b) Zu alten Methoden zurückkehren",
+              "c) Alles verbieten"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Umzugshilfe – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Heimwerken für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Heimwerken kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Umzugshilfe“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Heimwerken lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Esstisch.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Waschmaschine.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Heimwerken einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Mietpreise in Städten' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Wohnverein – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 14 Tage",
+              "b) 3 Tage",
+              "c) 1 Monat"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Persönlich vor Ort",
+              "b) Das Online-Portal",
+              "c) Telefonisch"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Keine Konsequenz",
+              "b) Eine Bearbeitungsgebühr",
+              "c) Sofortige Kündigung"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Nur Firmenkunden",
+              "b) Niemanden",
+              "c) Studenten & Senioren"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Neue Wohnung & Party",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Stadtleben vs. Landleben'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Defekte Heizung Vermieter",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Gemeinschaftsraum streichen",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Leben in einer WG'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  },
+  {
+    "title": "Ernährung & Beruf",
+    "lesen": [
+      {
+        "head": "Teil 1: Blogkommentare",
+        "text": "Thema: Verpackungsfrei leben. Ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nPerson A: Mit neuen Methoden lässt sich die Lebensqualität verbessern.\n\nPerson B: Sieht Gefahren für Tradition und soziale Kontakte.\n\nPerson C: Betont den finanziellen Aspekt und Kostenersparnis.\n\nPerson D: Fordert bessere staatliche Rahmenbedingungen.\n\nPerson E: Wenn ich meine Zeit frei einteile, bleibt mir im Alltag mehr Zeit für die Familie.",
+        "questions": [
+          {
+            "prompt": "1. Flexibilität spart Zeit im Alltag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Finanzieller Nutzen steht im Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Soziale Kontakte leiden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Staatliche Unterstützung ist notwendig.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Neue Methoden erhöhen Lebensqualität.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel",
+        "text": "Presseartikel: 'Regional einkaufen' Aktuelle Studien zeigen deutliche Veränderungen im Verhalten der Bevölkerung in Österreich. Qualität und Nachhaltigkeit werden immer wichtiger. Ein Beispiel dafür ist ein Markt für Produkte aus der Umgebung. Der Wandel geht vor allem darauf zurück, dass die Menschen heute mehr auf die Umwelt und die Qualität achten. Über die Hälfte der Befragten möchte genau wissen, wie Angebote entstehen, und legt Wert auf hohe Qualität. Kunden ist besonders wichtig, dass sie sich auf den Service verlassen können. Fachleute erwarten, dass sich diese Veränderung langfristig positiv auswirkt. In sozialen Netzwerken berichten immer mehr Menschen begeistert von ihren Erfahrungen. Die Autoren empfehlen daher, neue Modelle mit Zukunft zu unterstützen.",
+        "questions": [
+          {
+            "prompt": "6. Die Hauptursache für die Veränderung ist:",
+            "options": [
+              "a) Gesetzlicher Zwang",
+              "b) Hohe Preise",
+              "c) Höheres Umwelt- & Qualitätsbewusstsein"
+            ]
+          },
+          {
+            "prompt": "7. Die Mehrheit der Befragten wünscht sich:",
+            "options": [
+              "a) Mehr Transparenz & Qualität",
+              "b) Billigere Importware",
+              "c) Kürzere Garantierechte"
+            ]
+          },
+          {
+            "prompt": "8. Was schätzen Kunden am meisten?",
+            "options": [
+              "a) Zuverlässigkeit & Service",
+              "b) Werbung",
+              "c) Lange Anfahrtswege"
+            ]
+          },
+          {
+            "prompt": "9. Experten betonen:",
+            "options": [
+              "a) Dass der Trend bald endet",
+              "b) Den positiven Langzeiteffekt",
+              "c) Hohe finanzielle Risiken"
+            ]
+          },
+          {
+            "prompt": "10. Der Einfluss sozialer Medien ist:",
+            "options": [
+              "a) Negativ",
+              "b) Befürwortend & steigend",
+              "c) Völlig bedeutungslos"
+            ]
+          },
+          {
+            "prompt": "11. Das Fazit des Artikels lautet:",
+            "options": [
+              "a) Zu alten Methoden zurückkehren",
+              "b) Alles verbieten",
+              "c) Zukunftsorientierte Modelle fördern"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Kleinanzeigen",
+        "text": "Welche Anzeige passt? Eine Anzeige bleibt übrig.\n\nA · An- und Verkauf gebrauchter Möbel, Geräte und Kleidung. Wir holen Ihre Sachen ab.\n\nB · Terminservice für Ernährungsberatung – kurzfristig buchbar.\n\nC · Fachwerkstatt repariert defekte Geräte und Fahrräder.\n\nD · Tauschplattform im Internet – anbieten, auswählen und kostenlos tauschen.\n\nE · Brotbacken für Anfänger, dienstags ab 19 Uhr. Nur 5 Euro pro Abend.\n\nF · Brotbacken kennenlernen: erste Stunde gratis, keine Anmeldung nötig.\n\nG · Unser Beratungsteam besucht Sie zu Hause und hilft bei Anträgen.\n\nH · Verleih von Zelten und Schlafsäcken für das Wochenende.",
+        "questions": [
+          {
+            "prompt": "12. Lea sucht einen Termin für das Angebot „Ernährungsberatung“.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "13. Tom hat nur nach der Arbeit Zeit und möchte günstig etwas über Brotbacken lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "14. Mira möchte einen gebrauchten Gegenstand verkaufen: Küchenschrank.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "15. Herr Mai braucht zu Hause Hilfe beim Ausfüllen eines Formulars.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "16. Kim möchte Dinge online gegen andere tauschen, ohne Geld auszugeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "17. Jan braucht eine Reparatur für folgendes Gerät: Mixer.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          {
+            "prompt": "18. Ellen möchte Brotbacken einmal kostenlos ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Leserbriefe",
+        "text": "Leserbriefe 19–25 zum Thema: 'Regional einkaufen' \nIst die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Leser 1: Sehr gute Entwicklung, unterstütze ich vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Leser 2: Führt zu höheren Preisen und Problemen im Alltag.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Leser 3: Wichtiger Schritt für zukünftige Generationen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Leser 4: Die Verhältnismäßigkeit stimmt hier überhaupt nicht.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Leser 5: Ich nutze diese Möglichkeit täglich mit großer Freude.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Leser 6: Traditionelle Werte werden völlig vernachlässigt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Leser 7: Absolute Befürwortung dieser Initiative.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen",
+        "text": "Kochschule – Teilnahmebedingungen\nMelden Sie sich über unser Online-Portal an. Für die Zahlung haben Sie nach der Anmeldung zwei Wochen Zeit. Falls Sie diese Frist versäumen, berechnen wir eine Bearbeitungsgebühr. Studierende und Senioren zahlen bei Vorlage eines Nachweises weniger.",
+        "questions": [
+          {
+            "prompt": "26. Die Zahlungsfrist beträgt:",
+            "options": [
+              "a) 3 Tage",
+              "b) 1 Monat",
+              "c) 14 Tage"
+            ]
+          },
+          {
+            "prompt": "27. Eine Anmeldung erfolgt über:",
+            "options": [
+              "a) Das Online-Portal",
+              "b) Telefonisch",
+              "c) Persönlich vor Ort"
+            ]
+          },
+          {
+            "prompt": "28. Bei Nichteinhaltung droht:",
+            "options": [
+              "a) Eine Bearbeitungsgebühr",
+              "b) Sofortige Kündigung",
+              "c) Keine Konsequenz"
+            ]
+          },
+          {
+            "prompt": "29. Ermäßigungen gelten für:",
+            "options": [
+              "a) Niemanden",
+              "b) Studenten & Senioren",
+              "c) Nur Firmenkunden"
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "head": "Aufgabe 1: Informelle E-Mail: Radtour mit Freunden",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einer Freundin oder einem Freund. Beschreiben Sie den Anlass, nennen Sie Einzelheiten und schlagen Sie ein Treffen vor."
+      },
+      {
+        "head": "Aufgabe 2: Diskussionsbeitrag: 'Ernährung & Gesundheit'",
+        "text": "ca. 80 Wörter · 40 Punkte\nSchreiben Sie einen Forumsbeitrag. Äußern und begründen Sie Ihre Meinung. Nennen Sie ein Beispiel und gehen Sie auf eine andere Sichtweise ein."
+      },
+      {
+        "head": "Aufgabe 3: Formelle E-Mail: Hotel-Stornierung Reise",
+        "text": "ca. 40 Wörter · 20 Punkte\nSchreiben Sie eine formelle E-Mail. Erklären Sie Ihr Anliegen, nennen Sie wichtige Einzelheiten und formulieren Sie eine höfliche Bitte."
+      }
+    ],
+    "speaking": [
+      {
+        "head": "Teil 1 · Planung: Ausflug nach Salzburg",
+        "text": "Planen Sie gemeinsam. Einigen Sie sich auf Zeit, Treffpunkt, Material und Aufgabenverteilung. Reagieren Sie auf den Vorschlag Ihres Partners."
+      },
+      {
+        "head": "Teil 2 · Präsentation: 'Kurzurlaube & Reisen'",
+        "text": "Stellen Sie Ihr Thema vor. Berichten Sie von Ihren Erfahrungen und der Situation in Ihrem Heimatland. Nennen Sie Vor- und Nachteile und schließen Sie mit Ihrer Meinung."
+      },
+      {
+        "head": "Teil 3 · Rückmeldung und Fragen",
+        "text": "Geben Sie Feedback zur Präsentation. Stellen Sie eine Frage zum Thema. Beantworten Sie anschließend eine Rückfrage zu Ihrer eigenen Präsentation."
+      }
+    ]
+  }
+]
