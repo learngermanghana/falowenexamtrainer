@@ -125,9 +125,12 @@ export function referenceFromMarkedAttempt(attempt) {
   return { ...entry, sourceMarkedAt, sourceAttemptId: String(attempt.id || sourceMarkedAt).slice(0, 120) };
 }
 
+export const newestMarkedAttemptFirst = (a, b) =>
+  markedAttemptTime(b) - markedAttemptTime(a) || String(b?.id || "").localeCompare(String(a?.id || ""));
+
 export function latestMarkedReferenceEntries(attempts) {
   const byDay = new Map();
-  [...attempts].sort((a, b) => markedAttemptTime(b) - markedAttemptTime(a) || String(b.id || "").localeCompare(String(a.id || ""))).forEach(attempt => {
+  [...attempts].sort(newestMarkedAttemptFirst).forEach(attempt => {
     const day = Number(attempt?.day);
     if (byDay.has(day)) return;
     if (String(attempt?.level || attempt?.courseLevel).toUpperCase() !== "C1" ||
