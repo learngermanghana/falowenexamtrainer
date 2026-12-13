@@ -1152,6 +1152,31 @@ app.get("/mock/free-hoeren/audio", async (req, res) => {
   }
 });
 
+app.post("/course-media/a1/osd-listening", async (req, res) => {
+  res.set("Cache-Control", "private, no-store");
+  try {
+    const authedUser = await requireAuthenticatedUser(req, res, { allowGuest: false });
+    if (!authedUser) return;
+    const db = getFirestoreSafe();
+    if (!db) return res.status(503).end();
+    const profile = await findAuthedStudentProfile(db, authedUser);
+    const student = profile?.data || null;
+    if (authedUser.examOnly || student?.accountType === "exam_only" || getA1MediaAccessBlockReason({authedUser, student})) {
+      const grants = await require("./mockCommerce").activeSubscriptionsFor(db, authedUser.uid);
+      if (!require("./entitlementService").paidExamGrants(grants).some(g => g.level === "A1")) return res.status(403).end();
+    }
+    if (req.body?.action === "audio") {
+      const track = require("./r2CourseAudio").signOsdA1Listening(req.body.part);
+      if (!track) return res.status(400).end();
+      return res.json({url:track.url, expiresAt:track.expiresAt});
+    }
+    const result = req.body?.action === "score" && require("./osdA1Listening").score(req.body.answers);
+    return result ? res.json(result) : res.status(400).end();
+  } catch {
+    return res.status(503).json({error:"Listening service unavailable."});
+  }
+});
+
 app.get("/course-media/a1/mock-audio-url", async (req, res) => {
   try {
     const authedUser = await requireAuthenticatedUser(req, res, { allowGuest: false });

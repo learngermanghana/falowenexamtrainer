@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Alltag in der Stadt",
+    "questions": [
+      {
+        "question": "Was möchte die Person kaufen?",
+        "options": [
+          "Ein Ticket für die Straßenbahn",
+          "Eine Fahrkarte für den Bus",
+          "Eine Wochenkarte für den Zug"
+        ]
+      },
+      {
+        "question": "Was passiert mit der S-Bahn?",
+        "options": [
+          "Sie fährt heute pünktlich ab.",
+          "Sie hat zehn Minuten Verspätung.",
+          "Sie fällt heute komplett aus."
+        ]
+      },
+      {
+        "question": "Wo ist der Supermarkt?",
+        "options": [
+          "Rechts neben der großen Post",
+          "Hinter dem großen Bahnhof",
+          "Geradeaus und dann links bei der Apotheke"
+        ]
+      },
+      {
+        "question": "Wo soll die Person warten?",
+        "options": [
+          "Im Wartezimmer",
+          "Draußen vor der Tür",
+          "An der Rezeption"
+        ]
+      },
+      {
+        "question": "Was möchten die Personen am Nachmittag machen?",
+        "options": [
+          "Zusammen im Park spazieren gehen",
+          "Im Park Kaffee trinken",
+          "Zusammen zu Mittag essen"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Eine Nachricht zur Wohnungsbesichtigung",
+    "questions": [
+      {
+        "question": "Neuer Tag:"
+      },
+      {
+        "question": "Neue Uhrzeit:"
+      },
+      {
+        "question": "Treffpunkt:"
+      },
+      {
+        "question": "Mitbringen:"
+      },
+      {
+        "question": "Telefonnummer:"
+      }
+    ]
+  },
+  {
+    "title": "Lieblingsorte",
+    "questions": [
+      {
+        "question": "Was macht Lukas im Stadtpark?",
+        "options": [
+          "Er geht dort joggen.",
+          "Er liest ein Buch.",
+          "Er besucht eine Ausstellung."
+        ]
+      },
+      {
+        "question": "Was macht Maria im Stadtmuseum?",
+        "options": [
+          "Sie schwimmt im Hallenbad.",
+          "Sie schaut sich eine Ausstellung an.",
+          "Sie trinkt einen Cappuccino."
+        ]
+      },
+      {
+        "question": "Welche Filme schaut sich Stefan im Kino an?",
+        "options": [
+          "Alte Kunst",
+          "Dokumentarfilme",
+          "Amerikanische Actionfilme"
+        ]
+      },
+      {
+        "question": "Was macht Anna im Café Sonnenschein?",
+        "options": [
+          "Sie trinkt Kaffee und liest ein Buch.",
+          "Sie schwimmt im Wasser.",
+          "Sie joggt im Park."
+        ]
+      },
+      {
+        "question": "Warum ist Tom jede Woche im Hallenbad?",
+        "options": [
+          "Weil er dort arbeitet.",
+          "Weil er leidenschaftlicher Schwimmer ist.",
+          "Weil er dort Kaffee trinkt."
+        ]
+      }
+    ]
+  }
+]
