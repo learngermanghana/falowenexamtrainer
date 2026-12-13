@@ -11,7 +11,7 @@ import MockOnlyRouteBoundary from "./MockOnlyRouteBoundary";
 jest.mock("../firebase", () => ({ auth: {}, createUserWithEmailAndPassword: jest.fn() }));
 jest.mock("../context/AuthContext", () => ({ useAuth: jest.fn() }));
 jest.mock("../services/backendUrl", () => ({ getBackendUrl: () => "" }));
-jest.mock("../lib/falowenFxRate", () => ({ useFalowenUsdGhsRate: () => null, approximateUsd: () => null }));
+jest.mock("../lib/falowenFxRate", () => ({ useFalowenUsdGhsRate: () => null, indicativeCurrencyText: () => "" }));
 
 jest.mock("../context/ExamContext", () => ({ useExam: () => ({ level: "A2" }) }));
 
@@ -68,7 +68,7 @@ test("checkout sends signed-out students to login", async () => {
 test("legacy registration points to the unified Falowen signup", () => {
   useAuth.mockReturnValue({ user: null });
   openPage("/mock/register");
-  expect(screen.getByRole("link", { name: "Continue to signup" })).toHaveAttribute("href", "https://www.falowen.app/signup");
+  expect(screen.getByRole("link", { name: "Continue to signup" })).toHaveAttribute("href", "https://www.falowen.app/signup?program=german&courseType=exam_preparation");
   expect(screen.queryByLabelText("Exam level")).toBeNull();
 });
 
