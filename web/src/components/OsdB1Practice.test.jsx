@@ -30,6 +30,42 @@ test.each([["lesen","Lesen",5],["writing","Schreiben",3],["speaking","Sprechen",
   rerender(room(section,true));
   expect(screen.queryByText(label+" starten")).toBeNull();
   rerender(room("mocks"));
-  expect(screen.getByText("Official model exam")).toBeTruthy();
+  expect(screen.getByText("8 Modellsätze")).toBeTruthy();
  }finally{global.fetch=original}
+});
+
+test("B1 mock 1 progresses across three modules independently of individual work",async()=>{
+ const original=global.fetch;
+ global.fetch=jest.fn(async(_,opts)=>{
+   const {section,answers}=JSON.parse(opts.body);
+   return {ok:true,json:async()=>section==="mock-lesen"?{expected:answers,correct:29,points:30}:{models:["Text","Zwei","Drei"]}};
+ });
+ try{
+  const {rerender}=render(room("mocks"));
+  expect(screen.getAllByText("Lesen")).toHaveLength(8);
+  fireEvent.click(screen.getAllByText("Lesen")[0]);
+  for(let n=0;n<5;n++){
+    screen.getAllByRole("combobox").forEach(el=>fireEvent.change(el,{target:{value:el.options[1].value}}));
+    if(n<4)fireEvent.click(screen.getByText("Weiter →"));
+  }
+  fireEvent.click(screen.getByText(/Lesen abschließen/));
+  fireEvent.click(await screen.findByText(/Weiter zu Schreiben/));
+  for(const label of ["Schreiben","Sprechen"]){
+    for(let n=0;n<3;n++){
+      if(label==="Schreiben")fireEvent.change(screen.getByRole("textbox"),{target:{value:"Liebe Maria"}});
+      else fireEvent.click(screen.getByRole("checkbox"));
+      if(n<2)fireEvent.click(screen.getByText("Weiter →"));
+    }
+    fireEvent.click(screen.getByText(new RegExp(label+" abschließen")));
+    if(label==="Schreiben")fireEvent.click(await screen.findByText(/Weiter zu Sprechen/));
+  }
+  expect(await screen.findByText(/Modellsatz abgeschlossen/)).toBeTruthy();
+  expect(global.fetch.mock.calls.map(c=>JSON.parse(c[1].body).section)).toEqual(["mock-lesen","mock-writing","mock-speaking"]);
+  rerender(room("lesen"));
+  expect(screen.getAllByText("Lesen starten")).toHaveLength(8);
+  rerender(room("mocks"));
+  expect(screen.getByText(/MODELLSATZ 1 · ✓ Abgeschlossen/)).toBeTruthy();
+  rerender(room("mocks",true));
+  expect(screen.queryByText("8 Modellsätze")).toBeNull();
+ } finally {global.fetch=original}
 });
