@@ -1,0 +1,490 @@
+[
+  {
+    "title": "Reisen, Wohnen & Kultur",
+    "sit": [
+      "Sie suchen ein billiges Angebot für Telefonate ins Ausland.",
+      "Sie möchten fertige Salate oder Brötchen für ein Fest kaufen.",
+      "Sie suchen eine Arbeit als Sekretärin in einem Büro.",
+      "Sie möchten in Ihrer Freizeit Sport und Fitness machen.",
+      "Sie suchen gebrauchte Bücher zum halben Preis."
+    ],
+    "ads": [
+      "WeltweitAnrufen.de Günstige Auslandsanrufe ab 1,9 Cent/Min. ins Festnetz und Mobilnetz. www.weltweitanrufen.de",
+      "Feinkost Klement Hausgemachte Salate, Brötchen & Snacks zum Mitnehmen. Petersgasse 8, Basel. Mo–Sa 9–18 Uhr.",
+      "Fitnesscenter Olymp 120 Geräte, Rückengymnastik, Trainerberatung. Burggasse 10, Wien. Täglich 10–22 Uhr.",
+      "Sekretärin gesucht Internationale Firma sucht Sekretärin (Vollzeit). Bewerbungen: info@holzer-personal.at",
+      "Buchhandlung Steiner Großer Sonderverkauf! Gebrauchte Bücher zum halben Preis. Hauptstraße 12, Graz.",
+      "Tanzschule Salsa Anfängerkurse jeden Dienstag um 19:00 Uhr. Anmeldung unter info@tanzsalsa.at"
+    ],
+    "texts": [
+      [
+        "Praxis Dr. Med. Berger (Allgemeinmedizin) Ordinationszeiten: Montag bis Freitag 08:00 – 12:00 Uhr. Mittwoch zusätzlich 15:00 – 18:00 Uhr. Samstags und sonntags geschlossen.",
+        "Die Praxis ist am Mittwoch am Nachmittag geöffnet. ",
+        "Am Samstagvormittag kann man zum Arzt gehen."
+      ],
+      [
+        "Hausordnung – Wohnpark West Bitte beachten Sie die Nachtruhe von 22:00 bis 06:00 Uhr. Das Abstellen von Fahrrädern im Stiegenhaus ist strengstens verboten.",
+        "Ab 22:00 Uhr darf man im Haus keine laute Musik hören. ",
+        "Im Stiegenhaus darf man Fahrräder parken."
+      ],
+      [
+        "Supermarkt Bio-Markt Salzburg Aktion diese Woche: Bio-Vollmilch nur € 1,19 per Liter. Frisches Bauernbrot um 30 % günstiger! Gültig von Donnerstag bis Samstag.",
+        "Das Angebot für Milch und Brot gilt auch am Freitag. ",
+        "Das Sonderangebot gilt den ganzen Monat lang."
+      ]
+    ],
+    "signs": [
+      "Rauchen verboten im gesamten Gebäude",
+      "Aufzug defekt – Bitte Treppe benützen",
+      "Notausgang / Rettungsweg frei halten",
+      "Hunde an der Leine führen",
+      "Kasse – Bitte hier bezahlen"
+    ],
+    "form": "Ihr Freund Ricardo Torres will im September mit seiner Frau Urlaub in Graz machen. Sie fahren mit dem Zug und suchen ein Doppelzimmer mit Frühstück für 5 Nächte. Sie möchten wandern. Ricardo ist am 26.11.1979 geboren. Er zahlt mit Kreditkarte. Helfen Sie ihm beim Ausfüllen des Formulars.",
+    "fields": [
+      "Vorname",
+      "Urlaubsland/Ort",
+      "Anreise mit",
+      "Zimmer",
+      "Bezahlung"
+    ],
+    "mail": "Ihre Freundin Rafaela lädt Sie nach Berlin ein. Schreiben Sie eine E-Mail (ca. 30 Wörter) an Rafaela. Schreiben Sie zu folgenden 3 Punkten: • An welchem Tag und um wie viel Uhr kommen Sie an? • Wie lange möchten Sie bleiben? • Wen bringen Sie mit?",
+    "topics": "Name & Herkunft, Wohnort & Adresse, Familie, Beruf / Arbeit, Sprachen",
+    "role": "Rollenspiel: Sie sind im Restaurant. Bestellen Sie ein Gericht und ein Getränk bei der Kellnerin und fragen Sie nach der Rechnung.",
+    "choices": [
+      "Ihr Hund darf nicht frei laufen.",
+      "Sie müssen zu Fuß nach oben gehen.",
+      "Stellen Sie nichts vor die Tür für den Notfall.",
+      "Hier darf niemand rauchen.",
+      "Hier warten Sie auf die Straßenbahn.",
+      "Hier geben Sie das Geld für Ihren Einkauf ab."
+    ]
+  },
+  {
+    "title": "Wohnen & Freizeit",
+    "sit": [
+      "Sie suchen eine Wohnung in Graz für ein Semester.",
+      "Sie möchten am Wochenende Tennis spielen lernen.",
+      "Sie suchen ein altes Fahrrad zum kleinen Preis.",
+      "Sie möchten Samstagabend mit Freunden tanzen gehen.",
+      "Sie wollen Ihre Katze während des Urlaubs abgeben."
+    ],
+    "ads": [
+      "Tennisschule Match-Point – Anfängerkurse jeden Samstag und Sonntag.",
+      "Tanzbar Salsa & More – Samstags ab 20 Uhr Musik und Tanz für alle.",
+      "Studentenzimmer frei – Möblierte Wohnung in Graz für ein Semester.",
+      "Radservice – Wir reparieren Ihr Fahrrad. Kein Verkauf.",
+      "Gebrauchte Fahrräder ab 40 Euro. Probefahrt möglich.",
+      "Kleintierpension Miez & Mops – Wir betreuen Katzen, wenn Sie verreisen."
+    ],
+    "texts": [
+      [
+        "Hausordnung – Im Haus gilt von 22 bis 6 Uhr Nachtruhe. Bitte lassen Sie Ihren Hund nicht in den Garten.",
+        "Ab 22:00 Uhr muss Ruhe im Haus sein.",
+        "Hunde sind im Garten erlaubt."
+      ],
+      [
+        "Bäckerei Schmidt – Auch am Sonntag von 7 bis 11 Uhr für Sie da! Wir nehmen Bargeld und Karten.",
+        "Sonntags ist das Geschäft geöffnet.",
+        "Man kann nur mit Kreditkarte zahlen."
+      ],
+      [
+        "Bibliotheksausweis – Leihfrist für Bücher: 21 Tage. Sie können die Frist einmal kostenlos verlängern.",
+        "Bücher kann man 3 Wochen behalten.",
+        "Die Verlängerung kostet 10 Euro."
+      ]
+    ],
+    "signs": [
+      "Parken verboten / Halteverbot",
+      "WLAN-Zone kostenlos verfügbar",
+      "Handy ausschalten erwünscht",
+      "Kein Trinkwasser",
+      "Information / Auskunft Schalter"
+    ],
+    "form": "Frau Maria Rossi reserviert eine Ferienwohnung in Kitzbühel vom 10. bis 17. August für 3 Personen. Anreise mit PKW. Sie bezahlt bei der Ankunft bar.",
+    "fields": [
+      "Anzahl der Personen",
+      "Anreisedatum",
+      "Abreisedatum",
+      "Verkehrsmittel",
+      "Zahlungsart"
+    ],
+    "mail": "Sie planen eine Geburtstagsfeier am Samstag im Park. Schreiben Sie eine E-Mail an Ihren Freund Thomas (ca. 30 Wörter). Leitpunkte: (1) Grund für das Schreiben, (2) Uhrzeit & Treffpunkt, (3) Was Thomas mitbringen soll.",
+    "topics": "Name, Alter, Herkunft (Italien), Wohnort (Wien), Hobbys (Schwimmen, Lesen).",
+    "role": "Bestellen Sie im Café einen Cappuccino und ein Stück Apfelkuchen.",
+    "choices": [
+      "Ihr Auto darf hier nicht stehen.",
+      "Hier beantwortet man Ihre Fragen.",
+      "Bitte schalten Sie Ihr Telefon ganz aus.",
+      "Hier können Sie Skier mieten.",
+      "Hier können Sie gratis ins Internet.",
+      "Dieses Wasser dürfen Sie nicht trinken."
+    ]
+  },
+  {
+    "title": "Gesundheit & Einkauf",
+    "sit": [
+      "Sie haben Kopfschmerzen und brauchen eine Apotheke am Sonntag.",
+      "Sie möchten frisches Bio-Gemüse direkt vom Bauern kaufen.",
+      "Sie suchen ein Geschenk für Ihr 5-jähriges Kind.",
+      "Sie wollen eine neue Winterjacke im Angebot kaufen.",
+      "Sie suchen Nachhilfeunterricht für Englisch A2."
+    ],
+    "ads": [
+      "Modehaus Adler – Winterjacken jetzt 50 % günstiger.",
+      "Bio-Hofladen Bauer Huber – Frisches Gemüse direkt vom Feld.",
+      "Sprachenstudio Learn & Talk – Englisch A2, Einzelstunden und Nachhilfe.",
+      "St.-Anna-Apotheke – Notdienst am Sonntag, rund um die Uhr.",
+      "Sommermode – Neue Kleider und Sandalen für Erwachsene.",
+      "Spielwaren Kunterbunt – Geschenke und Spiele für Kinder von drei bis sechs Jahren."
+    ],
+    "texts": [
+      [
+        "Praxis Dr. Weigel – Montag bis Donnerstag 8–17 Uhr, Freitag nur bis 12 Uhr. Termine telefonisch und im Internet.",
+        "Freitags ist die Praxis nachmittags geschlossen.",
+        "Termine kann man nur online buchen."
+      ],
+      [
+        "Supermarkt – Bitte bringen Sie leere Pfandflaschen zum Automaten am Eingang. Unsere Kassen nehmen keine Flaschen an. Parkplätze finden Sie unter dem Einkaufszentrum in der Tiefgarage.",
+        "Pfandflaschen gibt man an Kasse 1 ab.",
+        "Das Einkaufszentrum hat eine Tiefgarage."
+      ],
+      [
+        "Fitnessstudio – Das erste Training kostet nichts! Bitte bringen Sie Ihr eigenes Handtuch mit. Wir verleihen keine Handtücher.",
+        "Das Probetraining ist kostenlos.",
+        "Handtücher werden vom Studio gestellt."
+      ]
+    ],
+    "signs": [
+      "Ruhebereich / Mobiltelefonieren verboten",
+      "Trinkwasserstelle kostenfrei",
+      "Gepäckaufbewahrung / Schließfächer",
+      "Erste Hilfe Station / Arzt",
+      "Fundbüro / Lost & Found"
+    ],
+    "form": "Herr Jan Kowalski bucht ein Einzelzimmer im Hotel Westend in Linz vom 3. bis 5. November inklusive Frühstück. Die Buchungsnummer lautet HOTEL-315.",
+    "fields": [
+      "Zimmertyp",
+      "Ankunftsdatum",
+      "Abreisedatum",
+      "Verpflegung",
+      "Buchungsnummer"
+    ],
+    "mail": "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin Frau Meyer. Leitpunkte: (1) Entschuldigung für das Fehlen, (2) Grund (Fieber/Grippe), (3) Frage nach den Hausaufgaben.",
+    "topics": "Name (Jan Kowalski), Herkunft (Polen), Beruf (Informatiker), Sprachen (Polnisch, Englisch, Deutsch A1).",
+    "role": "Fragen Sie im Supermarkt nach dem Mineralwasser.",
+    "choices": [
+      "Hier können Sie Ihre Flasche gratis mit Wasser füllen.",
+      "Hier darf man nicht telefonieren.",
+      "Hier bekommen Sie medizinische Hilfe.",
+      "Hier können Sie Ihren Koffer einschließen.",
+      "Hier sehen Sie einen Film.",
+      "Hier fragen Sie nach einer verlorenen Tasche."
+    ]
+  },
+  {
+    "title": "Reisen & Verkehr",
+    "sit": [
+      "Sie möchten mit dem Zug günstig nach Salzburg fahren.",
+      "Sie wollen ein Auto für ein Wochenende mieten.",
+      "Sie suchen ein ruhiges Hotel in den Bergen.",
+      "Sie möchten einen Koffer reparieren lassen.",
+      "Sie suchen einen Reiseführer für Wien auf Englisch."
+    ],
+    "ads": [
+      "Berghotel Alpenblick – Schlafen Sie in Ruhe, weit weg vom Verkehr.",
+      "ÖBB Sparschiene – Mit der Bahn ab 9 Euro nach Salzburg.",
+      "City Taxi – Wir bringen Sie zum Flughafen.",
+      "Leder & Koffer Werkstatt – Wir reparieren Rollen und Griffe an Ihrem Reisegepäck.",
+      "Autovermietung Drive & Go – Mietwagen von Freitag bis Sonntag zum Sonderpreis.",
+      "Buchladen Travel World – Stadtführer für Wien auf Deutsch und Englisch."
+    ],
+    "texts": [
+      [
+        "Bahnhof – Der Zug nach Linz kommt heute 20 Minuten später. Bitte steigen Sie an Gleis 4 ein.",
+        "Der Zug nach Linz fährt von Gleis 4 ab.",
+        "Der Zug hat 20 Minuten Verspätung."
+      ],
+      [
+        "Flughafen – Ein Stück Handgepäck bis 8 kg ist erlaubt. Für Hunde und Katzen bezahlen Sie extra.",
+        "Handgepäck darf maximal 8 kg wiegen.",
+        "Haustiere sind auf allen Flügen gratis."
+      ],
+      [
+        "Nachtbus – Abfahrt jede Stunde von 23 bis 5 Uhr. Tickets kosten beim Fahrer und am Automaten jeweils 3 Euro.",
+        "Der Nachtbus fährt stündlich.",
+        "Fahrscheine kauft man beim Fahrer teurer."
+      ]
+    ],
+    "signs": [
+      "Fundbüro der Stadtgemeinde",
+      "Halteverbot für Fahrzeuge",
+      "Erste Hilfe & Notfallapotheke",
+      "WLAN / WiFi gratis",
+      "WC barrierefrei / Rollstuhl geeignet"
+    ],
+    "form": "Frau Sophie Martin reserviert einen Mietwagen in Innsbruck für 4 Tage vom 12. bis 16. September. Sie mietet einen Wagen der Kompaktklasse und fährt allein. Ihre fiktive Führerscheinnummer lautet FR-982341-A.",
+    "fields": [
+      "Fahrzeugkategorie",
+      "Mietbeginn",
+      "Mietende",
+      "Zusatzfahrer",
+      "Führerscheinnummer"
+    ],
+    "mail": "Sie kommen am Freitag spät am Hotel an. Schreiben Sie eine E-Mail an die Rezeption. Leitpunkte: (1) Ankunftszeit angeben, (2) Schlüsselabgabe erfragen, (3) Parkplatzwunsch.",
+    "topics": "Name, Herkunft (Frankreich), Wohnort (Innsbruck), Lieblingsessen (Croissants, Käse).",
+    "role": "Kaufen Sie eine einfache Fahrkarte nach Salzburg und fragen Sie nach der nächsten Abfahrt.",
+    "choices": [
+      "Hier können Sie verlorene Sachen abholen.",
+      "Diese Toilette ist auch für Menschen im Rollstuhl.",
+      "Sie dürfen hier mit dem Auto nicht halten.",
+      "Hier bekommen Verletzte Hilfe.",
+      "Hier bekommen Sie Tag und Nacht Benzin.",
+      "Sie können kostenlos ins Internet."
+    ]
+  },
+  {
+    "title": "Arbeit & Ausbildung",
+    "sit": [
+      "Sie suchen eine Teilzeitstelle als Verkäufer/in.",
+      "Sie möchten am Abend Computerkurse für Einsteiger besuchen.",
+      "Sie suchen professionelle Bewerbungsfotos.",
+      "Sie brauchen Hilfe beim Schreiben Ihres Lebenslaufs.",
+      "Sie suchen Deutschunterricht online am Wochenende."
+    ],
+    "ads": [
+      "Volkshochschule – IT-Grundkurs für Anfänger, mittwochs 18–20 Uhr.",
+      "Karrierestudio – Wir helfen Ihnen beim Schreiben von Lebenslauf und Bewerbung.",
+      "Supermarkt Plus sucht eine Aushilfe im Verkauf, 20 Stunden pro Woche.",
+      "Sprachcafé – Italienisch vor Ort, jeden Montag.",
+      "Fotostudio Lichtblick – Professionelle Bilder für Ihre Bewerbung.",
+      "Online-Sprachschule Lingua-Direct – Deutsch per Video, samstags und sonntags."
+    ],
+    "texts": [
+      [
+        "Bistro – Wir suchen Hilfe für Samstag und Sonntag. Unter der Woche haben Sie frei. Sie müssen gut Deutsch sprechen.",
+        "Die Arbeitszeit ist nur am Wochenende.",
+        "Gute Deutschkenntnisse sind erforderlich."
+      ],
+      [
+        "VHS – Erster Kurstag: 1. Oktober. Bitte überweisen Sie die Gebühr vor Kursbeginn oder zahlen Sie im Büro mit Karte.",
+        "Der Kurs beginnt am 1. Oktober.",
+        "Die Kursgebühr muss bar bezahlt werden."
+      ],
+      [
+        "Mitteilung – Wir bauen die Kantine um. Deshalb bleibt sie bis Freitag zu. Rauchen ist nur draußen im Hof erlaubt.",
+        "Die Kantine ist wegen Umbau geschlossen.",
+        "Das Rauchen im Hof ist verboten."
+      ]
+    ],
+    "signs": [
+      "Tiere füttern verboten",
+      "Aufzug außer Betrieb",
+      "EC-Kartenzahlung möglich",
+      "Helmpflicht auf der Baustelle",
+      "Garderobe / Mantelabgabe"
+    ],
+    "form": "Herr David Smith meldet sich für den Deutschkurs A1.2 an der Volkshochschule Wien an. Der Abendkurs beginnt am 15. Oktober. Er hat Deutsch A1.1 abgeschlossen und bekommt als Student eine Ermäßigung. Seine E-Mail-Adresse ist david.smith@example.org.",
+    "fields": [
+      "Kursname",
+      "Kursbeginn",
+      "Vorkenntnisse",
+      "Gebührenermäßigung",
+      "E-Mail-Adresse"
+    ],
+    "mail": "Sie haben ein Vorstellungsgespräch und möchten den Termin verschieben. Schreiben Sie eine E-Mail an Frau Weber. Leitpunkte: (1) Grund der Terminverschiebung, (2) Entschuldigung, (3) Neuen Terminvorschlag machen.",
+    "topics": "Name (David Smith), Beruf (Techniker), Sprachen (Englisch, Spanisch, etwas Deutsch).",
+    "role": "Bitten Sie eine Kollegin um Hilfe beim Ausdrucken von Dokumenten.",
+    "choices": [
+      "Schützen Sie Ihren Kopf bei der Arbeit.",
+      "Hier können Sie Ihre Jacke abgeben.",
+      "Sie können mit Ihrer Bankkarte bezahlen.",
+      "Hier geht es zum Platz für Zelte.",
+      "Geben Sie den Tieren nichts zu essen.",
+      "Sie müssen die Treppe nehmen."
+    ]
+  },
+  {
+    "title": "Wohnungssuche & Ämter",
+    "sit": [
+      "Sie suchen eine 2-Zimmer-Wohnung mit Balkon in Linz.",
+      "Sie möchten ein Visum im Bürgerbüro verlängern.",
+      "Sie suchen gebrauchte Möbel zur Selbstabholung.",
+      "Sie brauchen einen Schlüsseldienst am Abend.",
+      "Sie suchen einen Maler für Ihre neue Wohnung."
+    ],
+    "ads": [
+      "Magistrat Terminservice – Online-Termine für die Verlängerung Ihres Visums im Bürgerbüro.",
+      "Schlüsseldienst – Türöffnung zu jeder Tages- und Nachtzeit.",
+      "Wohnung im Zentrum von Linz – Ein Zimmer ohne Balkon.",
+      "Helle 2-Zimmer-Wohnung in Linz – 55 m² mit Balkon.",
+      "Möbellager Gebraucht & Gut – Tische und Stühle aus zweiter Hand. Bitte selbst abholen.",
+      "Malerbetrieb Ausbau & Farbe – Wir streichen Ihre Wohnung vor dem Einzug."
+    ],
+    "texts": [
+      [
+        "Bürgeramt – Donnerstags sind wir bis 18 Uhr für Sie da. Bitte buchen Sie vor Ihrem Besuch online einen Termin. Ohne Reservierung können wir Ihnen nicht helfen.",
+        "Donnerstags ist bis 18:00 Uhr geöffnet.",
+        "Ohne Online-Termin gibt es keine Bedienung."
+      ],
+      [
+        "Hausordnung – Trennen Sie Papier, Glas und Restmüll. Bitte stellen Sie Fahrräder in den Keller. Der Flur muss frei bleiben.",
+        "Mülltrennung ist verpflichtend.",
+        "Fahrräder dürfen im Flur parken."
+      ],
+      [
+        "Post – Pakete können Sie ab 8 Uhr abholen. Briefmarken bekommen Sie auch am Automaten neben der Tür.",
+        "Paketabholung ist ab 8:00 Uhr möglich.",
+        "Briefmarken gibt es am Automaten."
+      ]
+    ],
+    "signs": [
+      "Kartenzahlung bevorzugt",
+      "Rauchen strengstens verboten",
+      "Haltestelle für Busse",
+      "Wickelraum für Babys",
+      "Garderobe kostenfrei"
+    ],
+    "form": "Frau Elena Popova meldet ihren Wohnsitz beim Meldeamt Wien an. Sie wurde am 14.05.1995 geboren und ist rumänische Staatsbürgerin. Ihre neue Adresse lautet Hauptstraße 42/8, 1010 Wien.",
+    "fields": [
+      "Familienname",
+      "Vorname",
+      "Geburtsdatum",
+      "Staatsangehörigkeit",
+      "Neue Adresse"
+    ],
+    "mail": "In Ihrer Wohnung funktioniert die Heizung seit zwei Tagen nicht. Schreiben Sie eine E-Mail an den Vermieter Herrn Berger. Leitpunkte: (1) Problem beschreiben, (2) Dringlichkeit betonen, (3) Termin für Reparatur vereinbaren.",
+    "topics": "Name (Elena Popova), Wohnort (Wien), Familie (verheiratet, 1 Kind), Freizeit (Kochen).",
+    "role": "Vereinbaren Sie beim Amt einen Termin für die Anmeldung Ihres Wohnsitzes.",
+    "choices": [
+      "Hier können Sie Ihrem Baby eine neue Windel anziehen.",
+      "Sie können Ihren Mantel gratis abgeben.",
+      "Hier steigen Sie in den Bus ein.",
+      "Bitte bezahlen Sie möglichst mit Karte.",
+      "Hier repariert man Ihr Rad.",
+      "Zigaretten sind hier nicht erlaubt."
+    ]
+  },
+  {
+    "title": "Kultur & Ausflüge",
+    "sit": [
+      "Sie möchten am Sonntag ein Kunstmuseum besuchen.",
+      "Sie suchen eine geführte Stadtrundfahrt in Graz.",
+      "Sie wollen Theaterkarten für eine Komödie kaufen.",
+      "Sie suchen einen Kletterpark für Familien.",
+      "Sie möchten ein Instrument lernen (Gitarre)."
+    ],
+    "ads": [
+      "Stadttheater – Diese Woche spielen wir eine Komödie. Karten an der Abendkasse.",
+      "Kunsthistorisches Museum – Sonntags freier Eintritt zu allen Gemälden.",
+      "Musikschule Taktgefühl – Gitarrenunterricht für Anfänger.",
+      "Erlebnispark Kletterwald – Klettern für Eltern und Kinder.",
+      "City-Tour Graz – Stadtrundfahrt im Bus mit Reiseleitung.",
+      "Konzertsaal – Heute Abend Klaviermusik."
+    ],
+    "texts": [
+      [
+        "Museum – Fotos bitte nur ohne Blitz. Mäntel und Taschen können Sie kostenlos an der Garderobe lassen.",
+        "Fotografieren mit Blitz ist verboten.",
+        "Die Garderobe ist kostenpflichtig."
+      ],
+      [
+        "Sommerkonzert – Wir spielen draußen im Schlossgarten. Die Tore öffnen um 19 Uhr. Die Musik beginnt um 20 Uhr.",
+        "Das Konzert findet im Freien statt.",
+        "Einlass ist ab 19:00 Uhr."
+      ],
+      [
+        "Zoo – Kinder bis einschließlich fünf Jahre haben freien Eintritt. Hunde müssen draußen bleiben.",
+        "Kinder unter 6 Jahren zahlen keinen Eintritt.",
+        "Hunde dürfen in den Zoo mitgenommen werden."
+      ]
+    ],
+    "signs": [
+      "Notruf / Notfalltelefon",
+      "Barrierefreier Zugang / Rampe",
+      "Kein Trinkwasser",
+      "Schutzkleidung / Maskenpflicht",
+      "Information / Auskunft"
+    ],
+    "form": "Herr Kenji Sato bucht eine geführte Tagesfahrt in die Wachau für 2 Erwachsene am 20. Mai. Er möchte die Führung auf Englisch. Treffpunkt ist der Hauptbahnhof, Bussteig A.",
+    "fields": [
+      "Ausflugsziel",
+      "Datum",
+      "Anzahl Teilnehmer",
+      "Sprache der Führung",
+      "Treffpunkt"
+    ],
+    "mail": "Laden Sie Ihre Kollegin Sarah ins Kino ein. Schreiben Sie eine E-Mail. Leitpunkte: (1) Einladung ins Kino, (2) Film & Uhrzeit vorschlagen, (3) Treffpunkt ausmachen.",
+    "topics": "Name (Kenji Sato), Herkunft (Japan), Beruf (Architekt), Sprachen (Japanisch, Englisch, Deutsch A1).",
+    "role": "Kaufen Sie zwei Museumskarten für Erwachsene. Fragen Sie nach einem Rabatt für Studierende.",
+    "choices": [
+      "Hier bekommen Sie Antworten auf Ihre Fragen.",
+      "Hier kommen Sie mit dem Rollstuhl hinein.",
+      "Hier können Sie im Notfall Hilfe rufen.",
+      "Hier können Sie ein Auto mieten.",
+      "Trinken Sie dieses Wasser nicht.",
+      "Bedecken Sie bitte Mund und Nase."
+    ]
+  },
+  {
+    "title": "Sport & Ernährung",
+    "sit": [
+      "Sie möchten zweimal pro Woche Schwimmunterricht nehmen.",
+      "Sie suchen ein vegetarisches Restaurant mit Lieferservice.",
+      "Sie wollen gebrauchte Skier für den Winter kaufen.",
+      "Sie suchen einen Yogakurs am frühen Morgen.",
+      "Sie suchen ein Kochseminar für österreichische Küche."
+    ],
+    "ads": [
+      "Schwimmschule Delphin – Unterricht für Erwachsene, montags und donnerstags.",
+      "Sportladen – Neue Skier und Schuhe für Kinder.",
+      "Yoga-Studio Early Bird – Starten Sie um 7 Uhr mit Yoga in den Tag.",
+      "Veggie Express – Wir liefern vegetarische Gerichte direkt zu Ihnen.",
+      "Kochschule Schmankerl – Lernen Sie Wiener Schnitzel und andere Gerichte aus Österreich kochen.",
+      "Ski-Börse – Gebrauchte Skier günstig zu verkaufen."
+    ],
+    "texts": [
+      [
+        "Schwimmbad – Bitte tragen Sie im Sportbecken immer eine Badekappe. Essen ist nur im Café erlaubt.",
+        "Badekappen sind im Sportbecken Pflicht.",
+        "Das Essen am Beckenrand ist erlaubt."
+      ],
+      [
+        "Bio-Markt – Jeden Dienstag sparen Seniorinnen und Senioren zehn Prozent. Für die Lieferung zu Ihnen nach Hause berechnen wir fünf Euro.",
+        "Dienstags gibt es 10% Rabatt für Senioren.",
+        "Lieferungen nach Hause kosten extra."
+      ],
+      [
+        "Sportverein – Unser Sommerfest findet auf dem Sportplatz statt. Auch Freunde und Nachbarn ohne Mitgliedsausweis sind herzlich willkommen.",
+        "Das Sommerfest findet am Sportplatz statt.",
+        "Die Teilnahme ist nur für Mitglieder."
+      ]
+    ],
+    "signs": [
+      "Warteraum / Bitte Platz nehmen",
+      "Videoüberwachung zur Sicherheit",
+      "Wickeltisch vorhanden",
+      "Leise sein / Absolute Ruhe",
+      "Ausgang Rechts"
+    ],
+    "form": "Frau Anna Szabo meldet sich für einen 3-monatigen Fitnesskurs beim Sportverein Aktiv an. Der Kurs „Fitness & Rücken A1“ beginnt am 1. September. Sie ist noch kein Mitglied. Ihre Kursnummer ist FIT-109.",
+    "fields": [
+      "Kursbezeichnung",
+      "Dauer",
+      "STARTDATUM",
+      "Mitgliedschaft",
+      "Kursnummer"
+    ],
+    "mail": "Sie möchten zusammen mit Ihrem Nachbarn Ben Sport machen. Schreiben Sie eine E-Mail. Leitpunkte: (1) Vorschlag für gemeinsame Sportaktivität, (2) Tag & Uhrzeit, (3) Treffpunkt.",
+    "topics": "Name (Anna Szabo), Herkunft (Ungarn), Wohnort (Linz), Hobbys (Joggen, Radfahren, Backen).",
+    "role": "Verabreden Sie sich zum Schwimmen am Samstag im Hallenbad.",
+    "choices": [
+      "Gehen Sie nach rechts, um das Gebäude zu verlassen.",
+      "Hier können Sie Geld abheben.",
+      "Eine Kamera filmt diesen Bereich.",
+      "Bitte machen Sie keinen Lärm.",
+      "Setzen Sie sich, bis Sie an der Reihe sind.",
+      "Hier können Sie Ihr Baby wickeln."
+    ]
+  }
+]

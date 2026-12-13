@@ -1,0 +1,89 @@
+.osd-room.za {
+  border-top: 5px solid #ac1835;
+  overflow-wrap: anywhere;
+}
+.za header {
+  border-bottom: 1px solid #ccd6df;
+  margin-bottom: 16px;
+  scroll-margin-top: 100px;
+}
+.za header small,
+.za article small {
+  color: #9a1733;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+.za .za-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+.za .za-grid article {
+  margin: 0;
+  border: 1px solid #d8e2ea;
+  background: #fafbfd;
+}
+.za h3 {
+  margin: 24px 0 12px;
+}
+.za article h3 {
+  margin: 5px 0 14px;
+}
+.za-actions,
+.za-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0;
+}
+.za-row {
+  border-bottom: 1px solid #dbe5ee;
+  justify-content: space-between;
+}
+.za-row span {
+  flex: 1 1 200px;
+}
+.za fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.za select,
+.za input:not([type="checkbox"]),
+.za textarea {
+  max-width: 100%;
+  min-height: 44px;
+  background: white;
+  color: #18324c;
+  border: 1px solid #8899ae;
+  border-radius: 6px;
+  font: inherit;
+  padding: 7px;
+  box-sizing: border-box;
+}
+.za textarea {
+  width: 100%;
+  display: block;
+}
+.za button {
+  min-height: 44px;
+  font: inherit;
+  padding: 8px 12px;
+}
+.za button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.za-picture {
+  aspect-ratio: 1;
+  width: min(100%, 440px);
+  background: url(/osd-a1.webp) no-repeat;
+  background-size: 200% 400%;
+  margin: 12px auto;
+}
+.za [role="status"] {
+  background: #e7f7ef;
+  color: #11513c;
+}
