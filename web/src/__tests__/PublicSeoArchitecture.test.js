@@ -72,6 +72,29 @@ describe("public SEO architecture", () => {
     expect(page).not.toMatch(/<script[^>]+src=/);
   });
 
+  test("keeps the public Goethe exam hub indexable and links all six levels", () => {
+    const page = read("../public/exams-landing.html");
+    const routes = JSON.parse(vercel).routes;
+    const root = routes.find((route) => route.src === "/" && route.dest === "/exams-landing.html" &&
+      route.has?.some((item) => item.type === "host" && item.value === "exams.falowen.app"));
+    expect(root).toBeDefined();
+    expect(page).toContain("<title>Goethe Exam Preparation Online | Falowen</title>");
+    expect(page.match(/<h1>[^<]*<\/h1>/g)).toEqual(["<h1>Prepare for your Goethe exam</h1>"]);
+    expect(page).toContain('<link rel="canonical" href="https://exams.falowen.app/">');
+    expect(page).toContain('href="#practice-guides"');
+    expect(page).toContain('id="practice-guides"');
+    expect(page).toContain('href="/mock/free-hoeren"');
+    expect(page).toContain("not affiliated with or endorsed by Goethe-Institut");
+    for (const level of ["a1", "a2"]) {
+      expect(page).toContain(`href="/german-${level}-mock-test"`);
+      expect(routes.some((route) => route.src === `/german-${level}-mock-test/?` && route.dest)).toBe(true);
+    }
+    for (const level of ["b1", "b2", "c1", "c2"]) {
+      expect(page).toContain(`href="https://www.falowen.app/goethe-${level}-preparation"`);
+      expect(routes.some((route) => route.src === `/goethe-${level}-preparation/?` && route.dest)).toBe(true);
+    }
+  });
+
   test("publishes and explains level-specific free Goethe exam practice", () => {
     expect(sitemap).toContain("/exam-practice");
     expect(sitemap).toContain("/exam-practice/a1");
