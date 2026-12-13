@@ -554,10 +554,10 @@ exports.cleanupExpiredTrials = onSchedule(
 
     for (const docSnap of snapshot.docs) {
       const student = docSnap.data() || {};
-      const deletionUid = String(student.uid || docSnap.id);
-      if (require("./accountDeletion")._isBlocked((await db.collection("accountDeletionRequests").doc(deletionUid).get()).data())) continue;
       let lifecycle = getTrialLifecycleState(student, nowMs);
       if (lifecycle.state === "not_trial") continue;
+      const deletionUid = String(student.uid || docSnap.id);
+      if (require("./accountDeletion")._isBlocked((await db.collection("accountDeletionRequests").doc(deletionUid).get()).data())) continue;
       // Recheck before any legacy trial status write or purge. Managed accounts
       // are excluded entirely, including historical and incomplete ledgers.
       let latest;
@@ -832,9 +832,6 @@ exports.cleanupExpiredStudentContracts = onSchedule(
         if (student.accountType === "exam_only" || student.courseEnrollmentPreserved === true ||
             isInstitutionalKiswahiliStudent(student)) continue;
         scanned += 1;
-      const deletionUid = String(student.uid || docSnap.id);
-      if (require("./accountDeletion")._isBlocked((await db.collection("accountDeletionRequests").doc(deletionUid).get()).data())) continue;
-
         if (student.purgeStatus === "failed") {
           skippedFailed += 1;
           continue;
@@ -855,6 +852,9 @@ exports.cleanupExpiredStudentContracts = onSchedule(
           skippedWithinGrace += 1;
           continue;
         }
+
+        const deletionUid = String(student.uid || docSnap.id);
+        if (require("./accountDeletion")._isBlocked((await db.collection("accountDeletionRequests").doc(deletionUid).get()).data())) continue;
 
         // Trial retention belongs exclusively to the trial lifecycle worker.
         if (hasTrialHistory(student)) continue;
@@ -943,12 +943,25 @@ exports.onAttendanceCheckinWritten = onDocumentWritten(
     const afterData = event.data?.after?.data() || {};
     if (!event.data?.after?.exists) return null;
 
+    const before = event.data?.before;
+    // Ignore metadata-only updates; the assignment identity is the only input
+    // from the check-in that affects the progress projection.
+    const identity = data => ["assignmentId", "level", "studentCode", "studentcode"]
+      .map(key => String(data?.[key] || "").trim());
+    if (before?.exists && JSON.stringify(identity(before.data())) === JSON.stringify(identity(afterData))) return null;
+
     const { classId = "", sessionId = "", checkinId = "" } = event.params;
     const db = getFirestore();
 
-    const sessionRef = db.collection("attendance").doc(classId).collection("sessions").doc(sessionId);
-    const sessionSnap = await sessionRef.get();
-    const sessionData = sessionSnap.exists ? sessionSnap.data() || {} : {};
+    // The check-in fields already take precedence over session defaults.
+    // Only fetch the session if any of those fields needs a fallback.
+    let sessionData = {};
+    if (!String(afterData.assignmentId || "").trim() || !String(afterData.level || "").trim() ||
+        !String(afterData.studentCode || afterData.studentcode || "").trim()) {
+      const sessionRef = db.collection("attendance").doc(classId).collection("sessions").doc(sessionId);
+      const sessionSnap = await sessionRef.get();
+      sessionData = sessionSnap.exists ? sessionSnap.data() || {} : {};
+    }
 
     const assignmentId = String(afterData.assignmentId || sessionData.assignmentId || "").trim();
     if (!assignmentId) return null;
