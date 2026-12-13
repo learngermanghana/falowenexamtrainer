@@ -1,0 +1,2498 @@
+[
+  {
+    "title": "DIGITALES LEBEN & NEUE MEDIEN",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Smartphone-Nutzung bei Jugendlichen im Alltag Lesen Sie die Blog-Kommentare von 5 Personen zum Thema Smartphone-Nutzung und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Lukas, 17 J.) Ohne mein Smartphone bin ich aufgeschmissen. Ich nutze es ständig für Lern-Apps, Fahrpläne und um mit meiner Lerngruppe in Kontakt zu bleiben.\n\nB (Frau Huber, Mutter) Ich sehe die Entwicklung kritisch. Meine Kinder sitzen beim Abendessen nur noch vor dem Bildschirm. Wir brauchen klare Regeln zu Hause.\n\nC (Herr Gruber, Lehrer) Digitalisierung an Schulen ist wichtig, aber Smartphones im Unterricht lenken oft ab. Ein gezieltes Einsatzkonzept ist notwendig.\n\nD (Elena, 22 J.) Ich habe ein Smartphone-Fasten gemacht. Eine Woche ohne Social Media hat mir gezeigt, wie viel Zeit ich früher verschwendet habe.\n\nE (Markus, 45 J.) Smartphones erleichtern die Arbeit im Berufsleben enorm. Ich kann Kundenanfragen sofort beantworten, egal wo ich gerade bin.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person fordert feste Regeln für die Smartphone-Nutzung im Familienkreis.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person nutzt das Smartphone hauptsächlich für Bildungszwecke und Organisation.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person betont die Vorteile des Smartphones für die berufliche Erreichbarkeit.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person befürwortet den Einsatz moderner Medien in der Schule nur unter Bedingungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person hat eine persönliche Erfahrung mit dem Verzicht auf digitale Medien gemacht.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Homeoffice – Die Zukunft der Arbeitswelt in Österreich Immer mehr Unternehmen in Österreich bieten ihren Angestellten die Möglichkeit, von zu Hause aus zu arbeiten. Eine aktuelle Studie des Arbeitsministeriums zeigt, dass fast 40 Prozent der Beschäftigten mindestens einen Tag pro Woche im Homeoffice verbringen. Besonders in der IT-Branche und im Dienstleistungssektor ist das Modell beliebt. Die Vorteile liegen auf der Hand: Beschäftigte sparen Zeit und Geld für den Arbeitsweg und berichten von einer besseren Vereinbarkeit von Familie und Beruf. Dennoch gibt es auch Herausforderungen. Viele Arbeitnehmer klagen über die Verschwimmen der Grenze zwischen Arbeitszeit und Freizeit. Zudem fehlt oft der persönliche Austausch mit Kolleginnen und Kollegen am Kaffeetisch. Experten empfehlen daher ein hybrides Modell: Zwei bis drei Tage im Büro zur Stärkung des Teamgeists und zwei Tage im Homeoffice für konzentriertes Arbeiten.",
+        "questions": [
+          {
+            "prompt": "6. Laut der Studie arbeiten in Österreich...",
+            "options": [
+              "a) fast 40 % der Beschäftigten mindestens einen Tag zu Hause.",
+              "b) alle IT-Angestellten ausschließlich im Homeoffice.",
+              "c) mehr als die Hälfte aller Arbeiter im Dienstleistungssektor von zu Hause."
+            ]
+          },
+          {
+            "prompt": "7. Ein wichtiger Vorteil des Homeoffice ist...",
+            "options": [
+              "a) dass man überhaupt keine Überstunden mehr machen muss.",
+              "b) die Ersparnis von Pendelzeit und Fahrtkosten.",
+              "c) der kostenlose Kaffee im heimischen Büro."
+            ]
+          },
+          {
+            "prompt": "8. Welches Problem wird im Text genannt?",
+            "options": [
+              "a) Die Arbeitnehmer verdienen zu Hause weniger Geld.",
+              "b) Der Kontakt zu den Arbeitskollegen kann leiden.",
+              "c) Die technische Ausstattung zu Hause ist immer schlecht."
+            ]
+          },
+          {
+            "prompt": "9. Was raten Experten den Unternehmen?",
+            "options": [
+              "a) Eine Mischung aus Büro- und Heimarbeit anzubieten.",
+              "b) Das Arbeiten von zu Hause komplett abzuschaffen.",
+              "c) Die Bürogebäude dauerhaft zu schließen."
+            ]
+          },
+          {
+            "prompt": "10. Das Hauptziel der Tage im Büro ist...",
+            "options": [
+              "a) die Kontrolle durch die Vorgesetzten.",
+              "b) die Förderung des Gemeinschaftsgefühls im Team.",
+              "c) das Durchführen von Prüfungen."
+            ]
+          },
+          {
+            "prompt": "11. Der Artikel behandelt im Wesentlichen...",
+            "options": [
+              "a) Chinas neue Gesetze zur Arbeitszeit.",
+              "b) Chancen und Risiken moderner Arbeitsformen in Österreich.",
+              "c) die Geschichte der Telekommunikation."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen passende Angebote für verschiedene Personen (Situations 12–18). Ordnen Sie die Anzeigen A–H zu. (Eine Anzeige passt nicht oder 0 = keine Anzeige).\n\nAnzeige A EDV-Zentrum Graz: Abendkurse Adobe Photoshop & Illustrator. Start: 15. Okt, Di/Do 18-20 Uhr. Zertifikat inkl.\n\nAnzeige B PC-Doktor Linz: Express-Reparatur für Laptops & PCs. Wir kommen zu Ihnen nach Hause! Tel: 0664/12345\n\nAnzeige C Büroauflösung Wien: Hochwertige Schreibtische, Drehstühle & Regale super günstig abzugeben. Selbstabholung.\n\nAnzeige D WebDesign Studio Innsbruck: Wir gestalten Ihre moderne Unternehmens-Website inklusive SEO & Support.\n\nAnzeige E Fotowalk Alpen: 2-Tage-Workshop Landschaftsfotografie in Tirol. Inkl. Übernachtung auf der Hütte.\n\nAnzeige F Zimmer frei: Helles 18m² WG-Zimmer nahe Uni Salzburg, voll möbliert, ab 1. Nov. 380 € warm.\n\nAnzeige G Verkaufe Canon EOS 80D: Sehr guter Zustand, inkl. 2 Objektiven & Tasche. VB 450 €.\n\nAnzeige H Sprachschule Wien: Intensivkurs Deutsch B2 am Vormittag. Noch Plätze frei!",
+        "questions": [
+          {
+            "prompt": "12. Karin sucht einen Abendkurs, um Grafikdesign und Fotobearbeitung am PC zu lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Thomas möchte gebrauchte Büromöbel (Schreibtisch und Stuhl) günstig kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Eine Studentin sucht eine ruhige WG-Zimmer-Unterkunft in Uninähe ab nächstem Monat.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Meier sucht Reparaturdienst für seinen defekten Laptop mit Vor-Ort-Service.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Sandra möchte am Wochenende an einem Outdoor-Fotografie-Workshop in den Bergen teilnehmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Ein Unternehmer sucht eine Softwarefirma für die Erstellung einer Firmen-Homepage.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Martin sucht eine gebrauchte professionelle Kamera für sein Hobby.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Soll der öffentliche Nahverkehr in Städten komplett kostenlos sein? Lesen Sie die 7 Äußerungen (19–25) und entscheiden Sie: Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Sabine (34 J.): Absolut dafür! Gratis-Öffis sind der beste Anreiz für Menschen, das Auto in der Garage zu lassen und das Klima zu schützen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Christian (50 J.): Nein, das ist nicht finanzierbar. Die Busse und Bahnen müssen gewartet werden. Qualität kostet eben Geld.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Maria (28 J.): Ich finde den Vorschlag super. Besonders Familien und Einkommensschwache würden finanziell enorm entlastet.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Peter (62 J.): Dagegen. Wenn es nichts kostet, leidet oft die Sauberkeit und Sicherheit in den Zügen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Tun (22 J.): Kostenloser Nahverkehr würde die Straßen vom Verkehrsinfarkt befreien. Eine großartige Idee für alle Städte!",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Birgit (41 J.): Man sollte lieber das Geld in den Ausbau des Streckennetzes stecken, anstatt Fahrkarten abzuschaffen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Felix (19 J.): Als Student wäre das fantastisch für mein knappes Budget. Ich unterstütze die Initiative vollkommen.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Bibliotheksordnung der Stadtbibliothek Graz\n\n§ 3 Entlehnung und Fristen: Die Ausleihe von Büchern und Medien ist nur mit einem gültigen Bibliotheksausweis gestattet. Die Leihfrist für Bücher beträgt 28 Tage, für DVDs und digitale Medien 14 Tage. Eine Verlängerung ist bis zu zweimal möglich, sofern keine Reservierung durch andere Leser vorliegt.\n\n§ 5 Gebühren & Säumnis: Bei Überschreitung der Leihfrist wird ab dem ersten Tag eine Versäumnisgebühr von 0,50 € pro Tag und Medium verrechnet. Nach 14 Tagen Säumnis erfolgt eine schriftliche Mahnung (Mahngebühr 5,00 €).",
+        "questions": [
+          {
+            "prompt": "26. Wie lange darf man Bücher maximal ausleihen (ohne Verlängerung)?",
+            "options": [
+              "a) 14 Tage",
+              "b) 28 Tage",
+              "c) 2 Monate"
+            ]
+          },
+          {
+            "prompt": "27. Unter welcher Bedingung kann die Leihfrist verlängert werden?",
+            "options": [
+              "a) Wenn das Medium nicht von jemand anderem reserviert ist.",
+              "b) Wenn man eine Zusatzgebühr im Voraus bezahlt.",
+              "c) Verlängerungen sind grundsätzlich nie erlaubt."
+            ]
+          },
+          {
+            "prompt": "28. Wie viel kostet es, wenn ein Buch 2 Tage zu spät zurückgegeben wird?",
+            "options": [
+              "a) 0,50 €",
+              "b) 1,00 €",
+              "c) 5,00 €"
+            ]
+          },
+          {
+            "prompt": "29. Wann verschickt die Bibliothek eine schriftliche Mahnung?",
+            "options": [
+              "a) Sofort am ersten Tag der Verspätung.",
+              "b) Nach zwei Wochen Säumnis.",
+              "c) Nach drei Monaten."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "UMWELT & NACHHALTIGKEIT",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Plastikfrei leben Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Plastikfrei leben. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Plastikfrei leben nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Plastikfrei leben nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Carsharing in Wien Das Thema 'Carsharing in Wien' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Umwelt & Reparatur (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Vegetarische Ernährung in Kantinen Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Hausordnung Solaranlagen & Mülltrennung\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "ARBEIT & KARRIERE",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: 4-Tage-Woche im Test Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema 4-Tage-Woche im Test. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei 4-Tage-Woche im Test nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über 4-Tage-Woche im Test nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Fachkräftemangel in Österreich Das Thema 'Fachkräftemangel in Österreich' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Jobs & Weiterbildung (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Überstunden & Belastung im Beruf Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Betriebsordnung Zeiterfassung & Pausen\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "GESUNDHEIT & SPORT",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Sportverein vs. Fitnessstudio Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Sportverein vs. Fitnessstudio. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Sportverein vs. Fitnessstudio nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Sportverein vs. Fitnessstudio nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Gesundheitstourismus in Bad Ischl Das Thema 'Gesundheitstourismus in Bad Ischl' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Sport & Wellness (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Bewegung im Schulalltag Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Hausordnung Sportzentrum Klagenfurt\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "REISEN & KULTUR",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Urlaub in den Alpen Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Urlaub in den Alpen. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Urlaub in den Alpen nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Urlaub in den Alpen nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Die Wiener Kaffeehauskultur Das Thema 'Die Wiener Kaffeehauskultur' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Reisen & Ausflüge (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Kulturtickets für junge Menschen Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Museumsordnung Kunsthistorisches Museum\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "WOHNEN & ZUSAMMENLEBEN",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Leben in einer WG Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Leben in einer WG. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Leben in einer WG nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Leben in einer WG nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Genossenschaftswohnungen in Wien Das Thema 'Genossenschaftswohnungen in Wien' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Wohnen & Service (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Mietpreise in Landeshauptstädten Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Hausordnung Ruhezeiten & Gartenbenutzung\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "KONSUM & ERNÄHRUNG",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Bio-Lebensmittel vom Bauern Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Bio-Lebensmittel vom Bauern. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Bio-Lebensmittel vom Bauern nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Bio-Lebensmittel vom Bauern nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Lebensmittel verschwenden stoppen Das Thema 'Lebensmittel verschwenden stoppen' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Märkte & Produkte (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Bargeldloses Bezahlen im Alltag Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Marktordnung Wochenmarkt Innsbruck\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "SPRACHE & BILDUNG",
+    "parts": [
+      {
+        "head": "Teil 1: Blogs & Forenbeiträge",
+        "text": "Thema: Sprachenlernen per App Lesen Sie die Foren-Beiträge von 5 Personen und ordnen Sie die Aussagen 1–5 den Personen A–E zu.\n\nA (Anna) Ich beschäftige mich seit Jahren intensiv mit dem Thema Sprachenlernen per App. Für mich ist eine nachhaltige Veränderung im Alltag unverzichtbar.\n\nB (Bernd) Man darf die wirtschaftlichen Aspekte bei Sprachenlernen per App nicht vergessen. Zu viele Vorschriften schaden den Konsumenten.\n\nC (Clara) Ich versuche im Kleinen etwas zu bewegen, aber die Politik muss endlich strengere Gesetze erlassen.\n\nD (David) Für mich zählt vor allem die persönliche Lebensqualität. Ich möchte mich durch Diskussionen über Sprachenlernen per App nicht einschränken lassen.\n\nE (Eva) Information und Aufklärung in Schulen sind der Schlüssel. Meine Kinder lernen heute schon viel bewusster als wir damals.",
+        "questions": [
+          {
+            "prompt": "1. Diese Person sieht die Hauptverantwortung für Veränderungen bei den staatlichen Stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "2. Diese Person warnt vor negativen finanziellen Folgen durch zu viele Regulierungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "3. Diese Person richtet ihr persönliches Handeln schon lange nach diesem Prinzip aus.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "4. Diese Person stellt den eigenen Komfort und die individuelle Freiheit in den Vordergrund.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "prompt": "5. Diese Person betont die Bedeutung der schulischen Erziehung für künftige Generationen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 2: Presseartikel & Multiple Choice",
+        "text": "Presseartikel: Das Bildungssystem im Wandel Das Thema 'Das Bildungssystem im Wandel' beschäftigt derzeit Medien und Politik in ganz Österreich. Eine aktuelle Analyse zeigt, dass sich die Gewohnheiten der Bevölkerung in den letzten fünf Jahren spürbar verändert haben. Experten betonen, dass sowohl ökologische als auch ökonomische Faktoren eine Rolle spielen. Während jüngere Generationen vermehrt auf flexible Angebote setzen, schätzen ältere Bürger traditionelle Strukturen. Es bedarf nachhaltiger Konzepte für die Zukunft.",
+        "questions": [
+          {
+            "prompt": "6. Was zeigt die aktuelle Analyse?",
+            "options": [
+              "a) Gewohnheiten haben sich spürbar verändert.",
+              "b) Es gibt keinerlei Veränderungen.",
+              "c) Nur Senioren nutzen neue Angebote."
+            ]
+          },
+          {
+            "prompt": "7. Welche Faktoren beeinflussen die Entwicklung?",
+            "options": [
+              "a) Ausschließlich das Wetter.",
+              "b) Ökologische und ökonomische Gründe.",
+              "c) Nur die Vorgaben der EU."
+            ]
+          },
+          {
+            "prompt": "8. Jüngere Menschen bevorzugen laut Text...",
+            "options": [
+              "a) starre Regeln.",
+              "b) flexible Angebote.",
+              "c) gar keine Angebote."
+            ]
+          },
+          {
+            "prompt": "9. Was fordern Experten für die Zukunft?",
+            "options": [
+              "a) Eine Rückkehr zu alten Methoden.",
+              "b) Nachhaltige und angepasste Konzepte.",
+              "c) Den Stopp aller Investitionen."
+            ]
+          },
+          {
+            "prompt": "10. Der Artikel stammt aus dem Bereich...",
+            "options": [
+              "a) Gesellschaft & Wirtschaft in Österreich.",
+              "b) Sportberichterstattung.",
+              "c) Astronomie."
+            ]
+          },
+          {
+            "prompt": "11. Das Hauptziel der Studie war...",
+            "options": [
+              "a) die Analyse von Bürgergewohnheiten.",
+              "b) die Wahlwerbung.",
+              "c) der Verkauf von Produkten."
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 3: Situations- und Anzeigenzuordnung",
+        "text": "Sie suchen Angebote zum Thema Sprachen & Kurse (Situationen 12–18). Ordnen Sie die Anzeigen A–H zu.\n\nAnzeige A Umweltakademie: Wochenend-Seminar Nachhaltigkeit & Energie im Alltag. Anmeldung jetzt.\n\nAnzeige B Rad-Werkstatt: Selbsthilfe-Werkstatt für Radfahrer. Günstiges Werkzeug & Ersatzteile.\n\nAnzeige C Kinder-Flohmarkt: Riesige Auswahl an Kleidung & Spielsachen am Sa im Volkshaus.\n\nAnzeige D Buchhandlung Moser: Große Abteilung für Geschichte & Landeskunde Steiermark/Österreich.\n\nAnzeige E Alpin-Guide Tirol: Geführte Tagestouren in den Zillertaler Alpen für Gruppen.\n\nAnzeige F Genuss-Schule Salzburg: Kochkurs 'Klassiker der österreichischen Küche'. Sa 10-14 Uhr.\n\nAnzeige G Ticket-Börse: 2 Restkarten für Open-Air am Wörthersee abzugeben.\n\nAnzeige H Tanzschule Wien: Salsa-Einsteigerkurs für Paare ab kommenden Freitag.",
+        "questions": [
+          {
+            "prompt": "12. Familie Berger sucht einen Wochenendkurs für nachhaltige Lebensführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "13. Ein Student sucht eine günstige Reparaturgelegenheit für sein Fahrrad.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "14. Frau Klein möchte gebrauchtes Kinderspielzeug gut erhalten verkaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "15. Herr Wagner sucht ein Fachbuch über österreichische Regionalgeschichte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "16. Eine Gruppe sucht geführte Bergwanderungen mit zertifiziertem Guide.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "17. Markus möchte einen Kochkurs für regionale Spezialitäten besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          },
+          {
+            "prompt": "18. Julia sucht ein Ticket für das Open-Air-Konzert am Wörthersee.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 4: Meinungen & Leserbriefe",
+        "text": "Debatte: Pflichtfach Informatik an Schulen Entscheiden Sie bei den 7 Personen (19–25): Ist die Person dafür (JA) oder dagegen (NEIN)?",
+        "questions": [
+          {
+            "prompt": "19. Helga (45 J.): Sehr gute Initiative! Es bringt mehr Bewusstsein für unsere Gesundheit.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "20. Stefan (32 J.): Ich sehe das skeptisch. Die Umsetzung ist viel zu kompliziert und teuer.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "21. Nora (23 J.): Vollkommen richtig. Wir müssen dringend neue Wege ausprobieren.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "22. Kurt (58 J.): Nein, traditionsreiche Abläufe sollte man nicht ohne Not ändern.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "23. Lisa (29 J.): Ein toller Vorschlag, der allen Beteiligten zugutekommt.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "24. Manfred (50 J.): Ich bezweifle, dass das in der Praxis wie gewünscht funktioniert.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          },
+          {
+            "prompt": "25. Sophie (19 J.): Dafür! Das ist genau der Schritt in die richtige Richtung.",
+            "options": [
+              "JA",
+              "NEIN"
+            ]
+          }
+        ]
+      },
+      {
+        "head": "Teil 5: Bestimmungen & Hausordnungen",
+        "text": "Ordnungsbestimmungen: Prüfungsordnung ÖSD Sprachzentrum\n\n§ 1 Geltungsbereich & Pflichten: Alle Nutzer und Besucher sind verpflichtet, die Einrichtungen pfleglich zu behandeln und die festgelegten Ruhezeiten (22:00 bis 06:00 Uhr) einzuhalten.\n\n§ 4 Sicherheitsvorschriften: Im gesamten Gebäudekomplex gilt ein absolutes Rauchverbot. Fluchtwege und Notausgänge dürfen unter keinen Umständen versperrt werden.",
+        "questions": [
+          {
+            "prompt": "26. Wann gelten die offiziellen Ruhezeiten?",
+            "options": [
+              "a) Von 22:00 bis 06:00 Uhr.",
+              "b) Nur am Sonntagnachmittag.",
+              "c) Rund um die Uhr."
+            ]
+          },
+          {
+            "prompt": "27. Wo darf im Gebäude geraucht werden?",
+            "options": [
+              "a) Im Treppenhaus.",
+              "b) Nirgends, es gilt absolutes Rauchverbot.",
+              "c) Nur in den Fluren."
+            ]
+          },
+          {
+            "prompt": "28. Was gilt für Fluchtwege und Notausgänge?",
+            "options": [
+              "a) Sie dürfen als Abstellfläche genutzt werden.",
+              "b) Sie müssen jederzeit komplett freigehalten werden.",
+              "c) Sie sind sonntags geschlossen."
+            ]
+          },
+          {
+            "prompt": "29. Welche Hauptpflicht wird in § 1 genannt?",
+            "options": [
+              "a) Pflegliche Behandlung aller Einrichtungen.",
+              "b) Tägliches Wischen der Böden.",
+              "c) Die Pflicht zum Tragen von Dienstkleidung."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
