@@ -1,3 +1,4 @@
+import OsdB1Practice from "./OsdB1Practice";
 import OsdA2Speaking from "./OsdA2Speaking";
 import OsdA1Speaking from "./OsdA1Speaking";
 import React, { useState } from "react";
@@ -64,6 +65,8 @@ export default function OsdRoom({
   const [date, setDate] = useLocalChoice(key && key + ":date", "");
   const completed = done.split(",").filter((id) => Object.hasOwn(skills, id));
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
+  if (level === "B1" && !locked && ["lesen", "writing", "speaking"].includes(section))
+    return <OsdB1Practice key={uid + section} uid={uid} section={section} idToken={idToken} onComplete={() => save([...new Set([...completed,section])].join(","))} />;
   if (level === "A2" && !locked && section === "speaking") return <OsdA2Speaking key={uid} uid={uid} />;
   if (level === "A1" && !locked && section === "speaking") return <OsdA1Speaking key={uid} uid={uid} />;
   if ((level === "A1" || level === "A2") && !locked)
@@ -136,7 +139,7 @@ export default function OsdRoom({
       ) : (
         <>
           <h2>Prepare for ÖSD Zertifikat {level}</h2>
-          <p>Work through the official model set and track each skill here.</p>
+          <p>{level === "B1" && !locked ? "Choose Reading, Writing or Speaking for eight practice sets each. Use the official model set for Listening." : "Work through the official model set and track each skill here."}</p>
           {!locked && (
             <div className="osd-skills">
               {Object.entries(skills).map(([id, [title]]) => (

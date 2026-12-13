@@ -145,6 +145,7 @@ module.exports = (req, res) => {
     else if (req.url.startsWith("/api/")) req.url = req.url.slice(4);
   }
 
+  if (req.url === "/osd-b1/review") return require("../functions/functionz/osdA1.cjs").handler(req, res, require("../functions/functionz/osdB1.cjs").review);
   if (req.url === "/osd-a2/review") return require("../functions/functionz/osdA1.cjs").handler(req, res, require("../functions/functionz/osdA2.cjs").review);
   if (req.url === "/osd-a1/review") return require("../functions/functionz/osdA1.cjs").handler(req, res);
   if (req.url === "/course-media/a2/classroom-audio-url" || req.url?.startsWith("/course-media/a2/classroom-audio-url?")) {

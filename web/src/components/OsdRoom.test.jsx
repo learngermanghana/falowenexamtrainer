@@ -4,7 +4,7 @@ import OsdRoom from "./OsdRoom";
 
 test("practice stays with the learner and level", () => {
   const room = (uid, level, locked = false) => (
-    <OsdRoom uid={uid} level={level} section="lesen" locked={locked} />
+    <OsdRoom uid={uid} level={level} section="horen" locked={locked} />
   );
   const { rerender } = render(room("a", "B1"));
   expect(screen.queryByText("Im Stadtteil")).toBeNull();
