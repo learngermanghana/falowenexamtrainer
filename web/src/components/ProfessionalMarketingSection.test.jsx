@@ -1,16 +1,15 @@
 import React from "react";
 import {render,screen} from "@testing-library/react";
 import ProfessionalMarketingSection,{professionalMarketingNav} from "./ProfessionalMarketingSection";
-import marketing from "../data/professionalMarketing.json";
 
-test("homepage exposes seven dedicated professional course links and a catalogue CTA",()=>{
+
+test("homepage shows the career photo and one catalogue link without pricing",()=>{
  render(<ProfessionalMarketingSection/>);
  expect(screen.getByRole("heading",{name:"Learn German for your career."})).toBeInTheDocument();
  expect(screen.getByRole("link",{name:/Explore professional courses/})).toHaveAttribute("href","/professional-german");
- for(const c of marketing.courses){
-  expect(screen.getByText(c.label).closest("a")).toHaveAttribute("href","/professional-german/"+c.slug);
- }
- expect(screen.getByText("Price: GH₵499 per course")).toBeInTheDocument();
+ expect(screen.getAllByRole("link")).toHaveLength(1);
+ expect(screen.queryByText(/Choose your profession|GH₵499/)).not.toBeInTheDocument();
+ expect(screen.getByAltText("")).toHaveAttribute("src","/classes/professional-conversation.webp");
  expect(screen.queryByRole("button",{name:/pay/i})).not.toBeInTheDocument();
 });
 
