@@ -12,7 +12,7 @@ export const PUBLIC_MARKETING_FEATURES = Object.freeze([
   {
     key: "exams",
     icon: "🎯",
-    title: "Prepare for Goethe-style exams",
+    title: "Prepare for Goethe and ÖSD exams",
     description: "Practise sample tests and full mocks in Lesen, Hören, Schreiben and Sprechen, with AI-supported feedback.",
     action: "Explore exam practice",
     href: "/exam-practice",

@@ -57,9 +57,9 @@ export default function PublicExamPracticePage({ level = "" }) {
       description: additionalMeta.practiceDescription,
       canonicalPath: `/exam-practice/${level.toLowerCase()}`,
     } : {
-      title: "Goethe Exam Practice A1–C2 | Falowen Mocks",
+      title: "Goethe and ÖSD Exam Practice | Falowen",
       description:
-        "Explore Falowen Goethe-style practice by level: free A1/A2 reading samples, complete A1–B2 mocks for students, C1 reading practice and C2 exam preparation.",
+        "Explore Falowen Goethe and ÖSD practice by level: free A1/A2 reading samples, complete A1–B2 mocks for students, C1 reading practice and C2 exam preparation.",
       canonicalPath: "/exam-practice",
     });
 
@@ -129,9 +129,9 @@ export default function PublicExamPracticePage({ level = "" }) {
         </nav>
         <header className="public-goethe-hero">
           <div className="public-goethe-hero-content">
-            <span className="public-goethe-eyebrow">GOETHE-STYLE EXAM PREPARATION · A1–C2</span>
-            <h1>Prepare with purpose.<br /><em>Practise with Falowen.</em></h1>
-            <p>Find the right German exam practice for your level. Try public reading samples for free, or sign in for full mock exams, timed sections and your saved results.</p>
+            <span className="public-goethe-eyebrow">GERMAN EXAM PREPARATION</span>
+            <h1>Prepare for<br /><em>Goethe and ÖSD exams</em></h1>
+            <p>Explore Goethe practice from A1 to C2. For ÖSD A1 and A2, open the <a href="https://exams.falowen.app/">Exams Room</a> for mock exams and separate Lesen and Sprechen practice.</p>
             <div className="public-goethe-hero-actions">
               <a href="/exam-practice/a1" className="public-goethe-btn public-goethe-btn-primary">Try free A1 reading <span aria-hidden="true">↗</span></a>
               <a href="/exam-practice/a2" className="public-goethe-btn public-goethe-btn-light">Try free A2 reading</a>
@@ -188,7 +188,7 @@ export default function PublicExamPracticePage({ level = "" }) {
           <div><span className="public-goethe-kicker">FOR FALOWEN STUDENTS</span><h2>Ready for a complete exam experience?</h2><p>Sign in to your Exam Room for eligible timed mock exams, four-skill practice, saved attempts and available marking feedback. Features vary by exam and level.</p></div>
           <a href="/login/" className="public-goethe-btn public-goethe-btn-light">Go to student sign in <span aria-hidden="true">↗</span></a>
         </section>
-        <footer className="public-goethe-footer"><span>© Falowen · German exam preparation</span><span>Falowen is independent and is not affiliated with or endorsed by Goethe-Institut.</span></footer>
+        <footer className="public-goethe-footer"><span>© Falowen · German exam preparation</span><span>Falowen is independent and is not affiliated with or endorsed by Goethe-Institut or ÖSD.</span></footer>
       </div>
     </main>
   );
