@@ -1,0 +1,523 @@
+[
+  {
+    "title": "BERUF, AUS- & WEITERBILDUNG",
+    "sit": [
+      "Markus sucht einen Abendkurs für Anfänger, um Grundkenntnisse in Excel und Word zu lernen.",
+      "Elena möchte ihr Deutsch verbessern und sucht ein gezieltes Sprachtraining für den Beruf (B1/B2).",
+      "David möchte im Sommer als Kellner in einer Gastronomie in Wien arbeiten und sucht ein Stellenangebot.",
+      "Julia interessiert sich für einen Fotografie-Workshop am Wochenende im Freien.",
+      "Stefan möchte sein altes Büro-Headset verkaufen."
+    ],
+    "ads": [
+      "Sprachenzentrum Wien: Deutsch im Beruf. Intensivkurs für Kommunikation im Büro & E-Mail-Schreiben. Niveau B1/B2. Sa–So 9–14 Uhr.",
+      "Computerschule West: EDV für Einsteiger. Grundkurs Word, Excel & Internet. Jeden Di & Do 18–20 Uhr. Zertifikat inkl.",
+      "Fotostudio Lichtblick: Portraitfotografie im Studio. Professionelle Beleuchtungstechnik für Fortgeschrittene. Sa 10–16 Uhr.",
+      "Restaurant Donaukap: Wir suchen engagierte Servicemitarbeiter (m/w/d) für die Sommersaison. Voll- oder Teilzeit. Bewerbung jetzt!",
+      "Büromöbel Outlet: Gebrauchte Schreibtische und Bürostühle günstig abzugeben. Nur Selbstabholung.",
+      "Fotoworkshop Natur & Stadt: Landschafts- und Outdoor-Fotografie für Hobbyfotografen. Sa 9–15 Uhr im Stadtpark."
+    ],
+    "article": "Weiterbildung im digitalen Zeitalter: Immer mehr Erwachsene lernen online In Österreich nimmt das Interesse an beruflicher Weiterbildung stetig zu. Eine neue Studie des Instituts für Erwachsenenbildung zeigt, dass bereits über 45 Prozent der Beschäftigten Kurse im Internet nutzen. Besonders beliebt sind flexible Online-Abendkurse für IT-Kenntnisse, Projektmanagement und Fremdsprachen. Viele Teilnehmende schätzen es, dass sie nicht mehr nach der Arbeit in ein Schulungszentrum fahren müssen, sondern bequem von zu Hause lernen können. Die Kursgebühren werden zudem in vielen Bundesländern von den Arbeiterkammern mit bis zu 50 Prozent gefördert. Experten raten dazu, sich vor der Kursbuchung genau über die Zertifikate und Fördermöglichkeiten zu informieren.",
+    "questions": [
+      [
+        "Wie viel Prozent der Beschäftigten nutzen laut Studie Weiterbildungskurse im Internet?",
+        "Genau 50 Prozent",
+        "Mehr als 45 Prozent",
+        "Weniger als 30 Prozent"
+      ],
+      [
+        "Welcher Vorteil von Online-Kursen wird im Text besonders genannt?",
+        "Sie sind immer kostenlos.",
+        "Man muss nach der Arbeit nicht mehr anreisen.",
+        "Man erhält automatisch eine Gehaltserhöhung."
+      ],
+      [
+        "Welche Themenbereiche sind bei den Online-Kursen besonders gefragt?",
+        "IT, Projektmanagement und Sprachen",
+        "Kochen, Sport und Kunst",
+        "Automobiltechnik und Handwerk"
+      ],
+      [
+        "Wer unterstützt Teilnehmende in Österreich finanziell bei den Kursgebühren?",
+        "Die Volkshochschule",
+        "Die Arbeiterkammer",
+        "Das Gesundheitsministerium"
+      ],
+      [
+        "Was wird Interessierten vor der Buchung eines Kurses empfohlen?",
+        "Einen neuen Computer zu kaufen",
+        "Sich über Zertifikate und Förderung zu informieren",
+        "Den Arbeitgeber zu wechseln"
+      ]
+    ],
+    "signs": [
+      "Wegen Wartungsarbeiten bleibt der EDV-Raum 3 am Donnerstag ganztägig geschlossen.",
+      "Kantinenausschank: Ab 14:30 Uhr nur noch Heißgetränke und abgepackte Snacks erhältlich.",
+      "Bibliothek: Buchrückgabe außerhalb der Öffnungszeiten über den grünen Einwurfschacht am Haupteingang möglich.",
+      "Mitarbeiterparkplatz: Bitte bringen Sie den Parkausweis gut sichtbar hinter der Windschutzscheibe an.",
+      "Brandschutzhinweis: Im gesamten Schulungsgebäude herrscht absolutes Rauchverbot."
+    ],
+    "choices": [
+      "Man kann Bücher auch abgeben, wenn die Bibliothek zu ist.",
+      "Das Parken ist nur mit einem sichtbar abgelegten Ausweis erlaubt.",
+      "Am Donnerstag kann man den Computerraum 3 nicht benutzen.",
+      "Rauchen ist im gesamten Haus verboten.",
+      "Nach 14:30 Uhr gibt es in der Kantine keine warmen Speisen mehr."
+    ],
+    "noMatch": true
+  },
+  {
+    "title": "WOHNEN, UMZUG & NACHBARSCHAFT",
+    "sit": [
+      "Familie Weber sucht eine helle 4-Zimmer-Wohnung mit Balkon und Garten in ruhiger Lage.",
+      "Katrin möchte ein gebrauchtes, gut erhaltenes Schlafsofa für ihr Gästezimmer kaufen.",
+      "Jan sucht Unterstützung beim Transport seiner Möbel für einen Umzug am kommenden Samstag.",
+      "Frau Huber möchte dreimal pro Woche mit einem Hund spazieren gehen und etwas Geld verdienen.",
+      "Martin möchte einen Tiefgaragenstellplatz in der Innenstadt mieten."
+    ],
+    "ads": [
+      "Tiersitter gesucht! Liebevoller Hundefreund für unsere kleine Hündin Lotte gesucht. Mo, Mi, Fr mittags für 45 Min. Guten Lohn.",
+      "Wohnung zu vermieten: Modernes 4-Zimmer-Appartement, 105 m², Balkon, Eigengarten, ruhige Grünlage. Miete € 1.200,- inkl. BK.",
+      "Umzugshelfer Pack & Go: Zuverlässiges Team hilft bei Ihrem Umzug. Möbeltransport inkl. LKW. Sa/So verfügbar. Faire Stundensätze.",
+      "Möbelbörse: Verkaufe aus Mangel an Platz ausziehbares Schlafsofa (Stoff grau, sehr gut erhalten). Preis: € 150,- VB.",
+      "Garage zu vermieten: Trockener Tiefgaragenplatz in zentraler Lage (Nähe Hauptbahnhof) ab sofort zu vermieten. € 90,- / Monat.",
+      "Handwerker-Profi: Biete professionelle Maler- und Tapezierarbeiten für Ihre Renovierung. Schnell & günstig."
+    ],
+    "article": "Nachbarschaftsfeste in Linz: Gemeinsam feiern und Kontakte knüpfen In vielen Linzer Stadtteilen gewinnen Nachbarschaftsinitiativen immer mehr an Bedeutung. Einmal im Jahr veranstalten Bewohnerinnen und Bewohner in Straßen und Innenhöfen kleine Feste, um einander besser kennenzulernen. Jeder bringt selbstgemachte Speisen, Salate oder Kuchen mit, während die Kinder auf der Straße spielen können. Die Stadtverwaltung Linz unterstützt diese Initiativen, indem sie Tische und Bänke kostenlos zur Verfügung stellt und Straßen für den Autoverkehr temporär sperrt. Laut einer Umfrage fühlen sich 80 Prozent der Teilnehmenden nach einem Nachbarschaftsfest in ihrem Wohnquartier sicherer und wohler.",
+    "questions": [
+      [
+        "Was ist das Hauptziel der Nachbarschaftsfeste in Linz?",
+        "Geld für Wohltätigkeit zu sammeln",
+        "Kontakte zu knüpfen und einander kennenzulernen",
+        "Neue Wohnungen zu verkaufen"
+      ],
+      [
+        "Wie wird das Essen für die Feste organisiert?",
+        "Ein Catering-Service wird bezahlt.",
+        "Jeder bringt selbstgemachte Speisen mit.",
+        "Die Stadt Linz bezahlt das Essen."
+      ],
+      [
+        "Wie unterstützt die Stadtverwaltung Linz die Initiativen?",
+        "Sie verschenkt Essen und Getränke.",
+        "Sie stellt Tische/Bänke bereit und sperrt Straßen.",
+        "Sie zahlt jedem Teilnehmer 50 Euro."
+      ],
+      [
+        "Was dürfen Kinder während der Feste auf der Straße tun?",
+        "Autos waschen",
+        "Gefahrlos spielen",
+        "Waren verkaufen"
+      ],
+      [
+        "Wie wirkt sich das Fest laut Umfrage auf 80 % der Bewohner aus?",
+        "Sie ziehen schneller um.",
+        "Sie fühlen sich in ihrem Wohnumfeld sicherer und wohler.",
+        "Sie gründen neue Firmen."
+      ]
+    ],
+    "signs": [
+      "Hausordnung: Ruhezeiten von 22:00 bis 06:00 Uhr sowie an Sonn- und Feiertagen ganztägig beachten.",
+      "Mülltrennung: Altpapier bitte flach zusammenfalten und ausschließlich in die grünen Papiertonnen werfen.",
+      "Aufzug außer Betrieb: Wegen Reparaturarbeiten steht der Personenaufzug von Di bis Mi nicht zur Verfügung.",
+      "Fahrradraum: Nicht gekennzeichnete Fahrräder werden am 1. November kostenpflichtig entfernt.",
+      "Dachbodenarbeiten: Der Dachboden bleibt vom 10. bis 15. Oktober wegen Sanierung gesperrt."
+    ],
+    "choices": [
+      "Vom 10. bis 15. Oktober darf man nicht auf den Dachboden.",
+      "Der Aufzug funktioniert am Dienstag und Mittwoch nicht.",
+      "Papier muss vor dem Einwerfen flach gefaltet werden.",
+      "Man muss zwischen 22:00 und 06:00 Uhr leise sein.",
+      "Fahrräder ohne Schild werden am 1. November weggeschafft."
+    ]
+  },
+  {
+    "title": "FREIZEIT, REISEN & AUSFLÜGE",
+    "sit": [
+      "Laura möchte am Wochenende eine geführte E-Bike-Tour in den Alpen buchen.",
+      "Peter sucht ein günstiges Gruppenticket für eine Zugfahrt mit vier Freunden nach Salzburg.",
+      "Familie Berger möchte ein Wochenende in einem kinderfreundlichen Wellnesshotel verbringen.",
+      "Simon interessiert sich für einen Kletterkurs für Anfänger am Felsen.",
+      "Anna sucht ein gebrauchtes Damen-Tourenrad mit Gangschaltung."
+    ],
+    "ads": [
+      "Alpen-Aktiv: Geführte E-Bike-Tagestour durch das Hochtal. Inkl. Leih-Bike & Helm. Sa & So ab 9 Uhr. Anmeldung erforderlich.",
+      "ÖBB Einfach-Raus-Ticket: Das günstige Ticket für 2 bis 5 Personen. Österreichweit im Nahverkehr reisen um nur € 36,-.",
+      "Sporthaus Kletterwelt: Kletterkurs Outdoor für Einsteiger. Lerne Knotenkunde und Sichern am echten Fels. Sa 10–16 Uhr.",
+      "Family & Spa Resort: Familien-Wellnesswochenende. Kinderbetreuung, Abenteuerspielplatz & Thermalbad. 2 Nächte ab € 290,-.",
+      "Ski-Verleih Sport2000: Ski und Snowboards der aktuellen Saison günstig mieten. 20% Online-Rabatt.",
+      "Fahrrad-Kleinanzeige: Verkaufe Damen-Trekkingrad (28 Zoll, 21 Gänge Shimano, sehr guter Zustand). Preis € 180,-."
+    ],
+    "article": "Urlaub in Österreich: Wandern und Naturerlebnis immer beliebter Der Sommertourismus in Österreich verzeichnet Rekordzahlen. Besonders Regionen mit gut ausgebauten Wanderwegen und klaren Badeseen ziehen immer mehr Gäste an. Neben österreichischen Urlaubern kommen viele Besucher aus Deutschland, den Niederlanden und der Schweiz. Ein Trend der letzten Jahre ist das sogenannte 'Sanfte Reisen': Viele Urlauber reisen bewusst mit der Bahn an, um Umwelt und Klima zu schonen. Zahlreiche Tourismusverbände bieten als Anreiz kostenlose Busshuttles von den Bahnhöfen direkt zu den Unterkünften an. Zudem nutzen immer mehr Wanderer digitale Wander-Apps auf dem Smartphone zur Routenplanung.",
+    "questions": [
+      [
+        "Welche Regionen in Österreich sind bei Sommertouristen besonders beliebt?",
+        "Großstädte mit vielen Einkaufsstraßen",
+        "Regionen mit Wanderwegen und Badeseen",
+        "Reine Industriegebiete"
+      ],
+      [
+        "Aus welchen Ländern kommen neben Österreicherinnen viele Gäste?",
+        "Spanien, Italien und Frankreich",
+        "Deutschland, Niederlande und Schweiz",
+        "USA, Kanada und Australien"
+      ],
+      [
+        "Was versteht man im Text unter 'Sanftem Reisen'?",
+        "Die bewusste Anreise mit der Bahn zur Klimaschonung",
+        "Reisen ohne Gepäck",
+        "Nur in Luxushotels zu übernachten"
+      ],
+      [
+        "Welchen Service bieten viele Tourismusverbände für Bahnreisende an?",
+        "Kostenlose Leihfahrräder für den gesamten Urlaub",
+        "Gratis Busshuttles vom Bahnhof zur Unterkunft",
+        "Kostenlose Restaurantgutscheine"
+      ],
+      [
+        "Wofür nutzen viele Wanderer heute digitale Smartphone-Apps?",
+        "Zum Musikhören auf dem Berg",
+        "Zur Routenplanung beim Wandern",
+        "Zum Buchen von Flugtickets"
+      ]
+    ],
+    "signs": [
+      "Berg-Sicherheits-Hinweis: Wegen Gewittergefahr sind die Seilbahnen ab 15:00 Uhr außer Betrieb.",
+      "Nationalpark-Regel: Hunde sind im gesamten Schutzgebiet zwingend an der kurzen Leine zu führen.",
+      "Freibad Kassa: Ermäßigter Abendtarif täglich ab 17:00 Uhr um nur 3,50 Euro.",
+      "Fahrradverleih am See: Rückgabe der Leihräder spätestens bis 19:00 Uhr an der Kassa.",
+      "Museumsinformation: Fotografieren im Ausstellungsraum nur ohne Blitzlicht gestattet."
+    ],
+    "choices": [
+      "Ab 17:00 Uhr zahlt man im Freibad weniger Eintritt.",
+      "Hunde müssen im Nationalpark an der Leine gehalten werden.",
+      "Wegen Unwetter fahren die Seilbahnen ab 15:00 Uhr nicht mehr.",
+      "Im Museum darf man nicht mit Blitz fotografieren.",
+      "Man muss die Mietfahrräder bis 19:00 Uhr zurückbringen."
+    ]
+  },
+  {
+    "title": "GESUNDHEIT, SPORT & ERNÄHRUNG",
+    "sit": [
+      "Sandra sucht einen Rückenfit- oder Pilateskurs am frühen Morgen vor der Arbeit.",
+      "Thomas möchte sich über vegetarische und vegane Kochkurse informieren.",
+      "Frau Novak sucht einen Physiotherapeuten für Hausbesuche nach einer Knie-Operation.",
+      "Alexander sucht einen Tennispartner für regelmäßige Matches am Wochenende.",
+      "Martina möchte ein gebrauchtes Ergometer-Heimtrainer-Fahrrad kaufen."
+    ],
+    "ads": [
+      "Fitnessstudio Vital: Early-Bird Pilates & Rückenfit. Jeden Mo & Mi von 07:00 bis 08:00 Uhr. Perfekter Start in den Tag!",
+      "Kochschule GrünGenuss: Vegane & vegetarische Alltagsküche. Schnelle, gesunde Rezepte. Freitagabend 18–21 Uhr. Inkl. Verkostung.",
+      "Mobile Physiotherapie Mag. Steiner: Professionelle Rehabilitation & Heilgymnastik direkt bei Ihnen zu Hause. Termine nach Vereinbarung.",
+      "Tennisclub Grün-Weiß: Freizeitspieler (Niveau Hobbyspieler) sucht Tennispartner für Sa/So Vormittag. Platz vorhanden!",
+      "Sanitätshaus GesundSein: Verkauf von Kompressionsstrümpfen und Verbandsmaterial.",
+      "Privatverkauf: Ergometer Kettler Heimtrainer (digitales Display, Puls-Messer, voll funktionsfähig). VHB € 120,-."
+    ],
+    "article": "Gesunde Lebensweise: Mehr Bewegung im Alltag schützt die Gesundheit Gesundheitsexperten der Medizinischen Universität Wien betonen, wie wichtig regelmäßige Bewegung für das körperliche und geistige Wohlbefinden ist. Schon 30 Minuten zügiges Gehen pro Tag verringern das Risiko für Herz-Kreislauf-Erkrankungen und Diabetes deutlich. Immer mehr Firmen in Österreich bieten ihren Angestellten deshalb gesundheitsfördernde Maßnahmen an. Dazu gehören Ergonomie-Beratungen am Arbeitsplatz, wöchentliche Yogakurse oder Zuschüsse zu Fitnesscenter-Mitgliedschaften. Auch eine ausgewogene Ernährung mit viel frischem Gemüse, Vollkornprodukten und ausreichend Wasser spielt eine zentrale Rolle. Wer kleine Veränderungen wie das Treppensteigen statt des Aufzugs in den Alltag einbaut, fühlt sich bereits nach wenigen Wochen fitter und energiegeladener.",
+    "questions": [
+      [
+        "Wie viel tägliche Bewegung empfehlen Experten laut Text mindestens?",
+        "3 Stunden intensiver Sport",
+        "30 Minuten zügiges Gehen",
+        "10 Minuten Dehnen"
+      ],
+      [
+        "Welches gesundheitliche Risiko wird durch regelmäßige Bewegung deutlich verringert?",
+        "Kurzssichtigkeit",
+        "Herz-Kreislauf-Erkrankungen und Diabetes",
+        "Sonnenbrand"
+      ],
+      [
+        "Welche Angebote machen viele österreichische Unternehmen ihren Angestellten?",
+        "Kostenlose Urlaubsreisen",
+        "Ergonomie-Beratung, Yoga und Fitnesszuschüsse",
+        "Kostenloses Fast-Food"
+      ],
+      [
+        "Welche Nahrungsmittel gehören zu einer ausgewogenen Ernährung laut Artikel?",
+        "Süßigkeiten und Limonaden",
+        "Frisches Gemüse, Vollkornprodukte und Wasser",
+        "Nur Fleisch und Weißbrot"
+      ],
+      [
+        "Welche einfache Alltagsgewohnheit wird im Text positiv hervorgehoben?",
+        "Das Treppensteigen anstelle des Aufzugs",
+        "Das Benutzen des Autos für kurze Wege",
+        "Lange Schlafpausen am Nachmittag"
+      ]
+    ],
+    "signs": [
+      "Hausarztpraxis Dr. Berg: Schmerz-Patienten ohne Termin bitte zwischen 08:00 und 09:30 Uhr erscheinen.",
+      "Apotheken-Notdienst: Außerhalb der regulären Zeiten fällt eine Nachtdienst-Gebühr von € 3,80 an.",
+      "Hallenbad: Die Benützung der Bahnen 1 und 2 ist von 14:00 bis 16:00 Uhr für den Schwimmverein reserviert.",
+      "Physiotherapie-Zentrum: Bitte bringen Sie zum ersten Behandlungstermin ein großes Handtuch mit.",
+      "Blutspendedienst: Blutspenden sind heute im Gemeindezentrum bis 19:30 Uhr möglich."
+    ],
+    "choices": [
+      "Beim Nachtdienst in der Apotheke muss man eine Extra-Gebühr zahlen.",
+      "Patienten ohne Termin sollen zwischen 08:00 und 09:30 Uhr kommen.",
+      "Zum ersten Physiotherapie-Termin muss man ein Handtuch mitnehmen.",
+      "Zwischen 14:00 und 16:00 Uhr sind zwei Schwimmbahnen reserviert.",
+      "Man kann heute im Gemeindezentrum bis 19:30 Uhr Blut spenden."
+    ]
+  },
+  {
+    "title": "MEDIEN, KOMMUNIKATION & INTERNET",
+    "sit": [
+      "Seniorenberater Herr Klein sucht einen Einsteigerkurs zur Benutzung von Smartphones für ältere Menschen.",
+      "Verena sucht einen Reparaturdienst für das zerbrochene Display ihres iPhones.",
+      "Felix möchte einen gebrauchten Gaming-PC mit Monitor und Tastatur kaufen.",
+      "Herr Graf sucht einen schnellen Internetanbieter ohne lange Vertragsbindung.",
+      "Claudia sucht eine Nachhilfelehrerin für Informatik und Programmierung (Python)."
+    ],
+    "ads": [
+      "Handy-Klinik Graz: Display-Reparatur & Akkutausch für alle gängigen Smartphone-Modelle. Express-Service in 1 Stunde!",
+      "Volkshochschule: Smartphone & Tablet leicht gemacht! Kurs speziell für Senioren. Schritt für Schritt erklärt. Fr 14–16 Uhr.",
+      "ConnectNet Telecom: Schnelles Glasfaser-Internet für zu Hause. Monatlich kündbar! Keine Bindung. Ab € 19,90 / Monat.",
+      "Gebraucht-PC Börse: Verkaufe Gaming-PC (Intel i7, 16GB RAM, GTX 1060) incl. 24 Zoll Monitor & Tastatur. Preis € 450,-.",
+      "IT-Support Pro: Netzwerk-Einrichtung und Server-Wartung für Kleinbetriebe.",
+      "Lernstudio Plus: Nachhilfe in Informatik, Mathe und Python-Programmierung für Schüler & Studenten. Flexibel online."
+    ],
+    "article": "Digitale Medien im Alltag: Wie Smartphones unser Kommunikationsverhalten verändern Smartphones sind aus dem Alltag der meisten Menschen nicht mehr wegzudenken. Laut einer aktuellen Medienstudie nutzen Österreicherinnen und Österreicher ihr Mobiltelefon im Durchschnitt drei Stunden pro Tag. Neben der klassischen Kommunikation über Messenger-Dienste wie WhatsApp nutzen viele Menschen das Smartphone für Online-Banking, Fahrkartenkäufe und Nachrichtendienste. Experten warnen jedoch vor einer zu hohen 'Bildschirmzeit' und empfehlen regelmäßige digitale Auszeiten ('Digital Detox'). Immer mehr Familien vereinbaren daher smartphonefreie Zeiten, wie zum Beispiel während der gemeinsamen Mahlzeiten oder im Schlafzimmer. Auch in vielen Schulen gibt es mittlerweile klare Regeln für die Handynutzung während der Unterrichtszeiten.",
+    "questions": [
+      [
+        "Wie lange nutzen Menschen in Österreich ihr Smartphone durchschnittlich pro Tag?",
+        "Ungefähr eine Stunde",
+        "Etwa drei Stunden",
+        "Mehr als acht Stunden"
+      ],
+      [
+        "Wofür wird das Smartphone neben Messenger-Diensten im Alltag genutzt?",
+        "Nur zum Kochen",
+        "Für Online-Banking, Ticketkäufe und Nachrichten",
+        "Ausschließlich zum Fernsehen"
+      ],
+      [
+        "Was empfehlen Experten gegen eine zu hohe Bildschirmzeit?",
+        "Mehrere Smartphones zu kaufen",
+        "Regelmäßige digitale Auszeiten (Digital Detox)",
+        "Nachts durchzuarbeiten"
+      ],
+      [
+        "Welche Regel vereinbaren immer mehr Familien zu Hause?",
+        "Handyfreie Zeiten während der Mahlzeiten",
+        "Dass Kinder gar kein Handy besitzen dürfen",
+        "Dass beim Essen ferngesehen werden muss"
+      ],
+      [
+        "Wie gehen viele Schulen mit der Handynutzung um?",
+        "Sie verschenken Gratis-Handys an alle.",
+        "Sie haben klare Regeln für den Unterricht.",
+        "Sie verbieten das Fach Informatik."
+      ]
+    ],
+    "signs": [
+      "WLAN-Gastnetzwerk: Zugangsdaten erhalten Sie kostenlos an der Rezeption nach Vorlage Ihres Ausweises.",
+      "Paket-Abholstation: Abholung rund um die Uhr mit dem Abholcode aus der E-Mail möglich.",
+      "EDV-Störung: Wegen Systemupdates sind Online-Überweisungen heute zwischen 23:00 und 04:00 Uhr nicht verfügbar.",
+      "Fotokopierer: Farbkopien kosten 0,20 Euro. Bitte Münzen passend in den Schlitz einwerfen.",
+      "Kunden-Support: Telefonisch erreichbar Montag bis Freitag von 08:00 bis 18:00 Uhr."
+    ],
+    "choices": [
+      "Man kann Pakete 24 Stunden am Tag mit einem Code abholen.",
+      "Den WLAN-Code gibt es an der Rezeption mit Ausweis.",
+      "Heute Nacht kann man von 23:00 bis 04:00 Uhr kein Online-Banking machen.",
+      "Der Telefon-Support ist von Montag bis Freitag erreichbar.",
+      "Farbkopien kosten 20 Cent pro Stück."
+    ]
+  },
+  {
+    "title": "EINKAUFEN, SHOPPING & KONSUM",
+    "sit": [
+      "Melanie sucht einen Unverpackt-Laden, um biologische Lebensmittel ohne Plastikverpackung einzukaufen.",
+      "Robert sucht ein gebrauchtes Herren-Rennrad für die Stadt.",
+      "Herr Sommer möchte hochwertige Lederschuhe reparieren lassen.",
+      "Birgit sucht ein schönes Geburtstagsgeschenk und möchte einen Gutschein für ein Buchgeschäft kaufen.",
+      "Martin möchte seine alten Kinderbücher auf einem Flohmarkt verkaufen."
+    ],
+    "ads": [
+      "Bio-Laden Lose & Lecker: Einkaufen ohne Plastikmüll! Bringen Sie Ihre eigenen Gefäße mit. Nüsse, Getreide, Öle & Gewürze.",
+      "Buchhandlung Thalia: Geschenkgutscheine flexibel online oder im Geschäft kaufen. Das perfekte Geschenk für Leseratten!",
+      "Schuhmacherei Meister Schuster: Professionelle Schuhreparatur, Absatzerneuerung & Lederpflege seit 1985.",
+      "Fahrradbörse: Verkaufe klassisches Herren-Rennrad (Vintage, Rahmengröße 56, neue Reifen). Preis € 220,-.",
+      "Kinderflohmarkt am Festplatz: Standplatz reservieren für Sa 14. Mai. Verkauf von Spielzeug und Kinderbekleidung.",
+      "Supermarkt Ersparnis: Diese Woche 25% Rabatt auf alle Molkereiprodukte und Fruchtsäfte."
+    ],
+    "article": "Nachhaltig Einkaufen: Der Trend zu regionalen und saisonalen Produkten Konsumentinnen und Konsumenten in Österreich legen beim Einkaufen immer größeren Wert auf Nachhaltigkeit und Qualität. Bauernmärkte und regionale Hofläden verzeichnen einen starken Kundenzulauf. Viele Menschen bevorzugen Produkte aus der eigenen Region, da die kurzen Transportwege die Umwelt schonen und die heimische Landwirtschaft unterstützen. Auch in den großen Supermarktketten wächst das Angebot an Bio-Lebensmitteln und saisonalem Gemüse stetig. Laut einer Befragung der Arbeiterkammer sind zwei Drittel der Kunden bereit, für regionale Bio-Produkte etwas mehr Geld auszugeben. Experten raten dazu, beim Einkaufen auf Gütesiegel wie das 'AMA-Biosiegel' oder 'Bio Austria' zu achten.",
+    "questions": [
+      [
+        "Worauf legen immer mehr Menschen in Österreich beim Einkaufen Wert?",
+        "Auf möglichst billige Importware",
+        "Auf Nachhaltigkeit und regionale Qualität",
+        "Auf Plastikverpackungen"
+      ],
+      [
+        "Warum werden regionale Produkte im Artikel besonders positiv bewertet?",
+        "Weil sie immer kostenlos sind.",
+        "Wegen der kurzen Transportwege und Umweltförderung.",
+        "Weil sie länger halten als alles andere."
+      ],
+      [
+        "Wie verändert sich das Angebot in den großen Supermärkten?",
+        "Das Angebot an Bio-Produkten und saisonalem Gemüse wächst.",
+        "Es werden keine frischen Lebensmittel mehr verkauft.",
+        "Supermärkte verkaufen nur noch Kleidung."
+      ],
+      [
+        "Wie viel Prozent der Kunden sind bereit, für Bio-Qualität etwas mehr zu zahlen?",
+        "Genau 10 Prozent",
+        "Zwei Drittel der Kunden",
+        "Niemand"
+      ],
+      [
+        "Welche Empfehlung geben Experten für den Kauf von Bio-Produkten?",
+        "Auf vertrauenswürdige Gütesiegel zu achten",
+        "Nur im Internet zu bestellen",
+        "Kein Gemüse mehr zu essen"
+      ]
+    ],
+    "signs": [
+      "Umtauschgarantie: Wareumtausch innerhalb von 14 Tagen nur mit Original-Kassabon gestattet.",
+      "Kundenkarte: Zeigen Sie Ihre Vorteilskarte vor dem Bezahlvorgang an der Kassa vor.",
+      "Bäckerei Frisch: Sonntagsfrühstück! Jeden Sonntag von 07:00 bis 11:00 Uhr frisch gebackene Brötchen.",
+      "Einkaufszentrum-Parkgarage: Die ersten 90 Minuten parken Sie als Kunde gratis.",
+      "Sonderangebote: Reduzierte Einzelstücke in der Fundgrube im 2. Obergeschoss."
+    ],
+    "choices": [
+      "Die ersten 90 Minuten parkt man im Einkaufszentrum kostenlos.",
+      "Umtausch geht nur innerhalb von 14 Tagen mit Kassenzettel.",
+      "Man muss die Vorteilskarte vor dem Bezahlen zeigen.",
+      "Am Sonntag gibt es von 07:00 bis 11:00 Uhr frisches Gebäck.",
+      "Reduzierte Einzelteile findet man im 2. Stock."
+    ]
+  },
+  {
+    "title": "KULTUR, FESTE & TRADITIONEN",
+    "sit": [
+      "Karin möchte eine Eintrittskarte für ein klassisches Mozarteum-Konzert in Salzburg buchen.",
+      "Christoph sucht einen Tanzkurs für Wiener Walzer vor einer Hochzeitsfeier.",
+      "Familie Hofer möchte eine historische Stadtführung durch das alte Wien mit Guide buchen.",
+      "Sabine sucht ein Kostüm für den Faschingsumzug im Februar.",
+      "Thomas möchte eine gebrauchte Gitarre für Anfänger kaufen."
+    ],
+    "ads": [
+      "Tanzschule Krall: Blitzkurs Wiener Walzer & Discofox für Hochzeitsgäste & Ballbesucher. 2 Samstage je 2 Std.",
+      "Salzburger Schlosskonzerte: Mozart & Haydn im Barocksaal. Tickets ab € 35,- online reservieren.",
+      "Vienna City Tours: Historische Führung durch die Wiener Innenstadt & Hofburg. Täglich 10:30 Uhr ab Stephansplatz.",
+      "Kostümverleih Zauberwelt: Große Auswahl an Faschings- & Theaterkostümen für Erwachsene und Kinder. Miete ab € 15,-.",
+      "Musikinstrumente Shop: Klaviere, Geigen und Blasinstrumente im Sonderangebot.",
+      "Musiker-Börse: Verkaufe Konzertgitarre für Einsteiger (Yamaha C40, inkl. Tasche & Stimmgerät). Preis € 75,-."
+    ],
+    "article": "Die Wiener Kaffeehauskultur: Traditionelles Kulturerbe im Wandel der Zeit Die Wiener Kaffeehauskultur gehört seit 2011 zum immateriellen Kulturerbe der UNESCO. In einem traditionellen Wiener Kaffeehaus geht es nicht nur darum, einen Kaffee zu trinken. Es ist ein Ort der Entschleunigung, an dem Gäste stundenlang bei einem Glas Wasser lesen, arbeiten oder mit Freunden diskutieren können, ohne ein zweites Getränk bestellen zu müssen. Typisch sind die marmorierten Tische, Thonet-Holzstühle und ein großes Angebot an internationalen Zeitungen auf Holzhaltern. Neben klassischen Kaffeespezialitäten wie dem 'Melange' oder dem 'Einspänner' servieren die Kaffeehäuser traditionelle Mehlspeisen wie Sachertorte oder Apfelstrudel. Auch heute bleibt das Kaffeehaus ein beliebter Treffpunkt für Jung und Alt.",
+    "questions": [
+      [
+        "Seit welchem Jahr gehört die Wiener Kaffeehauskultur zum UNESCO-Kulturerbe?",
+        "Seit 1999",
+        "Seit 2011",
+        "Seit 2020"
+      ],
+      [
+        "Was zeichnet den Aufenthalt im klassischen Wiener Kaffeehaus besonders aus?",
+        "Man muss alle 10 Minuten neu bestellen.",
+        "Man kann stundenlang entspannt verweilen und lesen.",
+        "Es gibt nur Stehplätze."
+      ],
+      [
+        "Welches Einrichtungsdetail wird im Text als typisch beschrieben?",
+        "Plastikmöbel und Neonlicht",
+        "Marmortische, Thonet-Stühle und Zeitungen auf Holzhaltern",
+        "Computerbänke"
+      ],
+      [
+        "Welche Kaffeespezialitäten werden im Artikel beispielhaft genannt?",
+        "Espresso Doppio und Cappuccino",
+        "Melange und Einspänner",
+        "Eiskaffee und Latte Macchiato"
+      ],
+      [
+        "Welche bekannten Mehlspeisen isst man gerne im Wiener Kaffeehaus?",
+        "Sachertorte und Apfelstrudel",
+        "Pizza und Croissants",
+        "Donut und Muffin"
+      ]
+    ],
+    "signs": [
+      "Museums-Einlass: Letzter Einlass in die Sonderausstellung jeweils 45 Minuten vor Schließung.",
+      "Theater-Garderobe: Abgabe von Mänteln und großen Taschen an der Garderobe verpflichtend (gebührenfrei).",
+      "Open-Air-Kino: Bei Regen findet die Filmvorführung im überdachten Festsaal statt.",
+      "Konzertsaal: Während der Aufführung ist das Mobiltelefon vollständig auszuschalten.",
+      "Stadtmuseum: Jeden ersten Sonntag im Monat freier Eintritt für Kinder und Jugendliche unter 18 Jahren."
+    ],
+    "choices": [
+      "Am 1. Sonntag im Monat bezahlen Jugendliche unter 18 im Museum nichts.",
+      "Der letzte Einlass in die Ausstellung ist 45 Minuten vor Ende.",
+      "Bei schlechtem Wetter zeigt man den Film im Festsaal.",
+      "Mäntel und große Taschen müssen an der Garderobe abgegeben werden.",
+      "Man muss das Handy während des Konzerts ganz ausschalten."
+    ]
+  },
+  {
+    "title": "BEHÖRDEN, SPRACHEN & AUSBILDUNG",
+    "sit": [
+      "Herr Al-Mansoor sucht ein Übersetzungsbüro für die beglaubigte Übersetzung seiner Geburtsurkunde ins Deutsche.",
+      "Julia sucht einen Vorbereitungskurs für die ÖSD-Prüfung B1 in Graz.",
+      "Frau Bauer möchte ihren alten Führerschein auf das neue Scheckkartenformat umtauschen.",
+      "David sucht eine Nachhilfe für Deutsch Grammatik (A2/B1 Niveau).",
+      "Sandra möchte ein gebrauchtes Wörterbuch Deutsch-Englisch kaufen."
+    ],
+    "ads": [
+      "Übersetzungsbüro Lingua: Gerichtliche & beglaubigte Übersetzungen von Dokumenten, Zeugnissen & Urkunden. Schnell & anerkannt.",
+      "Sprachakademie Steiermark in Graz: ÖSD B1 Prüfungsvorbereitung. Intensivtraining Schreiben & Sprechen. Sa 09–13 Uhr. Start jeden Monat.",
+      "Fahrschule Drive: Schnellkurse für Führerschein Klasse B. Theorie & Praxis in 2 Wochen.",
+      "Bürgerservice Rathaus: Infopoint für Führerscheintausch, Passangelegenheiten und Meldezettel. Termine online buchen!",
+      "Sprach-Börse: Verkaufe PONS Wörterbuch Deutsch-Englisch Premium (neuwertig). Preis € 12,-.",
+      "Deutschlehrerin (BA): Biete qualifizierten Einzelunterricht in Grammatik & Konversation für Niveau A2–B1."
+    ],
+    "article": "Sprachen lernen in Österreich: Effektive Methoden für den Lernerfolg Der Erwerb der deutschen Sprache ist für viele Menschen, die nach Österreich ziehen, der Schlüssel zur erfolgreichen Integration in Beruf und Gesellschaft. Neben regulären Sprachkursen an Volkshochschulen gewinnen moderne Lernmethoden immer mehr an Bedeutung. Experten empfehlen die Kombination aus Unterricht und praktischer Anwendung im Alltag. Das sogenannte 'Sprachtandem', bei dem sich zwei Personen mit unterschiedlicher Muttersprache regelmäßig treffen und abwechselnd in beiden Sprachen unterhalten, erfreut sich großer Beliebtheit. Zudem bieten viele Bibliotheken Sprachcafés an, in denen man in entspannter Atmosphäre Deutsch sprechen üben kann. Regelmäßiges Hören von Deutsch im Radio oder Fernsehen unterstützt den Lernprozess zusätzlich.",
+    "questions": [
+      [
+        "Warum ist das Deutschlernen für Neuzugewanderte in Österreich so wichtig?",
+        "Um kostenlos reisen zu können",
+        "Für die Integration in Beruf und Gesellschaft",
+        "Um Führerscheine zu sparen"
+      ],
+      [
+        "Welche Lernkombination empfehlen Experten für den besten Erfolg?",
+        "Nur Lehrbücher auswendig zu lernen",
+        "Die Kombination aus Unterricht und Alltagspraxis",
+        "Ausschließliches Schlafen beim Lernen"
+      ],
+      [
+        "Wie funktioniert ein sogenanntes 'Sprachtandem'?",
+        "Zwei Personen lernen eine gemeinsame Fremdsprache beim Radfahren.",
+        "Zwei Muttersprachler treffen sich und sprechen abwechselnd in beiden Sprachen.",
+        "Ein Lehrer unterrichtet 50 Schüler gleichzeitig."
+      ],
+      [
+        "Was bieten viele Bibliotheken für Deutschlerner an?",
+        "Gratis Kaffee und Kuchen",
+        "Sprachcafés zum ungezwungenen Sprechen üben",
+        "Kostenlose Laptops"
+      ],
+      [
+        "Welches Medium wird im Text empfohlen, um das Hörverständnis zu verbessern?",
+        "Stumme Videos",
+        "Radio und Fernsehen auf Deutsch",
+        "Englische Popmusik"
+      ]
+    ],
+    "signs": [
+      "Meldeamt Infotheke: Für An- und Abmeldungen des Wohnsitzes ziehen Sie bitte eine Wartenummer am Automaten.",
+      "Prüfungszentrum ÖSD: Bitte bringen Sie zur Identifikation einen gültigen Lichtbildausweis (Pass/Personalausweis) mit.",
+      "Standesamt: Öffnungszeiten für Parteienverkehr nur von Montag bis Donnerstag 08:00–12:00 Uhr.",
+      "Fundamt Stadt Wien: Verlorene Gegenstände können online gesucht oder persönlich abgeholt werden.",
+      "Amtssprachen-Regelung: Anträge sind in deutscher Sprache einzureichen."
+    ],
+    "choices": [
+      "Zur ÖSD-Prüfung muss man einen gültigen Lichtbildausweis mitbringen.",
+      "Beim Meldeamt muss man am Automaten eine Nummer ziehen.",
+      "Das Standesamt hat nur Mo–Do von 08:00 bis 12:00 Uhr geöffnet.",
+      "Anträge bei Behörden müssen auf Deutsch eingereicht werden.",
+      "Verlorene Sachen kann man online suchen oder im Fundamt abholen."
+    ]
+  }
+]

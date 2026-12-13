@@ -24,3 +24,21 @@ test("eight A2 papers include all three modules and validated answer sets",()=>{
  answers[5]="JA";
  assert.equal(review(0,"lesen",answers),null);
 });
+
+test("standalone reading keys, no-match option and speaking cards stay separate from mocks",()=>{
+ const reading=require("../../../web/src/data/osdA2Reading.json");
+ const speaking=require("../../../web/src/data/osdA2Speaking.json");
+ const bank=require("../osdA2ReadingKeys.json");
+ assert.deepEqual([reading.length,speaking.length,bank.length],[8,8,8]);
+ reading.forEach((paper,i)=>{
+  assert.deepEqual([paper.ads.length,paper.sit.length,paper.questions.length,paper.signs.length,paper.choices.length],[6,5,5,5,5]);
+  assert.ok(paper.questions.every(q=>q.length===4&&q.every(Boolean)));
+  assert.notEqual(paper.article,sets[i].article);
+  assert.equal(review(i,"reading-only",bank[i]).points,30);
+  const card=speaking[i];
+  assert.deepEqual([card.intro.length,card.follow.length,card.questions.length,card.cues.length,card.dialog.length],[5,2,4,4,10]);
+  assert.ok(card.speech && card.model && card.plan);
+ });
+ assert.equal(review(0,"lesen",bank[0]),null);
+ assert.equal(review(1,"reading-only",bank[0]),null);
+});

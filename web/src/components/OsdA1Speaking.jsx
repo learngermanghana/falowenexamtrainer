@@ -9,7 +9,7 @@ import {
 import { guides, topics, prompts, scenes } from "../data/osdSpeaking";
 import "./SpeakingExamDesign.css";
 
-function Playback({ onBusy }) {
+export function Playback({ onBusy }) {
   const session = useRef(null);
   const [stream, setStream] = useState(null);
   const [pending, wait] = useState(false);

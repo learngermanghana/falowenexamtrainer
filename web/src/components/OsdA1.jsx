@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import OsdListening, { requestListening } from "./OsdListening";
 import readingSets from "../data/osdA1Reading.json";
+import a2Reading from "../data/osdA2Reading.json";
 import a2Sets from "../data/osdA2.json";
 import mockSets from "../data/osdA1.json";
 import "./OsdA1.css";
@@ -17,7 +18,7 @@ const a2Modules = {
   speaking: ["Sprechen", 15, 25],
 };
 const letters = "ABCDEF";
-function Timer({ start, minutes }) {
+export function Timer({ start, minutes }) {
   const [now, tick] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => tick(Date.now()), 1000);
@@ -46,7 +47,9 @@ function Reading({ paper, answers, change, result }) {
         >
           <option value="">—</option>
           {options.map((v) => (
-            <option key={v}>{v}</option>
+            <option key={v} value={v}>
+              {v === "X" ? "X · Keine passende Anzeige" : v}
+            </option>
           ))}
         </select>
         {solution && (
@@ -59,8 +62,10 @@ function Reading({ paper, answers, change, result }) {
     <>
       <h3>Aufgabe 1 · Anzeigen zuordnen</h3>
       <p>
-        Welche Anzeige passt? Verwenden Sie jede Nummer nur einmal. Eine Anzeige
-        bleibt übrig.
+        Welche Anzeige passt? Verwenden Sie jede Nummer nur einmal.{" "}
+        {paper.noMatch
+          ? "Für eine Person passt keine Anzeige. Wählen Sie dann X."
+          : "Eine Anzeige bleibt übrig."}
       </p>
       <div className="za-grid">
         {paper.ads.map((ad, i) => (
@@ -72,7 +77,11 @@ function Reading({ paper, answers, change, result }) {
         ))}
       </div>
       {paper.sit.map((s, i) =>
-        question(letters[i] + " · " + s, i, Array.from("123456")),
+        question(
+          letters[i] + " · " + s,
+          i,
+          Array.from(paper.noMatch ? "123456X" : "123456"),
+        ),
       )}
       {paper.article ? (
         <>
@@ -316,12 +325,20 @@ export default function OsdPractice({
   const doneCount = (record, index) =>
     skillsFor(index).filter((s) => record?.[s]?.result).length;
   const readingOnly = section === "lesen";
-  const sets = a2 ? a2Sets : readingOnly ? readingSets : mockSets;
+  const sets = readingOnly
+    ? a2
+      ? a2Reading
+      : readingSets
+    : a2
+      ? a2Sets
+      : mockSets;
   const listeningOnly = !a2 && section === "horen";
   const key =
     uid &&
     (a2
-      ? "falowen:osd:A2:" + (individual ? section : "mock") + ":v1:"
+      ? readingOnly
+        ? "falowen:osd:A2:reading:v2:"
+        : "falowen:osd:A2:" + (individual ? section : "mock") + ":v1:"
       : listeningOnly
         ? "falowen:osd:A1:listening:v1:"
         : readingOnly
@@ -395,7 +412,7 @@ export default function OsdPractice({
           },
           body: JSON.stringify({
             index,
-            section: !a2 && readingOnly ? "reading-only" : skill,
+            section: readingOnly ? "reading-only" : skill,
             answers: skill === "lesen" ? answers : [],
           }),
         },
@@ -443,18 +460,20 @@ export default function OsdPractice({
         </h2>
         {!active && (
           <p>
-            {a2
-              ? individual
-                ? modules[section][1] +
-                  " Min. · " +
-                  modules[section][2] +
-                  " Punkte · Aufgaben aus den Modellsätzen, separater Fortschritt"
-                : "Lesen 30 Min. · Schreiben 30 Min. · Sprechen ca. 10–15 Min."
-              : listeningOnly
-                ? "3 Aufgaben · 15 Fragen · 30 Punkte"
-                : readingOnly
-                  ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
-                  : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
+            {a2 && readingOnly
+              ? "3 Aufgaben · 30 Minuten · 30 Punkte · Übungsziel 15 Punkte"
+              : a2
+                ? individual
+                  ? modules[section][1] +
+                    " Min. · " +
+                    modules[section][2] +
+                    " Punkte · Aufgaben aus den Modellsätzen, separater Fortschritt"
+                  : "Lesen 30 Min. · Schreiben 30 Min. · Sprechen ca. 10–15 Min."
+                : listeningOnly
+                  ? "3 Aufgaben · 15 Fragen · 30 Punkte"
+                  : readingOnly
+                    ? "3 Aufgaben · 25 Minuten · 30 Punkte · Übungsziel 15 Punkte"
+                    : "Lesen 25 Min. · Schreiben 20 Min. · Sprechen ca. 10 Min. · Hören in Modellsatz 1"}
           </p>
         )}
       </header>
