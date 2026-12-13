@@ -1,0 +1,274 @@
+[
+  {
+    "ads": [
+      "1",
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "yn": [
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Ricardo",
+      "Österreich / Graz",
+      "Zug",
+      "Doppelzimmer",
+      "Kreditkarte"
+    ],
+    "example": "Liebe Rafaela,\nvielen Dank für deine Einladung! Ich komme am Freitag um 14:30 Uhr an. Ich möchte eine Woche bleiben und bringe meinen\nBruder mit. Wir freuen uns schon sehr!\nLiebe Grüße,\n[Dein Name]",
+    "pic": "Bild A: Ein Mann und eine Frau sitzen im Restaurant an einem Tisch und bestellen Essen bei der Kellnerin.",
+    "dialog": "Ich hätte gern eine Suppe und ein Glas Wasser. Kann ich bitte bezahlen?",
+    "signs": [
+      "D",
+      "B",
+      "C",
+      "A",
+      "F"
+    ]
+  },
+  {
+    "ads": [
+      "3",
+      "1",
+      "5",
+      "2",
+      "6"
+    ],
+    "yn": [
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "3 Personen",
+      "10. August",
+      "17. August",
+      "PKW / Auto",
+      "Barzahlung vor Ort"
+    ],
+    "example": "Lieber Thomas,\n\n ich feiere am Samstag meinen Geburtstag! Die Party beginnt um 15:00 Uhr im Stadtpark.\n Kannst du bitte Salat oder Kuchen mitbringen? Ich freue mich auf dich!\n\n Viele Grüße,\n Maria",
+    "pic": "Ein Cafe im Freien. Zwei Personen trinken Kaffee und essen Kuchen. Sommerliches Wetter.",
+    "dialog": "Bestellung im Cafe: 'Guten Tag! Ich hätte gerne einen Cappuccino und ein Stück Apfelkuchen, bitte.'",
+    "signs": [
+      "A",
+      "E",
+      "C",
+      "F",
+      "B"
+    ]
+  },
+  {
+    "ads": [
+      "4",
+      "2",
+      "6",
+      "1",
+      "3"
+    ],
+    "yn": [
+      "JA",
+      "NEIN",
+      "NEIN",
+      "JA",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Einzelzimmer",
+      "03. November",
+      "05. November",
+      "Inklusive Frühstück",
+      "HOTEL-315"
+    ],
+    "example": "Sehr geehrte Frau Meyer,\n\n leider bin ich krank und habe Fieber. Ich kann morgen nicht zum Unterricht kommen. Was sind die\n Hausaufgaben für nächste Woche?\n\n Mit freundlichen Grüßen,\n Jan Kowalski",
+    "pic": "Ein Supermarkt. Eine Frau steht an der Kasse und bezahlt ihren Einkauf.",
+    "dialog": "Einkaufssituation: 'Entschuldigung, wo finde ich das Mineralwasser?' — 'Gleich dort drüben im Regal 3.'",
+    "signs": [
+      "B",
+      "A",
+      "D",
+      "C",
+      "F"
+    ]
+  },
+  {
+    "ads": [
+      "2",
+      "5",
+      "1",
+      "4",
+      "6"
+    ],
+    "yn": [
+      "JA",
+      "JA",
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Kompaktklasse / PKW",
+      "12. September",
+      "16. September",
+      "Nein",
+      "FR-982341-A"
+    ],
+    "example": "Guten Tag,\n\n ich komme am Freitag erst um 22:30 Uhr an. Wie bekomme ich meinen Zimmerschlüssel? Reservieren\n Sie bitte auch einen Parkplatz für mein Auto.\n\n Herzliche Grüße,\n Sophie Martin",
+    "pic": "Ein Bahnsteig am Bahnhof. Menschen mit Koffern warten auf den Zug.",
+    "dialog": "Fahrkartenkauf: 'Eine Fahrkarte nach Salzburg einfach, bitte. Wann fährt der nächste Zug?'",
+    "signs": [
+      "A",
+      "C",
+      "D",
+      "F",
+      "B"
+    ]
+  },
+  {
+    "ads": [
+      "3",
+      "1",
+      "5",
+      "2",
+      "6"
+    ],
+    "yn": [
+      "JA",
+      "JA",
+      "JA",
+      "NEIN",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Deutsch A1.2 Abendkurs",
+      "15. Oktober",
+      "Deutsch A1.1",
+      "Student / Ja",
+      "david.smith@example.org"
+    ],
+    "example": "Sehr geehrte Frau Weber,\n\n leider muss ich unseren Termin am Dienstag verschieben, da ich arbeiten muss. Entschuldigen Sie bitte!\n Passt es Ihnen am Donnerstag um 14 Uhr?\n\n Mit freundlichen Grüßen,\n David Smith",
+    "pic": "Ein moderner Büroraum. Mehrere Personen arbeiten an Laptops am Konferenztisch.",
+    "dialog": "Kollegengespräch: 'Kannst du mir bitte beim Ausdrucken dieser Dokumente helfen?'",
+    "signs": [
+      "E",
+      "F",
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  {
+    "ads": [
+      "4",
+      "1",
+      "5",
+      "2",
+      "6"
+    ],
+    "yn": [
+      "JA",
+      "JA",
+      "JA",
+      "NEIN",
+      "JA",
+      "JA"
+    ],
+    "form": [
+      "Popova",
+      "Elena",
+      "14.05.1995",
+      "Rumänien",
+      "Hauptstraße 42/8, 1010 Wien"
+    ],
+    "example": "Sehr geehrter Herr Berger,\n\n in meiner Wohnung funktioniert die Heizung nicht mehr und es ist sehr kalt. Bitte schicken Sie schnell\n einen Handwerker! Wann können Sie kommen?\n\n Mit freundlichen Grüßen,\n Elena Popova",
+    "pic": "Ein Schalterraum im Amt. Eine Beamtin spricht mit einer Kundin am Schalter.",
+    "dialog": "Terminvereinbarung: 'Guten Tag! Ich möchte bitte meinen Wohnsitz anmelden. Wann haben Sie einen freien Termin?'",
+    "signs": [
+      "D",
+      "F",
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  {
+    "ads": [
+      "2",
+      "5",
+      "1",
+      "4",
+      "3"
+    ],
+    "yn": [
+      "JA",
+      "NEIN",
+      "JA",
+      "JA",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Tagesfahrt Wachau",
+      "20. Mai",
+      "2 Erwachsene",
+      "Englisch",
+      "Hauptbahnhof Bussteig A"
+    ],
+    "example": "Liebe Sarah,\n\n hast du am Freitag Lust, ins Kino zu gehen? Um 20:00 Uhr läuft ein toller Film. Wollen wir uns um 19:30\n Uhr vor dem Kino treffen?\n\n Liebe Grüße,\n Kenji",
+    "pic": "Eingangsbereich eines Museums. Besucher stehen an der Kasse und kaufen Tickets.",
+    "dialog": "Ticketkauf: 'Zwei Eintrittskarten für Erwachsene für das Museum, bitte. Gibt es einen Studentrabatt?'",
+    "signs": [
+      "C",
+      "B",
+      "E",
+      "F",
+      "A"
+    ]
+  },
+  {
+    "ads": [
+      "1",
+      "4",
+      "6",
+      "3",
+      "5"
+    ],
+    "yn": [
+      "JA",
+      "NEIN",
+      "JA",
+      "JA",
+      "JA",
+      "NEIN"
+    ],
+    "form": [
+      "Fitness & Rücken A1",
+      "3 Monate",
+      "01. September",
+      "Nein / Neukunde",
+      "FIT-109"
+    ],
+    "example": "Hallo Ben,\n\n wollen wir am Sonntag zusammen im Park joggen gehen? Passt es dir um 10:00 Uhr? Wir können uns vor\n meinem Haus treffen.\n\n Bis Sonntag,\n Anna",
+    "pic": "Ein Park im Frühling. Menschen joggen, fahren Fahrrad und spazieren mit Hunden.",
+    "dialog": "Sportpartner verabreden: 'Hallo! Gehst du auch gerne schwimmen? Wollen wir am Samstag ins Hallenbad gehen?'",
+    "signs": [
+      "E",
+      "C",
+      "F",
+      "D",
+      "A"
+    ]
+  }
+]

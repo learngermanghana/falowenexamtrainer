@@ -1628,7 +1628,7 @@ const ExamArea = ({ onBack }) => {
   const { section, practiceLevel = "", sampleId = "" } = useParams();
   const navigate = useNavigate();
   const { level: germanLevel, setLevel: setGermanLevel, accessibleLevels } = useExam();
-  const { studentProfile, user } = useAuth();
+  const { studentProfile, user, idToken } = useAuth();
   const isSwahili = getCampusProgram(studentProfile) === "swahili";
   const swahiliLevelOrder = ["A1","A2","B1"];
   const assignedSwahiliLevel = normalizeCourseLevel(studentProfile?.level);
@@ -1709,7 +1709,7 @@ const ExamArea = ({ onBack }) => {
     { key: "writing", label: t("appNav.examTabs.writing") },
     { key: "speaking", label: t("appNav.examTabs.speaking") },
     { key: "file", label: t("appNav.examTabs.file") },
-  ];
+  ].filter(tab => !(osd && level === "A1" && tab.key === "horen"));
 
   const examHeroConfig = {
     question: {
@@ -1878,7 +1878,7 @@ const ExamArea = ({ onBack }) => {
         ) : null}
       </div>
 
-      {osd ? <OsdRoom key={user?.uid+":"+level+":"+examSection} uid={user?.uid} level={level} section={examSection} navigate={navigate} locked={Boolean(trialExam)} /> : isSwahili ? <SwahiliExamSection level={level} section={examSection} /> : <>
+      {osd ? <OsdRoom idToken={idToken} key={user?.uid+":"+level+":"+examSection} uid={user?.uid} level={level} section={examSection} navigate={navigate} locked={Boolean(trialExam)} /> : isSwahili ? <SwahiliExamSection level={level} section={examSection} /> : <>
       {examSection === "overview" ? <ExamsOverviewPage dateInLevelPicker allowExamStudyPartner={allowExamStudyPartner} /> : null}
       {examSection === "mocks" ? <MockExamLibraryPage /> : null}
       {examSection === "question" ? <QuestionOfDayPage /> : null}
