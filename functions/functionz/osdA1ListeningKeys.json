@@ -1,0 +1,62 @@
+[
+  {
+    "answer": "0",
+    "evidence": "ich möchte bitte ein Ticket für die Straßenbahn kaufen"
+  },
+  {
+    "answer": "1",
+    "evidence": "die S-Bahn nach Linz hat heute leider zehn Minuten Verspätung"
+  },
+  {
+    "answer": "2",
+    "evidence": "Gehen Sie einfach geradeaus und dann links bei der Apotheke"
+  },
+  {
+    "answer": "0",
+    "evidence": "Setzen Sie sich bitte kurz ins Wartezimmer"
+  },
+  {
+    "answer": "1",
+    "evidence": "treffen wir uns heute Nachmittag im Park zum Kaffee trinken"
+  },
+  {
+    "answer": "Samstag",
+    "evidence": "Können wir uns stattdessen am Samstag treffen?"
+  },
+  {
+    "answer": "14 Uhr",
+    "evidence": "aber um vierzehn Uhr habe ich Zeit."
+  },
+  {
+    "answer": "vor dem Haus",
+    "evidence": "Wir treffen uns direkt vor dem Haus."
+  },
+  {
+    "answer": "Personalausweis",
+    "evidence": "Bringen Sie bitte noch Ihren Personalausweis mit."
+  },
+  {
+    "answer": "0676 554321",
+    "evidence": "unter der Nummer 0676 554321."
+  },
+  {
+    "answer": "0",
+    "evidence": "Jedes Wochenende gehe ich dorthin zum Joggen."
+  },
+  {
+    "answer": "1",
+    "evidence": "Dort gibt es jeden Monat eine neue Ausstellung über alte Kunst."
+  },
+  {
+    "answer": "2",
+    "evidence": "Ich schaue mir dort am liebsten amerikanische Actionfilme an"
+  },
+  {
+    "answer": "0",
+    "evidence": "Dort trinke ich jeden Nachmittag einen großen Cappuccino und lese ein spannendes Buch."
+  },
+  {
+    "answer": "1",
+    "evidence": "weil ich leidenschaftlicher Schwimmer bin."
+  }
+]

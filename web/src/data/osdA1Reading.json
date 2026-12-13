@@ -1,0 +1,394 @@
+[
+  {
+    "title": "Alltag & Freizeit",
+    "ads": [
+      "Kino City Park Samstagabend: Neuer Actionfilm ab 20:00 Uhr. Studentenkarten um 7 Euro! Kontakt/Info: www.kinocity.at | Tel: 01/40022 ",
+      "Fahrrad-Börse Wien Gebrauchte Damen- und Herrenräder ab 45 Euro. Öffnungszeiten: Sa 9-14 Uhr. Kontakt/Info: Praterstraße 12 | Tel: 0660/112233 ",
+      "Sprachenzentrum Intensiv Deutschkurse von A1 bis C1. Kurse Montag bis Freitag am Vormittag. Kontakt/Info: info@sprachen-wien.at ",
+      "See-Hotel Sonnenblick Wochenend-Angebot: 2 Nächte mit Frühstück am Wörthersee nur 120 Euro. Kontakt/Info: www.seehotel-sonne.at ",
+      "Möbel Second-Hand Tische, Stühle, Sofas und Schränke gut erhalten & günstig zu verkaufen. Kontakt/Info: Wiener Straße 45, Linz ",
+      "Wochenend-Deutschkurs A1/A2 Perfekt für Berufstätige! Samstag & Sonntag 09:00 - 13:00 Uhr. Kontakt/Info: Volkshochschule Wien-Nord"
+    ],
+    "sit": [
+      "Frau Huber möchte am Wochenende einen Deutschkurs besuchen.",
+      "Herr Schmidt sucht ein altes Fahrrad für die Stadt.",
+      "Maria möchte am Samstagabend ins Kino gehen.",
+      "Peter sucht günstige Möbel für seine neue Wohnung.",
+      "Familie Bauer möchte ein Wochenende am See verbringen."
+    ],
+    "texts": [
+      [
+        "Supermarkt Öffnungszeiten SUPERMARKT FRISCH & GUT Unsere Öffnungszeiten im Dezember: Montag bis Freitag: 07:30 – 19:30 Uhr Samstag: 07:30 – 18:00 Uhr. Am Sonntag, 24. Dezember (Heiliger Abend) haben wir von 08:00 bis 12:00 Uhr geöffnet!",
+        "Der Supermarkt hat jeden Samstag bis 19:30 Uhr geöffnet.",
+        "Am 24. Dezember kann man am Vormittag einkaufen."
+      ],
+      [
+        "Stadtbibliothek Graz STADTBIBLIOTHEK GRAZ – BENÜTZUNGSORDNUNG Die Rückgabe von Büchern und Medien ist auch außerhalb der Öffnungszeiten möglich. Nutzen Sie bitte die blaue Rückgabebox vor dem Haupteingang. Verlängerungen sind online unter www.bibliothek-graz.at möglich.",
+        "Bücher kann man nur während der Öffnungszeiten zurückgeben.",
+        "Man kann die Leihfrist der Bücher im Internet verlängern."
+      ],
+      [
+        "Freibad Parkbad PARKBAD KLAGENFURT Tageskarte Erwachsene: € 6,50 | Kinder (6-14 J.): € 3,00. Familienkarte (2 Erwachsene + 2 Kinder): € 15,00. Bei Regen bleibt das Freibad geschlossen! Restaurant täglich geöffnet von 10 bis 20 Uhr.",
+        "Kinder unter 6 Jahren zahlen € 3,00.",
+        "Wenn es regnet, ist das Freibad zu."
+      ]
+    ],
+    "signs": [
+      "AUFZUG IM BRANDFALL NICHT BENÜTZEN!",
+      "HALTEVERBOT – AUSGENOMMEN LIEFERVERKEHR",
+      "RUHEZONE – BITTE HANDY STUMMSCHALTEN!",
+      "KASSE 2 – BITTE BAR ZAHLEN",
+      "ZUTRITT NUR FÜR MITARBEITER"
+    ],
+    "choices": [
+      "Im Falle eines Brandes muss man die Treppe nehmen.",
+      "Fremde Personen dürfen diesen Raum nicht betreten.",
+      "Hier darf man nicht laut telefonieren.",
+      "Parken ist nur zum Be- und Entladen von Waren erlaubt.",
+      "An dieser Kasse ist keine Kartenzahlung möglich."
+    ]
+  },
+  {
+    "title": "Wohnen & Haushalt",
+    "ads": [
+      "Saubere Wohnung – Blitzblank Biete zuverlässige Reinigung von Wohnungen und Büros. 15€/Stunde. Termine flexibel. Kontakt/Info: Kontakt: Frau Elena, Tel: 0676/554433 ",
+      "Wohnung Graz-Zentrum Schöne 3-Zimmer-Wohnung, 75m², Balkon, Einbauküche, Miete: 780 € inkl. Betriebskosten. Kontakt/Info: Immobilien Graz, Tel: 0316/88990 ",
+      "Umzugsexpress Pro Ihr Partner für Möbeltransporte, Umzüge und Entrümpelungen in ganz Österreich. Günstige Festpreise! Kontakt/Info: www.umzug-express.at ",
+      "Mathe-Nachhilfe AHS/MS Erfahrene Studentin gibt Nachhilfe in Mathematik für alle Schulstufen. Komme gerne nach Hause. Kontakt/Info: Tel: 0650/998877 ",
+      "Garten-Oase Terrassenmöbel Holztisch mit 4 Stühlen für den Garten, sehr guter Zustand, nur 80 Euro abzugeben. Kontakt/Info: Abholung in Linz-Urfahr ",
+      "Garconniere zu vermieten Gemütliche 1-Zimmer-Wohnung, 30m², ideal für Studenten, nahe Universität. Kontakt/Info: Tel: 0316/11223"
+    ],
+    "sit": [
+      "Herr Novak sucht eine 3-Zimmer-Wohnung mit Balkon in Graz.",
+      "Frau Weber braucht eine Putzhilfe für 3 Stunden pro Woche.",
+      "Jan sucht gebrauchte Gartenmöbel für die Terrasse.",
+      "Familie Berger braucht Hilfe beim Möbeltransport für ihren Umzug.",
+      "Anna sucht Nachhilfe in Mathematik für ihre Tochter (12 Jahre)."
+    ],
+    "texts": [
+      [
+        "Hausordnung Mülltrennung HAUSORDNUNG – MÜLLTRENNUNG Liebe Mieter! Bitte werfen Sie Altpapier nur in die rote Tonne und Plastikflaschen in die gelbe Tonne. Restmüll gehört in die schwarze Tonne. Sperrmüll darf nicht im Hof abgestellt werden!",
+        "Altpapier kommt in die schwarze Tonne.",
+        "Man darf alten Sperrmüll nicht einfach im Hof lassen."
+      ],
+      [
+        "Waschküche Benützungszeiten BENÜTZUNG DER WASCHKÜCHE Die Waschküche kann von Montag bis Samstag von 07:00 bis 21:00 Uhr genutzt werden. Sonntags und an Feiertagen ist das Waschen strengstens verboten!",
+        "Am Sonntag darf man ab 07:00 Uhr waschen.",
+        "Unter der Woche kann man bis 21:00 Uhr waschen."
+      ],
+      [
+        "Fundbüro Wohnanlage HAUSVERWALTUNG INFORMION Im Stiege 2 Keller wurde ein Schlüsselbund gefunden. Der Eigentümer kann die Schlüssel im Büro der Hausverwaltung abholen (Mo-Fr 8-12 Uhr).",
+        "Jemand hat im Keller Schlüssel gefunden.",
+        "Das Büro der Hausverwaltung hat am Samstag geöffnet."
+      ]
+    ],
+    "signs": [
+      "HUNDE AN DIE LEINE NEHMEN!",
+      "SMOKING AREA / RAUCHERZONE",
+      "KEIN TRINKWASSER",
+      "AUSGANG NUR IM NOTFALL",
+      "BITTE SCHUHE AUSZIEHEN"
+    ],
+    "choices": [
+      "Hunde müssen im Areal an der Leine geführt werden.",
+      "Dieses Wasser darf man nicht trinken.",
+      "Diese Tür darf normal nicht benutzt werden.",
+      "Man muss vor dem Betreten die Schuhe ausziehen.",
+      "Nur an dieser Stelle ist das Rauchen gestattet."
+    ]
+  },
+  {
+    "title": "Gesundheit & Medizin",
+    "ads": [
+      "Zahnambulatorium Salzburg Notdienst für Zahnbehandlungen jeden Samstag und Sonntag von 09:00 bis 14:00 Uhr. Kontakt/Info: Salzburg-Zentrum | Tel: 0662/443322 ",
+      "Apotheke am Hauptbahnhof Nacht- und Wochenenddienst! Wir haben täglich 24 Stunden für Sie geöffnet. Kontakt/Info: Bahnhofplatz 3, Salzburg ",
+      "Yoga & Balance Studio Yoga für Einsteiger: Jeden Dienstag & Donnerstag von 18:30 bis 19:45 Uhr. Schnupperstunde gratis! Kontakt/Info: www.yogabalance.at ",
+      "Fit & Flex Gym Ihr Fitnessstudio in der Stadt. Monatlich kündbar, keine Bindung! Trainieren ab 29€/Monat. Kontakt/Info: www.fitflex.at ",
+      "Massagepraxis Wohlbefinden Klassische Massagen & Sportmassagen. Gutscheine online bestellen und sofort ausdrucken. Kontakt/Info: www.massage-wohlbefinden.at ",
+      "Laufgruppe für Senioren Treffpunkt jeden Mittwoch 10:00 Uhr im Stadtpark. Keine Anmeldung erforderlich. Kontakt/Info: Stadtpark Salzburg"
+    ],
+    "sit": [
+      "Frau Lang sucht am Samstagabend eine offene Apotheke in Salzburg.",
+      "Herr Braun möchte am Samstag einen Zahnarzttermin bekommen.",
+      "Sandra sucht einen Yoga-Kurs für Anfänger am Abend.",
+      "Markus möchte einen Gutschein für eine Entspannungsmassage kaufen.",
+      "Lisa sucht ein Fitnessstudio ohne lange Vertragsbindung."
+    ],
+    "texts": [
+      [
+        "Arztpraxis Urlaub PRAXIS DR. MED. KARRER – ALLGEMEINMEDIZIN Unsere Praxis bleibt von 15. bis 29. August wegen Urlaub geschlossen. Vertretung in dringenden Fällen: Dr. Med. Weber, Hauptstraße 14, Tel: 01/334455.",
+        "Dr. Karrer arbeitet Ende August ganz normal.",
+        "Bei Notfällen kann man zu Dr. Weber gehen."
+      ],
+      [
+        "Rezeptbestellung REZEPT-SERVICE PRAXIS DR. KARRER Dauermedikation können Sie per E-Mail bestellen: rezept@dr-karrer.at. Die Rezepte liegen am nächsten Werktag ab 11:00 Uhr in der Apotheke bereit.",
+        "Man kann Rezepte per E-Mail bestellen.",
+        "Die Rezepte kann man sofort nach 5 Minuten abholen."
+      ],
+      [
+        "Krankenhaus Besuchszeiten LADENZENTRUM & KRANKENHAUS LINZ Besuchszeiten Allgemeinstation: Täglich von 14:00 bis 18:00 Uhr. Maximal 2 Besucher pro Patient gleichzeitig gestattet. Maskenempfehlung auf allen Stationen.",
+        "Man darf Patienten auch vormittags um 10 Uhr besuchen.",
+        "Es dürfen höchstens 2 Besucher gleichzeitig am Bett sein."
+      ]
+    ],
+    "signs": [
+      "DESINFEKTION – BITTE HÄNDE DESINFIZIEREN",
+      "ERSTE HILFE KASTEN / SANITÄTSRAUM",
+      "ZUTRITT NUR MIT MUNDSCHUTZ",
+      "RÖNTGENRAUM – SCHWANGERE BITTE VOR DEM BETRETEN MELDEN!",
+      "APOTHEKEN-NACHTGLOCKE HIER DRÜCKEN"
+    ],
+    "choices": [
+      "Schwengere Frauen müssen das Personal informieren.",
+      "Man soll sich hier die Hände reinigen.",
+      "Nachts muss man hier läuten, um bedient zu werden.",
+      "Hier findet man Verbandsmaterial bei Verletzungen.",
+      "Man muss eine Maske tragen."
+    ]
+  },
+  {
+    "title": "Reisen & Verkehr",
+    "ads": [
+      "Sparschiene Österreich Fahren Sie mit der Bahn von Wien nach Innsbruck schon ab 19,90 Euro! Jetzt online buchen. Kontakt/Info: www.oebb.at/sparschiene ",
+      "Hotel Kaiserhof Wien Zentral gelegenes 3-Sterne-Hotel nahe Stephansplatz. Reichhaltiges Frühstücksbuffet inklusive! Kontakt/Info: www.kaiserhof-wien.at ",
+      "Fahrradverleih Green-Bike Stadträder, E-Bikes und Kinderräder tageweise günstig mieten. Helme kostenlos dazu. Kontakt/Info: Bahnhofplatz 1, Klagenfurt ",
+      "Lost & Found / ÖBB Fundservice Haben Sie etwas im Zug verloren? Melden Sie den Verlust online oder besuchen Sie unseren Schalter. Kontakt/Info: www.oebb.at/fundservice ",
+      "Busreisen Austria Tour Tagesfahrt in die schöne Wachau inklusive Schifffahrt und Reiseleitung nur 49 Euro. Kontakt/Info: www.busreisen-austria.at ",
+      "Mietwagen Discount Autos ab 25 Euro pro Tag inkl. Vollkasko. Abholung am Flughafen Wien. Kontakt/Info: www.mietwagen-discount.at"
+    ],
+    "sit": [
+      "Herr Steiner sucht eine günstige Zugfahrkarte von Wien nach Innsbruck.",
+      "Familie Klein sucht ein gemütliches Hotel mit Frühstück im Zentrum von Wien.",
+      "Klaus möchte für seinen Urlaub am See ein Fahrrad mieten.",
+      "Frau Hofer hat ihren Koffer am Bahnhof vergessen und sucht das Fundbüro.",
+      "Eva sucht einen organisierten Tagesausflug mit dem Bus in die Wachau."
+    ],
+    "texts": [
+      [
+        "Fahrplanänderung Bahn ÖBB FAHRPLAN-INFORMATION Wegen Bauarbeiten fahren von 10. bis 12. Mai keine Züge zwischen Linz Hbf und Wels Hbf. Es wird ein Schienenersatzverkehr mit Bussen eingerichtet. Die Busse fahren vor dem Bahnhofsvorplatz ab.",
+        "Zwischen Linz und Wels fahren im Mai 3 Tage lang Busse statt Züge.",
+        "Die Ersatzbusse fahren direkt am Bahnsteig 1 ab."
+      ],
+      [
+        "Parkgarage Tarife PARKGARAGE STADTMITTE Tarife: Die erste Stunde ist kostenlos! Jede weitere angefangene Stunde: € 2,50. Tagesmaximum: € 18,00. Bei Verlust des Parktickets wird eine Gebühr von € 30,00 verrechnet.",
+        "Das Parken in der ersten Stunde kostet nichts.",
+        "Ein verlorenes Ticket kostet 18 Euro."
+      ],
+      [
+        "Flughafen Gepäck FLUGHAFEN WIEN – HANDGEPÄCK Im Handgepäck sind Flüssigkeiten nur in Behältern bis maximal 100 ml erlaubt. Alle Behälter müssen in einem transparenten, wiederverschließbaren 1-Liter-Plastikbeutel befördert werden.",
+        "Man darf eine 1-Liter-Wasserflasche im Handgepäck mitnehmen.",
+        "Flüssigkeitsbehälter müssen in einer Plastiktasche sein."
+      ]
+    ],
+    "signs": [
+      "GLEISWECHSEL – ZUG FÄHRT HEUTE VON GLEIS 4",
+      "FAHRKARTEN VOR EINTRITT ENTWERTHEN!",
+      "GEPÄCKAUFBEWAHRUNG / SCHLIESSFÄCHER",
+      "TAXISTANDPLATZ – TAXI CALL HIER",
+      "INFORMATIONS-SCHALTER ÖBB"
+    ],
+    "choices": [
+      "Hier kann man Koffer gegen Gebühr einsperren.",
+      "Hier kann man ein Taxi nehmen.",
+      "Man muss sein Ticket vor der Fahrt abstempeln.",
+      "Hier bekommen Passagiere Auskunft und Hilfe.",
+      "Der Zug kommt nicht auf dem normalen Bahnsteig an."
+    ]
+  },
+  {
+    "title": "Arbeit & Ausbildung",
+    "ads": [
+      "Restaurant Zur Post Suchen engagierte Servicekraft (m/w/d) für Abendschichten (18-22 Uhr), 20 Std./Woche. Kontakt/Info: Bewerbung an: info@zurpost-wien.at ",
+      "EDV-Einsteigerkurs Lernen Sie Grundlagen von MS Word, Excel und E-Mail. Jeden Mittwoch 17:00-19:00 Uhr. Kontakt/Info: Volkshochschule Linz | www.vhs-linz.at ",
+      "Sommerakademie Deutsch A2 Intensivkurs im Juli: Montag bis Freitag 08:30-12:00 Uhr. Kleine Gruppen! Kontakt/Info: Sprachschule Aktiv, Graz ",
+      "Praktikumsplatz Büromanagement Wir bieten interessantes Praktikum (1 Monat) für Studenten/Schüler in unserer Verwaltung. Kontakt/Info: Office Solutions GmbH, Innsbruck ",
+      "Bewerbungs-Coaching Profi Wir erstellen Ihren perfekten Lebenslauf und Ihr Bewerbungsschreiben. Schnell & professionell. Kontakt/Info: www.bewerbungsprofi.at ",
+      "Lehrstelle Einzelhandel Verkäufer-Lehrling ab September gesucht. Vollzeit 38,5 Stunden. Kontakt/Info: Supermarkt Kette Austria"
+    ],
+    "sit": [
+      "Herr Miller sucht einen Teilzeitjob als Kellner am Abend.",
+      "Frau Popova möchte einen Computerkurs für Anfänger besuchen.",
+      "David sucht einen Intensiv-Deutschkurs Niveau A2 im Sommer.",
+      "Julia sucht ein 4-wöchiges Praktikum im Bereich Büroorganisation.",
+      "Herr Eder sucht professionelle Hilfe beim Schreiben seines Lebenslaufs."
+    ],
+    "texts": [
+      [
+        "Kantine Öffnungszeiten BETRIEBSKANTINE MITTAGESSEN Mittagstisch täglich von 11:30 bis 13:30 Uhr. Menü A (Fleisch/Fisch): € 5,80 | Menü B (Vegetarisch): € 4,90. Bezahlung ausschließlich mit dem Mitarbeiterausweis möglich!",
+        "In der Kantine kann man nicht mit Bargeld bezahlen.",
+        "Das vegetarische Menü ist teurer als das Fleischmenü."
+      ],
+      [
+        "Zeiterfassung Büro MITARBEITER-INFORMATION ZEITERFASSUNG Bitte vergessen Sie nicht, sich bei Ankunft und Verlassen des Gebäudes am Terminal einzustempeln. Die Mittagspause (mindestens 30 Minuten) wird automatisch abgezogen.",
+        "Man muss die Stempelkarte beim Kommen und Gehen benützen.",
+        "Die Mittagspause muss mindestens eine Stunde dauern."
+      ],
+      [
+        "Mitarbeiter Parkplatz PARKPLATZREGELUNG FIRMENGELÄNDE Die Parkplätze in Zone A sind reserviert für Kunden. Mitarbeiter parken kostenlos in Zone B. Bitte legen Sie den Mitarbeiterausweis gut sichtbar hinter die Windschutzscheibe.",
+        "Mitarbeiter dürfen überall parken.",
+        "Der Ausweis muss im Auto sichtbar liegen."
+      ]
+    ],
+    "signs": [
+      "HELM- UND SICHERHEITSSCHUHPFLICHT!",
+      "KANTINE / CAFETERIA ZWEITER STOCK",
+      "BESUCHERMELDUNG BEIM EMPFANG",
+      "RAUCHEN AUF DEM FIRMENGELÄNDE VERBOTEN",
+      "STEMPELTERMINAL UND ZEITERFASSUNG"
+    ],
+    "choices": [
+      "Man muss Schutzkleidung auf dem Gelände tragen.",
+      "Das Rauchen ist hier nicht gestattet.",
+      "Mitarbeiter buchen hier ihre Arbeitszeit.",
+      "Gäste müssen sich zuerst bei der Information anmelden.",
+      "Hier gibt es Essen und Getränke im 2. Stock."
+    ]
+  },
+  {
+    "title": "Einkaufen & Shopping",
+    "ads": [
+      "Schuhhaus Step-In SALE Großer Winterschlussverkauf! Alle Stiefel und Winterschuhe bis zu 50% reduziert. Kontakt/Info: Landstraße 33, Linz ",
+      "Kinder-Second-Hand Zwerg Gut erhaltene Baby- und Kinderkleidung sowie Spielzeug zu kleinen Preisen. Kontakt/Info: Graben 10, Graz | Mo-Fr 9-18 Uhr ",
+      "Bio-Bäckerei Kornblume Täglich frisches Vollkorn- und Bio-Brot aus eigenen Zutaten. Auch sonntags 8-12 Uhr geöffnet! Kontakt/Info: www.bio-kornblume.at ",
+      "Riesen-Flohmarkt Jeden Sonntag von 07:00 bis 14:00 Uhr auf dem Stadion-Parkplatz. Stöbern und Schnäppchen finden! Kontakt/Info: Stadionplatz 1, Wien ",
+      "Handy-Doktor Express Displayschaden? Akku defekt? Wir reparieren Handys aller Marken innerhalb von 1 Stunde! Kontakt/Info: Mariahilfer Straße 88, Wien ",
+      "Juwelier & Uhren Glanz Verkauf und Reparatur von edlem Schmuck und Markenuhren. Kontakt/Info: Herrengasse 5, Graz"
+    ],
+    "sit": [
+      "Frau Fischer sucht günstig reduzierte Winterschuhe.",
+      "Herr Hofmann sucht gebrauchte Kinderbekleidung.",
+      "Sabine sucht eine Bäckerei, die frisches Bio-Brot anbietet.",
+      "Stefan möchte am Sonntagnachmittag auf einen Flohmarkt gehen.",
+      "Anna sucht ein Reparatur-Service für ihr defektes Smartphone."
+    ],
+    "texts": [
+      [
+        "Umtauschbedingungen KUNDEN-INFORMATION UMTAUSCH Gefällt der Artikel nicht? Sie können ungetragene Ware innerhalb von 14 Tagen gegen Vorlage des Kassenbons umtauschen. Reduzierte Schnäppchenware ist vom Umtausch ausgeschlossen!",
+        "Man kann Kleidung ohne Kassenbon umtauschen.",
+        "Aktionsware im Ausverkauf kann man nicht umtauschen."
+      ],
+      [
+        "Kundenservice Reklamation KUNDENSERVICE & SCHALTER Gutscheinkauf, Tax-Free-Formulare und Reklamationen erledigen Sie bitte im 3. Obergeschoss beim Infopoint neben den Rolltreppen.",
+        "Der Infopoint befindet sich im Erdgeschoss.",
+        "Im 3. Stock kann man Geschenkgutscheine kaufen."
+      ],
+      [
+        "Gutschein Gültigkeit EINKAUFSGUTSCHEIN ATRIO Dieser Einkaufsgutschein im Wert von € 50,00 ist in allen 80 Geschäften des Einkaufszentrums gültig. Die Einlösefrist beträgt 3 Jahre ab Ausstellungsdatum. Keine Barablöse möglich.",
+        "Der Gutschein gilt nur in einem einzigen Geschäft.",
+        "Der Gutschein ist 3 Jahre lang gültig."
+      ]
+    ],
+    "signs": [
+      "UMKLEIDEKABINEN – MAXIMAL 3 KLEIDUNGSSTÜCKE!",
+      "SONDERANGEBOT / -30% AUF ALLES",
+      "KASSE 1 GESCHLOSSEN – BITTE KASSE 2 NÜTZEN",
+      "VIDEOÜBERWACHT! DIEBSTAHL WIRD ANGEZEIGT.",
+      "LEEREN EINKAUFSWAGEN HIER ABSTELLEN"
+    ],
+    "choices": [
+      "Hier kann man aktuell nicht bezahlen.",
+      "Man darf nur 3 Teile zum Anprobieren mitnehmen.",
+      "Die Waren sind heute günstiger.",
+      "Platz zum Zurückgeben der Einkaufswagen.",
+      "Der Laden wird mit Kameras kontrolliert."
+    ]
+  },
+  {
+    "title": "Kultur & Gastronomie",
+    "ads": [
+      "Ristorante Bella Italia Original italienische Pizza & Pasta. Tischreservierung online oder telefonisch ab 17:00 Uhr. Kontakt/Info: www.bella-italia-wien.at | Tel: 01/71234 ",
+      "Stadtmuseum Salzburg Jeden ersten Sonntag im Monat FREIER EINTRITT für alle Besucher! Öffnungszeiten 10-18 Uhr. Kontakt/Info: Museumsplatz 1, Salzburg ",
+      "Mozart Ensemble Wien Klassische Konzerte im Wacker-Saal. Karten samstags und sonntags ab 25 Euro online buchen. Kontakt/Info: www.mozart-konzerte.at ",
+      "Tanzschule Step & Dance Gesellschaftstanzkurse für Paare: Wiener Walzer, Foxtrott & Salsa. Start immer am Monatsersten. Kontakt/Info: www.tanzschule-step.at ",
+      "Free Walking Tour Innsbruck Entdecken Sie die Altstadt mit unseren Guides! Täglich 11:00 Uhr ab Goldendes Dachl. Gratis (Trinkgeld willkommen). Kontakt/Info: www.free-tours-innsbruck.at ",
+      "Kino & Open-Air Sommer Filme unter dem Sternenhimmel im August. Karten an der Abendkasse. Kontakt/Info: Prater Wien"
+    ],
+    "sit": [
+      "Herr Rossi möchte einen Tisch in einem italienischen Restaurant reservieren.",
+      "Frau Mayr sucht ein Museum mit kostenlosem Eintritt an Sonntagen.",
+      "Thomas sucht Eintrittskarten für ein Klassik-Konzert am Wochenende.",
+      "Veronika möchte mit ihrem Partner einen Tanzkurs für Walzer machen.",
+      "Martin sucht eine kostenlose Stadtführung durch die Altstadt."
+    ],
+    "texts": [
+      [
+        "Restaurant Allergen-Hinweis SPEISEKARTE HINWEIS Informationen über Zutaten in unseren Speisen, die Allergien oder Unverträglichkeiten auslösen können, erhalten Sie auf Anfrage gerne von unserem Servicepersonal!",
+        "Der Kellner gibt Auskunft über Allergie-Stoffe im Essen.",
+        "Alle Speisen sind garantiert allergiefrei."
+      ],
+      [
+        "Theater Garderobe SCHAUSPIELHAUS WIEN – GARDEROBE Mäntel, Jacken, Schirme und große Taschen müssen an der Garderobe abgegeben werden. Die Garderobengebühr beträgt € 1,50 pro Kleidungsstück.",
+        "Man darf große Taschen mit in den Theatersaal nehmen.",
+        "Die Abgabe der Jacke an der Garderobe kostet Geld."
+      ],
+      [
+        "Museum Foto-Regel KUNSTHISTORISCHES MUSEUM Fotografieren ohne Blitz für private Zwecke ist erlaubt. Die Verwendung von Stativen, Selfie-Sticks und Blitzlicht ist im gesamten Gebäude strengstens verboten!",
+        "Man darf ohne Blitz Fotos für sich zu Hause machen.",
+        "Selfie-Sticks sind im Museum erlaubt."
+      ]
+    ],
+    "signs": [
+      "DIESER TISCH IST RESERVIERT",
+      "FOTOGRAFIEREN MIT BLITZLICHT VERBOTEN",
+      "GARDEROBE UND KASSA IM UNTERGESCHOSS",
+      "MITBRINGEN VON SPEISEN VERBOTEN",
+      "EINTRITT NUR MIT GÜLTIGER EINTRITTSKARTE"
+    ],
+    "choices": [
+      "Ohne Ticket kommt man hier nicht hinein.",
+      "Jackenabgabe und Tickets unten im Keller.",
+      "Man darf sich an diesen Tisch nicht einfach hinsetzen.",
+      "Hier darf man keine Fotos mit Blitz machen.",
+      "Eigenes Essen darf hier nicht verzehrt werden."
+    ]
+  },
+  {
+    "title": "Ämter, Behörden & Service",
+    "ads": [
+      "Pass-Service Magistrat Neuausstellung und Verlängerung von Reisepässen. Terminvereinbarung online erforderlich! Kontakt/Info: www.wien.gv.at/pass-service ",
+      "Meldeamt Kundencenter An- und Ummeldung des Wohnsitzes. Öffnungszeiten: Mo, Di, Fr 8-12 Uhr, Do 8-17:30 Uhr. Bringen Sie einen Lichtbildausweis mit. Kontakt/Info: Stadthaus Halle 3 ",
+      "Zentrales Fundamt der Stadt Verlorene Gegenstände (Schlüssel, Geldbörsen, Dokumente). Online-Suche 24h verfügbar. Kontakt/Info: www.fundamt.gv.at ",
+      "Abfallwirtschaft & Müllabfuhr Abholtermine für Restmüll, Biomüll und Papiertonne online nach Adresse suchen. Kontakt/Info: www.muellabfuhr-service.at ",
+      "ÖSD Prüfungszentrum Sprachplus Anmeldung zu ÖSD-Zertifikat A1, A2 und B1 Prüfungen. Nächster Prüfungstermin: 25. des Monats. Kontakt/Info: www.sprachplus-pruefung.at ",
+      "Standesamt Hochzeit Informationen zu Eheschließung und Geburtsurkunden. Kontakt/Info: Rathaus Zimmer 102"
+    ],
+    "sit": [
+      "Herr Al-Mansoor muss seinen Reisepass verlängern und sucht Termine.",
+      "Frau Kovacs zieht um und muss ihr Wohnsitz-Meldeformular abgeben.",
+      "Peter hat seinen Geldbörsel in der U-Bahn verloren und fragt im Fundamt nach.",
+      "Familie Demir braucht Informationen über den Müllabfuhr-Kalender ihrer Straße.",
+      "Maria möchte sich für die ÖSD-Sprachprüfung A1 anmelden."
+    ],
+    "texts": [
+      [
+        "Parteienverkehr Rathaus RATHAUS GRAZ – PARTEIENVERKEHR Sehr geehrte Bürger! Für persönliches Vorsprechen im Amt ziehen Sie bitte eine Wartenummer am Automaten in der Eingangshalle. Aufrufe erfolgen über den Bildschirm.",
+        "Man muss am Automaten eine Wartenummer nehmen.",
+        "Die Sachbearbeiter rufen die Namen laut im Gang."
+      ],
+      [
+        "Parkpickerl Antrag PARKPICKERL / PARKGENEHMIGUNG Anträge auf das Anwohner-Parkpickerl können Sie bequem von zu Hause aus online stellen. Die Bearbeitung dauert ca. 3 Werktage. Die Zustellung erfolgt per Post.",
+        "Das Parkpickerl kann man im Internet beantragen.",
+        "Der Antrag dauert 4 Wochen."
+      ],
+      [
+        "Gebührenzahlung Amt GEBÜHRENKASSE MAGISTRAT Ausstellungsgebühren für amtliche Dokumente können Sie direkt am Schalter mit Bankomatkarte (EC-Karte) oder Kreditkarte bezahlen. Keine Barzahlung möglich!",
+        "Man muss Amtsgebühren mit Karte bezahlen.",
+        "Am Schalter kann man auch mit Bargeld zahlen."
+      ]
+    ],
+    "signs": [
+      "WARTENUMMER-AUTOMAT HIER DRÜCKEN",
+      "SCHALTER VORÜBERGEHEND GESCHLOSSEN",
+      "BARRIEREFREIER ZUGANG / LIFT AUF DER RÜCKSEITE",
+      "BITTE ABSTAND HALTEN (DISKRETIONSLINIE)",
+      "FORMULARE UND INFO-BROSCHÜREN ZUM MITNEHMEN"
+    ],
+    "choices": [
+      "Hier muss man ein Papierticket für den Aufruf ziehen.",
+      "Eingang für Rollstuhlfahrer auf der hinteren Seite.",
+      "Dieser Arbeitsplatz ist gerade nicht besetzt.",
+      "Hier kann man Antragsformulare gratis holen.",
+      "Warten Sie hinter der Linie für die Privatsphäre."
+    ]
+  }
+]

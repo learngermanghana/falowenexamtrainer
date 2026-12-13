@@ -1715,7 +1715,7 @@ const ExamArea = ({ onBack }) => {
     { key: "writing", label: t("appNav.examTabs.writing") },
     { key: "speaking", label: t("appNav.examTabs.speaking") },
     { key: "file", label: t("appNav.examTabs.file") },
-  ].filter(tab => !(osd && level === "A1" && tab.key === "horen"));
+  ];
 
   const examHeroConfig = {
     question: {
