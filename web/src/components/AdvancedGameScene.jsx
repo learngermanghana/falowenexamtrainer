@@ -9,9 +9,9 @@ export function sceneMotion({step=0,total=1,phase="ready",kind="general",item=""
  const position=phase==="done"?85:15+progress*60+(phase==="selected"?Math.min(8,stride/2,60-progress*60):0);
  const selected=phase==="selected";
  const carrying=Boolean(item)||["shop","restaurant","workshop","repair","pharmacy","bank"].includes(kind);
- const gesture=selected?(carrying?"pickup":["office","media","classroom","team","friends","clinic","general"].includes(kind)?"talk":"deliver"):undefined;
+ const gesture=selected?(carrying?"pickup":["office","media","classroom","team","friends","clinic","general"].includes(kind)?"talk":"deliver"):phase==="ready"?"think":undefined;
  const action=phase==="done"?"deliver":phase==="retry"?"retry":selected&&carrying?"pickup":step>0?"walk":"idle";
- return {position,action,gesture,expression:phase==="done"?"happy":phase==="retry"?"retry":"neutral"};
+ return {position,action,gesture,expression:phase==="done"?"happy":phase==="retry"?"retry":phase==="ready"?"thinking":"neutral"};
 }
 export default function AdvancedGameScene({kind="general",level="A2",step=0,total=1,phase="ready",item="",location,character="kwame",language="de",stop,children}){
  const motion=sceneMotion({step,total,phase,kind,item});
