@@ -3,6 +3,11 @@
 [data-game-audio]{position:relative}
 .game-soundtrack{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-block-end:.75rem;font-size:.85rem}
 .game-soundtrack button{min-height:44px}
+.game-soundtrack-settings{position:relative}
+.game-soundtrack-settings>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.game-soundtrack-controls{display:grid;gap:.5rem;min-width:min(240px,78vw);padding:.65rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 4px 14px #14243b20}
+.game-soundtrack-controls label{display:grid;gap:.25rem}
+.game-soundtrack-controls input[type=range]{width:100%;min-height:32px;accent-color:#347b68}
 .game-reaction{position:absolute;inset-block-start:3rem;inset-inline-end:1rem;pointer-events:none;z-index:2;font-size:1.8rem;color:#c38b16;opacity:0;animation:falowen-feedback-confirm .65s ease-out}
 .game-reaction-retry{color:#64748b;animation:game-retry .45s ease-out}
 .game-reaction-complete{font-size:2rem;animation:falowen-feedback-confirm 1s ease-out}
@@ -23,7 +28,15 @@
 .a1-detective-object[data-found="true"]{animation:game-discovery .45s ease-out}
 .a1-scene-tray[data-ready="true"],[data-game-reaction="success"] .restaurant-tray{animation:game-discovery .55s ease-out}
 [data-game-audio] button:not(:disabled){transition:box-shadow .15s ease,filter .15s ease}
-[data-game-audio] button:not(:disabled):active{filter:brightness(.93)}
+[data-game-audio] button:not(:disabled):active{filter:brightness(.93);transform:scale(.98)}
+[data-game-audio] button:focus-visible,[data-game-audio] summary:focus-visible,[data-game-audio] input:focus-visible{outline:3px solid #2875a8;outline-offset:2px}
+@media(hover:hover){[data-game-audio] :is(.decision-options,.visual-mission-grid,.topic-game-options,.story-options) button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 3px 10px #1c35522b}}
+.game-pause-overlay{position:absolute;inset:0;z-index:10012;display:grid;place-content:center;justify-items:center;gap:1rem;padding:1rem;border-radius:inherit;background:#172a43ed;color:#fff;text-align:center}
+.game-pause-overlay strong{font-size:1.25rem}
+.game-pause-overlay button{min-height:48px;padding:.6rem 1.1rem;border:0;border-radius:10px;background:#fff;color:#17354f;font-weight:700}
+.game-repeat-hint{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0;padding:.7rem .85rem;border:1px solid #d9bd76;border-radius:10px;background:#fff8e8;color:#473b1b}
+.game-repeat-hint button{flex:none;min-width:44px;min-height:44px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:1.3rem}
+[data-game-paused=true] *{animation-play-state:paused!important}
 @keyframes game-object-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}}
 @keyframes game-object-hop-alt{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}}
 @keyframes game-train-slide{0%{transform:translateX(-14px)}100%{transform:translateX(0)}}
