@@ -86,3 +86,15 @@
 .exam-room-summary .exam-room-metrics { margin-top:8px; padding-top:0; border-top:0; }
 .exam-room-file-link { display:flex; justify-content:flex-end; }
 @media(max-width:360px) { .exam-room-skill { padding:9px; } .exam-room-skill-action { padding:8px 6px; font-size:12px; } }
+
+.exam-room-c1-next { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 18px; padding:16px; border:1px solid #bfdbfe; border-radius:12px; background:#eff6ff; }
+.exam-room-c1-next > div { flex:1 1 240px; min-width:0; }
+.exam-room-c1-next h3 { margin:0; font-size:18px; }
+.exam-room-c1-next p { margin:5px 0 0; color:#334155; font-size:14px; line-height:1.45; }
+.exam-room-c1-next button { min-height:44px; border:1px solid #1e40af; border-radius:8px; padding:8px 14px; background:#1e40af; color:#fff; cursor:pointer; font:inherit; font-weight:700; }
+.exam-room-c1-next button:hover { background:#1e3a8a; }
+.exam-room-c1-next button:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.exam-room-mock-entry--secondary { background:#fff; color:#0f172a; border-color:#cbd5e1; }
+.exam-room-mock-entry--secondary:hover { background:#f8fafc; }
+.exam-room-mock-entry--secondary .exam-room-mock-copy > span:not(.exam-room-mock-action) { color:#475569; }
+.exam-room-mock-entry--secondary .exam-room-mock-action { background:#eff6ff; }

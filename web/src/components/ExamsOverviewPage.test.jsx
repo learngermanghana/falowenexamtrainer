@@ -1,11 +1,13 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import ExamsOverviewPage from "./ExamsOverviewPage";
 import { TrialExam } from "../context/TrialCatalogContext";
+import { loadExamRoomResults } from "../services/examRoomDashboardService";
 
 const mockNavigate = jest.fn();
 let mockLevel = "B1";
 let mockReadingHistory = [];
+let mockAuth = {};
 
 jest.mock("react-router-dom", () => ({
   useNavigate: () => mockNavigate,
@@ -16,8 +18,10 @@ jest.mock("../context/ExamContext", () => ({
 }));
 
 jest.mock("../context/AuthContext", () => ({
-  useAuth: () => ({ user: null, idToken: null, studentProfile: null }),
+  useAuth: () => mockAuth,
 }));
+
+jest.mock("./PersonalExamCountdown", () => () => null);
 
 jest.mock("../services/readingPracticeHistory", () => ({
   getReadingPracticeHistory: () => mockReadingHistory,
@@ -33,6 +37,8 @@ describe("simplified Exam Room overview", () => {
     mockNavigate.mockClear();
     mockLevel = "B1";
     mockReadingHistory = [];
+    mockAuth = {};
+    loadExamRoomResults.mockReset();
   });
 
   it("keeps real progress metrics and makes the mock and four skills direct choices", () => {
@@ -86,6 +92,52 @@ describe("simplified Exam Room overview", () => {
       expect(mockNavigate).toHaveBeenCalledWith("/exams/mocks");
     },
   );
+
+  it("puts a clear C1 starting action before the mock library", () => {
+    mockLevel = "C1";
+    render(<ExamsOverviewPage />);
+    const next = screen.getByRole("region", { name: "What to practise next" });
+    const library = screen.getByRole("button", { name: "Browse available exam practice" });
+    expect(next.compareDocumentPosition(library) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(next).toHaveTextContent("Start with a C1 reading sample");
+    fireEvent.click(within(next).getByRole("button", { name: "Practise C1 Lesen" }));
+    expect(mockNavigate).toHaveBeenLastCalledWith("/exams/lesen");
+    expect(screen.getByRole("button", { name: "Practise Hören" })).toBeEnabled();
+  });
+
+  it("uses saved C1 scores and real part sizes without selecting an unassessed result", async () => {
+    mockLevel = "C1";
+    mockAuth = { user: { uid: "test-student" }, idToken: "test-token" };
+    loadExamRoomResults.mockResolvedValue({
+      results: [
+        { id: "reading", level: "C1", section: "lesen", setId: "c1-reading-sample-01", score: 22, total: 30,
+          sectionScores: { teil1: 7, teil2: 4, teil3: 6, teil4: 5 } },
+        { id: "failed", level: "C1", section: "hoeren", score: 0, total: 30, status: "technical-error" },
+      ],
+    });
+    render(<ExamsOverviewPage />);
+    expect(screen.getByText(/checking your saved results/i)).toBeInTheDocument();
+    const next = screen.getByRole("region", { name: "What to practise next" });
+    expect(await within(next).findByText(/latest Lesen practice was 73%.*Focus on Teil 2/)).toBeInTheDocument();
+    expect(loadExamRoomResults).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("Latest: 0%")).not.toBeInTheDocument();
+  });
+
+  it("keeps a useful C1 link when history fails without claiming there are no results", async () => {
+    mockLevel = "C1";
+    mockAuth = { user: { uid: "test-student" }, idToken: "test-token" };
+    loadExamRoomResults.mockRejectedValue(new Error("history unavailable"));
+    render(<ExamsOverviewPage />);
+    expect(await screen.findByText(/saved results could not load/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Practise C1 Lesen" })).toBeEnabled();
+  });
+
+  it("does not surface an unlocked C1 next step for a restricted trial", () => {
+    mockLevel = "C1";
+    render(<TrialExam.Provider value={{ locked: true, level: "C1" }}><ExamsOverviewPage /></TrialExam.Provider>);
+    expect(screen.queryByRole("region", { name: "What to practise next" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Locked: Lesen" })).toBeInTheDocument();
+  });
 
   it("keeps the recommendation, latest score and Exam File accessible without a history panel", () => {
     mockLevel = "A2";
