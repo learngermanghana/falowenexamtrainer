@@ -1,11 +1,29 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const MUSIC_PREFERENCE_KEY = "falowen-game-music-enabled";
+const MUSIC_VOLUME_KEY = "falowen-game-music-volume";
+const MUSIC_MUTED_KEY = "falowen-game-music-muted";
+const DEFAULT_MUSIC_VOLUME = .18;
 
-export default function GameSoundtrack({level, day, language="de"}) {
+function readMusicVolume() {
+  try {
+    const saved=window.localStorage.getItem(MUSIC_VOLUME_KEY);
+    if(saved===null)return DEFAULT_MUSIC_VOLUME;
+    const value=Number(saved);
+    return Number.isFinite(value)?Math.max(0,Math.min(.3,value)):DEFAULT_MUSIC_VOLUME;
+  } catch {return DEFAULT_MUSIC_VOLUME;}
+}
+
+function readMusicMuted() {
+  try {return window.localStorage.getItem(MUSIC_MUTED_KEY)==="true";} catch {return false;}
+}
+
+export default function GameSoundtrack({level, day, language="de", paused=false}) {
   const [track,setTrack]=useState(null);
   const [playing,setPlaying]=useState(false);
   const [failed,setFailed]=useState(false);
+  const [musicVolume,setMusicVolume]=useState(readMusicVolume);
+  const [musicMuted,setMusicMuted]=useState(readMusicMuted);
   const audio=useRef(null);
   const sw=language==="sw";
   useEffect(()=>{
@@ -29,24 +47,33 @@ export default function GameSoundtrack({level, day, language="de"}) {
   useEffect(()=>{
     const el=audio.current;
     if(!el)return;
-    el.volume=.18;
+    el.volume=musicVolume;
+    el.muted=musicMuted;
+    try {
+      window.localStorage.setItem(MUSIC_VOLUME_KEY,String(musicVolume));
+      window.localStorage.setItem(MUSIC_MUTED_KEY,String(musicMuted));
+    } catch {}
+  },[musicVolume,musicMuted,track]);
+  useEffect(()=>{
+    const el=audio.current;
+    if(!el)return;
     const pause=()=>el.pause();
     const hidden=()=>{if(document.hidden)pause();};
     const otherAudio=event=>{if(event.target!==el && event.target instanceof HTMLMediaElement)pause();};
     document.addEventListener("play",otherAudio,true);
     document.addEventListener("falowen:game-listen",pause);
     document.addEventListener("visibilitychange",hidden);
-    // Music starts only after the learner has opted in. The preference lets it
-    // continue into later chapters; browsers can still require another tap.
+    // Music starts only after the learner has opted in, and only when the game
+    // is not paused. A browser may still require another learner tap.
     let optedIn=false;
     try { optedIn=window.localStorage.getItem(MUSIC_PREFERENCE_KEY)==="true"; } catch {}
-    if(optedIn)el.play().catch(()=>{});
+    if(optedIn&&!paused)el.play().catch(()=>{});
     return ()=>{
       pause();document.removeEventListener("play",otherAudio,true);
       document.removeEventListener("falowen:game-listen",pause);
       document.removeEventListener("visibilitychange",hidden);
     };
-  },[track]);
+  },[track,paused]);
   if(!track)return null;
   async function toggle(){
     const el=audio.current;if(!el)return;
@@ -65,6 +92,22 @@ export default function GameSoundtrack({level, day, language="de"}) {
       {playing?(sw?"Sitisha muziki":"Musik pausieren"):(sw?"Cheza muziki":"Musik abspielen")}
     </button>
     <span>{track.title}</span>
+    <details className="game-soundtrack-settings">
+      <summary data-game-silent="">{sw?"Mipangilio ya muziki":"Musik-Einstellungen"}</summary>
+      <div className="game-soundtrack-controls">
+        <button type="button" data-game-silent="" aria-pressed={musicMuted}
+          onClick={()=>setMusicMuted(value=>!value)}>
+          {sw?(musicMuted?"Washa muziki":"Zima muziki"):(musicMuted?"Musik einschalten":"Musik stummschalten")}
+        </button>
+        <label>
+          {sw?"Sauti ya muziki":"Musiklautstärke"}
+          <input type="range" min="0" max=".3" step=".01" value={musicVolume}
+            aria-label={sw?"Sauti ya muziki":"Musiklautstärke"}
+            onChange={event=>setMusicVolume(Number(event.target.value))}/>
+        </label>
+        <output>{Math.round(musicVolume*100)}%</output>
+      </div>
+    </details>
     <audio ref={audio} src={track.audioUrl} preload="none" loop onPlay={()=>setPlaying(true)}
       onPause={()=>setPlaying(false)} onError={()=>{setFailed(true);setPlaying(false);}} />
     {failed&&<small role="status">{sw?"Muziki haupatikani.":"Musik nicht verfügbar."}</small>}
