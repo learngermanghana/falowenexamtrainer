@@ -811,6 +811,10 @@
       "dest": "/index.html"
     },
     {
+      "src": "/learn-german-a1/?",
+      "dest": "/__seo/learn-german-a1.html"
+    },
+    {
       "src": "/learn-german-ghana/?",
       "dest": "/__seo/german-ghana.html",
       "headers": {

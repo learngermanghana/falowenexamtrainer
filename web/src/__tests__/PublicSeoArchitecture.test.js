@@ -57,6 +57,21 @@ describe("public SEO architecture", () => {
     expect(marketPage).toContain("/goethe-");
   });
 
+  test("serves the German A1 course without the app shell and links to filtered live class details", () => {
+    const routes = JSON.parse(vercel).routes;
+    const url = "/learn-german-a1";
+    const route = routes.find(({ src }) => src && new RegExp(`^${src}$`).test(url));
+    expect(route.dest).toBe("/__seo/learn-german-a1.html");
+    const page = read(`../public${route.dest}`);
+    expect(page).toContain('<link rel="canonical" href="https://www.falowen.app/learn-german-a1">');
+    expect(page.match(/<h1\b/g)).toHaveLength(1);
+    expect(page).toContain('href="/classes/?language=german&amp;level=A1"');
+    expect(page).toContain('href="/exam-practice/a1"');
+    expect(page).toContain('src="/classes/llea-classroom.jpg"');
+    expect(page).not.toContain("falowen-startup");
+    expect(page).not.toMatch(/<script[^>]+src=/);
+  });
+
   test("publishes and explains level-specific free Goethe exam practice", () => {
     expect(sitemap).toContain("/exam-practice");
     expect(sitemap).toContain("/exam-practice/a1");
