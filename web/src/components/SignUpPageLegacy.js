@@ -168,7 +168,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [requestedProfessional] = useState(()=>{const id=typeof window==="undefined"?"":new URLSearchParams(window.location.search).get("professionalCourseId");return professionalCatalogue.some(c=>c.id===id)?id:"";});
   const [professionalCourseId,setProfessionalCourseId]=useState(()=>professionalCatalogue.some(c=>c.id===(requestedProfessional||initialDraft?.professionalCourseId))?(requestedProfessional||initialDraft?.professionalCourseId):"healthcare-de");
   const chosenProfessional=professionalCatalogue.find(c=>c.id===professionalCourseId);
-  const [selectedCourseType, setCourseType] = useState(requestedProfessional?"professional_german":(initialDraft?.courseType||""));
+  const requestedExamPreparation = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("courseType") === "exam_preparation";
+  const [selectedCourseType, setCourseType] = useState(requestedProfessional ? "professional_german" : requestedExamPreparation ? "exam_preparation" : (initialDraft?.courseType || ""));
   const courseType = universityInvitation || courseDiscount ? "full_course" : selectedCourseType;
   const [examLevel, setExamLevel] = useState(initialDraft?.examLevel || requestedSignup.level || "A1");
   const professional = courseType === "professional_german";
