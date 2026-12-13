@@ -1,3 +1,4 @@
+import OsdB2Mock from "./OsdB2Mock";
 import OsdB1Mocks from "./OsdB1Mocks";
 import OsdB1Practice from "./OsdB1Practice";
 import OsdA2Speaking from "./OsdA2Speaking";
@@ -66,6 +67,8 @@ export default function OsdRoom({
   const [date, setDate] = useLocalChoice(key && key + ":date", "");
   const completed = done.split(",").filter((id) => Object.hasOwn(skills, id));
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
+  if (level === "B2" && uid && !locked && section === "mocks")
+    return <OsdB2Mock key={uid} uid={uid} idToken={idToken} />;
   if (level === "B1" && !locked && section === "mocks")
     return <OsdB1Mocks key={uid} uid={uid} idToken={idToken}
       onComplete={s=>save([...new Set([...completed,s])].join(","))}/>;
