@@ -12,7 +12,7 @@ import "./LandingPageMarketing.css";
 const COPY = {
   en: {
     language: "Language", login: "Log in", signup: "Sign up", returning: "Already signed up?",
-    navSwahili: "Learn Swahili", navPartnerships: "Partnerships", navClasses: "Upcoming Classes", navMusic: "Music", navExams: "Exam practice", navBooks: "Books", navHelp: "About us",
+    navSwahili: "Learn Swahili", navPartnerships: "Partnerships", navClasses: "Upcoming Classes", navMusic: "Music", navGame: "Game", navExams: "Exam practice", navBooks: "Books", navHelp: "About us",
     classScheduleAction: "View full class schedule",
     eyebrow: "GERMAN LEARNING THAT FITS YOUR LIFE",
     title: "Learn German your way.",
@@ -53,7 +53,7 @@ const COPY = {
   },
   de: {
     language: "Sprache", login: "Anmelden", signup: "Registrieren", returning: "Schon registriert?",
-    navSwahili: "Kiswahili lernen", navPartnerships: "Partnerschaften", navClasses: "Kommende Kurse", navMusic: "Musik", navExams: "Prüfungsvorbereitung", navBooks: "Bücher", navHelp: "Über uns",
+    navSwahili: "Kiswahili lernen", navPartnerships: "Partnerschaften", navClasses: "Kommende Kurse", navMusic: "Musik", navGame: "Spiel", navExams: "Prüfungsvorbereitung", navBooks: "Bücher", navHelp: "Über uns",
     classScheduleAction: "Vollständigen Kursplan ansehen",
     eyebrow: "DEUTSCH LERNEN, WIE ES ZU DIR PASST",
     title: "Lerne Deutsch auf deine Weise.",
@@ -98,7 +98,7 @@ const COPY = {
   },
   fr: {
     language: "Langue", login: "Se connecter", signup: "S'inscrire", returning: "Déjà inscrit ?",
-    navSwahili: "Apprendre le swahili", navPartnerships: "Partenariats", navClasses: "Prochains cours", navMusic: "Musique", navExams: "Examens blancs", navBooks: "Livres", navHelp: "À propos",
+    navSwahili: "Apprendre le swahili", navPartnerships: "Partenariats", navClasses: "Prochains cours", navMusic: "Musique", navGame: "Jeu", navExams: "Examens blancs", navBooks: "Livres", navHelp: "À propos",
     classScheduleAction: "Voir le calendrier complet des cours",
     eyebrow: "APPRENDRE L'ALLEMAND À VOTRE RYTHME",
     title: "Apprenez l'allemand à votre façon.",
@@ -152,6 +152,7 @@ COPY.sw = { ...COPY.en, ...{
   "navPartnerships": "Ushirikiano",
   "navClasses": "Madarasa yajayo",
   "navMusic": "Muziki",
+  "navGame": "Mchezo",
   "navExams": "Mazoezi ya mitihani",
   "navBooks": "Vitabu",
   "navHelp": "Kutuhusu",
@@ -370,6 +371,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
             <a href="/classes">{copy.navClasses}</a>
             <a href="/professional-german">{professionalMarketingNav(language)}</a>
             <a href="https://music.falowen.app/">{copy.navMusic}</a>
+            <a href="/learn-german-with-games">{copy.navGame}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
             <a href="/books">{copy.navBooks}</a>
             <a href="/partnerships">{copy.navPartnerships}</a>
