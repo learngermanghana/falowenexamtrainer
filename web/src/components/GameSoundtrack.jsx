@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
+const MUSIC_PREFERENCE_KEY = "falowen-game-music-enabled";
+
 export default function GameSoundtrack({level, day, language="de"}) {
   const [track,setTrack]=useState(null);
   const [playing,setPlaying]=useState(false);
@@ -17,7 +19,7 @@ export default function GameSoundtrack({level, day, language="de"}) {
           const url=new URL(song.audioUrl);
           return song.level===String(level).toUpperCase() && Number(song.day)===Number(day) &&
             song.coursebook!==false && (sw ? /swahili|kiswahili/i.test(song.language||"") : !/swahili|kiswahili/i.test(song.language||"")) &&
-            url.protocol==="https:" && !/(^|\.)r2\.cloudflarestorage\.com$/i.test(url.hostname);
+            url.protocol==="https:" && !/(^|\\.)r2\\.cloudflarestorage\\.com$/i.test(url.hostname);
         } catch {return false;}
       });
       if(!controller.signal.aborted)setTrack(matches[0]||null);
@@ -34,6 +36,11 @@ export default function GameSoundtrack({level, day, language="de"}) {
     document.addEventListener("play",otherAudio,true);
     document.addEventListener("falowen:game-listen",pause);
     document.addEventListener("visibilitychange",hidden);
+    // Music starts only after the learner has opted in. The preference lets it
+    // continue into later chapters; browsers can still require another tap.
+    let optedIn=false;
+    try { optedIn=window.localStorage.getItem(MUSIC_PREFERENCE_KEY)==="true"; } catch {}
+    if(optedIn)el.play().catch(()=>{});
     return ()=>{
       pause();document.removeEventListener("play",otherAudio,true);
       document.removeEventListener("falowen:game-listen",pause);
@@ -43,8 +50,15 @@ export default function GameSoundtrack({level, day, language="de"}) {
   if(!track)return null;
   async function toggle(){
     const el=audio.current;if(!el)return;
-    if(!el.paused){el.pause();return;}
-    try{setFailed(false);await el.play();}catch{setFailed(true);}
+    if(!el.paused){
+      try { window.localStorage.setItem(MUSIC_PREFERENCE_KEY,"false"); } catch {}
+      el.pause();return;
+    }
+    try {
+      setFailed(false);
+      await el.play();
+      try { window.localStorage.setItem(MUSIC_PREFERENCE_KEY,"true"); } catch {}
+    } catch {setFailed(true);}
   }
   return <div className="game-soundtrack">
     <button type="button" data-game-silent="" aria-pressed={playing} onClick={toggle}>
