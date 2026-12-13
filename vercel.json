@@ -330,14 +330,14 @@
   ],
   "routes": [
     {
-      "src": "/learn-german-with-games\\.html",
+      "src": "/learn-german-with-games(?:\\.html)?/?",
       "status": 308,
       "headers": {
-        "Location": "https://www.falowen.app/learn-german-with-games"
+        "Location": "https://www.falowen.app/games"
       }
     },
     {
-      "src": "/learn-german-with-games/?",
+      "src": "/games/?",
       "dest": "/learn-german-with-games.html"
     },
     {
