@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import parts from "../data/osdA1Listening.json";
+import a2Parts from "../data/osdA2Listening.json";
+import a1Parts from "../data/osdA1Listening.json";
 import { getBackendUrl } from "../services/backendUrl";
 
-export async function requestListening(idToken, payload) {
+export async function requestListening(idToken, payload, level = "A1") {
   const response = await fetch(
-    getBackendUrl() + "/course-media/a1/osd-listening",
+    getBackendUrl() + `/course-media/${level.toLowerCase()}/osd-listening`,
     {
       method: "POST",
       headers: {
@@ -18,7 +19,7 @@ export async function requestListening(idToken, payload) {
   return response.json();
 }
 
-function Player({ idToken, part }) {
+function Player({ idToken, part, level }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -26,7 +27,7 @@ function Player({ idToken, part }) {
     setLoading(true);
     setError(false);
     try {
-      const track = await requestListening(idToken, { action: "audio", part });
+      const track = await requestListening(idToken, { action: "audio", part }, level);
       if (!track.url) throw new Error();
       setUrl(track.url);
     } catch {
@@ -61,7 +62,10 @@ function Player({ idToken, part }) {
   );
 }
 
-export default function OsdListening({ answers, change, result, idToken }) {
+export default function OsdListening({ answers, change, result, idToken, level }) {
+  const multi = level === "A2";
+  const parts = multi ? a2Parts : a1Parts;
+  const offset = i => parts.slice(0, i).reduce((sum, p) => sum + p.questions.length, 0);
   const [active, setActive] = useState(0);
   const part = parts[active];
   return (
@@ -75,7 +79,7 @@ export default function OsdListening({ answers, change, result, idToken }) {
             onClick={() => setActive(i)}
           >
             Aufgabe {i + 1} ·{" "}
-            {answers.slice(i * 5, i * 5 + 5).filter((v) => v?.trim()).length}/5
+            {answers.slice(offset(i), offset(i+1)).filter(v => Array.isArray(v) ? v.length : v?.trim()).length}/{item.questions.length}
           </button>
         ))}
       </div>
@@ -83,11 +87,12 @@ export default function OsdListening({ answers, change, result, idToken }) {
       <p>
         {active === 1
           ? "Hören Sie die Nachricht und ergänzen Sie die fünf Angaben."
-          : "Hören Sie zu und wählen Sie jeweils die richtige Antwort."}
+          : multi ? "Hören Sie zu und wählen Sie alle passenden Antworten." : "Hören Sie zu und wählen Sie jeweils die richtige Antwort."}
       </p>
-      <Player key={active} part={active + 1} idToken={idToken} />
+      <Player level={level} key={active} part={active + 1} idToken={idToken} />
       {part.questions.map(({ question, options }, j) => {
-        const i = active * 5 + j;
+        const i = offset(active) + j;
+        const selected = answers[i] || [];
         const item = result?.items[i];
         return (
           <article key={i}>
@@ -101,11 +106,15 @@ export default function OsdListening({ answers, change, result, idToken }) {
                 {options.map((option, n) => (
                   <label key={n} style={{ display: "block", padding: "8px 0" }}>
                     <input
-                      type="radio"
+                      type={multi ? "checkbox" : "radio"}
                       disabled={!!result}
                       name={"osd-listening-" + i}
-                      checked={answers[i] === String(n)}
-                      onChange={() => change(i, String(n))}
+                      checked={multi ? selected.includes(n) : answers[i] === String(n)}
+                      onChange={() => {
+                        if (!multi) return change(i, String(n));
+                        const next = selected.includes(n) ? selected.filter(x => x !== n) : [...selected, n];
+                        change(i, next.length ? next : null);
+                      }}
                     />{" "}
                     {option}
                   </label>
@@ -129,7 +138,7 @@ export default function OsdListening({ answers, change, result, idToken }) {
                   {result.correct[i]
                     ? "✓ Richtig"
                     : "Lösung: " +
-                      (options ? options[Number(item.answer)] : item.answer)}
+                      (Array.isArray(item.answer) ? item.answer.map(n => options[n]).join(", ") : options ? options[Number(item.answer)] : item.answer)}
                 </b>
                 <br />„{item.evidence}“
               </div>

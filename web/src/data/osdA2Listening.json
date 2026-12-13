@@ -1,0 +1,75 @@
+[
+  {
+    "title": "Freizeitprogramm am Wochenende",
+    "questions": [
+      {
+        "question": "Welche vier Aussagen passen zu beiden Ansagen?",
+        "options": [
+          "Das Fest findet am Samstag statt.",
+          "Die Veranstaltung ist im Stadtpark.",
+          "Das Programm beginnt um zwölf Uhr.",
+          "Der Treffpunkt ist neben dem Café.",
+          "Man soll eine Picknickdecke mitbringen.",
+          "Es gibt genügend Sitzbänke für alle.",
+          "Das Fest beginnt am Abend.",
+          "Der Eintritt kostet zehn Euro."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Ein gemeinsamer Ausflug",
+    "questions": [
+      {
+        "question": "Wochentag:"
+      },
+      {
+        "question": "Uhrzeit:"
+      },
+      {
+        "question": "Anzahl Tickets:"
+      },
+      {
+        "question": "Schuhwerk:"
+      },
+      {
+        "question": "Name der Tischreservierung:"
+      }
+    ]
+  },
+  {
+    "title": "Freizeit in der Nachbarschaft",
+    "questions": [
+      {
+        "question": "Welche Aktivitäten macht Claudia am Wochenende?",
+        "options": [
+          "Gemeinschaftsgarten besuchen",
+          "Fahrrad fahren",
+          "Kochkurs machen",
+          "Stadtbücherei besuchen",
+          "Tischtennis spielen"
+        ]
+      },
+      {
+        "question": "Welche Aktivitäten macht Stefan am Wochenende?",
+        "options": [
+          "Gemeinschaftsgarten besuchen",
+          "Fahrrad fahren",
+          "Kochkurs machen",
+          "Stadtbücherei besuchen",
+          "Tischtennis spielen"
+        ]
+      },
+      {
+        "question": "Welche Aktivitäten macht Maria am Wochenende?",
+        "options": [
+          "Gemeinschaftsgarten besuchen",
+          "Fahrrad fahren",
+          "Kochkurs machen",
+          "Stadtbücherei besuchen",
+          "Tischtennis spielen"
+        ]
+      }
+    ]
+  }
+]

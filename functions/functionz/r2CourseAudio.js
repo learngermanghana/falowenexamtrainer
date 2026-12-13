@@ -459,6 +459,14 @@ const createA1MockAudioSignedUrl = async ({
   return signValidatedMockTrack(validated, env, now);
 };
 
+const signOsdA2Listening = (part, env = process.env, now = new Date()) => {
+  if (!Number.isInteger(part) || part < 1 || part > 3) return null;
+  return signValidatedMockTrack({
+    level: "A2", mockId: "osd-a2-01", part,
+    key: `osd/A2/mock-01/teil-${part}.mp3`,
+  }, env, now);
+};
+
 const osdFiles = Object.freeze(["Teil-1.mp3", "teil-2.mp3", "teil-3.mp3"]);
 const signOsdA1Listening = (part, env = process.env, now = new Date()) => {
   if (!Number.isInteger(part) || part < 1 || part > 3) return null;
@@ -885,6 +893,7 @@ const createB2AudioSignedUrl = ({ day, key, env = process.env, now = new Date() 
 
 module.exports = {
   signOsdA1Listening,
+  signOsdA2Listening,
   COURSE_LISTENING_DAYS,
   A1_LISTENING_DAYS,
   A2_LISTENING_DAYS,

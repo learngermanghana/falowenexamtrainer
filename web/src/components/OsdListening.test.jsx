@@ -35,3 +35,32 @@ test("standalone and mock 1 share all three parts but keep independent results",
  expect(screen.getAllByRole("radio").every(el=>!el.checked)).toBe(true);
  }finally{global.fetch=original}
 });
+
+test("A2 practice plays the three A2 tracks and keeps selections separate from mock 1",async()=>{
+ const original=global.fetch;
+ const calls=[];
+ global.fetch=jest.fn(async(url,opts)=>{
+  calls.push([url,JSON.parse(opts.body).part]);
+  return {ok:true,json:async()=>({url:"https://example.org/test.mp3"})};
+ });
+ try {
+  const room=section=><OsdRoom section={section} level="A2" uid="audio2" idToken="test"/>;
+  const {rerender}=render(room("horen"));
+  const click=text=>fireEvent.click(screen.getByText(text));
+  click("Hören");
+  fireEvent.click(screen.getAllByRole("checkbox")[0]);
+  for(let part=1;part<=3;part++){
+   click(/Audio starten/);
+   await screen.findByLabelText("Aufgabe "+part);
+   expect(calls[part-1]).toEqual([expect.stringMatching(/course-media\/a2\/osd-listening$/),part]);
+   if(part<3) click(/Weiter zu Aufgabe/);
+  }
+  rerender(room("mocks"));
+  expect(screen.getByText(/MODELLSATZ 2 · 0 \/ 3/)).toBeTruthy();
+  click("Hören");
+  expect(screen.getAllByRole("checkbox")[0]).not.toBeChecked();
+  rerender(room("horen"));
+  click(/Hören · Weiter/);
+  expect(screen.getAllByRole("checkbox")[0]).toBeChecked();
+ }finally{global.fetch=original}
+});
