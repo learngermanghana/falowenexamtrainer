@@ -147,7 +147,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
           {toolbar}
         </details>
       ) : toolbar}
-      {paused && <div className="game-pause-overlay" role="status" lang={language}>
+      {paused && <div className="game-pause-overlay" role="dialog" aria-modal="true" aria-label={swahili?"Mchezo umesitishwa":"Spiel pausiert"} lang={language}>
         <strong>{swahili?"Mchezo umesitishwa":"Spiel pausiert"}</strong>
         <button ref={resumeButton} type="button" data-game-silent="" onClick={()=>setGamePaused(false)}>
           {swahili?"Endelea kucheza":"Weiter spielen"}
