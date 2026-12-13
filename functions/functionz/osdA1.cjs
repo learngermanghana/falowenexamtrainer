@@ -40,7 +40,7 @@ function review(index, section, answers) {
   return null;
 }
 
-async function handler(req, res) {
+async function handler(req, res, evaluate = review) {
   res.setHeader("Cache-Control", "private, no-store");
   if (req.method !== "POST") return res.status(405).end();
   const token = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
@@ -65,7 +65,7 @@ async function handler(req, res) {
   } catch {
     return res.status(400).end();
   }
-  const result = review(payload?.index, payload?.section, payload?.answers);
+  const result = evaluate(payload?.index, payload?.section, payload?.answers);
   if (!result) return res.status(400).end();
   return res.status(200).json(result);
 }

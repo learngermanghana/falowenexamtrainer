@@ -1,7 +1,7 @@
 import OsdA1Speaking from "./OsdA1Speaking";
 import React, { useState } from "react";
 
-import OsdA1 from "./OsdA1";
+import OsdPractice from "./OsdA1";
 export const resources = {
   A1: "oesd-zertifikat-a1-za1",
   A2: "osd-zertifikat-a2-za2",
@@ -64,9 +64,9 @@ export default function OsdRoom({
   const completed = done.split(",").filter((id) => Object.hasOwn(skills, id));
   const skill = Object.hasOwn(skills, section) && !locked ? section : null;
   if (level === "A1" && !locked && section === "speaking") return <OsdA1Speaking key={uid} uid={uid} />;
-  if (level === "A1" && !locked)
+  if ((level === "A1" || (level === "A2" && section !== "horen")) && !locked)
     return (
-      <OsdA1
+      <OsdPractice level={level} key={uid+":"+level+":"+section}
         uid={uid}
         section={section}
         navigate={navigate}
