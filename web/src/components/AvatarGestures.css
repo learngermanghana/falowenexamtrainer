@@ -4,8 +4,11 @@
 .avatar-mouth-talk{transform-box:fill-box;transform-origin:center;animation:avatar-talk .25s ease-in-out infinite alternate}
 .avatar-art[data-gesture=sit]{transform:translateY(2px)}
 .avatar-art[data-gesture=stand]{animation:avatar-stand .35s ease-out}
+.avatar-art[data-gesture=think] .avatar-arm-right{transform:rotate(-8deg)}
+.avatar-art .avatar-thought{transform-box:fill-box;transform-origin:center;animation:avatar-thought .9s ease-in-out infinite alternate}
 @keyframes avatar-wave{to{transform:rotate(24deg)}}
 @keyframes avatar-reach{to{transform:rotate(-20deg)}}
 @keyframes avatar-talk{from{transform:scaleY(.45)}to{transform:scaleY(1.4)}}
 @keyframes avatar-stand{from{transform:translateY(2px)}to{transform:none}}
+@keyframes avatar-thought{to{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.avatar-art,.avatar-art *{animation:none!important}}
