@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import PublicExamPracticePage from "./PublicExamPracticePage";
+import { getMockExamsForLevel } from "../data/mockExamCatalog";
 
 describe("PublicExamPracticePage", () => {
   test("shows the current catalog, free reading samples and protected mocks", () => {
@@ -12,8 +13,10 @@ describe("PublicExamPracticePage", () => {
     expect(screen.getByText("Goethe-style B2 practice")).toBeInTheDocument();
     expect(screen.getByText("Goethe-style C1 practice")).toBeInTheDocument();
     expect(screen.getByText("Goethe-style C2 practice")).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Access full mocks/ })[0]).toHaveAttribute("href", "/campus/course/a1-final-mock-exam");
-    expect(document.title).toBe("Goethe Exam Practice A1–C2 | Falowen Mocks");
+    const firstMock = getMockExamsForLevel("A1", { includeCourse: true }).find(mock => mock.mode === "full" && mock.status === "ready");
+    expect(screen.getAllByRole("link", { name: /Access full mocks/ })[0]).toHaveAttribute("href", firstMock.route);
+    expect(screen.getByRole("heading", { name: /Goethe and ÖSD exams/ })).toBeInTheDocument();
+    expect(document.title).toBe("Goethe and ÖSD Exam Practice | Falowen");
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", expect.stringMatching(/\/exam-practice$/));
   });
 

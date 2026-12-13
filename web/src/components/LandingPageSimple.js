@@ -49,7 +49,7 @@ const COPY = {
     contact: "Questions? Chat with us on WhatsApp",
     featureCopy: {},
     metaTitle: "Falowen | Learn German and Swahili Online",
-    metaDescription: "Learn German A1–C2 in Ghana or online with Falowen: live classes, exam practice, professional German courses and Kiswahili.",
+    metaDescription: "Learn German A1–C2 in Ghana or online with Falowen: live classes, Goethe and ÖSD exam practice, professional German courses and Kiswahili.",
   },
   de: {
     language: "Sprache", login: "Anmelden", signup: "Registrieren", returning: "Schon registriert?",
@@ -89,12 +89,12 @@ const COPY = {
     contact: "Fragen? Schreib uns auf WhatsApp",
     featureCopy: {
       placement: ["Finde dein Deutschniveau", "Mache einen kostenlosen Einstufungstest und finde deinen Einstieg.", "Einstufungstest machen"],
-      exams: ["Bereite dich auf Goethe-Prüfungen vor", "Übe mit Beispieltests und vollständigen Probeprüfungen für Lesen, Hören, Schreiben und Sprechen, mit KI-Feedback.", "Prüfungen üben"],
+      exams: ["Bereite dich auf Goethe- oder ÖSD-Prüfungen vor", "Übe mit Beispieltests und vollständigen Probeprüfungen für Lesen, Hören, Schreiben und Sprechen, mit KI-Feedback.", "Prüfungen üben"],
       class: ["Lerne im Live-Kurs", "Lerne mit Lehrkräften, erhalte Feedback und sieh dir aufgezeichnete Lektionen erneut an.", "Live-Kurse ansehen"],
       self: ["Lerne in deinem Tempo", "Lerne selbstständig mit Arbeitsheften, Unterrichtsaufzeichnungen, KI-Übungen und Unterstützung.", "Selbstständig starten"],
     },
     metaTitle: "Falowen | Deutsch und Kiswahili online lernen",
-    metaDescription: "Lerne Deutsch A1–C2 mit Live-Kursen, Prüfungstraining und Berufsdeutsch oder starte mit Kiswahili A1.",
+    metaDescription: "Lerne Deutsch A1–C2 mit Live-Kursen, Goethe- und ÖSD-Prüfungstraining und Berufsdeutsch oder starte mit Kiswahili A1.",
   },
   fr: {
     language: "Langue", login: "Se connecter", signup: "S'inscrire", returning: "Déjà inscrit ?",
@@ -134,12 +134,12 @@ const COPY = {
     contact: "Des questions ? Contactez-nous sur WhatsApp",
     featureCopy: {
       placement: ["Trouvez votre niveau d'allemand", "Faites un test de niveau gratuit pour savoir par où commencer.", "Faire le test"],
-      exams: ["Préparez les examens de type Goethe", "Entraînez-vous avec des examens blancs complets et des exemples en lecture, écoute, écrit et oral, avec l'aide de l'IA.", "Préparer l'examen"],
+      exams: ["Préparez les examens Goethe et ÖSD", "Entraînez-vous avec des examens blancs complets et des exemples en lecture, écoute, écrit et oral, avec l'aide de l'IA.", "Préparer l'examen"],
       class: ["Apprenez en classe", "Suivez des cours avec un enseignant, obtenez des corrections et revoyez les leçons enregistrées.", "Voir les cours"],
       self: ["Apprenez à votre rythme", "Étudiez en autonomie avec des cahiers, cours enregistrés, exercices avec IA et aide humaine.", "Étudier en autonomie"],
     },
     metaTitle: "Falowen | Apprendre l’allemand et le swahili en ligne",
-    metaDescription: "Apprenez l’allemand A1–C2 avec des cours en direct, des exercices d’examen et l’allemand professionnel, ou commencez le kiswahili A1.",
+    metaDescription: "Apprenez l’allemand A1–C2 avec des cours en direct, une préparation aux examens Goethe et ÖSD et l’allemand professionnel, ou commencez le kiswahili A1.",
   },
 };
 
@@ -201,7 +201,7 @@ COPY.sw = { ...COPY.en, ...{
   "footerGoetheLevels": "Maandalizi ya Goethe kwa kila kiwango",
   "contact": "Una maswali? Wasiliana nasi kupitia WhatsApp",
   "metaTitle": "Falowen | Jifunze Kijerumani na Kiswahili Mtandaoni",
-  "metaDescription": "Jifunze Kijerumani A1–C2, mazoezi ya mitihani na Kijerumani cha kazi, au anza Kiswahili A1."
+  "metaDescription": "Jifunze Kijerumani A1–C2, mazoezi ya mitihani ya Goethe na ÖSD na Kijerumani cha kazi, au anza Kiswahili A1."
 } };
 
 const TEACH_COPY = {

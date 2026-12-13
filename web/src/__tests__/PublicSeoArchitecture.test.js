@@ -72,14 +72,16 @@ describe("public SEO architecture", () => {
     expect(page).not.toMatch(/<script[^>]+src=/);
   });
 
-  test("keeps the public Goethe exam hub indexable and links all six levels", () => {
+  test("keeps the public Goethe and ÖSD exam hub indexable and links all six levels", () => {
     const page = read("../public/exams-landing.html");
     const routes = JSON.parse(vercel).routes;
     const root = routes.find((route) => route.src === "/" && route.dest === "/exams-landing.html" &&
       route.has?.some((item) => item.type === "host" && item.value === "exams.falowen.app"));
     expect(root).toBeDefined();
-    expect(page).toContain("<title>Goethe Exam Preparation Online | Falowen</title>");
-    expect(page.match(/<h1>[^<]*<\/h1>/g)).toEqual(["<h1>Prepare for your Goethe exam</h1>"]);
+    expect(page).toContain("<title>Goethe and ÖSD Exam Preparation Online | Falowen</title>");
+    expect(page).toContain('<meta name="description" content="Prepare for Goethe exams from A1 to C2 and ÖSD exams at A1 and A2');
+    expect(page).toContain('property="og:title" content="Goethe and ÖSD Exam Preparation Online | Falowen"');
+    expect(page.match(/<h1>[^<]*<\/h1>/g)).toEqual(["<h1>Prepare for Goethe and ÖSD exams</h1>"]);
     expect(page).toContain('<link rel="canonical" href="https://exams.falowen.app/">');
     expect(page).toContain('href="#practice-guides"');
     expect(page).toContain('id="practice-guides"');

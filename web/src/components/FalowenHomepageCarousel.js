@@ -7,7 +7,7 @@ const WORDING = {
     { kicker:"LANGUAGE LEARNING ONLINE",title:"Learn German and Swahili",accent:"with Falowen.",desc:"Join a German class or start Swahili with the online A1 Course Book. Choose your language when you sign up.",action:"Sign up",support:"View German classes",href:"/signup",kind:"courses" },
     { kicker:"FALOWEN MUSIC",title:"Learn with",accent:"music.",desc:"Listen to songs in German and Swahili. Follow the lyrics and practise pronunciation as you listen.",action:"German songs",support:"Swahili songs",supportHref:"https://music.falowen.app/?language=swahili",href:"https://music.falowen.app/",kind:"music",art:"German · Swahili" },
     { kicker:"FREE PLACEMENT TEST",title:"Find your",accent:"language level.",desc:"Already know some German or Kiswahili? Choose your language and take a free A1–B1 placement test.",action:"Take free placement test",href:"/placement-test",kind:"placement" },
-    { kicker:"GOETHE-STYLE EXAM PRACTICE",title:"Prepare for",accent:"your German exam.",desc:"Practise sample tests and full mocks in Lesen, Hören, Schreiben and Sprechen, with AI-supported feedback.",action:"Explore exam practice",href:"/exam-practice",kind:"exams" },
+    { kicker:"GOETHE AND ÖSD EXAM PRACTICE",title:"Prepare for",accent:"your German exam.",desc:"Practise sample tests and full mocks in Lesen, Hören, Schreiben and Sprechen, with AI-supported feedback.",action:"Explore exam practice",href:"/exam-practice",kind:"exams" },
     { kicker:"FALOWEN BOOKSTORE",title:"Learn more with",accent:"German books.",desc:"Explore Falowen German workbooks. Choose an available digital edition or order a printed book.",action:"Browse German books",href:"/books",kind:"books" },
     { kicker:"FALOWEN IN CHATGPT",title:"Learn German",accent:"with ChatGPT.",desc:"Connect your Falowen account to ask about assignments, review recorded feedback and prepare for your next class. Your learning stays linked to Falowen Campus.",action:"How to use Falowen with ChatGPT",href:"/learn-german-with-chatgpt",kind:"chatgpt" },
   ],
@@ -15,7 +15,7 @@ const WORDING = {
     { kicker:"SPRACHEN ONLINE LERNEN",title:"Lerne Deutsch und Kiswahili",accent:"mit Falowen.",desc:"Besuche einen Deutschkurs oder starte mit dem Online-Kursbuch Kiswahili A1. Wähle deine Sprache bei der Registrierung.",action:"Registrieren",support:"Deutschkurse ansehen",href:"/signup",kind:"courses" },
     { kicker:"FALOWEN MUSIK",title:"Lerne mit",accent:"Musik.",desc:"Höre Lieder auf Deutsch und Kiswahili. Lies die Liedtexte mit und übe die Aussprache.",action:"Deutsche Lieder",support:"Lieder auf Kiswahili",supportHref:"https://music.falowen.app/?language=swahili",href:"https://music.falowen.app/",kind:"music",art:"Deutsch · Kiswahili" },
     { kicker:"KOSTENLOSER EINSTUFUNGSTEST",title:"Finde dein",accent:"Sprachniveau.",desc:"Du kannst schon Deutsch oder Kiswahili? Wähle die Sprache und starte den kostenlosen A1–B1-Einstufungstest.",action:"Einstufungstest starten",href:"/placement-test",kind:"placement" },
-    { kicker:"GOETHE-ORIENTIERTE PRÜFUNGSÜBUNGEN",title:"Bereite dich auf",accent:"deine Prüfung vor.",desc:"Übe Lesen, Hören, Schreiben und Sprechen mit Beispieltests, Probeprüfungen und KI-Feedback.",action:"Prüfungsübungen ansehen",href:"/exam-practice",kind:"exams" },
+    { kicker:"GOETHE- UND ÖSD-PRÜFUNGSTRAINING",title:"Bereite dich auf",accent:"deine Prüfung vor.",desc:"Übe Lesen, Hören, Schreiben und Sprechen mit Beispieltests, Probeprüfungen und KI-Feedback.",action:"Prüfungsübungen ansehen",href:"/exam-practice",kind:"exams" },
     { kicker:"FALOWEN BÜCHER",title:"Deutsch lernen",accent:"mit Arbeitsbüchern.",desc:"Entdecke Falowen Arbeitsbücher als verfügbare digitale oder gedruckte Ausgabe.",action:"Bücher ansehen",href:"/books",kind:"books" },
     { kicker:"FALOWEN IN CHATGPT",title:"Deutsch lernen",accent:"mit ChatGPT.",desc:"Verbinde dein Falowen-Konto, prüfe deine Aufgaben, sieh dir gespeichertes Feedback an und bereite dich auf den nächsten Unterricht vor.",action:"Falowen mit ChatGPT nutzen",href:"/learn-german-with-chatgpt",kind:"chatgpt" },
   ],
@@ -23,7 +23,7 @@ const WORDING = {
     { kicker:"APPRENDRE LES LANGUES EN LIGNE",title:"Apprenez l’allemand et le swahili",accent:"avec Falowen.",desc:"Suivez un cours d’allemand ou commencez le swahili avec le cahier A1 en ligne. Choisissez votre langue à l’inscription.",action:"S’inscrire",support:"Voir les cours d’allemand",href:"/signup",kind:"courses" },
     { kicker:"FALOWEN MUSIQUE",title:"Apprenez en",accent:"musique.",desc:"Écoutez des chansons en allemand et en swahili. Suivez les paroles et entraînez votre prononciation.",action:"Chansons en allemand",support:"Chansons en swahili",supportHref:"https://music.falowen.app/?language=swahili",href:"https://music.falowen.app/",kind:"music",art:"Allemand · Swahili" },
     { kicker:"TEST DE NIVEAU GRATUIT",title:"Découvrez votre",accent:"niveau de langue.",desc:"Vous connaissez l’allemand ou le kiswahili ? Choisissez votre langue et faites notre test gratuit A1–B1.",action:"Faire le test gratuit",href:"/placement-test",kind:"placement" },
-    { kicker:"PRÉPARATION AUX EXAMENS TYPE GOETHE",title:"Préparez votre",accent:"examen d'allemand.",desc:"Entraînez-vous en lecture, écoute, expression écrite et orale avec des examens blancs et des retours IA.",action:"Explorer les examens",href:"/exam-practice",kind:"exams" },
+    { kicker:"PRÉPARATION AUX EXAMENS GOETHE ET ÖSD",title:"Préparez votre",accent:"examen d'allemand.",desc:"Entraînez-vous en lecture, écoute, expression écrite et orale avec des examens blancs et des retours IA.",action:"Explorer les examens",href:"/exam-practice",kind:"exams" },
     { kicker:"LIVRES FALOWEN",title:"Progressez avec",accent:"nos livres d'allemand.",desc:"Découvrez les cahiers Falowen disponibles en version numérique ou imprimée.",action:"Voir les livres",href:"/books",kind:"books" },
     { kicker:"FALOWEN DANS CHATGPT",title:"Apprenez l’allemand",accent:"avec ChatGPT.",desc:"Connectez votre compte Falowen pour consulter vos devoirs, vos résultats enregistrés et préparer votre prochain cours.",action:"Utiliser Falowen avec ChatGPT",href:"/learn-german-with-chatgpt",kind:"chatgpt" },
   ]
@@ -54,7 +54,7 @@ const SW_CAROUSEL_COPY = [
     "action": "Fanya mtihani wa kiwango"
   },
   {
-    "kicker": "MAZOEZI YA MITIHANI YA GOETHE",
+    "kicker": "MAZOEZI YA MITIHANI YA GOETHE NA ÖSD",
     "title": "Jiandae kwa",
     "accent": "mtihani wa Kijerumani.",
     "desc": "Fanya mazoezi ya kusoma, kusikiliza, kuandika na kuzungumza kwa mitihani ya mfano yenye mrejesho wa AI.",
