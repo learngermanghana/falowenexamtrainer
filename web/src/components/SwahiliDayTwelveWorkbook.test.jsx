@@ -35,7 +35,7 @@ test("Day 12 exposes the song lyrics and all seven optional questions from the w
   </MemoryRouter>);
   const lecture = screen.getByTitle("Video ya AI · Siku, Miezi na Tarehe");
   expect(lecture.getAttribute("src")).toBe("https://www.youtube-nocookie.com/embed/xYwrJxRhVn8");
-  expect(lecture.compareDocumentPosition(screen.getByRole("tablist")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(lecture.compareDocumentPosition(screen.getByRole("navigation", {name:"Somo la 12 workbook sections"})) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   fireEvent.click(screen.getByRole("button", {name:/Angalia Kalenda · Maneno ya wimbo na maswali/}));
   expect(screen.queryByTitle(/Falowen Radio:.*Siku, Miezi na Tarehe/)).toBeNull();
   expect(screen.queryByText("Sikiliza na ukamilishe taarifa hizi.")).toBeNull();
@@ -64,3 +64,26 @@ test("Day 12 exposes the song lyrics and all seven optional questions from the w
  expect(screen.getByText("Ratiba yangu ya kila siku")).toBeTruthy();
  expect(screen.getAllByRole("radio")).toHaveLength(15);
  });
+
+test("Day 13 opens the new song and its lyrics without loading the graded recording", async () => {
+  const track = require("../../public/music/swahili-catalog.json").tracks.find(row => row.id === "swahili-a1-day-13");
+  const pack = require("../../public/music/approved-recording-lyrics.json").recordings.find(row => row.trackId === track.id);
+  const previousFetch = global.fetch;
+  global.fetch = jest.fn(async url => ({ok:true, json:async () => {
+    if (url.includes("swahili-catalog")) return { tracks: [track] };
+    if (url.includes("music-lyrics")) return {...pack, cues:[]};
+    return {};
+  }}));
+  try {
+    render(<MemoryRouter initialEntries={["/campus/course/swahili/day-13?radio=done"]}>
+      <SwahiliA1PracticeWorkbook lesson={SWAHILI_A1_PRACTICE_UNITS[13]} preview />
+    </MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", {name:"Tunasoma Saa Pamoja · Maneno ya wimbo"}));
+    const player = await screen.findByLabelText("Play Tunasoma Saa Pamoja", {selector:"audio"});
+    expect(player).toHaveAttribute("src", track.audioUrl);
+    fireEvent.click(await screen.findByText("Swahili lyrics · Soma pamoja"));
+    expect(screen.getByText("Habari gani rafiki!")).toBeVisible();
+    expect(screen.queryByRole("button", {name:/Load audio/})).toBeNull();
+    expect(global.fetch.mock.calls.map(([url]) => url)).not.toContain("/api/course-media/swahili/a1/day-13/audio-url");
+  } finally { global.fetch = previousFetch; }
+});

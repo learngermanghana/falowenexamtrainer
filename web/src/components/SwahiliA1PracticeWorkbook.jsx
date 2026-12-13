@@ -31,7 +31,7 @@ function PracticeWorkbook({ lesson, preview }) {
   const {audio,setAudio,loadAudio:loadListeningAudio} = useSwahiliSignedAudio(user,listening?.audioUrlEndpoint,{signIn:"Sign in to play the recording.",failed:"Could not load the listening recording."});
   const lectureHeadingId = `swahili-ai-lecture-${lesson.day}`;
   const grammarSections = lesson.grammarSections || [{ rule: lesson.rule, examples: lesson.examples }];
-  const hasLessonSong = [2, 10, 11, 12].includes(lesson.day);
+  const hasLessonSong = [2, 10, 11, 12, 13].includes(lesson.day);
   const vocabulary = lesson.vocabulary;
   const writingId = "swahili-writing-" + lesson.day;
 
@@ -45,9 +45,11 @@ function PracticeWorkbook({ lesson, preview }) {
         <p className="swahili-book__eyebrow">KISWAHILI · A1</p>
         <h1>{lesson.chapter} · {lesson.title}</h1>
         <p>{lesson.objective}</p>
-        {lesson.day === 12 && activeTab !== "references" && (
+        {[12, 13].includes(lesson.day) && activeTab !== "references" && (
           <button type="button" className="swahili-book__button swahili-book__button--soft"
-            onClick={() => selectTab("references")}>Angalia Kalenda · Maneno ya wimbo na maswali</button>
+            onClick={() => selectTab("references")}>{lesson.day === 12
+              ? "Angalia Kalenda · Maneno ya wimbo na maswali"
+              : "Tunasoma Saa Pamoja · Maneno ya wimbo"}</button>
         )}
       </header>
       {activeTab !== "game" && aiLecture && aiLecture.placement !== "grammar" && (

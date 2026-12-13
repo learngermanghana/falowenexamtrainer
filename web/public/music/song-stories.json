@@ -2,6 +2,12 @@
   "version": 1,
   "description": "Bilingual editorial descriptions of song scenarios and learning focus; no unsupported personal songwriter claims.",
   "byObjectKey": {
+    "swahili/music/A1/day-13/Tunasoma Saa Pamoja.mp3.mpeg": {
+      "storyDe": "Der Song begleitet einen Schultag vom Aufstehen bis zum Schlafengehen. Die Uhrzeiten zeigen, wann die einzelnen Tätigkeiten stattfinden.",
+      "storyEn": "Follow a school day from getting up to going to bed. Listen for the times and the activities that go with them.",
+      "focusDe": "Höre auf die Kiswahili-Uhrzeit und die Ausdrücke für Viertel nach, halb und Viertel vor.",
+      "focusEn": "Listen for Swahili clock hours and the expressions for quarter past, half past and quarter to."
+    },
     "swahili/music/A1/day-11/Dukani.mp3": {
       "storyDe": "Mnunuzi anaingia dukani. Anauliza bei ya kitabu na vikombe. Jumla ni shilingi elfu kumi na moja.",
       "storyEn": "A shopper asks the price of a book and some cups. The book costs five thousand shillings and the cups cost six thousand. The shopper pays eleven thousand shillings in all.",
