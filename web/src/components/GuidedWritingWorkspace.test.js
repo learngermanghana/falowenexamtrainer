@@ -34,7 +34,7 @@ test("old question-only drafts remain automatic", () => {
 });
 
 test("C1 opinion writing uses the same new scaffold in the fallback workspace", () => {
-  expect(C1_OPINION_ESSAY_TEMPLATE.split(/\n\n+/)).toHaveLength(5);
+  expect(C1_OPINION_ESSAY_TEMPLATE.split(/\n\n+/)).toHaveLength(6);
   ["öffentlichen Diskurs","In Anbetracht","am Beispiel","Ungeachtet","Eine erfolgversprechende Möglichkeit"].forEach(phrase => expect(C1_OPINION_ESSAY_TEMPLATE).toContain(phrase));
   expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("Zunächst lässt sich anführen");
   expect(C1_OPINION_ESSAY_TEMPLATE).not.toContain("der globalen Medien");
