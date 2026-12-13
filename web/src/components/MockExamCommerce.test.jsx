@@ -11,7 +11,8 @@ import MockOnlyRouteBoundary from "./MockOnlyRouteBoundary";
 jest.mock("../firebase", () => ({ auth: {}, createUserWithEmailAndPassword: jest.fn() }));
 jest.mock("../context/AuthContext", () => ({ useAuth: jest.fn() }));
 jest.mock("../services/backendUrl", () => ({ getBackendUrl: () => "" }));
-jest.mock("../lib/falowenFxRate", () => ({ useFalowenUsdGhsRate: () => null, indicativeCurrencyText: () => "" }));
+let mockFxQuote = null;
+jest.mock("../lib/falowenFxRate", () => ({ ...jest.requireActual("../lib/falowenFxRate"), useFalowenUsdGhsRate: () => mockFxQuote }));
 
 jest.mock("../context/ExamContext", () => ({ useExam: () => ({ level: "A2" }) }));
 
@@ -54,6 +55,7 @@ function mockApi(active = []) {
 }
 
 afterEach(() => {
+  mockFxQuote = null;
   jest.restoreAllMocks();
   jest.clearAllMocks();
 });
@@ -196,4 +198,15 @@ test("failed access lookup never demands payment and can be retried", async () =
   fireEvent.click(screen.getByRole("button",{name:"Retry access check"}));
   expect(await screen.findByRole("button",{name:"Timed Exam Mode"})).toBeEnabled();
   expect(screen.queryByRole("link",{name:"Choose a payment option"})).toBeNull();
+});
+
+test("checkout shows both indicative currencies for the base and GHS payable total", async () => {
+  mockApi();
+  mockFxQuote = { usdToGhs: 12, ghsToEur: 0.075, fetchedAt: "2026-12-13T12:00:00Z" };
+  useAuth.mockReturnValue({ user: student, studentProfile: profile });
+  openPage("/mock/checkout");
+  expect(await screen.findByText(/≈ €7.43 EUR · ≈ \$8.25 USD/)).toBeVisible();
+  const total = screen.getByText(/Paystack charges in GHS/);
+  expect(total).toHaveTextContent(/≈ €[\d.]+ EUR · ≈ \$[\d.]+ USD/);
+  expect(total).toHaveTextContent("GH₵");
 });
