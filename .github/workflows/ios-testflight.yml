@@ -14,7 +14,7 @@ jobs:
   upload:
     if: github.ref == 'refs/heads/main' && inputs.confirmation == 'UPLOAD-INTERNAL'
     environment: testflight
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +23,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -n "$(gh run list --workflow ios-beta.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq '.[0].databaseId // empty')"
+      - name: Verify distribution SDK before accessing signing material
+        run: |
+          xcodebuild -version
+          test "$(xcodebuild -version | awk '/^Xcode /{print int($2)}')" -ge 26
+          test "$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)" -ge 26
       - run: brew install xcodegen && bash ios/prepare.sh
       - name: Archive and upload internal-only build
         working-directory: ios
