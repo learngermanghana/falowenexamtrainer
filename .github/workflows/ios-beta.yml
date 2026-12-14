@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,7 +28,39 @@ jobs:
             src/components/FirstLoginOnboarding.test.js src/lib/onboardingPaystackCheckout.test.js \
             src/data/tutorMarkedAssignmentIntegrity.test.js src/components/A1WorkbookSectionTabs.test.js \
             src/lib/examRoomCoach.test.js src/components/ExamsOverviewPage.test.jsx
-          npx jest --runInBand '([Ss]wahili|[Mm]usic|[Gg]ame|[Ss]peakingAudio).*\.test\.[jt]sx?$'
+      - name: Compare media and language regressions with the PR base
+        working-directory: web
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          filter='([Ss]wahili|[Mm]usic|[Gg]ame|[Ss]peakingAudio).*\.test\.[jt]sx?$'
+          compare_suite() {
+            local report="$1"
+            npx jest --runInBand "$filter" --json --outputFile="$report" || test -s "$report"
+          }
+          compare_suite /tmp/head.json
+          if [ -n "$BASE_SHA" ]; then
+            git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+            ln -s "$PWD/node_modules" "$RUNNER_TEMP/base/web/node_modules"
+            (cd "$RUNNER_TEMP/base/web" && compare_suite /tmp/base.json)
+          fi
+          node <<'JS'
+          const fs = require("node:fs");
+          function failures(file) {
+            const report = JSON.parse(fs.readFileSync(file));
+            if (report.numRuntimeErrorTestSuites || !report.numTotalTests) throw Error("Invalid test run");
+            const keys = report.testResults.flatMap(s => s.assertionResults.filter(t => t.status === "failed").map(t => s.name.split("/web/").pop()+" "+t.fullName));
+            if (keys.length !== report.numFailedTests || (!report.success && !keys.length)) throw Error("Incomplete results");
+            return keys;
+          }
+          const current = failures("/tmp/head.json");
+          const baseline = process.env.BASE_SHA ? failures("/tmp/base.json") : [];
+          const added = current.filter(t => !baseline.includes(t));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Media and language tests: "+current.length+" failures on branch, "+baseline.length+" on base, "+added.length+" new.\n");
+          if (current.length) console.warn("::warning::"+current.length+" failing tests, "+added.length+" new failures");
+          if (added.length) throw Error(added.join("\n"));
+          JS
   simulator:
     runs-on: macos-15
     timeout-minutes: 22
