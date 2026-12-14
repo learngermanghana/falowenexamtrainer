@@ -206,6 +206,7 @@ test("the visual room game moves to the selected key", async ({ page, context })
   await page.locator(".a1-room-scene").scrollIntoViewIfNeeded();
   await key.scrollIntoViewIfNeeded();
   await walk(page, ".a1-visual-game .game-motion-position", () => key.click());
+  await expect(key).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the clock practice updates the rendered hand", async ({ page, context }) => {

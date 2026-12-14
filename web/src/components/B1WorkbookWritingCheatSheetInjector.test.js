@@ -113,8 +113,9 @@ describe("B1 workbook writing cheat sheet injector", () => {
     buttons.forEach((button) => button.click());
     expect(textarea.value).toContain("Heutzutage ist das Thema");
     expect(textarea.value).toContain("Sehr geehrte Damen und Herren");
-    // The current informal template uses grammatically correct separate greetings.
-    expect(textarea.value).toContain("Hallo [Name], / Liebe [Name], / Lieber [Name]");
+    // Keep the informal greeting and English fill-in guidance from the current B1 template.
+    expect(textarea.value).toContain("Hallo [write your friend's first name],");
+    expect(textarea.value).toContain("Ich schreibe dir, weil [explain why you are writing; put the verb last]");
   });
 
   test("does not duplicate the React-owned B1 cheat sheet", () => {
