@@ -11,16 +11,35 @@ struct Practice: View {
     @State private var ready = false
     @State private var active = true
     @State private var file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
+    @State private var topic = 0
+    private let prompts = [
+        ("Numbers", "Try saying a phone number", "Meine Telefonnummer ist …", "null · eins · sieben · eins · drei · drei", "Pause briefly between digits. Use a made-up number."),
+        ("Deutsch", "Introduce yourself", "Hallo, ich heiße Lukas.", "Ich wohne in Accra und lerne Deutsch.", "Try replacing the name and city with your own."),
+        ("Kiswahili", "Greet a friend", "Habari yako?", "Nzuri, asante. Na wewe?", "How are you? Fine, thank you. And you?")
+    ]
     private let session = AVAudioSession.sharedInstance()
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 22) {
                     Image(systemName: "waveform.circle.fill").font(.system(size: 70)).foregroundColor(.blue)
-                    Text("Try saying a phone number").font(.title2.bold())
-                    Text("Meine Telefonnummer ist …").font(.headline)
-                    Text("null · eins · sieben · eins · drei · drei")
-                    Text("Pause briefly between digits. Use a made-up number. This recording stays on your phone and is deleted when you close this screen.")
+                    Picker("Practice topic", selection: $topic) {
+                        ForEach(prompts.indices, id: \.self) { index in
+                            Text(prompts[index].0).tag(index)
+                        }
+                    }.pickerStyle(.segmented).disabled(waiting || recorder != nil)
+                    .onChange(of: topic) { _ in
+                        player?.stop()
+                        player = nil
+                        if ready { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
+                        try? FileManager.default.removeItem(at: file)
+                        ready = false
+                        message = ""
+                    }
+                    Text(prompts[topic].1).font(.title2.bold())
+                    Text(prompts[topic].2).font(.headline)
+                    Text(prompts[topic].3)
+                    Text(prompts[topic].4 + " This recording stays on your phone and is deleted when you switch topics or close this screen.")
                     Button(recorder == nil ? (ready ? "Record again" : "Record") : "Stop") {
                         if recorder != nil { stop() } else { request() }
                     }.buttonStyle(.borderedProminent).disabled(waiting)

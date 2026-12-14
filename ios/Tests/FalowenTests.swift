@@ -18,6 +18,25 @@ final class FalowenTests: XCTestCase {
         add(shot)
     }
 
+    func testCheckoutIsUnavailable() {
+        let app = launch("-checkout-test")
+        XCTAssertTrue(app.staticTexts["Purchases unavailable in this beta"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+        app.buttons["Return to learning"].tap()
+        XCTAssertTrue(app.webViews.staticTexts.firstMatch.waitForExistence(timeout: 45))
+    }
+
+    func testOfflineLanguageDrills() {
+        let app = launch("-offline-test")
+        app.buttons["micCheck"].tap()
+        let topics = app.segmentedControls.firstMatch
+        XCTAssertTrue(topics.waitForExistence(timeout: 8))
+        topics.buttons["Kiswahili"].tap()
+        XCTAssertTrue(app.staticTexts["Habari yako?"].exists)
+        topics.buttons["Deutsch"].tap()
+        XCTAssertTrue(app.staticTexts["Hallo, ich heiße Lukas."].exists)
+    }
+
     func testPrivacyMenu() {
         let app = launch("-offline-test")
         app.buttons["Privacy and help"].tap()
