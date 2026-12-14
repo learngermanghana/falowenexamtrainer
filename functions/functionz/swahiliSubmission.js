@@ -46,6 +46,8 @@ function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
       if(work.level === "B2") return res.status(403).json({error:"Kiswahili B2 is not open for submissions yet."});
       const db=admin.firestore();
       const result=await db.runTransaction(async tx=>{
+        const consent=(await tx.get(db.collection("learnerAiConsent").doc(identity.uid))).data();
+        if (consent?.version !== 1 || consent.allowed !== true) return "consent_required";
         const access=await readSwahiliAccess(db,identity.uid,work.level,tx);
         if(!access.allowed || identity.examOnly === true) return false;
         const profile=access.profile;
@@ -57,6 +59,7 @@ function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
           submittedAt:admin.firestore.FieldValue.serverTimestamp()});
         return true;
       });
+      if(result === "consent_required") return res.status(403).json({code:"AI_CONSENT_REQUIRED",error:"Enable AI assessment in Account before submitting. Your work has not been submitted."});
       if(!result) return res.status(403).json({error:"Active Kiswahili course access is required to submit."});
       return res.json({ok:true});
     } catch(error) {
