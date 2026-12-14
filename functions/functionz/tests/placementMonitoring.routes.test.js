@@ -81,3 +81,14 @@ test("v2 Kiswahili grades 40 items with its own private key and requires all fou
   expect(()=>handler.grade(perfect,"swahili","a1-b2-v2")).toThrow(/configured/);
  } finally {if(previous===undefined)delete process.env.SWAHILI_PLACEMENT_ANSWER_KEY_V2;else process.env.SWAHILI_PLACEMENT_ANSWER_KEY_V2=previous;}
 });
+
+test("placement contact validates international numbers and separates marketing permission from results",()=>{
+  const base={name:"Sample Learner",email:"LEARNER@example.com",contactVersion:1};
+  expect(handler.placementStartContact({...base,phone:"+233 20 123 4567",phoneConsent:true, intendedStart:"Next month"})).toMatchObject({email:"learner@example.com",phone:"+233201234567",phoneConsent:true,classEmails:false,intendedStart:"Next month"});
+  expect(handler.placementStartContact({...base,phone:"+233201234567"})).toMatchObject({phone:"",phoneConsent:false});
+  expect(handler.placementStartContact({...base,classEmails:true})).toMatchObject({phone:"",classEmails:true});
+  expect(()=>handler.placementStartContact({...base,phoneConsent:true,phone:"0201234567"})).toThrow();
+  expect(()=>handler.placementStartContact({...base,name:""})).toThrow();
+  expect(handler.normalisePlacementFollowup({status:"done",note:"Closed",nextFollowUpAt:"2027-01-02"}).nextFollowUpAt).toBe("");
+  expect(()=>handler.normalisePlacementFollowup({status:"bad",note:"Closed"})).toThrow();
+});

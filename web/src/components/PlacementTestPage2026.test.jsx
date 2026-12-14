@@ -15,6 +15,7 @@ import {
 
 const startTest = async () => {
   fireEvent.change(screen.getByLabelText(/Email address/), {target:{value:"learner@example.com"}});
+  fireEvent.change(screen.getByLabelText(/Full name/), {target:{value:"Sample Learner"}});
   await act(async () => { fireEvent.click(screen.getByRole("button", {name:/start test/i})); });
 };
 const allCorrect = () => Object.fromEntries(placementQuestions.map((question) => [question.id, question.correct]));

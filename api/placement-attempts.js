@@ -109,6 +109,37 @@ function grade(indices, requestedLanguage = "german", version) {
 }
 function validId(value){return /^pt_[a-zA-Z0-9-]{12,90}$/.test(String(value||""));}
 function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value||"").trim());}
+function placementStartContact(body) {
+  const email=String(body.email||"").trim().toLowerCase();
+  const name=String(body.name||"").trim();
+  if(email.length>180 || !validEmail(email) || /[,;<>]/.test(email))
+    throw Object.assign(new Error("Enter a valid email address for your result"),{status:400});
+  if(body.contactVersion===1 && (name.length<2 || name.length>120))
+    throw Object.assign(new Error("Enter your full name"),{status:400});
+  const phoneConsent=body.phoneConsent===true;
+  const raw=String(body.phone||"").trim();
+  let phone="";
+  if(phoneConsent){
+    if(!/^\+[0-9 ()-]{8,24}$/.test(raw))
+      throw Object.assign(new Error("Enter a phone number with its international country code, e.g. +233"),{status:400});
+    phone="+"+raw.replace(/\D/g,"");
+    if(!/^\+[1-9]\d{7,14}$/.test(phone))
+      throw Object.assign(new Error("Enter a valid international phone number"),{status:400});
+  }
+  const startOptions=["Immediately","Within 2 weeks","Next month","Next term","Not sure"];
+  const intendedStart=startOptions.includes(body.intendedStart)?body.intendedStart:"";
+  return {email,name:name.slice(0,120),classEmails:body.classEmails===true,phone,phoneConsent,intendedStart,contactVersion:body.contactVersion===1?1:0};
+}
+const FOLLOWUP_STATUSES=new Set(["new","contacted","follow_up","registered","not_interested","done"]);
+function normalisePlacementFollowup(body) {
+  const status=String(body.status||"");
+  const note=String(body.note||"").trim();
+  const nextFollowUpAt=String(body.nextFollowUpAt||"");
+  if(!FOLLOWUP_STATUSES.has(status)||!note||note.length>1000||
+    (nextFollowUpAt&&!/^\d{4}-\d{2}-\d{2}$/.test(nextFollowUpAt)))
+    throw Object.assign(new Error("Choose a follow-up status and enter a note"),{status:400});
+  return {status,note,nextFollowUpAt:["registered","not_interested","done"].includes(status)?"":nextFollowUpAt};
+}
 function normaliseContact(body) {
   const name=String(body.name||"").trim().slice(0,120);
   const email=String(body.email||"").trim().toLowerCase().slice(0,180);
@@ -146,7 +177,7 @@ async function readRecords() {
   const byId=new Map();
   for(const row of rows) {
     try {
-      const event=unseal(row[2]);if(!validId(event.id)||!["start","complete","contact","email_sent"].includes(event.type))continue;
+      const event=unseal(row[2]);if(!validId(event.id)||!["start","complete","contact","email_sent","followup"].includes(event.type))continue;
       const previous=byId.get(event.id)||{id:event.id,language:"german",status:"started",startedAt:null,completedAt:null,contactedAt:null};
       if (event.language) previous.language=placementLanguage(event.language);
       if (event.version === SWAHILI_VERSION && previous.language === "swahili") previous.version=event.version;
@@ -155,12 +186,16 @@ async function readRecords() {
         previous.contactedAt=event.at;
         previous.name=event.contact.name;
         previous.email=event.contact.email;
-        previous.consent=event.contact.classEmails;
+        previous.phone=event.contact.phone||"";
+        previous.phoneConsent=event.contact.phoneConsent===true;
+        previous.consent=event.contact.classEmails===true||previous.phoneConsent;
         previous.classEmails=event.contact.classEmails;
+        previous.intendedStart=event.contact.intendedStart||"";
       }
       if(event.type==="complete"){previous.completedAt=event.at;previous.status="completed";previous.score=event.score||null;previous.source=event.source||"placement-test";}
       if(event.type==="contact"){previous.contactedAt=event.at;previous.name=event.contact.name;previous.email=event.contact.email;previous.phone=event.contact.phone;previous.consent=true;previous.leadId=event.id;}
       if(event.type==="email_sent"){previous.emailSentAt=event.at;}
+      if(event.type==="followup"){previous.followup={...event.followup,at:event.at};}
       byId.set(event.id,previous);
     }catch(_){}
   }
@@ -204,6 +239,20 @@ async function handler(req,res){
       throw Object.assign(new Error("Untrusted request origin"),{status:403});
     rateLimit(req);
     const body=await parseBody(req);
+    if(body.action==="followup"){
+      const staffEmail=await verifyStaff(req);
+      if(!validId(body.id))throw Object.assign(new Error("Invalid placement attempt"),{status:400});
+      const records=await readRecords();
+      const record=records.find(x=>x.id===body.id);
+      if(!record?.consent)throw Object.assign(new Error("No follow-up permission for this attempt"),{status:403});
+      const newer=records.some(x=>x.id!==record.id&&x.language===record.language&&
+        ((record.email&&x.email===record.email)||(record.phone&&x.phone===record.phone))&&
+        String(x.startedAt||x.contactedAt||"")>String(record.startedAt||record.contactedAt||""));
+      if(newer)throw Object.assign(new Error("A newer placement attempt exists; refresh leads"),{status:409});
+      const followup={...normalisePlacementFollowup(body),staffEmail};
+      await appendEvent({id:record.id,type:"followup",language:record.language,at:new Date().toISOString(),followup});
+      return res.status(200).json({ok:true,id:record.id});
+    }
     if(body.website)throw Object.assign(new Error("Request rejected"),{status:400}); // honeypot
     if(!validId(body.id)||!["start","complete","contact"].includes(body.action))
       throw Object.assign(new Error("Invalid placement attempt"),{status:400});
@@ -213,11 +262,8 @@ async function handler(req,res){
       if (language === "swahili" && body.version === SWAHILI_VERSION) event.version = SWAHILI_VERSION;
       if (body.version && event.version !== body.version) throw Object.assign(new Error("Unsupported placement version"),{status:400});
       answerKeyFor(language,event.version); // Never start a test whose private scoring key is absent.
-      const email=String(body.email||"").trim().toLowerCase();
-      if(email.length>180 || !validEmail(email) || /[,;<>]/.test(email))
-        throw Object.assign(new Error("Enter a valid email address for your result"),{status:400});
       event.id="pt_"+crypto.randomUUID();
-      event.contact={email,name:String(body.name||"").trim().slice(0,120),classEmails:body.classEmails===true};
+      event.contact=placementStartContact(body);
       await appendEvent(event);
       return res.status(200).json({ok:true,id:event.id,ticket:seal(event)});
     }
@@ -282,3 +328,6 @@ module.exports.unseal=unseal;
 
 module.exports.sheetApi = sheetApi;
 module.exports.rateLimit = rateLimit;
+
+module.exports.placementStartContact=placementStartContact;
+module.exports.normalisePlacementFollowup=normalisePlacementFollowup;
