@@ -1,0 +1,22 @@
+name: Learner journey checks
+on:
+  pull_request:
+    paths:
+      - 'web/src/components/Swahili*.test.jsx'
+      - 'web/src/lib/speakingAudio.js'
+      - '.github/workflows/learner-journeys.yml'
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: web
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund --loglevel=error
+          npx jest --runInBand --silent --runTestsByPath src/lib/speakingAudioTranscriptRetry.test.js src/components/Swahili{CourseBook,DayFourWorkbook,DayFiveRadio,DaySevenWorkbook,DayEightWorkbook,DayTenWorkbook,WorkbookRadio}.test.jsx

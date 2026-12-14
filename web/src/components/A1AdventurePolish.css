@@ -89,3 +89,23 @@
 @media(prefers-reduced-motion:reduce){.city-games .a1-room-object[data-moved=true]{transition:none}}
 
 @media(max-width:480px){.a1-market-stock small{font-size:clamp(.48rem,1.8vw,.65rem)}.a1-market-register{right:2%}.a1-station-board{max-width:94%;white-space:normal;text-align:center}.a1-station-ticket-office svg{width:30px;height:30px}.a1-restaurant-table{width:27%}.a1-restaurant-kitchen{right:2%}.a1-station-onboard svg{width:18px;height:18px}}
+
+/* Decorative room artwork must never capture a tap meant for an object. */
+.a1-room-scene > svg[aria-hidden="true"],
+.a1-room-scene > svg[aria-hidden="true"] * { pointer-events: none; }
+.a1-room-scene > button.a1-room-object:enabled,
+.a1-room-scene > button.a1-room-target:enabled {
+  position: absolute !important;
+  display: grid !important;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  pointer-events: auto !important;
+  z-index: 3;
+}
+.a1-room-scene { isolation: isolate; aspect-ratio: 360 / 250; }
+.a1-room-scene > svg[aria-hidden="true"] { position: absolute; inset: 0; width: 100%; height: 100%; }

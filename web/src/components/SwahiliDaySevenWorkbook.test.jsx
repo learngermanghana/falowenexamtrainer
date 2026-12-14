@@ -22,7 +22,7 @@ test("Day 7 uses the private recording and shows five matching answers on review
       .toBe("https://www.youtube-nocookie.com/embed/F35LGftA93I");
     expect(within(lecture).getByRole("link", { name: "Tazama kwenye YouTube" }).getAttribute("href"))
       .toBe("https://youtu.be/F35LGftA93I");
-    const quiz = screen.getAllByRole("group");
+    const quiz = screen.getAllByRole("group").filter(group => group.matches("fieldset"));
     expect(quiz).toHaveLength(5);
     fireEvent.click(within(quiz[0]).getByRole("radio", { name: "Wali na kuku" }));
     fireEvent.click(screen.getByRole("button", { name: /Load audio/ }));

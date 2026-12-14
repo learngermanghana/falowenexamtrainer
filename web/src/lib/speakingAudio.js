@@ -156,3 +156,12 @@ export function revokeObjectUrl(url) {
     // Object URL may already have been released.
   }
 }
+
+// Opt-in for transcript analysis only. Never replay a failed request or a saved grade.
+export async function analyzeSpeakingAudioWithTranscriptRetry({ analyze, payload, retryDelayMs = 300 }) {
+  const first = await analyze(payload);
+  if (first?.transcript?.trim() || payload.transcriptionRetry || first?.assessmentId ||
+      first?.score != null || first?.error) return first;
+  if (retryDelayMs > 0) await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+  return analyze({ ...payload, transcriptionRetry: true });
+}

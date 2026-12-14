@@ -32,3 +32,11 @@ describe("analyzeSpeakingAudioWithTranscriptRetry", () => {
     expect(response.transcript).toBe("Guten Tag.");
   });
 });
+
+test.each([{ score: 0 }, { assessmentId: "saved" }, { error: "offline" }])(
+  "does not repeat a saved or failed assessment %j", async result => {
+    const analyze = jest.fn().mockResolvedValue(result);
+    await expect(analyzeSpeakingAudioWithTranscriptRetry({ analyze, payload: {}, retryDelayMs: 0 })).resolves.toBe(result);
+    expect(analyze).toHaveBeenCalledTimes(1);
+  }
+);

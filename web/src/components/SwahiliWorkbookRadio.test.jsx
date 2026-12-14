@@ -1,5 +1,11 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+function workbookSections() {
+  if (!screen.queryByRole("group", { name: "Assignment sections" })) {
+    fireEvent.click(screen.getByRole("button", {name: "Assignment"}));
+  }
+  return screen.getAllByRole("button", { name: /^(Music|Grammar|Teil [1-4]|Review & Submit) ·/ });
+}
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import SwahiliDaySixWorkbook from "./SwahiliDaySixWorkbook";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
@@ -20,11 +26,11 @@ test.each(["/swahili", "/campus/course/swahili"])("%s Day 6 starts with the rest
   const start = renderDay(pathname);
   expect(screen.getByTitle(/Falowen Radio: Mgahawani/).src).toContain("/embed/ZesonfipX4I");
   expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
-  expect(screen.queryAllByRole("tab")).toHaveLength(0);
+  expect(screen.queryAllByRole("button", {name: "Assignment"})).toHaveLength(0);
   start.unmount();
   renderDay(buildCompletedRadioHref({ pathname }));
   expect(screen.getByTitle("Mgahawani · AI lecture").src).toContain("/embed/Tlc0mbxxkd8");
-  expect(screen.getAllByRole("tab")).toHaveLength(7);
+  expect(workbookSections()).toHaveLength(7);
   expect(screen.queryByTitle(/Falowen Radio: Mgahawani/)).toBeNull();
 });
 
@@ -46,7 +52,7 @@ test.each([[10, "4_ygEiW5QjI"], [11, "_eSAXWecsgY"], [12, "QdpRliUlbMA"]])(
     const opening = renderDay(pathname + search);
     expect(screen.getByTitle(/^Falowen Radio:/).src).toContain("/embed/" + videoId);
     expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
-    expect(screen.queryAllByRole("tab")).toHaveLength(0);
+    expect(screen.queryAllByRole("button", {name: "Assignment"})).toHaveLength(0);
     expect(screen.queryByTitle(/Video ya AI/)).toBeNull();
     opening.unmount();
 
@@ -64,7 +70,7 @@ test("B1 Day 28 uses the shared Radio screen with its podcast activities before 
   expect(screen.getByTitle(/^Falowen Radio:/).src).toContain("/embed/aeXVw4Q4olE");
   expect(screen.getByRole("heading", { name: "Maswali kuhusu podcast" })).toBeVisible();
   expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
-  expect(screen.queryAllByRole("tab")).toHaveLength(0);
+  expect(screen.queryAllByRole("button", {name: "Assignment"})).toHaveLength(0);
 });
 
 test("B1 Day 26 opens its Radio episode and continues to the workbook", () => {
@@ -72,9 +78,11 @@ test("B1 Day 26 opens its Radio episode and continues to the workbook", () => {
   const opening = render(<MemoryRouter initialEntries={[pathname]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
   expect(screen.getByTitle(/^Falowen Radio:/).src).toContain("/embed/FfNvqlOjBak");
   expect(screen.getByRole("button", { name: /Continue to workbook/ })).toBeVisible();
-  expect(screen.queryAllByRole("tab")).toHaveLength(0);
+  expect(screen.queryAllByRole("button", {name: "Assignment"})).toHaveLength(0);
   opening.unmount();
   render(<MemoryRouter initialEntries={[buildCompletedRadioHref({ pathname })]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
   expect(screen.queryByTitle(/^Falowen Radio:/)).toBeNull();
-  expect(screen.getAllByRole("tab").length).toBeGreaterThan(0);
+  fireEvent.click(screen.getByRole("button", {name: "Assignment"}));
+  expect(screen.getByRole("button", {name: "4 · Kusikiliza"})).toBeVisible();
+  expect(screen.getByRole("button", {name: "Kagua na uwasilishe"})).toBeVisible();
 });
