@@ -1,0 +1,50 @@
+name: Falowen private TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type UPLOAD-INTERNAL to sign and upload the tested main commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency: falowen-internal-upload
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'UPLOAD-INTERNAL'
+    environment: testflight
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require a successful simulator run on this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$(gh run list --workflow ios-beta.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq '.[0].databaseId // empty')"
+      - run: brew install xcodegen && bash ios/prepare.sh
+      - name: Archive and upload internal-only build
+        working-directory: ios
+        env:
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          : "${TEAM:?}" "${KEY_ID:?}" "${ISSUER:?}" "${PRIVATE_KEY:?}"
+          umask 077
+          key="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" > "$key"
+          unset PRIVATE_KEY
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          archive="$RUNNER_TEMP/Falowen.xcarchive"
+          xcodebuild archive -project Falowen.xcodeproj -scheme Falowen -configuration Release -destination 'generic/platform=iOS' -archivePath "$archive" DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$(date +%s)" "${auth[@]}"
+          python3 - <<'PY'
+          import os, plistlib
+          with open('Internal.plist','wb') as f:
+              plistlib.dump(dict(method='app-store-connect', destination='upload', teamID=os.environ['TEAM'], signingStyle='automatic', testFlightInternalTestingOnly=True, manageAppVersionAndBuildNumber=False),f)
+          PY
+          xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist Internal.plist -exportPath "$RUNNER_TEMP/export" "${auth[@]}"
