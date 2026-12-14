@@ -8,6 +8,7 @@ async function seedAccess(uid,level,mode='full',expiresAtMs=Date.now()+600000) {
   await env.withSecurityRulesDisabled(async context=>{
     const db=context.firestore();
     await setDoc(doc(db,'students',uid),profile);
+    await setDoc(doc(db,'learnerAiConsent',uid),{version:1,allowed:true});
     await setDoc(doc(db,'courseSubmissionAccess',uid),{uid,profileId:uid,profileFields:profile,mode,levels:mode==='full'?['A1','A2','B1','B2','C1','C2'].slice(0,['A1','A2','B1','B2','C1','C2'].indexOf(level)+1):[level],day1Keys:[level==='A1'?'A1-0.1':level+'-1.1'],expiresAtMs});
   });
 }
@@ -282,4 +283,23 @@ test('draft receipts are writable only through the server', async () => {
   });
   await assertFails(getDoc(doc(owner, path)));
   await assertFails(setDoc(doc(owner, path), { revision: 'forged-hash' }));
+});
+
+test('AI permission is explicit, server-owned and checked on final writes even with a valid grant',async()=>{
+ const uid='ai-consent-submission';
+ await seedAccess(uid,'A1');
+ const owner=env.authenticatedContext(uid).firestore();
+ const data={studentId:uid,level:'A1',assignmentKey:'A1-0.1',status:'submitted'};
+ const consent=async value=>env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'learnerAiConsent',uid),value));
+ for (const value of [{version:1,allowed:false},{version:0,allowed:true},{}]) {
+   await consent(value);
+   await assertSucceeds(setDoc(doc(owner,'submissionDrafts','consent-draft'),{...data,status:'draft'}));
+   await assertFails(setDoc(doc(owner,'submissions','consent-final'),data));
+   await assertFails(setDoc(doc(owner,'learnerAiConsent',uid),{version:1,allowed:true}));
+ }
+ await consent({version:1,allowed:true});
+ await assertSucceeds(setDoc(doc(owner,'submissions','consent-final'),data));
+ await consent({version:1,allowed:false});
+ await assertFails(setDoc(doc(owner,'submissions','consent-final'),{...data,submissionText:'revised'}));
+ await assertSucceeds(getDoc(doc(owner,'submissions','consent-final')));
 });
