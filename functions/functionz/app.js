@@ -7042,10 +7042,41 @@ app.post("/speaking/analyze", audioUpload, async (req, res) => {
     const pictureCard = contextType === "A1 tutor checkpoint A1-11" && level === "A1" && String(teil) === "3";
     const a1Day19 = level === "A1" && contextType === "A1 Day 19 tutor speaking workbook";
     const transcriptionPrompt = a1Day19 ? a1Day19TranscriptionPrompt(teil) : "";
-    const transcript = ((await transcribeAudio(audioFile, pictureCard, transcriptionPrompt)) || "").slice(0, 8000);
-
-    const quota = await enforceUserQuota({ uid: authedUser.uid, category: "speaking", limit: DAILY_LIMITS.speaking });
-    if (!quota.allowed) return res.status(429).json({ error: "Daily speaking analysis limit reached", code: "SPEAKING_QUOTA_REACHED" });
+    const phone = level === "A1" && contextType === "A1 tutor checkpoint A1-2" && String(teil) === "1";
+    const previewPhone = phone && String(req.body?.transcriptionOnly) === "true";
+    const review = phone && !previewPhone && req.body?.phoneReview;
+    let transcript;
+    // Bind the preview to this learner and recording without storing phone numbers.
+    const signPhone = (text, expires) => {
+      const key = crypto.hkdfSync("sha256", process.env.OPENAI_API_KEY, "", "falowen/a1-phone-review/v1", 32);
+      return crypto.createHmac("sha256", key)
+        .update(JSON.stringify([authedUser.uid, expires, text]))
+        .update(audioFile.buffer).digest();
+    };
+    if (review) {
+      const expires = Number(req.body.phoneExpires);
+      transcript = req.body.phoneTranscript;
+      if (typeof transcript !== "string" || !transcript.trim() || transcript.length > 8000 ||
+          !Number.isSafeInteger(expires) || expires <= Date.now() ||
+          typeof review !== "string" || !/^[a-f0-9]{64}$/.test(review) ||
+          !crypto.timingSafeEqual(Buffer.from(review, "hex"), signPhone(transcript, expires))) {
+        return res.status(409).json({ error: "Please check the transcript again before assessment.", code: "PHONE_REVIEW_INVALID" });
+      }
+    }
+    if (!phone) transcript = ((await transcribeAudio(audioFile, pictureCard, transcriptionPrompt)) || "").slice(0, 8000);
+    const quota = await enforceUserQuota({
+      uid: authedUser.uid, category: previewPhone ? "phonePreview" : "speaking", limit: DAILY_LIMITS.speaking,
+    });
+    if (!quota.allowed) return res.status(429).json({
+      error: previewPhone ? "Daily phone transcript preview limit reached." : "Daily speaking analysis limit reached",
+      code: previewPhone ? "PHONE_PREVIEW_LIMIT" : "SPEAKING_QUOTA_REACHED",
+    });
+    if (phone && !review) transcript = ((await transcribeAudio(audioFile, pictureCard, transcriptionPrompt)) || "").slice(0, 8000);
+    if (previewPhone) {
+      if (!transcript.trim()) return res.status(422).json({ error: "No speech was recognized. Please record again." });
+      const phoneExpires = Date.now() + 30 * 60 * 1000;
+      return res.json({ transcript, phoneExpires, phoneReview: signPhone(transcript, phoneExpires).toString("hex") });
+    }
 
     // Workbook recordings are graded with all answers after final submission.
     // This path still requires authentication and consumes the speaking quota above.
