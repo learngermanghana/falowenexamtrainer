@@ -75,7 +75,11 @@ test("public homepage and build include marketing without importing private cour
  const section=read("web/src/components/ProfessionalMarketingSection.jsx");
  assert.ok(homepage.includes('<ProfessionalMarketingSection language={language} />'));
  assert.ok(homepage.includes('href="/professional-german"'));
- assert.ok(section.includes("professionalMarketing.json"));
+ assert.ok(section.includes('href="/professional-german"'));
+ for (const field of ["heading", "intro", "explore"]) {
+   assert.ok(section.includes(`{copy.${field}}`), `Render localized marketing ${field}`);
+ }
+ assert.ok(section.includes("copy.features.map"));
  assert.ok(!section.includes("professionalContent.json"));
  assert.ok(JSON.parse(read("web/package.json")).scripts.postbuild.includes("generate-professional-german-seo.mjs"));
 });
