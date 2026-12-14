@@ -751,7 +751,7 @@ function App() {
   );
 }
 
-export default function AccountProtectedApp() { return <AccountDeletionBoundary><LearnerAiChoice><App /></LearnerAiChoice></AccountDeletionBoundary>; }
+export default function AccountProtectedApp() { return <AccountDeletionBoundary><LearnerAiChoice /><App /></AccountDeletionBoundary>; }
 
 const AppShell = ({
   isStaff,
