@@ -228,6 +228,10 @@ module.exports = (req, res) => {
     return classParticipationMeHandler(req, res);
   }
 
+  if (req.url?.split("?")[0] === "/public/class-enquiries") {
+    return require("../server/classEnquiries.cjs").classEnquiriesHandler(req,res);
+  }
+
   if (req.url?.split("?")[0] === "/public/visitor-enquiries") {
     return require("../server/visitorEnquiries.cjs").visitorEnquiriesHandler(req,res);
   }

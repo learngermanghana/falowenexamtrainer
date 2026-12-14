@@ -39,3 +39,18 @@ body.unified-classes .page>section,body.unified-classes .page>.footer{display:no
 .uc-notice{padding:14px;background:white;border-radius:12px}
 .unified-classes :focus-visible{outline:3px solid #ac6c20;outline-offset:3px}
 @media(max-width:520px){.uc-content{padding-inline:12px}.uc-language-tabs{width:100%}.uc-language-tabs button{flex:1;padding-inline:7px;font-size:14px}.uc-level{width:100%}.uc-card .uc-actions{flex-direction:column}.uc-card .uc-actions .uc-button{flex:auto}}
+
+/* Contact-first catalogue landing; detail pages keep the original layout. */
+.uc-lead-first .uc-hero{padding-block:clamp(22px,4vw,42px)}
+.uc-lead-first .uc-hero h1{font-size:clamp(29px,4vw,46px)}
+.uc-lead-first .uc-content{max-width:620px;padding-top:18px}
+.uc-lead-form{gap:14px}
+.uc-lead-field{display:grid;gap:6px;font-size:14px;font-weight:700}
+.uc-lead-field input,.uc-lead-field select{min-height:46px;width:100%;padding:10px 12px;border:1px solid #c9cfc5;border-radius:9px;background:#fff;color:#173329;font:inherit}
+.uc-lead-consent{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5}
+.uc-lead-consent input{margin-top:3px;flex:none;width:17px;height:17px}
+.uc-lead-form .uc-button{width:100%;min-height:48px}
+.uc-lead-form button:disabled{opacity:.55;cursor:not-allowed}
+.uc-lead-skip{border:0;background:none;color:#174d3c;text-decoration:underline;font:inherit;min-height:40px;cursor:pointer}
+.uc-lead-support{display:grid;gap:8px;text-align:center;justify-items:center;font-size:13px}
+.uc-lead-form [hidden]{display:none!important}

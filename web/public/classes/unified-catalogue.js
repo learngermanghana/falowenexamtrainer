@@ -149,6 +149,80 @@
     window.FalowenBrochureVideo?.mountAfter(details, "swahili");
     language="swahili";placement(content);
   }
+  function showLeadFirst(data,rows) {
+    content.replaceChildren();
+    document.title="Upcoming German and Kiswahili Classes | Falowen";canonical("/classes/");
+    intro.textContent="Learn with Falowen online or in person. Choose your language and class to view the brochure.";
+    shell.classList.add("uc-lead-first");
+    const form=add(content,"form","uc-card uc-lead-form");
+    add(form,"h2","","Choose your class");
+    add(form,"p","uc-muted","Leave your details if you would like our admissions team to help you register. You can also open the brochure directly.");
+    const field=(title,tag,type)=>{
+      const wrap=add(form,"label","uc-lead-field",title);
+      const input=add(wrap,tag,"");if(type)input.type=type;return input;
+    };
+    const lang=field("Language","select");
+    for(const value of ["german","swahili"]){const option=add(lang,"option","",LABEL[value]);option.value=value;}
+    const requested=rows.find(c=>c.slug===requestedSlug&&(language==="all"||c.language===language));
+    lang.value=requested?.language||(language==="all"?"german":language);
+    const classes=field("Select your class","select");classes.required=true;
+    const unavailable=add(form,"p","uc-muted","");unavailable.setAttribute("role","status");
+    function populate(preferred=""){
+      const available=rows.filter(c=>c.language===lang.value);
+      classes.replaceChildren();
+      const first=add(classes,"option","","Select an available class");first.value="";
+      for(const c of available){const option=add(classes,"option","",c.title+" · "+(c.self?"Start anytime":date(c.startDate)||"Next intake"));option.value=c.slug;}
+      const preferredRow=available.find(c=>c.slug===preferred);
+      const recommended=level!=="all"?available.find(c=>c.level===level):null;
+      classes.value=preferredRow?.slug||recommended?.slug||"";
+      unavailable.textContent=!available.length?"No published class is currently available for this language.":level!=="all"&&!recommended&&!preferredRow?"No class at your recommended level is currently published. Choose another class or contact admissions.":"";
+      sync();
+    }
+    const name=field("Full name","input","text");name.required=true;name.maxLength=120;name.minLength=2;name.autocomplete="name";name.placeholder="Your full name";
+    const phone=field("Phone / WhatsApp number","input","tel");phone.required=true;phone.maxLength=25;phone.autocomplete="tel";phone.placeholder="+233 20 123 4567";
+    const email=field("Email address","input","email");email.required=true;email.maxLength=180;email.autocomplete="email";email.placeholder="you@example.com";
+    const consentLabel=add(form,"label","uc-lead-consent");
+    const consent=add(consentLabel,"input","");consent.type="checkbox";consent.required=true;
+    add(consentLabel,"span","","I agree that Falowen may contact me by phone, WhatsApp or email about my selected class.");
+    const trap=field("Leave this blank","input","text");trap.name="website";trap.tabIndex=-1;trap.autocomplete="off";trap.parentElement.hidden=true;
+    const submit=add(form,"button","uc-button","Save my details & open brochure");submit.type="submit";
+    const skip=add(form,"button","uc-lead-skip","Continue without submitting details");skip.type="button";
+    const status=add(form,"p","uc-muted","");status.setAttribute("role","status");
+    const support=add(form,"div","uc-lead-support");
+    const test=link(support,"uc-back","Not sure of your level? Take the free placement test",placementUrl(lang.value));
+    const contact=link(support,"uc-back","Contact admissions","https://wa.me/233241113054");contact.hidden=true;
+    let busy=false,requestId="",lastPayload="";
+    const selected=()=>rows.find(c=>c.language===lang.value&&c.slug===classes.value);
+    function sync(){
+      submit.disabled=busy||!selected();skip.disabled=busy||!selected();
+      test.href=placementUrl(lang.value);contact.hidden=rows.some(c=>c.language===lang.value);
+    }
+    lang.addEventListener("change",()=>{level="all";populate();});
+    classes.addEventListener("change",sync);
+    skip.addEventListener("click",()=>{const c=selected();if(c&&!busy)location.assign(brochureUrl(c));});
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();const c=selected();if(!c||busy||!form.reportValidity())return;
+      const raw=phone.value.trim();
+      if(!/^\+[0-9 ()-]{8,24}$/.test(raw)||!/^\+[1-9]\d{7,14}$/.test("+"+raw.replace(/\D/g,""))){
+        status.textContent="Enter your phone number with its country code, for example +233.";phone.focus();return;
+      }
+      const payload={name:name.value.trim(),phone:"+"+raw.replace(/\D/g,""),email:email.value.trim(),consentToContact:consent.checked,language:c.language,classSlug:c.slug,classId:c.id||c.slug,className:c.title,level:c.level,startDate:c.startDate||"",endDate:c.endDate||"",website:trap.value};
+      const signature=JSON.stringify(payload);
+      if(signature!==lastPayload){requestId=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2);lastPayload=signature;}
+      busy=true;sync();status.textContent="Saving your details…";
+      try{
+        const response=await fetch("/api/public/class-enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,requestId})});
+        const result=await response.json();
+        if(!response.ok||result.ok!==true)throw Error(result.error||"Could not save your details.");
+        // Store only the opaque lead ID, not contact details.
+        try{localStorage.setItem("falowen:class-lead-id",result.id);}catch{}
+        status.textContent="Details saved. Opening your brochure…";
+        location.assign(brochureUrl(c));
+      }catch(error){busy=false;sync();status.textContent=(error.message||"Could not save your details.")+" Please retry, or continue without submitting.";}
+    });
+    populate(requested?.slug||"");
+    if(data.catalogSource!=="firestore")add(form,"small","uc-muted","Live class dates are temporarily unavailable. Only verified available options are shown.");
+  }
   function showCatalogue(data,rows) {
     content.replaceChildren();
     document.title="Upcoming German and Kiswahili Classes | Falowen";canonical("/classes/");
@@ -182,6 +256,6 @@
     const match=rows.find(c=>c.language==="swahili"&&c.slug===requestedSlug);
     if(match&&(explicitDetail||location.hash||params.has("class"))){showDetail(match);return;}
     if(explicitDetail){content.replaceChildren();add(content,"h2","","Class unavailable");add(content,"p","","This class is not currently published for public enquiries.");link(content,"uc-button","Browse Kiswahili classes","/classes/?language=swahili");return;}
-    showCatalogue(data,rows);
+    if(params.get("browse")==="1")showCatalogue(data,rows);else showLeadFirst(data,rows);
   }).catch(()=>{loading.textContent="The class catalogue could not be loaded. Please refresh or contact admissions.";link(content,"uc-button","Contact admissions","https://wa.me/233241113054");placement(content);});
 })();
