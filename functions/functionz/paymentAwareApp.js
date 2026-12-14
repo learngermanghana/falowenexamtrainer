@@ -264,7 +264,8 @@ app.use(async (req, res, next) => {
        (path === "/account/course-type" && req.body?.beginCheckout === true))) {
     return res.status(403).json({code:"IOS_ACCESS_ONLY",error:"Purchases are unavailable in this iPhone app."});
   }
-  if (!/^\/live-speak\/(?:session\/(?:start|turn|confirm|exam-feedback)|course-mock\/(?:start|submit))$/.test(path)) return next();
+  if (!["/professional/speech-transcribe", "/professional/mark-chapter"].includes(path) &&
+      !/^\/live-speak\/(?:session\/(?:start|turn|confirm|exam-feedback)|course-mock\/(?:start|submit))$/.test(path)) return next();
   try {
     const user = await getAuthedUser(req);
     if (!user) return res.status(401).json({error:"Authentication required."});
