@@ -17,10 +17,14 @@ test("B2 preview cannot submit official work before tutor validation", async () 
 test("only the authenticated submit route sets the marking contract and starts the attempt", async () => {
   let handler;
   const ref = { path: "users/learner/swahiliLessons/day-2" };
-  const transaction = { set: jest.fn() };
+  const consentRef = { path: "learnerAiConsent/learner" };
+  const transaction = { set: jest.fn(), get: jest.fn(async ref => {
+    if (ref !== consentRef) throw new Error("Unexpected transaction read");
+    return { data: () => ({version:1,allowed:true}) };
+  }) };
   const db = {
     runTransaction: callback => callback(transaction),
-    collection: () => ({ doc: () => ({ collection: () => ({ doc: () => ref }) }) }),
+    collection: name => ({ doc: uid => name === "learnerAiConsent" && uid === "learner" ? consentRef : ({ collection: () => ({ doc: () => ref }) }) }),
   };
   const firestore = Object.assign(() => db, { FieldValue: { serverTimestamp: () => "server-time" } });
   readSwahiliAccess.mockResolvedValueOnce({ allowed: true, profile: { name: "Learner" } });
@@ -32,6 +36,7 @@ test("only the authenticated submit route sets the marking contract and starts t
     level: "A1", day: 2, title: "Salamu", writing: { response: "Habari!" }, readingAnswers: {},
     autoMarkingContract: "spoofed", markingStatus: "completed", finalScore: 100, studentId: "other",
   } }, res);
+  expect(transaction.get).toHaveBeenCalledWith(consentRef);
   expect(transaction.set).toHaveBeenCalledWith(ref, expect.objectContaining({
     autoMarkingContract: "swahili-workbook-v1", markingStatus: "pending",
     studentId: "learner", submittedAt: "server-time",
