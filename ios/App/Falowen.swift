@@ -79,15 +79,15 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     private var installing = false
     func resumeLearning() {
         purchaseBlocked = false
-        if web.url == nil { open("/") }
+        if web.url.map(isPurchase) ?? true { open("/") }
     }
     private func installFilters() {
         guard !installing else { return }
         installing = true
-        let rules = [
-            #"^https?://([^/]+\.)?(paystack\.com|paystack\.co|paypal\.com|paypal\.me|checkout\.stripe\.com|buy\.stripe\.com)([:/]|$)"#,
-            #"/(paystack/initialize|mock/payment|checkout|create-checkout-session|initialize-payment)([/?#]|$)"#
-        ].map { ["trigger": ["url-filter": $0], "action": ["type": "block"]] }
+        let domains = ["paystack.com", "paystack.co", "paypal.com", "paypal.me", "checkout.stripe.com", "buy.stripe.com"]
+        let filters = domains.map { "^https?://([^/]+[.])?" + $0.replacingOccurrences(of: ".", with: "[.]") + "/" }
+            + ["/paystack/initialize", "/mock/payment", "/checkout", "/create-checkout-session", "/initialize-payment"]
+        let rules = filters.map { ["trigger": ["url-filter": $0], "action": ["type": "block"]] }
         guard let data = try? JSONSerialization.data(withJSONObject: rules),
               let source = String(data: data, encoding: .utf8) else { installing = false; failed = true; return }
         WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "FalowenAccessOnlyV1", encodedContentRuleList: source) { [weak self] list, _ in
@@ -105,6 +105,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     @Published var external: URL?
     let web: WKWebView
     private let root = URL(string: "https://www.falowen.app")!
+    private var routeObserver: NSKeyValueObservation?
     private var backObserver: NSKeyValueObservation?
     private var last: URL?
     private let hosts = ["www.falowen.app", "falowen.app", "exams.falowen.app"]
@@ -116,6 +117,15 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
         web.navigationDelegate = self
         web.uiDelegate = self
         web.allowsBackForwardNavigationGestures = true
+        routeObserver = web.observe(\.url, options: [.new]) { [weak self] view, _ in
+            guard let url = view.url else { return }
+            DispatchQueue.main.async {
+                guard let self, self.web.url == url, self.isPurchase(url) else { return }
+                self.web.stopLoading()
+                self.purchaseBlocked = true
+                self.last = self.root
+            }
+        }
         backObserver = web.observe(\.canGoBack, options: [.new]) { [weak self] view, _ in
             DispatchQueue.main.async { self?.back = view.canGoBack }
         }
