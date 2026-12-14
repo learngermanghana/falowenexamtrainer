@@ -204,6 +204,7 @@ export default function A1SharedPracticeWorkbookNavigation() {
       frame = null;
       if (disposed) return;
       const main = document.querySelector("main.layout-main") || document.querySelector("main");
+      if (main?.matches("[data-a1-practice-book-layout]") || main?.querySelector("[data-a1-practice-book-layout]")) return;
       const pageRoot = findPracticePageRoot(main);
       const nextSections = findA1PracticeSections(pageRoot);
       if (!main || !pageRoot || !nextSections.length) return;

@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import A1StudyPartner from "./A1StudyPartner";
 import A1ExamObjectPicture from "./A1ExamObjectPicture";
+import { LessonGamePanel } from "./LessonActivityNavigation";
 import { styles } from "../styles";
 
 const A1Teil3SpeakingPracticePanel = lazy(() => import("./A1Teil3SpeakingPracticePanel"));
@@ -9,6 +10,7 @@ const tabs = [
   { id: "overview", label: "Overview" },
   { id: "workbook", label: "Workbook" },
   { id: "ai-practice", label: "AI Practice" },
+  { id: "game", label: "Game" },
 ];
 
 const card = {
@@ -59,7 +61,7 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
     if (focus) document.getElementById("speaking-intro-tab-" + id)?.focus();
   };
   return (
-  <main style={{ ...styles.container, display: "grid", gap: 16, maxWidth: 1080 }}>
+  <main data-a1-practice-book-layout="true" style={{ ...styles.container, display: "grid", gap: 16, maxWidth: 1080 }}>
     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
       <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
       <span style={{ borderRadius: 999, padding: "6px 10px", background: "#e0e7ff", color: "#3730a3", fontWeight: 800, fontSize: 12 }}>
@@ -72,10 +74,10 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
       <p style={{ margin: 0, lineHeight: 1.7, color: "#334155", maxWidth: 850 }}>
         First understand the complete speaking exam. Then practise today’s main skill in detail: <strong>Teil 3</strong>, where you make a polite request and react to a request.
       </p>
-      <A1StudyPartner lesson={{ kind: "practice", day: 15, chapter: "4.7", title: "Introduction to the Goethe A1 Speaking Exam" }} section={tabs.find(tab => tab.id === activeTab)?.label || ""} />
+      {activeTab !== "game" && <A1StudyPartner lesson={{ kind: "practice", day: 15, chapter: "4.7", title: "Introduction to the Goethe A1 Speaking Exam" }} section={tabs.find(tab => tab.id === activeTab)?.label || ""} />}
     </header>
 
-    <div role="tablist" aria-label="Speaking lesson sections" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, padding: 6, background: "#f1f5f9", borderRadius: 12 }}>
+    <div role="tablist" aria-label="Speaking lesson sections" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 6, padding: 6, background: "#f1f5f9", borderRadius: 12 }}>
       {tabs.map((tab, index) => (
         <button key={tab.id} type="button" role="tab" id={"speaking-intro-tab-" + tab.id}
           aria-selected={activeTab === tab.id} aria-controls={"speaking-intro-panel-" + tab.id}
@@ -90,6 +92,12 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
         </button>
       ))}
     </div>
+
+    {activeTab === "game" && (
+      <div role="tabpanel" id="speaking-intro-panel-game" aria-labelledby="speaking-intro-tab-game">
+        <LessonGamePanel assignmentKey="A1-4.7" level="A1" day={15} onBackToStudy={() => chooseTab("workbook", true)} />
+      </div>
+    )}
 
     {activeTab === "overview" && <div role="tabpanel" id="speaking-intro-panel-overview" aria-labelledby="speaking-intro-tab-overview" style={{ display: "grid", gap: 16 }}>
     <Section eyebrow="Video lesson" title="Introduction to the speaking exam">

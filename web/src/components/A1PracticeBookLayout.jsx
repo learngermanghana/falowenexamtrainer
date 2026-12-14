@@ -3,6 +3,9 @@ import WorkbookDayMusic, { normalizeWorkbookSong } from "./WorkbookDayMusic";
 import { getYouTubeVideoId } from "./A1WorkbookMediaPanel";
 import { styles } from "../styles";
 import A1StudyPartner from "./A1StudyPartner";
+import { getA1PracticeGame } from "../data/a1ChapterGames";
+import { getTopicGame } from "../data/topicGames";
+import { LessonGamePanel } from "./LessonActivityNavigation";
 
 // This wrapper is for independent A1 practice books only. Do not mount it
 // around A1TutorMarkedWorkbookShell or any submission/assessment route.
@@ -53,6 +56,11 @@ export const selectPracticeBookVideos = (resources = []) => {
 };
 
 export default function A1PracticeBookLayout({ day, chapter, title, overview = "", children }) {
+  const routeParams = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const sharedA2 = Number(day) === 14 && routeParams.get("level")?.toUpperCase() === "A2"
+    && Number(routeParams.get("day")) === 17;
+  const practiceGame = sharedA2 ? getTopicGame("A2", 17) : getA1PracticeGame(day, chapter);
+  const hasGame = Boolean(practiceGame);
   const [tab, setTab] = useState("overview");
   const [hasMusic, setHasMusic] = useState(false);
   const [musicStatus, setMusicStatus] = useState("loading");
@@ -71,8 +79,9 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
   }, [day]);
 
   useEffect(() => {
-    if (musicStatus === "ready" && !hasMusic && tab === "music") setTab("overview");
-  }, [hasMusic, musicStatus, tab]);
+    if ((musicStatus === "ready" && !hasMusic && tab === "music")
+        || (tab === "game" && !hasGame)) setTab("overview");
+  }, [hasMusic, musicStatus, hasGame, tab]);
 
   const changeTab = (nextTab) => setTab(nextTab);
   // Match the bold, high-contrast tutor-marked A1 navigation.
@@ -104,7 +113,7 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
         </h1>
         {/* Canonical teacher and AI players already appear above this practice
             book. Do not repeat their links or players inside the workbook. */}
-        {(!new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("level") || new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("level").toUpperCase() === "A1") && (
+        {tab !== "game" && (!routeParams.get("level") || routeParams.get("level").toUpperCase() === "A1") && (
           <A1StudyPartner key={day + ":" + chapter} lesson={{ kind: "practice", day, chapter: Number(day) === 5 ? "1.3" : chapter, title }} section={{ overview: "Overview and lecture review", workbook: "Workbook practice", music: "Music" }[tab]} />
         )}
       </header>
@@ -133,6 +142,11 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
               aria-current={tab === "music" ? "page" : undefined}
               onClick={() => changeTab("music")}>♫ Music</button>
           ) : null}
+          {practiceGame && (
+            <button type="button" style={tabStyle(tab === "game")}
+              aria-current={tab === "game" ? "page" : undefined}
+              onClick={() => changeTab("game")}>Game</button>
+          )}
         </nav>
 
         <div data-a1-practice-panel="overview" hidden={tab !== "overview"} style={{ padding: 18 }}>
@@ -164,6 +178,16 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
               hideLegacyNotes compact />
           </div>
         ) : null}
+        {practiceGame && tab === "game" && (
+          <div data-a1-practice-panel="game" style={{ padding: 18 }}>
+            <LessonGamePanel
+              assignmentKey={sharedA2 ? undefined : practiceGame.id}
+              level={sharedA2 ? "A2" : "A1"}
+              day={sharedA2 ? 17 : day}
+              onBackToStudy={() => changeTab("workbook")}
+            />
+          </div>
+        )}
       </section>
     </main>
   );

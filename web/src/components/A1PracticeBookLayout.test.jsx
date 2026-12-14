@@ -1,6 +1,9 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import fs from "fs";
+import { MemoryRouter } from "react-router-dom";
+import { ReadingStudentContext } from "../services/savedReadingPhrases";
+import { getA1PracticeGame } from "../data/a1ChapterGames";
 import path from "path";
 import A1PracticeBookLayout, { selectPracticeBookVideos } from "./A1PracticeBookLayout";
 import { applyA1WorkbookSectionTabs } from "./A1WorkbookSectionTabs";
@@ -73,6 +76,42 @@ describe("A1 independent practice book presentation", () => {
     expect(container.querySelectorAll('[data-a1-practice-tabs]')).toHaveLength(1);
   });
 
+  test("Day 13 opens the existing ticket game and keeps typed workbook answers", async () => {
+    render(
+      <MemoryRouter>
+        <ReadingStudentContext.Provider value="practice-learner">
+          <A1PracticeBookLayout day={13} chapter="3.5" title="Revision">
+            <label>Number in German <input /></label>
+          </A1PracticeBookLayout>
+        </ReadingStudentContext.Provider>
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Number in German" }), {
+      target: { value: "vierzehn" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Game" }));
+    expect(await screen.findByRole("button", { name: "14 Euro" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Game" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("textbox", { name: "Number in German" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
+    expect(screen.getByRole("textbox", { name: "Number in German" })).toHaveValue("vierzehn");
+  });
+
+  test.each([
+    [3, "1.1", "A1-1.2"], [3, "1.2", "A1-1.2"], [5, "1.2", "A1-1.3"],
+    [6, "2.3", "A1-2.3"], [13, "3.5", "A1-3.5"], [14, "3.6", "A1-3.6"],
+    [15, "4.7", "A1-4.7"],
+  ])("Day %i / chapter %s resolves to the correct published game", (day, chapter, id) => {
+    expect(getA1PracticeGame(day, chapter)?.id).toBe(id);
+  });
+
+  test("does not guess a chapter game for orientation or ambiguous Day 16", () => {
+    expect(getA1PracticeGame(0, "")).toBeNull();
+    expect(getA1PracticeGame(16, "")).toBeNull();
+    expect(getA1PracticeGame(16, "10")?.id).toBe("A1-10");
+  });
+
   test("does not show a Music tab on a day without a published song", async () => {
     render(
       <A1PracticeBookLayout day={6} chapter="2.3" title="Family">
@@ -105,6 +144,8 @@ describe("A1 independent practice book presentation", () => {
     for (const day of [3, 5, 6, 13, 14]) {
       expect(app).toContain("withA1PracticeBook(" + day + ",");
     }
+    expect(app).toMatch(/path="\/campus\/course\/a1-day-13-revision-numbers-time-and-prices-workbook"\s+element=\{withA1PracticeBook\(13, "3.5"/);
+    expect(app).toMatch(/path="\/campus\/course\/a1-day-3-kapitel-1-2-workbook"\s+element=\{withA1PracticeBook\(3, "1.2"/);
     expect(app).toContain('element={<A1Day12TwentyFourHourClockAndDatesWorkbookPage />}');
     expect(app).toContain('element={<A1Day3PronounsIntroducingYourselfWorkbookPage />}');
     expect(app).toContain('element={<A1Day17InstructionsDirectionsKapitel11WorkbookPage />}');

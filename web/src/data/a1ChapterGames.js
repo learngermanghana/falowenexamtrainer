@@ -103,6 +103,13 @@ const packs={
 };
 export const A1_GAME_MISSIONS=getLessonsByLevel("A1").filter(l=>l.day>=1&&l.day<=22&&packs[l.id]).map(l=>({...packs[l.id],id:l.id,day:l.day,chapter:l.chapter,title:l.title}));
 export const missionById=id=>A1_GAME_MISSIONS.find(m=>m.id===id);
+// Match the lesson day as well as the chapter, since some older practice
+// routes reuse chapter labels. A single game for that day can serve its
+// practice variants; never guess between multiple chapter games.
+export function getA1PracticeGame(day, chapter) {
+ const games=A1_GAME_MISSIONS.filter(m=>m.day===Number(day));
+ return games.find(m=>m.chapter===chapter) || (games.length===1 ? games[0] : null);
+}
 export const blankChapterProgress=()=>({});
 export function restoreChapterProgress(raw){
  try{
