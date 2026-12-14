@@ -82,5 +82,7 @@ test("B1 Day 26 opens its Radio episode and continues to the workbook", () => {
   opening.unmount();
   render(<MemoryRouter initialEntries={[buildCompletedRadioHref({ pathname })]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
   expect(screen.queryByTitle(/^Falowen Radio:/)).toBeNull();
-  expect(screen.getByRole("group", {name: "Assignment sections"})).toBeVisible();
+  fireEvent.click(screen.getByRole("button", {name: "Assignment"}));
+  expect(screen.getByRole("button", {name: "4 · Kusikiliza"})).toBeVisible();
+  expect(screen.getByRole("button", {name: "Kagua na uwasilishe"})).toBeVisible();
 });
