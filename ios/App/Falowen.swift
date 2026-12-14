@@ -9,7 +9,13 @@ struct FalowenApp: App {
     var body: some Scene {
         WindowGroup {
             VStack(spacing: 0) {
-                if browser.failed {
+                if browser.purchaseBlocked {
+                    Spacer()
+                    Text("Purchases unavailable in this beta").font(.headline)
+                    Text("Sign in to use your existing courses.").padding()
+                    Button("Return to learning") { browser.resumeLearning() }.buttonStyle(.borderedProminent)
+                    Spacer()
+                } else if browser.failed {
                     Spacer()
                     Text("Couldn’t load Falowen").font(.headline)
                     Button("Try again") { browser.retry() }.buttonStyle(.borderedProminent)
@@ -68,6 +74,31 @@ struct CampusView: UIViewRepresentable {
 
 final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
     @Published var starting = true
+    @Published var purchaseBlocked = false
+    private var protectedSession = false
+    private var installing = false
+    func resumeLearning() {
+        purchaseBlocked = false
+        if web.url == nil { open("/") }
+    }
+    private func installFilters() {
+        guard !installing else { return }
+        installing = true
+        let rules = [
+            #"^https?://([^/]+\.)?(paystack\.com|paystack\.co|paypal\.com|paypal\.me|checkout\.stripe\.com|buy\.stripe\.com)([:/]|$)"#,
+            #"/(paystack/initialize|mock/payment|checkout|create-checkout-session|initialize-payment)([/?#]|$)"#
+        ].map { ["trigger": ["url-filter": $0], "action": ["type": "block"]] }
+        guard let data = try? JSONSerialization.data(withJSONObject: rules),
+              let source = String(data: data, encoding: .utf8) else { installing = false; failed = true; return }
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "FalowenAccessOnlyV1", encodedContentRuleList: source) { [weak self] list, _ in
+            guard let self else { return }
+            self.installing = false
+            guard let list else { self.failed = true; return }
+            self.web.configuration.userContentController.add(list)
+            self.protectedSession = true
+            self.retry()
+        }
+    }
     @Published var failed = false
     @Published var back = false
     @Published var loading = false
@@ -89,7 +120,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
             DispatchQueue.main.async { self?.back = view.canGoBack }
         }
         #if DEBUG
-        let testRoutes = ["-login-test": "/login/", "-signup-test": "/signup?program=german",
+        let testRoutes = ["-checkout-test": "/mock/checkout", "-login-test": "/login/", "-signup-test": "/signup?program=german",
                           "-swahili-test": "/swahili/day-1", "-games-test": "/games",
                           "-exam-test": "/exam-practice/a1"]
         if let path = ProcessInfo.processInfo.arguments.compactMap({ testRoutes[$0] }).first {
@@ -103,16 +134,30 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
         #endif
         open("/")
     }
+    private func isPurchase(_ url: URL) -> Bool {
+        let host = (url.host ?? "").lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        if ["paypal.com","paypal.me","paystack.com","paystack.co","checkout.stripe.com","buy.stripe.com"].contains(where: { host == $0 || host.hasSuffix("." + $0) }) { return true }
+        let path = url.path.lowercased().split(separator: "/")
+        return path.contains("checkout") || path.contains("payment") || path.contains("pay") || path.contains("purchase")
+    }
     func open(_ path: String) {
+        purchaseBlocked = false
         last = URL(string: path, relativeTo: root)?.absoluteURL
+        if let last, isPurchase(last) { purchaseBlocked = true; self.last = root; return }
         retry()
     }
     func retry() {
+        guard protectedSession else { installFilters(); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in self?.starting = false }
         failed = false
         web.load(URLRequest(url: last ?? root))
     }
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = action.request.url, isPurchase(url) {
+            if action.targetFrame?.isMainFrame != false { purchaseBlocked = true; loading = false; last = root }
+            decisionHandler(.cancel)
+            return
+        }
         if action.targetFrame?.isMainFrame == false { decisionHandler(.allow); return }
         guard let url = action.request.url, url.scheme == "https" else { decisionHandler(.cancel); return }
         guard hosts.contains(url.host ?? ""), (url.port ?? 443) == 443 else {
