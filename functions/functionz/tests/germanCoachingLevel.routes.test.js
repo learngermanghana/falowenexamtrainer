@@ -2,6 +2,7 @@ const { once } = require("node:events");
 let mockStudent;
 const mockDb = {
   collection(name) {
+    if (name === "learnerAiConsent") return {doc: () => ({ get: async () => ({ data: () => ({version:1, allowed:true}) }) })};
     if (name === "students") return {
       doc: () => ({ get: async () => ({ exists: true, data: () => mockStudent }) }),
       where(field, op, uid) {
