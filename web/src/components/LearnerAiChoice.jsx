@@ -62,6 +62,6 @@ function Choice({user, account}) {
 export default function LearnerAiChoice() {
   const {user,isStaff} = useAuth();
   const {pathname,search} = useLocation();
-  if (!user?.uid || isStaff || !/^\/(campus|exams)(\/|$)/.test(pathname) || search.includes("tab=deleteAccount")) return null;
-  return <Choice key={user.uid} user={user} account={/^\/campus\/account\/?$/.test(pathname)} />;
+  if (!user?.uid || isStaff || !/^\/(?:(?:campus|exams)(?:\/|$)|mock\/account\/?$)/.test(pathname) || search.includes("tab=deleteAccount")) return null;
+  return <Choice key={user.uid} user={user} account={/^\/(?:campus|mock)\/account\/?$/.test(pathname)} />;
 }
