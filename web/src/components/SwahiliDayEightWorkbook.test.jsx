@@ -17,7 +17,7 @@ test("Day 8 has five original multiple-choice reading questions without displayi
     <SwahiliA1PracticeWorkbook lesson={lesson} preview />
   </MemoryRouter>);
   expect(screen.getByText(/Mimi ni Neema/)).toBeTruthy();
-  const groups = screen.getAllByRole("group");
+  const groups = screen.getAllByRole("group").filter(group => group.matches("fieldset"));
   expect(groups).toHaveLength(5);
   fireEvent.click(within(groups[0]).getByRole("radio", { name: "Miaka ishirini na miwili" }));
   expect(within(groups[0]).getByRole("radio", { name: "Miaka ishirini na miwili" }).checked).toBe(true);
@@ -37,7 +37,7 @@ test("Day 8 Hören uses authenticated R2 day-08 audio and five transcript-ground
     render(<MemoryRouter initialEntries={["/campus/course/swahili/day-8?view=hoeren"]}>
       <SwahiliA1PracticeWorkbook lesson={lesson} preview />
     </MemoryRouter>);
-    const groups = screen.getAllByRole("group");
+    const groups = screen.getAllByRole("group").filter(group => group.matches("fieldset"));
     expect(groups).toHaveLength(5);
     fireEvent.click(within(groups[2]).getByRole("radio", { name: "Watoto wawili" }));
     fireEvent.click(screen.getByRole("button", { name: /Load audio/ }));
