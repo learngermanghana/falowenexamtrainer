@@ -674,6 +674,20 @@ export const AuthProvider = ({ children }) => {
       }
       setIdToken(token);
 
+      // Only a new account with an explicitly checked AI permission box may
+      // record a grant here. Never reset a returning learner's choice.
+      if (!resumed && profile.aiAssessmentAccepted === true) {
+        try {
+          const response = await fetch(getBackendUrl() + "/privacy/ai", {
+            method: "POST", headers: {Authorization: "Bearer " + token, "Content-Type": "application/json"},
+            body: JSON.stringify({allowed: true, version: 1})
+          });
+          if (!response.ok) throw new Error("AI permission unavailable");
+        } catch {
+          // Account creation remains valid; first Campus visit prompts again.
+        }
+      }
+
       if (profile.courseType === "professional_german") {
         try {
           const response = await fetch(`${getBackendUrl()}/professional/register`, {method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify({name:profile.name,courseId:profile.professionalCourseId})});
