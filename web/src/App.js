@@ -1,4 +1,3 @@
-import LearnerAiChoice from "./components/LearnerAiChoice";
 import CampusNavigation from "./components/CampusNavigation";
 import { C1StudyMaterialLayout } from "./components/C1StudyPartner";
 import { normalizeCourseLevel } from "./utils/levelAccess";
@@ -751,7 +750,7 @@ function App() {
   );
 }
 
-export default function AccountProtectedApp() { return <AccountDeletionBoundary><LearnerAiChoice /><App /></AccountDeletionBoundary>; }
+export default function AccountProtectedApp() { return <AccountDeletionBoundary><App /></AccountDeletionBoundary>; }
 
 const AppShell = ({
   isStaff,
