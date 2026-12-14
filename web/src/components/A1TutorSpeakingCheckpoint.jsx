@@ -57,6 +57,13 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
   const [error, setError] = useState("");
   const activeBlob = practiceMode ? practiceBlob : blob;
   const setActiveBlob = practiceMode ? setPracticeBlob : setBlob;
+  const phone = assignmentKey === "A1-2";
+  const [review, setReview] = useState(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const clearReview = () => {
+    setReview(null);
+    setConfirmed(false);
+  };
   const canRecord = !busy && (!alreadyAssessed || practiceMode) &&
     (!isPictureCardTask || practiceMode || Boolean(drawnCard));
   const switchMode = (isPractice) => {
@@ -119,6 +126,7 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
         }
       };
       recorder.current = next;
+      clearReview();
       setActiveBlob(null);
       next.start();
       setRecording(true);
@@ -134,7 +142,28 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
     }
   };
 
+  const checkTranscript = async () => {
+    if (!phone || !blob || busy || recording || !user || requestingMicrophoneRef.current) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await assessA1TutorSpeaking({
+        audioBlob: blob, assignmentKey, examPart: task.examPart, question: task.instructions,
+        idToken: await user.getIdToken(), previewOnly: true,
+      });
+      if (!result.transcript?.trim() || !result.phoneReview || !result.phoneExpires) {
+        throw new Error("Transcript preview unavailable. Please try again.");
+      }
+      setReview(result);
+    } catch (cause) {
+      setError(cause?.response?.data?.error || cause?.message || "Please retry the transcript check.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const assess = async () => {
+    if (phone && (!confirmed || !review || requestingMicrophoneRef.current)) return;
     if (!blob || !user || busy || recording || alreadyAssessed || (isPictureCardTask && (!drawnCard || practiceMode))) return;
     setBusy(true);
     setError("");
@@ -144,6 +173,7 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
         assignmentKey,
         examPart: task.examPart,
         question: isPictureCardTask ? `Bildkarte: ${drawnCard?.label}. ${drawnCard?.context}` : task.instructions,
+        ...(phone ? { phoneReview: review } : {}),
         cardId: isPictureCardTask ? drawnCard?.id : undefined,
         idToken: await user.getIdToken(),
       });
@@ -182,8 +212,10 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
       ].join("\n");
       updateSectionText(sectionKey, storedText);
       setRecognizedWords(isPictureCardTask ? result.transcript || "" : "");
+      clearReview();
       setBlob(null);
     } catch (cause) {
+      if (cause?.response?.data?.code === "PHONE_REVIEW_INVALID") clearReview();
       setError(cause?.response?.data?.error || cause?.message || "Could not assess the recording.");
     } finally {
       setBusy(false);
@@ -277,6 +309,7 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
           ? practiceMode
             ? "Free response practice: record, listen back or try again. Return to the picture card to complete your graded assignment."
             : "Only the drawn picture card is graded. Record, listen back, and re-record if needed before final assessment. No paid examiner voice is used."
+          : phone ? "Say ‘Meine Telefonnummer ist …’ then say one digit at a time in German. Pause briefly between digits, including repeated ones. You can use a made-up number. Replay and check what the AI heard before grading. Recording again costs no attempt."
           : "Read the task, speak naturally, and record your answer. There is no paid AI voice. You can replay and re-record before choosing Assess final recording."}
       </p>
       <div aria-label="Speaking recording controls" style={{display:"grid",gap:10}}>
@@ -290,7 +323,19 @@ export default function A1TutorSpeakingCheckpoint({ assignmentKey, sectionKey })
           <strong style={{fontSize:13,color:"#334155"}}>▶ Ihre Aufnahme · Replay your answer</strong>
           <audio controls src={preview} aria-label="Preview your answer before assessment" />
         </div>}
-        {!practiceMode && blob && !recording && !alreadyAssessed &&
+        {phone && blob && !recording && !alreadyAssessed && (
+          review ? <div style={{display:"grid",gap:10,overflowWrap:"anywhere"}}>
+            <strong>What the AI heard</strong>
+            <div role="status">{review.transcript}</div>
+            <span>If a digit is missing or wrong, choose Record again.</span>
+            <label><input type="checkbox" checked={confirmed} disabled={busy}
+              onChange={event => setConfirmed(event.target.checked)} /> The transcript matches what I said.</label>
+          </div> : <button type="button" disabled={busy} onClick={checkTranscript}
+            style={{padding:14,borderRadius:12,background:"#1d4ed8",color:"white",border:0,fontWeight:800}}>
+            {busy ? "Checking…" : "Check transcript before grading"}
+          </button>
+        )}
+        {!practiceMode && blob && !recording && !alreadyAssessed && (!phone || confirmed) &&
           <button type="button" aria-label="Assess final recording" disabled={busy} onClick={assess} style={{
             padding:14,borderRadius:12,background:"#1d4ed8",border:0,
             color:"white",fontWeight:800,cursor:busy?"wait":"pointer",
