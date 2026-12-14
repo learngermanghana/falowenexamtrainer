@@ -16,7 +16,7 @@ import { getFamilyRecording, parseFamilyResubmission, replaceFamilyTranscript, v
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/AuthContext";
 import { courseTrial } from "./TrialPractice";
-import { ensureCourseSubmissionAccess } from "../services/courseSubmissionAccess";
+import { ensureCourseSubmissionAccess, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
 import { useAccessLock, courseLockInfo } from "./AccessLockDialog";
 import { courseSchedules } from "../data/courseSchedule";
 import { resolveAssignmentCanonicalKey } from "../utils/assignmentIdentity";
@@ -1200,6 +1200,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       const trimmedText = form.submissionText.trim();
       if (!form.assignmentTitle || !trimmedText || !db || !user?.uid) return { ok: false, reason: "missing" };
 
+      if (statusLabel !== "draft") await requireAiSubmissionPermission(user);
       await ensureCourseSubmissionAccess(user, { force: statusLabel !== "draft" });
       const submissionPayload = buildSubmissionPayload(statusLabel);
       const versionedText = stampB1Day2Listening(submissionPayload.canonicalAssignmentKey, submissionPayload.submissionText);

@@ -121,7 +121,7 @@ describe("three-step signup", () => {
     expect(screen.getByRole("option", { name: "Germany" })).toBeInTheDocument();
     await userEvent.clear(picker);
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     expect(await screen.findByText(/Select your country of residence/)).toBeVisible();
     expect(mockSignup).not.toHaveBeenCalled();
@@ -129,7 +129,7 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("option", { name: "Ghana" }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     await waitFor(() => expect(mockSignup).toHaveBeenCalledWith(
-      "learner@example.com", "password123", expect.objectContaining({ countryCode: "GH", country: "Ghana" }),
+      "learner@example.com", "password123", expect.objectContaining({ countryCode: "GH", country: "Ghana", aiAssessmentAccepted: false }),
     ));
   });
 
@@ -164,7 +164,7 @@ describe("three-step signup", () => {
     await userEvent.type(screen.getByLabelText("City / Town"), "Lagos");
     await userEvent.type(screen.getByLabelText("Address"), "10 Marina");
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "0902 123 4567");
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     await waitFor(() => expect(mockSignup).toHaveBeenCalledWith(
       "learner@example.com", "password123",
@@ -180,7 +180,7 @@ describe("three-step signup", () => {
     const emergency = screen.getByLabelText("Emergency contact phone");
     await userEvent.type(emergency, "024 123 4567");
     expect(screen.getByText(/emergency contact must have a different phone number/i)).toBeVisible();
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     expect(mockSignup).not.toHaveBeenCalled();
     await userEvent.clear(emergency);
@@ -198,7 +198,7 @@ describe("three-step signup", () => {
   it("requires emergency contact before creating the trial", async () => {
     render(<SignUpPage />);
     await fillAccount(); await advanceLearning(); await fillContact();
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     expect(await screen.findByText(/Add a valid emergency contact phone number/)).toBeVisible();
     expect(mockSignup).not.toHaveBeenCalled();
@@ -219,7 +219,7 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("button", { name: /Continue to contact details/ }));
     await fillContact();
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: /Register for complimentary course access/ }));
     await waitFor(() => expect(mockSignup).toHaveBeenCalledWith(
       "learner@example.com", "password123",
@@ -246,7 +246,7 @@ describe("three-step signup", () => {
     await userEvent.click(screen.getByRole("button", { name: /Continue to contact details/ }));
     await fillContact();
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     await waitFor(() => expect(mockSignup).toHaveBeenCalledWith("learner@example.com", "password123",
       expect.objectContaining({ program: "swahili", level: "A1", className: "", courseType: "full_course",
@@ -262,10 +262,10 @@ describe("three-step signup", () => {
     expect(screen.queryByRole("button", { name: /Pay full fee now|A1 Test Class/ })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: /Continue to contact details/ }));
     expect(screen.queryByLabelText("Emergency contact phone")).toBeNull();
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create exam account" }));
     await waitFor(() => expect(mockSignup).toHaveBeenCalledWith("learner@example.com", "password123", {
-      courseType: "exam_preparation", level: "C2", name: "Test Learner",
+      courseType: "exam_preparation", level: "C2", name: "Test Learner", aiAssessmentAccepted: false,
     }));
   });
 
@@ -282,9 +282,13 @@ describe("three-step signup", () => {
     expect(screen.queryByRole("button",{name:/A1 Test Class|Pay full fee now/})).toBeNull();
     await userEvent.click(screen.getByRole("button",{name:/Continue to contact details/}));
     expect(screen.queryByLabelText("Emergency contact phone")).toBeNull();
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
+    const aiPermission = screen.getByRole("checkbox", { name: /I allow Falowen to share/ });
+    expect(aiPermission).not.toBeChecked();
+    await userEvent.click(aiPermission);
+    expect(aiPermission).toBeChecked();
     await userEvent.click(screen.getByRole("button",{name:"Create professional account"}));
-    await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"it-de"}));
+    await waitFor(()=>expect(mockSignup).toHaveBeenCalledWith("learner@example.com","password123",{courseType:"professional_german",name:"Test Learner",professionalCourseId:"it-de",aiAssessmentAccepted:true}));
   });
   it("shows three mutually exclusive course cards and explains level-specific enrolment", async () => {
     render(<SignUpPage />); await fillAccount();
@@ -334,7 +338,7 @@ describe("three-step signup", () => {
     const spy = jest.spyOn(console, "error").mockImplementation(() => {});
     render(<SignUpPage />); await fillAccount(); await advanceLearning(); await fillContact();
     await userEvent.type(screen.getByLabelText("Emergency contact phone"), "+233209876543");
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms.*privacy/i }));
     await userEvent.click(screen.getByRole("button", { name: "Create account & start 7-day trial" }));
     expect(await screen.findByText(/That email is already registered/)).toBeVisible();
     expect(screen.getByText(/Step 1 of 3/)).toBeVisible();

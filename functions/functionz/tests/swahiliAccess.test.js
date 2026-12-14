@@ -15,10 +15,10 @@ test("preserves approved Hamburg and unmanaged legacy placements; denies pending
  expect(resolveSwahiliAccess({...dual,coursePlacements:{swahili:{level:"A1"}}},"A1",now).allowed).toBe(true);
  expect(resolveSwahiliAccess({...dual,coursePlacements:{swahili:{level:"A1",accessType:"complimentary"}}},"A1",now).allowed).toBe(false);
 });
-function fixture(profile,duplicate=false,deletion={}) {
+function fixture(profile,duplicate=false,deletion={},consent={version:1,allowed:true}) {
  const writes=[];
  const snap=data=>({data:()=>data});
- const doc=path=>({path,get:async()=>snap(path.startsWith("accountDeletionRequests/")?deletion:{}),collection:name=>({doc:id=>doc(path+"/"+name+"/"+id)})});
+ const doc=path=>({path,get:async()=>snap(path.startsWith("accountDeletionRequests/")?deletion:path === "learnerAiConsent/u"?consent:{}),collection:name=>({doc:id=>doc(path+"/"+name+"/"+id)})});
  const db={collection:name=>({doc:id=>doc(name+"/"+id),where:()=>({limit:()=>({get:async()=>({size:duplicate?2:1,docs:[snap(profile)]})})})}),runTransaction:fn=>fn({get:ref=>ref.get(),set:(ref,data)=>writes.push({path:ref.path,data})})};
  return {db,writes};
 }
@@ -69,4 +69,18 @@ test("protected media refuses expired grants and caps signed URLs at the enrollm
  expect(grant.status).toHaveBeenCalledWith(200);
  const url=new URL(grant.json.mock.calls[0][0].url);
  expect(url.searchParams.get("X-Amz-Expires")).toBe("60");
+});
+
+test("submission requires current explicit AI permission from the authenticated learner",async()=>{
+ for(const consent of [null,{}, {version:1,allowed:false}, {version:0,allowed:true}, {version:1,allowed:"true"}]){
+  const {db,writes}=fixture({...dual,coursePlacements:{swahili:{level:"A1",accessType:"complimentary",contractEnd:new Date(Date.now()+60000).toISOString()}}},false,{},consent);
+  let handler;
+  const firestore=Object.assign(()=>db,{FieldValue:{serverTimestamp:()=>"server"}});
+  registerSwahiliSubmissionRoute({post:(_,fn)=>{handler=fn;}},{admin:{firestore},getAuthedUser:async()=>({uid:"u"})});
+  const res={set:jest.fn(),status:jest.fn().mockReturnThis(),json:jest.fn()};
+  await handler({body:{...work,allowed:true,aiAssessmentAccepted:true}},res);
+  expect(res.status).toHaveBeenCalledWith(403);
+  expect(res.json).toHaveBeenCalledWith(expect.objectContaining({code:"AI_CONSENT_REQUIRED"}));
+  expect(writes).toHaveLength(0);
+ }
 });

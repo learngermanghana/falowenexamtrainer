@@ -136,6 +136,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const paymentsEnabled = isPaymentsEnabled();
   const now = useMemo(() => new Date(), []);
   const [step, setStep] = useState(1);
+  const [aiAssessmentAccepted, setAiAssessmentAccepted] = useState(false);
   const stepHeadingRef = useRef(null);
   const originalNameParts = normalizeWhitespace(initialDraft?.name || "").split(" ").filter(Boolean);
   const [email, setEmail] = useState(initialDraft?.email || "");
@@ -535,7 +536,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     setLoading(true);
     try {
       if (professional) {
-        const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId });
+        const receipt = await signup(cleanedEmail, password, { courseType, name: cleanedName, professionalCourseId, aiAssessmentAccepted });
         resolveSupport("Create account");
         onAccountCreated?.({studentCode:receipt.studentCode,name:cleanedName,email:cleanedEmail,level:"B1",className:"",courseType,program:"german"});
         window.location.assign("/campus/professional/checkout?courseId="+encodeURIComponent(professionalCourseId));
@@ -543,7 +544,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       }
       if (examPreparation) {
         const receipt = await signup(cleanedEmail, password, {
-          courseType, name: cleanedName, level: examLevel,
+          courseType, name: cleanedName, level: examLevel, aiAssessmentAccepted,
         });
         resolveSupport("Create account");
         onAccountCreated?.({
@@ -609,6 +610,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         paymentIntentAmount: intendedPaymentAmount || null,
         status: universityInvitation ? "registered" : "pending",
         trialStatus: universityInvitation ? "not_applicable" : "active",
+        aiAssessmentAccepted,
         universityInvitationCode: universityInvitation?.code || "",
         contractStart: "",
         contractEnd: "",
@@ -1318,6 +1320,10 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             </span>
           </label>
           {fieldErrors.consent ? <p style={styles.fieldError}>{fieldErrors.consent}</p> : null}
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14 }}>
+            <input type="checkbox" checked={aiAssessmentAccepted} onChange={event => setAiAssessmentAccepted(event.target.checked)} style={{ width:18, height:18 }} />
+            <span>I allow Falowen to share my answers, questions, recordings and transcripts with OpenAI for automatic assessment and learning assistance. I can withdraw permission in Account. AI-dependent submissions require this permission. <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</a></span>
+          </label>
           <div style={{ marginLeft: 26, marginTop: 6, color: "#4b5563", fontSize: 13 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <strong style={{ fontWeight: 600 }}>{t("signupPage.consent.keyPoints")}</strong>

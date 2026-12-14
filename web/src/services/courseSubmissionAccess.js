@@ -28,3 +28,17 @@ export async function ensureCourseSubmissionAccess(user, { force = false } = {})
   try { return await work; }
   finally { pending.delete(uid); }
 }
+
+// Do not cache this check: a learner can withdraw permission on another device.
+export async function requireAiSubmissionPermission(user) {
+  if (!user?.uid || typeof user.getIdToken !== "function") throw new Error("Sign in again to submit your work.");
+  const token = await user.getIdToken();
+  const response = await fetch(getBackendUrl() + "/privacy/ai", {
+    headers: { Authorization: "Bearer " + token }, cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Could not verify AI assessment permission. Please retry.");
+  const data = await response.json();
+  if (data.version !== 1 || data.allowed !== true) {
+    throw new Error("Enable AI assessment in Account before submitting. Your work has not been submitted.");
+  }
+}
