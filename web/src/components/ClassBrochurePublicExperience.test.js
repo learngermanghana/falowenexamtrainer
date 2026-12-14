@@ -268,7 +268,9 @@ describe("public class brochure experience", () => {
     const unifiedStyles = publicClassFile("unified-catalogue.css");
     expect(page).toContain('/classes/unified-catalogue.js');
     expect(page).toContain('/classes/unified-catalogue.css');
-    expect(page).toContain('params.get("followup") !== "1"');
+    expect(page).toContain('root && !legacyDetail');
+    expect(unified).toContain('showLeadFirst(data,rows)');
+    expect(unified).toContain('Continue without submitting details');
     expect(unified).toContain('["german",data.classes],["swahili",data.swahiliClasses]');
     expect(unified).toContain('filterRows(rows,language,level)');
     expect(unified).toContain('visible.map(card)');

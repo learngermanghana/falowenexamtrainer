@@ -20,7 +20,7 @@ function mount(url,data=catalogue){
 afterEach(()=>{delete window.FalowenBrochureVideo;delete window.fetch;delete window.FalowenPublicBrochureData;delete window.FalowenLoadClassCatalog;delete window.FalowenUnifiedCatalogueMode;document.body.innerHTML="";window.history.replaceState(null,"","/");});
 
 test("both languages use one catalogue and filter placement links and use Kiswahili registration",async()=>{
- mount("/classes/");
+ mount("/classes/?browse=1");
  await screen.findByRole("heading",{name:"Kiswahili A1 Dar"});
  expect(document.getElementById("falowenBrochureVideo")).toBeNull();
  expect(screen.getByRole("heading",{name:"A1 Freiburg"})).toBeTruthy();
@@ -38,7 +38,7 @@ test("both languages use one catalogue and filter placement links and use Kiswah
  expect(new URLSearchParams(location.search).get("language")).toBe("swahili");
 });
 test("placement deep link retains an unavailable recommendation instead of silently switching language or level",async()=>{
- mount("/classes/?language=swahili&level=B1");
+ mount("/classes/?browse=1&language=swahili&level=B1");
  await screen.findByRole("heading",{name:"No matching published class"});
  expect(screen.getByRole("combobox",{name:"Filter by level"}).value).toBe("B1");
  expect(screen.queryByText("A1 Freiburg")).toBeNull();
@@ -69,7 +69,25 @@ test("unpublished class detail fails closed",async()=>{
  expect(document.getElementById("falowenBrochureVideo")).toBeNull();
 });
 test("fallback does not show unverified Swahili dates",async()=>{
- mount("/classes/?language=swahili",{...catalogue,catalogSource:"fallback"});
+ mount("/classes/?browse=1&language=swahili",{...catalogue,catalogSource:"fallback"});
  await screen.findByRole("heading",{name:"No matching published class"});
  expect(screen.queryByText("Kiswahili A1 Dar")).toBeNull();
+});
+
+test("default catalogue shows one bilingual consented enquiry form and a direct brochure option",async()=>{
+ mount("/classes/");
+ await screen.findByRole("heading",{name:"Choose your class"});
+ expect(screen.getByLabelText("Full name")).toBeRequired();
+ expect(screen.getByLabelText("Phone / WhatsApp number")).toBeRequired();
+ expect(screen.getByLabelText("Email address")).toBeRequired();
+ expect(screen.getByRole("checkbox")).toBeRequired();
+ expect(screen.getByRole("button",{name:"Save my details & open brochure"})).toBeDisabled();
+ expect(screen.getByRole("button",{name:"Continue without submitting details"})).toBeDisabled();
+ fireEvent.change(screen.getByLabelText("Language"),{target:{value:"swahili"}});
+ expect(screen.getByRole("option",{name:/Kiswahili A1 Dar/})).toBeTruthy();
+ expect(screen.queryByRole("option",{name:/Private Hamburg/})).toBeNull();
+ fireEvent.change(screen.getByLabelText("Select your class"),{target:{value:"swahili-a1-dar"}});
+ expect(screen.getByRole("button",{name:"Continue without submitting details"})).toBeEnabled();
+ expect(screen.queryByRole("heading",{name:"Kiswahili A1 Dar"})).toBeNull();
+ expect(window.fetch.mock.calls.some(([url])=>url==="/api/public/class-enquiries")).toBe(false);
 });
