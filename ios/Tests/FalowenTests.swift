@@ -11,6 +11,22 @@ final class FalowenTests: XCTestCase {
         super.tearDown()
     }
 
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    func testPrivacyMenu() {
+        let app = launch("-offline-test")
+        app.buttons["Privacy and help"].tap()
+        XCTAssertTrue(app.buttons["Account deletion options"].waitForExistence(timeout: 8))
+        app.buttons["Privacy policy"].tap()
+        let policy = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Privacy Policy")).firstMatch
+        XCTAssertTrue(policy.waitForExistence(timeout: 45))
+    }
+
     func testMicPracticeIsAvailableOffline() {
         let app = XCUIApplication()
         app.launchArguments = ["-offline-test"]
@@ -19,6 +35,8 @@ final class FalowenTests: XCTestCase {
         app.buttons["micCheck"].tap()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Play recording"].exists)
+        sleep(1)
+        capture("Falowen-Mic")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 5))
     }
@@ -37,6 +55,10 @@ final class FalowenTests: XCTestCase {
         XCTAssertTrue(match.waitForExistence(timeout: 45), "Expected page content for " + argument)
         XCTAssertFalse(app.buttons["Try again"].exists)
         XCTAssertTrue(app.buttons["micCheck"].isHittable)
+        if ["-games-test", "-exam-test", "-swahili-test"].contains(argument) {
+            sleep(3)
+            capture("Falowen" + argument)
+        }
     }
 
     func testLoginForm() {

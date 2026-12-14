@@ -5,6 +5,7 @@ import WebKit
 struct FalowenApp: App {
     @StateObject private var browser = Campus()
     @State private var practice = false
+    @State private var showHelp = false
     var body: some Scene {
         WindowGroup {
             VStack(spacing: 0) {
@@ -15,7 +16,16 @@ struct FalowenApp: App {
                     Spacer()
                 } else {
                     CampusView(browser: browser)
-                    if browser.loading { ProgressView().accessibilityLabel("Opening Falowen") }
+                        .overlay {
+                            if browser.starting {
+                                VStack(spacing: 14) {
+                                    Image("LaunchMark").resizable().scaledToFit().frame(width: 104, height: 104)
+                                    Text("Falowen").font(.largeTitle.bold())
+                                    ProgressView("Opening your campus")
+                                }.frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(.systemBackground))
+                            }
+                        }
+                    if browser.loading && !browser.starting { ProgressView().accessibilityLabel("Opening Falowen") }
                 }
                 Divider()
                 HStack {
@@ -26,7 +36,18 @@ struct FalowenApp: App {
                     Spacer()
                     Button { practice = true } label: { Label("Mic check", systemImage: "mic") }
                         .accessibilityIdentifier("micCheck")
-                }.padding().background(.bar)
+                    Spacer()
+                    Button { showHelp = true } label: {
+                        Label("Privacy and help", systemImage: "ellipsis.circle")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .confirmationDialog("Privacy and help", isPresented: $showHelp, titleVisibility: .visible) {
+                        Button("Privacy policy") { browser.open("/privacy-policy") }
+                        Button("Account deletion options") { browser.open("/campus/account?tab=deleteAccount") }
+                        Button("Help") { browser.open("/help") }
+                        Button("Cancel", role: .cancel) {}
+                    }
+                }.labelStyle(.iconOnly).padding(.horizontal).background(.bar)
             }
             .sheet(isPresented: $practice) { Practice() }
             .alert("Open in your browser?", isPresented: Binding(get: { browser.external != nil }, set: { if !$0 { browser.external = nil } })) {
@@ -46,6 +67,7 @@ struct CampusView: UIViewRepresentable {
 }
 
 final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
+    @Published var starting = true
     @Published var failed = false
     @Published var back = false
     @Published var loading = false
@@ -86,6 +108,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
         retry()
     }
     func retry() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in self?.starting = false }
         failed = false
         web.load(URLRequest(url: last ?? root))
     }
@@ -106,6 +129,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { loading = true }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         loading = false
+        starting = false
         back = webView.canGoBack
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
