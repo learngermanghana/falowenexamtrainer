@@ -858,6 +858,8 @@ async function enforceTrialPractice(req, res, next) {
 }
 app.use(enforceTrialPractice);
 app.use(requireMockTaskVersion);
+require("./learnerAiConsent").register(app, requireAuthenticatedUser, getFirestoreSafe,
+  () => admin.firestore.FieldValue.serverTimestamp());
 
 // Server-only, identity-bound academic document export; no student identity is accepted from request payloads.
 require("./studentDocuments").registerStudentDocumentRoutes(app, {
