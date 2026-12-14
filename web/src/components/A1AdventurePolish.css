@@ -94,4 +94,14 @@
 .a1-room-scene > svg[aria-hidden="true"],
 .a1-room-scene > svg[aria-hidden="true"] * { pointer-events: none; }
 .a1-room-scene > button.a1-room-object:enabled,
-.a1-room-scene > button.a1-room-target:enabled { pointer-events: auto; z-index: 3; }
+.a1-room-scene > button.a1-room-target:enabled {
+  position: absolute !important;
+  display: grid !important;
+  place-items: center;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto !important;
+  z-index: 3;
+}
+.a1-room-scene { isolation: isolate; aspect-ratio: 360 / 250; }
+.a1-room-scene > svg[aria-hidden="true"] { position: absolute; inset: 0; width: 100%; height: 100%; }
