@@ -1,6 +1,6 @@
 # Student data, privacy and AI access
 
-Reviewed: 2026-11-01.
+Reviewed: 2026-12-14.
 
 Public course information and general music can be answered using the published Help, course-map and music content. Individual level, progress, grades, tutor feedback and class participation require the student's own authenticated server or MCP response.
 
@@ -28,3 +28,11 @@ For the German A1 Day 17 picture-card checkpoint, the learner can see the recogn
 ## Public privacy policy
 
 The public, unauthenticated general Falowen privacy policy is `web/public/privacy-policy.html`, served at `/privacy-policy` through the existing learner Vercel configuration. `/privacy` redirects to it. The learner legal footer and the separate Learning Companion policy link to this canonical page. The account deletion section links to the existing web account deletion tab and the existing support mailbox; it does not change retention jobs, permissions, account deletion functionality or provider contracts. Review policy text against actual production data flows and Google Play Data safety declarations before publication. Verify HTTP 200 and visible policy content without authentication after deployment.
+
+## Learner AI permission
+
+AI processing is off until the signed-in learner opts in. Learners can keep studying without AI and change their choice under Account at `/campus/account` or `/mock/account`. Withdrawal applies to subsequent requests. It cannot recall data already sent to OpenAI.
+
+Authenticated GET and POST requests to `/privacy/ai` read and save the caller's preference in `learnerAiConsent/{uid}`. The record contains a boolean `allowed`, permission version 1 and server timestamp `updatedAt`. Only an explicit grant for the current version enables processing. Missing, declined or outdated permission blocks processing.
+
+The server checks permission before protected AI requests, including speaking, transcription, coaching, Professional German transcription and chapter marking. These requests can send recordings, transcripts or submitted work to OpenAI. A missing grant returns HTTP 403 with `AI_CONSENT_REQUIRED`. If verification fails, processing stops. Automatic course marking can route work to tutor review. Tutor sign-in alone does not grant learner permission.
