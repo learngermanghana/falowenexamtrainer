@@ -19,7 +19,7 @@ test("Day 4 Lesen contains the Amina-John dialogue and five four-choice question
   expect(screen.getByText("Mazungumzo · Nchi na Lugha")).toBeTruthy();
   expect(screen.getByText(/Amina: Hujambo! Jina lako ni nani/)).toBeTruthy();
   expect(screen.getByText(/Ninasema Kiingereza na Kifaransa kidogo/)).toBeTruthy();
-  const questions = screen.getAllByRole("group");
+  const questions = screen.getAllByRole("group").filter(group => group.matches("fieldset"));
   expect(questions).toHaveLength(5);
   lesson.reading.questions.forEach(({ choices }, index) => {
     const radio = within(questions[index]).getByRole("radio", { name: choices[0] });
@@ -43,14 +43,14 @@ test("Day 4 Hören requests the authenticated private Day 04 MP3 and shows five 
     render(<MemoryRouter initialEntries={["/campus/course/swahili/day-4?view=hoeren"]}>
       <SwahiliA1PracticeWorkbook lesson={lesson} />
     </MemoryRouter>);
-    expect(screen.getAllByRole("group")).toHaveLength(5);
+    expect(screen.getAllByRole("group").filter(group => group.matches("fieldset"))).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: /Load audio/ }));
     const audio = await screen.findByLabelText("Nchi na Lugha listening recording");
     expect(audio.getAttribute("src")).toContain("/swahili/A1/day-04/day-04.mp3?");
     expect(getAudio).toHaveBeenCalledWith("/api/course-media/swahili/a1/day-4/audio-url", {
       headers: { Authorization: "Bearer test-token" },
     });
-    const first = screen.getAllByRole("group")[0];
+    const first = screen.getAllByRole("group").filter(group => group.matches("fieldset"))[0];
     fireEvent.click(within(first).getByRole("radio", { name: "A) Tanzania" }));
     fireEvent.click(screen.getByRole("button", { name: "Review & Submit · Review your answers" }));
     expect(screen.getByText("A) Tanzania")).toBeTruthy();
