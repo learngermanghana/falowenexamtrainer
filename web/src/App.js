@@ -1199,7 +1199,7 @@ const AppShell = ({
           />
           <Route
             path="/campus/course/a1-day-3-kapitel-1-2-workbook"
-            element={<A1Day3Kapitel12WorkbookPage />}
+            element={withA1PracticeBook(3, "1.2", "Pronouns and Identity Expressions", "Practise personal pronouns, introductions and personal information.", <A1Day3Kapitel12WorkbookPage />)}
           />
           <Route
             path="/campus/course/a1-day-3-pronouns-introducing-yourself-workbook"

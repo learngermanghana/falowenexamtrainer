@@ -3,6 +3,12 @@ name: A1 shared workbook navigation
 on:
   pull_request:
     paths:
+      - "web/src/components/A1PracticeBookLayout.jsx"
+      - "web/src/components/A1PracticeBookLayout.test.jsx"
+      - "web/src/components/A1SharedPracticeWorkbookNavigation.jsx"
+      - "web/src/components/SpeakingExamIntroPage.js"
+      - "web/src/components/SpeakingExamIntroPage.test.jsx"
+      - "web/src/data/a1ChapterGames.js"
       - "web/src/components/A1SharedAssignmentWorkbookBridge.jsx"
       - "web/src/components/A1SharedAssignmentWorkbookBridge.delayedJourney.test.jsx"
       - "web/src/components/A1SharedAssignmentWorkbookLayout.jsx"
@@ -43,6 +49,9 @@ jobs:
         env:
           CI: true
         run: npm run test:ci -- --runTestsByPath src/components/A1SharedAssignmentWorkbookBridge.delayedJourney.test.jsx src/components/A1SharedAssignmentWorkbookBridge.test.jsx
+      - name: Test standalone practice-book Game tabs
+        working-directory: web
+        run: npx jest --runInBand --runTestsByPath src/components/A1PracticeBookLayout.test.jsx src/components/A1SharedPracticeWorkbookNavigation.test.jsx src/components/SpeakingExamIntroPage.test.jsx
       - name: Build production web app
         working-directory: web
         run: npm run build
