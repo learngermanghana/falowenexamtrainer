@@ -1,3 +1,4 @@
+import { isFalowenIOS } from "../lib/featureFlags";
 import BookShare from "./BookShare";
 import React, {useEffect, useRef, useState} from "react";
 import {getBackendUrl} from "../services/backendUrl";
@@ -170,7 +171,7 @@ export default function BookProductPage({slug, checkout=false, basePath="/books"
   const offers=(listing?.bookIds || []).map(id=>catalog?.books?.find(book=>book.id===id)).filter(Boolean);
   const selected=offers.find(book=>book.id===edition) || offers[0];
   const available=listing?.status==="available" && Boolean(selected);
-  const canPay=available && catalog?.paymentsEnabled===true;
+  const canPay=!isFalowenIOS() && available && catalog?.paymentsEnabled===true;
   useEffect(()=>{
     const meta=document.querySelector('meta[name="description"]'), previousDescription=meta?.getAttribute("content");
     if(meta && listing?.description) meta.setAttribute("content",listing.description);
@@ -221,7 +222,7 @@ export default function BookProductPage({slug, checkout=false, basePath="/books"
             {selected.format === "digital" && selected.deliveryMode === "manual_email" &&
               <p className="fb-muted" role="note">Manual PDF delivery: after payment is verified, Falowen sends this PDF to the email you provide at checkout. This is not an instant download.</p>}
             {!checkout && (canPay ? <a className="fb-btn fb-btn-primary fb-pay" href={`${bookHref(page.href)}/checkout?edition=${encodeURIComponent(selected.id)}`}>Buy Now</a>
-              : <button className="fb-btn fb-btn-primary" disabled>Checkout temporarily unavailable</button>)}
+              : <button className="fb-btn fb-btn-primary" disabled>{isFalowenIOS() ? "Preview only" : "Checkout temporarily unavailable"}</button>)}
           </> : <p role="status">Coming Soon · Unavailable for purchase</p>}
           {checkout && available && <form className="fb-form" onSubmit={pay}>
             <h2>Your contact details</h2>
