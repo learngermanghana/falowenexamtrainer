@@ -536,9 +536,9 @@ exports.cleanupExpiredTrials = onSchedule(
       console.warn("cleanupExpiredTrials: orphan sheet recovery deferred", error?.code || error?.name || "failed");
     }
 
-    const snapshot = await db.collection("students").get();
+    const snapshot = await require("./trialCleanupCandidates").loadTrialCleanupCandidates(db);
     if (snapshot.empty) {
-      console.log("cleanupExpiredTrials: no student records found");
+      console.log("cleanupExpiredTrials: no trial candidates found");
       return null;
     }
 
@@ -691,6 +691,8 @@ exports.cleanupExpiredTrials = onSchedule(
 
     console.log("cleanupExpiredTrials: completed", {
       scanned: snapshot.size,
+      candidateReadMode: snapshot.mode,
+      indexedDocsRead: snapshot.indexedDocsRead,
       trialRecords,
       markedActive,
       markedExpired,
