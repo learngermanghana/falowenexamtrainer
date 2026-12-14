@@ -1,4 +1,3 @@
-const admin=require("firebase-admin");
 const {sheetApi,seal,unseal,rateLimit}=require("../api/placement-attempts");
 const {randomBytes}=require("node:crypto");
 const TAB="Class Enquiries";
@@ -32,10 +31,14 @@ async function tab(call,create){
     ]}});return sheetId;
   }catch(error){id=await read();if(id==null)throw error;return id;}
 }
-async function allowedLanguages(req){
+async function allowedLanguages(req, verifyToken = (token, checkRevoked) => {
+  // Resolve the SDK from the Functions package, where it is installed in CI and Vercel.
+  const admin = require("../functions/node_modules/firebase-admin");
+  return admin.auth().verifyIdToken(token, checkRevoked);
+}){
   const token=String(req.headers.authorization||"").match(/^Bearer\s+(\S+)$/i)?.[1];
   if(!token)throw fail(401,"Sign-in required.");
-  let claims;try{claims=await admin.auth().verifyIdToken(token,true);}catch{throw fail(401,"Invalid sign-in.");}
+  let claims;try{claims=await verifyToken(token,true);}catch{throw fail(401,"Invalid sign-in.");}
   if(claims.admin===true||claims.role==="admin"||(claims.email_verified===true&&String(claims.email).toLowerCase()==="moxflex@gmail.com"))return ["german","swahili"];
   if((claims.staff===true||["staff","tutor"].includes(claims.role))&&Array.isArray(claims.staffPages)&&claims.staffPages.includes("leads")&&Array.isArray(claims.staffLanguages))return claims.staffLanguages.filter(x=>["german","swahili"].includes(x));
   throw fail(403,"Leads access required.");
@@ -72,4 +75,4 @@ async function classEnquiriesHandler(req,res){
     return res.status(405).json({ok:false});
   }catch(error){const status=Number(error.status)||503;return res.status(status).json({ok:false,error:status>=500?"Enquiry service temporarily unavailable.":error.message});}
 }
-module.exports={classEnquiriesHandler,classEnquiry};
+module.exports={classEnquiriesHandler,classEnquiry,allowedLanguages};
