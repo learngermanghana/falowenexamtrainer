@@ -4,6 +4,7 @@
 const {createRequire}=require("node:module");
 const path=require("node:path");
 const fs=require("node:fs");
+const {listIndexes}=require("./deployFirestoreIndexes.cjs");
 const {google}=createRequire(path.resolve(__dirname,"../functions/package.json"))("googleapis");
 const project="falowen-examiner-trainer";
 const parent=`projects/${project}/databases/(default)/collectionGroups/liveSpeakExamResults`;
@@ -18,12 +19,7 @@ async function run(){
   if(needed.length!==2)throw Error("Exactly two review indexes required");
   const auth=await new google.auth.GoogleAuth({scopes:["https://www.googleapis.com/auth/datastore","https://www.googleapis.com/auth/cloud-platform"]}).getClient();
   const url=BASE+parent+"/indexes";
-  let found=[],pageToken;
-  do{
-    const res=await auth.request({url,params:pageToken?{pageSize:100,pageToken}:{pageSize:100}});
-    found.push(...(res.data.indexes||[]));
-    pageToken=res.data.nextPageToken;
-  }while(pageToken);
+  const found=await listIndexes(auth,url);
   for(const index of needed){
     const existing=found.find(x=>x.queryScope==="COLLECTION" && canonical((x.fields||[]).filter(f=>f.fieldPath!=="__name__"))===canonical(index.fields));
     if(existing){

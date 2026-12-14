@@ -13,6 +13,17 @@ const candidate=index=>({
   queryScope:index.queryScope||"COLLECTION",
   fields:(index.fields||[]).map(f=>({fieldPath:f.fieldPath,...(f.order?{order:f.order}:{arrayConfig:f.arrayConfig})})),
 });
+// Firestore Admin rejects nonzero pageSize on list-indexes.
+async function listIndexes(client,base){
+  let pageToken="",remote=[];
+  do{
+    const url=base+(pageToken?"?pageToken="+encodeURIComponent(pageToken):"");
+    const result=await client.request({url,method:"GET"});
+    remote.push(...(result.data?.indexes||[]));
+    pageToken=result.data?.nextPageToken||"";
+  }while(pageToken);
+  return remote;
+}
 async function run(){
   if(process.env.FIREBASE_PROJECT_ID!==PROJECT)throw Error("Unexpected Firebase project");
   const {createRequire}=require("node:module");
@@ -22,13 +33,7 @@ async function run(){
   let created=0,existing=0;
   for(const group of [...new Set(all.map(x=>x.collectionGroup))]){
     const base=API+ROOT+"/collectionGroups/"+encodeURIComponent(group)+"/indexes";
-    let pageToken="",remote=[];
-    do{
-      const url=base+(pageToken?"?pageToken="+encodeURIComponent(pageToken):"");
-      const result=await client.request({url,method:"GET"});
-      remote.push(...result.data?.indexes||[]);
-      pageToken=result.data?.nextPageToken||"";
-    }while(pageToken);
+    const remote=await listIndexes(client,base);
     for(const index of all.filter(x=>x.collectionGroup===group)){
       const sig=signature(index);
       if(remote.some(item=>signature(item)===sig)){
@@ -57,4 +62,4 @@ if(require.main===module){
     process.exitCode=1;
   });
 }
-module.exports={signature,fields,candidate};
+module.exports={signature,fields,candidate,listIndexes};
