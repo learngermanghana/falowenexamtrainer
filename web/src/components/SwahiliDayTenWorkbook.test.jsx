@@ -23,8 +23,8 @@ test("Day 10 shows five questions and five matching answers for each exercise", 
     );
     expect(screen.getByRole("heading", { name: "Safari ya Juma Sokoni na Kahawani" })).toBeTruthy();
     expect(screen.getAllByRole("textbox")).toHaveLength(5);
-    fireEvent.click(screen.getByRole("tab", { name: /^Teil 4 ·/ }));
-    expect(screen.getAllByRole("group")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: /^Teil 4 ·/ }));
+    expect(screen.getAllByRole("group").filter(group => group.matches("fieldset"))).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: /Load audio/ }));
     expect((await screen.findByLabelText("Sokoni listening recording")).getAttribute("src"))
       .toBe("https://example.test/day-10.mp3");
@@ -55,7 +55,7 @@ test("A1 Day 10 keeps its AI lecture and separate Hören audio after Radio", () 
     .toContain("/embed/xLN5QX669JA");
   expect(screen.queryByTitle(/Falowen Radio:.*Sokoni/)).toBeNull();
 
-  fireEvent.click(screen.getByRole("tab", { name: /^Teil 4 ·/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^Teil 4 ·/ }));
   expect(screen.getByRole("heading", { name: "Teil 4 · Kusikiliza (Listening)" })).toBeTruthy();
   expect(screen.getByRole("button", { name: /Load audio/ })).toBeTruthy();
 });
