@@ -67,6 +67,7 @@ test.each([["/placement-test","Deutsch"],["/placement-test?language=swahili","Ki
 test("the timed German question screen keeps answer navigation and submission controls",async()=>{
   const view=render(<PlacementTestPage2026 language="german"/>);
   fireEvent.change(screen.getByRole("textbox",{name:/Email address/}),{target:{value:"learner@example.com"}});
+  fireEvent.change(screen.getByLabelText(/Full name/),{target:{value:"Sample Learner"}});
   fireEvent.click(screen.getByRole("button",{name:/Start test/}));
   expect(await screen.findByRole("heading",{name:"German · A1–B1"})).toBeInTheDocument();
   expect(screen.getByRole("region",{name:"Placement test progress and timer"})).toBeInTheDocument();
@@ -80,6 +81,7 @@ test("the timed German question screen keeps answer navigation and submission co
 test("Kiswahili results display server-scored B1 and no public answer key",async()=>{
   const view=render(<PlacementTestPage2026 language="swahili"/>);
   fireEvent.change(screen.getByRole("textbox",{name:/Email address/}),{target:{value:"learner@example.com"}});
+  fireEvent.change(screen.getByLabelText(/Full name/),{target:{value:"Sample Learner"}});
   fireEvent.click(screen.getByRole("button",{name:/Start test/}));
   await screen.findByRole("heading",{name:"Kiswahili · A1–B2"});
   fireEvent.click(screen.getByRole("button",{name:"Submit test"}));

@@ -198,10 +198,10 @@ export default function PlacementTestPage2026({ language = "german" }) {
     let result;
     try {
       result = await postPlacementEvent({action:"start",language,...(isSwahili ? {version:SWAHILI_PLACEMENT_VERSION} : {}),id:makePlacementAttemptId(),
-        email:data.get("email"),name:data.get("name"),classEmails:data.has("classEmails")});
+        email:data.get("email"),name:data.get("name"),classEmails:data.has("classEmails"),contactVersion:1,phone:data.get("phone"),phoneConsent:data.has("phoneConsent"),intendedStart:data.get("intendedStart")});
       if (!result.ticket) throw new Error("Please refresh and try again.");
     } catch (error) {
-      setStartError(error.message || "Could not save your email. Please try again.");
+      setStartError(error.message || "Could not save your contact details. Please try again.");
       return;
     } finally { setStarting(false); }
     setDelivery("");
@@ -294,8 +294,23 @@ export default function PlacementTestPage2026({ language = "german" }) {
                 <input name="email" type="email" placeholder="you@example.com" required maxLength={180} autoComplete="email" />
               </label>
               <label className="falowen-placement-form-label">
-                First name (optional)
-                <input name="name" placeholder="Your first name" maxLength={120} autoComplete="given-name" />
+                Full name
+                <input name="name" placeholder="Your full name" required minLength={2} maxLength={120} autoComplete="name" />
+              </label>
+              <label className="falowen-placement-form-label">
+                Phone / WhatsApp number (optional)
+                <input name="phone" type="tel" placeholder="+233 20 123 4567" maxLength={25} autoComplete="tel" />
+              </label>
+              <label className="falowen-placement-form-label">
+                When would you like to start learning? (optional)
+                <select name="intendedStart" defaultValue="">
+                  <option value="">Select a time</option>
+                  {["Immediately","Within 2 weeks","Next month","Next term","Not sure"].map(option=><option key={option}>{option}</option>)}
+                </select>
+              </label>
+              <label className="falowen-placement-checkbox">
+                <input name="phoneConsent" type="checkbox" />
+                <span>I agree to be contacted by phone or WhatsApp about suitable Falowen courses. Enter your number above if you agree. This is optional and does not affect your test access.</span>
               </label>
               <label className="falowen-placement-checkbox">
                 <input name="classEmails" type="checkbox" />
