@@ -55,6 +55,7 @@ test("A1 Day 10 keeps its AI lecture and separate Hören audio after Radio", () 
     .toContain("/embed/xLN5QX669JA");
   expect(screen.queryByTitle(/Falowen Radio:.*Sokoni/)).toBeNull();
 
+  fireEvent.click(screen.getByRole("button", { name: "Assignment" }));
   fireEvent.click(screen.getByRole("button", { name: /^Teil 4 ·/ }));
   expect(screen.getByRole("heading", { name: "Teil 4 · Kusikiliza (Listening)" })).toBeTruthy();
   expect(screen.getByRole("button", { name: /Load audio/ })).toBeTruthy();
