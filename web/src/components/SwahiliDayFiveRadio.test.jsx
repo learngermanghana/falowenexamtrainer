@@ -31,7 +31,7 @@ test("Day 5 workbook mirrors the Radio questions but keeps other recorded listen
   fireEvent.change(screen.getByRole("textbox", { name: "Answer for question 1" }), { target: { value: "wazazi" } });
   expect(screen.getByRole("textbox", { name: "Answer for question 1" }).value).toBe("wazazi");
   expect(screen.getByText(/Additional listening practice/)).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: /Submit/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^Review & Submit ·/ }));
   expect(screen.getByText("wazazi")).toBeVisible();
   expect(screen.getByText("Teil 4 · Listening")).toBeVisible();
 });
@@ -45,6 +45,6 @@ test("Day 5 writing requests at least seven sentences with the supplied model hi
   expect(screen.getByText(/sentensi zisizopungua saba/)).toBeVisible();
   expect(screen.getByText(/Idadi ya watu katika familia yako/)).toBeVisible();
   expect(screen.queryByText(/Tunapenda kupika na kula pamoja/)).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: /Submit/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^Review & Submit ·/ }));
   expect(screen.queryByText(/Review model writing|Tunapenda kupika na kula pamoja/)).toBeNull();
 });
