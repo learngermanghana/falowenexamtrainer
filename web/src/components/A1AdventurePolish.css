@@ -98,8 +98,12 @@
   position: absolute !important;
   display: grid !important;
   place-items: center;
+  box-sizing: border-box;
   width: 44px; height: 44px;
-  transform: translate(-50%, -50%);
+  margin: -22px 0 0 -22px !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
   pointer-events: auto !important;
   z-index: 3;
 }
