@@ -5,6 +5,7 @@ import WebKit
 struct FalowenApp: App {
     @StateObject private var browser = Campus()
     @State private var practice = false
+    @State private var showHelp = false
     var body: some Scene {
         WindowGroup {
             VStack(spacing: 0) {
@@ -36,12 +37,16 @@ struct FalowenApp: App {
                     Button { practice = true } label: { Label("Mic check", systemImage: "mic") }
                         .accessibilityIdentifier("micCheck")
                     Spacer()
-                    Menu {
+                    Button { showHelp = true } label: {
+                        Label("Privacy and help", systemImage: "ellipsis.circle")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .confirmationDialog("Privacy and help", isPresented: $showHelp, titleVisibility: .visible) {
                         Button("Privacy policy") { browser.open("/privacy-policy") }
                         Button("Account deletion options") { browser.open("/campus/account?tab=deleteAccount") }
                         Button("Help") { browser.open("/help") }
-                    } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
-                    .accessibilityLabel("Privacy and help")
+                        Button("Cancel", role: .cancel) {}
+                    }
                 }.labelStyle(.iconOnly).padding(.horizontal).background(.bar)
             }
             .sheet(isPresented: $practice) { Practice() }
