@@ -205,6 +205,15 @@ test("the visual room game moves to the selected key", async ({ page, context })
   const key = page.getByRole("button", { name: "Select Schlüssel" });
   await page.locator(".a1-room-scene").scrollIntoViewIfNeeded();
   await key.scrollIntoViewIfNeeded();
+  // A visible icon must also be reachable by a real tap, including on narrow screens.
+  await expect.poll(() => key.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    const stack = document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    if (button.contains(stack[0])) return "reachable";
+    const css = getComputedStyle(button);
+    return JSON.stringify({ box, pointer: css.pointerEvents, position: css.position, clip: css.clipPath,
+      hits: stack.slice(0, 4).map(node => node.tagName + "." + node.className) });
+  })).toBe("reachable");
   await walk(page, ".a1-visual-game .game-motion-position", () => key.click());
 });
 
