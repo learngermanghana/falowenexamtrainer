@@ -48,6 +48,17 @@ releases. Confirm the released revision and relevant live endpoints before
 claiming a feature works. This configuration does not change the Admin backend's
 separate deployment policy.
 
+## Verify the weekly trial cleanup
+
+The Sunday trial worker looks up student records with an explicit trial end
+or legacy start/use dates using the existing single-field indexes. It keeps
+the existing eligibility checks, student-initiated deletion and sheet recovery.
+If the indexed lookup fails, it logs a warning and uses the prior full scan.
+After a scheduled run, check `candidateReadMode`, `indexedDocsRead`, and the
+existing cleanup counters. Use aggregate counts only; do not copy student records
+into release notes. The legacy attendance-to-assignment progress trigger is not
+part of this release; student and Admin attendance read check-ins separately.
+
 ## Verify a release during a lesson
 
 Open German A1 Day 1 in Campus before publishing a preview update. With the lecture playing, switch tabs, return, and reconnect. The lecture should stay open and continue from its current position. Campus and the Swahili course preview suppress automatic update reloads, including the daily refresh. A learner can open a fresh tab or reload manually to pick up the release.

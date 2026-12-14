@@ -31,3 +31,85 @@ test("pending paid-exam checkout is retained for payment reconciliation",async()
 test("rejected checkout is not a paid entitlement",async()=>assert.ok(await readCleanupCandidate(ref({examRows:{mockOrders:[{studentId:"student-doc",status:"rejected"}]}}),due)));
 test("secondary complimentary placement protects account",async()=>assert.equal(await readCleanupCandidate(ref({profiles:[{status:"trial_expired",secondaryProgram:"swahili",coursePlacements:{swahili:{accessType:"complimentary",contractEnd:"2027-02-01"}}}]}),due),null));
 test("exam ledger read failure prevents destructive cleanup",async()=>assert.rejects(readCleanupCandidate(ref({examFail:true}),due),/exam unavailable/));
+
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const vm = require("node:vm");
+const { loadTrialCleanupCandidates } = require("../trialCleanupCandidates");
+
+function trialQueryFixture(rows, failField) {
+  const calls = [];
+  const snapshot = entries => ({
+    empty: entries.length === 0,
+    size: entries.length,
+    docs: entries.map(([id, value]) => ({ id, data: () => value })),
+  });
+  const db = {
+    collection: name => {
+      assert.equal(name, "students");
+      return {
+        orderBy: field => ({ field }),
+        get: async () => { calls.push("full-scan"); return snapshot(rows); },
+      };
+    },
+    runTransaction: async (read, options) => {
+      assert.deepEqual(options, { readOnly: true });
+      return read({ get: async ({ field }) => {
+        calls.push(field);
+        if (field === failField) throw Object.assign(new Error("index not available"), { code: 9 });
+        return snapshot(rows.filter(([, row]) => Object.hasOwn(row, field)));
+      } });
+    },
+  };
+  return { db, calls };
+}
+
+test("indexed trial candidates preserve legacy representations and lifecycle parity", async () => {
+  const now = Date.parse("2026-12-14T06:00:00Z");
+  const day = 86400000;
+  const rows = [
+    ["plain", { status: "Active" }],
+    ["converted", { trialEndsAt: "2026-12-10", paymentStatus: "paid" }],
+    ["expired", { trialEndsAt: now - day }],
+    ["future", { trialEndsAt: { toMillis: () => now + day } }],
+    ["started", { trialStartedAt: now - 50 * day, trialStatus: " ACTIVE " }],
+    ["used", { trialUsedAt: "2026-12-10", trialStatus: "active" }],
+    ["invalid-end", { trialEndsAt: "bad value", trialUsedAt: now - 50 * day, trialStatus: "active" }],
+    ["indefinite", { trialStartedAt: now, trialStatus: "inactive" }],
+    ["protected", { trialEndsAt: now - 70 * day, courseEnrollmentPreserved: true }],
+    ["exam-only", { trialEndsAt: now - 70 * day, accountType: "exam_only" }],
+    ["institution", { trialEndsAt: now - 70 * day, program: "swahili", registrationSource: "university-invite",
+      institutionId: "university-hamburg", cohortId: "university-hamburg-kiswahili-a1" }],
+    ["no-end", { trialPurgeAt: now - 10 * day, trialStatus: "active" }],
+  ];
+  const source = readFileSync(join(__dirname, "../index.js"), "utf8");
+  const lifecycle = vm.runInNewContext(
+    source.slice(source.indexOf("const getMillisFromTimestampLike ="), source.indexOf("const isStaleUnpaidSignup =")) +
+      "\ngetTrialLifecycleState;",
+    { normalizeValue: value => String(value || "").trim().toLowerCase(), hasConversion,
+      TRIAL_DURATION_MS: 7 * day, TRIAL_RETENTION_MS: 30 * day },
+  );
+  const { db, calls } = trialQueryFixture(rows);
+  const result = await loadTrialCleanupCandidates(db);
+  const eligible = entries => Object.fromEntries(entries.map(([id, row]) => [id, lifecycle(row, now).state])
+    .filter(([, state]) => state !== "not_trial"));
+  const indexed = eligible(result.docs.map(doc => [doc.id, doc.data()]));
+  assert.deepEqual(indexed, eligible(rows));
+  assert.equal(indexed.started, "purge_due");
+  assert.equal(indexed["invalid-end"], "purge_due");
+  assert.equal(indexed.protected, "expired");
+  assert.equal(indexed.converted, "converted");
+  assert.equal(result.indexedDocsRead, result.size + 1);
+  assert.equal(result.docs.some(doc => doc.id === "plain"), false);
+  assert.deepEqual(calls, ["trialEndsAt", "trialStartedAt", "trialUsedAt"]);
+});
+
+test("failed indexed read falls back to the entire original set, not partial results", async () => {
+  const { db, calls } = trialQueryFixture([["legacy", { trialUsedAt: "2026-10-01" }]], "trialStartedAt");
+  const warnings = [];
+  const result = await loadTrialCleanupCandidates(db, (...args) => warnings.push(args));
+  assert.deepEqual(result.docs.map(doc => doc.id), ["legacy"]);
+  assert.equal(result.mode, "fallback");
+  assert.deepEqual(calls, ["trialEndsAt", "trialStartedAt", "full-scan"]);
+  assert.equal(warnings.length, 1);
+});
