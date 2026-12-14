@@ -15,9 +15,8 @@ test.each(A1_TEACHER_VIDEO_RESOURCES.filter(r => r.videoNumber === 1))(
     expect(teachers.map(r => r.url)).not.toContain(staleUrl);
   }
 );
-test('keeps supplemental lectures and AI revision', () => {
+test('keeps the single approved Day 13 teacher lecture beside the AI revision', () => {
   const resources = getLessonVideoResources('A1', 13);
-  expect(resources.filter(isTeacher).map(r => r.url)).toEqual(expect.arrayContaining([
-    'https://youtu.be/eqSc_5p5uyQ', 'https://youtu.be/zizS5WdOYs8',
-  ]));
+  expect(resources.filter(isTeacher).map(r => r.url)).toEqual(['https://youtu.be/rutNqBIcxXA']);
+  expect(resources.filter(r => !isTeacher(r)).map(r => r.url)).toContain('https://youtu.be/_awD0Xbsj78');
 });

@@ -198,7 +198,7 @@ describe("A1 lesson links preserve the lesson resource hub", () => {
     );
 
     expect(teacherVideos.map((video) => video.url)).toEqual([
-      "https://youtu.be/0aprj_rMWw8",
+      "https://youtu.be/rutNqBIcxXA",
     ]);
     expect(teacherVideos[0]).toMatchObject({
       videoNumber: 1,
@@ -208,7 +208,7 @@ describe("A1 lesson links preserve the lesson resource hub", () => {
   });
 
   it("keeps the A1 Day 4 resources configured for their separate stages", () => {
-    expect(getTeacherVideoUrls(4, "2")).toEqual(["https://youtu.be/31pCzRKQ7aA"]);
+    expect(getTeacherVideoUrls(4, "2")).toEqual(["https://youtu.be/T2TAqTAoKGw"]);
     expect(getAiVideoUrls(4, "2")).toContain("https://youtu.be/GyhH8zPXDy4");
     expect(getA1GrammarRoute({ day: 4, chapter: "2" })).toBe(
       "/campus/course/german-numbers-1-10-with-pronunciation",
