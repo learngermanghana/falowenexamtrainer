@@ -1,6 +1,16 @@
 import XCTest
 
 final class FalowenTests: XCTestCase {
+    override func tearDown() {
+        let app = XCUIApplication()
+        if app.state == .runningForeground {
+            XCUIDevice.shared.press(.home)
+            _ = app.wait(for: .runningBackground, timeout: 3)
+        }
+        if app.state != .notRunning { app.terminate() }
+        super.tearDown()
+    }
+
     func testMicPracticeIsAvailableOffline() {
         let app = XCUIApplication()
         app.launchArguments = ["-offline-test"]
@@ -80,6 +90,8 @@ final class FalowenTests: XCTestCase {
         let app = launch("-offline-test")
         defer { XCUIDevice.shared.orientation = .portrait }
         XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(app.buttons["micCheck"].waitForExistence(timeout: 8))
+        XCTAssertGreaterThan(app.frame.width, app.frame.height)
         XCTAssertTrue(app.buttons["micCheck"].isHittable)
         XCTAssertTrue(app.buttons["Home"].isHittable)
         XCTAssertTrue(app.buttons["Try again"].isHittable)
