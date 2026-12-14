@@ -71,7 +71,10 @@ const audioRoutes = ["/speech-trainer/feedback", "/chatbuddy/respond"];
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockDb = null;
+  mockDb = { collection(name) {
+    if (name === "learnerAiConsent") return {doc: () => ({ get: async () => ({ data: () => ({version:1, allowed:true}) }) })};
+    return { doc: () => ({get:async()=>({data:()=>null})}) };
+  } };
 });
 
 describe("audio upload middleware", () => {

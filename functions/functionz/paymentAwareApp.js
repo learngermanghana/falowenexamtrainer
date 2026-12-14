@@ -256,6 +256,24 @@ const findStudentByCodeOrEmail = async ({ studentCode = "", email = "", uid = ""
   return null;
 };
 
+// iPhone beta is consumption-only. Do not block verification, history or existing access.
+app.use(async (req, res, next) => {
+  const path = req.path.toLowerCase().replace(/\/$/, "");
+  if (req.method === "POST" && /FalowenIOS\//.test(req.headers["user-agent"] || "") &&
+      (["/paystack/initialize","/mock/checkout","/books/checkout","/professional/checkout","/billing/level-checkout"].includes(path) ||
+       (path === "/account/course-type" && req.body?.beginCheckout === true))) {
+    return res.status(403).json({code:"IOS_ACCESS_ONLY",error:"Purchases are unavailable in this iPhone app."});
+  }
+  if (!/^\/live-speak\/(?:session\/(?:start|turn|confirm|exam-feedback)|course-mock\/(?:start|submit))$/.test(path)) return next();
+  try {
+    const user = await getAuthedUser(req);
+    if (!user) return res.status(401).json({error:"Authentication required."});
+    if (!await require("./learnerAiConsent").allowed(admin.firestore(),user.uid))
+      return res.status(403).json({code:"AI_CONSENT_REQUIRED",error:"AI is off. Change your choice in Account."});
+    return next();
+  } catch { return res.status(503).json({error:"Unable to verify AI permission."}); }
+});
+
 // Exam-only purchases reuse the same Paystack credentials and authenticated backend.
 registerCourseTypeRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail, normalizeStudentBilling });
 registerMockCommerceRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail });
@@ -884,6 +902,7 @@ app.use(async (req, res, next) => {
     if (!identity) return res.status(401).json({ error: "Authentication required." });
     if (identity.examOnly !== true) return next();
     const path = req.path || "";
+    if (path === "/privacy/ai") return next();
     // Read-only Day 1 preview is verified against the enrolled level in the legacy trial guard.
     if (req.method === "GET" && (/^\/course-media\/studio\/lesson$/.test(path) || /^\/course-media\/[abc][12]\/audio-url$/.test(path))) {
       const db = admin.firestore();

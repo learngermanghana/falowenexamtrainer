@@ -86,7 +86,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
         installing = true
         let domains = ["paystack.com", "paystack.co", "paypal.com", "paypal.me", "checkout.stripe.com", "buy.stripe.com"]
         let filters = domains.map { "^https?://([^/]+[.])?" + $0.replacingOccurrences(of: ".", with: "[.]") + "/" }
-            + ["/paystack/initialize", "/mock/payment", "/checkout", "/create-checkout-session", "/initialize-payment"]
+            + ["/paystack/initialize", "/mock/payment", "/checkout", "/create-checkout-session", "/initialize-payment", "/billing/level-checkout"]
         let rules = filters.map { ["trigger": ["url-filter": $0], "action": ["type": "block"]] }
         guard let data = try? JSONSerialization.data(withJSONObject: rules),
               let source = String(data: data, encoding: .utf8) else { installing = false; failed = true; return }
@@ -111,6 +111,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     private let hosts = ["www.falowen.app", "falowen.app", "exams.falowen.app"]
     override init() {
         let config = WKWebViewConfiguration()
+        config.applicationNameForUserAgent = "FalowenIOS/1"
         config.allowsInlineMediaPlayback = true
         web = WKWebView(frame: .zero, configuration: config)
         super.init()
@@ -130,7 +131,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
             DispatchQueue.main.async { self?.back = view.canGoBack }
         }
         #if DEBUG
-        let testRoutes = ["-checkout-test": "/mock/checkout", "-login-test": "/login/", "-signup-test": "/signup?program=german",
+        let testRoutes = ["-upgrade-test": "/billing/level-checkout", "-checkout-test": "/mock/checkout", "-login-test": "/login/", "-signup-test": "/signup?program=german",
                           "-swahili-test": "/swahili/day-1", "-games-test": "/games",
                           "-exam-test": "/exam-practice/a1"]
         if let path = ProcessInfo.processInfo.arguments.compactMap({ testRoutes[$0] }).first {
@@ -147,8 +148,8 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     private func isPurchase(_ url: URL) -> Bool {
         let host = (url.host ?? "").lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
         if ["paypal.com","paypal.me","paystack.com","paystack.co","checkout.stripe.com","buy.stripe.com"].contains(where: { host == $0 || host.hasSuffix("." + $0) }) { return true }
-        let path = url.path.lowercased().split(separator: "/")
-        return path.contains("checkout") || path.contains("payment") || path.contains("pay") || path.contains("purchase")
+        let path = (url.path.removingPercentEncoding ?? url.path).lowercased().split(separator: "/")
+        return path.contains("level-checkout") || path.contains("subscribe") || path.contains("checkout") || path.contains("payment") || path.contains("pay") || path.contains("purchase")
     }
     func open(_ path: String) {
         purchaseBlocked = false
