@@ -53,20 +53,29 @@ function normalizeRoute({ startMarker, endMarker, category, limitExpression, blo
   if (end < 0) throw new Error(`Missing route end after: ${startMarker}`);
 
   let block = source.slice(start, end);
-  block = removeQuotaBlocks(block);
+  // The phone review route already handles separate preview and grading quotas.
+  // Applying the legacy rewrite here would strip the preview limit.
+  if (category === "speaking" && block.includes("const previewPhone =")) {
+    if (!block.includes('category: previewPhone ? "phonePreview" : "speaking"') ||
+        !block.includes("if (!quota.allowed)") || !block.includes("await transcribeAudio(audioFile")) {
+      throw new Error("Incomplete phone preview quota or transcription handling");
+    }
+  } else {
+    block = removeQuotaBlocks(block);
 
-  const transcriptPattern = /(    const transcript = \(\(await transcribeAudio\(audioFile(?:, pictureCard)?(?:, transcriptionPrompt)?\)\) \|\| ""\)\.slice\(0, 8000\);)/;
-  if (!transcriptPattern.test(block)) {
-    throw new Error(`Missing transcript anchor in ${startMarker}`);
+    const transcriptPattern = /(    const transcript = \(\(await transcribeAudio\(audioFile(?:, pictureCard)?(?:, transcriptionPrompt)?\)\) \|\| ""\)\.slice\(0, 8000\);)/;
+    if (!transcriptPattern.test(block)) {
+      throw new Error(`Missing transcript anchor in ${startMarker}`);
+    }
+
+    const quotaCode = [
+      `$1`,
+      "",
+      `    const quota = await enforceUserQuota({ uid: authedUser.uid, category: "${category}", limit: ${limitExpression} });`,
+      `    if (!quota.allowed) return res.status(429).json({ error: "${blockedMessage}", code: "SPEAKING_QUOTA_REACHED" });`,
+    ].join("\n");
+    block = block.replace(transcriptPattern, quotaCode);
   }
-
-  const quotaCode = [
-    `$1`,
-    "",
-    `    const quota = await enforceUserQuota({ uid: authedUser.uid, category: "${category}", limit: ${limitExpression} });`,
-    `    if (!quota.allowed) return res.status(429).json({ error: "${blockedMessage}", code: "SPEAKING_QUOTA_REACHED" });`,
-  ].join("\n");
-  block = block.replace(transcriptPattern, quotaCode);
 
   const fallbackReturn = new RegExp(
     `    return res\\.status\\(500\\)\\.json\\(\\{ error: err\\.message \\|\\| "${failureMessage.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"(?:, code: "[^"]+")? \\}\\);`,
