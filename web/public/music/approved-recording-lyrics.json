@@ -8,7 +8,340 @@
       "lyrics": "[Intro]\nHabari gani rafiki!\nTunaimba, tunajifunza!\nTunasoma saa pamoja,\nShughuli za kila siku!\n\n[Chorus]\nSaa ngapi? Unafanya nini?\nAsubuhi mpaka usiku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Verse 1]\nSaa kumi na mbili asubuhi,\nNinaamka, ninajinyoosha.\nNinafanya mazoezi,\nNinaanza siku yangu!\n\nSaa kumi na mbili na robo,\nNinanawa uso, ninaswaki.\nSaa moja ninaoga,\nNinavaa, ninajiandaa!\n\nSaa moja na nusu asubuhi,\nNinakula kiamsha kinywa.\nSaa mbili kasorobo,\nNinaondoka kwenda shule!\n\n[Chorus]\nSaa ngapi? Unafanya nini?\nAsubuhi mpaka usiku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Verse 2]\nSaa mbili asubuhi,\nNinaanza masomo yangu.\nTunasoma, tunaandika,\nTunajifunza na marafiki!\n\nSaa nne na dakika kumi,\nNinamaliza kuandika.\nSaa nne na robo,\nTunapumzika kidogo!\n\nSaa saba mchana,\nNinakula chakula cha mchana.\nTunazungumza, tunacheka,\nTunafurahi na marafiki!\n\n[Bridge]\nNa robo—dakika kumi na tano!\nNa nusu—dakika thelathini!\nSaa tatu kasorobo—\nNi saa mbili na dakika\nArobaini na tano!\n\n[Verse 3]\nSaa tisa na nusu alasiri,\nNinarudi nyumbani.\nNinapumzika kidogo,\nNinazungumza na familia!\n\nSaa kumi na robo ninacheza,\nNinacheza na marafiki.\nSaa kumi na moja\nNa dakika ishirini,\nNinasoma kitabu changu!\n\nSaa mbili usiku,\nNinakula chakula cha usiku.\nSaa tatu kasorobo,\nNinaswaki, ninajiandaa!\n\nSaa tatu usiku,\nNinalala, ninapumzika.\nSiku yangu imekwisha,\nUsiku mwema, marafiki!\n\n[Final Chorus]\nTunaimba, tunajifunza,\nShughuli za kila siku!\nNa robo, na nusu, kasorobo,\nTunasoma saa pamoja!\n\n[Outro]\nKuamka, kunawa, kuswaki, kuoga,\nKusoma, kucheza, kula, kulala!\nAsubuhi, mchana, jioni, usiku,\nHizi ni shughuli za kila siku!",
       "source": "Owner-provided lyrics matching the embedded lyrics of the uploaded recording. No line timings have been approved.",
       "recordingSha256": "fb47985e527717d33f209180627342c3c78069632ae932434b2a471faccd6c0e",
-      "timingStatus": "missing"
+      "timingStatus": "estimated",
+      "timingMethod": "Stable-ts Whisper small forced alignment to published audio; long section tails capped at 5 seconds pending listening review",
+      "cues": [
+        {
+          "text": "Habari gani rafiki!",
+          "start": 4.84,
+          "end": 7.2
+        },
+        {
+          "text": "Tunaimba, tunajifunza!",
+          "start": 7.32,
+          "end": 9.62
+        },
+        {
+          "text": "Tunasoma saa pamoja,",
+          "start": 9.7,
+          "end": 12.02
+        },
+        {
+          "text": "Shughuli za kila siku!",
+          "start": 12.16,
+          "end": 14.96
+        },
+        {
+          "text": "Saa ngapi? Unafanya nini?",
+          "start": 15.16,
+          "end": 20.02
+        },
+        {
+          "text": "Asubuhi mpaka usiku!",
+          "start": 20.1,
+          "end": 23.92
+        },
+        {
+          "text": "Na robo, na nusu, kasorobo,",
+          "start": 23.94,
+          "end": 27.98
+        },
+        {
+          "text": "Tunasoma saa pamoja!",
+          "start": 29.12,
+          "end": 33.1
+        },
+        {
+          "text": "Saa kumi na mbili asubuhi,",
+          "start": 33.1,
+          "end": 36
+        },
+        {
+          "text": "Ninaamka, ninajinyoosha.",
+          "start": 36.14,
+          "end": 39.06
+        },
+        {
+          "text": "Ninafanya mazoezi,",
+          "start": 39.08,
+          "end": 41.02
+        },
+        {
+          "text": "Ninaanza siku yangu!",
+          "start": 41.16,
+          "end": 43.18
+        },
+        {
+          "text": "Saa kumi na mbili na robo,",
+          "start": 43.18,
+          "end": 45.46
+        },
+        {
+          "text": "Ninanawa uso, ninaswaki.",
+          "start": 45.56,
+          "end": 47.92
+        },
+        {
+          "text": "Saa moja ninaoga,",
+          "start": 47.92,
+          "end": 50.22
+        },
+        {
+          "text": "Ninavaa, ninajiandaa!",
+          "start": 50.34,
+          "end": 52.54
+        },
+        {
+          "text": "Saa moja na nusu asubuhi,",
+          "start": 52.6,
+          "end": 54.92
+        },
+        {
+          "text": "Ninakula kiamsha kinywa.",
+          "start": 55.06,
+          "end": 57.32
+        },
+        {
+          "text": "Saa mbili kasorobo,",
+          "start": 57.48,
+          "end": 59.5
+        },
+        {
+          "text": "Ninaondoka kwenda shule!",
+          "start": 59.58,
+          "end": 62.2
+        },
+        {
+          "text": "Saa ngapi? Unafanya nini?",
+          "start": 62.22,
+          "end": 67.22
+        },
+        {
+          "text": "Asubuhi mpaka usiku!",
+          "start": 67.28,
+          "end": 70.88
+        },
+        {
+          "text": "Na robo, na nusu, kasorobo,",
+          "start": 70.92,
+          "end": 75.36
+        },
+        {
+          "text": "Tunasoma saa pamoja!",
+          "start": 76.32,
+          "end": 81.14
+        },
+        {
+          "text": "Saa mbili asubuhi,",
+          "start": 81.22,
+          "end": 83.34
+        },
+        {
+          "text": "Ninaanza masomo yangu.",
+          "start": 83.58,
+          "end": 85.44
+        },
+        {
+          "text": "Tunasoma, tunaandika,",
+          "start": 85.66,
+          "end": 87.72
+        },
+        {
+          "text": "Tunajifunza na marafiki!",
+          "start": 87.72,
+          "end": 90.1
+        },
+        {
+          "text": "Saa nne na dakika kumi,",
+          "start": 90.32,
+          "end": 92.46
+        },
+        {
+          "text": "Ninamaliza kuandika.",
+          "start": 92.54,
+          "end": 94.96
+        },
+        {
+          "text": "Saa nne na robo,",
+          "start": 94.96,
+          "end": 97
+        },
+        {
+          "text": "Tunapumzika kidogo!",
+          "start": 97.08,
+          "end": 99.06
+        },
+        {
+          "text": "Saa saba mchana,",
+          "start": 99.06,
+          "end": 101.16
+        },
+        {
+          "text": "Ninakula chakula cha mchana.",
+          "start": 101.22,
+          "end": 103.62
+        },
+        {
+          "text": "Tunazungumza, tunacheka,",
+          "start": 103.66,
+          "end": 105.98
+        },
+        {
+          "text": "Tunafurahi na marafiki!",
+          "start": 106.12,
+          "end": 108.84
+        },
+        {
+          "text": "Na robo—dakika kumi na tano!",
+          "start": 109.04,
+          "end": 112.74
+        },
+        {
+          "text": "Na nusu—dakika thelathini!",
+          "start": 112.84,
+          "end": 117.84
+        },
+        {
+          "text": "Saa tatu kasorobo—",
+          "start": 117.9,
+          "end": 120.66
+        },
+        {
+          "text": "Ni saa mbili na dakika",
+          "start": 120.76,
+          "end": 122.32
+        },
+        {
+          "text": "Arobaini na tano!",
+          "start": 123.06,
+          "end": 127.14
+        },
+        {
+          "text": "Saa tisa na nusu alasiri,",
+          "start": 127.14,
+          "end": 130.4
+        },
+        {
+          "text": "Ninarudi nyumbani.",
+          "start": 130.48,
+          "end": 132.46
+        },
+        {
+          "text": "Ninapumzika kidogo,",
+          "start": 133.54,
+          "end": 134.24
+        },
+        {
+          "text": "Ninazungumza na familia!",
+          "start": 134.34,
+          "end": 136.72
+        },
+        {
+          "text": "Saa kumi na robo ninacheza,",
+          "start": 136.78,
+          "end": 139.04
+        },
+        {
+          "text": "Ninacheza na marafiki.",
+          "start": 139.06,
+          "end": 141.4
+        },
+        {
+          "text": "Saa kumi na moja",
+          "start": 141.46,
+          "end": 143.08
+        },
+        {
+          "text": "Na dakika ishirini,",
+          "start": 143.8,
+          "end": 146.14
+        },
+        {
+          "text": "Ninasoma kitabu changu!",
+          "start": 146.24,
+          "end": 148.52
+        },
+        {
+          "text": "Saa mbili usiku,",
+          "start": 148.54,
+          "end": 150.72
+        },
+        {
+          "text": "Ninakula chakula cha usiku.",
+          "start": 150.86,
+          "end": 153.18
+        },
+        {
+          "text": "Saa tatu kasorobo,",
+          "start": 153.2,
+          "end": 155.4
+        },
+        {
+          "text": "Ninaswaki, ninajiandaa!",
+          "start": 155.54,
+          "end": 157.86
+        },
+        {
+          "text": "Saa tatu usiku,",
+          "start": 157.92,
+          "end": 159.78
+        },
+        {
+          "text": "Ninalala, ninapumzika.",
+          "start": 159.84,
+          "end": 162.54
+        },
+        {
+          "text": "Siku yangu imekwisha,",
+          "start": 162.62,
+          "end": 164.52
+        },
+        {
+          "text": "Usiku mwema, marafiki!",
+          "start": 164.54,
+          "end": 169.54
+        },
+        {
+          "text": "Tunaimba, tunajifunza,",
+          "start": 175.74,
+          "end": 179.4
+        },
+        {
+          "text": "Shughuli za kila siku!",
+          "start": 179.84,
+          "end": 183.84
+        },
+        {
+          "text": "Na robo, na nusu, kasorobo,",
+          "start": 183.86,
+          "end": 188.86
+        },
+        {
+          "text": "Tunasoma saa pamoja!",
+          "start": 189.24,
+          "end": 192.76
+        },
+        {
+          "text": "Kuamka, kunawa, kuswaki, kuoga,",
+          "start": 192.78,
+          "end": 197.36
+        },
+        {
+          "text": "Kusoma, kucheza, kula, kulala!",
+          "start": 197.36,
+          "end": 202.02
+        },
+        {
+          "text": "Asubuhi, mchana, jioni, usiku,",
+          "start": 202.02,
+          "end": 207.02
+        },
+        {
+          "text": "Hizi ni shughuli za kila siku!",
+          "start": 207.54,
+          "end": 211.96
+        }
+      ]
     },
     {
       "trackId": "swahili-a1-day-02",
@@ -4673,7 +5006,7 @@
         },
         {
           "text": "ich bin gespannt, was heute passiert.",
-          "start": 59.0,
+          "start": 59,
           "end": 62.26
         },
         {
@@ -4704,7 +5037,7 @@
         {
           "text": "und nach meiner Erfahrung.",
           "start": 89.52,
-          "end": 94.0
+          "end": 94
         },
         {
           "text": "Früher arbeitete ich im Hotel,",

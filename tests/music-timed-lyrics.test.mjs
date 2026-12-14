@@ -138,22 +138,24 @@ test('B1 Day 3 replaces the old recording without inheriting its timings', () =>
  assert.deepEqual(catalog.tracks.filter(t=>t.level==='B1'&&t.day===3).map(t=>t.objectKey),[key]);
  const draft=require('../web/public/music/studio-drafts.json').tracks.find(t=>t.assignmentKey==='B1-1.3');
  assert.equal(draft.recordingObjectKey,key);
- assert.equal(draft.publishUntimedReference,true);
- assert.equal(draft.cues,undefined);
+ assert.equal(draft.publishEstimatedReference,true);
+ assert.equal(draft.cues.length,30);
+ assert.ok(draft.cues.every((c,i)=>c.end>c.start && (!i || c.start>=draft.cues[i-1].end)));
  const translation=require('../web/public/music/english-translations.json').drafts.find(t=>t.objectKey===key);
  assert.deepEqual(translation.lines.map(t=>t.de),draft.lyrics.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!/^\[.*\]$/.test(s)));
  assert.ok(!require('../web/public/music/estimated-timings.json').recordings.some(t=>t.objectKey===oldKey||t.objectKey===key));
 });
 
 
-test('B1 Day 3 lyrics API returns exact bilingual reference without fabricated timing', async () => {
+test('B1 Day 3 lyrics API returns exact bilingual reference with recording-specific estimates', async () => {
  const result=res();
  const key='music/b1/day-03/Träume warten auf mich.mp3';
  await createLyricsHandler({env:{}})({method:'GET',query:{track:'r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz'}},result);
  assert.equal(result.code,200);
  assert.equal(result.body.objectKey,key);
  assert.equal(result.body.referenceOnly,true);
- assert.equal(result.body.cues.length,0);
+ assert.equal(result.body.cues.length,30);
+ assert.equal(result.body.timingStatus,'estimated');
  const sections=result.body.lyrics.split(/\n\n(?=\[)/).map(lyricLines);
  assert.deepEqual(sections.map(lines=>lines.length),[4,8,8,8,2]);
  assert.deepEqual(sections[1],sections[3]);
