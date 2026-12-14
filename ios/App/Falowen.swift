@@ -52,6 +52,7 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     @Published var external: URL?
     let web: WKWebView
     private let root = URL(string: "https://www.falowen.app")!
+    private var backObserver: NSKeyValueObservation?
     private var last: URL?
     private let hosts = ["www.falowen.app", "falowen.app", "exams.falowen.app"]
     override init() {
@@ -62,7 +63,17 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
         web.navigationDelegate = self
         web.uiDelegate = self
         web.allowsBackForwardNavigationGestures = true
+        backObserver = web.observe(\.canGoBack, options: [.new]) { [weak self] view, _ in
+            DispatchQueue.main.async { self?.back = view.canGoBack }
+        }
         #if DEBUG
+        let testRoutes = ["-login-test": "/login/", "-signup-test": "/signup?program=german",
+                          "-swahili-test": "/swahili/day-1", "-games-test": "/games",
+                          "-exam-test": "/exam-practice/a1"]
+        if let path = ProcessInfo.processInfo.arguments.compactMap({ testRoutes[$0] }).first {
+            open(path)
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("-offline-test") {
             failed = true
             return
@@ -102,6 +113,17 @@ final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelega
     }
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         self.webView(webView, didFailProvisionalNavigation: navigation, withError: error)
+    }
+    // Workbook confirmations must be answered explicitly, even inside WebKit.
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        guard frame.isMainFrame, hosts.contains(frame.securityOrigin.host),
+              let presenter = webView.window?.rootViewController, presenter.presentedViewController == nil
+        else { completionHandler(false); return }
+        let alert = UIAlertController(title: "Falowen", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+        presenter.present(alert, animated: true)
     }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { failed = true }
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
