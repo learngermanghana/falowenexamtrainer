@@ -1,0 +1,110 @@
+import SwiftUI
+import WebKit
+
+@main
+struct FalowenApp: App {
+    @StateObject private var browser = Campus()
+    @State private var practice = false
+    var body: some Scene {
+        WindowGroup {
+            VStack(spacing: 0) {
+                if browser.failed {
+                    Spacer()
+                    Text("Couldn’t load Falowen").font(.headline)
+                    Button("Try again") { browser.retry() }.buttonStyle(.borderedProminent)
+                    Spacer()
+                } else {
+                    CampusView(browser: browser)
+                    if browser.loading { ProgressView().accessibilityLabel("Opening Falowen") }
+                }
+                Divider()
+                HStack {
+                    Button { browser.web.goBack() } label: { Label("Back", systemImage: "chevron.left") }
+                        .disabled(!browser.back)
+                    Spacer()
+                    Button { browser.open("/") } label: { Label("Home", systemImage: "house") }
+                    Spacer()
+                    Button { practice = true } label: { Label("Mic check", systemImage: "mic") }
+                        .accessibilityIdentifier("micCheck")
+                }.padding().background(.bar)
+            }
+            .sheet(isPresented: $practice) { Practice() }
+            .alert("Open in your browser?", isPresented: Binding(get: { browser.external != nil }, set: { if !$0 { browser.external = nil } })) {
+                if let url = browser.external {
+                    Button("Open") { UIApplication.shared.open(url) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { Text(browser.external?.host ?? "") }
+        }
+    }
+}
+
+struct CampusView: UIViewRepresentable {
+    let browser: Campus
+    func makeUIView(context: Context) -> WKWebView { browser.web }
+    func updateUIView(_ view: WKWebView, context: Context) {}
+}
+
+final class Campus: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
+    @Published var failed = false
+    @Published var back = false
+    @Published var loading = false
+    @Published var external: URL?
+    let web: WKWebView
+    private let root = URL(string: "https://www.falowen.app")!
+    private var last: URL?
+    private let hosts = ["www.falowen.app", "falowen.app", "exams.falowen.app"]
+    override init() {
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        web = WKWebView(frame: .zero, configuration: config)
+        super.init()
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.allowsBackForwardNavigationGestures = true
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-offline-test") {
+            failed = true
+            return
+        }
+        #endif
+        open("/")
+    }
+    func open(_ path: String) {
+        last = URL(string: path, relativeTo: root)?.absoluteURL
+        retry()
+    }
+    func retry() {
+        failed = false
+        web.load(URLRequest(url: last ?? root))
+    }
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if action.targetFrame?.isMainFrame == false { decisionHandler(.allow); return }
+        guard let url = action.request.url, url.scheme == "https" else { decisionHandler(.cancel); return }
+        guard hosts.contains(url.host ?? ""), (url.port ?? 443) == 443 else {
+            decisionHandler(.cancel)
+            if action.navigationType == .linkActivated || action.targetFrame == nil { external = url }
+            return
+        }
+        last = url
+        if action.targetFrame == nil {
+            decisionHandler(.cancel)
+            webView.load(action.request)
+        } else { decisionHandler(.allow) }
+    }
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { loading = true }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        loading = false
+        back = webView.canGoBack
+    }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if (error as NSError).code != NSURLErrorCancelled { loading = false; failed = true }
+    }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        self.webView(webView, didFailProvisionalNavigation: navigation, withError: error)
+    }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { failed = true }
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(frame.isMainFrame && origin.protocol == "https" && hosts.contains(origin.host) && type == .microphone ? .prompt : .deny)
+    }
+}
