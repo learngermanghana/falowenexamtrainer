@@ -179,13 +179,19 @@ export const analyzeAudio = async ({
 
 // A1 tutor checkpoints use direct multipart assessment, never Firebase Storage.
 // Only the returned score and brief feedback are persisted in the workbook draft.
-export const assessA1TutorSpeaking = async ({ audioBlob, assignmentKey, examPart, question, cardId, idToken }) => {
+export const assessA1TutorSpeaking = async ({ audioBlob, assignmentKey, examPart, question, cardId, idToken, previewOnly = false, phoneReview }) => {
   const form = new FormData();
   form.append("audio", audioBlob, "a1-tutor-speaking.webm");
   form.append("level", "A1");
   form.append("teil", String(examPart));
   form.append("contextType", `A1 tutor checkpoint ${assignmentKey}`);
   form.append("question", question);
+  if (previewOnly) form.append("transcriptionOnly", "true");
+  if (phoneReview) {
+    form.append("phoneReview", phoneReview.phoneReview);
+    form.append("phoneExpires", String(phoneReview.phoneExpires));
+    form.append("phoneTranscript", phoneReview.transcript);
+  }
   if (cardId) form.append("cardId", cardId);
   const response = await axios.post(`${speakingApiUrl}/speaking/analyze`, form, {
     headers: authHeaders(idToken),
