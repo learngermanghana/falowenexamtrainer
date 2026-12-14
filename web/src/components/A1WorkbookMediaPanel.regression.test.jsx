@@ -13,7 +13,10 @@ describe("A1 workbook media regression policy", () => {
     const teacherVideos = resources.filter((resource) => resource.kind === "teacher");
 
     expect(teacherVideos).toHaveLength(1);
-    expect(teacherVideos[0].url).toBe("https://youtu.be/0aprj_rMWw8");
+    expect(teacherVideos[0].url).toBe("https://youtu.be/rutNqBIcxXA");
+    expect(resources.map((resource) => resource.url)).not.toContain("https://youtu.be/0aprj_rMWw8");
+    expect(resources.filter((resource) => resource.kind === "ai").map((resource) => resource.url))
+      .toContain("https://youtu.be/_awD0Xbsj78");
     expect(resources.map((resource) => resource.url)).not.toContain("https://youtu.be/eqSc_5p5uyQ");
   });
 

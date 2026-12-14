@@ -179,7 +179,7 @@ describe("standardized A1 teacher videos", () => {
     expect(configuredVideos[0]).toMatchObject({
       key: "a1-day13-chapter-3-5-teacher-video",
       title: "Revision: Numbers, Time and Prices · Teacher lecture",
-      url: "https://youtu.be/0aprj_rMWw8",
+      url: "https://youtu.be/rutNqBIcxXA",
     });
     expect(configuredVideos.map((video) => video.url)).not.toContain(
       "https://youtu.be/eqSc_5p5uyQ",
@@ -201,7 +201,7 @@ describe("standardized A1 teacher videos", () => {
     );
 
     expect(teacherVideos.map((video) => video.url)).toEqual([
-      "https://youtu.be/0aprj_rMWw8",
+      "https://youtu.be/rutNqBIcxXA",
     ]);
   });
 
