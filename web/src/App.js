@@ -41,6 +41,7 @@ import LandingPage from "./components/LandingPage";
 import HealthIndicator from "./components/HealthIndicator";
 import AssignmentSubmissionPage from "./components/AssignmentSubmissionPage";
 import CourseTypeSettings from "./components/CourseTypeSettings";
+import LearnerAiChoice from "./components/LearnerAiChoice";
 import AccountSettings from "./components/AccountSettings";
 import ClassDiscussionPage from "./components/ClassDiscussionPage";
 import GrammarQuestionTab from "./components/GrammarQuestionTab";
@@ -671,6 +672,13 @@ function App() {
   }
 
   if (user && studentProfile && ((isProfessionalPath(location.pathname)&&!isProfessionalPreviewPath(location.pathname)) || studentProfile.courseType === "professional_german")) {
+    if (/^\/campus\/account\/?$/.test(location.pathname) && new URLSearchParams(location.search).get("tab") === "ai") {
+      return <main style={{ maxWidth: 740, margin: "32px auto", padding: 16 }}>
+        <Link to={PROFESSIONAL_HOME}>← Professional German</Link>
+        <h1>Account</h1>
+        <LearnerAiChoice />
+      </main>;
+    }
     if(!isProfessionalPath(location.pathname)||isProfessionalPreviewPath(location.pathname)) return <Navigate to={PROFESSIONAL_HOME} replace/>;
     return <React.Suspense fallback={<p>Loading Professional German…</p>}><ProfessionalCampus key={user.uid} user={user} professionalOnly={studentProfile.courseType === "professional_german"} logout={logout}/></React.Suspense>;
   }
