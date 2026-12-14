@@ -18,6 +18,12 @@ final class FalowenTests: XCTestCase {
         add(shot)
     }
 
+    func testLevelUpgradeIsUnavailable() {
+        let app = launch("-upgrade-test")
+        XCTAssertTrue(app.staticTexts["Purchases unavailable in this beta"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
     func testCheckoutIsUnavailable() {
         let app = launch("-checkout-test")
         XCTAssertTrue(app.staticTexts["Purchases unavailable in this beta"].waitForExistence(timeout: 10))
