@@ -1,3 +1,4 @@
+import LearnerAiChoice from "./LearnerAiChoice";
 import { readClassDisplayZone, saveClassDisplayZone } from "../utils/ghanaClassTime";
 import { AccountDeletionCard } from "./AccountDeletion";
 import React, { useCallback, useMemo, useState } from "react";
@@ -87,7 +88,7 @@ const AccountSettings = () => {
   const activeTab = ["studentData", "participation", "billing", "upgrade", "deleteAccount"].includes(requestedTab)
     ? (isSwahili && ["participation", "upgrade"].includes(requestedTab)) || (isSecondaryCourse && requestedTab === "upgrade")
       ? "studentData" : requestedTab
-    : requestedTab === "documents" ? "documents" : requestedTab === "courses" ? "courses" : "studentData";
+    : requestedTab === "ai" ? "ai" : requestedTab === "documents" ? "documents" : requestedTab === "courses" ? "courses" : "studentData";
 
   const selectAccountTab = (tabKey) => {
     const params = new URLSearchParams(location.search);
@@ -696,6 +697,7 @@ const AccountSettings = () => {
           { key: "billing", label: "Billing / Pay tuition" },
           { key: "courses", label: "My courses" },
           { key: "studentData", label: t("accountSettings.tabs.studentData") },
+          { key: "ai", label: "AI permission" },
           { key: "documents", label: "Documents" },
           { key: "upgrade", label: t("accountSettings.tabs.upgrade") },
           { key: "deleteAccount", label: t("accountOverview.deleteAccount") },
@@ -712,11 +714,12 @@ const AccountSettings = () => {
         </nav>
       </aside>
       <div className="fw-account-content">
-        {activeTab!=="billing" && !isSecondaryCourse && studentProfile && (
+        {activeTab!=="billing" && activeTab !== "ai" && !isSecondaryCourse && studentProfile && (
           <p>Course type <strong>{getCourseType(studentProfile) === "exam_preparation" ? "Exam preparation" : "Full course"}</strong>{" "}
             <Link to="/mock/account">Manage course type</Link>
           </p>
         )}
+      {activeTab === "ai" && <LearnerAiChoice />}
       {activeTab === "courses" ? <MyCoursesPanel /> : null}
       {activeTab === "studentData" ? (
       <section style={styles.card}>
