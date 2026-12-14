@@ -3,6 +3,7 @@
 const {createRequire}=require("node:module");
 const path=require("node:path");
 const fs=require("node:fs");
+const {listIndexes}=require("./deployFirestoreIndexes.cjs");
 const {google}=createRequire(path.resolve(__dirname,"../functions/package.json"))("googleapis");
 const project="falowen-examiner-trainer";
 const parent=`projects/${project}/databases/(default)/collectionGroups/swahiliLessons`;
@@ -15,12 +16,7 @@ async function run(){
   if(required.length!==1)throw Error("Exactly one Swahili review index required");
   const auth=await new google.auth.GoogleAuth({scopes:["https://www.googleapis.com/auth/datastore","https://www.googleapis.com/auth/cloud-platform"]}).getClient();
   const url=BASE+parent+"/indexes";
-  let existing=[],token;
-  do{
-    const response=await auth.request({url,params:token?{pageSize:100,pageToken:token}:{pageSize:100}});
-    existing.push(...(response.data.indexes||[]));
-    token=response.data.nextPageToken;
-  }while(token);
+  const existing=await listIndexes(auth,url);
   for(const index of required){
     const match=existing.find(x=>x.queryScope==="COLLECTION_GROUP" && canonical(x.fields||[])===canonical(index.fields));
     if(match){console.log(`Swahili index exists: ${match.name} (${match.state||"unknown"})`);continue;}

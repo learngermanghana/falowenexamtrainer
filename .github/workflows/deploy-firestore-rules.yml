@@ -7,6 +7,8 @@ on:
     paths:
       - 'firestore.rules'
       - 'firestore.indexes.json'
+      - 'scripts/deployFirestoreIndexes.cjs'
+      - 'scripts/deployFirestoreIndexes.test.cjs'
       - 'scripts/deploySpeakingIndexes.cjs'
       - 'scripts/deploySwahiliIndexes.cjs'
       - 'scripts/deployFirestoreRules.cjs'
@@ -52,7 +54,7 @@ jobs:
       - name: Verify rule composition and assemble the deployment bundle
         shell: bash
         run: |
-          node --test tests/compose-firestore-rules.test.cjs
+          node --test tests/compose-firestore-rules.test.cjs scripts/deployFirestoreIndexes.test.cjs
           node scripts/composeFirestoreRules.cjs firestore.rules .firestore-admin-source/firestore.rules > "$RUNNER_TEMP/falowen-firestore.rules"
 
       - name: Authenticate to Google Cloud
