@@ -82,5 +82,5 @@ test("B1 Day 26 opens its Radio episode and continues to the workbook", () => {
   opening.unmount();
   render(<MemoryRouter initialEntries={[buildCompletedRadioHref({ pathname })]}><SwahiliB1Day26Workbook uid="student" /></MemoryRouter>);
   expect(screen.queryByTitle(/^Falowen Radio:/)).toBeNull();
-  expect(workbookSections().length).toBeGreaterThan(0);
+  expect(screen.getByRole("group", {name: "Assignment sections"})).toBeVisible();
 });
