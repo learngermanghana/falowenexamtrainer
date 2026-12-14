@@ -1322,7 +1322,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {fieldErrors.consent ? <p style={styles.fieldError}>{fieldErrors.consent}</p> : null}
           <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14 }}>
             <input type="checkbox" checked={aiAssessmentAccepted} onChange={event => setAiAssessmentAccepted(event.target.checked)} style={{ width:18, height:18 }} />
-            <span>I allow Falowen to share my answers, questions, recordings and transcripts with OpenAI for automatic assessment and learning assistance. I can withdraw permission in Account. AI-dependent submissions require this permission. <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</a></span>
+            <span><strong>AI permission (optional)</strong><br />I allow Falowen to share my answers, questions, recordings and transcripts with OpenAI for automatic assessment and learning assistance. I can accept later or withdraw permission under Account → AI permission. AI-dependent submissions require this permission. <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</a></span>
           </label>
           <div style={{ marginLeft: 26, marginTop: 6, color: "#4b5563", fontSize: 13 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

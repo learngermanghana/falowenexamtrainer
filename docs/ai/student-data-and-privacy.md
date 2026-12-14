@@ -31,7 +31,7 @@ The public, unauthenticated general Falowen privacy policy is `web/public/privac
 
 ## Learner AI permission
 
-AI processing is off until the learner explicitly accepts at signup or in the signed-in permission prompt. Eligible assessments run automatically after acceptance; learners can keep studying without AI and change their choice under Account at `/campus/account` or `/mock/account`. AI-dependent submissions require a current grant. Withdrawal applies to subsequent requests. It cannot recall data already sent to OpenAI.
+AI processing is off until the learner explicitly accepts at signup or under Account → AI permission. Eligible assessments run automatically after acceptance; learners can keep studying without AI and change their choice under Account at `/campus/account?tab=ai` or `/mock/account?tab=ai`. Opening the app or a lesson does not prompt for permission. AI-dependent submissions require a current grant. Withdrawal applies to subsequent requests. It cannot recall data already sent to OpenAI.
 
 Authenticated GET and POST requests to `/privacy/ai` read and save the caller's preference in `learnerAiConsent/{uid}`. The record contains a boolean `allowed`, permission version 1 and server timestamp `updatedAt`. Only an explicit grant for the current version enables processing. Missing, declined or outdated permission blocks processing.
 

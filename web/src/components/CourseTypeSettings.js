@@ -1,3 +1,4 @@
+import LearnerAiChoice from "./LearnerAiChoice";
 import React, { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -92,8 +93,20 @@ export default function CourseTypeSettings() {
     }
   };
 
+  const aiTab = new URLSearchParams(location.search).get("tab") === "ai";
+  const accountNav = <nav aria-label="Account" style={{display:"flex", gap:16, flexWrap:"wrap", marginBlock:16}}>
+    <Link aria-current={!aiTab ? "page" : undefined} to="/mock/account">Course type</Link>
+    <Link aria-current={aiTab ? "page" : undefined} to="/mock/account?tab=ai">AI permission</Link>
+  </nav>;
+  if (aiTab) return <main style={{ ...styles.card, maxWidth: 640, margin: "32px auto" }}>
+    <PaymentNavigation />
+    {accountNav}
+    <LearnerAiChoice />
+  </main>;
+
   return <main style={{ ...styles.card, maxWidth: 640, margin: "32px auto" }}>
     <PaymentNavigation />
+    {accountNav}
     <p><Link to="/mock/payment">← Back to payment options</Link></p>
     <h1>{choiceMode ? (selectedChoice === "full_course" ? "Full Course" : "Exam Preparation") : "Course type"}</h1>
     {!choiceMode && <MyCoursesPanel />}
