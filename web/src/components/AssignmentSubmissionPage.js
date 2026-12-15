@@ -1200,7 +1200,11 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       const trimmedText = form.submissionText.trim();
       if (!form.assignmentTitle || !trimmedText || !db || !user?.uid) return { ok: false, reason: "missing" };
 
-      if (statusLabel !== "draft") await requireAiSubmissionPermission(user);
+      // A1-8 accepts tutor review even when the learner declines AI assessment.
+      // The server worker independently checks permission before any AI processing.
+      if (statusLabel !== "draft" && !(selectedAssignmentLevel === "A1" && (selectedCanonicalAssignmentKey || selectedAssignmentId) === "A1-8")) {
+        await requireAiSubmissionPermission(user);
+      }
       await ensureCourseSubmissionAccess(user, { force: statusLabel !== "draft" });
       const submissionPayload = buildSubmissionPayload(statusLabel);
       const versionedText = stampB1Day2Listening(submissionPayload.canonicalAssignmentKey, submissionPayload.submissionText);
