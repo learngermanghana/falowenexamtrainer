@@ -306,6 +306,12 @@ describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
       const all = (await call("get_falowen_public_courses")).data.result.structuredContent;
       expect(all.courses.map(c => c.level)).toEqual(["A1","A2","B1","B2","C1","C2"]);
       expect(all.location).toContain("Accra");
+      expect(all.serviceArea.physicalClassroom).toBe("Awoshie, Accra, Ghana");
+      expect(all.serviceArea.exampleGhanaCities).toEqual(expect.arrayContaining(["Kumasi", "Takoradi", "Tamale", "Cape Coast"]));
+      expect(all.serviceArea.onlineServiceArea).toContain("Nigeria");
+      expect(all.serviceArea.guidance).toContain("Do not imply physical branches outside Accra");
+      expect(all.courses[0].mode).toContain("online participation from other locations");
+      expect(publicTools.find(t => t.name === "get_falowen_public_courses").description).toMatch(/Kumasi.*Takoradi.*Nigeria/);
       const filtered = (await call("get_falowen_public_courses", { level: "B2" })).data.result.structuredContent;
       expect(filtered.courses).toHaveLength(1);
       expect(filtered.courses[0].level).toBe("B2");
