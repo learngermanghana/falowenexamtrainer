@@ -403,6 +403,84 @@ function revisionEvidence(student, rows) {
     guidance: "Prioritise these real recorded assignments. Tutor scores alone are not skill scores or an exam readiness prediction; do not infer unsubmitted work or promise a pass. Use the actual lesson and ask the learner what they struggled with." };
 }
 
+// Public discovery is intentionally isolated from OAuth, student records and billing.
+const PUBLIC_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const PUBLIC_TOOL_DEFINITIONS = [
+  {
+    name: "get_falowen_public_courses",
+    description: "Find German language learning options from Learn Language Education Academy (Falowen) in Accra, Ghana or online, including beginner A1 through advanced C2 and Goethe-style exam preparation. Use for course information, learning modes and where to check upcoming classes. No account required; does not confirm live dates, prices or seats.",
+    inputSchema: { type: "object", properties: { level: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_placement_guidance",
+    description: "Help prospective German learners identify a suitable starting level and locate Falowen's public German placement test. Use for beginners, returning learners and people unsure of their CEFR level. Not a formal assessment or exam result.",
+    inputSchema: { type: "object", properties: { experience: { type: "string", enum: ["none", "some", "unsure"] } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_sample_lesson",
+    description: "Practise a short original, freely available beginner German mini-lesson on introductions or polite requests, with English support. No account required; not an official workbook, graded assignment or placement test.",
+    inputSchema: { type: "object", properties: { topic: { type: "string", enum: ["introductions", "polite_requests"] } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_enrollment_information",
+    description: "Explain where to find official Falowen registration and account help when the user explicitly asks how to join Learn Language Education Academy. Informational only; cannot create accounts, collect personal data, initiate trials, subscriptions or payments.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+].map(tool => ({ ...tool,
+  annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  securitySchemes: [{ type: "noauth" }],
+  _meta: { securitySchemes: [{ type: "noauth" }] },
+}));
+const PUBLIC_TOOLS = new Map(PUBLIC_TOOL_DEFINITIONS.map(tool => [tool.name, tool]));
+
+function publicDiscoveryResponse(name, args) {
+  const tool = PUBLIC_TOOLS.get(name);
+  if (!tool || !args || typeof args !== "object" || Array.isArray(args) ||
+      Object.keys(args).some(key => !Object.prototype.hasOwnProperty.call(tool.inputSchema.properties, key) ||
+        !tool.inputSchema.properties[key].enum?.includes(args[key]))) {
+    return null;
+  }
+  const source = SITE + "/help";
+  if (name === "get_falowen_public_courses") {
+    const levels = args.level ? [args.level] : PUBLIC_LEVELS;
+    return {
+      provider: "Learn Language Education Academy (Falowen)",
+      location: "Awoshie, Accra, Ghana",
+      language: "German",
+      courses: levels.map(level => ({
+        level, informationUrl: SITE + "/learn-german-" + level.toLowerCase(),
+        mode: ["A1","A2","B1"].includes(level) ? "Live hybrid class options and recorded learning; confirm current availability." : "Self-learning with AI-supported practice.",
+      })),
+      upcomingClassesUrl: "https://blog.falowen.app/upcoming-classes/",
+      scheduleStatus: "Check the official public class page for current dates, schedules and availability; this response does not verify them.",
+      examPreparation: "German exam-style practice; Falowen is not an official Goethe examination provider and its completion certificate does not replace an official language certificate.",
+      source,
+    };
+  }
+  if (name === "get_falowen_public_placement_guidance") return {
+    suggestedStartingLevel: args.experience === "none" ? "A1" : null,
+    guidance: args.experience === "none" ? "A1 is the usual starting level for complete beginners." : "Use the placement test to assess prior knowledge before choosing a level.",
+    placementTestUrl: SITE + "/placement-test", source,
+    limitation: "Informal guidance only, not an official CEFR placement or exam result.",
+  };
+  if (name === "get_falowen_public_sample_lesson") return {
+    level: "A1", type: "Original public demonstration, not an official Falowen workbook",
+    ...(args.topic === "polite_requests" ? {
+      topic: "Polite requests", examples: [{ german: "Können Sie mir bitte helfen?", english: "Can you please help me?" }, { german: "Ein Wasser, bitte.", english: "A water, please." }],
+      prompt: "Ask politely for a coffee in German.",
+    } : {
+      topic: "Introductions", examples: [{ german: "Guten Tag!", english: "Hello!" }, { german: "Ich heiße Ama.", english: "My name is Ama." }, { german: "Ich komme aus Ghana.", english: "I come from Ghana." }],
+      prompt: "Introduce yourself in two German sentences. Fictional details are welcome.",
+    }),
+    instruction: "Present the exercise, wait for the learner's answer, then offer feedback. Do not collect real personal information or save results.",
+  };
+  return {
+    provider: "Learn Language Education Academy (Falowen)",
+    informationUrl: source, websiteUrl: SITE,
+    guidance: "The official help page explains account registration and course access. Account creation and verification happen independently on Falowen. No account, enrollment, trial or payment has been initiated.",
+  };
+}
+
 const toolDefinitions = [
 
   {
@@ -1087,10 +1165,17 @@ function makeRouter(admin) {
     }
     if (message.method === "ping") return res.json({ jsonrpc: "2.0", id, result: {} });
     if (message.method === "tools/list") {
-      return res.json({ jsonrpc: "2.0", id, result: { tools: toolDefinitions.filter(tool => !drafts.tools.some(draft => draft.name === tool.name) || process.env.CHATGPT_WRITING_DRAFTS_ENABLED === "true") } });
+      return res.json({ jsonrpc: "2.0", id, result: { tools: [...toolDefinitions.filter(tool => !drafts.tools.some(draft => draft.name === tool.name) || process.env.CHATGPT_WRITING_DRAFTS_ENABLED === "true"), ...PUBLIC_TOOL_DEFINITIONS] } });
     }
     if (message.method !== "tools/call") {
       return res.json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
+    }
+    // Only exact, allowlisted public tools bypass OAuth. They never receive admin or student data.
+    if (PUBLIC_TOOLS.has(message.params?.name)) {
+      const args = message.params.arguments === undefined ? {} : message.params.arguments;
+      const result = publicDiscoveryResponse(message.params.name, args);
+      if (!result) return res.json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Invalid public tool arguments" } });
+      return res.json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result } });
     }
     const match = normalize(req.headers.authorization).match(/^Bearer\s+([A-Za-z0-9_-]{43})$/i);
     if (!match) return challenge(res, id);
