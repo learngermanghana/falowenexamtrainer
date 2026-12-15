@@ -281,12 +281,48 @@ describe("ChatGPT practice permission and exam export", () => {
 });
 
 describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
+  test("public course discovery requires no login and cannot access student records", async () => {
+    await withServer(async (origin) => {
+      const rpc = (method, params) => postJson(origin + "/api/chatgpt/mcp", { jsonrpc: "2.0", id: 1, method, params });
+      const call = (name, args = {}) => rpc("tools/call", { name, arguments: args });
+      const listing = await rpc("tools/list");
+      const publicTools = listing.data.result.tools.filter(t => t.securitySchemes[0].type === "noauth");
+      expect(publicTools.map(t => t.name)).toEqual([
+        "get_falowen_public_courses", "get_falowen_public_placement_guidance",
+        "get_falowen_public_sample_lesson", "get_falowen_public_enrollment_information",
+      ]);
+      for (const tool of publicTools) {
+        expect(tool._meta.securitySchemes).toEqual([{ type: "noauth" }]);
+        expect(tool.annotations.readOnlyHint).toBe(true);
+      }
+      const all = (await call("get_falowen_public_courses")).data.result.structuredContent;
+      expect(all.courses.map(c => c.level)).toEqual(["A1","A2","B1","B2","C1","C2"]);
+      expect(all.location).toContain("Accra");
+      const filtered = (await call("get_falowen_public_courses", { level: "B2" })).data.result.structuredContent;
+      expect(filtered.courses).toHaveLength(1);
+      expect(filtered.courses[0].level).toBe("B2");
+      expect(filtered).not.toHaveProperty("student");
+      expect((await call("get_falowen_public_placement_guidance", { experience: "none" })).data.result.structuredContent.suggestedStartingLevel).toBe("A1");
+      expect((await call("get_falowen_public_placement_guidance", { experience: "some" })).data.result.structuredContent.suggestedStartingLevel).toBeNull();
+      expect((await call("get_falowen_public_sample_lesson", { topic: "polite_requests" })).data.result.structuredContent.topic).toBe("Polite requests");
+      expect((await call("get_falowen_public_enrollment_information")).data.result.structuredContent.informationUrl).toBe("https://www.falowen.app/help");
+      for (const args of [{ level: "Z9" }, { studentId: "student-1" }, [], null]) {
+        expect((await call("get_falowen_public_courses", args)).data.error.code).toBe(-32602);
+      }
+      for (const name of ["get_my_falowen_profile", "get_my_falowen_lesson_content", "submit_my_falowen_assignment", "get_falowen_public_courses "]) {
+        const result = (await call(name)).data.result;
+        expect(result.isError).toBe(true);
+        expect(result._meta["mcp/www_authenticate"]).toHaveLength(1);
+      }
+    });
+  });
+
   test("discovers capabilities, protects account tools, exchanges PKCE and rotates refresh token", async () => {
     await withServer(async (origin) => {
       const meta = await fetch(origin + "/api/chatgpt/.well-known/oauth-protected-resource");
       expect((await meta.json()).authorization_servers).toContain(constants.ISSUER);
       const list = await postJson(origin + "/api/chatgpt/mcp", { jsonrpc: "2.0", id: 1, method: "tools/list" });
-      expect(list.data.result.tools).toHaveLength(36);
+      expect(list.data.result.tools).toHaveLength(40);
       // Exercise the actual serialized tools/list response, not internal defaults.
       for (const tool of list.data.result.tools) {
         for (const key of ["readOnlyHint", "destructiveHint", "openWorldHint"]) {
