@@ -129,17 +129,27 @@ function isOpenPublicClass(course, today = new Date().toISOString().slice(0, 10)
   return course.status === "active" ? !course.endDate || course.endDate >= today : course.startDate >= today;
 }
 
+// Shared public projection for the website and anonymous admissions assistant.
+// Private/institutional records must be excluded before projection.
+async function loadOpenPublicClasses(adminInstance = admin) {
+  const snapshot = await adminInstance.firestore().collection("classes").get();
+  const today = new Date().toISOString().slice(0, 10);
+  return snapshot.docs
+    .filter(doc => !isPrivateClassRecord(doc.data()))
+    .map(publicClass)
+    .filter((course) => course.language !== "Swahili" || course.level === "A1")
+    .filter((course) => isOpenPublicClass(course, today))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+}
+
+function publicGermanTuition(level) {
+  return Object.prototype.hasOwnProperty.call(TUITION, level) ? TUITION[level] : null;
+}
+
 async function publicClassesHandler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
-    const snapshot = await admin.firestore().collection("classes").get();
-    const today = new Date().toISOString().slice(0, 10);
-    const classes = snapshot.docs
-      .filter(doc => !isPrivateClassRecord(doc.data()))
-      .map(publicClass)
-      .filter((course) => course.language !== "Swahili" || course.level === "A1")
-      .filter((course) => isOpenPublicClass(course, today))
-      .sort((a, b) => a.startDate.localeCompare(b.startDate));
+    const classes = await loadOpenPublicClasses();
 
     // Live Classes updates must appear immediately. Do not allow the browser,
     // Vercel edge cache, or another CDN to serve an older class catalogue.
@@ -161,4 +171,4 @@ async function publicClassesHandler(req, res) {
   }
 }
 
-module.exports = { publicClassesHandler, publicClass, publicStatus, dateOnly, isOpenPublicClass };
+module.exports = { publicClassesHandler, publicClass, publicStatus, dateOnly, isOpenPublicClass, loadOpenPublicClasses, publicGermanTuition };
