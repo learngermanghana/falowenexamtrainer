@@ -303,3 +303,22 @@ test('AI permission is explicit, server-owned and checked on final writes even w
  await assertFails(setDoc(doc(owner,'submissions','consent-final'),{...data,submissionText:'revised'}));
  await assertSucceeds(getDoc(doc(owner,'submissions','consent-final')));
 });
+
+test('A1-8 tutor submission is allowed without AI consent but other assignments remain protected', async()=>{
+ const uid='a1-8-tutor-only';
+ await seedAccess(uid,'A1');
+ const owner=env.authenticatedContext(uid).firestore();
+ const other=env.authenticatedContext('unrelated-student').firestore();
+ const data={studentId:uid,level:'A1',assignmentKey:'A1-8',canonicalAssignmentKey:'A1-8',assignmentId:'A1-8',assignment_id:'A1-8',status:'submitted',submissionText:'TEIL 1 1. Richtig TEIL 2 1. Falsch'};
+ const consent=async value=>env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'learnerAiConsent',uid),value));
+ await consent({version:1,allowed:false});
+ const batch=writeBatch(owner);
+ batch.set(doc(owner,'submissions','a1-8-tutor-final'),data);
+ batch.set(doc(owner,'submissionLocks','a1-8-tutor-lock'),{studentId:uid,level:'A1',assignmentKey:'A1-8'});
+ await assertSucceeds(batch.commit());
+ await assertFails(setDoc(doc(owner,'submissions','different-final'),{...data,assignmentKey:'A1-7',canonicalAssignmentKey:'A1-7',assignmentId:'A1-7',assignment_id:'A1-7'}));
+ await assertFails(setDoc(doc(owner,'submissions','forged-key'),{...data,canonicalAssignmentKey:'A1-7'}));
+ await assertFails(setDoc(doc(owner,'submissions','forged-mark'),{...data,finalScore:100}));
+ await assertFails(setDoc(doc(other,'submissions','other-student'),data));
+ await assertFails(setDoc(doc(owner,'submissions','a1-8-tutor-final'),{...data,submissionText:'changed'}));
+});
