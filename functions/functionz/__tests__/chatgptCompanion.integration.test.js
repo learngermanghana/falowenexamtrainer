@@ -35,6 +35,12 @@ function mockFirebase() {
   collections.set("classes", new Map([
     ["class-genuine", { name: "A1 Genuine Klasse", levelId: "A1", status: "active", timezone: "Africa/Accra", zoomProfileId: "profile-genuine" }],
     ["class-other", { name: "A1 Private Klasse", levelId: "A1", status: "active", zoomUrl: "https://zoom.us/j/333?pwd=other" }],
+    ["public-next", { name: "A1 Public Future Klasse", language: "German", levelId: "A1", startDate: "2099-01-05", orientationDate: "2099-01-04", endDate: "2099-04-05", status: "upcoming", timezone: "Africa/Accra", scheduleRules: [{ day: "Mon", startTime: "18:00", durationMinutes: 60 }], zoomUrl: "https://zoom.us/j/private" }],
+    ["public-swahili", { name: "A1 Public Kiswahili", language: "Swahili", levelId: "A1", startDate: "2099-01-06", generationStatus: "complete" }],
+    ["institutional-hidden", { name: "Institutional Secret", language: "Swahili", levelId: "A1", startDate: "2099-01-06", generationStatus: "complete", institutionId: "private-university" }],
+    ["private-future", { name: "Private Future Secret", levelId: "A1", startDate: "2099-01-07", invitationOnly: true }],
+    ["closed-future", { name: "Closed Future", levelId: "A1", startDate: "2099-01-08", registrationOpen: false }],
+    ["past-public", { name: "Past Public", levelId: "A1", startDate: "2000-01-01", endDate: "2000-02-01", status: "active" }],
   ]));
   collections.set("classSessions", new Map([
     ["session-genuine", { classId: "class-genuine", startsAt: "2099-01-04T10:00:00Z", endsAt: "2099-01-04T11:00:00Z", topic: "Guten Morgen", status: "scheduled", curriculumDay: 1 }],
@@ -290,6 +296,8 @@ describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
       expect(publicTools.map(t => t.name)).toEqual([
         "get_falowen_public_courses", "get_falowen_public_placement_guidance",
         "get_falowen_public_sample_lesson", "get_falowen_public_enrollment_information",
+        "get_falowen_public_live_classes", "get_falowen_public_course_fees",
+        "get_falowen_public_course_advisor", "get_falowen_public_placement_sample",
       ]);
       for (const tool of publicTools) {
         expect(tool._meta.securitySchemes).toEqual([{ type: "noauth" }]);
@@ -298,6 +306,12 @@ describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
       const all = (await call("get_falowen_public_courses")).data.result.structuredContent;
       expect(all.courses.map(c => c.level)).toEqual(["A1","A2","B1","B2","C1","C2"]);
       expect(all.location).toContain("Accra");
+      expect(all.serviceArea.physicalClassroom).toBe("Awoshie, Accra, Ghana");
+      expect(all.serviceArea.exampleGhanaCities).toEqual(expect.arrayContaining(["Kumasi", "Takoradi", "Tamale", "Cape Coast"]));
+      expect(all.serviceArea.onlineServiceArea).toContain("Nigeria");
+      expect(all.serviceArea.guidance).toContain("Do not imply physical branches outside Accra");
+      expect(all.courses[0].mode).toContain("online participation from other locations");
+      expect(publicTools.find(t => t.name === "get_falowen_public_courses").description).toMatch(/Kumasi.*Takoradi.*Nigeria/);
       const filtered = (await call("get_falowen_public_courses", { level: "B2" })).data.result.structuredContent;
       expect(filtered.courses).toHaveLength(1);
       expect(filtered.courses[0].level).toBe("B2");
@@ -306,6 +320,25 @@ describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
       expect((await call("get_falowen_public_placement_guidance", { experience: "some" })).data.result.structuredContent.suggestedStartingLevel).toBeNull();
       expect((await call("get_falowen_public_sample_lesson", { topic: "polite_requests" })).data.result.structuredContent.topic).toBe("Polite requests");
       expect((await call("get_falowen_public_enrollment_information")).data.result.structuredContent.informationUrl).toBe("https://www.falowen.app/help");
+      const live = (await call("get_falowen_public_live_classes", { level: "A1" })).data.result.structuredContent;
+      expect(live.available).toBe(true);
+      expect(live.classes.map(c => c.title)).toEqual(["A1 Public Future Klasse"]);
+      expect(live.classes[0]).toMatchObject({ orientationDate: "2099-01-04", timezone: "Africa/Accra", meetingDays: [{ day: "Monday", startTime: "18:00", endTime: "19:00" }] });
+      expect(JSON.stringify(live)).not.toMatch(/zoom|private|studentId/i);
+      const swahili = (await call("get_falowen_public_live_classes", { language: "swahili" })).data.result.structuredContent;
+      expect(swahili.classes.map(c => c.title)).toEqual(["A1 Public Kiswahili"]);
+      expect((await call("get_falowen_public_live_classes", { level: "C2" })).data.result.structuredContent.classes).toEqual([]);
+      const fees = (await call("get_falowen_public_course_fees")).data.result.structuredContent;
+      expect(fees.currency).toBe("GHS");
+      expect(fees.fees).toEqual(["A1","A2","B1","B2","C1","C2"].map(level => ({ level, tuition: level === "C2" ? null : 3000 })));
+      const advisor = (await call("get_falowen_public_course_advisor", { completedLevel: "A1", targetLevel: "B2", goal: "work", mode: "live" })).data.result.structuredContent;
+      expect(advisor.suggestedLevel).toBe("A2");
+      expect(advisor.path).toEqual(["A2","B1","B2"]);
+      expect((await call("get_falowen_public_course_advisor", { completedLevel: "unsure" })).data.result.structuredContent.suggestedLevel).toBeNull();
+      expect((await call("get_falowen_public_course_advisor", { completedLevel: "C2" })).data.result.structuredContent.path).toEqual([]);
+      expect((await call("get_falowen_public_placement_sample", { level: "C1" })).data.result.structuredContent.prompts).toHaveLength(2);
+      expect((await call("get_falowen_public_live_classes", { language: "unknown" })).data.error.code).toBe(-32602);
+      expect((await call("get_falowen_public_course_advisor", { email: "test@example.org" })).data.error.code).toBe(-32602);
       for (const args of [{ level: "Z9" }, { studentId: "student-1" }, [], null]) {
         expect((await call("get_falowen_public_courses", args)).data.error.code).toBe(-32602);
       }
@@ -322,7 +355,7 @@ describe("ChatGPT MCP OAuth integration with fake Firebase store", () => {
       const meta = await fetch(origin + "/api/chatgpt/.well-known/oauth-protected-resource");
       expect((await meta.json()).authorization_servers).toContain(constants.ISSUER);
       const list = await postJson(origin + "/api/chatgpt/mcp", { jsonrpc: "2.0", id: 1, method: "tools/list" });
-      expect(list.data.result.tools).toHaveLength(40);
+      expect(list.data.result.tools).toHaveLength(44);
       // Exercise the actual serialized tools/list response, not internal defaults.
       for (const tool of list.data.result.tools) {
         for (const key of ["readOnlyHint", "destructiveHint", "openWorldHint"]) {

@@ -405,10 +405,22 @@ function revisionEvidence(student, rows) {
 
 // Public discovery is intentionally isolated from OAuth, student records and billing.
 const PUBLIC_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const { loadOpenPublicClasses, publicGermanTuition } = require("./routes/publicClasses");
+const PUBLIC_CLASS_URL = SITE + "/classes/";
+const PUBLIC_REACH = {
+  physicalClassroom: "Awoshie, Accra, Ghana",
+  onlineServiceArea: "Ghana nationwide and international learners, including Nigeria, subject to course availability and enrollment requirements.",
+  exampleGhanaCities: ["Accra", "Kumasi", "Takoradi", "Tamale", "Cape Coast", "Koforidua", "Sunyani", "Ho", "Tema"],
+  guidance: "Hybrid classes combine an Accra classroom with online participation where offered. Do not imply physical branches outside Accra or guaranteed admission, local exam centres or country-specific payment options.",
+};
+const ADMISSION_GOALS = ["exam", "relocation", "work", "study", "personal"];
+const ADMISSION_MODES = ["live", "self_study", "either"];
+const COMPLETED_LEVELS = ["none", "unsure", ...PUBLIC_LEVELS];
+
 const PUBLIC_TOOL_DEFINITIONS = [
   {
     name: "get_falowen_public_courses",
-    description: "Find German language learning options from Learn Language Education Academy (Falowen) in Accra, Ghana or online, including beginner A1 through advanced C2 and Goethe-style exam preparation. Use for course information, learning modes and where to check upcoming classes. No account required; does not confirm live dates, prices or seats.",
+    description: "Find German language learning options from Learn Language Education Academy (Falowen) for learners across Ghana (including Accra, Kumasi, Takoradi, Tamale, Cape Coast and other cities), Nigeria and other countries through online participation in hybrid classes or self-study where offered. Includes beginner A1 through advanced C2 and Goethe-style exam preparation. The physical classroom is in Awoshie, Accra, not in other cities. Use for course information, learning modes and where to check upcoming classes. No account required; does not confirm live dates, prices or seats.",
     inputSchema: { type: "object", properties: { level: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
   },
   {
@@ -426,6 +438,26 @@ const PUBLIC_TOOL_DEFINITIONS = [
     description: "Explain where to find official Falowen registration and account help when the user explicitly asks how to join Learn Language Education Academy. Informational only; cannot create accounts, collect personal data, initiate trials, subscriptions or payments.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
+  {
+    name: "get_falowen_public_live_classes",
+    description: "Find current publicly advertised German or Kiswahili classes from Falowen, including orientation, start dates, meeting times and time zones, for learners in Ghana and abroad who want to check online or hybrid learning options. Use for prospective learners asking when classes start, what is open, or whether a suitable teacher-led course is advertised. No account required; does not confirm seats or reserve a place.",
+    inputSchema: { type: "object", properties: { language: { type: "string", enum: ["german","swahili"] }, level: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_course_fees",
+    description: "Look up Falowen's published German tuition in Ghana cedis for A1 through C2. Informational only, not a quotation, checkout or purchase. Unknown fees must remain unknown; no currency conversion is guaranteed.",
+    inputSchema: { type: "object", properties: { level: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_course_advisor",
+    description: "Recommend a preliminary German learning path from the learner's self-reported completed CEFR level, goals and learning preference. Ask for missing details only if necessary; do not collect personal identifiers. Not a formal placement decision, visa advice or guarantee of course availability.",
+    inputSchema: { type: "object", properties: { completedLevel: { type: "string", enum: COMPLETED_LEVELS }, goal: { type: "string", enum: ADMISSION_GOALS }, mode: { type: "string", enum: ADMISSION_MODES }, targetLevel: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
+  },
+  {
+    name: "get_falowen_public_placement_sample",
+    description: "Offer an original, informal German placement practice exercise for A1–C2. Present one prompt at a time, give feedback on the answer, and recommend the official placement test for a formal level decision. No account, score storage or official certificate.",
+    inputSchema: { type: "object", properties: { level: { type: "string", enum: PUBLIC_LEVELS } }, additionalProperties: false },
+  },
 ].map(tool => ({ ...tool,
   annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   securitySchemes: [{ type: "noauth" }],
@@ -433,7 +465,7 @@ const PUBLIC_TOOL_DEFINITIONS = [
 }));
 const PUBLIC_TOOLS = new Map(PUBLIC_TOOL_DEFINITIONS.map(tool => [tool.name, tool]));
 
-function publicDiscoveryResponse(name, args) {
+async function publicDiscoveryResponse(name, args, admin) {
   const tool = PUBLIC_TOOLS.get(name);
   if (!tool || !args || typeof args !== "object" || Array.isArray(args) ||
       Object.keys(args).some(key => !Object.prototype.hasOwnProperty.call(tool.inputSchema.properties, key) ||
@@ -441,17 +473,75 @@ function publicDiscoveryResponse(name, args) {
     return null;
   }
   const source = SITE + "/help";
+  if (name === "get_falowen_public_live_classes") {
+    const language = args.language || "german";
+    try {
+      const all = await loadOpenPublicClasses(admin);
+      const matches = all.filter(course =>
+        String(course.language).toLowerCase() === (language === "swahili" ? "swahili" : "german") &&
+        PUBLIC_LEVELS.includes(course.level) && (!args.level || course.level === args.level));
+      return {
+        language, available: true, asOf: new Date().toISOString(), source: PUBLIC_CLASS_URL, serviceArea: PUBLIC_REACH,
+        classes: matches.slice(0, 12).map(course => ({
+          title: course.title, level: course.level, status: course.status,
+          startDate: course.startDate, orientationDate: course.orientationDate,
+          endDate: course.endDate, timezone: course.timezone,
+          meetingDays: course.meetingDays.map(slot => ({ day: slot.day, startTime: slot.startTime, endTime: slot.endTime })),
+          format: course.format || null,
+        })),
+        truncated: matches.length > 12,
+        guidance: matches.length ? "These are publicly advertised classes, not verified seat counts. Confirm admission and current schedule with Falowen." : "No matching open public class is listed right now. This does not rule out future or self-learning options.",
+      };
+    } catch (_error) {
+      return { available: false, language, source: PUBLIC_CLASS_URL, classes: [], guidance: "Live catalogue could not be loaded. Do not infer that classes are unavailable; check the official class page." };
+    }
+  }
+  if (name === "get_falowen_public_course_fees") {
+    const levels = args.level ? [args.level] : PUBLIC_LEVELS;
+    return { currency: "GHS", fees: levels.map(level => ({ level, tuition: publicGermanTuition(level) })),
+      source: PUBLIC_CLASS_URL, guidance: "Published German tuition, not a binding quotation. Null means no verified amount in the public tuition table. Confirm the final fee and payment terms with Falowen. No EUR quote or checkout is provided." };
+  }
+  if (name === "get_falowen_public_course_advisor") {
+    const completed = args.completedLevel || "unsure";
+    const index = PUBLIC_LEVELS.indexOf(completed);
+    const suggestedLevel = completed === "none" ? "A1" : index >= 0 && index < PUBLIC_LEVELS.length - 1 ? PUBLIC_LEVELS[index + 1] : null;
+    const target = args.targetLevel || suggestedLevel;
+    const path = suggestedLevel && target && PUBLIC_LEVELS.indexOf(target) >= PUBLIC_LEVELS.indexOf(suggestedLevel)
+      ? PUBLIC_LEVELS.slice(PUBLIC_LEVELS.indexOf(suggestedLevel), PUBLIC_LEVELS.indexOf(target) + 1) : [];
+    const focus = { exam: "Practise all required exam skills and check the specific exam format.", relocation: "Prioritise everyday communication; confirm any official language requirement independently.", work: "Prioritise professional vocabulary and workplace communication.", study: "Prioritise academic reading, writing and discussion.", personal: "Prioritise practical communication and regular practice." };
+    return { suggestedLevel, targetLevel: target || null, path, goal: args.goal || null, serviceArea: PUBLIC_REACH,
+      focus: focus[args.goal] || "Ask about the learner's goal to personalise the plan.",
+      preference: args.mode || "either",
+      learningOptions: suggestedLevel ? (["A1","A2","B1"].includes(suggestedLevel) ? "Explore live hybrid and independent practice options; verify actual classes." : "Explore advanced self-study; verify any live options separately.") : "Take the placement test or consider revision if C2 is already completed.",
+      placementTestUrl: SITE + "/placement-test", classInformationUrl: PUBLIC_CLASS_URL,
+      guidance: "Preliminary recommendation based on self-reported completion, not an official assessment. Do not claim guaranteed exam success, duration, visa eligibility or an available seat." };
+  }
+  if (name === "get_falowen_public_placement_sample") {
+    const level = args.level || "A1";
+    const prompts = {
+      A1: ["Introduce a fictional person in two sentences.", "Ask what time a German class begins."],
+      A2: ["Write a short invitation to a friend for Saturday, including a place and time.", "Explain why you want to learn German using weil."],
+      B1: ["Describe a problem during a trip and explain how you solved it.", "Give your opinion on learning online and support it with two reasons."],
+      B2: ["Discuss one advantage and one disadvantage of remote work, then state your view.", "Rephrase a claim with a concession using obwohl or dennoch."],
+      C1: ["Evaluate whether digital tools improve education, using a nuanced argument and a counterargument.", "Summarise your argument in two formal German sentences."],
+      C2: ["Discuss the tension between linguistic precision and accessibility in public discourse; distinguish two perspectives.", "Reformulate your argument for a different audience without losing nuance."],
+    };
+    return { level, prompts: prompts[level], type: "Original informal demonstration",
+      instruction: "Ask one question at a time in the requested language, wait for the learner, and give constructive qualitative feedback. Do not assign a formal CEFR level or store answers.",
+      placementTestUrl: SITE + "/placement-test" };
+  }
   if (name === "get_falowen_public_courses") {
     const levels = args.level ? [args.level] : PUBLIC_LEVELS;
     return {
       provider: "Learn Language Education Academy (Falowen)",
       location: "Awoshie, Accra, Ghana",
+      serviceArea: PUBLIC_REACH,
       language: "German",
       courses: levels.map(level => ({
         level, informationUrl: SITE + "/learn-german-" + level.toLowerCase(),
-        mode: ["A1","A2","B1"].includes(level) ? "Live hybrid class options and recorded learning; confirm current availability." : "Self-learning with AI-supported practice.",
+        mode: ["A1","A2","B1"].includes(level) ? "Live hybrid class options with classroom participation in Accra or online participation from other locations; confirm current availability." : "Self-learning with AI-supported practice.",
       })),
-      upcomingClassesUrl: "https://blog.falowen.app/upcoming-classes/",
+      upcomingClassesUrl: PUBLIC_CLASS_URL,
       scheduleStatus: "Check the official public class page for current dates, schedules and availability; this response does not verify them.",
       examPreparation: "German exam-style practice; Falowen is not an official Goethe examination provider and its completion certificate does not replace an official language certificate.",
       source,
@@ -476,7 +566,7 @@ function publicDiscoveryResponse(name, args) {
   };
   return {
     provider: "Learn Language Education Academy (Falowen)",
-    informationUrl: source, websiteUrl: SITE,
+    informationUrl: source, websiteUrl: SITE, serviceArea: PUBLIC_REACH,
     guidance: "The official help page explains account registration and course access. Account creation and verification happen independently on Falowen. No account, enrollment, trial or payment has been initiated.",
   };
 }
@@ -1173,7 +1263,7 @@ function makeRouter(admin) {
     // Only exact, allowlisted public tools bypass OAuth. They never receive admin or student data.
     if (PUBLIC_TOOLS.has(message.params?.name)) {
       const args = message.params.arguments === undefined ? {} : message.params.arguments;
-      const result = publicDiscoveryResponse(message.params.name, args);
+      const result = await publicDiscoveryResponse(message.params.name, args, admin);
       if (!result) return res.json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Invalid public tool arguments" } });
       return res.json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result } });
     }
