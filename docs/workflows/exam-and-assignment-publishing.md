@@ -7,6 +7,10 @@ The canonical learner sources define the day/chapter and visible tasks. The gene
 
 A1 tutor workbooks use `web/src/components/A1TutorMarkedWorkbookShell.js` and level-specific assignment IDs. Optional Music does not belong to required sections or grading. A2/B1 have separate workbook contracts. Preserve existing saved answers, submission routing, gates and timers.
 
+### A1 Day 11 Understanding Time submissions
+
+The A1-7 first submission saves the work and its lock in one batch. If Firestore explicitly denies the save, the form refreshes sign-in and course access, verifies the saved assessment permission, checks for an existing lock, and retries at most once. It does not retry an uncertain network or post-save verification result. Authentication, course access, and assessment consent remain separate checks. No rules, marks, answer keys, or consent choices are changed by recovery.
+
 ## Assessment changes
 - Edit the learner-facing original task definition.
 - Run `node scripts/generateAssessmentTaskRegistry.mjs` and `node scripts/generateAssessmentTaskRegistry.mjs --check`.

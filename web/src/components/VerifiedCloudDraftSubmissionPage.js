@@ -1,4 +1,5 @@
-import { ensureCourseSubmissionAccess } from "../services/courseSubmissionAccess";
+import { ensureCourseSubmissionAccess, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
+import { recoverA1TimeSubmission, describeA1TimeSubmissionFailure } from "../services/a1TimeSubmissionRecovery";
 import { readA1WorkbookDraft } from "../utils/a1WorkbookDraft";
 import { buildA1RecordingSubmission } from "../utils/a1RecordingSubmission";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -838,11 +839,31 @@ const VerifiedCloudDraftSubmissionPage = ({
       };
 
       // Both writes succeed or neither is visible to Admin marking.
-      await ensureCourseSubmissionAccess(user,{force:true});
-      const finalBatch = writeBatch(db);
-      finalBatch.set(submissionRef, payload);
-      finalBatch.set(lockRef, lockPayload, { merge: true });
-      await finalBatch.commit();
+      const commit = async () => {
+        const finalBatch = writeBatch(db);
+        finalBatch.set(submissionRef, payload);
+        finalBatch.set(lockRef, lockPayload, { merge: true });
+        await finalBatch.commit();
+      };
+      if (assignmentKey === "A1-7") {
+        const outcome = await recoverA1TimeSubmission({
+          acquireAccess: (refreshToken) => ensureCourseSubmissionAccess(user, { force: true, refreshToken }),
+          checkAssessmentConsent: () => requireAiSubmissionPermission(user),
+          findExistingLock: () => findOwnedSubmissionLock({ db, studentId: user.uid, lockId: draftDocId }),
+          commit,
+        });
+        if (outcome.existingLock) {
+          setLockData(outcome.existingLock.data() || {});
+          setLocked(true);
+          setReady(true);
+          setFinalSubmissionState((current) => ({ ...current, state: "idle" }));
+          setStatus({ loading: false, error: "", success: "This assignment has already been submitted." });
+          return;
+        }
+      } else {
+        await ensureCourseSubmissionAccess(user, { force: true });
+        await commit();
+      }
       const verifiedSubmission = await getDoc(submissionRef);
       const verifiedData = verifiedSubmission.exists() ? verifiedSubmission.data() || {} : null;
       if (
@@ -897,12 +918,12 @@ const VerifiedCloudDraftSubmissionPage = ({
         fallback: false,
         verifiedAt: null,
       });
-      setStatus({
-        loading: false,
-        error: `Could not save your submission. ${exactError}`,
-        success: "",
-      });
-      onSubmissionError?.(exactError);
+      const message = assignmentKey === "A1-7"
+        ? describeA1TimeSubmissionFailure(error)
+        : `Could not save your submission. ${exactError}`;
+      setStatus({ loading: false, error: message, success: "" });
+      if (assignmentKey === "A1-7") onSubmissionError?.(message);
+      else onSubmissionError?.(exactError);
     }
   };
 

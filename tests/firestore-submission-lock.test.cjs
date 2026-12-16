@@ -322,3 +322,31 @@ test('A1-8 tutor submission is allowed without AI consent but other assignments 
  await assertFails(setDoc(doc(other,'submissions','other-student'),data));
  await assertFails(setDoc(doc(owner,'submissions','a1-8-tutor-final'),{...data,submissionText:'changed'}));
 });
+
+test('A1-7 canonical workbook can submit and lock atomically with current consent and A1 access', async () => {
+  const uid = 'day11-understanding-time';
+  const key = 'A1-7';
+  await seedAccess(uid, 'A1');
+  const db = env.authenticatedContext(uid).firestore();
+  const identity = { studentId: uid, userId: uid, ownerUid: uid, uid };
+  const assignment = { assignmentKey: key, assignmentId: key, assignment_id: key, canonicalAssignmentKey: key, level: 'A1', day: 11, chapter: '7', program: 'german' };
+  const target = doc(db, 'submissions', 'day11-final');
+  const lock = doc(db, 'submissionLocks', 'day11-learner-lock');
+  const batch = () => {
+    const writes = writeBatch(db);
+    writes.set(target, { ...assignment, ...identity, status: 'submitted', reviewStatus: 'pending_review', submissionText: 'Day 11 test answers' });
+    writes.set(lock, { ...assignment, ...identity, submissionId: target.id }, { merge: true });
+    return writes;
+  };
+  await env.withSecurityRulesDisabled(async context =>
+    setDoc(doc(context.firestore(), 'learnerAiConsent', uid), { version: 1, allowed: false }));
+  await assertFails(batch().commit());
+  const before = await assertSucceeds(getDocs(query(collection(db, 'submissionLocks'), where('studentId', '==', uid))));
+  if (!before.empty) throw new Error('Denied submission must not leave a lock.');
+  await env.withSecurityRulesDisabled(async context =>
+    setDoc(doc(context.firestore(), 'learnerAiConsent', uid), { version: 1, allowed: true }));
+  await assertSucceeds(batch().commit());
+  const saved = await assertSucceeds(getDoc(target));
+  const locked = await assertSucceeds(getDoc(lock));
+  if (!saved.exists() || locked.data()?.submissionId !== target.id) throw new Error('Day 11 should save and lock together.');
+});
