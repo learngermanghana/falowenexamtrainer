@@ -45,3 +45,19 @@ test("legacy paid proof does not bypass inactive accounts or permit unconfirmed 
   expect(renewalEmail({...paid,studentCode:"sensitive"})).toMatch(/^mailto:info@falowen\.app/);
   expect(renewalEmail({...paid,studentCode:"sensitive"})).not.toContain("sensitive");
 });
+
+test("a saved expired C1 complimentary enrollment locks paid content without changing renewal eligibility", () => {
+  const row = { ...paid, level: "C1", status: "expired", accessType: "complimentary",
+    tuitionFee: 0, paid: 0, balanceDue: 0, contractStart: "2026-12-01", contractEnd: "2026-12-14" };
+  const snapshot = { levelBillingEnrollments: [row] };
+  expect(isRetainedCampus(snapshot, "german", today)).toBe(true);
+  expect(isEndedPaidCourse(row, today)).toBe(false);
+  expect(isRetainedCampus(snapshot, "german", row.contractEnd)).toBe(false);
+  expect(isRetainedCampus(snapshot, "swahili", today)).toBe(false);
+  expect(isRetainedCampus({...snapshot,grantedEnrollmentLevels:["C2"]}, "german", today)).toBe(false);
+  expect(isRetainedCampus({...snapshot,institutionId:"university-hamburg"}, "german", today)).toBe(false);
+  expect(isRetainedCampus({...snapshot,levelEnrollmentCheckError:true}, "german", today)).toBe(false);
+  for (const bad of [{accessType:"paid"}, {status:"cancelled"}, {contractEnd:""}, {tuitionFee:null}]) {
+    expect(isRetainedCampus({levelBillingEnrollments:[{...row,...bad}]}, "german", today)).toBe(false);
+  }
+});
