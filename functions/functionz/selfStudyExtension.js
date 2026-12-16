@@ -10,6 +10,12 @@ const enabled = () => process.env.SELF_STUDY_EXTENSION_CHECKOUT_ENABLED === "tru
 const orders = db => db.collection("selfStudyExtensionOrders");
 const fail = (message, status = 409) => { throw Object.assign(new Error(message), { status }); };
 
+const requireLiveSecret = () => {
+  const secret = process.env.PAYSTACK_SECRET;
+  if (!/^sk_live_[A-Za-z0-9]+$/.test(secret || "")) fail("Online extensions are not available yet. Contact Falowen.", 503);
+  return secret;
+};
+
 function eligibleProfile(profile, uid) {
   return Boolean(uid && profile?.uid === uid && profile.accountType !== "exam_only" &&
     profile.courseType !== "professional_german" && !profile.isTutor && !profile.institutionId &&
@@ -39,13 +45,13 @@ async function verifyProvider(reference, secret, fetchImpl) {
   const response = await fetchImpl("https://api.paystack.co/transaction/verify/" + encodeURIComponent(reference),
     {headers:{Authorization:"Bearer "+secret}});
   const result = await response.json().catch(()=>({}));
-  if (!response.ok || result.status !== true || result.data?.reference !== reference) fail("Paystack could not confirm this payment yet.", 502);
+  if (!response.ok || result.status !== true || result.data?.reference !== reference || result.data?.domain !== "live") fail("Paystack could not confirm this payment yet.", 502);
   return result.data;
 }
 
 async function settleSelfStudyExtension({admin,data,now=Date.now()}) {
   const reference=String(data?.reference || "");
-  if (!REF.test(reference)) return {status:400,body:{status:"rejected"}};
+  if (!REF.test(reference) || data?.domain !== "live") return {status:400,body:{status:"rejected"}};
   const db=admin.firestore(),orderRef=orders(db).doc(reference);
   return db.runTransaction(async tx=>{
     const order=await tx.get(orderRef),p=order.data();
@@ -76,6 +82,7 @@ function registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser,fetchImpl=fet
   app.get(route+"/quote/:enrollmentId",async(req,res)=>{try{
     res.set("Cache-Control","private, no-store");
     if(!enabled())fail("Online extensions are not available yet. Contact Falowen.",503);
+    requireLiveSecret();
     const id=String(req.params.enrollmentId||"");
     if(!ID.test(id))fail("Select a valid course.",400);
     const db=admin.firestore(),identity=await getAuthedUser(req),parent=await owner(db,identity);
@@ -87,7 +94,7 @@ function registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser,fetchImpl=fet
   app.post(route+"/checkout",async(req,res)=>{try{
     res.set("Cache-Control","private, no-store");
     if(!enabled())fail("Online extensions are not available yet. Contact Falowen.",503);
-    const secret=process.env.PAYSTACK_SECRET;if(!secret)fail("Online payments are unavailable.",503);
+    const secret=requireLiveSecret();
     const id=String(req.body?.enrollmentId||"");
     if(!ID.test(id)||req.body?.confirm!==true)fail("Review the total before paying.",400);
     const identity=await getAuthedUser(req),db=admin.firestore(),parent=await owner(db,identity);
@@ -132,7 +139,7 @@ function registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser,fetchImpl=fet
     const db=admin.firestore(),identity=await getAuthedUser(req),parent=await owner(db,identity),orderRef=orders(db).doc(reference);
     const p=(await orderRef.get()).data();if(p?.uid!==identity.uid||p?.studentId!==parent.id)fail("Extension payment not found.",404);
     if(["paid","paid_needs_review"].includes(p.status))return res.json({ok:true,status:p.status,expiresAtMs:p.expiresAtMs});
-    const secret=process.env.PAYSTACK_SECRET;if(!secret)fail("Online payments are unavailable.",503);
+    const secret=requireLiveSecret();
     const data=await verifyProvider(reference,secret,fetchImpl);
     if(data.status==="success"){
       const result=await settleSelfStudyExtension({admin,data});

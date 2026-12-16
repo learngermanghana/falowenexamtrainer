@@ -40,14 +40,14 @@ function fixture(overrides={}){
  return {admin:{firestore},ops,data};
 }
 test("a signed, amount-matched confirmation activates once without rewriting tuition or class",async()=>{
- const f=fixture(),event={reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
+ const f=fixture(),event={domain:"live",reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
  expect((await settleSelfStudyExtension({admin:f.admin,data:event,now:time})).body.status).toBe("paid");
  expect(f.ops[0]).toEqual([enrollment,{selfStudyExtension:{reference:ref,startsAtMs:time,expiresAtMs:time+SELF_STUDY_DURATION_MS}}]);
  expect((await settleSelfStudyExtension({admin:f.admin,data:event,now:time+500})).body.status).toBe("paid");
  expect(f.ops).toHaveLength(2);
 });
 test("wrong amounts, ineligible source and cancelled identity never create access",async()=>{
- const event={reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
+ const event={domain:"live",reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
  const f=fixture();
  expect((await settleSelfStudyExtension({admin:f.admin,data:{...event,amount:35001},now:time})).status).toBe(400);
  expect(f.ops).toHaveLength(0);
