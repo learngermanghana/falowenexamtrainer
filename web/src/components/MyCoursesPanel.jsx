@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getBackendUrl } from "../services/backendUrl";
 import { getTrialLifecycleState } from "../lib/trialAccess";
 import { toDateMs } from "../lib/dateUtils";
+import { activeSelfStudyExtension } from "../utils/selfStudyExtension";
 import { styles } from "../styles";
 import { endedLegacyPaidCourse, isEndedPaidCourse, renewalEmail } from "../utils/retainedCourseAccess";
 
@@ -34,10 +35,50 @@ export function courseRows(profile, now = Date.now()) {
 }
 const formatEnd = value => Number.isFinite(value) ? new Date(value).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "Not recorded";
 
+const extensionBase = () => getBackendUrl()+"/billing/self-study-extension";
+async function extensionRequest(user,path,body){
+ const token=await user.getIdToken();
+ const response=await fetch(extensionBase()+path,{method:body?"POST":"GET",cache:"no-store",
+   headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},
+   ...(body?{body:JSON.stringify(body)}:{})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.ok)throw Error(data.error||"Could not check the extension. Contact Falowen.");
+ return data;
+}
+function SelfStudyPaymentStatus({user,reference}){
+ const [status,setStatus]=useState("Check Paystack confirmation to refresh your access."),[busy,setBusy]=useState(false);
+ const verify=async()=>{setBusy(true);try{
+  const data=await extensionRequest(user,"/verify",{reference});
+  setStatus(data.status==="paid"?"Payment confirmed. Your self-study extension is active.":
+    data.status==="paid_needs_review"?"Payment received. Contact Falowen to check the enrollment. Do not pay again.":
+    ["abandoned","failed"].includes(data.status)?"Paystack did not confirm this payment.":"Waiting for Paystack confirmation. Do not make another payment.");
+ }catch(e){setStatus(e.message);}finally{setBusy(false);}};
+ return <div role="status"><p>{status}</p><button type="button" style={styles.secondaryButton} disabled={busy} onClick={verify}>Check payment</button></div>;
+}
+function SelfStudyOffer({row,user}){
+ const [quote,setQuote]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const grant=activeSelfStudyExtension(row);
+ const action=async()=>{setBusy(true);setError("");try{
+  if (!quote) {setQuote(await extensionRequest(user,"/quote/"+encodeURIComponent(row.id)));return;}
+  const data=await extensionRequest(user,"/checkout",{enrollmentId:row.id,confirm:true});
+  const url=new URL(data.authorizationUrl);
+  if(url.protocol!=="https:"||url.hostname!=="checkout.paystack.com"||url.username||url.password) throw Error("Checkout URL could not be verified.");
+  window.location.assign(url.toString());
+ }catch(e){setError(e.message);}finally{setBusy(false);}};
+ if(grant)return <p>Self-study active until {formatEnd(grant.expiresAtMs)}. No live-class seat.</p>;
+ return <div>
+   {quote&&<p><strong>GH₵{quote.amountGhs} for {quote.durationDays} days.</strong> One payment. Same-level Course Book and Exams Room after Paystack confirms payment. No live class or automatic renewal.</p>}
+   {row.id&&user&&<button type="button" style={styles.secondaryButton} disabled={busy} onClick={action}>{busy?"Checking…":quote?"Pay GH₵"+quote.amountGhs+" with Paystack":"Review self-study extension"}</button>}
+   {error&&<p role="alert">{error}</p>}
+   <p><Link to="/classes">Join a live class</Link>{" · "}<a href={renewalEmail(row)}>Contact Falowen</a></p>
+ </div>;
+}
+
 export default function MyCoursesPanel() {
   const { user, studentProfile, accountProfile, courseOptions = [], selectCourse } = useAuth();
   const profile = accountProfile || studentProfile;
   const navigate = useNavigate();
+  const reference = new URLSearchParams(useLocation().search).get("extensionRef") || "";
   const [attempt,setAttempt] = useState(0);
   const [state,setState] = useState({loading:true,active:[]});
   useEffect(() => {
@@ -65,6 +106,7 @@ export default function MyCoursesPanel() {
   return <section style={{...styles.card,display:"grid",gap:12}} aria-label="My courses and subscriptions">
     <h2 style={{margin:0}}>My courses &amp; subscriptions</h2>
     <p style={styles.helperText}>Each course has its own access period. Opening this page does not change or renew any enrollment.</p>
+    {user && /^FAL-SELF-[0-9a-f]{32}$/.test(reference) && <SelfStudyPaymentStatus user={user} reference={reference} /> }
     {rows.map(row=><article key={row.program} style={{border:"1px solid #dbe4ee",borderRadius:12,padding:14}}>
       <h3 style={{marginTop:0}}>{row.program==="swahili"?"Kiswahili":"German"} {row.level||""}</h3>
       <p>{row.label} · End date: {formatEnd(row.expiry)}</p>
@@ -72,11 +114,11 @@ export default function MyCoursesPanel() {
     </article>)}
     {endedPaid.length > 0 && <section aria-label="Ended paid courses" style={{border:"1px solid #dbe4ee",borderRadius:12,padding:14}}>
       <h3>Ended paid courses</h3>
-      <p>Contact Falowen to agree an extension on your existing account. This does not renew the course or charge you.</p>
+      <p>Choose self-study at your existing level or find a live class. These are separate purchases.</p>
       {endedPaid.map(row => <div key={row.id || row.program + row.level}>
         <strong>{row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</strong>
         <p>Contract ended · {row.contractEnd}</p>
-        <a href={renewalEmail(row)}>Renew or extend {row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</a>
+        <SelfStudyOffer row={row} user={user} />
       </div>)}
       <p><Link to="/campus/results">View results</Link>{" · "}<Link to="/campus/account?tab=documents">View documents</Link></p>
     </section>}

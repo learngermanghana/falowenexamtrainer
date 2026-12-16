@@ -824,6 +824,7 @@ app.use(
 
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
 const { verifiedC1CourseAudioPreview } = require("./chatgptOwnerCourseTesting");
+const { activeSelfStudyExtension } = require("./selfStudyExtensionPolicy");
 const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
@@ -971,7 +972,11 @@ app.get("/course-media/studio/lesson", async (req, res) => {
     if (!snap.exists || snap.data()?.status !== "published") return res.status(404).json({ error: "No published Hören practice for this lesson." });
     const lesson = snap.data();
     const matched = await findAuthedStudentProfile(db, authedUser);
-    const accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
+    let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
+    if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
+      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)) accessError="";
+    }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available.", code: accessError });
     res.set("Cache-Control", "private, no-store");
     return res.json({ ok: true, lesson: toStudentLesson(lesson, signedStudioUrl({ method: "GET", key: lesson.objectKey })) });
@@ -994,7 +999,11 @@ app.post("/course-media/studio/score", async (req, res) => {
     if (!snap.exists || snap.data()?.status !== "published") return res.status(404).json({ error: "Lesson unavailable." });
     const lesson = snap.data();
     const matched = await findAuthedStudentProfile(db, authedUser);
-    const accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
+    let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
+    if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
+      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)) accessError="";
+    }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available." });
     if (String(req.body?.revision || "") !== lesson.revision) return res.status(409).json({ error: "This listening practice has been updated. Refresh the page." });
     let result;

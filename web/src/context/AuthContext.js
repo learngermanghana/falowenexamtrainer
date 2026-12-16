@@ -1,3 +1,4 @@
+import { activeSelfStudyExtension } from "../utils/selfStudyExtension";
 import { endedLegacyPaidCourse, isEndedPaidCourse } from "../utils/retainedCourseAccess";
 import { courseProfile, enrolledCourses, readCoursePreference, saveCoursePreference, secondaryAccessExpiry } from "../utils/courseEnrollment";
 import { enrollmentDecision } from "../utils/levelEnrollmentAccess";
@@ -1288,7 +1289,8 @@ export const AuthProvider = ({ children }) => {
   const [levelAccessClock,setLevelAccessClock]=useState(Date.now);
   useEffect(()=>{
     if(!levelEnrollmentState?.rows?.length)return undefined;
-    const now=Date.now(),next=new Date(new Date(now).toISOString().slice(0,10)+"T00:00:00Z").getTime()+86400000;
+    const now=Date.now(),midnight=new Date(new Date(now).toISOString().slice(0,10)+"T00:00:00Z").getTime()+86400000;
+    const next=Math.min(midnight,...levelEnrollmentState.rows.map(row=>activeSelfStudyExtension(row,now)?.expiresAtMs||Infinity));
     const timer=setTimeout(()=>setLevelAccessClock(Date.now()),Math.max(1,next-now));
     return ()=>clearTimeout(timer);
   },[levelAccessClock,levelEnrollmentState]);
@@ -1322,15 +1324,25 @@ export const AuthProvider = ({ children }) => {
     const legacyUnavailable=decision.managed.length>0&&((Number.isFinite(legacyEnd)&&legacyEnd<=now)||BLOCKED_PAYMENT_STATUSES.includes(normalizePaymentStatus(profile.paymentStatus)));
     const levels=["A1","A2","B1","B2","C1","C2"];
     const legacyLevels=levels.slice(0,levels.indexOf(String(profile.level||"").toUpperCase())+1);
-    const blocked=[...new Set([...decision.blocked,...(legacyUnavailable?legacyLevels.filter(l=>!decision.granted.includes(l)):[])])];
+    const normallyBlocked=[...new Set([...decision.blocked,...(legacyUnavailable?legacyLevels.filter(l=>!decision.granted.includes(l)):[])])];
     const rows=state?.rows||[];
     // Use the live level ledger only for the new upgrade lifecycle; legacy-only accounts keep their existing projection.
     const language=String(profile.program||"german").toLowerCase().replace(/^kiswahili$/,"swahili");
     const managed=decision.managed.length>0;
     const today=new Date(now).toISOString().slice(0,10);
-    const current=managed?rows.filter(r=>r.program===language&&decision.granted.includes(r.level)&&!blocked.includes(r.level)&&["active","completed"].includes(r.status)&&r.contractStart<=today&&r.contractEnd>=today).sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level))[0]:null;
+    const current=managed?rows.filter(r=>r.program===language&&decision.granted.includes(r.level)&&!normallyBlocked.includes(r.level)&&["active","completed"].includes(r.status)&&r.contractStart<=today&&r.contractEnd>=today).sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level))[0]:null;
+    const extensions=rows.filter(r=>r.program===language&&activeSelfStudyExtension(r,now))
+      .sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level));
+    const digitalLevels=extensions.map(r=>r.level);
+    const blocked=normallyBlocked.filter(l=>!digitalLevels.includes(l));
+    const extension=!current?extensions[0]:null;
+    const digitalProjection=extension?{
+      level:extension.level,levelId:extension.level,className:"",classname:"",class:"",group:"",groupName:"",cohortName:"",
+      classId:"",classRecordId:"",assignedClassId:"",cohortId:"",groupId:"",
+      hasSelfStudyOnly:true,selfStudyLevels:digitalLevels
+    }:{};
     const projection=current?{level:current.level,className:current.className||"",contractStart:current.contractStart,contractEnd:current.contractEnd,tuitionFee:current.tuitionFee,paid:current.paid,balanceDue:current.balanceDue,balance:current.balanceDue,paymentStatus:current.balanceDue===0?"paid":"partial",accessType:current.balanceDue===0?"paid":"partial",trialStatus:"converted",trialRetentionStatus:"converted"}:{};
-    return {...profile,...projection,blockedEnrollmentLevels:blocked,grantedEnrollmentLevels:decision.granted,managedEnrollmentLevels:decision.managed,levelBillingEnrollments:rows,levelEnrollmentCheckPending:!!enrollmentOwner&&!state,levelEnrollmentCheckError:!!state?.error};
+    return {...profile,...projection,...digitalProjection,blockedEnrollmentLevels:blocked,grantedEnrollmentLevels:[...new Set([...decision.granted,...digitalLevels])],managedEnrollmentLevels:decision.managed,levelBillingEnrollments:rows,levelEnrollmentCheckPending:!!enrollmentOwner&&!state,levelEnrollmentCheckError:!!state?.error};
   },[studentProfile,preferred,levelEnrollmentState,enrollmentUid,enrollmentProfileId,enrollmentOwner,levelAccessClock,retainedPrograms]);
   const selectCourse = useCallback(program => {
     if (!courseOptions.includes(program) || !user?.uid) return;

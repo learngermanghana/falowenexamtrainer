@@ -32,6 +32,7 @@ import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./com
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
+import { selfStudyCampusPath } from "./utils/selfStudyExtension";
 import { campusTuitionRecovery } from "./utils/levelUpgradeBilling";
 import { isRetainedCampus, isRetainedCampusPath, RETAINED_CAMPUS_SECTIONS, RETAINED_COURSES_URL, RETAINED_EXAMS_URL } from "./utils/retainedCourseAccess";
 import CampusBooksPage from "./components/CampusBooksPage";
@@ -695,6 +696,19 @@ function App() {
     /></ExamProvider>}</MockExamOnlyGate>;
   }
 
+  if (!isStaff && studentProfile?.hasSelfStudyOnly) {
+    const path = location.pathname.replace(/\/+$/, "");
+    if (path === "/exams") return <Navigate to={RETAINED_EXAMS_URL} replace />;
+    if (!selfStudyCampusPath(path,Object.values(MOCK_EXAM_CATALOG).map(mock=>mock.route).filter(Boolean))) {
+      return <Navigate to="/campus/course" replace />;
+    }
+    return <ExamProvider entitledLevels={studentProfile.selfStudyLevels}><AppShell browseOnly
+      isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
+      defaultCampusSection="course" enableNotifications={enableNotifications}
+      saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
+      studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey}
+      user={user} /></ExamProvider>;
+  }
   const retainedRecovery = !isStaff ? campusTuitionRecovery(studentProfile, campusProgram) : null;
   if (!isStaff && (retainedRecovery || isRetainedCampus(studentProfile, campusProgram))) {
     const path = location.pathname.replace(/\/+$/, "");

@@ -46,8 +46,20 @@ async function readSwahiliAccess(db, uid, level, transaction = null, now = Date.
   const profile = matches.docs[0].data();
   if (profile.uid !== uid) return {allowed:false};
   const access = resolveSwahiliAccess(profile,level,now,policy.data() || {});
-  if(access.allowed){const {enrollmentRows,blockedEnrollmentLevels}=require("./levelEnrollmentAccess");if(blockedEnrollmentLevels(await enrollmentRows(matches.docs[0].ref,transaction),"swahili",now).includes(String(level).toUpperCase()))return {allowed:false};}
-  return {...access, profile};
+  const wanted=String(level).toUpperCase();
+  const {enrollmentRows,blockedEnrollmentLevels}=require("./levelEnrollmentAccess");
+  const {activeSelfStudyExtension}=require("./selfStudyExtensionPolicy");
+  const rows=await enrollmentRows(matches.docs[0].ref,transaction);
+  if(access.allowed&&!blockedEnrollmentLevels(rows,"swahili",now).includes(wanted))return {...access,profile};
+  const primary=normalize(profile.program)||"german";
+  const role=normalize(profile.role);
+  if ((primary==="swahili"||normalize(profile.secondaryProgram)==="swahili") && policy.data()?.examOnly!==true &&
+    profile.accountType!=="exam_only" && !["admin","staff","teacher","tutor"].includes(role) &&
+    !["archived","deleted","inactive","withdrawn","suspended","blocked","purged"].includes(normalize(profile.status))){
+    const grant=activeSelfStudyExtension(rows.find(r=>r.program==="swahili"&&r.level===wanted),now);
+    if(grant)return {allowed:true,expiresAtMs:grant.expiresAtMs,profile};
+  }
+  return {allowed:false,profile};
 }
 
 async function loadSwahiliAccess(uid, level, now = Date.now()) {

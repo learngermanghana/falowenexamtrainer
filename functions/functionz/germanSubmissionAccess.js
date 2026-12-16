@@ -68,7 +68,7 @@ async function verifyGermanSubmissionAccess(db,auth,identity,now=Date.now()) {
   if (profile.uid!==uid) return null;
   const access=germanSubmissionAccess(profile,now,account.metadata?.creationTime);
   const {enrollmentRows,enrollmentDecision}=require("./levelEnrollmentAccess");
-  const decision=enrollmentDecision(await enrollmentRows(record.ref),"german",now);
+  const decision=enrollmentDecision(await enrollmentRows(record.ref),"german",now,{selfStudy:true});
   const placement=germanPlacement(profile);
   if(!placement||profile.accountType==="exam_only"||["archived","inactive","deleted","withdrawn","suspended","blocked"].includes(text(profile.status))||text(placement.accessType)==="invitation_pending"|| (text(placement.accessType)==="pending"&&!decision.granted.length))return null;
   const levels=LEVELS.filter(level=>!decision.blocked.includes(level)&&((access?.levels||[]).includes(level)||decision.granted.includes(level)));
@@ -79,7 +79,7 @@ async function verifyGermanSubmissionAccess(db,auth,identity,now=Date.now()) {
   if(!allowed.length)return null;
   const nextMidnight=Date.parse(new Date(now).toISOString().slice(0,10)+"T00:00:00Z")+86400000;
   const expires=decision.granted.length?nextMidnight:decision.managed.length?Math.min(nextMidnight,access?.endsAtMs??Infinity):access?.endsAtMs??null;
-  return {...access,mode:full?"full":"trial",day1Keys:full?[]:access?.day1Keys||[],levels:allowed,level:allowed.includes(access?.level)?access.level:allowed[allowed.length-1],endsAtMs:expires,profileId:record.id,profileFields:accessFingerprint(profile),enrollmentVersions:decision.versions};
+  return {...access,mode:full?"full":"trial",day1Keys:full?[]:access?.day1Keys||[],levels:allowed,level:allowed.includes(access?.level)?access.level:allowed[allowed.length-1],endsAtMs:expires===null?null:Math.min(expires,decision.selfStudyEndsAtMs??Infinity),profileId:record.id,profileFields:accessFingerprint(profile),enrollmentVersions:decision.versions};
 }
 function registerGermanSubmissionAccessRoute(app,{admin,getAuthedUser}) {
   app.post("/course/submission-access",async(req,res)=>{
