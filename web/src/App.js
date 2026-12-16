@@ -32,6 +32,7 @@ import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./com
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
+import { campusTuitionRecovery } from "./utils/levelUpgradeBilling";
 import { isRetainedCampus, isRetainedCampusPath, RETAINED_CAMPUS_SECTIONS, RETAINED_COURSES_URL, RETAINED_EXAMS_URL } from "./utils/retainedCourseAccess";
 import CampusBooksPage from "./components/CampusBooksPage";
 import ExamGuideComingSoon from "./components/ExamGuideComingSoon";
@@ -694,12 +695,13 @@ function App() {
     /></ExamProvider>}</MockExamOnlyGate>;
   }
 
-  if (!isStaff && isRetainedCampus(studentProfile, campusProgram)) {
+  const retainedRecovery = !isStaff ? campusTuitionRecovery(studentProfile, campusProgram) : null;
+  if (!isStaff && (retainedRecovery || isRetainedCampus(studentProfile, campusProgram))) {
     const path = location.pathname.replace(/\/+$/, "");
     const examPath = /^\/exams(?:\/|$)/.test(path) || Object.values(MOCK_EXAM_CATALOG).some(mock => mock.route === path);
     if (examPath) {
       const shell = (extra = {}) => (
-        <AppShell browseOnly retainedCourse isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
+        <AppShell browseOnly retainedCourse retainedRecovery={retainedRecovery} isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
           defaultCampusSection="course" enableNotifications={enableNotifications}
           saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
           studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey} user={user}
@@ -717,7 +719,7 @@ function App() {
       }</MockExamOnlyGate>;
     }
     if (!isRetainedCampusPath(location.pathname)) return <Navigate to="/campus/course" replace />;
-    return <ExamProvider><AppShell browseOnly retainedCourse
+    return <ExamProvider><AppShell browseOnly retainedCourse retainedRecovery={retainedRecovery}
       isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
       defaultCampusSection="course" enableNotifications={enableNotifications}
       saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
@@ -800,6 +802,7 @@ const AppShell = ({
   hasActiveTrial = false,
   browseOnly = false,
   retainedCourse = false,
+  retainedRecovery,
   retainedExamsLocked = false,
   retainedExamStatus,
   enableNotifications,
@@ -829,6 +832,8 @@ const AppShell = ({
     setTestingSelection(ownerTestingLevels(testingProgram).includes(level)?{uid:user.uid,program:testingProgram,level}:null);
     navigate("/campus/course",{replace:true});
   };
+  const recoverAction = retainedRecovery?.phase === "ended" ? "Contact Falowen" : "Pay remaining balance";
+  const billingLink = "/campus/account?tab=billing";
   const isOnboarding = location.pathname === "/onboarding";
   const mockAssessment = isMockAssessmentRoute(location.pathname);
   const onboardingRole = String(studentProfile?.role || "student").toLowerCase();
@@ -998,18 +1003,22 @@ const AppShell = ({
           <CampusNavigation allowedSections={allowedSections} />
           <section style={styles.card} aria-labelledby="retained-exams-title">
             <h1 id="retained-exams-title">Exams Room locked</h1>
-            <p>Your course contract ended. Extend it to start course exams again. You can still see your previous results.</p>
+            <p>{retainedRecovery ? "Course exams are paused. You can still view your previous results." : "Your course contract ended. Extend it to start course exams again. You can still see your previous results."}</p>
             {retainedExamStatus?.accessError && <p role="status">Could not check a separate exam subscription.{" "}
               <button type="button" onClick={retainedExamStatus.retryAccess}>Check again</button></p>}
-            <Link to={RETAINED_COURSES_URL}>Renew or extend</Link>{" · "}
+            <Link to={retainedRecovery ? billingLink : RETAINED_COURSES_URL}>{retainedRecovery ? recoverAction : "Renew or extend"}</Link>{" · "}
             <Link to="/campus/results">View results</Link>
           </section>
         </> : retainedCourse && /^\/campus\/course\/?$/.test(location.pathname) ? <>
           <CampusNavigation allowedSections={allowedSections} />
           <section style={styles.card} aria-labelledby="retained-course-title">
             <h1 id="retained-course-title">Course Book locked</h1>
-            <p>Your contract ended. Your account, results and progress are still here. Music, Books and Games are available while the Course Book is locked.</p>
-            <Link to={RETAINED_COURSES_URL}>Renew or extend</Link>
+            <p>{retainedRecovery?.phase === "open"
+              ? "Your course is paused while tuition is outstanding. You can pay your remaining balance through " + retainedRecovery.lastDay + " (Ghana time)."
+              : retainedRecovery?.phase === "ended"
+              ? "Online payment for this installment is closed. Contact Falowen before paying anything else."
+              : "Your contract ended. Your account, results and progress are still here. Music, Books and Games are available while the Course Book is locked."}</p>
+            <Link to={retainedRecovery ? billingLink : RETAINED_COURSES_URL}>{retainedRecovery ? recoverAction : "Renew or extend"}</Link>
           </section>
         </> : !isStaff && (studentProfile?.levelEnrollmentCheckPending||studentProfile?.levelEnrollmentCheckError) && /^\/(?:campus\/course|exams)(?:\/|$)/.test(location.pathname) ? <p>{studentProfile?.levelEnrollmentCheckError?"Unable to verify enrollment. Refresh or contact support.":"Checking your enrollment access…"}</p> : !retainedCourse && !isStaff && !testingCoursePath && studentProfile?.blockedEnrollmentLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <div role="alert"><h2>Course access paused</h2><p>This level has an overdue payment or ended contract. Your other levels and records are not deleted.</p><Link to="/campus/account">View account</Link> · <Link to="/campus/course">Back to courses</Link></div> : <Routes>
           <Route

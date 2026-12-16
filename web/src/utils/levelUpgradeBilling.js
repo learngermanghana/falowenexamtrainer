@@ -29,3 +29,29 @@ export function legacyUpgradeOverlap(profile, row) {
   return ["awaiting_payment", "pending", "expired"].includes(String(profile?.upgradeStatus || "").toLowerCase()) &&
     String(profile?.upgradeToLevel || "").toUpperCase() === row?.level;
 }
+
+const utcDay = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+export function tuitionRecovery(row, today = new Date().toISOString().slice(0, 10)) {
+  if (!row || !["german", "swahili"].includes(row.program) || !LEVELS.includes(row.level) ||
+      row.accessType === "complimentary" || !(row.paid > 0) || !(verifiedLevelBalance(row) > 0)) return null;
+  const historical = row.status === "cancelled" && row.terminationReason === "partial_tuition_recovery_expired";
+  if (!historical && !["active", "expired", "completed"].includes(row.status)) return null;
+  const { contractStart, contractEnd, paymentDeadline } = row;
+  if (![contractStart, contractEnd, paymentDeadline, today].every(utcDay) ||
+      contractEnd < contractStart || paymentDeadline < contractStart) return null;
+  const lastAccess = contractEnd < paymentDeadline ? contractEnd : paymentDeadline;
+  if (!historical && today <= lastAccess) return null;
+  const lastDay = new Date(Date.parse(paymentDeadline) + 30 * 86400000).toISOString().slice(0, 10);
+  return { phase: historical || today > lastDay ? "ended" : "open", lastDay };
+}
+export function campusTuitionRecovery(profile, program, today) {
+  if (!profile || profile.accountType === "exam_only" || profile.levelEnrollmentCheckPending ||
+      profile.levelEnrollmentCheckError || profile.institutionId || profile.institutionVerification ||
+      profile.registrationSource === "university-invite" || profile.grantedEnrollmentLevels?.length ||
+      ["archived","inactive","blocked","suspended","deleted","withdrawn","purged"].includes(String(profile.status||"").toLowerCase())) return null;
+  const relevant = (profile.levelBillingEnrollments || []).filter(row => row.program === program &&
+    profile.blockedEnrollmentLevels?.includes(row.level) && !legacyUpgradeOverlap(profile,row));
+  const currentFirst = [...relevant].sort((a,b) => Number(b.level === profile.level) - Number(a.level === profile.level));
+  return currentFirst.map(row => tuitionRecovery(row,today)).find(Boolean) || null;
+}

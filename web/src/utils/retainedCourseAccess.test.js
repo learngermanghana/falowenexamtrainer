@@ -61,3 +61,24 @@ test("a saved expired C1 complimentary enrollment locks paid content without cha
     expect(isRetainedCampus({levelBillingEnrollments:[{...row,...bad}]}, "german", today)).toBe(false);
   }
 });
+
+describe("installment recovery access", () => {
+  const { campusTuitionRecovery, tuitionRecovery } = require("./levelUpgradeBilling");
+  const row = { ...paid, level: "A2", status: "active", paid: 1500, balanceDue: 1500,
+    contractStart: "2026-11-05", paymentDeadline: "2026-12-05", contractEnd: "2027-05-05" };
+  const profile = { level: "A2", levelBillingEnrollments: [row], blockedEnrollmentLevels: ["A2"] };
+  test("deadline plus 30 days is payable through the last UTC day", () => {
+    expect(tuitionRecovery(row,"2026-12-05")).toBeNull();
+    expect(tuitionRecovery(row,"2026-12-06")).toEqual({phase:"open",lastDay:"2027-01-04"});
+    expect(tuitionRecovery({...row,paid:2000,balanceDue:1000},"2027-01-04")).toEqual({phase:"open",lastDay:"2027-01-04"});
+    expect(tuitionRecovery(row,"2027-01-05")).toEqual({phase:"ended",lastDay:"2027-01-04"});
+  });
+  test("only the selected paused program uses the limited Campus view", () => {
+    expect(campusTuitionRecovery(profile,"german","2027-01-05")?.phase).toBe("ended");
+    expect(campusTuitionRecovery(profile,"swahili","2027-01-05")).toBeNull();
+    expect(campusTuitionRecovery({...profile,grantedEnrollmentLevels:["A1"]},"german","2027-01-05")).toBeNull();
+    expect(campusTuitionRecovery({...profile,levelEnrollmentCheckError:true},"german","2027-01-05")).toBeNull();
+    expect(campusTuitionRecovery({...profile,upgradeStatus:"pending",upgradeToLevel:"A2"},"german","2027-01-05")).toBeNull();
+    expect(tuitionRecovery({...row,paymentDeadline:"2026-11-31"},"2027-01-05")).toBeNull();
+  });
+});
