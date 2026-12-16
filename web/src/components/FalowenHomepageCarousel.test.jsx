@@ -35,15 +35,15 @@ it.each([
 ])("features the music destination in the %s homepage carousel", (language, action, swahiliAction) => {
   loadPublicClasses.mockResolvedValue([]);
   render(<Carousel language={language} />);
-  expect(screen.getAllByRole("button", { name:/^Show slide [0-9]+$/ })).toHaveLength(6);
+  expect(screen.getAllByRole("button", { name:/^Show slide [0-9]+$/ })).toHaveLength(7);
   fireEvent.click(screen.getByRole("button", { name:"Show slide 2" }));
   expect(screen.getByRole("link", { name:new RegExp(action) })).toHaveAttribute("href", "https://music.falowen.app/");
   expect(screen.getByRole("link", { name: swahiliAction })).toHaveAttribute("href", "https://music.falowen.app/?language=swahili");
-  fireEvent.click(screen.getByRole("button", { name:"Next slide" }));
+  fireEvent.click(screen.getByRole("button", { name:"Show slide 4" }));
   expect(screen.getByRole("link", { name:/test|Einstufungstest|test gratuit/i })).toBeInTheDocument();
 });
 
-it("keeps all six slides in a consistent viewport, including the compact mobile class preview", () => {
+it("keeps all seven slides in a consistent viewport, including the compact mobile class preview", () => {
   loadPublicClasses.mockResolvedValue([]);
   render(<Carousel />);
   const carousel = screen.getByRole("region", { name: "Explore Falowen learning options" });
@@ -65,11 +65,11 @@ it("keeps all six slides in a consistent viewport, including the compact mobile 
   expect(uniform).not.toContain("display: none; }\n  .falowen-carousel-courses .falowen-class-board-cta");
 });
 
-it("links the student ChatGPT learning guide from the sixth slide in all supported languages", () => {
+it("links the student ChatGPT learning guide from the seventh slide in all supported languages", () => {
   loadPublicClasses.mockResolvedValue([]);
   for (const language of ["en", "de", "fr"]) {
     const view = render(<Carousel language={language} />);
-    fireEvent.click(screen.getAllByRole("button", { name: "Show slide 6" }).at(-1));
+    fireEvent.click(screen.getAllByRole("button", { name: "Show slide 7" }).at(-1));
     expect(screen.getByRole("link", { name: /ChatGPT/i })).toHaveAttribute("href", "/learn-german-with-chatgpt");
     view.unmount();
   }

@@ -16,7 +16,7 @@ jest.mock("../lib/pageMeta", () => ({ updatePageMeta: jest.fn() }));
 
 const renderHome = (props={}) => render(<LandingPage program="german" onSignUp={jest.fn()} onLogin={jest.fn()} {...props} />);
 
-describe("Falowen current seven-slide public homepage and iPhone navigation", () => {
+describe("Falowen classroom-led public homepage and iPhone navigation", () => {
   beforeEach(async()=>{ await i18n.changeLanguage("en"); });
   afterEach(()=>{ cleanup(); jest.clearAllMocks(); });
 
@@ -24,29 +24,23 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
     const onSignUp=jest.fn();
     renderHome({program:"french",onSignUp});
     expect(screen.getByRole("navigation",{name:"Falowen"})).toBeInTheDocument();
-    expect(screen.getByRole("heading",{name:/Learn German and Swahili/i})).toBeInTheDocument();
-    expect(screen.getByRole("link",{name:/View German classes/i})).toHaveAttribute("href","/classes");
+    expect(screen.getByRole("heading",{name:/Learn German.*Learn Swahili/i})).toBeInTheDocument();
+    expect(screen.getByRole("link",{name:/View upcoming classes/i})).toHaveAttribute("href","/classes");
     expect(screen.queryByRole("button",{name:"French"})).not.toBeInTheDocument();
     expect(screen.queryByText(/Goethe pass rate/i)).not.toBeInTheDocument();
   });
 
-  it("rotates seven focused slides with classes, music, games, placement, exams, books and ChatGPT",()=>{
+  it("keeps the seven legacy slide destinations visible without a rotating hero",()=>{
     renderHome();
-    const slides=within(screen.getByRole("group",{name:"Select carousel slide"}));
-    expect(slides.getAllByRole("button")).toHaveLength(7);
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 2"}));
-    expect(screen.getByRole("link",{name:/German songs/i})).toHaveAttribute("href","https://music.falowen.app/");
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 3"}));
-    expect(screen.getByRole("link",{name:/Explore German games/i})).toHaveAttribute("href","/games");
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 4"}));
-    expect(screen.getByRole("link",{name:/Take free placement test/i})).toHaveAttribute("href","/placement-test");
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 5"}));
-    expect(screen.getByRole("link",{name:/Explore exam practice/i})).toHaveAttribute("href","/exam-practice");
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 6"}));
-    expect(screen.getByRole("link",{name:/Browse German books/i})).toHaveAttribute("href","/books");
-    fireEvent.click(slides.getByRole("button",{name:"Show slide 7"}));
-    expect(screen.getByRole("link",{name:/How to use Falowen with ChatGPT/i})).toHaveAttribute("href","/learn-german-with-chatgpt");
-    expect(screen.queryByRole("heading",{name:"Start in three simple steps"})).not.toBeInTheDocument();
+    expect(screen.queryByRole("group",{name:"Select carousel slide"})).not.toBeInTheDocument();
+    const tools=within(screen.getByRole("region",{name:"Keep learning between classes."}));
+    expect(tools.getByRole("link",{name:/^Music/})).toHaveAttribute("href","https://music.falowen.app/");
+    expect(tools.getByRole("link",{name:/Kiswahili songs/})).toHaveAttribute("href","https://music.falowen.app/?language=swahili");
+    expect(tools.getByRole("link",{name:/Story adventures/})).toHaveAttribute("href","/games");
+    expect(tools.getByRole("link",{name:/^Placement test/})).toHaveAttribute("href","/placement-test");
+    expect(tools.getByRole("link",{name:/^Exam practice/})).toHaveAttribute("href","/exam-practice");
+    expect(tools.getByRole("link",{name:/Books & workbooks/})).toHaveAttribute("href","/books");
+    expect(tools.getByRole("link",{name:/Falowen in ChatGPT/})).toHaveAttribute("href","/learn-german-with-chatgpt");
   });
 
   it("keeps A1–C2 public course and exam links in the compact footer, not a giant hero list",()=>{
@@ -63,21 +57,20 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
     expect(screen.queryByText(/★★★★★/)).not.toBeInTheDocument();
   });
 
-  it("provides German Music links and usable English, German and French navigation",async()=>{
+  it("provides translated navigation and classroom content in all four languages",async()=>{
     renderHome();
     const nav=within(screen.getByRole("navigation",{name:"Falowen"}));
-    expect(nav.getByRole("link",{name:"Music"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Game"})).toHaveAttribute("href","/games");
+    expect(nav.getByRole("link",{name:"Learning tools"})).toHaveAttribute("href","#classroom-resources");
+    expect(nav.getByRole("link",{name:"Courses"})).toHaveAttribute("href","#classroom-programs");
     fireEvent.change(screen.getByRole("combobox",{name:"Language"}),{target:{value:"de"}});
     await waitFor(()=>expect(nav.getByRole("link",{name:"Kommende Kurse"})).toHaveAttribute("href","/classes"));
-    expect(nav.getByRole("link",{name:"Musik"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Spiel"})).toHaveAttribute("href","/games");
-    expect(nav.getByRole("link",{name:"Bücher"})).toHaveAttribute("href","/books");
+    expect(screen.getByRole("heading",{name:/Lerne Deutsch.*Lerne Kiswahili/i})).toBeInTheDocument();
     fireEvent.change(screen.getByRole("combobox",{name:"Sprache"}),{target:{value:"fr"}});
     await waitFor(()=>expect(nav.getByRole("link",{name:"Prochains cours"})).toHaveAttribute("href","/classes"));
-    expect(nav.getByRole("link",{name:"Musique"})).toHaveAttribute("href","https://music.falowen.app/");
-    expect(nav.getByRole("link",{name:"Jeu"})).toHaveAttribute("href","/games");
-    expect(nav.getByRole("link",{name:"Livres"})).toHaveAttribute("href","/books");
+    expect(screen.getByRole("heading",{name:/Apprenez l’allemand.*Apprenez le swahili/i})).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox",{name:"Langue"}),{target:{value:"sw"}});
+    await waitFor(()=>expect(nav.getByRole("link",{name:"Madarasa yajayo"})).toHaveAttribute("href","/classes"));
+    expect(screen.getByRole("heading",{name:/Jifunze Kijerumani.*Jifunze Kiswahili/i})).toBeInTheDocument();
   });
 
   it("keeps iPhone-safe CSS, upcoming class card, team profiles and review area",()=>{
@@ -91,6 +84,9 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
     expect(container.querySelectorAll(".falowen-team-card")).toHaveLength(5);
     expect(container.querySelector(".falowen-home-hybrid")).not.toBeInTheDocument();
     expect(container.querySelector(".falowen-home-support")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading",{name:"Find your next class"})).toBeInTheDocument();
+    expect(screen.getByRole("link",{name:/Find your next class/})).toHaveAttribute("href","/classes");
+    expect(container.querySelectorAll(".classroom-hero img")).toHaveLength(3);
+    expect(container.querySelectorAll(".classroom-mode-card")).toHaveLength(3);
+    expect(container.querySelector(".classroom-hero-review")).not.toBeVisible();
   });
 });

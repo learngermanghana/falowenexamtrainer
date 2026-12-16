@@ -25,7 +25,11 @@ describe("Falowen public marketing redesign", () => {
 
     const landing = read("./LandingPageSimple.js");
     const visitor = read("./PublicAdmissionsVisitorGuidePage.js");
-    expect(landing).toContain("<FalowenHomepageCarousel");
+    expect(landing).toContain("<ClassroomHomePrimary");
+    expect(landing).not.toContain("<FalowenHomepageCarousel");
+    expect(landing).toContain("<ClassroomHomeResources");
+    const classroom = read("./FalowenClassroomHome.jsx");
+    for (const href of ["/signup", "/placement-test", "/exam-practice", "/books", "/learn-german-with-chatgpt", "/games", "https://music.falowen.app/"]) expect(classroom).toContain(href);
     const carousel = read("./FalowenHomepageCarousel.js");
     for (const href of ["/signup", "/placement-test", "/exam-practice", "/books", "/learn-german-with-chatgpt"]) expect(carousel).toContain(`href:"${href}"`);
     expect(carousel).toContain('support:"View German classes"');
@@ -46,6 +50,8 @@ describe("Falowen public marketing redesign", () => {
     expect(homepage).not.toContain("★★★★★");
     expect(loader).toContain("summary(reviews)");
     expect(loader).toContain("stats.average");
+    expect(loader).toContain("data-homepage-review-summary");
+    expect(loader.match(/fetch\("\/reviews\.json"/g)).toHaveLength(1);
     expect(loader).toContain('fetch("/reviews.json"');
     expect(loader).toContain(".catch(function (error)");
   });
@@ -62,7 +68,7 @@ describe("Falowen public marketing redesign", () => {
     expect(landing).not.toContain('className="falowen-home-support"');
     expect(landing).not.toContain('className="falowen-home-hybrid"');
     expect(landing).toContain("falowen-home-reviews-intro");
-    expect(landing).toContain("academyProfile.classroomImage");
+    expect(read("./FalowenClassroomHome.jsx")).toContain("ghana-classroom.webp");
     expect(landing).toContain("FOOTER_LINKS");
     expect(landing).toContain("falowen-home-nav-links");
     expect(read("./FalowenHomepageCarousel.js")).toContain("View German classes");

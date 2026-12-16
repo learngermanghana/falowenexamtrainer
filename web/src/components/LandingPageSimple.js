@@ -4,9 +4,9 @@ import { changeInterfaceLanguage } from "../i18n";
 import { updatePageMeta } from "../lib/pageMeta";
 import academyProfile from "../data/publicAcademyProfile.json";
 import VisitorQuestionHelper from "./VisitorQuestionHelper";
-import FalowenHomepageCarousel from "./FalowenHomepageCarousel";
+import { ClassroomHomePrimary, ClassroomHomeResources, ClassroomHomeFinal, classroomHomeNav } from "./FalowenClassroomHome";
 import HomepageStartPaths from "./HomepageStartPaths";
-import ProfessionalMarketingSection, {professionalMarketingNav} from "./ProfessionalMarketingSection";
+import ProfessionalMarketingSection from "./ProfessionalMarketingSection";
 import "./LandingPageMarketing.css";
 
 const COPY = {
@@ -327,6 +327,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
   const [language, setLanguage] = useState(COPY[detected] ? detected : "en");
   const copy = COPY[language] || COPY.en;
   const teach = TEACH_COPY[language] || TEACH_COPY.en;
+  const [navCourses, navTools] = classroomHomeNav(language);
 
   useEffect(() => {
     const next = String(i18n.resolvedLanguage || i18n.language || "en").slice(0, 2);
@@ -357,7 +358,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
   const login = () => onLogin?.();
 
   return (
-    <main className="falowen-public-home">
+    <main className="falowen-public-home falowen-classroom-home">
       <div className="falowen-home-shell">
         <nav className="falowen-home-nav" aria-label="Falowen">
           <a href="/" className="falowen-home-brand" aria-label="Falowen home">
@@ -369,12 +370,9 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
           </a>
           <div className="falowen-home-nav-links">
             <a href="/classes">{copy.navClasses}</a>
-            <a href="/professional-german">{professionalMarketingNav(language)}</a>
-            <a href="https://music.falowen.app/">{copy.navMusic}</a>
-            <a href="/games">{copy.navGame}</a>
+            <a href="#classroom-programs">{navCourses}</a>
             <a href="https://exams.falowen.app/">{copy.navExams}</a>
-            <a href="/books">{copy.navBooks}</a>
-            <a href="/partnerships">{copy.navPartnerships}</a>
+            <a href="#classroom-resources">{navTools}</a>
             <a href="/about-us">{copy.navHelp}</a>
           </div>
           <div className="falowen-home-nav-actions">
@@ -389,9 +387,11 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
           </div>
         </nav>
 
-        <FalowenHomepageCarousel language={language} classroomImage={academyProfile.classroomImage} onSignUp={signup} />
+        <ClassroomHomePrimary language={language} onSignUp={signup} />
 
         <HomepageStartPaths language={language} onSignUp={signup} />
+
+        <ClassroomHomeResources language={language} />
 
         <ProfessionalMarketingSection language={language} />
 
@@ -408,6 +408,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
         <div className="falowen-home-reviews-intro"><p>{copy.reviewsIntro}</p></div>
         {/* /homepage-reviews.js injects genuine Google reviews before the final CTA. */}
+        <ClassroomHomeFinal language={language} onSignUp={signup} />
 
         <footer className="falowen-home-footer">
           <div className="falowen-home-footer-links">
