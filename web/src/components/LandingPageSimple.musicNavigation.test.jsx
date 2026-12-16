@@ -20,7 +20,7 @@ test("keeps direct German and Kiswahili music destinations in the visible learni
   const nav = screen.getByRole("navigation", { name: "Falowen" });
   expect(within(nav).getByRole("link", { name: "Upcoming Classes" })).toHaveAttribute("href", "/classes");
   expect(within(nav).getByRole("link", { name: "Learning tools" })).toHaveAttribute("href", "#classroom-resources");
-  const resources = screen.getByRole("region", { name: "Keep learning between classes." });
+  const resources = screen.getByRole("region", { name: "Explore Falowen." });
   expect(within(resources).getByRole("link", { name: /^Music/ })).toHaveAttribute("href", MUSIC_URL);
   expect(within(resources).getByRole("link", { name: /^Music/ })).not.toHaveAttribute("target", "_blank");
   expect(within(resources).getByRole("link", { name: "Kiswahili songs" })).toHaveAttribute("href", MUSIC_URL + "?language=swahili");
@@ -28,9 +28,9 @@ test("keeps direct German and Kiswahili music destinations in the visible learni
 });
 
 test.each([
-  ["de", "Lerne zwischen den Kursen weiter.", /^Musik/],
-  ["fr", "Continuez à apprendre entre les cours.", /^Musique/],
-  ["sw", "Endelea kujifunza kati ya masomo.", /^Muziki/],
+  ["de", "Entdecke Falowen.", /^Musik/],
+  ["fr", "Découvrez Falowen.", /^Musique/],
+  ["sw", "Gundua Falowen.", /^Muziki/],
 ])("localizes the music resource in %s", (language, heading, label) => {
   render(<LandingPageSimple />);
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), { target: { value: language } });
@@ -58,7 +58,9 @@ test("shows the classroom photo hero then the three learning formats, without mo
   for (const title of ["In-person classes", "Live online classes", "Self-paced learning"]) {
     expect(within(modes).getByRole("heading", { name: title })).toBeInTheDocument();
   }
-  expect(within(modes).getByRole("link", { name: /Explore learning options/ })).toHaveAttribute("href", "/classes");
+  expect(within(modes).getByRole("link", { name: /Find a class/ })).toHaveAttribute("href", "/classes");
+  expect(within(modes).getByRole("link", { name: /See online classes/ })).toHaveAttribute("href", "/classes");
+  expect(within(modes).getByRole("link", { name: /Start learning/ })).toHaveAttribute("href", "/signup");
 });
 
 test("connects the Falowen brand to Learn Language Education Academy", () => {
@@ -67,4 +69,22 @@ test("connects the Falowen brand to Learn Language Education Academy", () => {
   const brand = within(nav).getByRole("link", { name: "Falowen home" });
   expect(brand).toHaveTextContent("falowen.");
   expect(brand).toHaveTextContent("by Learn Language Education Academy");
+});
+
+test("focuses the homepage on students with compact team and professional promotion, keeping teacher recruitment in the footer", () => {
+  const signup = jest.fn();
+  const {container} = render(<LandingPageSimple onSignUp={signup} />);
+  const team = screen.getByRole("region", {name:"Meet our German and Kiswahili team"});
+  expect(within(team).getAllByRole("article")).toHaveLength(2);
+  expect(within(team).getByRole("heading", {name:"Felix Asadu"})).toBeInTheDocument();
+  expect(within(team).getByRole("heading", {name:"Dr. Ruth Ndekiro Shao"})).toBeInTheDocument();
+  expect(within(team).getByRole("link", {name:/Meet the whole team/})).toHaveAttribute("href", "/about-us");
+  expect(container.querySelector(".falowen-team-controls")).not.toBeInTheDocument();
+  expect(container.querySelector(".falowen-teach-invitation")).not.toBeInTheDocument();
+  expect(container.querySelector('.falowen-home-footer a[href="/teach"]')).toHaveTextContent("Teach with Falowen");
+  expect(container.querySelector(".professional-marketing-compact a")).toHaveAttribute("href", "/professional-german");
+  expect(container.querySelector(".professional-marketing-compact ul")).not.toBeInTheDocument();
+  expect(container.querySelector(".falowen-start-paths")).not.toBeInTheDocument();
+  fireEvent.click(screen.getAllByRole("link", {name:/Start 7-day free trial/})[0]);
+  expect(signup).toHaveBeenCalledTimes(1);
 });

@@ -52,21 +52,27 @@ test("keeps public resource URLs and German / Kiswahili routes", async () => {
   const programmes = within(screen.getByRole("region", {name:"Find your language."}));
   expect(programmes.getByRole("link", {name:"C2"})).toHaveAttribute("href","/learn-german-c2");
   expect(programmes.getByRole("link", {name:/Explore Kiswahili/})).toHaveAttribute("href","/swahili");
-  const resources = screen.getByRole("region", {name:"Keep learning between classes."});
+  const resources = screen.getByRole("region", {name:"Explore Falowen."});
   const hrefs = [...resources.querySelectorAll("a")].map(a=>a.getAttribute("href"));
   expect(hrefs).toEqual(expect.arrayContaining(["/placement-test","/exam-practice","/books","/games","/learn-german-with-chatgpt","https://music.falowen.app/","https://music.falowen.app/?language=swahili"]));
+  const placement = within(resources).getByRole("link", {name:/^Placement test/});
+  fireEvent.change(within(resources).getByRole("combobox", {name:"Choose test language"}), {target:{value:"swahili"}});
+  expect(placement).toHaveAttribute("href","/placement-test?language=swahili");
+  expect(within(resources).getByRole("link", {name:/^Exam practice/})).toHaveAttribute("href","/exam-practice");
+  fireEvent.change(within(resources).getByRole("combobox", {name:"Choose test language"}), {target:{value:"german"}});
+  expect(placement).toHaveAttribute("href","/placement-test");
   await waitFor(() => expect(loadPublicClasses).toHaveBeenCalled());
 });
 
-test("the existing reviews loader populates the hero from the fetched review data and keeps reviews before the final action", async () => {
+test("the existing reviews loader populates the hero from the fetched review data and places genuine review excerpts above the learning tools", async () => {
   const originalFetch = global.fetch;
   const source = fs.readFileSync(path.resolve(__dirname, "../../public/homepage-reviews.js"), "utf8");
   const reviews = [
-    {reviewer:{displayName:"Test reviewer"}, starRating:"FIVE", comment:"Example review"},
+    {reviewer:{displayName:"Test reviewer"}, starRating:"FIVE", comment: "Example review. " + "A real student comment with additional detail. ".repeat(12)},
     {reviewer:{displayName:"Another reviewer"}, starRating:"THREE"},
     {reviewer:{displayName:"Unrated"}, comment:"No rating"},
   ];
-  const {container} = render(<div className="falowen-home-shell"><ClassroomHomePrimary/><ClassroomHomeFinal/><footer className="falowen-home-footer"/></div>);
+  const {container} = render(<div className="falowen-home-shell"><ClassroomHomePrimary/><div className="falowen-home-reviews-slot"/><ClassroomHomeResources/><ClassroomHomeFinal/><footer className="falowen-home-footer"/></div>);
   global.fetch = jest.fn().mockResolvedValue({ok:true,json:async()=>({reviews})});
   try {
     window.eval(source);
@@ -76,7 +82,15 @@ test("the existing reviews loader populates the hero from the fetched review dat
     expect(badge.querySelector("[data-homepage-review-count]")).toHaveTextContent("2");
     expect(global.fetch).toHaveBeenCalledTimes(1);
     expect(global.fetch).toHaveBeenCalledWith("/reviews.json", {cache:"no-store"});
-    expect(container.querySelector("#falowen-google-reviews").nextElementSibling).toHaveClass("falowen-classroom-final");
+    const slot = container.querySelector(".falowen-home-reviews-slot");
+    const card = slot.querySelector(".falowen-google-review-card p");
+    expect(slot.querySelector("#falowen-google-reviews")).toBeInTheDocument();
+    expect(slot.previousElementSibling).toHaveAttribute("id", "classroom-programs");
+    expect(slot.nextElementSibling).toHaveAttribute("id", "classroom-resources");
+    expect(card.textContent).toMatch(/^“Example review\./);
+    expect(card.textContent).toMatch(/…”$/);
+    expect(card.textContent.length).toBeLessThanOrEqual(223);
+    expect(slot.querySelector("a")).toHaveAttribute("href", "/reviews/");
   } finally {
     global.fetch = originalFetch;
     document.getElementById("falowen-google-reviews")?.remove();

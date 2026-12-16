@@ -67,7 +67,9 @@ describe("Falowen public marketing redesign", () => {
     expect(landing).toContain("academyProfile.team");
     expect(landing).not.toContain('className="falowen-home-support"');
     expect(landing).not.toContain('className="falowen-home-hybrid"');
-    expect(landing).toContain("falowen-home-reviews-intro");
+    expect(landing).toContain("falowen-home-reviews-slot");
+    expect(landing).not.toContain("<HomepageStartPaths");
+    expect(landing).not.toContain('className="falowen-teach-invitation"');
     expect(read("./FalowenClassroomHome.jsx")).toContain("falowen-class-hero.webp");
     expect(landing).toContain("FOOTER_LINKS");
     expect(landing).toContain("falowen-home-nav-links");

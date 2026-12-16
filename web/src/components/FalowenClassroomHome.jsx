@@ -21,7 +21,7 @@ const COPY = {
     nav: ["Courses", "Learning tools"],
     eyebrow: "Language education in Accra & online",
     headline: ["Learn German.", "Learn Swahili.", "Grow with Falowen."],
-    intro: "Study with a teacher or at your own pace. Join German classes in Accra or online, and discover structured language learning with the Falowen app.",
+    intro: "Join German classes in Accra or online. Learn German and Kiswahili with structured digital lessons, music and interactive practice in the Falowen app.",
     trial: "Start 7-day free trial", classes: "View upcoming classes", reviews: "Google reviews",
     location: "Learn together in Accra", gallery: ["Learners studying together at the academy", "Classroom group learning", "Academy classroom"],
     quick: [["German A1–C2", "Beginner to advanced"], ["Kiswahili A1", "Online course book"], ["Live & self-paced", "Learn on your schedule"]],
@@ -35,7 +35,7 @@ const COPY = {
     programHeading: "Find your language.", programIntro: "Start at your level and build practical confidence.",
     german: ["German courses", "Structured German learning from A1 to C2, exam preparation and teacher support.", "Explore German classes"],
     swahili: ["Learn Kiswahili", "Build your foundation with the online A1 course book, listening, reading and speaking practice.", "Explore Kiswahili"],
-    resourceHeading: "Keep learning between classes.", resourceIntro: "Your Falowen learning toolkit.",
+    resourceHeading: "Explore Falowen.", resourceIntro: "Music, games, course books, exam preparation and AI support.", placementLanguage: "Choose test language", placementLanguages: ["German", "Kiswahili"],
     resources: [["Placement test", "Find your language level"], ["Music", "Learn through songs & lyrics"], ["Story adventures", "Practise with Lukas"], ["Exam practice", "Goethe & ÖSD preparation"], ["Books & workbooks", "Structured lessons & practice"], ["Falowen in ChatGPT", "Review assignments & feedback"]],
     swahiliSongs: "Kiswahili songs", finalTitle: "Ready to start learning?", finalText: "Try Falowen for 7 days or find your next class.",
   },
@@ -43,7 +43,7 @@ const COPY = {
     nav: ["Kurse", "Lernangebote"],
     eyebrow: "Sprachunterricht in Accra und online",
     headline: ["Lerne Deutsch.", "Lerne Kiswahili.", "Wachse mit Falowen."],
-    intro: "Lerne mit einer Lehrkraft oder in deinem eigenen Tempo. Besuche Deutschkurse in Accra oder online und entdecke strukturiertes Sprachenlernen mit der Falowen-App.",
+    intro: "Besuche Deutschkurse in Accra oder online. Lerne Deutsch und Kiswahili mit strukturierten digitalen Lektionen, Musik und interaktiven Übungen in der Falowen-App.",
     trial: "7 Tage kostenlos testen", classes: "Kommende Kurse ansehen", reviews: "Google-Bewertungen",
     location: "Gemeinsam lernen in Accra", gallery: ["Lernende im Unterricht der Akademie", "Gemeinsames Lernen im Kurs", "Unterrichtsraum der Akademie"],
     quick: [["Deutsch A1–C2", "Anfänger bis Fortgeschrittene"], ["Kiswahili A1", "Online-Kursbuch"], ["Live und im eigenen Tempo", "Lerne nach deinem Zeitplan"]],
@@ -57,7 +57,7 @@ const COPY = {
     programHeading: "Finde deine Sprache.", programIntro: "Beginne auf deinem Niveau und gewinne Sicherheit.",
     german: ["Deutschkurse", "Strukturiertes Deutschlernen von A1 bis C2, Prüfungsvorbereitung und Unterstützung durch Lehrkräfte.", "Deutschkurse entdecken"],
     swahili: ["Kiswahili lernen", "Baue Grundlagen mit dem Online-Kursbuch A1 und Hör-, Lese- und Sprechübungen auf.", "Kiswahili entdecken"],
-    resourceHeading: "Lerne zwischen den Kursen weiter.", resourceIntro: "Deine Falowen-Lernangebote.",
+    resourceHeading: "Entdecke Falowen.", resourceIntro: "Musik, Spiele, Kursbücher, Prüfungsvorbereitung und KI-Unterstützung.", placementLanguage: "Testsprache wählen", placementLanguages: ["Deutsch", "Kiswahili"],
     resources: [["Einstufungstest", "Finde dein Sprachniveau"], ["Musik", "Lerne mit Liedern und Texten"], ["Geschichten-Abenteuer", "Übe mit Lukas"], ["Prüfungsvorbereitung", "Goethe und ÖSD"], ["Bücher und Arbeitshefte", "Strukturierte Lektionen und Übungen"], ["Falowen in ChatGPT", "Aufgaben und Feedback ansehen"]],
     swahiliSongs: "Lieder auf Kiswahili", finalTitle: "Bereit zum Lernen?", finalText: "Teste Falowen 7 Tage oder finde deinen nächsten Kurs.",
   },
@@ -65,7 +65,7 @@ const COPY = {
     nav: ["Cours", "Outils d’apprentissage"],
     eyebrow: "Cours de langues à Accra et en ligne",
     headline: ["Apprenez l’allemand.", "Apprenez le swahili.", "Progressez avec Falowen."],
-    intro: "Étudiez avec un enseignant ou à votre rythme. Suivez des cours d’allemand à Accra ou en ligne et découvrez un apprentissage structuré avec l’application Falowen.",
+    intro: "Suivez des cours d’allemand à Accra ou en ligne. Apprenez l’allemand et le kiswahili avec des leçons numériques structurées, de la musique et des exercices interactifs dans l’application Falowen.",
     trial: "Essai gratuit de 7 jours", classes: "Voir les prochains cours", reviews: "avis Google",
     location: "Apprendre ensemble à Accra", gallery: ["Apprenants en cours à l’académie", "Apprentissage en groupe", "Salle de classe de l’académie"],
     quick: [["Allemand A1–C2", "Du niveau débutant à avancé"], ["Kiswahili A1", "Cahier en ligne"], ["En direct ou à votre rythme", "Apprenez selon votre emploi du temps"]],
@@ -79,7 +79,7 @@ const COPY = {
     programHeading: "Trouvez votre langue.", programIntro: "Commencez à votre niveau et gagnez en confiance.",
     german: ["Cours d’allemand", "Apprentissage structuré de A1 à C2, préparation aux examens et soutien des enseignants.", "Découvrir les cours d’allemand"],
     swahili: ["Apprendre le kiswahili", "Acquérez des bases avec le cahier A1 en ligne et des exercices de compréhension et d’expression.", "Découvrir le kiswahili"],
-    resourceHeading: "Continuez à apprendre entre les cours.", resourceIntro: "Vos outils d’apprentissage Falowen.",
+    resourceHeading: "Découvrez Falowen.", resourceIntro: "Musique, jeux, cahiers, préparation aux examens et aide de l’IA.", placementLanguage: "Langue du test", placementLanguages: ["Allemand", "Kiswahili"],
     resources: [["Test de niveau", "Découvrez votre niveau"], ["Musique", "Apprenez avec les chansons"], ["Aventures interactives", "Entraînez-vous avec Lukas"], ["Préparation aux examens", "Goethe et ÖSD"], ["Livres et cahiers", "Leçons et exercices structurés"], ["Falowen dans ChatGPT", "Consultez vos devoirs et retours"]],
     swahiliSongs: "Chansons en kiswahili", finalTitle: "Prêt à apprendre ?", finalText: "Essayez Falowen pendant 7 jours ou trouvez votre prochain cours.",
   },
@@ -87,7 +87,7 @@ const COPY = {
     nav: ["Kozi", "Zana za kujifunza"],
     eyebrow: "Elimu ya lugha Accra na mtandaoni",
     headline: ["Jifunze Kijerumani.", "Jifunze Kiswahili.", "Endelea na Falowen."],
-    intro: "Jifunze na mwalimu au kwa muda wako. Hudhuria madarasa ya Kijerumani Accra au mtandaoni, na fuata masomo yaliyopangwa kupitia programu ya Falowen.",
+    intro: "Hudhuria madarasa ya Kijerumani Accra au mtandaoni. Jifunze Kijerumani na Kiswahili kwa masomo ya kidijitali, muziki na mazoezi shirikishi katika programu ya Falowen.",
     trial: "Anza majaribio ya siku 7", classes: "Tazama madarasa yajayo", reviews: "maoni ya Google",
     location: "Jifunze pamoja Accra", gallery: ["Wanafunzi wakisoma katika akademia", "Kujifunza pamoja darasani", "Darasa la akademia"],
     quick: [["Kijerumani A1–C2", "Mwanzo hadi kiwango cha juu"], ["Kiswahili A1", "Kitabu cha kozi mtandaoni"], ["Madarasani au kwa muda wako", "Jifunze kwa ratiba yako"]],
@@ -101,7 +101,7 @@ const COPY = {
     programHeading: "Chagua lugha yako.", programIntro: "Anzia kiwango chako na ujenge ujasiri.",
     german: ["Kozi za Kijerumani", "Masomo yaliyopangwa A1–C2, maandalizi ya mitihani na msaada wa mwalimu.", "Gundua madarasa ya Kijerumani"],
     swahili: ["Jifunze Kiswahili", "Jenga msingi kwa kitabu cha A1 mtandaoni na mazoezi ya kusikiliza, kusoma na kuzungumza.", "Gundua Kiswahili"],
-    resourceHeading: "Endelea kujifunza kati ya masomo.", resourceIntro: "Zana zako za kujifunza na Falowen.",
+    resourceHeading: "Gundua Falowen.", resourceIntro: "Muziki, michezo, vitabu, maandalizi ya mitihani na msaada wa AI.", placementLanguage: "Chagua lugha ya mtihani", placementLanguages: ["Kijerumani", "Kiswahili"],
     resources: [["Mtihani wa kiwango", "Tambua kiwango chako"], ["Muziki", "Jifunze kupitia nyimbo"], ["Hadithi shirikishi", "Fanya mazoezi na Lukas"], ["Mazoezi ya mitihani", "Maandalizi ya Goethe na ÖSD"], ["Vitabu vya mazoezi", "Masomo na mazoezi yaliyopangwa"], ["Falowen katika ChatGPT", "Pitia kazi na mrejesho"]],
     swahiliSongs: "Nyimbo za Kiswahili", finalTitle: "Uko tayari kujifunza?", finalText: "Jaribu Falowen kwa siku 7 au tafuta darasa lako lijalo.",
   },
@@ -191,16 +191,15 @@ export function ClassroomHomePrimary({ language = "en", onSignUp }) {
       </div>
     </section>
     <div className="classroom-quickbar">
-      {copy.quick.map(([title, detail]) => <div className="classroom-quick-item" key={title}><strong>{title}</strong><span>{detail}</span></div>)}
+      {copy.quick.map(([title]) => <div className="classroom-quick-item" key={title}><strong>{title}</strong></div>)}
       <ClassIntake copy={copy} language={language} />
     </div>
     <section className="classroom-section" aria-labelledby="classroom-modes-title">
-      <div className="classroom-section-head"><div><h2 id="classroom-modes-title">{copy.modeHeading}</h2><p>{copy.modeIntro}</p></div>
-        <a className="classroom-link" href="/classes">{copy.explore} <span aria-hidden="true">→</span></a></div>
+      <div className="classroom-section-head"><h2 id="classroom-modes-title">{copy.modeHeading}</h2></div>
       <div className="classroom-mode-grid">{copy.modes.map((mode, index) => <LearningMode key={index} mode={mode} index={index} onSignUp={onSignUp} />)}</div>
     </section>
     <section id="classroom-programs" className="classroom-section classroom-programs" aria-labelledby="classroom-programs-title">
-      <div className="classroom-section-head"><div><h2 id="classroom-programs-title">{copy.programHeading}</h2><p>{copy.programIntro}</p></div></div>
+      <div className="classroom-section-head"><h2 id="classroom-programs-title">{copy.programHeading}</h2></div>
       <div className="classroom-program-grid">
         <article className="classroom-program"><h3>{copy.german[0]}</h3><p>{copy.german[1]}</p>
           <div className="classroom-levels">{LEVELS.map(level => <a key={level} href={"/learn-german-" + level.toLowerCase()}>{level}</a>)}</div>
@@ -215,13 +214,22 @@ export function ClassroomHomePrimary({ language = "en", onSignUp }) {
 
 export function ClassroomHomeResources({ language = "en" }) {
   const copy = getCopy(language);
-  // Keep the direct public destinations of all seven legacy carousel slides.
+  const [testLanguage, setTestLanguage] = useState("german");
+  const placementUrl = testLanguage === "swahili" ? "/placement-test?language=swahili" : LINKS[0];
+  // The placement and exam tiles also serve the old three-way starting paths.
   const order = [1, 2, 3, 4, 5, 0];
   return <section className="classroom-section" id="classroom-resources" aria-labelledby="classroom-resources-title">
     <div className="classroom-section-head"><div><h2 id="classroom-resources-title">{copy.resourceHeading}</h2><p>{copy.resourceIntro}</p></div></div>
     <div className="classroom-resource-grid">{order.map(index => <article className="classroom-resource" key={LINKS[index]}>
       <span className="classroom-resource-icon" aria-hidden="true">{SYMBOLS[index]}</span>
-      <div><a className="classroom-resource-link" href={LINKS[index]}><strong>{copy.resources[index][0]}</strong><span>{copy.resources[index][1]}</span></a>
+      <div><a className="classroom-resource-link" href={index === 0 ? placementUrl : LINKS[index]}><strong>{copy.resources[index][0]}</strong><span>{copy.resources[index][1]}</span></a>
+        {index === 0 && <label className="classroom-placement-language">
+          <span>{copy.placementLanguage}</span>
+          <select value={testLanguage} onChange={event => setTestLanguage(event.target.value)} aria-label={copy.placementLanguage}>
+            <option value="german">{copy.placementLanguages[0]}</option>
+            <option value="swahili">{copy.placementLanguages[1]}</option>
+          </select>
+        </label>}
         {index === 1 && <a className="classroom-music-secondary" href="https://music.falowen.app/?language=swahili">{copy.swahiliSongs}</a>}</div>
       <span className="classroom-resource-arrow" aria-hidden="true">→</span>
     </article>)}</div>

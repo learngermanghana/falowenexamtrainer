@@ -78,11 +78,16 @@ from optimized WebP copies of the six images in `photos/classroom/` under
 as a lesson-design preview, not a recording of the original lesson. The old
 `FalowenHomepageCarousel.js` is retained but no longer mounted on the homepage.
 Visitors see German and Kiswahili programmes, in-person/online/self-paced paths,
-the existing placement test and signup options, the six learning-tool links,
-professional German, the full educator team and public reviews. The next-intake
+the existing signup options, real Google review excerpts directly after the language
+programmes, six learning-tool links (including a German/Kiswahili placement
+selector and exam practice), compact professional German, and a short two-instructor
+team preview linking to the full team on About Us. Teacher recruitment is linked
+from the footer only. The standalone older start-paths and carousel components
+remain available for rollback; their duplicate blocks are not mounted. The next-intake
 strip uses the existing on-mount public class catalogue request and falls back
 to `/classes` if no future, open listing is available. The existing review loader
-uses its single `/reviews.json` request for both the hero summary and review cards;
+uses its single `/reviews.json` request for both the hero summary and bounded
+review excerpts (full comments remain on `/reviews/`);
 no fixed star score, new API, recurring job, payment change or auth change is
 introduced. The existing language switcher and signup/login callbacks remain
 in place.
@@ -192,7 +197,7 @@ The Admin's modern A2 Day 23 presenter signs only `a2/day-23/wie-kommst-du-zur-s
 
 ## Public teacher applications
 
-`/teach` is a no-login, text-only teacher application page in `web/public/teach/`, linked from the public landing page footer and a compact invitation directly after the team carousel (`LandingPageSimple.js`, `LandingPageMarketing.css`). The invitation is localized in English, German, French and Kiswahili; it does not alter the primary student navigation, hero or signup flow. The required demonstration/reference video is a supported external HTTPS URL, not an upload. The browser sends JSON to `/api/public/teacher-applications`; `vercel.json` proxies POST to `https://admin.falowen.app/api/teacher-applications`. The request includes `name`, `email`, `country`, `languages`, `levels` (array), `qualifications`, `experience`, `availability`, `rate`, `videoUrl`, `consent` (true), and an empty `website` honeypot. `{ok:true}` shows an on-screen acknowledgement; errors leave the form editable. Admin owns validation, private Firestore storage, deduplication and owner-only review. No employment or automatic staff access is implied; no uploads or scheduled jobs are introduced. The Admin endpoint must be deployed first; see [release checklist](../workflows/deployment-and-rollback.md).
+`/teach` is a no-login, text-only teacher application page in `web/public/teach/`, linked from the public landing page footer (`LandingPageSimple.js`). The footer link is localized in English, German, French and Kiswahili; it does not alter the primary student navigation, hero or signup flow. The required demonstration/reference video is a supported external HTTPS URL, not an upload. The browser sends JSON to `/api/public/teacher-applications`; `vercel.json` proxies POST to `https://admin.falowen.app/api/teacher-applications`. The request includes `name`, `email`, `country`, `languages`, `levels` (array), `qualifications`, `experience`, `availability`, `rate`, `videoUrl`, `consent` (true), and an empty `website` honeypot. `{ok:true}` shows an on-screen acknowledgement; errors leave the form editable. Admin owns validation, private Firestore storage, deduplication and owner-only review. No employment or automatic staff access is implied; no uploads or scheduled jobs are introduced. The Admin endpoint must be deployed first; see [release checklist](../workflows/deployment-and-rollback.md).
 
 ## Falowen Games
 
