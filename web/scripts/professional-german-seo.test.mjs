@@ -74,12 +74,14 @@ test("public homepage and build include marketing without importing private cour
  const homepage=read("web/src/components/LandingPageSimple.js");
  const section=read("web/src/components/ProfessionalMarketingSection.jsx");
  assert.ok(homepage.includes('<ProfessionalMarketingSection language={language} />'));
- assert.ok(homepage.includes('href="/professional-german"'));
+ // The classroom homepage delegates its public catalogue CTA to the mounted section.
+ assert.ok(homepage.includes('import ProfessionalMarketingSection from "./ProfessionalMarketingSection"'));
  assert.ok(section.includes('href="/professional-german"'));
  for (const field of ["heading", "intro", "explore"]) {
    assert.ok(section.includes(`{copy.${field}}`), `Render localized marketing ${field}`);
  }
  assert.ok(section.includes("copy.features.map"));
+ assert.ok(!homepage.includes("professionalContent.json"));
  assert.ok(!section.includes("professionalContent.json"));
  assert.ok(JSON.parse(read("web/package.json")).scripts.postbuild.includes("generate-professional-german-seo.mjs"));
 });
