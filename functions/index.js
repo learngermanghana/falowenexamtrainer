@@ -183,8 +183,6 @@ const TRIAL_DURATION_DAYS = 7;
 const TRIAL_DURATION_MS = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
 const TRIAL_RETENTION_DAYS = 30;
 const TRIAL_RETENTION_MS = TRIAL_RETENTION_DAYS * 24 * 60 * 60 * 1000;
-const CONTRACT_EXPIRY_GRACE_DAYS = 30;
-const CONTRACT_EXPIRY_GRACE_MS = CONTRACT_EXPIRY_GRACE_DAYS * 24 * 60 * 60 * 1000;
 
 const safeTruncate = (text = "", maxLength = 140) => {
   const str = String(text || "").trim();
@@ -231,25 +229,6 @@ const getMillisFromTimestampLike = (value) => {
   if (!value) return Number.NaN;
   if (typeof value?.toMillis === "function") {
     return value.toMillis();
-  }
-  if (typeof value === "string" || value instanceof Date || typeof value === "number") {
-    const parsed = new Date(value).getTime();
-    return Number.isFinite(parsed) ? parsed : Number.NaN;
-  }
-  return Number.NaN;
-};
-
-const getContractEndMillis = (value) => {
-  if (!value) return Number.NaN;
-  if (typeof value?.toMillis === "function") {
-    return value.toMillis();
-  }
-  if (typeof value?.toDate === "function") {
-    const parsed = value.toDate();
-    if (parsed instanceof Date) {
-      const ms = parsed.getTime();
-      return Number.isFinite(ms) ? ms : Number.NaN;
-    }
   }
   if (typeof value === "string" || value instanceof Date || typeof value === "number") {
     const parsed = new Date(value).getTime();
@@ -790,150 +769,17 @@ exports.cleanupStaleUnpaidSignups = onSchedule(
   }
 );
 
+// Keep the scheduled function name for an in-place rollout. A contract end
+// expires course access; it never authorizes deletion of a Firebase account.
+// The Admin enrollment lifecycle owns closure, separate from trial and
+// explicit account-deletion jobs. No Firestore scan is needed here.
 exports.cleanupExpiredStudentContracts = onSchedule(
   {
     region: "europe-west1",
     schedule: "0 3 * * SUN",
     timeZone: "Etc/UTC",
   },
-  async () => {
-    const db = getAdmin().firestore();
-    const auth = getAdmin().auth();
-    const nowMs = Date.now();
-
-    let scanned = 0;
-    let deletedDocs = 0;
-    let deletedAuthUsers = 0;
-    let missingAuthUsers = 0;
-    let skippedWithinGrace = 0;
-    let skippedInvalid = 0;
-    let skippedNonStudent = 0;
-    let skippedFailed = 0;
-    let firestoreFailed = 0;
-
-    let lastDoc = null;
-    while (true) {
-      let query = db
-        .collection("students")
-        .where("contractEnd", ">", "")
-        .orderBy("contractEnd")
-        .limit(50);
-
-      if (lastDoc) {
-        query = query.startAfter(lastDoc);
-      }
-
-      const snapshot = await query.get();
-      if (snapshot.empty) break;
-
-      lastDoc = snapshot.docs[snapshot.docs.length - 1];
-
-      for (const docSnap of snapshot.docs) {
-        const student = docSnap.data() || {};
-        // Course expiration must not delete an account with a separate exam lifecycle.
-        if (student.accountType === "exam_only" || student.courseEnrollmentPreserved === true ||
-            isInstitutionalKiswahiliStudent(student)) continue;
-        scanned += 1;
-        if (student.purgeStatus === "failed") {
-          skippedFailed += 1;
-          continue;
-        }
-
-        if (student.role && student.role !== "student") {
-          skippedNonStudent += 1;
-          continue;
-        }
-
-        const contractEndMs = getContractEndMillis(student.contractEnd);
-        if (!Number.isFinite(contractEndMs)) {
-          skippedInvalid += 1;
-          continue;
-        }
-
-        if (contractEndMs + CONTRACT_EXPIRY_GRACE_MS >= nowMs) {
-          skippedWithinGrace += 1;
-          continue;
-        }
-
-        const deletionUid = String(student.uid || docSnap.id);
-        if (require("./accountDeletion")._isBlocked((await db.collection("accountDeletionRequests").doc(deletionUid).get()).data())) continue;
-
-        // Trial retention belongs exclusively to the trial lifecycle worker.
-        if (hasTrialHistory(student)) continue;
-        let latest;
-        try {
-          latest = await readCleanupCandidate(docSnap.ref, current => {
-            const end = getContractEndMillis(current.contractEnd);
-            return current.accountType !== "exam_only" && current.courseEnrollmentPreserved !== true &&
-              !isInstitutionalKiswahiliStudent(current) && !hasTrialHistory(current) &&
-              current.purgeStatus !== "failed" && (!current.role || current.role === "student") &&
-              Number.isFinite(end) && end + CONTRACT_EXPIRY_GRACE_MS < Date.now();
-          });
-        } catch (error) {
-          console.error("cleanupExpiredStudentContracts: eligibility check failed", docSnap.id, error.message);
-          continue;
-        }
-        if (!latest) continue;
-        const uid = String(latest.uid || "").trim();
-        if (uid) {
-          try {
-            await auth.deleteUser(uid);
-            deletedAuthUsers += 1;
-          } catch (error) {
-            if (error?.code === "auth/user-not-found") {
-              missingAuthUsers += 1;
-            } else {
-              console.error("cleanupExpiredStudentContracts: failed to delete auth user", {
-                studentId: docSnap.id,
-                uid,
-                errorMessage: error?.message,
-                code: error?.code,
-              });
-            }
-          }
-        }
-
-        try {
-          if (typeof db.recursiveDelete === "function") {
-            await db.recursiveDelete(docSnap.ref);
-          } else {
-            await docSnap.ref.delete();
-          }
-          deletedDocs += 1;
-        } catch (error) {
-          firestoreFailed += 1;
-          console.error("cleanupExpiredStudentContracts: failed to delete firestore doc", {
-            studentId: docSnap.id,
-            errorMessage: error?.message,
-          });
-
-          await docSnap.ref.set(
-            {
-              purgeStatus: "failed",
-              purgeError: String(error?.message || "unknown"),
-              purgeFailedAt: FieldValue.serverTimestamp(),
-            },
-            { merge: true }
-          );
-        }
-      }
-    }
-
-    console.log("cleanupExpiredStudentContracts: completed", {
-      scanned,
-      deletedDocs,
-      deletedAuthUsers,
-      missingAuthUsers,
-      skippedWithinGrace,
-      skippedInvalid,
-      skippedNonStudent,
-      skippedFailed,
-      firestoreFailed,
-      graceDays: CONTRACT_EXPIRY_GRACE_DAYS,
-    });
-
-    return null;
-  }
+  async () => null
 );
 
 exports.onAttendanceCheckinWritten = onDocumentWritten(

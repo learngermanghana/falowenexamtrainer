@@ -36,3 +36,7 @@ AI processing is off until the learner explicitly accepts at signup or under Acc
 Authenticated GET and POST requests to `/privacy/ai` read and save the caller's preference in `learnerAiConsent/{uid}`. The record contains a boolean `allowed`, permission version 1 and server timestamp `updatedAt`. Only an explicit grant for the current version enables processing. Missing, declined or outdated permission blocks processing.
 
 The server checks permission before protected AI requests, including speaking, transcription, coaching, Professional German transcription and chapter marking. These requests can send recordings, transcripts or submitted work to OpenAI. A missing grant returns HTTP 403 with `AI_CONSENT_REQUIRED`. If verification fails, processing stops. Existing submissions can still require tutor review, including work submitted before the permission gate or when permission is withdrawn while marking is pending. No permission is inferred from registration, payment or prior submissions. Tutor sign-in alone does not grant learner permission.
+
+## Paid contract expiry
+
+A contract end is not an account-deletion request. The legacy contract cleanup is retained as a no-op for an in-place deployment; the Admin enrollment lifecycle owns paid course closure. Existing dated access checks, trial cleanup and explicit account-deletion requests remain separate.
