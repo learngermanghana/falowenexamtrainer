@@ -4,6 +4,7 @@ import "./CampusNavigation.css";
 
 const navigationItems = [
   { section: "course", label: "Course Book", icon: "▤" },
+  { section: "exams", label: "Exams Room", icon: "✎", route: "/exams/overview" },
   { section: "music", label: "Music", icon: "♪" },
   { section: "games", label: "Games", icon: "◇" },
   { section: "results", label: "Results", icon: "◎" },
@@ -17,10 +18,11 @@ const navigationItems = [
 export default function CampusNavigation({ allowedSections, mobile = false }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const items = navigationItems.filter(({ section }) => !section || allowedSections[section]);
+  const items = navigationItems.filter(({ section }) => section ? allowedSections[section] : allowedSections.home !== false);
   const routeFor = ({ section, route }) => route || `/campus/${section}`;
-  const isActive = ({ section }) => section && location.pathname.split("/")[2] === section &&
-    (section !== "course" || new URLSearchParams(location.search).get("classMembers") !== "1");
+  const isActive = ({ section }) => section === "exams" ? /^\/exams(?:\/|$)/.test(location.pathname)
+    : section && location.pathname.split("/")[2] === section &&
+      (section !== "course" || new URLSearchParams(location.search).get("classMembers") !== "1");
   const itemClass = mobile ? "campus-mobile-bottom-nav__item" : "campus-primary-nav__item";
 
   return (

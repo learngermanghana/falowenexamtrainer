@@ -326,3 +326,7 @@ The platform animation audit uses the registered learner game dispatcher and Adm
 See the [per-game animation coverage](../game-animation-audit.md) for the registry, fixes and browser results.
 
 Games, workbooks and confirmation toasts use the shared browser feedback synthesizer. The existing game mute setting also controls workbook typing and confirmation cues. Trusted activation and page lifecycle recovery are described in the [sound and confirmation feedback audit](../sound-feedback-audit.md).
+
+## Campus access after a fully paid contract ends
+
+A matching, ended course opens a limited Campus view: the Course Book and Exams Room stay visible and locked, while Music, Books, Results, Account and Games remain available. A separate paid exam subscription remains subject to its existing verification. Payment, staff and enrollment checks continue to gate paid activities. A student may contact Falowen from My courses to arrange an extension on their existing account. This does not collect payment or extend access automatically. Staff work uses the existing level enrollment and preserves score and certificate records.

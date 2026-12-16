@@ -5,6 +5,7 @@ import { getBackendUrl } from "../services/backendUrl";
 import { getTrialLifecycleState } from "../lib/trialAccess";
 import { toDateMs } from "../lib/dateUtils";
 import { styles } from "../styles";
+import { endedLegacyPaidCourse, isEndedPaidCourse, renewalEmail } from "../utils/retainedCourseAccess";
 
 export function courseRows(profile, now = Date.now()) {
   if (!profile) return [];
@@ -50,6 +51,12 @@ export default function MyCoursesPanel() {
     return () => {mounted=false;};
   },[user,attempt]);
   const rows = courseRows(profile);
+  const today = new Date().toISOString().slice(0, 10);
+  const endedPaid = studentProfile?.levelEnrollmentCheckError || studentProfile?.levelEnrollmentCheckPending
+    ? [] : (studentProfile?.levelBillingEnrollments || []).filter(row => isEndedPaidCourse(row, today));
+  const legacyEnded = !studentProfile?.levelBillingEnrollments?.length && !studentProfile?.levelEnrollmentCheckPending &&
+    !studentProfile?.levelEnrollmentCheckError ? endedLegacyPaidCourse(profile, today) : null;
+  if (legacyEnded) endedPaid.push(legacyEnded);
   const verified = state.uid === user?.uid && !state.loading && !state.error;
   const grants = verified ? state.active.filter(row => Number(row.expiresAtMs)>Date.now()) : [];
   const trial = verified ? state.entitlements?.exam?.trial : null;
@@ -63,6 +70,16 @@ export default function MyCoursesPanel() {
       <p>{row.label} · End date: {formatEnd(row.expiry)}</p>
       {courseOptions.includes(row.program) && <button type="button" style={styles.secondaryButton} onClick={()=>openCourse(row.program)}>Open course</button>}
     </article>)}
+    {endedPaid.length > 0 && <section aria-label="Ended paid courses" style={{border:"1px solid #dbe4ee",borderRadius:12,padding:14}}>
+      <h3>Ended paid courses</h3>
+      <p>Contact Falowen to agree an extension on your existing account. This does not renew the course or charge you.</p>
+      {endedPaid.map(row => <div key={row.id || row.program + row.level}>
+        <strong>{row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</strong>
+        <p>Contract ended · {row.contractEnd}</p>
+        <a href={renewalEmail(row)}>Renew or extend {row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</a>
+      </div>)}
+      <p><Link to="/campus/results">View results</Link>{" · "}<Link to="/campus/account?tab=documents">View documents</Link></p>
+    </section>}
     <article style={{border:"1px solid #dbe4ee",borderRadius:12,padding:14}}>
       <h3>German exam preparation</h3>
       {state.loading || state.uid!==user?.uid ? <p role="status">Checking subscription…</p> : state.error ? <p role="alert">Subscription status unavailable. <button type="button" onClick={()=>setAttempt(x=>x+1)}>Retry</button></p> : <>

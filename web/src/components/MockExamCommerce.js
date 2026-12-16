@@ -176,7 +176,7 @@ export function MockExamCheckoutPage({ paymentReturn = false }) {
   </main>;
 }
 
-export function MockExamOnlyGate({ children, courseTrialState }) {
+export function MockExamOnlyGate({ children, courseTrialState, renderWithoutPaidAccess }) {
   const { user, studentProfile } = useAuth();
   const location = useLocation();
   const [state, setState] = useState({ loading: true, active: [] });
@@ -186,8 +186,8 @@ export function MockExamOnlyGate({ children, courseTrialState }) {
     setState({loading:true,active:[]});
     if (!user) return undefined;
     user.getIdToken().then(token=>api("/mock/access",{token}))
-      .then(data=> {if(subscribed)setState({loading:false,active:data.active||[],entitlements:data.entitlements || null});})
-      .catch(()=> {if(subscribed)setState({loading:false,active:[],accessError:true});});
+      .then(data=> {if(subscribed)setState({loading:false,uid:user.uid,active:data.active||[],entitlements:data.entitlements || null});})
+      .catch(()=> {if(subscribed)setState({loading:false,uid:user.uid,active:[],accessError:true});});
     return ()=>{subscribed=false;};
   }, [user, location.pathname, retry, studentProfile?.accountType, studentProfile?.level]);
   const [clock, setClock] = useState(Date.now);
@@ -204,7 +204,10 @@ export function MockExamOnlyGate({ children, courseTrialState }) {
   const registeredLevel = String(studentProfile?.level || "").toUpperCase();
   const eligible = active.filter(row => studentProfile?.courseEnrollmentPreserved || row.level === registeredLevel);
   const activePaidLevels = [...new Set(eligible.filter(row => row.scope !== "trial").map(row => row.level))];
-  const paidLevels = state.entitlements
+  const paidLevels = renderWithoutPaidAccess
+    ? activePaidLevels.filter(level => state.entitlements?.exam?.paidLevels?.includes(level) &&
+        eligible.some(row => row.level === level && row.scope !== "trial" && Number(row.expiresAtMs) > Date.now()))
+    : state.entitlements
     ? activePaidLevels.filter(level => state.entitlements.exam?.paidLevels?.includes(level))
     : activePaidLevels;
   const serverTrial = state.entitlements?.exam?.trial;
@@ -219,7 +222,11 @@ export function MockExamOnlyGate({ children, courseTrialState }) {
   // render without a verified grant; direct practice URLs remain blocked.
   if (home || (studentProfile?.accountType === "exam_only" && (path === "/campus/course" || path.startsWith("/campus/course/")) && !Object.values(MOCK_EXAM_CATALOG).some(mock => mock.route === path))) return renderShell([displayLevel]);
   const catalog = ["/exams/overview", "/exams/mocks"].includes(path);
-  if (state.loading) return <div style={card} role="status">Checking your exam access…</div>;
+  if (state.loading || (renderWithoutPaidAccess && state.uid !== user?.uid)) return <div style={card} role="status">Checking your exam access…</div>;
+  if (renderWithoutPaidAccess && !paidLevels.length) return renderWithoutPaidAccess({
+    accessError: state.accessError === true,
+    retryAccess: () => setRetry(value => value + 1),
+  });
   if (!paidLevels.length) {
     if (state.accessError && catalog) return <TrialExam.Provider value={{ level: displayLevel, id: null, locked: true, accessError: true, retryAccess: () => setRetry(value => value + 1) }}>{renderShell([displayLevel])}</TrialExam.Provider>;
     if (trial) {
