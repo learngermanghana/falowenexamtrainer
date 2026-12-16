@@ -3,7 +3,6 @@
     courseDurationWeeks: 10,
     fullPaymentAccessMonths: 6,
     installmentAccessMonths: 1,
-    extensionGhsPerMonth: 1000,
     learningModes: ["In person", "Online", "Recorded lessons"],
     certificateType: "Certificate of Completion",
     officialCertificateNote:
@@ -26,7 +25,7 @@
       {
         question: "What learning modes are available and how long is the course?",
         answer:
-          `Available learning modes are ${modes}. The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of Falowen access from enrollment, while the starter installment gives ${policy.installmentAccessMonths} month of access until the balance is due.`,
+          `Available learning modes are ${modes}. The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of course access from activation under the standard plan, while the starter installment gives ${policy.installmentAccessMonths} month of access until the balance is due.`,
       },
       {
         question: "Can I continue learning to B1 or B2 if I did not write the A1 or A2 exam?",
@@ -45,7 +44,7 @@
       {
         question: "What happens after my Falowen access period ends?",
         answer:
-          `After ${policy.fullPaymentAccessMonths} months, you can extend access at GHS ${Number(policy.extensionGhsPerMonth || 0).toLocaleString("en-GH")} per month or enroll in a new class at the current fee.`,
+          [window.FalowenCourseContractCopy.ended, window.FalowenCourseContractCopy.extension].join(" "),
       },
       {
         question: "Where can I download my receipts, letter of enrollment, results, and attendance?",

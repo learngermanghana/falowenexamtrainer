@@ -8,9 +8,10 @@ describe("Falowen class brochure download", () => {
   test("loads the dedicated brochure PDF generator instead of calling window.print directly", () => {
     const indexSource = publicClassFile("index.html");
 
-    expect(indexSource).toContain('id="downloadBrochureButton"');
+    expect(publicClassFile("brochure-download-visible.js")).toContain('button.id = "downloadBrochureButton"');
+    expect(publicClassFile("unified-catalogue.js")).toContain('download.id="downloadBrochureButton"');
     expect(indexSource).toContain('src="/classes/brochure-download.js');
-    expect(indexSource).toContain('src="/classes/brochure-download-visible.js');
+    expect(indexSource).toContain("/classes/brochure-download-visible.js");
     expect(indexSource).not.toContain('onclick="window.print()"');
     expect(indexSource.indexOf("brochure-download-visible.js")).toBeGreaterThan(
       indexSource.indexOf("brochure-download.js"),
@@ -27,7 +28,7 @@ describe("Falowen class brochure download", () => {
     expect(source).toContain("new MutationObserver(scheduleEnsure)");
   });
 
-  test("generates a branded three-page live-class PDF with location support and a print fallback", () => {
+  test("generates a branded live-class PDF with location, contract terms and a print fallback", () => {
     const source = publicClassFile("brochure-download.js");
 
     expect(source).toContain("html2canvas@1.4.1");
@@ -35,6 +36,7 @@ describe("Falowen class brochure download", () => {
     expect(source).toContain('class="pdf-page pdf-page-one"');
     expect(source).toContain('class="pdf-page pdf-page-two"');
     expect(source).toContain('class="pdf-page pdf-page-three"');
+    expect(source).toContain('class="pdf-page pdf-contract-page"');
     expect(source).toContain("qrcode@1.5.4");
     expect(source).toContain("pdfMapsQr");
     expect(source).toContain("classroomImage");

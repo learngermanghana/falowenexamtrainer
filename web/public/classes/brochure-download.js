@@ -253,7 +253,8 @@
     const courseDuration = Number(policy.courseDurationWeeks || 10);
     const fullAccessMonths = Number(policy.fullPaymentAccessMonths || 6);
     const installmentAccessMonths = Number(policy.installmentAccessMonths || 1);
-    const pageTotal = isSelfLearning ? 2 : 3;
+    const contract = window.FalowenCourseContractCopy;
+    const pageTotal = isSelfLearning ? 3 : 4;
     const heroKicker = isSelfLearning ? "FLEXIBLE GERMAN SELF-LEARNING" : "LIVE GERMAN PROGRAM · ACCRA + ONLINE";
     const heroTitle = isSelfLearning
       ? `Build your German independently with Falowen support`
@@ -311,7 +312,7 @@
             <strong>Full course fee</strong>
             <div class="pdf-price">${escapeHtml(data.full)}</div>
             ${data.fullEstimate ? `<p>${escapeHtml(data.fullEstimate)} · indicative; payable in GHS.</p>` : ""}
-            <p>Includes ${fullAccessMonths} months of Falowen access for lessons, revision and exam preparation.</p>
+            <p>Standard access: ${fullAccessMonths} months from activation, subject to your recorded contract dates.</p>
           </div>
           <div class="pdf-price-card">
             <span class="pdf-price-tag neutral">INSTALLMENT PLAN</span>
@@ -426,8 +427,33 @@
             <div><strong>Need help?</strong><span>WhatsApp 233241113054 · info@falowen.app</span></div>
           </section>
 
-          <footer class="pdf-page-footer"><span>${escapeHtml(academyProfile.academyName || "Learn Language Education Academy")}</span><span>Page 3 of 3</span></footer>
+          <footer class="pdf-page-footer"><span>${escapeHtml(academyProfile.academyName || "Learn Language Education Academy")}</span><span>Page 3 of ${pageTotal}</span></footer>
         </section>\n      `}
+
+      <section class="pdf-page pdf-contract-page">
+        <header class="pdf-brand-row compact">
+          <div class="pdf-brand"><img src="/falo.png" alt="" /><div><strong>Learn Language Education Academy</strong><span>${escapeHtml(data.classTitle)}</span></div></div>
+          <div class="pdf-level-badge">${escapeHtml(data.level)}</div>
+        </header>
+        <div class="pdf-hero"><div class="pdf-kicker">FALOWEN COURSE ACCESS</div><h1>Payment &amp; access terms</h1><p>Your recorded contract dates and payment deadline are shown in your Falowen account.</p></div>
+        <section class="pdf-panel">
+          <div class="pdf-section-title"><span>Standard fully paid term</span></div>
+          <p class="pdf-body-copy">The standard plan includes ${fullAccessMonths} months of course access from activation. Scheduled classes may finish earlier; you can use the remainder for revision.</p>
+        </section>
+        <section class="pdf-panel">
+          <div class="pdf-section-title"><span>If an installment is overdue</span></div>
+          <p class="pdf-body-copy">${escapeHtml(contract.recovery)}</p>
+        </section>
+        <section class="pdf-panel">
+          <div class="pdf-section-title"><span>When your paid term ends</span></div>
+          <p class="pdf-body-copy">${escapeHtml(contract.ended)}</p>
+        </section>
+        <section class="pdf-panel">
+          <div class="pdf-section-title"><span>Extend self-study or join another class</span></div>
+          <p class="pdf-body-copy">${escapeHtml(contract.extension)}</p>
+        </section>
+        <footer class="pdf-page-footer"><span>Questions? info@falowen.app</span><span>Page ${pageTotal} of ${pageTotal}</span></footer>
+      </section>
     `;
     return wrapper;
   }

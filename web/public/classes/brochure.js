@@ -3,6 +3,13 @@ const LIVE_CATALOG_ENDPOINTS = [
   "/api/public/classes",
   "https://europe-west1-falowen-examiner-trainer.cloudfunctions.net/publicClassesCatalog",
 ];
+// Shared by the on-screen agreement, FAQ and downloadable class brochure.
+const courseContractCopy = Object.freeze({
+  ended: "When a paid course ends, keep your account, progress and results. The Course Book and Exams Room stay visible but locked for that course. Music, Books, Results, Account and Games remain available.",
+  extension: "Eligible fully paid students can buy 30 days of same-level self-study for a one-time GH₵350 in Account → My Courses. It does not include live classes or renew automatically. To join a different class, contact admissions for availability and fees.",
+  recovery: "If a tuition balance is overdue, course access pauses. Eligible students can pay the remaining balance online until the 30th calendar day after the due date, inclusive. Another partial payment reduces the balance but does not reset that window. After it closes, contact Falowen to review your previous payments before paying again.",
+});
+window.FalowenCourseContractCopy = courseContractCopy;
 let brochureData = null;
 let brochureDataPromise = null;
 let selectedClassId = null;
@@ -575,7 +582,7 @@ function ensurePaymentButtons() {
 }
 
 function ensureAgreementCard() {
-  if (document.getElementById("agreementCard")) return;
+  if (document.getElementById("agreementList")) return;
   const scheduleCard = document.getElementById("scheduleList")?.closest(".card");
   const agreement = document.createElement("section");
   agreement.className = "card agreement-card";
@@ -600,7 +607,6 @@ function renderAgreement(course, firstPayment, balance) {
     courseDurationWeeks: 10,
     fullPaymentAccessMonths: 6,
     installmentAccessMonths: 1,
-    extensionGhsPerMonth: 1000,
     learningModes: ["In person", "Online", "Recorded lessons"],
     certificateType: "Certificate of Completion",
     officialCertificateNote:
@@ -618,11 +624,11 @@ function renderAgreement(course, firstPayment, balance) {
     `<strong>Payment Schedule:</strong> Payment may be made in full or in two installments. The first installment is ${priceWithIndicativeUsd(firstPayment)}, and the remaining balance of ${priceWithIndicativeUsd(balance)} is due one month after the first payment. The starter installment gives ${policy.installmentAccessMonths} month of access until the balance is due.`,
     `<strong>Payment Currency:</strong> All contractual fees and Paystack payments are in Ghana cedis (GHS). EUR and USD conversions are informational estimates only, may change with exchange rates, and do not alter the agreed GHS amounts.`,
     `<strong>Learning Mode & Attendance Rights:</strong> Available learning modes are ${learningModes}. The student may choose the suitable mode for each scheduled session.`,
-    `<strong>Class Duration & Contract Term:</strong> The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of Falowen access from enrollment, including revision time after the scheduled classes end.`,
-    `<strong>Post-Contract Access:</strong> After ${policy.fullPaymentAccessMonths} months, continued access can be extended at GHS ${Number(policy.extensionGhsPerMonth || 0).toLocaleString("en-GH")}${currencyEstimates(policy.extensionGhsPerMonth) ? ` (approximately ${currencyEstimates(policy.extensionGhsPerMonth)})` : ""} per month or by enrolling in a new class at the current fee.`,
+    `<strong>Class Duration & Contract Term:</strong> The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of course access from activation under the standard plan, including revision after scheduled classes end. Your recorded contract dates specify your access period.`,
+    `<strong>Post-Contract Access:</strong> ${courseContractCopy.ended} ${courseContractCopy.extension}`,
     `<strong>Attendance:</strong> Attendance is recorded for each session in My Results & Resources.`,
     `<strong>Certification:</strong> Falowen issues a ${policy.certificateType} upon successful completion and required assignment submission. ${policy.officialCertificateNote}`,
-    `<strong>Late Payments:</strong> Late payment may lead to revoked access to learning platforms.`,
+    `<strong>Late Payments:</strong> ${courseContractCopy.recovery}`,
     `<strong>Refunds:</strong> ${policy.refundPolicy}`,
     `<strong>How to Pay:</strong> Pay inside your Falowen account after choosing a class under Upcoming Classes. If you have payment issues, contact ${policy.paymentIssueContact} or use WhatsApp support.`,
     `<strong>Class Level & Start Date:</strong> Level, dates, and fees are shown on this page and may vary by cohort. Confirm your class details before paying. By making any payment, you acknowledge and agree to these terms.`,
