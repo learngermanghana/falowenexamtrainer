@@ -17,7 +17,7 @@ const navigationItems = [
 export default function CampusNavigation({ allowedSections, mobile = false }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const items = navigationItems.filter(({ section }) => !section || allowedSections[section]);
+  const items = navigationItems.filter(({ section }) => section ? allowedSections[section] : allowedSections.home !== false);
   const routeFor = ({ section, route }) => route || `/campus/${section}`;
   const isActive = ({ section }) => section && location.pathname.split("/")[2] === section &&
     (section !== "course" || new URLSearchParams(location.search).get("classMembers") !== "1");

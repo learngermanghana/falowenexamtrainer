@@ -1,3 +1,4 @@
+import { endedLegacyPaidCourse, isEndedPaidCourse } from "../utils/retainedCourseAccess";
 import { courseProfile, enrolledCourses, readCoursePreference, saveCoursePreference, secondaryAccessExpiry } from "../utils/courseEnrollment";
 import { enrollmentDecision } from "../utils/levelEnrollmentAccess";
 import { ReadingStudentContext } from "../services/savedReadingPhrases";
@@ -171,7 +172,7 @@ const buildStudentSupportDiagnostic = (profile, reason = "student_access_blocked
   profile,
 });
 
-const getStudentAccessBlockReason = (profile, hasIndependentContracts = false) => {
+const getStudentAccessBlockReason = (profile, hasIndependentContracts = false, authUid) => {
   if (!profile) return "No student profile was found for this login. Please contact support.";
 
   const status = String(profile.status || "").trim().toLowerCase();
@@ -182,6 +183,7 @@ const getStudentAccessBlockReason = (profile, hasIndependentContracts = false) =
 
   const contractEndMs = toMillis(profile.contractEnd);
   if (Number.isFinite(contractEndMs) && contractEndMs <= Date.now()) {
+    if (authUid && profile.uid === authUid && endedLegacyPaidCourse(profile)) return "";
     return `Your contract ended on ${formatDateForLoginError(profile.contractEnd)}. Please renew your contract or contact support.`;
   }
 
@@ -983,7 +985,7 @@ export const AuthProvider = ({ children }) => {
               : "Please contact admissions at info@falowen.app about your registration.", { code: "auth/registration-pending" });
           }
         }
-        const accessBlockReason = getStudentAccessBlockReason(profile,await hasIndependentContracts(profile,credential.user));
+        const accessBlockReason = getStudentAccessBlockReason(profile,await hasIndependentContracts(profile,credential.user),credential.user.uid);
         if (accessBlockReason) {
           await signOut(auth).catch((error) => console.warn("Failed to sign out blocked login", error));
           setStudentProfile(null);
@@ -1138,7 +1140,7 @@ export const AuthProvider = ({ children }) => {
       throw new Error("Google sign-in is limited to student accounts. Please contact support for access.");
     }
 
-    const accessBlockReason = getStudentAccessBlockReason(existingProfile,await hasIndependentContracts(existingProfile,credential.user));
+    const accessBlockReason = getStudentAccessBlockReason(existingProfile,await hasIndependentContracts(existingProfile,credential.user),credential.user.uid);
     if (accessBlockReason) {
       await signOut(auth);
       throw new LoginDiagnosticError(accessBlockReason, {
@@ -1270,17 +1272,7 @@ export const AuthProvider = ({ children }) => {
     const timer = setTimeout(() => setCourseAccessClock(Date.now()), Math.min(2147483647, Math.max(1, secondaryExpiry - Date.now())));
     return () => clearTimeout(timer);
   }, [secondaryExpiry, courseAccessClock]);
-  const courseOptions = useMemo(() => enrolledCourses(studentProfile, Math.max(courseAccessClock, Date.now())), [studentProfile, courseAccessClock]);
-  const courseKey = `falowen:course:${user?.uid}`;
-  const [selection, setSelection] = useState(null);
-  const linkedCourse = typeof window !== "undefined" && /^#swahili-day-/.test(window.location.hash)
-    && window.location.pathname === "/campus/results" && courseOptions.includes("swahili") ? "swahili" : null;
-  const storedCourse = readCoursePreference(user?.uid, courseOptions);
-  const preferred = linkedCourse || (selection?.key === courseKey && courseOptions.includes(selection.program)
-    ? selection.program : storedCourse);
-  useEffect(() => {
-    if (linkedCourse && user?.uid) saveCoursePreference(user.uid, linkedCourse, courseOptions);
-  }, [linkedCourse, user?.uid, courseOptions]);
+  const activeCourseOptions = useMemo(() => enrolledCourses(studentProfile, Math.max(courseAccessClock, Date.now())), [studentProfile, courseAccessClock]);
   const [levelEnrollmentState,setLevelEnrollmentState] = useState(null);
   const enrollmentProfileId=studentProfile?.id;
   const enrollmentUid=user?.uid;
@@ -1299,8 +1291,28 @@ export const AuthProvider = ({ children }) => {
     const timer=setTimeout(()=>setLevelAccessClock(Date.now()),Math.max(1,next-now));
     return ()=>clearTimeout(timer);
   },[levelAccessClock,levelEnrollmentState]);
+  // A verified closed secondary enrollment can be selected for its history,
+  // but its dated ledger still controls every paid entitlement.
+  const retainedPrograms = useMemo(() => {
+    if (levelEnrollmentState?.uid !== enrollmentUid || levelEnrollmentState?.id !== enrollmentProfileId || levelEnrollmentState?.error) return [];
+    const secondary = studentProfile?.secondaryProgram;
+    if (!secondary || !studentProfile?.coursePlacements?.[secondary]) return [];
+    const today = new Date(Math.max(levelAccessClock, Date.now())).toISOString().slice(0, 10);
+    return levelEnrollmentState?.rows?.some(row => row.program === secondary && isEndedPaidCourse(row, today)) ? [secondary] : [];
+  }, [levelEnrollmentState, enrollmentUid, enrollmentProfileId, studentProfile, levelAccessClock]);
+  const courseOptions = useMemo(() => [...new Set([...activeCourseOptions, ...retainedPrograms])], [activeCourseOptions, retainedPrograms]);
+  const courseKey = `falowen:course:${user?.uid}`;
+  const [selection, setSelection] = useState(null);
+  const linkedCourse = typeof window !== "undefined" && /^#swahili-day-/.test(window.location.hash)
+    && window.location.pathname === "/campus/results" && courseOptions.includes("swahili") ? "swahili" : null;
+  const storedCourse = readCoursePreference(user?.uid, courseOptions);
+  const preferred = linkedCourse || (selection?.key === courseKey && courseOptions.includes(selection.program)
+    ? selection.program : storedCourse);
+  useEffect(() => {
+    if (linkedCourse && user?.uid) saveCoursePreference(user.uid, linkedCourse, courseOptions);
+  }, [linkedCourse, user?.uid, courseOptions]);
   const activeProfile = useMemo(() => {
-    const profile=courseProfile(studentProfile,preferred);
+    const profile=courseProfile(studentProfile,preferred,retainedPrograms);
     if(!profile)return profile;
     const state=levelEnrollmentState?.uid===enrollmentUid&&levelEnrollmentState?.id===enrollmentProfileId?levelEnrollmentState:null;
     const now=Math.max(levelAccessClock,Date.now());
@@ -1318,7 +1330,7 @@ export const AuthProvider = ({ children }) => {
     const current=managed?rows.filter(r=>r.program===language&&decision.granted.includes(r.level)&&!blocked.includes(r.level)&&["active","completed"].includes(r.status)&&r.contractStart<=today&&r.contractEnd>=today).sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level))[0]:null;
     const projection=current?{level:current.level,className:current.className||"",contractStart:current.contractStart,contractEnd:current.contractEnd,tuitionFee:current.tuitionFee,paid:current.paid,balanceDue:current.balanceDue,balance:current.balanceDue,paymentStatus:current.balanceDue===0?"paid":"partial",accessType:current.balanceDue===0?"paid":"partial",trialStatus:"converted",trialRetentionStatus:"converted"}:{};
     return {...profile,...projection,blockedEnrollmentLevels:blocked,grantedEnrollmentLevels:decision.granted,managedEnrollmentLevels:decision.managed,levelBillingEnrollments:rows,levelEnrollmentCheckPending:!!enrollmentOwner&&!state,levelEnrollmentCheckError:!!state?.error};
-  },[studentProfile,preferred,levelEnrollmentState,enrollmentUid,enrollmentProfileId,enrollmentOwner,levelAccessClock]);
+  },[studentProfile,preferred,levelEnrollmentState,enrollmentUid,enrollmentProfileId,enrollmentOwner,levelAccessClock,retainedPrograms]);
   const selectCourse = useCallback(program => {
     if (!courseOptions.includes(program) || !user?.uid) return;
     saveCoursePreference(user.uid, program, courseOptions);

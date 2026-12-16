@@ -1,0 +1,46 @@
+import { courseProfile } from "./courseEnrollment";
+import {
+  endedLegacyPaidCourse, isEndedPaidCourse, isRetainedCampus,
+  isRetainedCampusPath, renewalEmail, RETAINED_CAMPUS_SECTIONS,
+} from "./retainedCourseAccess";
+
+const today = "2026-12-16";
+const paid = { program: "german", level: "A1", status: "completed", accessType: "paid",
+  tuitionFee: 3000, paid: 3000, balanceDue: 0, contractStart: "2026-06-15", contractEnd: "2026-12-15" };
+
+test("a verified ended paid course uses only the requested free Campus sections", () => {
+  expect(isRetainedCampus({ levelBillingEnrollments: [paid] }, "german", today)).toBe(true);
+  const open = Object.keys(RETAINED_CAMPUS_SECTIONS).filter(key => RETAINED_CAMPUS_SECTIONS[key]);
+  expect(open.sort()).toEqual(["account","books","course","games","music","results"]);
+  for (const section of open) expect(isRetainedCampusPath("/campus/" + section)).toBe(true);
+  for (const path of ["/campus/course/lesson/A1/1", "/campus/attendance", "/campus/live-speak", "/campus/submit"]) {
+    expect(isRetainedCampusPath(path)).toBe(false);
+  }
+});
+
+test("no expiration on the last day, no trial/partial/cancelled shortcut, no stale verification", () => {
+  expect(isEndedPaidCourse(paid, paid.contractEnd)).toBe(false);
+  for (const change of [{balanceDue: 3}, {paid: 0}, {status:"cancelled"}, {accessType: "complimentary"}, {contractEnd:"2026-11-31"}]) {
+    expect(isEndedPaidCourse({...paid,...change}, today)).toBe(false);
+  }
+  expect(isRetainedCampus({levelBillingEnrollments:[paid], levelEnrollmentCheckError:true}, "german", today)).toBe(false);
+  expect(isRetainedCampus({levelBillingEnrollments:[paid], grantedEnrollmentLevels:["A2"]}, "german", today)).toBe(false);
+  expect(isRetainedCampus({levelBillingEnrollments:[paid], accountType:"exam_only"}, "german", today)).toBe(false);
+});
+
+test("the other language is not locked by an expired course", () => {
+  const profile = {program:"swahili", secondaryProgram:"german", coursePlacements:{german:{level:"A1", contractEnd:paid.contractEnd}}};
+  expect(isRetainedCampus({...profile,levelBillingEnrollments:[paid]}, "swahili", today)).toBe(false);
+  const retained = courseProfile(profile,"german",["german"]);
+  expect(retained.program).toBe("german");
+  expect(retained.level).toBe("A1");
+  expect(isRetainedCampus({...retained,levelBillingEnrollments:[paid]}, "german", today)).toBe(true);
+});
+
+test("legacy paid proof does not bypass inactive accounts or permit unconfirmed payments", () => {
+  expect(endedLegacyPaidCourse({...paid,status:"paid",paymentStatus:"paid"},today)).not.toBeNull();
+  expect(endedLegacyPaidCourse({...paid,status:"suspended",paymentStatus:"paid"},today)).toBeNull();
+  expect(endedLegacyPaidCourse({...paid,status:"paid",paymentStatus:"overdue"},today)).toBeNull();
+  expect(renewalEmail({...paid,studentCode:"sensitive"})).toMatch(/^mailto:info@falowen\.app/);
+  expect(renewalEmail({...paid,studentCode:"sensitive"})).not.toContain("sensitive");
+});

@@ -49,9 +49,9 @@ export const COURSE_SCOPED_FIELDS = [...new Set([
 // Secondary programmes cannot inherit a different programme's class, grade,
 // payment, trial or complimentary institutional access. Missing secondary
 // placements deliberately remain unassigned rather than inventing A1 access.
-export function courseProfile(profile, requested) {
+export function courseProfile(profile, requested, retainedPrograms = []) {
   const program = normalizeProgram(requested);
-  if (!profile || program === primaryCourse(profile) || !enrolledCourses(profile).includes(program)) return profile;
+  if (!profile || program === primaryCourse(profile) || (!enrolledCourses(profile).includes(program) && !retainedPrograms.includes(program))) return profile;
   const placement = profile.coursePlacements?.[program] || {};
   const view = { ...profile, program };
   for (const field of COURSE_SCOPED_FIELDS) {
