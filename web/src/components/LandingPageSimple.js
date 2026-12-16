@@ -434,7 +434,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
           <a className="falowen-home-contact-link" href="https://wa.me/233205706589" target="_blank" rel="noopener noreferrer">{copy.contact} ↗</a>
         </footer>
       </div>
-      <VisitorQuestionHelper />
+      <VisitorQuestionHelper whatsappSurface="landing" />
     </main>
   );
 }
