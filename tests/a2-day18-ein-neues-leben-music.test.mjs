@@ -6,7 +6,7 @@ import { lyricLines, validateCues, activeLyricIndex } from '../web/public/music/
 
 const require=createRequire(import.meta.url);
 const {validateLyrics,createLyricsHandler}=require('../server/musicLyrics.cjs');
-const {musicTrackFromKey}=require('../server/musicDiscovery.cjs');
+const {musicTrackFromKey,parseMusicList}=require('../server/musicDiscovery.cjs');
 const catalog=require('../web/public/music/catalog.json');
 const approved=require('../web/public/music/approved-recording-lyrics.json');
 const studio=require('../web/public/music/studio-drafts.json');
@@ -37,7 +37,7 @@ test('A2 Day 18 promotes Ein neues Leben without altering older banking audio',(
   assert.ok(legacy?.approved);
   assert.equal(legacy.objectKey,'music/a2/day-18/die-karte-funktioniert-nicht.mp3');
   assert.equal(legacy.retired,true);
-  assert.equal(musicTrackFromKey(legacy.objectKey),null);
+  assert.deepEqual(parseMusicList(`<ListBucketResult><Contents><Key>${legacy.objectKey}</Key></Contents><Contents><Key>${key}</Key></Contents></ListBucketResult>`).keys,[key]);
   assert.equal(legacy.slides,false);
   assert.equal(legacy.coursebook,true); // retained for legacy signed playback, hidden by retired flag
   assert.equal(catalog.tracks.filter(x=>x.slides===true).length,3);
