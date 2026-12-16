@@ -42,9 +42,19 @@
     var shell = document.querySelector(".falowen-home-shell");
     if (!shell) return false;
 
+    var stats = summary(reviews);
+    var heroSummary = shell.querySelector("[data-homepage-review-summary]");
+    if (heroSummary && stats.ratedCount > 0) {
+      var averageNode = heroSummary.querySelector("[data-homepage-review-average]");
+      var countNode = heroSummary.querySelector("[data-homepage-review-count]");
+      if (averageNode && countNode) {
+        averageNode.textContent = stats.average + "/5";
+        countNode.textContent = String(stats.ratedCount);
+        heroSummary.hidden = false;
+      }
+    }
     var featuredReviews = selectFeatured(reviews);
     if (!featuredReviews.length) return true;
-    var stats = summary(reviews);
 
     var section = document.createElement("section");
     section.id = "falowen-google-reviews";
@@ -96,7 +106,7 @@
       '@media(max-width:760px){.falowen-google-reviews{padding:18px}.falowen-google-reviews__grid{grid-template-columns:1fr}.falowen-google-reviews__score{width:100%}}';
     document.head.appendChild(style);
 
-    var finalCta = shell.querySelector(".falowen-home-footer");
+    var finalCta = shell.querySelector(".falowen-classroom-final") || shell.querySelector(".falowen-home-footer");
     if (finalCta) shell.insertBefore(section, finalCta);
     else shell.appendChild(section);
     return true;

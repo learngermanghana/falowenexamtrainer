@@ -177,7 +177,7 @@ Workbook submissions carry the course program (`german` or `swahili`). Admin use
 
 ## Public German and Kiswahili A1–B1 placement assessment — 21 November 2026
 
-The homepage now places a compact three-way visitor decision section between the carousel and the educator team. Its placement card can select **German** or **Kiswahili**; both use the existing `/placement-test` route, with `?language=swahili` for Kiswahili. The exam practice card remains German Goethe-style practice. The beginner card retains normal signup language selection.
+The homepage places a compact three-way visitor decision section after the photo-led classroom and language programme sections, before the learning toolkit and educator team. Its placement card can select **German** or **Kiswahili**; both use the existing `/placement-test` route, with `?language=swahili` for Kiswahili. The exam practice card remains German Goethe-style practice. The beginner card retains normal signup language selection.
 
 Both placement experiences reuse the same public 30-question / 20-minute timer, resume-from-local-browser behavior, result email/outbox, existing private PlacementAttempts sheet, and Admin monitoring endpoint. A separate browser key and language marker on every start/complete/contact event prevents German and Kiswahili attempts or admissions messages from being interchanged. A signed start ticket is checked against the submitted language before accepting a Kiswahili completion. The result CTA passes `program=swahili` for Kiswahili, rather than sending learners to the German class list.
 

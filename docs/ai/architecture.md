@@ -71,6 +71,22 @@ A contract change involving both learner assignment submission and Admin marking
 
 ## Public school profile and navigation
 
+The public homepage uses `FalowenClassroomHome.jsx` and its scoped stylesheet
+inside `LandingPageSimple.js`. The approved classroom photo gallery is served
+from optimized WebP copies of the six images in `photos/classroom/` under
+`web/public/classes/classroom/`. The redesigned online speaking slide is labelled
+as a lesson-design preview, not a recording of the original lesson. The old
+`FalowenHomepageCarousel.js` is retained but no longer mounted on the homepage.
+Visitors see German and Kiswahili programmes, in-person/online/self-paced paths,
+the existing placement test and signup options, the six learning-tool links,
+professional German, the full educator team and public reviews. The next-intake
+strip uses the existing on-mount public class catalogue request and falls back
+to `/classes` if no future, open listing is available. The existing review loader
+uses its single `/reviews.json` request for both the hero summary and review cards;
+no fixed star score, new API, recurring job, payment change or auth change is
+introduced. The existing language switcher and signup/login callbacks remain
+in place.
+
 The public homepage's **About us** link points to `/about-us` and renders the
 existing school/academy profile component in `web/src/components/PublicAdmissionsVisitorGuidePage.js`.
 `/visitor-guide` is a permanent Vercel redirect to `/about-us`, with a matching
