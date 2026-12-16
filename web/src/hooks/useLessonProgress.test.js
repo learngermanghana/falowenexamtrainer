@@ -1,3 +1,4 @@
+import { fetchResults } from "../services/resultsService";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { buildProgressByAssignmentId, mergeLessonProgress, useLessonProgress } from "./useLessonProgress";
 import { isTimedAssignmentReviewUnlocked } from "../utils/timedAssignmentAccess";
@@ -16,7 +17,7 @@ jest.mock("../firebase", () => ({
   },
 }));
 jest.mock("../services/resultsService", () => ({
-  fetchResults: async () => ({ results: [] }),
+  fetchResults: jest.fn(async () => ({ results: [] })),
 }));
 
 beforeEach(() => { mockSubscriptions.length = 0; });
@@ -123,4 +124,21 @@ test("A1 final mock counts only the verified four-part first attempt", () => {
     { ...legitimate, assignmentId: "A1-FINAL-MOCK-PRACTICE-2", score: 100 },
   ] });
   expect(practice["A1-FINAL-MOCK"]).toBeUndefined();
+});
+
+
+test("an empty live snapshot cannot publish zero while the initial score fallback is pending", async () => {
+  let settle;
+  fetchResults.mockImplementationOnce(() => new Promise(resolve => { settle = resolve; }));
+  const user = { uid: "new-test-student" };
+  const studentProfile = { studentCode: "new-test-code" };
+  const { result } = renderHook(() => useLessonProgress({ studentProfile, user, level: "A2" }));
+
+  expect(result.current.loading).toBe(true);
+  const projection = mockSubscriptions.find(entry => entry.query.name === "lessonProgress");
+  act(() => projection.next({ docs: [] }));
+  expect(result.current.loading).toBe(true);
+  await act(async () => settle({ results: [{ studentCode: "new-test-code", assignmentId: "A2-7.18", score: 87 }] }));
+  expect(result.current.loading).toBe(false);
+  expect(result.current.progressByAssignmentId["A2-7.18"].passed).toBe(true);
 });

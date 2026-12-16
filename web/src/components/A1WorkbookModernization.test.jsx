@@ -64,8 +64,8 @@ describe("A1 workbook modernization", () => {
     expect(within(header).getByText("Day 2")).toBeInTheDocument();
     expect(within(header).getByText("Kapitel 0.2")).toBeInTheDocument();
     expect(within(header).getByText("Assignment A1-0.2")).toBeInTheDocument();
-    expect(within(header).getByText("Assignment 1 of 18")).toBeInTheDocument();
-    expect(screen.getByRole("progressbar", { name: "A1 assignment progress" })).toHaveAttribute("aria-valuenow", "6");
+    expect(within(header).getByText("Workbook position · Assignment 1 of 18")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar", { name: "A1 assignment progress" })).not.toBeInTheDocument();
 
     const videos = screen.getByRole("region", { name: "A1 lesson videos" });
     expect(within(videos).getByText("AI revision")).toBeVisible();
@@ -75,8 +75,7 @@ describe("A1 workbook modernization", () => {
       "https://www.youtube-nocookie.com/embed/mjI8Zvc6cFs",
     ]);
 
-    const sectionProgress = screen.getByRole("progressbar", { name: "A1 workbook section progress" });
-    expect(sectionProgress).toHaveAttribute("aria-valuenow", "20");
+    expect(screen.queryByRole("progressbar", { name: "A1 workbook section progress" })).not.toBeInTheDocument();
     expect(screen.getByText("Section 1 of 5")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Save Overview as PDF" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /View complete A1 book/ })).toHaveAttribute(
@@ -85,7 +84,7 @@ describe("A1 workbook modernization", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Grammar" }));
     expect(screen.getByText("Grammar notes")).toBeVisible();
-    expect(sectionProgress).toHaveAttribute("aria-valuenow", "40");
+    expect(screen.getByText("Section 2 of 5")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Save Grammar as PDF" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
@@ -113,7 +112,7 @@ describe("A1 workbook modernization", () => {
     expect(screen.getByRole("button", { name: "Review & Submit" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("canonical-a1-submit")).toHaveTextContent("Submit A1-0.2");
     expect(submitPanel.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
-    expect(sectionProgress).toHaveAttribute("aria-valuenow", "100");
+    expect(screen.getByText("Section 5 of 5")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Save .* as PDF/ })).not.toBeInTheDocument();
 
     expect(screen.getByRole("button", { name: "Back to Course Book" })).toBeInTheDocument();

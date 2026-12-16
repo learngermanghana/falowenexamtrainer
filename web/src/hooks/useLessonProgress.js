@@ -383,12 +383,14 @@ export const mergeLessonProgress = (...sources) => {
 };
 
 const emptyProgress = { loading: false, error: "", progressByAssignmentId: {}, source: "none" };
+const pendingProgress = { ...emptyProgress, loading: true, source: "loading" };
 
 function startLessonProgress({ studentCode, email, userId, normalizedLevel }, emit) {
     let cancelled = false;
     let unsubscribe = null;
     const scoreUnsubscribes = [];
     const scoreRowsByQuery = new Map();
+    let waitingForFallback = Boolean(studentCode || email || userId);
     let fallbackProgress = {};
     let liveProgress = {};
     let scoreProgress = {};
@@ -396,7 +398,7 @@ function startLessonProgress({ studentCode, email, userId, normalizedLevel }, em
     const publish = ({ loading = false, error = "", source = "fallback" } = {}) => {
       if (cancelled) return;
       emit({
-        loading,
+        loading: loading || waitingForFallback,
         error,
         progressByAssignmentId: mergeLessonProgress(fallbackProgress, liveProgress, scoreProgress),
         source,
@@ -471,8 +473,10 @@ function startLessonProgress({ studentCode, email, userId, normalizedLevel }, em
 
       try {
         fallbackProgress = await loadFallbackProgress({ studentCode, email, userId, normalizedLevel });
+        waitingForFallback = false;
         publish({ loading: false, source: Object.keys(liveProgress).length ? "lessonProgress" : "fallback" });
       } catch (error) {
+        waitingForFallback = false;
         console.error("Failed to load lesson progress fallback", error);
         publish({ loading: false, error: "Could not load your latest lesson progress.", source: "none" });
       }
@@ -487,7 +491,7 @@ function startLessonProgress({ studentCode, email, userId, normalizedLevel }, em
     };
 }
 
-const sharedLessonProgress = createSharedProgressResource(startLessonProgress, emptyProgress);
+const sharedLessonProgress = createSharedProgressResource(startLessonProgress, pendingProgress);
 
 export const useLessonProgress = ({ studentProfile, user, level } = {}) => {
   const studentCode = useMemo(() => normalizeStudentCode(studentProfile, user), [studentProfile, user]);
@@ -496,11 +500,12 @@ export const useLessonProgress = ({ studentProfile, user, level } = {}) => {
   const normalizedLevel = normalizeCourseLevel(level) || "";
   const identity = useMemo(() => ({ studentCode, email, userId, normalizedLevel }), [studentCode, email, userId, normalizedLevel]);
   const key = JSON.stringify([userId, studentCode, email, normalizedLevel]);
-  const [state, setState] = useState(() => ({ key, value: emptyProgress }));
+  const initialProgress = studentCode || email || userId ? pendingProgress : emptyProgress;
+  const [state, setState] = useState(() => ({ key, value: initialProgress }));
   useEffect(() => {
     return sharedLessonProgress.subscribe(key, identity, value => setState({ key, value }));
   }, [key, identity]);
   const refresh = useCallback(() => sharedLessonProgress.refresh(key), [key]);
   // Never display the previous student's progress during identity changes.
-  return { ...(state.key === key ? state.value : emptyProgress), refresh };
+  return { ...(state.key === key ? state.value : initialProgress), refresh };
 };

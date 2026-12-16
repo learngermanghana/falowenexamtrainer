@@ -119,7 +119,6 @@ const A1TutorMarkedWorkbookShell = ({
   const assignmentIndex = A1_ASSIGNMENT_ORDER.indexOf(assignment.assignmentKey);
   const assignmentNumber = assignmentIndex >= 0 ? assignmentIndex + 1 : 1;
   const assignmentTotal = A1_ASSIGNMENT_ORDER.length;
-  const assignmentProgress = Math.round((assignmentNumber / assignmentTotal) * 100);
   const isFirstA1Workbook = assignment.assignmentKey === "A1-0.1";
   const draftProfile = getA1TutorDraftProfile(assignment.assignmentKey);
   const sharedDraftCaptureEnabled = Boolean(draftProfile);
@@ -258,22 +257,9 @@ const A1TutorMarkedWorkbookShell = ({
           {subtitle ? <p style={{ ...styles.subtitle, margin: 0 }}>{subtitle}</p> : null}
         </div>
 
-        <div data-a1-assignment-progress="true" style={{ display: "grid", gap: 7 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", color: "#475569", fontSize: 13, fontWeight: 800 }}>
-            <span>Assignment {assignmentNumber} of {assignmentTotal}</span>
-            <span>{assignmentProgress}% of tutor-marked A1 workbooks</span>
-          </div>
-          <div
-            role="progressbar"
-            aria-label="A1 assignment progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={assignmentProgress}
-            style={{ height: 8, width: "100%", background: "#dbeafe", borderRadius: 999, overflow: "hidden" }}
-          >
-            <div style={{ width: `${assignmentProgress}%`, height: "100%", background: "#2563eb", borderRadius: 999 }} />
-          </div>
-        </div>
+        <p data-a1-assignment-progress="true" style={{ margin: 0, color: "#475569", fontSize: 13, fontWeight: 800 }}>
+          Workbook position · Assignment {assignmentNumber} of {assignmentTotal}
+        </p>
 
         {headerActions ? (
           <div

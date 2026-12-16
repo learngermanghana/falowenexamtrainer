@@ -103,7 +103,8 @@ describe("BookPdfDownloadInjector helpers", () => {
       "href",
       expect.stringContaining("qWy7yMgwmvQ")
     );
-    expect(screen.getByRole("progressbar", { name: "Course progress" })).toHaveAttribute("aria-valuenow", "50");
+    expect(screen.getByLabelText("Lesson position")).toHaveTextContent("Day 14 of 28");
+    expect(screen.queryByRole("progressbar", { name: "Course progress" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "← Previous lesson" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Next lesson →" })).toBeEnabled();
 
