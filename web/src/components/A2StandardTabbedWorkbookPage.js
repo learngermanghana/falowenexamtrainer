@@ -1,6 +1,6 @@
 import A2CurriculumPractice from "./A2CurriculumPractice";
 import React, { useCallback, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
 import SharedTimedAssignment from "./SharedTimedAssignment";
 import StudyPartner from "./A1StudyPartner";
@@ -27,7 +27,7 @@ import A2ReadingTaskPanel from "./A2ReadingTaskPanel";
 import { getA2ListeningTask } from "../data/a2ListeningTasks";
 import { getTeacherLectureVideoResources } from "../data/teacherLectureVideoResources";
 import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
-import { normalizeA2B1SectionView } from "../utils/lessonSectionDeepLinks";
+import { normalizeA2B1SectionView, replaceLessonView } from "../utils/lessonSectionDeepLinks";
 import { useAuth } from "../context/AuthContext";
 import fetchA2AudioPlaybackUrl from "../services/a2AudioService";
 import PublishedHoerenPractice from "./PublishedHoerenPractice";
@@ -143,7 +143,7 @@ const ProtectedA2ListeningAudio = ({ day, audioKey }) => {
 const HeroImage = ({ type, alt }) => <img src={defaultImages[type] || defaultImages.sprechen} alt={alt} loading="lazy" style={{ width: "100%", borderRadius: 10, maxHeight: 260, objectFit: "cover" }} />;
 const QuestionList = ({ questions = [] }) => <div style={{ display: "grid", gap: 10 }}>{questions.map((question, index) => <div key={`${question.stem}-${index}`} style={questionCardStyle}><strong>{index + 1}. {question.stem}</strong>{(question.options || []).map((option) => <span key={option}>{option}</span>)}</div>)}</div>;
 
-const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreibenTask, schreibenContent, schreibenPlaceholder = "Liebe/r ...\n\nich schreibe, weil ..." }) => {
+const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workbookSong, schreibenTask, schreibenContent, schreibenPlaceholder = "Liebe/r ...\n\nich schreibe, weil ..." }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const listeningConfig = getA2ListeningTask(day);
@@ -217,6 +217,16 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreib
             <p style={{ ...styles.subtitle, margin: 0 }}>{writingRequired
               ? "Open Overview to see today’s activities."
               : (showHoeren ? "Today: Sprechen in class, then Lesen and Hören. Schreiben is not required." : "Today: Sprechen in class, then Lesen. Schreiben is not required.")} Choose a tab to switch sections.</p>
+            {workbookSong && attemptState !== "active" && displayedActiveTab === "overview"
+              && visibleTabs.some(tab => tab.key === "references") && !isTabLocked("references") ? (
+                <Link
+                  to={{ pathname: location.pathname, search: replaceLessonView(location.search, "music"), hash: location.hash }}
+                  state={location.state}
+                  style={{ color: "#1d4ed8", fontWeight: 700, width: "fit-content" }}
+                >
+                  Music (optional) · {workbookSong.title}
+                </Link>
+              ) : null}
             {inlineTeacherLecture ? (
               <details
                 data-a2-day15-teacher-lecture={Number(day) === 15 ? "true" : undefined}
@@ -290,7 +300,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, schreib
 
           {showHoeren && displayedActiveTab === "hoeren" && <div style={card}><HeroImage type="hoeren" alt="Headphones ready for German listening practice" /><h2 style={sectionTitle}>{hoerenSelfCheck ? "Teil 4 · Hören · Goethe-Praxis (Selbstkontrolle)" : "Teil 4 · Hören (Assignment)"}</h2>{hoerenSelfCheck ? <div style={{ border: "1px solid #bfdbfe", borderRadius: 12, padding: 12, background: "#eff6ff", color: "#1e3a8a", lineHeight: 1.65 }}><strong>Selbstkontrolle · keine Abgabe.</strong> Bearbeite diese externe Goethe-Hören-Übung selbstständig und kontrolliere deine Antworten dort. <strong>Du trägst für diese Übung nichts im Falowen Submit-Tab ein.</strong></div> : null}<p style={{ margin: 0, lineHeight: 1.7 }}>{listeningTask}</p>{hoerenAudioKey ? <ProtectedA2ListeningAudio day={day} audioKey={hoerenAudioKey} /> : hoerenAudioUrl ? <ListeningMedia url={hoerenAudioUrl} /> : null}<QuestionList questions={hoerenQuestions} />{Number(day) === 21 ? null : <PublishedHoerenPractice assignmentKey={assignmentKey} />}{hoerenSelfCheck ? null : <WorkbookSubmissionReminder />}</div>}
 
-          {displayedActiveTab === "references" && <WorkbookDayMusic level="A2" day={day} title={title} workbookId={resolvedWorkbookId} />}
+          {displayedActiveTab === "references" && <WorkbookDayMusic level="A2" day={day} title={title} workbookId={resolvedWorkbookId} preferredTrackId={workbookSong?.id} />}
           {displayedActiveTab === "submit" && <div style={card}><ContextualAssignmentSubmissionPage submissionContext={submissionContext} /></div>}
         </div>;
       }}

@@ -31,6 +31,10 @@ export default function A2Day18DieBankAnrufenWorkbookPage() {
       title="Die Bank anrufen"
       chapter="7.18"
       workbookId="A2Day18DieBankAnrufen"
+      workbookSong={{
+        title: "Ein neues Leben",
+        id: "r2-a2-day-18-b64_RWluIG5ldWVzIExlYmVuLm1wMw",
+      }}
       topicPrompt="Sie rufen bei einer Bank an. Warum rufen Sie an? Welche Informationen brauchen Sie? Welche höflichen Fragen stellen Sie?"
       showSpeakingTaskCard={false}
       schreibenTask="Sie sind jetzt in Ghana und Ihre Karte wurde gesperrt. Schreiben Sie einen Brief an Ihre Bank in Ghana."
