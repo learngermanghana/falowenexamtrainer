@@ -42,7 +42,17 @@ function blockedEnrollmentLevels(rows,program,now){return enrollmentDecision(row
 async function enrollmentRows(ref,transaction=null){if(!ref)return [];const query=ref.collection("levelEnrollments");const snap=await (transaction?transaction.get(query):query.get());return snap.docs.map(d=>d.data());}
 function ownsEnrollmentProfile(match,identity){const profile=match?.data||match?.snap?.data();return !!profile&&!!identity?.uid&&(profile.uid===identity.uid||(!profile.uid&&match.snap?.id===identity.uid));}
 function practiceLevel(req,profile){const path=String(req.path||"");const direct=path.match(/(?:^|[\/-])([abc][12])(?=[\/-]|$)/i)?.[1];const body=req.body||{},query=req.query||{};const explicit=[body.assignmentKey,body.assignmentId,query.assignmentKey,query.assignmentId,body.mockId,query.mockId,body.level,query.level].map(v=>String(v||"").match(/^([abc][12])(?=[\s-]|$)/i)?.[1]).filter(Boolean);return [...new Set([direct,...explicit].filter(Boolean).map(v=>v.toUpperCase()).concat(!direct&&!explicit.length?[String(profile.level||"").toUpperCase()]:[]))];}
-function practiceBlocked(req,profile,rows,now=Date.now()){if(req.method==="GET"&&req.path==="/exam-room/results")return false;const blocked=enrollmentDecision(rows,"german",now,{selfStudy:true}).blocked;return practiceLevel(req,profile).some(level=>blocked.includes(level));}
+function practiceBlocked(req,profile,rows,now=Date.now(),standaloneExamLevels=[]){
+ if(req.method==="GET"&&req.path==="/exam-room/results")return false;
+ const standard=enrollmentDecision(rows,"german",now);
+ const digital=enrollmentDecision(rows,"german",now,{selfStudy:true});
+ const limited=!standard.granted.length&&digital.selfStudyEndsAtMs!==null;
+ const examRoute=/^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(String(req.path||""));
+ return practiceLevel(req,profile).some(level=>{
+  if(limited&&!digital.granted.includes(level))return !(examRoute&&standaloneExamLevels.includes(level));
+  return digital.blocked.includes(level);
+ });
+}
 // Course recordings use the same authoritative enrollment ledger as the workbook.
 async function enrolledCourseMediaAccess({ authedUser, profileMatch, existingEnrollment, level, activeStatuses, hasStaffAccess, legacyBlockReason, now = Date.now() }) {
   if (hasStaffAccess || !ownsEnrollmentProfile(profileMatch, authedUser)) return legacyBlockReason;
@@ -55,7 +65,8 @@ async function enrolledCourseMediaAccess({ authedUser, profileMatch, existingEnr
     ? existingEnrollment.rows
     : await enrollmentRows(profileMatch.snap.ref);
   const access = enrollmentDecision(rows, "german", now, {selfStudy:true});
-  if (access.blocked.includes(level)) return "level_enrollment_blocked";
+  if (access.blocked.includes(level) ||
+      (access.selfStudyEndsAtMs!==null && !enrollmentDecision(rows,"german",now).granted.length && !access.granted.includes(level))) return "level_enrollment_blocked";
   if (access.granted.includes(level)) return "";
   return legacyBlockReason;
 }

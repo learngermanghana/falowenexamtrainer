@@ -842,7 +842,18 @@ async function enforceTrialPractice(req, res, next) {
         req.courseMediaEnrollment = { profileId: match.snap.id, rows };
       }
       if (req.path === "/speaking/analyze" || req.path === "/speaking/interaction-score") { req.levelEnrollmentPractice = { profile, rows }; }
-      else if (practiceBlocked(req, profile, rows)) return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
+      else if (practiceBlocked(req, profile, rows)) {
+        let standalone = [];
+        if (rows.some(row=>row.program==="german"&&activeSelfStudyExtension(row)) &&
+            /^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(req.path)) {
+          const active = await require("./mockCommerce").activeSubscriptionsFor(db,identity.uid);
+          standalone = active.filter(grant=>grant.scope!=="trial"&&grant.expiresAtMs>Date.now()&&
+            (grant.level===profile.level||profile.courseEnrollmentPreserved===true)).map(grant=>grant.level);
+        }
+        if(!standalone.length||practiceBlocked(req,profile,rows,Date.now(),standalone)) {
+          return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
+        }
+      }
     }
     const courseMedia = /^\/course-media\/(?:studio|[abc][12]\/audio-url)/i.test(req.path);
     const trial = await trialRestriction(db, identity, profile, courseMedia);

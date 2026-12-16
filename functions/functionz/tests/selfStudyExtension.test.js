@@ -20,6 +20,9 @@ test("digital access grants only the purchased level; attendance decision never 
  expect(enrollmentDecision([r],"german",time,{selfStudy:true}).granted).toEqual(["C1"]);
  expect(enrollmentDecision([r],"swahili",time,{selfStudy:true}).granted).toEqual([]);
  expect(practiceBlocked({path:"/exam-room/writing",body:{level:"C1"}},{level:"C1"},[r],time)).toBe(false);
+ expect(practiceBlocked({path:"/exam-room/writing",body:{level:"B2"}},{level:"C1"},[r],time)).toBe(true);
+ expect(practiceBlocked({path:"/exam-room/writing",body:{level:"B2"}},{level:"C1"},[r],time,["B2"])).toBe(false);
+ expect(practiceBlocked({path:"/writing/analyze",body:{level:"B2"}},{level:"C1"},[r],time,["B2"])).toBe(true);
  expect(activeSelfStudyExtension(r,time+SELF_STUDY_DURATION_MS)).toBeNull();
  expect(canBuySelfStudyExtension(r,time)).toBe(false);
 });

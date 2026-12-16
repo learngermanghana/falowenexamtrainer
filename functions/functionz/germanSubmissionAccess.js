@@ -68,10 +68,12 @@ async function verifyGermanSubmissionAccess(db,auth,identity,now=Date.now()) {
   if (profile.uid!==uid) return null;
   const access=germanSubmissionAccess(profile,now,account.metadata?.creationTime);
   const {enrollmentRows,enrollmentDecision}=require("./levelEnrollmentAccess");
-  const decision=enrollmentDecision(await enrollmentRows(record.ref),"german",now,{selfStudy:true});
+  const rows=await enrollmentRows(record.ref);
+  const decision=enrollmentDecision(rows,"german",now,{selfStudy:true});
+  const extensionOnly=decision.selfStudyEndsAtMs!==null&&!enrollmentDecision(rows,"german",now).granted.length;
   const placement=germanPlacement(profile);
   if(!placement||profile.accountType==="exam_only"||["archived","inactive","deleted","withdrawn","suspended","blocked"].includes(text(profile.status))||text(placement.accessType)==="invitation_pending"|| (text(placement.accessType)==="pending"&&!decision.granted.length))return null;
-  const levels=LEVELS.filter(level=>!decision.blocked.includes(level)&&((access?.levels||[]).includes(level)||decision.granted.includes(level)));
+  const levels=LEVELS.filter(level=>!decision.blocked.includes(level)&&(decision.granted.includes(level)||(!extensionOnly&&(access?.levels||[]).includes(level))));
   if(!levels.length)return null;
   // Never turn a trial grant into unrestricted access to another level.
   const full=access?.mode==="full"||decision.granted.length>0;

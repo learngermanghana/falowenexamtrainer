@@ -702,6 +702,17 @@ function App() {
     if (!selfStudyCampusPath(path,Object.values(MOCK_EXAM_CATALOG).map(mock=>mock.route).filter(Boolean))) {
       return <Navigate to="/campus/course" replace />;
     }
+    const linkedMock=Object.values(MOCK_EXAM_CATALOG).find(mock=>mock.route===path);
+    const examLevel=(path.startsWith("/exams/")||linkedMock)
+      ? linkedMock?.level||routeEnrollmentLevel(path,location.search,studentProfile) : "";
+    if(examLevel && !studentProfile.selfStudyLevels.includes(examLevel)){
+      return <MockExamOnlyGate>{entitledLevels=><ExamProvider entitledLevels={entitledLevels}><AppShell browseOnly retainedCourse
+        isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
+        defaultCampusSection="course" enableNotifications={enableNotifications}
+        saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
+        studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey}
+        user={user} /></ExamProvider>}</MockExamOnlyGate>;
+    }
     return <ExamProvider entitledLevels={studentProfile.selfStudyLevels}><AppShell browseOnly
       isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
       defaultCampusSection="course" enableNotifications={enableNotifications}

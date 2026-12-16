@@ -1334,7 +1334,7 @@ export const AuthProvider = ({ children }) => {
     const extensions=rows.filter(r=>r.program===language&&activeSelfStudyExtension(r,now))
       .sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level));
     const digitalLevels=extensions.map(r=>r.level);
-    const blocked=normallyBlocked.filter(l=>!digitalLevels.includes(l));
+    const blocked=(extensions.length&&!current&&!decision.granted.length?levels:normallyBlocked).filter(l=>!digitalLevels.includes(l));
     const extension=!current?extensions[0]:null;
     const digitalProjection=extension?{
       level:extension.level,levelId:extension.level,className:"",classname:"",class:"",group:"",groupName:"",cohortName:"",
