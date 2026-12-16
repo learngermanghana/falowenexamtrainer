@@ -137,11 +137,26 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
           <button type="button" style={tabStyle(tab === "workbook")}
             aria-current={tab === "workbook" ? "page" : undefined}
             onClick={() => changeTab("workbook")}>Workbook</button>
-          {hasMusic ? (
-            <button type="button" style={tabStyle(tab === "music")}
-              aria-current={tab === "music" ? "page" : undefined}
-              onClick={() => changeTab("music")}>♫ Music</button>
-          ) : null}
+          {/* Keep this slot in the flex row even if no song is published. This
+              prevents the other tabs from resizing when the catalog settles. */}
+          <div data-a1-practice-music-slot={hasMusic ? "available" : musicStatus}
+            aria-hidden={hasMusic ? undefined : "true"}
+            style={{
+              boxSizing: "border-box",
+              display: "grid",
+              flex: "1 1 112px",
+              minWidth: 0,
+              minHeight: 50,
+              borderRadius: 12,
+              visibility: hasMusic || musicStatus === "loading" ? "visible" : "hidden",
+              background: !hasMusic && musicStatus === "loading" ? "#dbeafe" : undefined,
+            }}>
+            {hasMusic ? (
+              <button type="button" style={tabStyle(tab === "music")}
+                aria-current={tab === "music" ? "page" : undefined}
+                onClick={() => changeTab("music")}>♫ Music</button>
+            ) : null}
+          </div>
           {practiceGame && (
             <button type="button" style={tabStyle(tab === "game")}
               aria-current={tab === "game" ? "page" : undefined}
