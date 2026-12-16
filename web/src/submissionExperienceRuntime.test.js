@@ -74,7 +74,7 @@ describe("submission experience runtime", () => {
     const clone = document.querySelector('#falowen-submit-completion-check-below-editor input[data-check-id="teil-2"]');
     const editor = document.getElementById("editor");
 
-    expect(document.getElementById("original-checklist")).toBeHidden();
+    expect(document.getElementById("original-checklist")).not.toBeVisible();
     expect(editor.nextElementSibling).toHaveAttribute("data-checklist-below-editor", "true");
     expect(clone).not.toHaveAttribute("name");
 
