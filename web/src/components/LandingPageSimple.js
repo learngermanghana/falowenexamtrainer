@@ -5,7 +5,6 @@ import { updatePageMeta } from "../lib/pageMeta";
 import academyProfile from "../data/publicAcademyProfile.json";
 import VisitorQuestionHelper from "./VisitorQuestionHelper";
 import { ClassroomHomePrimary, ClassroomHomeResources, ClassroomHomeFinal, classroomHomeNav } from "./FalowenClassroomHome";
-import HomepageStartPaths from "./HomepageStartPaths";
 import ProfessionalMarketingSection from "./ProfessionalMarketingSection";
 import "./LandingPageMarketing.css";
 
@@ -206,10 +205,10 @@ COPY.sw = { ...COPY.en, ...{
 } };
 
 const TEACH_COPY = {
-  en: { kicker: "GROW WITH FALOWEN", title: "Are you a language teacher?", description: "Join our growing network of educators and explore opportunities to teach, collaborate and inspire learners worldwide.", action: "Teach with Falowen" },
-  de: { kicker: "MIT FALOWEN WACHSEN", title: "Unterrichtest du Sprachen?", description: "Werde Teil unseres wachsenden Netzwerks von Lehrkräften und entdecke Möglichkeiten, zu unterrichten, zusammenzuarbeiten und Lernende weltweit zu inspirieren.", action: "Mit Falowen unterrichten" },
-  fr: { kicker: "GRANDIR AVEC FALOWEN", title: "Vous enseignez les langues ?", description: "Rejoignez notre réseau d'enseignants et découvrez des possibilités d'enseigner, de collaborer et d'inspirer des apprenants du monde entier.", action: "Enseigner avec Falowen" },
-  sw: { kicker: "KUA PAMOJA NA FALOWEN", title: "Je, wewe ni mwalimu wa lugha?", description: "Jiunge na mtandao wetu wa walimu na ugundue fursa za kufundisha, kushirikiana na kuhamasisha wanafunzi duniani kote.", action: "Fundisha na Falowen" },
+  en: "Teach with Falowen",
+  de: "Mit Falowen unterrichten",
+  fr: "Enseigner avec Falowen",
+  sw: "Fundisha na Falowen",
 };
 
 const FOOTER_LINKS = [
@@ -236,86 +235,33 @@ const LANGUAGE_OPTIONS = [
 
 
 function MeetOurTeam({ team, language }) {
-  const trackRef = React.useRef(null);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [touching, setTouching] = useState(false);
   const labels = {
-    en: { kicker: "THE PEOPLE BEHIND FALOWEN", heading: "Meet our German and Kiswahili team", intro: "Real educators and advisors supporting your learning journey.", about: "Read full profile", less: "Close profile", all: "Meet the whole team", previous: "Previous team members", next: "Next team members", pause: "Pause automatic rotation", play: "Resume automatic rotation" },
-    de: { kicker: "DIE MENSCHEN HINTER FALOWEN", heading: "Unser Deutsch- und Kiswahili-Team", intro: "Lerne die Lehrkräfte und Berater kennen, die dich begleiten.", about: "Ganzes Profil lesen", less: "Profil schließen", all: "Das gesamte Team kennenlernen", previous: "Vorherige Teammitglieder", next: "Nächste Teammitglieder", pause: "Automatischen Wechsel pausieren", play: "Automatischen Wechsel fortsetzen" },
-    fr: { kicker: "L'ÉQUIPE DERRIÈRE FALOWEN", heading: "Notre équipe d'allemand et de kiswahili", intro: "Découvrez les enseignants et conseillers qui vous accompagnent.", about: "Voir le profil", less: "Fermer le profil", all: "Découvrir toute l'équipe", previous: "Membres précédents", next: "Membres suivants", pause: "Mettre le défilement automatique en pause", play: "Reprendre le défilement automatique" },
+    en: { heading: "Meet our German and Kiswahili team", all: "Meet the whole team" },
+    de: { heading: "Unser Deutsch- und Kiswahili-Team", all: "Das gesamte Team kennenlernen" },
+    fr: { heading: "Notre équipe d'allemand et de kiswahili", all: "Découvrir toute l'équipe" },
+    sw: { heading: "Timu yetu ya Kijerumani na Kiswahili", all: "Kutana na timu nzima" },
   };
-  const copy = language === "sw" ? { kicker: "WATU WA FALOWEN", heading: "Timu yetu ya Kijerumani na Kiswahili", intro: "Walimu na washauri wanaosaidia safari yako ya kujifunza.", about: "Soma wasifu", less: "Funga wasifu", all: "Kutana na timu nzima", previous: "Wengine wa timu", next: "Wengine wa timu", pause: "Sitisha mzunguko", play: "Endeleza mzunguko" } : (labels[language] || labels.en);
-  const move = (direction) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector(".falowen-team-card");
-    if (!card) return;
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    const distance = card.getBoundingClientRect().width + gap;
-    const visibleCards = Math.max(1, Math.round(track.clientWidth / distance));
-    const positions = Math.max(1, team.length - visibleCards + 1);
-    const current = Math.round(track.scrollLeft / distance);
-    const next = (current + direction + positions) % positions;
-    track.scrollTo({ left: next * distance, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    if (paused || hovered || focused || touching || team.length < 2) return undefined;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => {
-      if (document.hidden || trackRef.current?.querySelector("details[open]")) return;
-      move(1);
-    }, 3000);
-    return () => window.clearInterval(timer);
-  }, [paused, hovered, focused, touching, team.length]);
+  const copy = labels[language] || labels.en;
+  // The full team, credentials and biographies remain on About Us.
+  const instructors = team.filter(person => person.role.includes("Language Instructor"));
   return (
-    <section className="falowen-team-section" aria-labelledby="falowen-team-heading"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
-      onTouchStart={() => setTouching(true)}
-      onTouchEnd={() => setTouching(false)}
-      onTouchCancel={() => setTouching(false)}
-    >
+    <section className="falowen-team-section falowen-team-compact" aria-labelledby="falowen-team-heading">
       <div className="falowen-team-top">
-        <div>
-          <span className="falowen-home-section-kicker">{copy.kicker}</span>
-          <h2 id="falowen-team-heading">{copy.heading}</h2>
-          <p>{copy.intro}</p>
-        </div>
+        <h2 id="falowen-team-heading">{copy.heading}</h2>
         <a className="falowen-team-about-link" href="/about-us">{copy.all} <span aria-hidden="true">→</span></a>
       </div>
-      <div className="falowen-team-carousel-wrap">
-        <div className="falowen-team-track" ref={trackRef} role="region" aria-label={copy.heading} tabIndex={0}>
-          {team.map((person) => (
-            <article className="falowen-team-card" key={person.name}>
-              <div className="falowen-team-image-wrap">
-                <img src={person.image} alt={person.name} loading="lazy" style={person.imagePosition ? { objectPosition: person.imagePosition } : undefined} />
-              </div>
-              <div className="falowen-team-card-body">
-                <h3>{person.name}</h3>
-                <p className="falowen-team-role">{person.role}</p>
-                {Array.isArray(person.credentials) && person.credentials.length > 0 && (
-                  <div className="falowen-team-credentials" aria-label="Qualifications">
-                    {person.credentials.map((credential) => <span key={credential}>{credential}</span>)}
-                  </div>
-                )}
-                <details className="falowen-team-profile">
-                  <summary>{copy.about}</summary>
-                  <p>{person.bio}</p>
-                </details>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="falowen-team-controls" aria-label={copy.heading}>
-          <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? copy.play : copy.pause} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
-          <button type="button" onClick={() => move(-1)} aria-label={copy.previous}>‹</button>
-          <button type="button" onClick={() => move(1)} aria-label={copy.next}>›</button>
-        </div>
+      <div className="falowen-team-compact-grid">
+        {instructors.map(person => (
+          <article className="falowen-team-card" key={person.name}>
+            <div className="falowen-team-image-wrap">
+              <img src={person.image} alt="" loading="lazy" decoding="async" style={person.imagePosition ? { objectPosition: person.imagePosition } : undefined} />
+            </div>
+            <div className="falowen-team-card-body">
+              <h3>{person.name}</h3>
+              <p className="falowen-team-role">{person.role}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -389,30 +335,20 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
         <ClassroomHomePrimary language={language} onSignUp={signup} />
 
-        <HomepageStartPaths language={language} onSignUp={signup} />
+        {/* The existing review loader fills this anchor from reviews.json. */}
+        <div className="falowen-home-reviews-slot" />
 
         <ClassroomHomeResources language={language} />
 
-        <ProfessionalMarketingSection language={language} />
+        <ProfessionalMarketingSection language={language} compact />
 
         <MeetOurTeam team={academyProfile.team} language={language} />
 
-        <section className="falowen-teach-invitation" aria-labelledby="falowen-teach-title">
-          <div className="falowen-teach-invitation-copy">
-            <span className="falowen-teach-kicker">{teach.kicker}</span>
-            <h2 id="falowen-teach-title">{teach.title}</h2>
-            <p>{teach.description}</p>
-          </div>
-          <a className="falowen-teach-action" href="/teach">{teach.action} <span aria-hidden="true">→</span></a>
-        </section>
-
-        <div className="falowen-home-reviews-intro"><p>{copy.reviewsIntro}</p></div>
-        {/* /homepage-reviews.js injects genuine Google reviews before the final CTA. */}
         <ClassroomHomeFinal language={language} onSignUp={signup} />
 
         <footer className="falowen-home-footer">
           <div className="falowen-home-footer-links">
-            {FOOTER_LINKS.map((item) => <a href={item.href} key={item.href}>{item.labelKey === "teach" ? teach.action : copy[item.labelKey]}</a>)}
+            {FOOTER_LINKS.map((item) => <a href={item.href} key={item.href}>{item.labelKey === "teach" ? teach : copy[item.labelKey]}</a>)}
           </div>
           <div className="falowen-home-level-directory">
             <nav className="falowen-home-level-group" aria-label={copy.footerCourseLevels}>

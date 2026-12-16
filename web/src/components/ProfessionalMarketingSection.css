@@ -12,3 +12,12 @@
 @media(max-width:760px){.professional-marketing-hero{grid-template-columns:minmax(0,1fr);padding:24px 18px;gap:20px}
 .professional-marketing-photo{grid-row:1;aspect-ratio:3/2;border-radius:14px}
 }
+
+/* Compact homepage promotion; the dedicated catalogue carries full details. */
+.professional-marketing-compact{margin:0;gap:0}
+.professional-marketing-compact .professional-marketing-hero{grid-template-columns:minmax(0,1fr) minmax(0,.44fr);padding:22px 26px;gap:22px;border-radius:14px}
+.professional-marketing-compact .professional-marketing-hero>div{gap:9px}
+.professional-marketing-compact h2{font-family:inherit;font-weight:800;font-size:clamp(25px,3vw,38px);letter-spacing:-.035em}
+.professional-marketing-compact .professional-marketing-photo{aspect-ratio:2/1;max-height:180px;border-radius:10px}
+.professional-marketing-compact .professional-marketing-cta{min-height:42px;padding:9px 14px;font-size:14px}
+@media(max-width:600px){.professional-marketing-compact .professional-marketing-hero{grid-template-columns:minmax(0,1fr);padding:18px;gap:14px}.professional-marketing-compact .professional-marketing-photo{grid-row:auto;max-height:130px;aspect-ratio:3/1}}

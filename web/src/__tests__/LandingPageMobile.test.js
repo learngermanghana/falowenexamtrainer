@@ -33,7 +33,7 @@ describe("Falowen classroom-led public homepage and iPhone navigation", () => {
   it("keeps the seven legacy slide destinations visible without a rotating hero",()=>{
     renderHome();
     expect(screen.queryByRole("group",{name:"Select carousel slide"})).not.toBeInTheDocument();
-    const tools=within(screen.getByRole("region",{name:"Keep learning between classes."}));
+    const tools=within(screen.getByRole("region",{name:"Explore Falowen."}));
     expect(tools.getByRole("link",{name:/^Music/})).toHaveAttribute("href","https://music.falowen.app/");
     expect(tools.getByRole("link",{name:/Kiswahili songs/})).toHaveAttribute("href","https://music.falowen.app/?language=swahili");
     expect(tools.getByRole("link",{name:/Story adventures/})).toHaveAttribute("href","/games");
@@ -78,10 +78,13 @@ describe("Falowen classroom-led public homepage and iPhone navigation", () => {
     const css=fs.readFileSync(path.resolve(__dirname,"../components/LandingPageMarketing.css"),"utf8");
     expect(css).toContain("env(safe-area-inset-bottom)");
     expect(css).toContain("@media (max-width: 600px)");
-    expect(container.querySelector(".falowen-home-reviews-intro")).toBeInTheDocument();
+    expect(container.querySelector(".falowen-home-reviews-slot")).toBeInTheDocument();
     expect(container.querySelector(".falowen-team-section")).toBeInTheDocument();
     expect(screen.getByRole("heading",{name:"Meet our German and Kiswahili team"})).toBeInTheDocument();
-    expect(container.querySelectorAll(".falowen-team-card")).toHaveLength(5);
+    expect(container.querySelectorAll(".falowen-team-card")).toHaveLength(2);
+    expect(container.querySelector(".falowen-home-reviews-slot").nextElementSibling).toHaveAttribute("id","classroom-resources");
+    expect(container.querySelector(".falowen-teach-invitation")).not.toBeInTheDocument();
+    expect(container.querySelector('.falowen-home-footer a[href="/teach"]')).toBeInTheDocument();
     expect(container.querySelector(".falowen-home-hybrid")).not.toBeInTheDocument();
     expect(container.querySelector(".falowen-home-support")).not.toBeInTheDocument();
     expect(screen.getByRole("link",{name:/Find your next class/})).toHaveAttribute("href","/classes");

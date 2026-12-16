@@ -37,6 +37,14 @@
     return featured.slice(0, 3);
   }
 
+  // Use a genuine, bounded excerpt on the homepage; the reviews page keeps the full text.
+  function excerpt(text) {
+    var value = text.replace(/\s+/g, " ").trim();
+    if (value.length <= 220) return value;
+    var end = value.lastIndexOf(" ", 220);
+    return value.slice(0, end > 0 ? end : 220).trimEnd() + "…";
+  }
+
   function mountReviews(reviews) {
     if (document.getElementById("falowen-google-reviews")) return true;
     var shell = document.querySelector(".falowen-home-shell");
@@ -64,20 +72,18 @@
     section.innerHTML =
       '<div class="falowen-google-reviews__header">' +
         '<div>' +
-          '<span class="falowen-google-reviews__eyebrow">Student reviews</span>' +
           '<h2 id="falowen-google-reviews-title">Trusted by German learners in Ghana and abroad</h2>' +
-          '<p>Real feedback from learners using Falowen and Learn Language Education Academy.</p>' +
         '</div>' +
-        '<div class="falowen-google-reviews__score" aria-label="' + stats.average + ' out of 5 from ' + stats.ratedCount + ' rated Google reviews, ' + stats.count + ' reviews displayed">' +
+        '<div class="falowen-google-reviews__score" aria-label="' + stats.average + ' out of 5 from ' + stats.ratedCount + ' rated Google reviews">' +
           '<strong>' + stats.average + ' <span aria-hidden="true">★</span></strong>' +
-          '<span>' + stats.count + ' exported Google reviews (' + stats.ratedCount + ' rated)</span>' +
+          '<span>' + stats.ratedCount + ' Google reviews</span>' +
         '</div>' +
       '</div>' +
       '<div class="falowen-google-reviews__grid">' +
         featuredReviews.map(function (review) {
           return '<article class="falowen-google-review-card">' +
             '<div class="falowen-google-review-card__stars" aria-label="' + (review.rating > 0 ? review.rating + ' out of 5 stars' : 'Star rating not recorded') + '">' + stars(review.rating) + '</div>' +
-            '<p>“' + escapeHtml(review.text) + '”</p>' +
+            '<p>“' + escapeHtml(excerpt(review.text)) + '”</p>' +
             '<footer><strong>' + escapeHtml(review.name) + '</strong><span>Google Review</span></footer>' +
           '</article>';
         }).join("") +
@@ -87,16 +93,14 @@
     var style = document.createElement("style");
     style.id = "falowen-google-reviews-styles";
     style.textContent =
-      '.falowen-google-reviews{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;display:grid;gap:18px}' +
+      '.falowen-google-reviews{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;display:grid;gap:12px}' +
       '.falowen-google-reviews__header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}' +
-      '.falowen-google-reviews__eyebrow{display:inline-block;color:#1d4ed8;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}' +
-      '.falowen-google-reviews h2{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em}' +
-      '.falowen-google-reviews__header p{margin:7px 0 0;color:#475569;line-height:1.6}' +
-      '.falowen-google-reviews__score{min-width:190px;border:1px solid #fde68a;background:#fffbeb;border-radius:16px;padding:13px 16px;display:grid;gap:3px}' +
+            '.falowen-google-reviews h2{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em}' +
+            '.falowen-google-reviews__score{min-width:155px;border:1px solid #fde68a;background:#fffbeb;border-radius:12px;padding:8px 12px;display:grid;gap:3px}' +
       '.falowen-google-reviews__score strong{font-size:24px;color:#92400e}' +
       '.falowen-google-reviews__score span{font-size:13px;font-weight:800;color:#78350f}' +
       '.falowen-google-reviews__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}' +
-      '.falowen-google-review-card{border:1px solid #e2e8f0;border-radius:18px;padding:18px;display:grid;gap:12px;background:#f8fafc}' +
+      '.falowen-google-review-card{border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}' +
       '.falowen-google-review-card__stars{color:#d97706;letter-spacing:.08em;font-size:18px}' +
       '.falowen-google-review-card p{margin:0;color:#334155;line-height:1.65;font-size:14px}' +
       '.falowen-google-review-card footer{display:grid;gap:2px;margin-top:auto}' +
@@ -106,9 +110,14 @@
       '@media(max-width:760px){.falowen-google-reviews{padding:18px}.falowen-google-reviews__grid{grid-template-columns:1fr}.falowen-google-reviews__score{width:100%}}';
     document.head.appendChild(style);
 
-    var finalCta = shell.querySelector(".falowen-classroom-final") || shell.querySelector(".falowen-home-footer");
-    if (finalCta) shell.insertBefore(section, finalCta);
-    else shell.appendChild(section);
+    var slot = shell.querySelector(".falowen-home-reviews-slot");
+    if (slot) {
+      slot.appendChild(section);
+    } else {
+      var finalCta = shell.querySelector(".falowen-classroom-final") || shell.querySelector(".falowen-home-footer");
+      if (finalCta) shell.insertBefore(section, finalCta);
+      else shell.appendChild(section);
+    }
     return true;
   }
 

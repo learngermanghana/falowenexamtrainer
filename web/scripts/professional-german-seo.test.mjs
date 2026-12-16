@@ -73,7 +73,7 @@ test("build generates eight indexable pages with real routes, canonical URLs and
 test("public homepage and build include marketing without importing private course content",()=>{
  const homepage=read("web/src/components/LandingPageSimple.js");
  const section=read("web/src/components/ProfessionalMarketingSection.jsx");
- assert.ok(homepage.includes('<ProfessionalMarketingSection language={language} />'));
+ assert.ok(homepage.includes('<ProfessionalMarketingSection language={language} compact />'));
  // The classroom homepage delegates its public catalogue CTA to the mounted section.
  assert.ok(homepage.includes('import ProfessionalMarketingSection from "./ProfessionalMarketingSection"'));
  assert.ok(section.includes('href="/professional-german"'));
