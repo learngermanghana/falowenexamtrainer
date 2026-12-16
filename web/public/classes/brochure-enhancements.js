@@ -69,7 +69,6 @@
       courseDurationWeeks: 10,
       fullPaymentAccessMonths: 6,
       installmentAccessMonths: 1,
-      extensionGhsPerMonth: 1000,
       learningModes: ["In person", "Online", "Recorded lessons"],
       ...(window.FalowenClassBrochureData?.coursePolicy || {}),
     };
@@ -724,33 +723,6 @@ ${compact ? `
     document.getElementById("classLocationCard")?.remove();
   }
 
-  function updateAgreementTerms() {
-    const list = document.getElementById("agreementList");
-    if (!list || list.dataset.paymentUpdated === "true") return;
-    const { full, first, balance } = getFeeParts();
-    const policy = getCoursePolicy();
-    const items = Array.from(list.querySelectorAll("li"));
-    if (items[0]) {
-      items[0].innerHTML = `<strong>Payment Amount:</strong> The full course fee is ${full}. Full payment gives ${policy.fullPaymentAccessMonths} months of Falowen access.`;
-    }
-    if (items[1]) {
-      items[1].innerHTML = `<strong>Payment Schedule:</strong> The student may pay the full fee of ${full}, or start with ${first}. The starter payment gives ${policy.installmentAccessMonths} month of access. The remaining balance of ${balance} is due after one month; otherwise access may be revoked.`;
-    }
-    if (items[2]) {
-      items[2].innerHTML = `<strong>Learning Mode & Attendance Rights:</strong> Available learning modes are ${(policy.learningModes || []).join(", ")}. The student may choose the suitable mode for each scheduled session.`;
-    }
-    if (items[3]) {
-      items[3].innerHTML = `<strong>Class Duration & Contract Term:</strong> The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives a ${policy.fullPaymentAccessMonths}-month Falowen access period from enrollment, including revision time after scheduled classes end.`;
-    }
-    if (items[4]) {
-      items[4].innerHTML = `<strong>Post-Contract Access:</strong> After ${policy.fullPaymentAccessMonths} months, continued access can be extended at GHS ${Number(policy.extensionGhsPerMonth || 0).toLocaleString("en-GH")} per month or by enrolling in a new class at the current fee.`;
-    }
-    if (items[8] && policy.refundPolicy) {
-      items[8].innerHTML = `<strong>Refunds:</strong> ${policy.refundPolicy}`;
-    }
-    list.dataset.paymentUpdated = "true";
-  }
-
   function removeStickyMobileRegisterBar() {
     document.getElementById("brochureMobileCta")?.remove();
     document.body.classList.remove("has-mobile-brochure-cta");
@@ -759,7 +731,6 @@ ${compact ? `
   function enhanceAgreement() {
     const card = document.getElementById("agreementCard");
     if (!card) return;
-    updateAgreementTerms();
     if (card.dataset.collapsible === "true") return;
 
     const intro = document.getElementById("agreementIntro");

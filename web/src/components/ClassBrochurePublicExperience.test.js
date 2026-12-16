@@ -35,7 +35,6 @@ describe("public class brochure experience", () => {
         courseDurationWeeks: 10,
         fullPaymentAccessMonths: 6,
         installmentAccessMonths: 1,
-        extensionGhsPerMonth: 1000,
       }),
     );
   });

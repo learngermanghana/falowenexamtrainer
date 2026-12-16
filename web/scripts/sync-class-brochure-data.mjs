@@ -138,7 +138,6 @@ const data = {
     courseDurationWeeks: 10,
     fullPaymentAccessMonths: 6,
     installmentAccessMonths: 1,
-    extensionGhsPerMonth: 1000,
     learningModes: ["In person", "Online", "Recorded lessons"],
     certificateType: "Certificate of Completion",
     officialCertificateNote:
