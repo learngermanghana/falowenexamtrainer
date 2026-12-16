@@ -20,6 +20,15 @@ export const isEndedPaidCourse = (row, today) => Boolean(row
   && isoDay(row.contractStart) && isoDay(row.contractEnd) && row.contractStart <= row.contractEnd
   && row.contractEnd < today);
 
+// Explicit, dated complimentary ledger records are not unpaid, trials or
+// historical rows with incomplete fees. This check grants no paid access.
+function isEndedComplimentaryCourse(row, today) {
+  return ["german", "swahili"].includes(row.program) && levels.includes(row.level) &&
+    ["active", "completed", "expired"].includes(row.status) &&
+    row.accessType === "complimentary" && row.tuitionFee === 0 && row.paid === 0 && row.balanceDue === 0 &&
+    isoDay(row.contractStart) && isoDay(row.contractEnd) && row.contractStart <= row.contractEnd && row.contractEnd < today;
+}
+
 export function endedLegacyPaidCourse(profile, today = new Date().toISOString().slice(0, 10)) {
   if (!profile || ["exam_only", "professional_german"].includes(profile.accountType)
     || profile.courseType === "professional_german" || profile.institutionId || profile.isTutor
@@ -35,7 +44,9 @@ export function isRetainedCampus(profile, program, today = new Date().toISOStrin
     || ["archived", "inactive", "suspended", "blocked", "withdrawn", "deleted", "purged"].includes(String(profile.status || "").toLowerCase())) return false;
   const rows = (profile.levelBillingEnrollments || []).filter(row => row.program === program);
   if (!rows.length) return Boolean(endedLegacyPaidCourse(profile, today));
-  return rows.some(row => isEndedPaidCourse(row, today));
+  const isInstitutional = Boolean(profile.institutionId || profile.institutionVerification ||
+    profile.registrationSource === "university-invite");
+  return rows.some(row => isEndedPaidCourse(row, today) || (!isInstitutional && isEndedComplimentaryCourse(row, today)));
 }
 
 export function renewalEmail(course) {
