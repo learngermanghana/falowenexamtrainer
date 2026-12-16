@@ -1424,7 +1424,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
 
           {usesSharedA2B1Design ? (
             <nav className="course-book-mobile-actions" aria-label="Course Book actions">
-              <button type="button" disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>
+              <button type="button" disabled={!nextLesson} onClick={() => nextLesson && openLesson(nextLesson)}>
                 Continue
               </button>
               <button type="button" onClick={() => setCourseSubmitOpen(true)}>
