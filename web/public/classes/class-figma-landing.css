@@ -38,7 +38,7 @@ body.figma-classes-landing .page > .funnel-actions {
   color: #fff;
   background:
     linear-gradient(180deg, rgba(8, 46, 34, .82), rgba(6, 35, 27, .88)),
-    url("/classes/llea-classroom.jpg") center / cover no-repeat,
+    url("/classes/classroom/falowen-classroom-awoshie.jpg") center / cover no-repeat,
     #102e24;
 }
 .figma-class-promo::after {

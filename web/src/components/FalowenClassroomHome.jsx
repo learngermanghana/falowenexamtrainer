@@ -4,11 +4,12 @@ import "./FalowenClassroomHome.css";
 
 const PHOTO_ROOT = "/classes/classroom/";
 const PHOTOS = {
-  main: "ghana-classroom.webp",
-  group: "classroom-group.webp",
-  room: "classroom-room.webp",
-  study: "classroom-study.webp",
-  online: "online-class.webp",
+  main: "falowen-class-hero.webp",
+  mainSmall: "falowen-class-hero-720.webp",
+  group: "falowen-class-group.webp",
+  room: "falowen-classroom-awoshie.jpg",
+  study: "falowen-classroom-study.webp",
+  online: "falowen-live-german.webp",
   lesson: "lesson-design-preview.webp",
 };
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -151,7 +152,7 @@ function LearningMode({ mode, index, onSignUp }) {
   const [title, description, action, caption, alt] = mode;
   return <article className="classroom-mode-card">
     <figure className={"classroom-mode-photo" + (index ? " classroom-screen-photo" : "")}>
-      <img src={PHOTO_ROOT + [PHOTOS.study, PHOTOS.online, PHOTOS.lesson][index]} alt={alt} width={index === 0 ? 1000 : 1200} height={[750, 675, 554][index]} loading="lazy" decoding="async" />
+      <img src={PHOTO_ROOT + [PHOTOS.study, PHOTOS.online, PHOTOS.lesson][index]} alt={alt} width={[960, 1120, 1200][index]} height={[720, 630, 554][index]} loading="lazy" decoding="async" />
       <figcaption>{caption}</figcaption>
     </figure>
     <div className="classroom-mode-body">
@@ -182,11 +183,11 @@ export function ClassroomHomePrimary({ language = "en", onSignUp }) {
       </div>
       <div className="classroom-photo-mosaic">
         <figure className="classroom-mosaic-main">
-          <img src={PHOTO_ROOT + PHOTOS.main} alt={copy.gallery[0]} width="1400" height="843" fetchPriority="high" decoding="async" />
+          <img src={PHOTO_ROOT + PHOTOS.main} srcSet={`${PHOTO_ROOT + PHOTOS.mainSmall} 720w, ${PHOTO_ROOT + PHOTOS.main} 1400w`} sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1250px) 49vw, 620px" alt={copy.gallery[0]} width="1400" height="843" fetchPriority="high" decoding="async" />
           <figcaption>{copy.location}</figcaption>
         </figure>
-        <figure><img src={PHOTO_ROOT + PHOTOS.group} alt={copy.gallery[1]} width="850" height="765" loading="lazy" decoding="async" /></figure>
-        <figure><img src={PHOTO_ROOT + PHOTOS.room} alt={copy.gallery[2]} width="850" height="638" loading="lazy" decoding="async" /></figure>
+        <figure><img src={PHOTO_ROOT + PHOTOS.group} alt={copy.gallery[1]} width="720" height="648" loading="lazy" decoding="async" /></figure>
+        <figure><img src={PHOTO_ROOT + PHOTOS.room} alt={copy.gallery[2]} width="1200" height="900" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
     <div className="classroom-quickbar">

@@ -66,7 +66,7 @@
       overview: "Learn Language Education Academy has supported German learners since 2022 with structured teaching, assignments and exam preparation.",
       locationLabel: DEFAULT_LOCATION,
       mapsUrl: "https://maps.app.goo.gl/CPYX7uCj9YSELc1Q9",
-      classroomImage: "/classes/llea-classroom.jpg",
+      classroomImage: "/classes/classroom/falowen-classroom-awoshie.jpg",
       ...(window.FalowenClassBrochureData?.academyProfile || {}),
     };
   }
@@ -554,7 +554,7 @@
       .pdf-location-address span { color: #64748b; font-size: 9px; font-weight: 900; text-transform: uppercase; }
       .pdf-location-address strong { font-size: 14px; line-height: 1.35; }
       .pdf-classroom-photo { height: 390px; border-radius: 20px; overflow: hidden; background: #e2e8f0; border: 1px solid #cbd5e1; position: relative; }
-      .pdf-classroom-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .pdf-classroom-image { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; display: block; }
       .pdf-classroom-fallback { display: none; width: 100%; height: 100%; place-items: center; color: #64748b; font-size: 14px; font-weight: 800; }
       .pdf-classroom-caption { position: absolute; left: 14px; bottom: 14px; border-radius: 999px; padding: 7px 10px; background: rgba(15,23,42,.86); color: #ffffff; font-size: 9px; font-weight: 900; }
       .pdf-map-panel { display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: center; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }

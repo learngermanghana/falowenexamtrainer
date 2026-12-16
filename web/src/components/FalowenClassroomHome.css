@@ -37,6 +37,7 @@
 .classroom-photo-mosaic .classroom-mosaic-main { grid-column:1/-1; aspect-ratio:1.82; border-radius:18px 18px 11px 11px; }
 .classroom-photo-mosaic img,.classroom-mode-photo img { width:100%; height:100%; display:block; object-fit:cover; }
 .classroom-photo-mosaic img { object-position:center 52%; }
+.classroom-photo-mosaic figure:nth-child(2) img,.classroom-mode-photo:not(.classroom-screen-photo) img { object-position:center 40%; }
 .classroom-photo-mosaic figcaption,.classroom-mode-photo figcaption { position:absolute; left:12px; bottom:12px; padding:7px 10px; background:#fff; color:var(--classroom-ink); border-radius:6px; font-size:12px; font-weight:800; box-shadow:0 2px 12px #0002; line-height:1.4; max-width:calc(100% - 24px); }
 .classroom-quickbar { display:grid; grid-template-columns:1fr 1fr 1fr 1.15fr; align-items:center; gap:20px; padding:20px 24px; border:1px solid var(--classroom-line); background:#fff; border-radius:13px; }
 .classroom-quick-item { display:flex; flex-direction:column; gap:5px; min-width:0; border-right:1px solid var(--classroom-line); padding-right:12px; }
