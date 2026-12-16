@@ -182,8 +182,9 @@ const getStudentAccessBlockReason = (profile, hasIndependentContracts = false, a
   if(hasIndependentContracts)return "";
 
   const contractEndMs = toMillis(profile.contractEnd);
+  // Retain sign-in for a verified paid course without altering the upgrade grace gate.
+  if (authUid && profile.uid === authUid && endedLegacyPaidCourse(profile)) return "";
   if (Number.isFinite(contractEndMs) && contractEndMs <= Date.now()) {
-    if (authUid && profile.uid === authUid && endedLegacyPaidCourse(profile)) return "";
     return `Your contract ended on ${formatDateForLoginError(profile.contractEnd)}. Please renew your contract or contact support.`;
   }
 
