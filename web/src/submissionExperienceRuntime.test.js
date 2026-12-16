@@ -17,6 +17,7 @@ jest.mock("./services/resultsApi", () => ({
 
 import {
   buildHistoricalResubmissionPayload,
+  createHistoricalLookupGate,
   findLatestAssignmentResult,
   moveCompletionChecklistBelowEditor,
 } from "./submissionExperienceRuntime";
@@ -73,7 +74,7 @@ describe("submission experience runtime", () => {
     const clone = document.querySelector('#falowen-submit-completion-check-below-editor input[data-check-id="teil-2"]');
     const editor = document.getElementById("editor");
 
-    expect(document.getElementById("original-checklist")).toBeHidden();
+    expect(document.getElementById("original-checklist")).not.toBeVisible();
     expect(editor.nextElementSibling).toHaveAttribute("data-checklist-below-editor", "true");
     expect(clone).not.toHaveAttribute("name");
 
@@ -108,4 +109,21 @@ describe("submission experience runtime", () => {
     );
     expect(payload.submissionText).toContain("complete corrected answer");
   });
+});
+
+test("draft mutations cannot refetch historical results while a check is in flight or cooling down", () => {
+  let time = 0;
+  const gate = createHistoricalLookupGate({ now: () => time });
+  const finish = gate.start("student:A1-7");
+  expect(typeof finish).toBe("function");
+  for (let event = 0; event < 400; event++) expect(gate.start("student:A1-7")).toBeNull();
+  time = 75_000;
+  expect(gate.start("student:A1-7")).toBeNull();
+  finish();
+  expect(gate.start("student:A1-7")).toBeNull();
+  expect(typeof gate.start("student:A1-8")).toBe("function");
+  time = 135_000;
+  expect(typeof gate.start("student:A1-7")).toBe("function");
+  gate.clear();
+  expect(typeof gate.start("student:A1-7")).toBe("function");
 });

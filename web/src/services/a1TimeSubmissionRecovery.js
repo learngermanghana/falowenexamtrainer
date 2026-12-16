@@ -3,7 +3,7 @@ const codeOf = error => String(error?.code || "").split("/").pop();
 // Only retry definite authorization failures. Never replay an uncertain
 // commit or a post-commit verification failure. Both commit attempts use
 // the same submission reference and deterministic lock.
-export async function recoverA1TimeSubmission({ acquireAccess, checkAssessmentConsent, findExistingLock, commit }) {
+export async function recoverA1TimeSubmission({ acquireAccess, findExistingLock, commit }) {
   let refreshed = false;
   try {
     await acquireAccess(false);
@@ -18,7 +18,6 @@ export async function recoverA1TimeSubmission({ acquireAccess, checkAssessmentCo
   } catch (error) {
     if (!["permission-denied", "unauthenticated"].includes(codeOf(error))) throw error;
     if (!refreshed) await acquireAccess(true);
-    await checkAssessmentConsent();
     const existingLock = await findExistingLock();
     if (existingLock?.exists()) return { existingLock };
     await commit();
@@ -33,8 +32,6 @@ export function describeA1TimeSubmissionFailure(error) {
     case "user-token-expired":
     case "user-disabled":
       return `Falowen could not verify your sign-in. ${keepAnswers} Copy your answers before signing in again.`;
-    case "assessment-consent-required":
-      return `Falowen could not confirm current AI assessment permission for Day 11. ${keepAnswers} Check Account → AI permission, or ask your teacher for help.`;
     case "course-access-denied":
       return `Falowen could not verify course access for this submission. ${keepAnswers} Ask your teacher to check your A1 enrollment.`;
     case "permission-denied":

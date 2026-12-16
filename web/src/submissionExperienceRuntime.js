@@ -334,24 +334,51 @@ const renderHistoricalResubmission = ({ root = document, context, result, profil
 
 let scheduled = false;
 let activeUser = auth?.currentUser || null;
-let lastHistoricalLookup = "";
+// DOM changes also fire when the learner types or the draft autosaves.
+// Negative and failed lookups must cool down just like successful checks.
+export function createHistoricalLookupGate({ cooldownMs = 60_000, now = Date.now } = {}) {
+  const entries = new Map();
+  return {
+    start(key) {
+      const time = now();
+      const existing = entries.get(key);
+      if (existing && (existing.inFlight || existing.until > time)) return null;
+      const entry = { inFlight: true, until: time + cooldownMs };
+      entries.set(key, entry);
+      for (const [oldKey, oldEntry] of entries) {
+        if (!oldEntry.inFlight && oldEntry.until <= time) entries.delete(oldKey);
+      }
+      return () => { entry.inFlight = false; entry.until = now() + cooldownMs; };
+    },
+    clear() { entries.clear(); },
+  };
+}
+const historicalLookupGate = createHistoricalLookupGate();
 
 const applySubmissionExperience = async () => {
   moveCompletionChecklistBelowEditor(document);
   const context = getAssignmentContext(document);
-  if (!activeUser || !context.assignmentKey || hasNativeResubmissionForm(document)) return;
-  const lookupKey = `${activeUser.uid}:${context.assignmentKey}`;
-  if (lookupKey === lastHistoricalLookup && document.getElementById(HISTORICAL_RESUBMISSION_ID)) return;
-  lastHistoricalLookup = lookupKey;
+  if (!activeUser || !context.assignmentKey || !findSubmissionForm(document) || hasNativeResubmissionForm(document)) return;
+  const user = activeUser;
+  const lookupKey = `${user.uid}:${context.assignmentKey}`;
+  if (document.getElementById(HISTORICAL_RESUBMISSION_ID)?.dataset.lookupKey === lookupKey) return;
+  const finish = historicalLookupGate.start(lookupKey);
+  if (!finish) return;
   try {
-    const profile = await findStudentProfile(activeUser);
+    const profile = await findStudentProfile(user);
     const studentCode = profile?.studentCode || profile?.studentcode || profile?.id || "";
     if (!studentCode) return;
-    const result = findLatestAssignmentResult(await loadResultRows(activeUser, studentCode), context.assignmentKey);
-    if (!result || result.normalizedScore >= PASS_MARK) return;
-    renderHistoricalResubmission({ context, result, profile, user: activeUser });
+    const result = findLatestAssignmentResult(await loadResultRows(user, studentCode), context.assignmentKey);
+    if (!result || result.normalizedScore >= PASS_MARK ||
+        activeUser?.uid !== user.uid || getAssignmentContext(document).assignmentKey !== context.assignmentKey) return;
+    if (renderHistoricalResubmission({ context, result, profile, user })) {
+      const section = document.getElementById(HISTORICAL_RESUBMISSION_ID);
+      if (section) section.dataset.lookupKey = lookupKey;
+    }
   } catch (error) {
     console.warn("Could not check historical resubmission eligibility", error);
+  } finally {
+    finish();
   }
 };
 
@@ -367,8 +394,8 @@ const schedule = () => {
 if (process.env.NODE_ENV !== "test" && typeof window !== "undefined" && typeof document !== "undefined") {
   if (auth) {
     onIdTokenChanged(auth, (user) => {
+      if (activeUser?.uid !== user?.uid) historicalLookupGate.clear();
       activeUser = user;
-      lastHistoricalLookup = "";
       schedule();
     });
   }

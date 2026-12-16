@@ -4,7 +4,6 @@ import { friendlySubmissionMessage } from "../studentSubmissionMessagesRuntime";
 const fail = code => Object.assign(new Error(code), { code });
 const setup = () => ({
   acquireAccess: jest.fn().mockResolvedValue({}),
-  checkAssessmentConsent: jest.fn().mockResolvedValue(undefined),
   findExistingLock: jest.fn().mockResolvedValue(null),
   commit: jest.fn().mockResolvedValue(undefined),
 });
@@ -14,7 +13,6 @@ test("success needs just the normal grant and one atomic commit", async () => {
   await expect(recoverA1TimeSubmission(f)).resolves.toEqual({ existingLock: null });
   expect(f.acquireAccess.mock.calls).toEqual([[false]]);
   expect(f.commit).toHaveBeenCalledTimes(1);
-  expect(f.checkAssessmentConsent).not.toHaveBeenCalled();
 });
 
 test("recovers from an authorization rejection with fresh access, then retries once", async () => {
@@ -22,7 +20,6 @@ test("recovers from an authorization rejection with fresh access, then retries o
   f.commit.mockRejectedValueOnce(fail("permission-denied"));
   await recoverA1TimeSubmission(f);
   expect(f.acquireAccess.mock.calls).toEqual([[false], [true]]);
-  expect(f.checkAssessmentConsent).toHaveBeenCalledTimes(1);
   expect(f.findExistingLock).toHaveBeenCalledTimes(1);
   expect(f.commit).toHaveBeenCalledTimes(2);
 });
@@ -40,12 +37,7 @@ test("refreshes sign-in after a verified 401, not after a course entitlement den
   expect(denied.commit).not.toHaveBeenCalled();
 });
 
-test("a missing consent decision stops before the retry; an existing lock also stops it", async () => {
-  const denied = setup();
-  denied.commit.mockRejectedValueOnce(fail("permission-denied"));
-  denied.checkAssessmentConsent.mockRejectedValueOnce(fail("assessment-consent-required"));
-  await expect(recoverA1TimeSubmission(denied)).rejects.toMatchObject({ code: "assessment-consent-required" });
-  expect(denied.commit).toHaveBeenCalledTimes(1);
+test("an existing lock stops the retry", async () => {
   const locked = setup();
   const existingLock = { exists: () => true };
   locked.commit.mockRejectedValueOnce(fail("permission-denied"));

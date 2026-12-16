@@ -1,4 +1,4 @@
-import { ensureCourseSubmissionAccess, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
+import { ensureCourseSubmissionAccess } from "../services/courseSubmissionAccess";
 import { recoverA1TimeSubmission, describeA1TimeSubmissionFailure } from "../services/a1TimeSubmissionRecovery";
 import { readA1WorkbookDraft } from "../utils/a1WorkbookDraft";
 import { buildA1RecordingSubmission } from "../utils/a1RecordingSubmission";
@@ -848,7 +848,6 @@ const VerifiedCloudDraftSubmissionPage = ({
       if (assignmentKey === "A1-7") {
         const outcome = await recoverA1TimeSubmission({
           acquireAccess: (refreshToken) => ensureCourseSubmissionAccess(user, { force: true, refreshToken }),
-          checkAssessmentConsent: () => requireAiSubmissionPermission(user),
           findExistingLock: () => findOwnedSubmissionLock({ db, studentId: user.uid, lockId: draftDocId }),
           commit,
         });

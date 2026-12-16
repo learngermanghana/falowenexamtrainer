@@ -316,14 +316,14 @@ test('A1-8 tutor submission is allowed without AI consent but other assignments 
  batch.set(doc(owner,'submissions','a1-8-tutor-final'),data);
  batch.set(doc(owner,'submissionLocks','a1-8-tutor-lock'),{studentId:uid,level:'A1',assignmentKey:'A1-8'});
  await assertSucceeds(batch.commit());
- await assertFails(setDoc(doc(owner,'submissions','different-final'),{...data,assignmentKey:'A1-7',canonicalAssignmentKey:'A1-7',assignmentId:'A1-7',assignment_id:'A1-7'}));
+ await assertFails(setDoc(doc(owner,'submissions','different-final'),{...data,assignmentKey:'A1-9',canonicalAssignmentKey:'A1-9',assignmentId:'A1-9',assignment_id:'A1-9'}));
  await assertFails(setDoc(doc(owner,'submissions','forged-key'),{...data,canonicalAssignmentKey:'A1-7'}));
  await assertFails(setDoc(doc(owner,'submissions','forged-mark'),{...data,finalScore:100}));
  await assertFails(setDoc(doc(other,'submissions','other-student'),data));
  await assertFails(setDoc(doc(owner,'submissions','a1-8-tutor-final'),{...data,submissionText:'changed'}));
 });
 
-test('A1-7 canonical workbook can submit and lock atomically with current consent and A1 access', async () => {
+test('A1-7 canonical workbook can submit and lock atomically for tutor review without current AI consent', async () => {
   const uid = 'day11-understanding-time';
   const key = 'A1-7';
   await seedAccess(uid, 'A1');
@@ -340,12 +340,10 @@ test('A1-7 canonical workbook can submit and lock atomically with current consen
   };
   await env.withSecurityRulesDisabled(async context =>
     setDoc(doc(context.firestore(), 'learnerAiConsent', uid), { version: 1, allowed: false }));
-  await assertFails(batch().commit());
-  const before = await assertSucceeds(getDocs(query(collection(db, 'submissionLocks'), where('studentId', '==', uid))));
-  if (!before.empty) throw new Error('Denied submission must not leave a lock.');
-  await env.withSecurityRulesDisabled(async context =>
-    setDoc(doc(context.firestore(), 'learnerAiConsent', uid), { version: 1, allowed: true }));
   await assertSucceeds(batch().commit());
+  await assertFails(setDoc(target, { submissionText: 'should not edit final' }, { merge: true }));
+  const other = env.authenticatedContext('unrelated-day11-learner').firestore();
+  await assertFails(getDoc(doc(other, 'submissions', target.id)));
   const saved = await assertSucceeds(getDoc(target));
   const locked = await assertSucceeds(getDoc(lock));
   if (!saved.exists() || locked.data()?.submissionId !== target.id) throw new Error('Day 11 should save and lock together.');
