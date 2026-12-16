@@ -101,6 +101,7 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
     style={compact ? undefined : {
       ...styles.secondaryButton,
       position: "relative",
+      boxSizing: "border-box",
       display: "grid",
       alignItems: "center",
       justifyItems: "center",
@@ -109,7 +110,8 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
       minWidth: 0,
       minHeight: 74,
       padding: "13px 10px 12px",
-      border: active ? "3px solid #1d4ed8" : "2px solid #bfdbfe",
+      border: "2px solid",
+      borderColor: active ? "#1d4ed8" : "#bfdbfe",
       borderRadius: 16,
       background: active
         ? "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)"
@@ -123,7 +125,6 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
       opacity: disabled ? 0.5 : 1,
       visibility: "visible",
       cursor: disabled ? "not-allowed" : "pointer",
-      transform: active ? "translateY(-1px)" : "none",
     }}
   >
     <span aria-hidden="true" style={{ fontSize: "1rem", letterSpacing: "0.01em" }}>

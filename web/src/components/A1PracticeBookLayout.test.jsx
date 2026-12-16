@@ -61,7 +61,20 @@ describe("A1 independent practice book presentation", () => {
       minHeight: "50px",
     });
     expect(screen.getByText("Review numbers and time.")).toBeTruthy();
-    await waitFor(() => expect(screen.getByRole("button", { name: /Music/ })).toBeTruthy());
+    const musicSlot = practiceNavigation.querySelector("[data-a1-practice-music-slot]");
+    const workbookTab = screen.getByRole("button", { name: "Workbook" });
+    const siblingOrder = Array.from(practiceNavigation.children);
+    expect(musicSlot).toHaveAttribute("data-a1-practice-music-slot", "loading");
+    expect(musicSlot).toHaveStyle({ flex: "1 1 112px", minHeight: "50px" });
+    expect(musicSlot).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button", { name: /Music/ })).toBeNull();
+
+    const musicTab = await screen.findByRole("button", { name: /Music/ });
+    expect(musicTab.parentElement).toBe(musicSlot);
+    expect(musicSlot).not.toHaveAttribute("aria-hidden");
+    expect(musicSlot).toHaveStyle({ flex: "1 1 112px", minHeight: "50px" });
+    expect(Array.from(practiceNavigation.children)).toEqual(siblingOrder);
+    expect(screen.getByRole("button", { name: "Workbook" })).toBe(workbookTab);
 
     fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     const exercise = screen.getByRole("textbox", { name: "Original exercise" });
@@ -113,12 +126,15 @@ describe("A1 independent practice book presentation", () => {
   });
 
   test("does not show a Music tab on a day without a published song", async () => {
-    render(
+    const { container } = render(
       <A1PracticeBookLayout day={6} chapter="2.3" title="Family">
         <p>Unchanged family vocabulary and questions</p>
       </A1PracticeBookLayout>
     );
-    await waitFor(() => expect(screen.queryByRole("button", { name: /Music/ })).toBeNull());
+    const slot = container.querySelector("[data-a1-practice-music-slot]");
+    await waitFor(() => expect(slot).toHaveAttribute("data-a1-practice-music-slot", "ready"));
+    expect(slot).toHaveStyle({ visibility: "hidden", minHeight: "50px" });
+    expect(screen.queryByRole("button", { name: /Music/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     expect(screen.getByText("Unchanged family vocabulary and questions")).toBeTruthy();
   });

@@ -42,3 +42,12 @@ test("presentation preparation precedes the single native compact B1 speaking tr
   expect(source).toContain('resolvedActiveTab === "sprechen" && !compactSpeaking');
   expect(source).not.toContain("SpeakingPracticeTimerCard");
 });
+
+test("standard workbook tab selection does not change border geometry or position", () => {
+  const shared = fs.readFileSync(path.resolve(__dirname, "StandardWorkbookComponents.js"), "utf8");
+  const tabButton = shared.slice(shared.indexOf("const TabButton"), shared.indexOf("const workbookPartNumbers"));
+  expect(tabButton).toContain('boxSizing: "border-box"');
+  expect(tabButton).toContain('border: "2px solid"');
+  expect(tabButton).toContain('borderColor: active ?');
+  expect(tabButton).not.toMatch(/transform:|border:\s*active\s*\?/);
+});
