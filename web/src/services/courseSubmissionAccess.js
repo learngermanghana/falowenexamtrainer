@@ -4,21 +4,30 @@ import { getBackendUrl } from "./backendUrl";
 // grant during autosaves. Firestore independently checks the live profile.
 const grants = new Map();
 const pending = new Map();
-export async function ensureCourseSubmissionAccess(user, { force = false } = {}) {
+export async function ensureCourseSubmissionAccess(user, { force = false, refreshToken = false } = {}) {
   if (!user?.uid || typeof user.getIdToken !== "function") throw new Error("Sign in again to submit your work.");
   const uid = user.uid;
   const cached = grants.get(uid);
   if (!force && cached && cached.expiresAtMs > Date.now() + 10000) return cached;
-  if (pending.has(uid)) return pending.get(uid);
+  if (pending.has(uid)) {
+    const inFlight = pending.get(uid);
+    if (!refreshToken) return inFlight;
+    // A recovery attempt must not reuse a grant requested with the old token.
+    await inFlight.catch(() => {});
+    return ensureCourseSubmissionAccess(user, { force: true, refreshToken });
+  }
   const work = (async () => {
     grants.delete(uid);
-    const token = await user.getIdToken();
+    const token = refreshToken ? await user.getIdToken(true) : await user.getIdToken();
     const response = await fetch(getBackendUrl() + "/course/submission-access", {
       method: "POST", headers: { Authorization: "Bearer " + token }, cache: "no-store",
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.ok !== true || !(Number(data.expiresAtMs) > Date.now())) {
-      throw new Error(data.error || "Could not verify your course access. Please retry.");
+      const error = new Error(data.error || "Could not verify your course access. Please retry.");
+      if (response.status === 401) error.code = "unauthenticated";
+      if (response.status === 403) error.code = "course-access-denied";
+      throw error;
     }
     grants.clear();
     grants.set(uid, data);
@@ -39,6 +48,8 @@ export async function requireAiSubmissionPermission(user) {
   if (!response.ok) throw new Error("Could not verify AI assessment permission. Please retry.");
   const data = await response.json();
   if (data.version !== 1 || data.allowed !== true) {
-    throw new Error("Enable AI assessment in Account before submitting. Your work has not been submitted.");
+    const error = new Error("Enable AI assessment in Account before submitting. Your work has not been submitted.");
+    error.code = "assessment-consent-required";
+    throw error;
   }
 }

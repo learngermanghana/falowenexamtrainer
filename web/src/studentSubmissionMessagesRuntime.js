@@ -42,7 +42,10 @@ const friendlySubmissionMessage = (rawMessage = "") => {
   if (message.includes("student code could not be verified")) {
     return "We could not confirm your student account. Refresh the page and sign in again. If it still does not work, contact your teacher.";
   }
-  if (message.includes("unauthenticated") || message.includes("sign in before") || message.includes("permission-denied")) {
+  if (message.includes("permission-denied") || message.includes("missing or insufficient permissions")) {
+    return "Falowen could not verify permission to submit this work. Keep this page open so you can copy your answers if needed. If retrying does not work, contact your teacher.";
+  }
+  if (message.includes("unauthenticated") || message.includes("sign in before")) {
     return "Your session may have expired. Refresh the page, sign in again, and then submit your work.";
   }
   if (message.includes("network") || message.includes("offline") || message.includes("failed to fetch")) {
