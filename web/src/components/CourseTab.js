@@ -12,6 +12,7 @@ import { FRENCH_A1_SCHEDULE } from "../data/archive/french/courseSchedule";
 import ClassMembersTab from "./ClassMembersTab";
 import YouTubeSubscribeButton from "./YouTubeSubscribeButton";
 import CourseCompletionConclusion from "./CourseCompletionConclusion";
+import CourseBookCompletionBar, { getCourseCompletionStatus } from "./CourseBookCompletionBar";
 import { resolveAssignmentCanonicalKey } from "../utils/assignmentIdentity";
 import { expandCourseBookEntries } from "../utils/courseBookEntries";
 import { getNextCourseBookEntry, isCourseBookEntryComplete } from "../utils/courseBookProgression";
@@ -655,14 +656,14 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
     setPracticeProgress(readPracticeProgress(practiceStorageKey));
   }, [practiceStorageKey]);
 
-  const { progressByAssignmentId, loading: loadingLessonProgress, error: lessonProgressError } = useLessonProgress({
+  const { progressByAssignmentId, loading: loadingLessonProgress, error: lessonProgressError, source: lessonProgressSource } = useLessonProgress({
     studentProfile,
     user,
     level: selectedCourseLevel,
   });
   const isC2Selected = String(selectedCourseLevel || "").toUpperCase() === "C2";
   const b2 = useB2CourseProgress({enabled: !isFrenchProgram && String(selectedCourseLevel || "").toUpperCase() === "B2", user});
-  const { byDay: c2ProgressByDay, summary: c2SkillSummary, loading: loadingC2Progress } = useC2CourseProgress({
+  const { byDay: c2ProgressByDay, summary: c2SkillSummary, loading: loadingC2Progress, error: c2ProgressError } = useC2CourseProgress({
     enabled: isC2Selected,
   });
 
@@ -761,6 +762,10 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
   const progressPercent = isC2CourseBook
     ? (courseLessons.length ? Math.round((completedCount / courseLessons.length) * 100) : 0)
     : (courseCompletion?.completionPercent || 0);
+  const loadingCompletion = isC2CourseBook ? loadingC2Progress : (loadingLessonProgress || b2.loading);
+  const completionError = isC2CourseBook ? c2ProgressError : (b2.error || (lessonProgressSource === "none" && lessonProgressError));
+  const completionDisplay = getCourseCompletionStatus({ loading: loadingCompletion, error: completionError, percent: progressPercent });
+  const completionReady = completionDisplay.value !== undefined;
   const nextLesson = trialLevel ? (day1Available ? courseLessons.find(entry => Number(entry.day) === 1) : null) : isC2CourseBook
     ? getNextCourseBookEntry(courseLessons, effectivePracticeProgress)
     : findCourseBookEntryForRequirement(courseLessons, courseCompletion?.next);
@@ -1004,13 +1009,12 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   {isC2CourseBook
                     ? "Follow the 28-day C2 rotation. Grammar/Learn and the daily main skill sync automatically across your devices."
                     : "Follow the lessons in order. Your badges now use real submissions and marked scores from Falowen."}
-                  {loadingLessonProgress || b2.loading || (isC2CourseBook && loadingC2Progress) ? " Syncing progress..." : ""}
                 </p>
                 {lessonProgressError ? <p style={{ margin: "6px 0 0", color: "#fee2e2", fontSize: 13 }}>{lessonProgressError}</p> : null}
               </div>
               <div data-a1-coursebook-hero-actions="true" style={courseBookStyles.heroActions}>
                 <CourseBookLevelSelector levels={levels} value={selectedCourseLevel} onChange={setSelectedCourseLevel} />
-                <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} onClick={() => nextLesson && openLesson(nextLesson)}>
+                <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>
                   Continue learning
                 </button>
                 {canShowCourseSubmit ? (
@@ -1027,8 +1031,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 <p style={courseBookStyles.statValue}>{decoratedSchedule.length}</p>
               </div>
               <div style={courseBookStyles.statCard}>
-                <p style={courseBookStyles.statLabel}>Progress</p>
-                <p style={courseBookStyles.statValue}>{progressPercent}%</p>
+                <p style={courseBookStyles.statLabel}>Course completion</p>
+                <p style={{ ...courseBookStyles.statValue, ...(!completionReady ? { fontSize: 16 } : {}) }}>{completionDisplay.label}</p>
               </div>
               {isC2CourseBook ? (
                 <>
@@ -1041,7 +1045,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                     <div key={key} style={courseBookStyles.statCard}>
                       <p style={courseBookStyles.statLabel}>{label}</p>
                       <p style={{ ...courseBookStyles.statValue, fontSize: 18 }}>
-                        {c2SkillSummary[key]?.completed || 0}/{c2SkillSummary[key]?.total || 7}
+                        {completionReady ? `${c2SkillSummary[key]?.completed || 0}/${c2SkillSummary[key]?.total || 7}` : "—"}
                       </p>
                       {key === "hoeren" && c2SkillSummary[key]?.waitingForSource ? (
                         <p style={{ margin: "4px 0 0", color: "#dbeafe", fontSize: 11 }}>
@@ -1060,7 +1064,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   <div style={courseBookStyles.statCard}>
                     <p style={courseBookStyles.statLabel}>Mastery</p>
                     <p style={{ ...courseBookStyles.statValue, fontSize: 16 }}>
-                      {courseCompletion.masteryAvailable ? `${courseCompletion.masteryPercent ?? 0}% passed` : "Self-learning"}
+                      {courseCompletion.masteryAvailable ? (completionReady ? `${courseCompletion.masteryPercent ?? 0}% passed` : "—") : "Self-learning"}
                     </p>
                   </div>
                 </>
@@ -1079,12 +1083,16 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
               </div>
             ) : null}
 
-            <div style={{ display: "grid", gap: 8 }}>
-              <div style={courseBookStyles.progressShell}>
-                <div style={{ ...courseBookStyles.progressFill, width: `${progressPercent}%` }} />
-              </div>
-              <p style={{ margin: 0, color: "#dbeafe", fontSize: 13 }}>{isC2CourseBook ? `${completedCount} of ${courseLessons.length} days completed` : `${completedCount} of ${courseCompletion?.total || 0} required ${isB2CourseBook ? "core chapters" : courseCompletion?.mode === "self-learning" ? "lessons" : "assignments"} completed`}</p>
-            </div>
+            <CourseBookCompletionBar
+              value={completionDisplay.value}
+              loading={loadingCompletion}
+              shellStyle={courseBookStyles.progressShell}
+              fillStyle={courseBookStyles.progressFill}
+              details={loadingCompletion ? "Loading your course completion…"
+                : !completionReady ? "Course completion is temporarily unavailable."
+                  : isC2CourseBook ? `${completedCount} of ${courseLessons.length} days completed`
+                    : `${completedCount} of ${courseCompletion?.total || 0} required ${isB2CourseBook ? "core chapters" : courseCompletion?.mode === "self-learning" ? "lessons" : "assignments"} completed`}
+            />
           </section>
 
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
@@ -1401,7 +1409,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
           )}
 
           {lockDialog}
-          {isCourseConclusionLevel ? (
+          {isCourseConclusionLevel && completionReady ? (
             <CourseCompletionConclusion
               level={normalizedSelectedCourseLevel}
               isComplete={courseIsComplete}

@@ -234,9 +234,8 @@ export const A1WorkbookSectionAction = ({ sections = [], sectionKey, onSelect })
 export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSelect, hasGrammar = false, hasMusic = false, hasDictionary = false, assignmentLocked = false, isTabLocked = null, groupAssignmentSections = false, groupActivities = false }) => {
   const tabs = getA1WorkbookTabDefinitions({ sections, hasGrammar, hasMusic, hasDictionary, groupAssignmentSections });
   const requiredTabs = tabs.filter((tab) => !tab.optional);
-  const activeIndex = Math.max(0, requiredTabs.findIndex((tab) => tab.key === activeTab));
+  const activeIndex = requiredTabs.findIndex((tab) => tab.key === activeTab);
   const activeTabDefinition = tabs.find((tab) => tab.key === activeTab) || null;
-  const progressPercent = requiredTabs.length ? Math.round(((activeIndex + 1) / requiredTabs.length) * 100) : 0;
 
   const locked = (key) => {
     if (["overview", "music", "grammar", "dictionary", "game"].includes(key)) return false;
@@ -300,25 +299,15 @@ export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSele
 
       <div
         data-a1-workbook-section-progress="true"
-        style={{ ...styles.card, padding: "10px 12px", display: "grid", gap: 7 }}
+        style={{ ...styles.card, padding: "10px 12px", color: "#475569", fontSize: 13, fontWeight: 800 }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", color: "#475569", fontSize: 13, fontWeight: 800 }}>
-          <span>{optionalActivity ? `${activeTabDefinition?.label || "Game"} · optional practice` : `Section ${activeIndex + 1} of ${requiredTabs.length}`}</span>
-          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <span>{optionalActivity ? "No submission required" : `${progressPercent}%`}</span>
-
-          </div>
-        </div>
-        {!optionalActivity ? <div
-          role="progressbar"
-          aria-label="A1 workbook section progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={progressPercent}
-          style={{ height: 7, width: "100%", background: "#dbeafe", borderRadius: 999, overflow: "hidden" }}
-        >
-          <div style={{ width: `${progressPercent}%`, height: "100%", background: "#2563eb", borderRadius: 999, transition: "width 180ms ease" }} />
-        </div> : null}
+        {optionalActivity ? (
+          <span>{activeTabDefinition?.label || "Game"} · optional practice · No submission required</span>
+        ) : activeIndex >= 0 ? (
+          <span>Section {activeIndex + 1} of {requiredTabs.length}</span>
+        ) : (
+          <span>{activeTabDefinition?.label || "Workbook"} · workbook activity</span>
+        )}
       </div>
     </>
   );

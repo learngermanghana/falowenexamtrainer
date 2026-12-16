@@ -322,7 +322,6 @@ export const A2B1LearningResources = ({ level, day, includeBook = false }) => {
 
 const A2B1WorkbookExperience = ({ context, onNavigate }) => {
   const { level, day, chapter, title } = context;
-  const courseProgress = Math.max(0, Math.min(100, Math.round((day / MAX_A2_B1_DAY) * 100)));
   const previousDay = day > 1 ? day - 1 : null;
   const nextDay = day < MAX_A2_B1_DAY ? day + 1 : null;
   const previousDestination = previousDay ? getA2B1WorkbookNavigationDestination(level, previousDay) : "";
@@ -342,15 +341,9 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
         </div>
       </div>
 
-      <div style={{ display: "grid", gap: 6 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <strong style={{ color: "#1e3a8a" }}>Course progress</strong>
-          <span style={{ color: "#475569", fontWeight: 800 }}>Day {day} of {MAX_A2_B1_DAY} · {courseProgress}%</span>
-        </div>
-        <div role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={courseProgress} style={{ width: "100%", height: 9, borderRadius: 999, background: "#dbeafe", overflow: "hidden" }}>
-          <div style={{ width: `${courseProgress}%`, height: "100%", background: "#2563eb", borderRadius: 999 }} />
-        </div>
-      </div>
+      <p style={{ margin: 0, color: "#475569", fontWeight: 800 }} aria-label="Lesson position">
+        Lesson position · Day {day} of {MAX_A2_B1_DAY}
+      </p>
 
       <div style={actionRowStyle}>
         <button

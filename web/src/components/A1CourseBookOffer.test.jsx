@@ -36,10 +36,10 @@ test("native A1 tutor workbook keeps all tabs and progress but replaces section-
       />
     </MemoryRouter>
   );
-  for (const name of ["Overview", "Grammar", "Reading + Questions", "♫ Music", "Review & Submit"]) {
+  for (const name of ["Overview", "Grammar", "Reading + Questions", "Music", "Review & Submit"]) {
     expect(screen.getByRole("tab", { name })).toBeInTheDocument();
   }
-  expect(screen.getByRole("progressbar", { name: "A1 workbook section progress" })).toBeInTheDocument();
+  expect(screen.getByText(/Section 1 of /)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /View complete A1 book/ })).toHaveAttribute(
     "href", "/books/deutsch-a1-course-workbook"
   );

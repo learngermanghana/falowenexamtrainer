@@ -64,23 +64,30 @@ export const summarizeC2SkillProgress = (byDay = {}) =>
     ]),
   );
 
+const EMPTY_PROGRESS = Object.freeze({});
+const disabledState = { byDay: EMPTY_PROGRESS, loading: false, error: null };
+const pendingState = { byDay: EMPTY_PROGRESS, loading: true, error: null };
+
 export const useC2CourseProgress = ({ enabled = true } = {}) => {
   const { user } = useAuth();
-  const [byDay, setByDay] = useState({});
-  const [loading, setLoading] = useState(Boolean(enabled));
+  const uid = enabled ? user?.uid || "" : "";
+  const [state, setState] = useState({ uid: "", ...disabledState });
 
   useEffect(() => {
-    if (!enabled || !db || !user?.uid) {
-      setByDay({});
-      setLoading(false);
+    if (!uid) return undefined;
+    setState({ uid, ...pendingState });
+    const fail = () => setState({ uid, ...disabledState, error: "C2 course completion is unavailable." });
+    if (!db) {
+      fail();
       return undefined;
     }
 
-    setLoading(true);
-    const ref = collection(db, "users", user.uid, "c2Drafts");
+    let active = true;
+    const ref = collection(db, "users", uid, "c2Drafts");
     const unsubscribe = onSnapshot(
       ref,
       (snapshot) => {
+        if (!active) return;
         const next = Object.fromEntries(
           Array.from({ length: 28 }, (_, index) => {
             const day = index + 1;
@@ -94,21 +101,18 @@ export const useC2CourseProgress = ({ enabled = true } = {}) => {
           if (day < 1 || day > 28) return;
           next[day] = buildC2DayProgress(day, entry.data() || {});
         });
-        setByDay(next);
-        setLoading(false);
+        setState({ uid, byDay: next, loading: false, error: null });
       },
-      () => {
-        setByDay({});
-        setLoading(false);
-      },
+      () => { if (active) fail(); },
     );
 
-    return unsubscribe;
-  }, [enabled, user?.uid]);
+    return () => { active = false; unsubscribe(); };
+  }, [uid]);
 
+  const { byDay, loading, error } = !uid ? disabledState : state.uid === uid ? state : pendingState;
   const summary = useMemo(() => summarizeC2SkillProgress(byDay), [byDay]);
 
-  return { byDay, summary, loading };
+  return { byDay, summary, loading, error };
 };
 
 export default useC2CourseProgress;
