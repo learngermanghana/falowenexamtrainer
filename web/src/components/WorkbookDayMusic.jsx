@@ -34,11 +34,11 @@ export const normalizeWorkbookSong = (track, level, day, program = "german") => 
 
 const listenLinkFor = (song) => song.language === "Swahili"
   ? `https://music.falowen.app/song/${song.id}`
-  : song.autoDiscovered
+  : song.autoDiscovered || song.id.startsWith("r2-")
   ? `https://music.falowen.app/?track=${encodeURIComponent(song.id)}`
   : `https://music.falowen.app/music/songs/${song.id}.html`;
 
-export default function WorkbookDayMusic({ level, day, title = "", workbookId = "", learningMode = "tutor", hideLegacyNotes = false, compact = false, program = "german" }) {
+export default function WorkbookDayMusic({ level, day, title = "", workbookId = "", learningMode = "tutor", hideLegacyNotes = false, compact = false, program = "german", preferredTrackId = "" }) {
   const isSwahili = program === "swahili";
   const courseLevel = String(level || "").trim().toUpperCase();
   const lessonDay = Number(day);
@@ -92,7 +92,10 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
         combined.set(song.id, song);
         if (song.objectKey) paths.add(song.objectKey);
       }
-      const sorted = [...combined.values()];
+      const preferred = combined.get(preferredTrackId);
+      const sorted = preferred
+        ? [preferred, ...[...combined.values()].filter(song => song.id !== preferred.id)]
+        : [...combined.values()];
       setArtwork(covers.status === "fulfilled" ? covers.value : null);
       setStories(descriptions.status === "fulfilled" ? descriptions.value : null);
       setSongs(sorted);
@@ -104,7 +107,7 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
       setState(curated.status === "rejected" && (isSwahili || discovered.status === "rejected") ? "error" : "ready");
     }).catch(() => { if (!controller.signal.aborted) setState("error"); });
     return () => controller.abort();
-  }, [courseLevel, lessonDay, valid, isSwahili, program]);
+  }, [courseLevel, lessonDay, valid, isSwahili, program, preferredTrackId]);
 
   const chosen = useMemo(() => songs.find(song => song.id === selectedId) || null, [songs, selectedId]);
 

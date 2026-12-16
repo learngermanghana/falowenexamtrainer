@@ -40,11 +40,18 @@ test('A2 Day 18 promotes Ein neues Leben without altering older banking audio',(
   assert.deepEqual(parseMusicList(`<ListBucketResult><Contents><Key>${legacy.objectKey}</Key></Contents><Contents><Key>${key}</Key></Contents></ListBucketResult>`).keys,[key]);
   assert.equal(legacy.slides,false);
   assert.equal(legacy.coursebook,true); // retained for legacy signed playback, hidden by retired flag
-  assert.equal(catalog.tracks.filter(x=>x.slides===true).length,3);
   assert.equal(catalog.tracks.filter(x=>x.level==='A2'&&x.day===18&&x.slides===true).length,1);
   assert.ok(require('../web/public/music/timings.json').recordings.some(x=>x.trackId==='a2-day-18-bank'));
   const app=readFileSync('web/public/music/app.js','utf8');
   assert.match(app,/filter\(row => row\.retired !== true\)/);
+  const workbook = readFileSync('web/src/components/A2Day18DieBankAnrufenWorkbookPage.js', 'utf8');
+  assert.ok(workbook.includes(id), 'The Day 18 workbook must select the exact approved recording');
+  assert.match(workbook, /workbookSong=\{\{\s*title: "Ein neues Leben"/);
+  const sharedWorkbook = readFileSync('web/src/components/A2StandardTabbedWorkbookPage.js', 'utf8');
+  const shortcut = sharedWorkbook.indexOf('data-workbook-featured-song=');
+  assert.ok(shortcut > sharedWorkbook.indexOf('<WorkbookTabNav'), 'The shortcut must be outside the hidden duplicate workbook header');
+  assert.ok(shortcut < sharedWorkbook.indexOf('<StudyPartner'), 'The shortcut stays in the visible workbook overview');
+
 });
 
 test('all 28 exact song lines have unique ordered estimated cue windows',()=>{

@@ -82,6 +82,21 @@ describe("A2/B1 optional Music tab", () => {
     expect(document.querySelector("[data-music-audio]")?.getAttribute("src")).toBe(current.audioUrl);
   });
 
+  test("the Day 18 workbook defaults to the approved track and opens its real Music link", async () => {
+    const other = { ...day18, id: "r2-a2-day-18-other", title: "Another optional song",
+      objectKey: "music/a2/day-18/Another song.mp3",
+      audioUrl: "https://www.falowen.app/api/music?track=r2-a2-day-18-other" };
+    const id = "r2-a2-day-18-b64_RWluIG5ldWVzIExlYmVuLm1wMw";
+    const current = { ...day18, id, title: "Ein neues Leben",
+      objectKey: "music/a2/day-18/Ein neues Leben.mp3",
+      audioUrl: "https://www.falowen.app/api/music?track=" + id };
+    setFetch({ catalog: [other, current], discovered: [] });
+    render(<WorkbookDayMusic level="A2" day={18} preferredTrackId={id} />);
+    expect(await screen.findByRole("heading", { name: "Ein neues Leben" })).toBeInTheDocument();
+    expect(document.querySelector("[data-music-audio]")).toHaveAttribute("src", current.audioUrl);
+    expect(screen.getByRole("link", { name: /Open this song/ })).toHaveAttribute("href", "https://music.falowen.app/?track=" + id);
+  });
+
   test("B1 day 19 shows only a matching discovered song, without inventing lyrics", async () => {
     const b1 = { ...day19, id: "r2-b1-day-19-speaking", title: "B1 Learning song",
       level: "B1", objectKey: "music/b1/day-19/speaking.mp3",
