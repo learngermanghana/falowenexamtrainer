@@ -91,3 +91,35 @@ export function saveCoursePreference(uid, course, allowed = []) {
     return false;
   }
 }
+
+// Admissions offers describe programmes not already recorded on the account,
+// not merely the current Campus view or the subset with access today.
+export function getAdditionalProgrammeOffer({ accountProfile, studentProfile, courseOptions = [] } = {}) {
+  const profile = accountProfile || studentProfile;
+  if (!profile) return null;
+
+  const toCourse = value => {
+    const program = normalizeProgram(value);
+    if (program === "deutsch") return "german";
+    if (program === "kiswahili") return "swahili";
+    return COURSE_PROGRAMS.includes(program) ? program : null;
+  };
+  const primary = profile.isSecondaryCourse ? profile.primaryProgram : profile.program;
+  const knownCurrent = toCourse(primary) || toCourse(studentProfile?.program);
+  const ledgerPrograms = (studentProfile?.levelBillingEnrollments || []).map(row => toCourse(row?.program)).filter(Boolean);
+  if (normalizeProgram(primary) && !knownCurrent && !ledgerPrograms.length) return null;
+  const recorded = new Set([
+    ...(Array.isArray(courseOptions) ? courseOptions : []),
+    profile.program,
+    profile.primaryProgram,
+    profile.secondaryProgram,
+    studentProfile?.program,
+    ...Object.entries(profile.coursePlacements || {}).filter(([, placement]) => !!placement).map(([program]) => program),
+    ...ledgerPrograms,
+  ].map(toCourse).filter(Boolean));
+  // Older German profiles may not have a programme field at all.
+  // A secondary view must never turn its programme into the account default.
+  if (!normalizeProgram(primary)) recorded.add("german");
+  if (recorded.size !== 1) return null;
+  return COURSE_PROGRAMS.find(program => !recorded.has(program)) || null;
+}

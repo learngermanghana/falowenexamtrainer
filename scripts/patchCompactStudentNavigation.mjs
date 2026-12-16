@@ -111,7 +111,7 @@ if (!app.includes('className="app-header app-header--compact"')) {
                   </select>
                 </label>
                 {courseSelector}
-                <button type="button" className="profile-menu__action" onClick={() => navigate("/campus/account")}>
+                <button type="button" className="profile-menu__action" onClick={() => navigate("/campus/account?tab=connectedAccounts")}>
                   Account settings
                 </button>
                 <button type="button" className="profile-menu__action profile-menu__logout" onClick={logout}>

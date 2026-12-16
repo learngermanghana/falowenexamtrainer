@@ -288,7 +288,8 @@ const PublicStudentGuidePage = () => {
       <section style={cardStyle}>
         <h2 style={{ margin: 0 }}>Account</h2>
         <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 7, lineHeight: 1.65 }}>
-          <li><RouteLink href="/campus/account?tab=studentData">Student Data</RouteLink> — profile and student information.</li>
+          <li><RouteLink href="/campus/account?tab=studentData">Student Data</RouteLink> — profile and learning preferences.</li>
+          <li><RouteLink href="/campus/account?tab=connectedAccounts">Connected accounts</RouteLink> — additional ways to sign in to the same Falowen account.</li>
           <li><RouteLink href="/campus/account?tab=notifications">Notifications</RouteLink> — notification settings.</li>
           <li><RouteLink href="/campus/account?tab=billing">Billing</RouteLink> — tuition, balance, payment history and available receipts.</li>
           <li><RouteLink href="/campus/account?tab=upgrade">Upgrade</RouteLink> — next-level upgrade eligibility. Outstanding balances can block an upgrade.</li>
