@@ -22,6 +22,7 @@ const RETIRED_MUSIC_KEYS = new Set([
   'music/a2/day-14/Pläne für mein Leben.mp3',
   'music/a1/day-04/Meine Nummer, meine Adresse.mp3',
 ]);
+const CATALOG_RETIRED_KEYS = new Set(catalog.tracks.filter(track => track.retired === true).map(track => track.objectKey).filter(Boolean));
 const OBJECT_KEY = /^music\/(a1|a2|b1|b2|c1|c2)\/day-(0[1-9]|1[0-9]|2[0-8])\/([^/\\\u0000-\u001f\u007f]{1,150})\.(mp3)$/i;
 const AUTO_ID = /^r2-(a1|a2|b1|b2|c1|c2)-day-(0[1-9]|1[0-9]|2[0-8])-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const enc = value => encodeURIComponent(String(value)).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
@@ -117,7 +118,7 @@ function parseMusicList(xml) {
     const m=part.match(/<Key>([\s\S]*?)<\/Key>/);
     if (m) {
       const key=unescapeXml(m[1]);
-      if (musicTrackFromKey(key)) keys.push(key);
+      if (!CATALOG_RETIRED_KEYS.has(key) && musicTrackFromKey(key)) keys.push(key);
     }
   }
   const more=/<IsTruncated>\s*true\s*<\/IsTruncated>/i.test(xml);

@@ -11,7 +11,7 @@ const SONG_ID = /^[a-zA-Z0-9_-]{1,245}$/;
 const LEVELS = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
 
 export const normalizeWorkbookSong = (track, level, day, program = "german") => {
-  if (!track || !SONG_ID.test(String(track.id || ""))) return null;
+  if (!track || track.retired === true || !SONG_ID.test(String(track.id || ""))) return null;
   if (track.level !== level || Number(track.day) !== day || track.coursebook !== true) return null;
   if (program === "swahili" ? track.language !== "Swahili" : !track.autoDiscovered && track.approved !== true) return null;
   const objectKey = String(track.objectKey || "");
@@ -78,9 +78,14 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
         ? (Array.isArray(curated.value?.tracks) ? curated.value.tracks : []) : [];
       const dynamic = discovered.status === "fulfilled" && discovered.value?.ok
         ? (Array.isArray(discovered.value.tracks) ? discovered.value.tracks : []) : [];
+      // A retired catalog recording must not return under an auto-discovered R2 ID.
+      const retired = [...pinned, ...dynamic].filter(track => track?.retired === true);
+      const retiredIds = new Set(retired.map(track => track.id).filter(Boolean));
+      const retiredKeys = new Set(retired.map(track => track.objectKey).filter(Boolean));
       const combined = new Map();
       const paths = new Set();
       for (const track of [...pinned, ...dynamic]) {
+        if (retiredIds.has(track?.id) || retiredKeys.has(track?.objectKey)) continue;
         const song = normalizeWorkbookSong(track, courseLevel, lessonDay, program);
         if (!song || combined.has(song.id)) continue;
         if (song.objectKey && paths.has(song.objectKey)) continue;

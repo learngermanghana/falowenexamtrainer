@@ -64,6 +64,24 @@ describe("A2/B1 optional Music tab", () => {
     expect(screen.queryByText(/Check answers/)).toBeNull();
   });
 
+  test("A2 Day 18 shows only the current recording even when R2 returns the retired song", async () => {
+    const retired = { ...day18, title: "Die Karte funktioniert nicht", retired: true,
+      objectKey: "music/a2/day-18/die-karte-funktioniert-nicht.mp3" };
+    const alias = { ...retired, retired: false, autoDiscovered: true, approved: false,
+      id: "r2-a2-day-18-die-karte-funktioniert-nicht",
+      audioUrl: "https://www.falowen.app/api/music?track=r2-a2-day-18-die-karte-funktioniert-nicht" };
+    const current = { ...day18, id: "r2-a2-day-18-b64_RWluIG5ldWVzIExlYmVuLm1wMw",
+      title: "Ein neues Leben", objectKey: "music/a2/day-18/Ein neues Leben.mp3",
+      audioUrl: "https://www.falowen.app/api/music?track=r2-a2-day-18-b64_RWluIG5ldWVzIExlYmVuLm1wMw" };
+    expect(normalizeWorkbookSong(retired, "A2", 18)).toBeNull();
+    setFetch({ catalog: [retired, current], discovered: [alias, current, day19] });
+    render(<WorkbookDayMusic level="A2" day={18} />);
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Ein neues Leben" })).toBeTruthy());
+    expect(screen.queryByRole("combobox", { name: "Choose lesson song" })).toBeNull();
+    expect(screen.queryByText("Die Karte funktioniert nicht")).toBeNull();
+    expect(document.querySelector("[data-music-audio]")?.getAttribute("src")).toBe(current.audioUrl);
+  });
+
   test("B1 day 19 shows only a matching discovered song, without inventing lyrics", async () => {
     const b1 = { ...day19, id: "r2-b1-day-19-speaking", title: "B1 Learning song",
       level: "B1", objectKey: "music/b1/day-19/speaking.mp3",
