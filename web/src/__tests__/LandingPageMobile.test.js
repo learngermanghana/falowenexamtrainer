@@ -57,7 +57,9 @@ describe("Falowen current seven-slide public homepage and iPhone navigation", ()
       expect(courses.getByRole("link",{name:level.toUpperCase()})).toHaveAttribute("href",`/learn-german-${level}`);
       expect(exams.getByRole("link",{name:level.toUpperCase()})).toHaveAttribute("href",`/goethe-${level}-preparation`);
     }
-    expect(screen.getByRole("link",{name:/WhatsApp/i})).toHaveAttribute("href","https://wa.me/233205706589");
+    expect(screen.getByRole("link",{name:/^Questions\? Chat with us on WhatsApp/})).toHaveAttribute("href","https://wa.me/233205706589");
+    expect(screen.getByRole("link",{name:"Chat with us on WhatsApp"})).toHaveAttribute("href","https://wa.me/233205706589");
+    expect(screen.queryByRole("button",{name:/Questions\? Ask us/})).not.toBeInTheDocument();
     expect(screen.queryByText(/★★★★★/)).not.toBeInTheDocument();
   });
 
