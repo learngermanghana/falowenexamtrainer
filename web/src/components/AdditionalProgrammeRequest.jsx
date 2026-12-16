@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
-import { enrolledCourses } from "../utils/courseEnrollment";
+import { getAdditionalProgrammeOffer } from "../utils/courseEnrollment";
 
 /**
  * This is an admissions request, not a second enrollment or a payment.
@@ -9,18 +9,17 @@ import { enrolledCourses } from "../utils/courseEnrollment";
  * separate coursePlacements entry before the course switcher grants access.
  */
 export default function AdditionalProgrammeRequest() {
-  const { studentProfile, courseOptions, saveStudentProfile } = useAuth();
+  const { studentProfile, accountProfile, courseOptions, saveStudentProfile } = useAuth();
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const allowed = Array.isArray(courseOptions) ? courseOptions : enrolledCourses(studentProfile);
-  const missingCourse = ["german", "swahili"].find(program => !allowed.includes(program));
+  const [submitted, setSubmitted] = useState("");
+  const missingCourse = getAdditionalProgrammeOffer({ accountProfile, studentProfile, courseOptions });
   const alreadyRequested = String(studentProfile?.additionalProgrammeInterest || "").toLowerCase();
   if (!studentProfile || !missingCourse || ["admin", "tutor"].includes(String(studentProfile.role || "").toLowerCase())) {
     return null;
   }
-  const pending = alreadyRequested === missingCourse || submitted;
+  const pending = alreadyRequested === missingCourse || submitted === missingCourse;
   const courseName = t(`signup.programs.${missingCourse}`);
   const request = async () => {
     if (saving || pending) return;
@@ -28,7 +27,7 @@ export default function AdditionalProgrammeRequest() {
     setError("");
     try {
       await saveStudentProfile({ additionalProgrammeInterest: missingCourse });
-      setSubmitted(true);
+      setSubmitted(missingCourse);
     } catch {
       setError(t("enrollmentRequest.error"));
     } finally {

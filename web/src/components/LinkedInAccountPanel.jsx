@@ -36,8 +36,7 @@ export default function LinkedInAccountPanel({ user }) {
     finally { setBusy(false); }
   }
 
-  return <section aria-label="Connected accounts" style={{ borderTop: "1px solid #e2e8f0", paddingTop: 16, marginTop: 16, display: "grid", gap: 8 }}>
-    <h3 style={{ margin: 0, fontSize: 16 }}>Connected accounts</h3>
+  return <section aria-label="LinkedIn sign-in" style={{ borderTop: "1px solid #e2e8f0", paddingTop: 16, marginTop: 16, display: "grid", gap: 8 }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
       <div>
         <strong>LinkedIn</strong>

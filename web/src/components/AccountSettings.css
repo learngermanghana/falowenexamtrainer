@@ -78,3 +78,10 @@
   .fw-account[data-billing-active="true"] .fw-account-header h1 { margin-top: 6px; font-size: 24px; }
   .fw-account[data-billing-active="true"] .fw-account-billing { gap: 10px; }
 }
+
+.fw-account-subnav { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+.fw-account-subnav button { min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+.fw-account-subnav button[aria-current], .fw-account-subnav button:hover { background:#edf4ee; border-color:#aac9b7; color:#196446; }
+.fw-account-connection { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:16px; margin-top:16px; }
+.fw-account-connection p { margin:4px 0 0; }
+.fw-account-connection-notice { flex-basis:100%; }

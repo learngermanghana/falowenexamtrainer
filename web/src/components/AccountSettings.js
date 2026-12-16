@@ -13,6 +13,7 @@ import { managedUpgradeState, verifiedLevelBalance } from "../utils/levelUpgrade
 import MyCoursesPanel from "./MyCoursesPanel";
 import StudentDocumentsPanel from "./StudentDocumentsPanel";
 import LinkedInAccountPanel from "./LinkedInAccountPanel";
+import GoogleAccountPanel from "./GoogleAccountPanel";
 import AdditionalProgrammeRequest from "./AdditionalProgrammeRequest";
 import ClassParticipationCard from "./ClassParticipationCard";
 import { isPaymentsEnabled } from "../lib/featureFlags";
@@ -88,12 +89,15 @@ const AccountSettings = () => {
   const activeTab = ["studentData", "participation", "billing", "upgrade", "deleteAccount"].includes(requestedTab)
     ? (isSwahili && ["participation", "upgrade"].includes(requestedTab)) || (isSecondaryCourse && requestedTab === "upgrade")
       ? "studentData" : requestedTab
-    : requestedTab === "ai" ? "ai" : requestedTab === "documents" ? "documents" : requestedTab === "courses" ? "courses" : "studentData";
+    : requestedTab === "ai" ? "ai" : requestedTab === "documents" ? "documents" : requestedTab === "courses" ? "courses" : requestedTab === "connectedAccounts" ? "connectedAccounts" : "studentData";
+  const studentDataView = new URLSearchParams(location.search).get("section") === "preferences" ? "preferences" : "profile";
 
-  const selectAccountTab = (tabKey) => {
+  const selectAccountTab = (tabKey, section) => {
     const params = new URLSearchParams(location.search);
     if (tabKey === "billing") params.delete("tab");
     else params.set("tab", tabKey);
+    if (tabKey === "studentData" && section === "preferences") params.set("section", section);
+    else params.delete("section");
     const nextSearch = params.toString();
     const nextUrl =
       location.pathname +
@@ -697,6 +701,7 @@ const AccountSettings = () => {
           { key: "billing", label: "Billing / Pay tuition" },
           { key: "courses", label: "My courses" },
           { key: "studentData", label: t("accountSettings.tabs.studentData") },
+          { key: "connectedAccounts", label: t("accountSettings.tabs.connectedAccounts", "Connected accounts") },
           { key: "ai", label: "AI permission" },
           { key: "documents", label: "Documents" },
           { key: "upgrade", label: t("accountSettings.tabs.upgrade") },
@@ -714,7 +719,7 @@ const AccountSettings = () => {
         </nav>
       </aside>
       <div className="fw-account-content">
-        {activeTab!=="billing" && activeTab !== "ai" && !isSecondaryCourse && studentProfile && (
+        {activeTab === "courses" && !isSecondaryCourse && (
           <p>Course type <strong>{getCourseType(studentProfile) === "exam_preparation" ? "Exam preparation" : "Full course"}</strong>{" "}
             <Link to="/mock/account">Manage course type</Link>
           </p>
@@ -724,6 +729,15 @@ const AccountSettings = () => {
       {activeTab === "studentData" ? (
       <section style={styles.card}>
         <h2 style={styles.sectionTitle}>{t("accountSettings.studentData.title")}</h2>
+        <nav className="fw-account-subnav" aria-label={t("accountSettings.tabs.studentData")}>
+          <button type="button" aria-current={studentDataView === "profile" ? "page" : undefined} onClick={() => selectAccountTab("studentData", "profile")}>
+            {t("accountSettings.studentData.profileTab", "Profile")}
+          </button>
+          <button type="button" aria-current={studentDataView === "preferences" ? "page" : undefined} onClick={() => selectAccountTab("studentData", "preferences")}>
+            {t("accountSettings.studentData.preferencesTab", "Learning preferences")}
+          </button>
+        </nav>
+        {studentDataView === "profile" ? <>
         <p style={styles.helperText}>{t("accountSettings.studentData.subtitle")}</p>
         <div style={{ ...styles.card, margin: "8px 0 10px" }}>
           <div style={styles.metaRow}><span>{t("accountSettings.studentData.fields.name")}</span><strong>{studentProfile?.name || user?.displayName || "–"}</strong></div>
@@ -735,6 +749,15 @@ const AccountSettings = () => {
           <div style={styles.metaRow}><span>{t("accountSettings.studentData.fields.location")}</span><strong>{studentProfile?.emailLocation || studentProfile?.location || studentProfile?.country || "–"}</strong></div>
         </div>
 
+        <h3 style={{ marginTop: 0 }}>{t("accountSettings.studentData.profileChanges", "Profile changes")}</h3>
+        <p style={styles.helperText}>{t("accountSettings.profile.adminManaged")}</p>
+        <a href={supportMailTo} style={{ ...styles.secondaryButton, display: "inline-block", textDecoration: "none", marginBottom: 10 }}>
+          {t("accountSettings.profile.requestChange")}
+        </a>
+        <p style={{ ...styles.helperText, margin: 0 }}>
+          {t("accountOverview.biographyNotice")}
+        </p>
+        </> : <>
         <h3>Class time zone preference</h3>
         <label style={{ display: "grid", gap: 6 }}>Show class times in
           <select value={displayTimezone} onChange={event => { const value = event.target.value; if (saveClassDisplayZone(value)) { setDisplayTimezone(value); setTimezoneNotice("Saved on this device."); } else setTimezoneNotice("Could not save this preference on this device."); }}>
@@ -748,15 +771,16 @@ const AccountSettings = () => {
         <AdditionalProgrammeRequest />
         {studentProfile?.coursePlacementPending && <p role="status" style={{ color: "#92400e" }}>{t("enrollmentRequest.placementPending")}</p>}
 
-        <h3 style={{ marginTop: 0 }}>{t("accountSettings.profile.title")}</h3>
-        <p style={styles.helperText}>{t("accountSettings.profile.adminManaged")}</p>
-        <a href={supportMailTo} style={{ ...styles.secondaryButton, display: "inline-block", textDecoration: "none", marginBottom: 10 }}>
-          {t("accountSettings.profile.requestChange")}
-        </a>
-        <p style={{ ...styles.helperText, margin: 0 }}>
-          {t("accountOverview.biographyNotice")}
-        </p>
-        <LinkedInAccountPanel user={user} />
+        </>}
+      </section>
+      ) : null}
+
+      {activeTab === "connectedAccounts" ? (
+      <section style={styles.card} aria-labelledby="connected-accounts-title">
+        <h2 id="connected-accounts-title" style={styles.sectionTitle}>{t("accountSettings.tabs.connectedAccounts", "Connected accounts")}</h2>
+        <p style={styles.helperText}>{t("accountSettings.connections.description", "Add another way to sign in to the same Falowen account.")}</p>
+        <GoogleAccountPanel key={user?.uid} user={user} />
+        <LinkedInAccountPanel key={user?.uid} user={user} />
       </section>
       ) : null}
 
