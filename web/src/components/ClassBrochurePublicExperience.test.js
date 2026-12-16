@@ -21,7 +21,7 @@ describe("public class brochure experience", () => {
         germanLevels: "A1–C2",
         examPassHeadline: "High exam pass rate",
         mapsUrl: "https://maps.app.goo.gl/CPYX7uCj9YSELc1Q9",
-        classroomImage: "/classes/llea-classroom.jpg",
+        classroomImage: "/classes/classroom/falowen-classroom-awoshie.jpg",
         links: expect.objectContaining({
           blog: "https://blog.falowen.app",
           linkedin: "https://www.linkedin.com/in/learngermanghana/",
@@ -285,7 +285,7 @@ describe("public class brochure experience", () => {
     expect(unifiedStyles).toContain('.uc-grid');
     expect(unifiedStyles).toContain('@media(max-width:520px)');
     expect(design).not.toContain("fetch(");
-    expect(styles).toContain('/classes/llea-classroom.jpg');
+    expect(styles).toContain('/classes/classroom/falowen-classroom-awoshie.jpg');
     expect(styles).toContain('@media (max-width: 700px)');
     expect(styles).toContain('.figma-class-landing');
     const leadCapture = publicClassFile("class-leads.js");

@@ -67,7 +67,7 @@ describe("public SEO architecture", () => {
     expect(page.match(/<h1\b/g)).toHaveLength(1);
     expect(page).toContain('href="/classes/?language=german&amp;level=A1"');
     expect(page).toContain('href="/exam-practice/a1"');
-    expect(page).toContain('src="/classes/llea-classroom.jpg"');
+    expect(page).toContain('src="/classes/classroom/falowen-classroom-awoshie.jpg"');
     expect(page).not.toContain("falowen-startup");
     expect(page).not.toMatch(/<script[^>]+src=/);
   });

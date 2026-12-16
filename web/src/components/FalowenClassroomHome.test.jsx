@@ -19,6 +19,11 @@ test("displays six bundled photos, direct signup actions, and the existing learn
     const asset = path.resolve(__dirname, "../../public", image.getAttribute("src").slice(1));
     expect(fs.existsSync(asset)).toBe(true);
   });
+  expect(container.querySelector(".classroom-mosaic-main img")).toHaveAttribute("srcSet", "/classes/classroom/falowen-class-hero-720.webp 720w, /classes/classroom/falowen-class-hero.webp 1400w");
+  const mobileHero = path.resolve(__dirname, "../../public/classes/classroom/falowen-class-hero-720.webp");
+  expect(fs.statSync(mobileHero).size).toBeLessThan(70_000);
+  expect(container.querySelectorAll(".classroom-mode-photo img")[1]).toHaveAttribute("src", "/classes/classroom/falowen-live-german.webp");
+  expect(container.querySelectorAll(".classroom-mode-photo img")[2]).toHaveAttribute("src", "/classes/classroom/lesson-design-preview.webp");
   expect(screen.getByText("Lesson design preview")).toBeInTheDocument();
   fireEvent.click(screen.getAllByRole("link", { name: /Start 7-day free trial/ })[0]);
   fireEvent.click(screen.getAllByRole("link", { name: /Start 7-day free trial/ })[1]);

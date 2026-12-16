@@ -8,9 +8,10 @@ describe("Falowen class brochure download", () => {
   test("loads the dedicated brochure PDF generator instead of calling window.print directly", () => {
     const indexSource = publicClassFile("index.html");
 
-    expect(indexSource).toContain('id="downloadBrochureButton"');
+    expect(publicClassFile("brochure-download-visible.js")).toContain('button.id = "downloadBrochureButton"');
+    expect(publicClassFile("unified-catalogue.js")).toContain('download.id="downloadBrochureButton"');
     expect(indexSource).toContain('src="/classes/brochure-download.js');
-    expect(indexSource).toContain('src="/classes/brochure-download-visible.js');
+    expect(indexSource).toContain("/classes/brochure-download-visible.js");
     expect(indexSource).not.toContain('onclick="window.print()"');
     expect(indexSource.indexOf("brochure-download-visible.js")).toBeGreaterThan(
       indexSource.indexOf("brochure-download.js"),
@@ -41,7 +42,7 @@ describe("Falowen class brochure download", () => {
     expect(source).toContain("LLEA classroom · Awoshie, Accra");
     expect(source).toContain('const DEFAULT_WHATSAPP = "233241113054"');
     expect(source).not.toContain("233205706589");
-    const classroomImage = path.join(__dirname, "../../public/classes/llea-classroom.jpg");
+    const classroomImage = path.join(__dirname, "../../public/classes/classroom/falowen-classroom-awoshie.jpg");
     expect(fs.existsSync(classroomImage)).toBe(true);
     expect(fs.statSync(classroomImage).size).toBeGreaterThan(50000);
     expect(fs.statSync(classroomImage).size).toBeLessThan(200000);

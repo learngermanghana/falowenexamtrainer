@@ -127,7 +127,7 @@ test("shared visitor-guide links preserve class and lead context without authent
 test("shared academy profile contains the current team, teaching media and public links", () => {
   const profile = JSON.parse(read("web/src/data/publicAcademyProfile.json"));
 
-  assert.equal(profile.classroomImage, "/classes/llea-classroom.jpg");
+  assert.equal(profile.classroomImage, "/classes/classroom/falowen-classroom-awoshie.jpg");
   assert.equal(profile.admissionsUpdatedAt, "2026-10-01");
   assert.equal(profile.links.blog, "https://blog.falowen.app");
   assert.equal(profile.links.linkedin, "https://www.linkedin.com/in/learngermanghana/");
@@ -156,10 +156,10 @@ test("shared academy profile contains the current team, teaching media and publi
   assert.equal(profile.teachingGallery.length, 2);
 
   [
-    "web/public/classes/llea-classroom.jpg",
+    "web/public/classes/classroom/falowen-classroom-awoshie.jpg",
     "web/public/classes/media/classroom.png",
     "web/public/classes/media/felix-asadu.png",
-    "web/public/classes/media/felix-zoom.png",
+    "web/public/classes/classroom/falowen-live-german.webp",
     "web/public/classes/media/sabina-michel.png",
     "web/public/classes/media/sabina-teaching.png",
     "web/public/classes/media/ruth-ndekiro-shao.webp",

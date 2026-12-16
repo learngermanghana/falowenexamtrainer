@@ -72,7 +72,7 @@
       ]
     },
     "mapsUrl": "https://maps.app.goo.gl/CPYX7uCj9YSELc1Q9",
-    "classroomImage": "/classes/llea-classroom.jpg"
+    "classroomImage": "/classes/classroom/falowen-classroom-awoshie.jpg"
   },
   "curriculumByLevel": {
     "A1": {
@@ -536,7 +536,7 @@
     "overview": "Learn Language Education Academy has supported German learners since 2022 with structured teaching, assignments and exam preparation.",
     "locationLabel": "Awoshie, Accra, Ghana",
     "mapsUrl": "https://maps.app.goo.gl/CPYX7uCj9YSELc1Q9",
-    "classroomImage": "/classes/llea-classroom.jpg",
+    "classroomImage": "/classes/classroom/falowen-classroom-awoshie.jpg",
     "links": {
       "website": "https://www.falowen.app",
       "blog": "https://blog.falowen.app",
@@ -574,7 +574,7 @@
     "teachingGallery": [
       {
         "title": "Felix teaching online",
-        "image": "/classes/media/felix-zoom.png",
+        "image": "/classes/classroom/falowen-live-german.webp",
         "caption": "Live online German teaching with LLEA."
       },
       {

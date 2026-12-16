@@ -68,7 +68,7 @@ describe("Falowen public marketing redesign", () => {
     expect(landing).not.toContain('className="falowen-home-support"');
     expect(landing).not.toContain('className="falowen-home-hybrid"');
     expect(landing).toContain("falowen-home-reviews-intro");
-    expect(read("./FalowenClassroomHome.jsx")).toContain("ghana-classroom.webp");
+    expect(read("./FalowenClassroomHome.jsx")).toContain("falowen-class-hero.webp");
     expect(landing).toContain("FOOTER_LINKS");
     expect(landing).toContain("falowen-home-nav-links");
     expect(read("./FalowenHomepageCarousel.js")).toContain("View German classes");

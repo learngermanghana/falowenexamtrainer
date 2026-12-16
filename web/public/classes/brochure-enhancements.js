@@ -86,7 +86,7 @@
       overview: "Learn Language Education Academy has supported German learners since 2022 with structured teaching, assignments and exam preparation.",
       locationLabel: "Awoshie, Accra, Ghana",
       mapsUrl: "https://maps.app.goo.gl/CPYX7uCj9YSELc1Q9",
-      classroomImage: "/classes/llea-classroom.jpg",
+      classroomImage: "/classes/classroom/falowen-classroom-awoshie.jpg",
       links: {
         blog: "https://blog.falowen.app",
         linkedin: "https://www.linkedin.com/in/learngermanghana/",
