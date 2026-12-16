@@ -1200,9 +1200,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       const trimmedText = form.submissionText.trim();
       if (!form.assignmentTitle || !trimmedText || !db || !user?.uid) return { ok: false, reason: "missing" };
 
-      // A1-8 accepts tutor review even when the learner declines AI assessment.
+      // A1-7 and A1-8 accept tutor review without current AI permission.
       // The server worker independently checks permission before any AI processing.
-      if (statusLabel !== "draft" && !(selectedAssignmentLevel === "A1" && (selectedCanonicalAssignmentKey || selectedAssignmentId) === "A1-8")) {
+      if (statusLabel !== "draft" && !(selectedAssignmentLevel === "A1" && ["A1-7", "A1-8"].includes(selectedCanonicalAssignmentKey || selectedAssignmentId))) {
         await requireAiSubmissionPermission(user);
       }
       await ensureCourseSubmissionAccess(user, { force: statusLabel !== "draft" });

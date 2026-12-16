@@ -9,7 +9,7 @@ A1 tutor workbooks use `web/src/components/A1TutorMarkedWorkbookShell.js` and le
 
 ### A1 Day 11 Understanding Time submissions
 
-The A1-7 first submission saves the work and its lock in one batch. If Firestore explicitly denies the save, the form refreshes sign-in and course access, verifies the saved assessment permission, checks for an existing lock, and retries at most once. It does not retry an uncertain network or post-save verification result. Authentication, course access, and assessment consent remain separate checks. No rules, marks, answer keys, or consent choices are changed by recovery.
+The A1-7 first submission saves the work and its lock in one batch. Like A1-8, a signed-in learner with verified A1 access can submit for human tutor review even without current AI permission. The Admin worker checks current permission before any automatic assessment and sends unconsented work to human review without assigning a score. Other assignment and edit permissions are unchanged. If Firestore explicitly denies the A1-7 save, the form refreshes sign-in and course access, checks for an existing lock, and retries at most once. It does not replay an uncertain network or post-save verification result. Deploy the Admin worker before releasing the composed Firestore rules. Historical results lookup is separate from submission; repeated DOM updates cannot start overlapping checks or re-query the same workbook within one minute of completion.
 
 ## Assessment changes
 - Edit the learner-facing original task definition.
