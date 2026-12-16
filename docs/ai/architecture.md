@@ -330,3 +330,5 @@ Games, workbooks and confirmation toasts use the shared browser feedback synthes
 ## Campus access after a fully paid contract ends
 
 A matching, ended course opens a limited Campus view: the Course Book and Exams Room stay visible and locked, while Music, Books, Results, Account and Games remain available. A separate paid exam subscription remains subject to its existing verification. Payment, staff and enrollment checks continue to gate paid activities. A student may contact Falowen from My courses to arrange an extension on their existing account. This does not collect payment or extend access automatically. Staff work uses the existing level enrollment and preserves score and certificate records.
+
+Explicitly dated, verified complimentary enrollments also use the Campus lock once expired, except institutional cohorts on their separate access flow. Complimentary expiry does not qualify for the paid-extension action.
