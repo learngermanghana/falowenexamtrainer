@@ -45,5 +45,9 @@ jobs:
           node --check functions/functionz/bookCommerce.js
           node --test functions/__tests__/bookCommerce.test.js functions/__tests__/bookReceiptVerification.test.js
 
+      - name: Verify self-study checkout and signed webhook behavior without external payments
+        working-directory: functions
+        run: npx --no-install jest --runInBand --runTestsByPath functionz/__tests__/selfStudyCheckoutIntegration.test.js
+
       - name: Run Firebase emulator integration tests
         run: npm run test:integration
