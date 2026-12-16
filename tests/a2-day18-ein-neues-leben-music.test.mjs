@@ -47,6 +47,10 @@ test('A2 Day 18 promotes Ein neues Leben without altering older banking audio',(
   const workbook = readFileSync('web/src/components/A2Day18DieBankAnrufenWorkbookPage.js', 'utf8');
   assert.ok(workbook.includes(id), 'The Day 18 workbook must select the exact approved recording');
   assert.match(workbook, /workbookSong=\{\{\s*title: "Ein neues Leben"/);
+  const sharedWorkbook = readFileSync('web/src/components/A2StandardTabbedWorkbookPage.js', 'utf8');
+  const shortcut = sharedWorkbook.indexOf('data-workbook-featured-song=');
+  assert.ok(shortcut > sharedWorkbook.indexOf('<WorkbookTabNav'), 'The shortcut must be outside the hidden duplicate workbook header');
+  assert.ok(shortcut < sharedWorkbook.indexOf('<StudyPartner'), 'The shortcut stays in the visible workbook overview');
 
 });
 

@@ -217,16 +217,6 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
             <p style={{ ...styles.subtitle, margin: 0 }}>{writingRequired
               ? "Open Overview to see today’s activities."
               : (showHoeren ? "Today: Sprechen in class, then Lesen and Hören. Schreiben is not required." : "Today: Sprechen in class, then Lesen. Schreiben is not required.")} Choose a tab to switch sections.</p>
-            {workbookSong && attemptState !== "active" && displayedActiveTab === "overview"
-              && visibleTabs.some(tab => tab.key === "references") && !isTabLocked("references") ? (
-                <Link
-                  to={{ pathname: location.pathname, search: replaceLessonView(location.search, "music"), hash: location.hash }}
-                  state={location.state}
-                  style={{ color: "#1d4ed8", fontWeight: 700, width: "fit-content" }}
-                >
-                  Music (optional) · {workbookSong.title}
-                </Link>
-              ) : null}
             {inlineTeacherLecture ? (
               <details
                 data-a2-day15-teacher-lecture={Number(day) === 15 ? "true" : undefined}
@@ -275,6 +265,17 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
             ariaLabel={`A2 Day ${day} workbook sections`}
             renderLegacyGrammarPanel={false}
           />
+          {workbookSong && attemptState !== "active" && displayedActiveTab === "overview"
+            && visibleTabs.some(tab => tab.key === "references") && !isTabLocked("references") ? (
+              <Link
+                data-workbook-featured-song="true"
+                to={{ pathname: location.pathname, search: replaceLessonView(location.search, "music"), hash: location.hash }}
+                state={location.state}
+                style={{ color: "#1d4ed8", fontWeight: 700, width: "fit-content" }}
+              >
+                Music (optional) · {workbookSong.title}
+              </Link>
+            ) : null}
             {attemptState !== "active" && !["overview", "game", "submit", "sprechen"].includes(displayedActiveTab) && (
               <StudyPartner level="A2" key={assignmentKey} lesson={{ kind: "assignment", day, chapter: assignmentKey.startsWith("A2-") ? assignmentKey.slice(3) : chapter, title, assignmentKey }} section={({ references: "Lecture review and notes", grammar: "Grammar", sprechen: "Speaking practice", schreiben: "Writing preparation", lesen: "Reading preparation", hoeren: "Listening preparation", music: "Music" })[displayedActiveTab] || ""} />
             )}
