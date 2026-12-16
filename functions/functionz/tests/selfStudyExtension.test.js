@@ -47,7 +47,7 @@ test("a signed, amount-matched confirmation activates once without rewriting tui
  expect(f.ops).toHaveLength(2);
 });
 test("wrong amounts, ineligible source and cancelled identity never create access",async()=>{
- const event={reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
+ const event={domain:"live",reference:ref,status:"success",amount:35000,currency:"GHS",paid_at:new Date(time).toISOString()};
  const f=fixture();
  expect((await settleSelfStudyExtension({admin:f.admin,data:{...event,amount:35001},now:time})).status).toBe(400);
  expect(f.ops).toHaveLength(0);

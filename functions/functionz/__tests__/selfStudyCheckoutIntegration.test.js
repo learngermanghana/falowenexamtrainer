@@ -9,7 +9,7 @@ const path="students/"+studentId+"/levelEnrollments/"+courseId;
 const learner={uid,email:"extension-test@example.invalid",status:"paid",program:"german",level:"C1",contractEnd:"2026-12-14",className:"Synthetic C1"};
 const enrollment={studentId,program:"german",level:"C1",status:"completed",accessType:"paid",tuitionFee:3000,paid:3000,balanceDue:0,contractStart:"2026-05-15",contractEnd:"2026-12-14",className:"Synthetic C1"};
 const now=Date.parse("2026-12-16T14:00:00.000Z");
-const secret="fixture_signature_key_not_a_paystack_key";
+const secret="sk_live_Q";
 function mockDatabase(){
  const doc=path=>({path,id:path.split("/").pop(),collection:name=>collection(path+"/"+name),get:async()=>snap(path)});
  const snap=path=>({exists:mockRows.has(path),ref:doc(path),id:path.split("/").pop(),data:()=>mockRows.get(path)});
@@ -55,7 +55,7 @@ function request(url,{method="POST",body={},auth="learner",signature}={}){
  });
 }
 const base="/billing/self-study-extension";
-const payment=(reference,amount=35000)=>({event:"charge.success",data:{reference,amount,currency:"GHS",status:"success",paid_at:new Date(now).toISOString(),metadata:{purpose:"self_study_extension"}}});
+const payment=(reference,amount=35000)=>({event:"charge.success",data:{reference,amount,domain:"live",currency:"GHS",status:"success",paid_at:new Date(now).toISOString(),metadata:{purpose:"self_study_extension"}}});
 const sign=body=>crypto.createHmac("sha512",secret).update(JSON.stringify(body)).digest("hex");
 
 beforeEach(async()=>{
@@ -66,7 +66,12 @@ beforeEach(async()=>{
  process.env.PAYSTACK_SECRET=secret;process.env.SELF_STUDY_EXTENSION_CHECKOUT_ENABLED="true";
  jest.useFakeTimers({doNotFake:["setImmediate","clearImmediate","nextTick","setTimeout","clearTimeout"]});jest.setSystemTime(now);
  spy=jest.fn(async(url,args)=>{
-  if(url!=="https://api.paystack.co/transaction/initialize"||args.headers.Authorization!=="Bearer "+secret)throw Error("Unexpected fixture provider request");
+  if(args.headers.Authorization!=="Bearer "+secret)throw Error("Unexpected fixture provider key");
+  if(url.startsWith("https://api.paystack.co/transaction/verify/")) {
+   const reference=url.split("/").pop();
+   return {ok:true,status:200,json:async()=>({status:true,data:payment(reference).data})};
+  }
+  if(url!=="https://api.paystack.co/transaction/initialize")throw Error("Unexpected fixture provider request");
   const body=JSON.parse(args.body);
   expect(body.amount).toBe(35000);expect(body.currency).toBe("GHS");
   expect(body.metadata.purpose).toBe("self_study_extension");
@@ -102,6 +107,11 @@ test("quote, one checkout, signed webhook without browser return, exact access a
  const original=mockRows.get(path);
  const evt=payment(ref);
  expect((await request("/paystack/webhook",{body:evt,auth:null,signature:"bad"})).status).toBe(401);
+ const testEvent=payment(ref);testEvent.data.domain="test";
+ const noDomain=payment(ref);delete noDomain.data.domain;
+ for(const wrongMode of [testEvent,noDomain]){
+  expect((await request("/paystack/webhook",{body:wrongMode,auth:null,signature:sign(wrongMode)})).status).toBe(400);
+ }
  const wrong=payment(ref,34999);
  expect((await request("/paystack/webhook",{body:wrong,auth:null,signature:sign(wrong)})).status).toBe(400);
  expect(mockRows.get(path)).toEqual(original);
@@ -129,4 +139,28 @@ test("feature off and incorrect course eligibility never hit checkout",async()=>
  expect((await request(base+"/checkout",{body:{enrollmentId:courseId,confirm:true}})).status).toBe(409);
  expect(spy).not.toHaveBeenCalled();
  expect(mockWrites).toHaveLength(0);
+});
+
+test("a test key cannot offer or initialize a checkout even when the feature is enabled",async()=>{
+ process.env.PAYSTACK_SECRET="sk_test_Q";
+ expect((await request(base+"/quote/"+courseId,{method:"GET"})).status).toBe(503);
+ expect((await request(base+"/checkout",{body:{enrollmentId:courseId,confirm:true}})).status).toBe(503);
+ expect(spy).not.toHaveBeenCalled();
+ expect(mockWrites).toHaveLength(0);
+});
+
+test("verified return rejects a test transaction and settles a live payment even after new checkout is paused",async()=>{
+ const checkout=await request(base+"/checkout",{body:{enrollmentId:courseId,confirm:true}});
+ expect(checkout.status).toBe(200);
+ const reference=checkout.body.reference;
+ delete process.env.SELF_STUDY_EXTENSION_CHECKOUT_ENABLED;
+ const bad=payment(reference).data;bad.domain="test";
+ spy.mockResolvedValueOnce({ok:true,status:200,json:async()=>({status:true,data:bad})});
+ expect((await request(base+"/verify",{body:{reference}})).status).toBe(502);
+ expect(mockRows.get(path).selfStudyExtension).toBeUndefined();
+ const r=await request(base+"/verify",{body:{reference}});
+ expect(r).toEqual({status:200,body:{ok:true,status:"paid",expiresAtMs:now+30*86400000}});
+ expect(mockRows.get(path).selfStudyExtension.reference).toBe(reference);
+ await request(base+"/verify",{body:{reference}});
+ expect(spy).toHaveBeenCalledTimes(3);
 });
