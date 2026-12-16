@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import {legacyUpgradeOverlap} from "../utils/levelUpgradeBilling";
+import {legacyUpgradeOverlap,tuitionRecovery} from "../utils/levelUpgradeBilling";
 import {getBackendUrl} from "../services/backendUrl";
 import {calculateSharedPaystackFee} from "../lib/paystackFeePolicy";
 import {useFalowenUsdGhsRate, indicativeCurrencyText} from "../lib/falowenFxRate";
@@ -31,7 +31,8 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile,fxQu
  const due=balance===null?null:balance/100;
  const overlap=legacyUpgradeOverlap(studentProfile,row);
  const managed=row.accountingMode==="payment_driven_upgrade_v1";
- const payable=!overlap&&due>0&&(["active","expired","completed"].includes(row.status)||(managed&&row.status==="planned"&&row.paid===0));
+ const recovery=tuitionRecovery(row);
+ const payable=recovery?.phase!=="ended"&&!overlap&&due>0&&(["active","expired","completed"].includes(row.status)||(managed&&row.status==="planned"&&row.paid===0));
  const [custom,setCustom]=useState(false),[amount,setAmount]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const [history,setHistory]=useState(null),[historyBusy,setHistoryBusy]=useState(false),[historyError,setHistoryError]=useState("");
  const selected=custom?Number(amount):due;
@@ -62,15 +63,17 @@ function LevelCard({row,user,paymentsEnabled,blocked,granted,studentProfile,fxQu
   }catch(e){setHistoryError(e.message);}finally{setHistoryBusy(false);}
  };
  return <article className="fw-billing-level" data-level-billing={row.id}>
-  <header><h3>{title(row)}</h3><span className="fw-account-pill" style={{background:due===0?"#e7f6ed":"#fff4df",color:due===0?"#166534":"#92400e"}}>{due===null?"Fee to confirm":due===0?"Fully paid":overdue?"Payment overdue":"Payment due"}</span></header>
+  <header><h3>{title(row)}</h3><span className="fw-account-pill" style={{background:due===0?"#e7f6ed":"#fff4df",color:due===0?"#166534":"#92400e"}}>{due===null?"Fee to confirm":due===0?"Fully paid":recovery?.phase==="ended"?"Recovery window ended":recovery?.phase==="open"?"Access paused":overdue?"Payment overdue":"Payment due"}</span></header>
   <div className="fw-billing-due"><small>Outstanding balance</small><strong>{due===null?"Not confirmed":money(due)}</strong>{due!==null&&estimate(due)&&<small>{estimate(due)}</small>}</div>
+  {recovery?.phase==="open"&&<p>Last day to pay: <strong>{recovery.lastDay}</strong> (Ghana time). An additional part-payment does not move the deadline.</p>}
+  {recovery?.phase==="ended"&&<p role="status"><strong>Talk to Falowen about returning.</strong> Online payment for this installment is closed. <a href="mailto:info@falowen.app">Contact Falowen</a> before making another payment.</p>}
   {payable&&<div className="fw-billing-action">
-   {paymentsEnabled?<><button className="fw-billing-pay" type="button" disabled={!valid||busy} onClick={pay}>{busy?"Opening Paystack…":valid?"Pay Now · "+money(selected):"Pay Now"}</button>
+   {paymentsEnabled?<><button className="fw-billing-pay" type="button" disabled={!valid||busy} onClick={pay}>{busy?"Opening Paystack…":valid?(recovery?.phase==="open"&&!custom?"Pay remaining balance · ":"Pay Now · ")+money(selected):"Pay Now"}</button>
    {fee&&<small>Secure Paystack checkout · Total charged {withEstimate(fee.checkoutAmount)} including your {withEstimate(fee.studentFeeContribution)} fee share.</small>}
    {due>2000&&<details onToggle={e=>{setCustom(e.currentTarget.open);setAmount("");}}><summary>Pay part of the balance instead</summary><label>Tuition amount (GHS)<input type="number" min="2000" max={due} step=".01" value={amount} onChange={e=>setAmount(e.target.value)}/></label><small>Minimum GH₵2,000, or pay the remaining balance.</small></details>}
    {error&&<p role="alert">{error}</p>}</>:<p>Online payment is temporarily unavailable. Contact Falowen for assistance.</p>}
   </div>}
-  {overlap&&due>0?<p role="alert">Payment needs verification: an earlier upgrade is still open. Contact Falowen to reconcile your payment record before checkout. <a href="mailto:info@falowen.app">Contact billing support</a></p>:due>0&&!payable&&<p>Contact Falowen about this {row.status} enrollment before paying.</p>}
+  {overlap&&due>0?<p role="alert">Payment needs verification: an earlier upgrade is still open. Contact Falowen to reconcile your payment record before checkout. <a href="mailto:info@falowen.app">Contact billing support</a></p>:due>0&&!payable&&recovery?.phase!=="ended"&&<p>Contact Falowen about this {row.status} enrollment before paying.</p>}
   <div className="fw-billing-breakdown"><div><small>Tuition</small><strong>{row.tuitionFee==null?"Not set":money(row.tuitionFee)}</strong>{row.tuitionFee!=null&&estimate(row.tuitionFee)&&<small>{estimate(row.tuitionFee)}</small>}</div><div><small>Already paid</small><strong>{row.paid==null?"Not set":money(row.paid)}</strong>{row.paid!=null&&estimate(row.paid)&&<small>{estimate(row.paid)}</small>}</div></div>
   {percent!==null&&<><progress aria-label={title(row)+" tuition paid"} value={percent} max={100}/><small>{percent}% paid</small></>}
   <div className="fw-billing-dates"><span>Payment deadline: <strong>{date(row.paymentDeadline)}</strong></span><span>Contract: {date(row.contractStart)} to {date(row.contractEnd)} · {row.status}</span>{blocked?<small>Course access paused. {managed?"Full payment restores upgrade access and extends the contract; additional installments do not restart temporary access.":"Payment does not extend an expired contract automatically."}</small>:granted?<small>{row.contractEnd&&row.contractEnd<new Date().toISOString().slice(0,10)?"Previous course · revision access retained":"Course access available"}</small>:null}</div>

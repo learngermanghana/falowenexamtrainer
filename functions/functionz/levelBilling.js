@@ -30,7 +30,7 @@ function partialRecoveryEnded(row, date) {
 function checkoutCredit(row,amount,student,date=new Date().toISOString().slice(0,10)) {
   if (legacyUpgradeOverlap(student,row)) throw new Error("An earlier upgrade exists for this level. Contact Falowen to verify your balance before paying again.");
   const balance=ledgerBalance(row),credit=moneyCents(amount);
-  if (partialRecoveryEnded(row,date)) throw new Error("The 30-day period to pay has ended. Please register again.");
+  if (partialRecoveryEnded(row,date)) throw new Error("The 30-day period to pay has ended. Contact Falowen before paying.");
   if (!payableStatus(row)) throw new Error("Contact Falowen about this enrollment before paying.");
   if (balance===null||balance===0||credit===null||credit<=0||credit>balance) throw new Error("The level balance changed or is not verified. Refresh and review your tuition.");
   if (credit<200000&&credit!==balance) throw new Error("Minimum installment is GH₵2,000, or pay the full remaining balance.");
