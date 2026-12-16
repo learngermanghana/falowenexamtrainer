@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-11-02",
+  "generatedOn": "2026-12-14",
   "courseRecordings": [
     {
       "objectKey": "music/a1/day-01/Guten Morgen, guten Tag.mp3",
@@ -276,16 +276,15 @@
     {
       "objectKey": "music/b1/day-22/Hand in Hand.mp3",
       "trackId": "r2-b1-day-22-b64_SGFuZCBpbiBIYW5kLm1wMw"
+    },
+    {
+      "objectKey": "music/b1/day-03/Träume warten auf mich.mp3",
+      "trackId": "r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz"
     }
   ],
   "classTrackIds": [
     "gemeinsam-schaffen-wir-das",
     "schritt-fuer-schritt"
   ],
-  "pendingRecordings": [
-    {
-      "objectKey": "music/b1/day-03/Träume warten auf mich.mp3",
-      "trackId": "r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz"
-    }
-  ]
+  "pendingRecordings": []
 }
