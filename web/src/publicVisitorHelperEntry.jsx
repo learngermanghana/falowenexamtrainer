@@ -5,5 +5,6 @@ if (!document.getElementById('falowen-public-questions')) {
   const mount = document.createElement('div');
   mount.id = 'falowen-public-questions';
   document.body.appendChild(mount);
-  createRoot(mount).render(<VisitorQuestionHelper />);
+  const isMusic = window.location.hostname === 'music.falowen.app' || /^\/music(?:\/|$)/i.test(window.location.pathname);
+  createRoot(mount).render(<VisitorQuestionHelper whatsappSurface={isMusic ? 'music' : ''} />);
 }

@@ -1,12 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { loadPublicClasses } from '../services/publicClassCatalogService';
-import { QUICK_QUESTIONS, questionTopic, visitorAnswer, visitorWhatsAppLink } from '../data/visitorQuestions';
+import { QUICK_QUESTIONS, questionTopic, visitorAnswer, visitorWhatsAppLink, VISITOR_WHATSAPP } from '../data/visitorQuestions';
 import './VisitorQuestionHelper.css';
 import MovableQuestionButton from './MovableQuestionButton';
 import VisitorContactPrompt from './VisitorContactPrompt';
 import { sendVisitorEvent } from '../services/visitorEnquiries';
 
-export default function VisitorQuestionHelper() {
+// Keep the saved-answer helper available; only the chosen public surfaces use direct chat.
+export default function VisitorQuestionHelper({ whatsappSurface = '' } = {}) {
+  if (whatsappSurface === 'landing' || whatsappSurface === 'music') {
+    return <aside className="visitor-helper" aria-label="Contact Falowen">
+      <a className="visitor-helper-trigger visitor-helper-whatsapp"
+        href={VISITOR_WHATSAPP} target="_blank" rel="noopener noreferrer"
+        onClick={() => { void sendVisitorEvent('whatsapp_clicked', whatsappSurface).catch(() => {}); }}>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.5a8.5 8.5 0 1 1 16.3-3.9Z"/>
+          <path d="M9 7.5c-.6-.4-1.5.5-1.5 1.5 0 2.8 3.4 6.2 6.2 6.2 1 0 1.9-.9 1.5-1.5l-1.5-1c-.4-.2-.9.5-1.2.5-1.1-.3-2.3-1.5-2.6-2.6 0-.3.7-.8.5-1.2Z"/>
+        </svg>
+        Chat with us on WhatsApp
+      </a>
+    </aside>;
+  }
+  return <SavedVisitorQuestionHelper />;
+}
+
+function SavedVisitorQuestionHelper() {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);

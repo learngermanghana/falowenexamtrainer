@@ -1,6 +1,6 @@
 const { sheetApi, rateLimit } = require('../api/placement-attempts');
 const sheet = "'Visitor Enquiries'";
-const events = new Set(['helper_opened','question_asked','contact_submitted']);
+const events = new Set(['helper_opened','question_asked','contact_submitted','whatsapp_clicked']);
 const sources = new Set(['landing','music','exams','public']);
 const origins = new Set(['https://falowen.app','https://www.falowen.app','https://music.falowen.app','https://exams.falowen.app','https://www.exams.falowen.app']);
 const invalid = () => Object.assign(new Error('Check your enquiry details.'),{status:400});
