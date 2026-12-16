@@ -3,11 +3,12 @@ const isoDay = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 export const RETAINED_CAMPUS_SECTIONS = Object.freeze({
-  course: true, music: true, books: true, results: true, account: true, games: true, home: false,
+  course: true, music: true, books: true, results: true, account: true, games: true, exams: true, home: false,
 });
+export const RETAINED_EXAMS_URL = "/exams/overview";
 export const RETAINED_COURSES_URL = "/campus/account?tab=courses";
 export const isRetainedCampusPath = path =>
-  Object.keys(RETAINED_CAMPUS_SECTIONS).some(section => RETAINED_CAMPUS_SECTIONS[section] && path.replace(/\/+$/, "") === `/campus/${section}`);
+  Object.keys(RETAINED_CAMPUS_SECTIONS).some(section => section !== "exams" && RETAINED_CAMPUS_SECTIONS[section] && path.replace(/\/+$/, "") === `/campus/${section}`);
 
 export const isEndedPaidCourse = (row, today) => Boolean(row
   && ["german", "swahili"].includes(row.program) && levels.includes(row.level)

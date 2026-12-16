@@ -210,3 +210,32 @@ test("checkout shows both indicative currencies for the base and GHS payable tot
   expect(total).toHaveTextContent(/≈ €[\d.]+ EUR · ≈ \$[\d.]+ USD/);
   expect(total).toHaveTextContent("GH₵");
 });
+
+test.each([
+  ["no exam plan", [], []],
+  ["unverified exam plan", [{level:"A2",scope:"monthly",expiresAtMs:Date.now()+60000}], []],
+  ["expired exam plan", [{level:"A2",scope:"monthly",expiresAtMs:Date.now()-60000}], ["A2"]],
+])("ended course shows the renewal lock with %s", async (_case, active, paidLevels) => {
+  jest.spyOn(global,"fetch").mockResolvedValue({ok:true,json:async()=>({active,entitlements:{exam:{paidLevels}}})});
+  useAuth.mockReturnValue({user:{...student,uid:"ended-course"},studentProfile:{accountType:"course",level:"A2"}});
+  render(<MemoryRouter initialEntries={["/exams/overview"]}>
+    <MockExamOnlyGate renderWithoutPaidAccess={() => <h1>Exams Room locked</h1>}>
+      <h1>Open paid exam</h1>
+    </MockExamOnlyGate>
+  </MemoryRouter>);
+  expect(await screen.findByRole("heading",{name:"Exams Room locked"})).toBeVisible();
+  expect(screen.queryByRole("heading",{name:"Open paid exam"})).toBeNull();
+});
+
+test("a separately verified paid exam plan is not revoked by course expiry", async () => {
+  const active=[{level:"A2",scope:"monthly",expiresAtMs:Date.now()+60000}];
+  jest.spyOn(global,"fetch").mockResolvedValue({ok:true,json:async()=>({active,entitlements:{exam:{paidLevels:["A2"]}}})});
+  useAuth.mockReturnValue({user:{...student,uid:"ended-course"},studentProfile:{accountType:"course",level:"A2"}});
+  render(<MemoryRouter initialEntries={["/exams/overview"]}>
+    <MockExamOnlyGate renderWithoutPaidAccess={() => <h1>Exams Room locked</h1>}>
+      <h1>Open paid exam</h1>
+    </MockExamOnlyGate>
+  </MemoryRouter>);
+  expect(await screen.findByRole("heading",{name:"Open paid exam"})).toBeVisible();
+  expect(screen.queryByRole("heading",{name:"Exams Room locked"})).toBeNull();
+});

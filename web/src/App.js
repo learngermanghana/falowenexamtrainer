@@ -32,7 +32,7 @@ import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./com
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
-import { isRetainedCampus, isRetainedCampusPath, RETAINED_CAMPUS_SECTIONS, RETAINED_COURSES_URL } from "./utils/retainedCourseAccess";
+import { isRetainedCampus, isRetainedCampusPath, RETAINED_CAMPUS_SECTIONS, RETAINED_COURSES_URL, RETAINED_EXAMS_URL } from "./utils/retainedCourseAccess";
 import CampusBooksPage from "./components/CampusBooksPage";
 import ExamGuideComingSoon from "./components/ExamGuideComingSoon";
 import AuthGate from "./components/AuthGate";
@@ -696,16 +696,26 @@ function App() {
 
   if (!isStaff && isRetainedCampus(studentProfile, campusProgram)) {
     const path = location.pathname.replace(/\/+$/, "");
-    // An independently purchased exam subscription is not part of the expired course.
-    const standaloneExamPath = campusProgram === "german" &&
-      (/^\/exams\//.test(path) || Object.values(MOCK_EXAM_CATALOG).some(mock => mock.route === path));
-    if (standaloneExamPath) return <MockExamOnlyGate>{entitledLevels => <ExamProvider entitledLevels={entitledLevels}>
-      <AppShell browseOnly retainedCourse isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
-        defaultCampusSection="course" enableNotifications={enableNotifications}
-        saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
-        studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey} user={user}
-      />
-    </ExamProvider>}</MockExamOnlyGate>;
+    const examPath = /^\/exams(?:\/|$)/.test(path) || Object.values(MOCK_EXAM_CATALOG).some(mock => mock.route === path);
+    if (examPath) {
+      const shell = (extra = {}) => (
+        <AppShell browseOnly retainedCourse isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
+          defaultCampusSection="course" enableNotifications={enableNotifications}
+          saveStudentProfile={saveStudentProfile} logout={logout} notificationStatus={notificationStatus}
+          studentProfile={studentProfile} tabStructure={tabStructure} tabStorageKey={tabStorageKey} user={user}
+          {...extra}
+        />
+      );
+      const locked = (status = {}) => path === RETAINED_EXAMS_URL
+        ? <ExamProvider>{shell({ retainedExamsLocked: true, retainedExamStatus: status })}</ExamProvider>
+        : <Navigate to={RETAINED_EXAMS_URL} replace />;
+      if (path === "/exams") return <Navigate to={RETAINED_EXAMS_URL} replace />;
+      if (campusProgram !== "german") return locked();
+      // A separately purchased exam plan keeps its existing verified entitlement.
+      return <MockExamOnlyGate renderWithoutPaidAccess={locked}>{entitledLevels =>
+        <ExamProvider entitledLevels={entitledLevels}>{shell()}</ExamProvider>
+      }</MockExamOnlyGate>;
+    }
     if (!isRetainedCampusPath(location.pathname)) return <Navigate to="/campus/course" replace />;
     return <ExamProvider><AppShell browseOnly retainedCourse
       isStaff={false} allowedSections={RETAINED_CAMPUS_SECTIONS}
@@ -790,6 +800,8 @@ const AppShell = ({
   hasActiveTrial = false,
   browseOnly = false,
   retainedCourse = false,
+  retainedExamsLocked = false,
+  retainedExamStatus,
   enableNotifications,
   saveStudentProfile,
   logout,
@@ -982,7 +994,17 @@ const AppShell = ({
         {!isOnboarding ? <BookPdfDownloadInjector /> : null}
         <AssessmentRulesNotice restricted={mockAssessment} />
         {!retainedCourse && !isStaff && studentProfile?.blockedEnrollmentLevels?.length > 0 && (!getA2B1WorkbookExperienceContext(location.pathname, location.search) || studentProfile.blockedEnrollmentLevels.includes(routeEnrollmentLevel(location.pathname, location.search, studentProfile))) && <div role="status" style={{padding:12,marginBottom:12,border:"1px solid #f59e0b",borderRadius:8}}>Access paused for {studentProfile.blockedEnrollmentLevels.join(", ")}. Clear the outstanding balance or contact Falowen to confirm your contract. <Link to="/campus/account">View account</Link>.</div>}
-        {retainedCourse && /^\/campus\/course\/?$/.test(location.pathname) ? <>
+        {retainedExamsLocked ? <>
+          <CampusNavigation allowedSections={allowedSections} />
+          <section style={styles.card} aria-labelledby="retained-exams-title">
+            <h1 id="retained-exams-title">Exams Room locked</h1>
+            <p>Your course contract ended. Extend it to start course exams again. You can still see your previous results.</p>
+            {retainedExamStatus?.accessError && <p role="status">Could not check a separate exam subscription.{" "}
+              <button type="button" onClick={retainedExamStatus.retryAccess}>Check again</button></p>}
+            <Link to={RETAINED_COURSES_URL}>Renew or extend</Link>{" · "}
+            <Link to="/campus/results">View results</Link>
+          </section>
+        </> : retainedCourse && /^\/campus\/course\/?$/.test(location.pathname) ? <>
           <CampusNavigation allowedSections={allowedSections} />
           <section style={styles.card} aria-labelledby="retained-course-title">
             <h1 id="retained-course-title">Course Book locked</h1>

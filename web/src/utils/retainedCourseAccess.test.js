@@ -1,7 +1,7 @@
 import { courseProfile } from "./courseEnrollment";
 import {
   endedLegacyPaidCourse, isEndedPaidCourse, isRetainedCampus,
-  isRetainedCampusPath, renewalEmail, RETAINED_CAMPUS_SECTIONS,
+  isRetainedCampusPath, renewalEmail, RETAINED_CAMPUS_SECTIONS, RETAINED_EXAMS_URL,
 } from "./retainedCourseAccess";
 
 const today = "2026-12-16";
@@ -11,8 +11,9 @@ const paid = { program: "german", level: "A1", status: "completed", accessType: 
 test("a verified ended paid course uses only the requested free Campus sections", () => {
   expect(isRetainedCampus({ levelBillingEnrollments: [paid] }, "german", today)).toBe(true);
   const open = Object.keys(RETAINED_CAMPUS_SECTIONS).filter(key => RETAINED_CAMPUS_SECTIONS[key]);
-  expect(open.sort()).toEqual(["account","books","course","games","music","results"]);
-  for (const section of open) expect(isRetainedCampusPath("/campus/" + section)).toBe(true);
+  expect(open.sort()).toEqual(["account","books","course","exams","games","music","results"]);
+  expect(RETAINED_EXAMS_URL).toBe("/exams/overview");
+  for (const section of open.filter(key => key !== "exams")) expect(isRetainedCampusPath("/campus/" + section)).toBe(true);
   for (const path of ["/campus/course/lesson/A1/1", "/campus/attendance", "/campus/live-speak", "/campus/submit"]) {
     expect(isRetainedCampusPath(path)).toBe(false);
   }
