@@ -37,6 +37,7 @@ test('A2 Day 18 promotes Ein neues Leben without altering older banking audio',(
   assert.ok(legacy?.approved);
   assert.equal(legacy.objectKey,'music/a2/day-18/die-karte-funktioniert-nicht.mp3');
   assert.equal(legacy.retired,true);
+  assert.equal(musicTrackFromKey(legacy.objectKey),null);
   assert.equal(legacy.slides,false);
   assert.equal(legacy.coursebook,true); // retained for legacy signed playback, hidden by retired flag
   assert.equal(catalog.tracks.filter(x=>x.slides===true).length,3);
