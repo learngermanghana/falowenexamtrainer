@@ -1,6 +1,7 @@
 import React, {useContext,useEffect,useId,useRef,useState} from "react";
 import {AdventureAction, AdventureEnglishHelp, AdventureEnglishToggle, AdventureProgress, AdventureWorld} from "./FocusedStoryAdventure";
 import GameCompletion, {GameCompletionContext, GameStars} from "./GameCompletion";
+import {SceneOutcome, SceneTrail} from "./StorySceneVisuals";
 import {useGameToast} from "./GameToast";
 import {playAnswer,playAdvance} from "./gameAudio";
 import {saveGameStars} from "../data/gameRewards";
@@ -12,7 +13,7 @@ export function isStrongDecision(round, choice) {
  return strength(choice)===Math.max(...round.choices.map(strength));
 }
 const PLACES={travel:["station","Bahnhof"],friends:["cafe","Café"],media:["office","Redaktion"],classroom:["classroom","Seminarraum"],office:["office","Besprechungsraum"],general:["office","Projektbüro"],forms:["office","Beratungsstelle"],cinema:["cinema","Kino"],onlineShop:["market","Markt"],environment:["park","Park"],river:["park","Am Fluss"],health:["clinic","Gesundheitszentrum"],workshop:["workshop","Werkstatt"],home:["home","Wohnung"],park:["park","Park"],market:["market","Markt"],street:["street","Stadt"],gallery:["gallery","Galerie"],research:["classroom","Forschungsraum"],academic:["classroom","Seminarraum"]};
-const POSITIONS=[20,38,57,74];
+const caseIcons={travel:"🚉",media:"📰",onlineShop:"🛒",market:"🛒",river:"🌊",environment:"🌱",health:"🩺",research:"🔬",academic:"🗂️",workshop:"🛠️",friends:"💬",cinema:"🎬"};
 function restore(key,world){
  if(key)try{
    const value=JSON.parse(localStorage.getItem(key));
@@ -78,7 +79,16 @@ export default function C1FocusedGame({id,world,storageKey}){
        <AdventureProgress total={world.rounds.length} index={step} completed={picks.length} finished={done}/>
      </div>
      <div className="game-grid">
-       <AdventureWorld place={place} time={"Tag "+day} zone={zone} start={POSITIONS[step]??20} destination={POSITIONS[step+1]??74} arrived={reviewing||done} walking={reviewing}/>
+       <AdventureWorld place={place} time={"Tag "+day} zone={zone} start={24} destination={24} anchored arrived={reviewing||done}>
+         <SceneOutcome key={step+":"+reviewing+":"+done} kind={reviewing?"decision":"preview"}
+           icon={caseIcons[world.scene]||"🗂️"} label={done?"Fallakte abgeschlossen":round.title}>
+           {reviewing?choice[2]:undefined}
+         </SceneOutcome>
+         <SceneTrail label="Entscheidungen in der Fallakte" entries={picks.slice(0,reviewing?step:picks.length).map((pick, i) => ({
+           icon:isStrongDecision(world.rounds[i], world.rounds[i].choices[pick])?"✓":"◇",
+           label:world.rounds[i].choices[pick][0],
+         }))}/>
+       </AdventureWorld>
        <section className="story">
          <div>
            <p className="story-kicker">{done?"Abenteuer abgeschlossen":"Szene "+(step+1)+" · "+place}</p>

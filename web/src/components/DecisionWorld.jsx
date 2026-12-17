@@ -1,3 +1,4 @@
+import {SceneOutcome, SceneTrail} from "./StorySceneVisuals";
 import {GameNotice} from "./GameToast";
 import DestinationWalk from "./DestinationWalk";
 import C1FocusedGame from "./C1FocusedGame";
@@ -248,7 +249,12 @@ function LegacyDecisionWorld({ id, storageKey, world, language }) {
       </div>}
       <CompletionDetails {...(focused ? { className: "decision-history" } : {})}>
         {focused && <summary>Entscheidungen und Auswertung</summary>}
-      {(language==="sw"||language==="de"&&["A2","B1","B2","C1"].includes(id.split(":")[0]))?<AdvancedGameScene kind={world.scene || sceneKind(id+" "+world.title)} level={id.split(":")[0]} language={language} step={history.length} total={world.rounds.length} phase={done?"done":selected?"selected":"ready"} location={done?undefined:round.title}/>:<GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />}
+      {(language==="sw"||language==="de"&&["A2","B1","B2","C1"].includes(id.split(":")[0]))?<AdvancedGameScene kind={world.scene || sceneKind(id+" "+world.title)} level={id.split(":")[0]} language={language} step={history.length} total={world.rounds.length} phase={done?"done":selected?"selected":"ready"} location={done?undefined:round.title}
+        stationary={language==="sw"}
+        overlay={language==="sw" && <>
+          {selected && <SceneOutcome kind="dialogue" icon="💬" label={copy.result}>{selected[2]}</SceneOutcome>}
+          <SceneTrail label={copy.history} entries={history.map(choice=>({icon:"✓",label:choice[0]}))}/>
+        </>}/>:<GameScene kind={world.scene || sceneKind(id + " " + world.title)} active={Boolean(selected) || done} />}
       {advancedDebate && <B2Dashboard labels={world.labels} confirmed={decisionTotals(history,world.labels.length)} preview={totals} history={history} rounds={world.rounds} kind={world.scene||sceneKind(id+" "+world.title)} done={done}/>}
       {immersive && <B1Story world={world} history={history} selected={selected}/>}
       {advancedDebate && !done && <B2Evidence world={world} chosen={chosenEvidence} onToggle={toggleEvidence}/>}

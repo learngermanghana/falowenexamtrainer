@@ -29,7 +29,7 @@ test("B1 focused chapters keep movement, feedback and the diary available on mob
     await expect(game.locator(".command-help")).toHaveCount(3);
     await choose("English help");
     await choose(episode.choices[1].text);
-    await expect(game.getByText(episode.choices[1].outcome,{exact:false})).toBeVisible();
+    await expect(game.locator(".story").getByText(episode.choices[1].outcome,{exact:false})).toBeVisible();
     await choose("Weiter");
     await choose(episode.plan[1]);
     await choose("Zum Tagebuch");
