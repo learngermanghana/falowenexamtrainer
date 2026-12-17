@@ -9,6 +9,10 @@ export function useSwahiliReviewDraft(uid, day, answers, restore, readingVersion
     try {
       const draft = JSON.parse(localStorage.getItem(key) || "null");
       if (draft) restore(draft);
+      else if (day === 15 && readingVersion === 2) {
+        const previous = JSON.parse(localStorage.getItem(`falowen:swahili-review:${uid}:day-15`) || "null");
+        if (previous) restore({writing:previous.writing, reading:{}, listeningAnswers:{}});
+      }
       else if (day === 13 && readingVersion === 4) {
         const previous = JSON.parse(localStorage.getItem(`falowen:swahili-review:${uid}:day-13:reading-v3`) || "null");
         if (previous) restore({writing:previous.writing, listeningAnswers:previous.listeningAnswers, reading:{}});

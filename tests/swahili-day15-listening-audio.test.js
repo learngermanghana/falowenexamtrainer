@@ -1,0 +1,20 @@
+const { createSwahiliDayFifteenAudioHandler } = require("../server/courseMusic.cjs");
+const env = { FIREBASE_API_KEY:"test-key", R2_ACCOUNT_ID:"0".repeat(32), R2_ACCESS_KEY_ID:"test-access-key", R2_SECRET_ACCESS_KEY:"test-secret-key", R2_AUDIO_BUCKET:"falowen-course-audio" };
+const fetchImpl = async () => ({ok:true,json:async()=>({users:[{localId:"learner",disabled:false}]})});
+const response = () => ({statusCode:200, setHeader(){}, status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}});
+const req = (url="/course-media/swahili/a1/day-15/audio-url", token="Bearer test-token") => ({method:"GET",url,headers:{authorization:token}});
+test("Day 15 signs only the supplied recording for an eligible Kiswahili learner",async()=>{
+ const access=jest.fn(async()=>({allowed:true}));
+ const handler=createSwahiliDayFifteenAudioHandler({env,fetchImpl,loadSwahiliAccess:access});
+ const res=response(); await handler(req(),res);
+ expect(access).toHaveBeenCalledWith("learner","A1",expect.any(Number));
+ expect(res.statusCode).toBe(200);
+ expect(res.body.url).toContain("/swahili/A1/day-15/day-15.mp3?");
+ expect(res.body.url).toContain("X-Amz-Signature=");
+ const anonymous=response(); await handler(req(undefined,""),anonymous);
+ expect(anonymous.statusCode).toBe(401);
+ const arbitrary=response(); await handler(req("/course-media/swahili/a1/day-15/audio-url?key=other.mp3"),arbitrary);
+ expect(arbitrary.statusCode).toBe(400);
+ const denied=response(); await createSwahiliDayFifteenAudioHandler({env,fetchImpl,loadSwahiliAccess:async()=>({allowed:false})})(req(),denied);
+ expect(denied.statusCode).toBe(403);
+});

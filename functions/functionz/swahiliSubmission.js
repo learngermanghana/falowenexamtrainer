@@ -27,9 +27,19 @@ function normalizeWorkbook(input = {}) {
     if (!writing.response?.trim() || expectedReading.some(key=>!readingAnswers[key]?.trim()) || [1,2,3,4,5].some(n=>!listeningAnswers[prefix+"-listen-"+n]?.trim())) return null;
     if (day === 13 && Object.keys(readingAnswers).some(key=>!expectedReading.includes(key))) return null;
   }
+  const revisedDayFifteen = level === "A1" && day === 15;
+  if (revisedDayFifteen) {
+    const completeSection = (values, prefix) => {
+      const ids = [1,2,3,4,5].map(n => prefix + n);
+      return Object.keys(values).length === ids.length && ids.every(key => values[key]?.trim());
+    };
+    if (input.contentVersion !== 2 || !writing.response?.trim() ||
+        !completeSection(readingAnswers, "daily-v2-read-") ||
+        !completeSection(listeningAnswers, "daily-v2-listen-")) return null;
+  }
   return {id, level, day, data:{program:"swahili", level: level === "A1" && day === 1 ? "beginner" : level, day,
     lessonId:"swahili-"+id, title:level === "B2" ? "Mazingira na usimamizi wa taka" : input.title, status:"submitted", writing, readingAnswers, listeningAnswers,
-    listeningTeacherLed:false, ...(revisedTopic ? {contentVersion:input.contentVersion} : {}), ...(level === "A1" && day === 4 && input.readingVersion === 2 ? {readingVersion:2}: {})}};
+    listeningTeacherLed:false, ...((revisedTopic || revisedDayFifteen) ? {contentVersion:input.contentVersion} : {}), ...(level === "A1" && day === 4 && input.readingVersion === 2 ? {readingVersion:2}: {})}};
 }
 
 function registerSwahiliSubmissionRoute(app,{admin,getAuthedUser}) {
