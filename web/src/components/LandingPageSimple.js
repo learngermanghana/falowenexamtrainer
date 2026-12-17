@@ -302,6 +302,14 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
   const signup = () => onSignUp?.();
   const login = () => onLogin?.();
+  const more = { en: "Explore", de: "Entdecken", fr: "Explorer", sw: "Chunguza" }[language] || "Explore";
+  const navLinks = [
+    ["/classes", copy.navClasses],
+    ["#classroom-programs", navCourses],
+    ["https://exams.falowen.app/", copy.navExams],
+    ["#classroom-resources", navTools],
+    ["/about-us", copy.navHelp],
+  ];
 
   return (
     <main className="falowen-public-home falowen-classroom-home">
@@ -314,12 +322,8 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
               <span className="falowen-home-brand-subtitle">by Learn Language Education Academy</span>
             </span>
           </a>
-          <div className="falowen-home-nav-links">
-            <a href="/classes">{copy.navClasses}</a>
-            <a href="#classroom-programs">{navCourses}</a>
-            <a href="https://exams.falowen.app/">{copy.navExams}</a>
-            <a href="#classroom-resources">{navTools}</a>
-            <a href="/about-us">{copy.navHelp}</a>
+          <div className="falowen-home-nav-links" data-home-desktop-links>
+            {navLinks.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
           </div>
           <div className="falowen-home-nav-actions">
             <label className="falowen-home-language-wrap">
@@ -329,8 +333,16 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
               </select>
             </label>
             <button className="falowen-home-login" type="button" onClick={login}>{copy.login}</button>
-            <button className="falowen-home-nav-signup" type="button" onClick={signup}>{copy.signup} ↗</button>
+            <button className="falowen-home-nav-signup" type="button" onClick={signup}>{copy.signup} <span aria-hidden="true">↗</span></button>
           </div>
+          <details className="falowen-phone-menu">
+            <summary>{more}</summary>
+            <div className="falowen-phone-menu-links">
+              {navLinks.map(([href, label]) => <a href={href} key={href} onClick={event => {
+                event.currentTarget.closest("details").open = false;
+              }}>{label}</a>)}
+            </div>
+          </details>
         </nav>
 
         <ClassroomHomePrimary language={language} onSignUp={signup} />
