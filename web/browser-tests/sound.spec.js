@@ -9,6 +9,7 @@ test.beforeEach(async ({ context, page }) => {
 });
 
 test("trusted typing and delayed workbook confirmation produce native audio samples", async ({ page }, info) => {
+  await expect.poll(async () => (await signal(page)).soundtrackContexts).toBe(1);
   expect((await signal(page)).contexts).toBe(0);
   const editor = page.getByRole("textbox", { name: "Example answer" });
   if (info.project.use.hasTouch) await editor.tap();
@@ -69,5 +70,5 @@ test("workbook and game mute agree across reload and success remains visible wit
   const toast = page.locator(".toast[data-variant=success]");
   await expect(toast).toBeVisible();
   await expect(toast).toHaveCSS("animation-name", "none");
-  expect(await signal(page)).toMatchObject({ contexts: 0, starts: 0, peak: 0 });
+  expect(await signal(page)).toMatchObject({ contexts: 0, soundtrackContexts: 0, starts: 0, peak: 0 });
 });

@@ -55,6 +55,11 @@ import { normalizeLesson } from "./lessonModel";
     expect(normalized.resources.aiVideo).toEqual(
       expect.objectContaining({ chapter: "1.3", url: "https://youtu.be/7MAcDUgW_oQ" })
     );
+    expect(normalized.resources.teacherVideo).toEqual(
+      expect.objectContaining({ chapter: "1.3", url: "https://youtu.be/foerKqneZAA" })
+    );
+    expect(normalized.resources.videos.filter(video => /teacher|tutor lecture/i.test(video.key + " " + video.title)).map(video => video.url)).toEqual(["https://youtu.be/foerKqneZAA"]);
+    expect(normalized.resources.videos.map(video => video.url)).not.toContain("https://youtu.be/qosa1oXKZE4");
   });
 
   test("B1 Day 6 uses the corrected title and replaces both Drive lesson links", () => {
