@@ -335,7 +335,10 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   useEffect(() => {
     if (isSwahili || independentCourse || !publicClassesLoaded) return;
     const requested = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("class") : "";
-    const requestedName = requested ? findPublicClassName(publicClasses, requested) : "";
+    const requestedName = requested
+      ? findPublicClassName(publicClasses, requested)
+        || findPublicClassName(filteredClassOptions.map(option => ({ title: option.value })), requested)
+      : "";
     const linked = !requestedClassApplied.current && filteredClassOptions.find(option => option.value === requestedName);
     requestedClassApplied.current = true;
     const next = linked?.value || (classSelectionValid ? selectedClass : recommendedClass);

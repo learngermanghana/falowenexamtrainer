@@ -26,11 +26,12 @@ const COPY = {
     location: "Learn together in Accra", gallery: ["Learners studying together at the academy", "Classroom group learning", "Academy classroom"],
     quick: [["German A1–C2", "Beginner to advanced"], ["Kiswahili A1", "Online course book"], ["Live & self-paced", "Learn on your schedule"]],
     next: "Find your next class", intake: "Next intake",
-    modeHeading: "Choose how you learn.", modeIntro: "One academy, three ways to build your language skills.", explore: "Explore learning options",
+    modeHeading: "Choose how you learn.", modeIntro: "One academy, four ways to build your language skills.", explore: "Explore learning options",
     modes: [
       ["In-person classes", "Learn with your teacher and fellow students in our classroom in Accra.", "Find a class", "Awoshie, Accra", "Learners working together in the classroom"],
       ["Live online classes", "Join interactive lessons, practise speaking and get guidance from your tutor wherever you are.", "See online classes", "Online lesson", "An interactive online German lesson"],
-      ["Self-paced learning", "Replay lessons and work through structured books, exercises and practice in your own time.", "Start learning", "Lesson design preview", "Redesigned example of a Falowen speaking lesson"],
+      ["Hybrid classes", "Switch between the Awoshie classroom and live online sessions in a hybrid class.", "See hybrid classes", "Classroom and online", "A group of learners in the academy classroom"],
+      ["Self-paced learning", "Study with recorded lectures, guided workbooks and practice at your own pace. No live classes in the self-study track.", "Start learning", "Lesson design preview", "Redesigned example of a Falowen speaking lesson"],
     ],
     programHeading: "Find your language.", programIntro: "Start at your level and build practical confidence.",
     german: ["German courses", "Structured German learning from A1 to C2, exam preparation and teacher support.", "Explore German classes"],
@@ -48,10 +49,11 @@ const COPY = {
     location: "Gemeinsam lernen in Accra", gallery: ["Lernende im Unterricht der Akademie", "Gemeinsames Lernen im Kurs", "Unterrichtsraum der Akademie"],
     quick: [["Deutsch A1–C2", "Anfänger bis Fortgeschrittene"], ["Kiswahili A1", "Online-Kursbuch"], ["Live und im eigenen Tempo", "Lerne nach deinem Zeitplan"]],
     next: "Finde deinen nächsten Kurs", intake: "Nächster Kursstart",
-    modeHeading: "Wähle, wie du lernst.", modeIntro: "Eine Akademie, drei Wege zum Sprachenlernen.", explore: "Lernmöglichkeiten entdecken",
+    modeHeading: "Wähle, wie du lernst.", modeIntro: "Eine Akademie, vier Wege zum Sprachenlernen.", explore: "Lernmöglichkeiten entdecken",
     modes: [
       ["Präsenzunterricht", "Lerne mit deiner Lehrkraft und anderen Lernenden in unserem Unterrichtsraum in Accra.", "Kurs finden", "Awoshie, Accra", "Lernende arbeiten gemeinsam im Unterricht"],
       ["Live-Online-Kurse", "Nimm von überall an interaktiven Lektionen teil, übe das Sprechen und erhalte Unterstützung.", "Online-Kurse ansehen", "Online-Unterricht", "Interaktiver Deutschunterricht online"],
+      ["Hybridkurse", "Wechsle in einem Hybridkurs zwischen Präsenzunterricht in Awoshie und Live-Unterricht online.", "Hybridkurse ansehen", "Vor Ort und online", "Eine Lerngruppe in der Akademie"],
       ["Lernen im eigenen Tempo", "Sieh dir Lektionen erneut an und arbeite mit strukturierten Kursbüchern und Übungen.", "Jetzt lernen", "Vorschau des Lektionsdesigns", "Neu gestaltetes Beispiel einer Falowen-Sprechlektion"],
     ],
     programHeading: "Finde deine Sprache.", programIntro: "Beginne auf deinem Niveau und gewinne Sicherheit.",
@@ -70,10 +72,11 @@ const COPY = {
     location: "Apprendre ensemble à Accra", gallery: ["Apprenants en cours à l’académie", "Apprentissage en groupe", "Salle de classe de l’académie"],
     quick: [["Allemand A1–C2", "Du niveau débutant à avancé"], ["Kiswahili A1", "Cahier en ligne"], ["En direct ou à votre rythme", "Apprenez selon votre emploi du temps"]],
     next: "Trouvez votre prochain cours", intake: "Prochaine rentrée",
-    modeHeading: "Choisissez comment apprendre.", modeIntro: "Une académie, trois façons de progresser.", explore: "Découvrir les formules",
+    modeHeading: "Choisissez comment apprendre.", modeIntro: "Une académie, quatre façons de progresser.", explore: "Découvrir les formules",
     modes: [
       ["Cours en présentiel", "Apprenez avec votre enseignant et d’autres élèves dans notre salle de classe à Accra.", "Trouver un cours", "Awoshie, Accra", "Apprenants travaillant ensemble en classe"],
       ["Cours en ligne en direct", "Participez à des leçons interactives, pratiquez l’oral et obtenez des conseils où que vous soyez.", "Voir les cours en ligne", "Cours en ligne", "Cours d’allemand interactif en ligne"],
+      ["Cours hybrides", "Alternez entre les cours en présentiel à Awoshie et les séances en ligne en direct.", "Voir les cours hybrides", "En classe et en ligne", "Un groupe d’apprenants à l’académie"],
       ["À votre rythme", "Revoyez les leçons et avancez avec des cahiers et exercices structurés.", "Commencer", "Aperçu du design de la leçon", "Exemple remanié d’une leçon orale Falowen"],
     ],
     programHeading: "Trouvez votre langue.", programIntro: "Commencez à votre niveau et gagnez en confiance.",
@@ -92,10 +95,11 @@ const COPY = {
     location: "Jifunze pamoja Accra", gallery: ["Wanafunzi wakisoma katika akademia", "Kujifunza pamoja darasani", "Darasa la akademia"],
     quick: [["Kijerumani A1–C2", "Mwanzo hadi kiwango cha juu"], ["Kiswahili A1", "Kitabu cha kozi mtandaoni"], ["Madarasani au kwa muda wako", "Jifunze kwa ratiba yako"]],
     next: "Tafuta darasa lako lijalo", intake: "Darasa lijalo",
-    modeHeading: "Chagua jinsi ya kujifunza.", modeIntro: "Akademia moja, njia tatu za kujifunza lugha.", explore: "Chunguza njia za kujifunza",
+    modeHeading: "Chagua jinsi ya kujifunza.", modeIntro: "Akademia moja, njia nne za kujifunza lugha.", explore: "Chunguza njia za kujifunza",
     modes: [
       ["Madarasa ya ana kwa ana", "Jifunze na mwalimu na wanafunzi wenzako katika darasa letu Accra.", "Tafuta darasa", "Awoshie, Accra", "Wanafunzi wakifanya kazi pamoja darasani"],
       ["Madarasa ya moja kwa moja mtandaoni", "Shiriki katika masomo, jizoeze kuzungumza na upate mwongozo wa mwalimu popote ulipo.", "Tazama madarasa mtandaoni", "Somo mtandaoni", "Somo shirikishi la Kijerumani mtandaoni"],
+      ["Madarasa mseto", "Chagua kati ya kuhudhuria darasani Awoshie na kushiriki moja kwa moja mtandaoni kulingana na ratiba yako.", "Tazama madarasa mseto", "Darasani na mtandaoni", "Kundi la wanafunzi darasani"],
       ["Kujifunza kwa muda wako", "Rudia masomo na fuata vitabu na mazoezi yaliyopangwa kwa muda wako.", "Anza kujifunza", "Mfano wa muundo wa somo", "Mfano uliosanifiwa upya wa somo la kuzungumza"],
     ],
     programHeading: "Chagua lugha yako.", programIntro: "Anzia kiwango chako na ujenge ujasiri.",
@@ -151,13 +155,13 @@ function ClassIntake({ copy, language }) {
 function LearningMode({ mode, index, onSignUp }) {
   const [title, description, action, caption, alt] = mode;
   return <article className="classroom-mode-card">
-    <figure className={"classroom-mode-photo" + (index ? " classroom-screen-photo" : "")}>
-      <img src={PHOTO_ROOT + [PHOTOS.study, PHOTOS.online, PHOTOS.lesson][index]} alt={alt} width={[960, 1120, 1200][index]} height={[720, 630, 554][index]} loading="lazy" decoding="async" />
+    <figure className={"classroom-mode-photo" + ([1, 3].includes(index) ? " classroom-screen-photo" : "")}>
+      <img src={PHOTO_ROOT + [PHOTOS.study, PHOTOS.online, PHOTOS.group, PHOTOS.lesson][index]} alt={alt} width={[960, 1120, 720, 1200][index]} height={[720, 630, 648, 554][index]} loading="lazy" decoding="async" />
       <figcaption>{caption}</figcaption>
     </figure>
     <div className="classroom-mode-body">
       <h3>{title}</h3><p>{description}</p>
-      {index === 2 ? <SignupLink className="classroom-link" onSignUp={onSignUp}>{action}</SignupLink> :
+      {index === 3 ? <SignupLink className="classroom-link" onSignUp={onSignUp}>{action}</SignupLink> :
         <a className="classroom-link" href="/classes">{action} <span aria-hidden="true">→</span></a>}
     </div>
   </article>;

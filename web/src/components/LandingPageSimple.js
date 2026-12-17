@@ -361,6 +361,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
         <footer className="falowen-home-footer">
           <div className="falowen-home-footer-links">
             {FOOTER_LINKS.map((item) => <a href={item.href} key={item.href}>{item.labelKey === "teach" ? teach : copy[item.labelKey]}</a>)}
+            <a href="https://www.learngermanghana.com/">Learn German Ghana</a>
           </div>
           <div className="falowen-home-level-directory">
             <nav className="falowen-home-level-group" aria-label={copy.footerCourseLevels}>

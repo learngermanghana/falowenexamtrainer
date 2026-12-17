@@ -808,7 +808,7 @@
       "headers": {
         "Cache-Control": "no-store, no-cache, must-revalidate"
       },
-      "dest": "/index.html"
+      "dest": "/falowen-home.html"
     },
     {
       "src": "/learn-german-a1/?",

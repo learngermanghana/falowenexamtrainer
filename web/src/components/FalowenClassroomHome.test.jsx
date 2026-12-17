@@ -8,12 +8,12 @@ import { loadPublicClasses } from "../services/publicClassCatalogService";
 jest.mock("../services/publicClassCatalogService", () => ({ loadPublicClasses: jest.fn() }));
 beforeEach(() => loadPublicClasses.mockResolvedValue([]));
 
-test("displays six bundled photos, direct signup actions, and the existing learning formats", async () => {
+test("displays the four study formats, bundled photos, and direct signup actions", async () => {
   const signup = jest.fn();
   const { container } = render(<><ClassroomHomePrimary onSignUp={signup}/><ClassroomHomeFinal onSignUp={signup}/></>);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Learn German.");
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Learn Swahili.");
-  expect(container.querySelectorAll(".classroom-photo-mosaic img, .classroom-mode-photo img")).toHaveLength(6);
+  expect(container.querySelectorAll(".classroom-photo-mosaic img, .classroom-mode-photo img")).toHaveLength(7);
   [...container.querySelectorAll("img")].forEach(image => {
     expect(image.getAttribute("alt")).not.toBe("");
     const asset = path.resolve(__dirname, "../../public", image.getAttribute("src").slice(1));
@@ -23,7 +23,9 @@ test("displays six bundled photos, direct signup actions, and the existing learn
   const mobileHero = path.resolve(__dirname, "../../public/classes/classroom/falowen-class-hero-720.webp");
   expect(fs.statSync(mobileHero).size).toBeLessThan(70_000);
   expect(container.querySelectorAll(".classroom-mode-photo img")[1]).toHaveAttribute("src", "/classes/classroom/falowen-live-german.webp");
-  expect(container.querySelectorAll(".classroom-mode-photo img")[2]).toHaveAttribute("src", "/classes/classroom/lesson-design-preview.webp");
+  expect(container.querySelectorAll(".classroom-mode-photo img")[3]).toHaveAttribute("src", "/classes/classroom/lesson-design-preview.webp");
+  expect(screen.getByRole("heading", { name: "Hybrid classes" })).toBeVisible();
+  expect(screen.getByText(/No live classes in the self-study track/)).toBeVisible();
   expect(screen.getByText("Lesson design preview")).toBeInTheDocument();
   fireEvent.click(screen.getAllByRole("link", { name: /Start 7-day free trial/ })[0]);
   fireEvent.click(screen.getAllByRole("link", { name: /Start 7-day free trial/ })[1]);

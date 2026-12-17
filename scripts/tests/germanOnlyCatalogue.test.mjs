@@ -19,7 +19,11 @@ test('public catalogue publishes only German A1–C2 and removes old French outp
 test('homepage serves current HTML and cannot offer French signup', () => {
   const config = JSON.parse(readFileSync(root + 'vercel.json', 'utf8'));
   const homepage = config.routes.find(route => route.src === '/' && !route.has);
-  assert.equal(homepage.dest, '/index.html');
+  assert.equal(homepage.dest, '/falowen-home.html');
+  assert.equal(config.routes.find(route => route.src === '/signup/?').dest, '/index.html');
+  const homeGenerator = readFileSync(root + 'web/scripts/generate-falowen-home-html.mjs', 'utf8');
+  assert.match(homeGenerator, /href="\/signup"/);
+  assert.doesNotMatch(homeGenerator, /program=french|French signup/);
   assert.match(homepage.headers['Cache-Control'], /no-store/);
   const landing = readFileSync(root + 'web/src/components/LandingPageSimple.js', 'utf8');
   assert.doesNotMatch(landing, /copy\.french|handleProgramChange\("french"\)|German A1–C2 and French/);
