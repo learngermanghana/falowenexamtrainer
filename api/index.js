@@ -146,6 +146,13 @@ module.exports = (req, res) => {
     else if (req.url.startsWith("/api/")) req.url = req.url.slice(4);
   }
 
+  const claudeDiscovery = {
+    "/.well-known/oauth-protected-resource/api/claude/mcp": "/claude/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-authorization-server/api/claude": "/claude/.well-known/oauth-authorization-server",
+  };
+  const discoveryPath = req.url?.split("?")[0];
+  if (Object.hasOwn(claudeDiscovery, discoveryPath)) req.url = claudeDiscovery[discoveryPath];
+
   if (req.url === "/osd-b2/review") return require("../functions/functionz/osdA1.cjs").handler(req, res, require("../functions/functionz/osdB2.cjs").review);
   if (req.url === "/osd-b1/review") return require("../functions/functionz/osdA1.cjs").handler(req, res, require("../functions/functionz/osdB1.cjs").review);
   if (req.url === "/osd-a2/review") return require("../functions/functionz/osdA1.cjs").handler(req, res, require("../functions/functionz/osdA2.cjs").review);

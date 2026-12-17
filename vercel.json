@@ -957,6 +957,23 @@
       "dest": "/help.html"
     },
     {
+      "src": "/claude/connect/?",
+      "headers": {
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "dest": "/index.html"
+    },
+    {
+      "src": "/\\.well-known/oauth-protected-resource/api/claude/mcp",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/\\.well-known/oauth-authorization-server/api/claude",
+      "dest": "/api/index.js"
+    },
+    {
       "src": "/chatgpt/connect/?",
       "dest": "/index.html"
     },

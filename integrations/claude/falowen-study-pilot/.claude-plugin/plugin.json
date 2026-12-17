@@ -1,0 +1,8 @@
+{
+  "name": "falowen-claude-study-pilot",
+  "displayName": "Falowen German Study Pilot",
+  "description": "Practise your enrolled Falowen German course in Claude, one question at a time. This private pilot needs a separate, read-only Falowen connection.",
+  "version": "0.1.0",
+  "author": { "name": "Learn Language Education Academy" },
+  "homepage": "https://www.falowen.app/help"
+}

@@ -142,6 +142,21 @@ const ALLOWED_SCOPES = [SCOPE, PRACTICE_WRITE_SCOPE, ASSIGNMENT_WRITE_SCOPE, dra
 const VALID_SKILLS = new Set(["reading","listening","speaking","writing","grammar","vocabulary"]);
 const CLIENT_ID = "https://chatgpt.com/oauth/client.json";
 const CALLBACK = "https://chatgpt.com/connector_platform_oauth_redirect";
+const CHATGPT_OAUTH = { CLIENT_ID, CALLBACK, RESOURCE, ALLOWED_SCOPES };
+const CLAUDE_ISSUER = SITE + "/api/claude";
+const CLAUDE_OAUTH = Object.freeze({
+  ISSUER: CLAUDE_ISSUER,
+  RESOURCE: CLAUDE_ISSUER + "/mcp",
+  CLIENT_ID: "https://claude.ai/oauth/mcp-oauth-client-metadata",
+  CALLBACK: "https://claude.ai/api/mcp/auth_callback",
+  ALLOWED_SCOPES: Object.freeze([SCOPE]),
+});
+const CLAUDE_STUDY_TITLES = Object.freeze({
+  get_my_falowen_profile: "Check my Falowen course level",
+  get_my_falowen_lesson_content: "Read my Falowen Course Book",
+  get_my_falowen_practice_guide: "Practise my Falowen lesson",
+});
+
 const AUTH_CODE_MS = 5 * 60 * 1000;
 const ACCESS_MS = 60 * 60 * 1000;
 const REFRESH_MS = 30 * 24 * 60 * 60 * 1000;
@@ -159,21 +174,24 @@ const isExpired = (value) => {
   return !Number.isFinite(ms) || ms <= Date.now();
 };
 
-function oauthParameters(input) {
+function oauthParameters(input, oauth = CHATGPT_OAUTH) {
+  const { CLIENT_ID, CALLBACK, RESOURCE, ALLOWED_SCOPES } = oauth;
+  const claudePilot = oauth === CLAUDE_OAUTH;
   const params = {
     response_type: normalize(input.response_type),
     client_id: normalize(input.client_id),
     redirect_uri: normalize(input.redirect_uri),
     code_challenge: normalize(input.code_challenge),
     code_challenge_method: normalize(input.code_challenge_method),
-    scope: normalize(input.scope),
-    resource: normalize(input.resource),
+    scope: normalize(input.scope) || (claudePilot ? SCOPE : ""),
+    resource: normalize(input.resource) || (claudePilot ? RESOURCE : ""),
     state: normalize(input.state),
   };
   if (params.response_type !== "code" || params.client_id !== CLIENT_ID ||
       params.redirect_uri !== CALLBACK || params.code_challenge_method !== "S256" ||
       !/^[A-Za-z0-9_-]{43,128}$/.test(params.code_challenge) ||
-      params.resource !== RESOURCE || !params.scope.split(/\s+/).includes(SCOPE) ||
+      params.resource !== RESOURCE || (claudePilot && params.scope !== SCOPE) ||
+      !params.scope.split(/\s+/).includes(SCOPE) ||
       params.scope.split(/\s+/).some(scope => !ALLOWED_SCOPES.includes(scope)) ||
       !params.state || params.state.length > 1024) {
     return null;
@@ -1119,50 +1137,65 @@ async function callTool(name, args, student, admin) {
   throw new Error("Unknown tool");
 }
 
-function makeRouter(admin) {
+function makeRouter(admin, { claudePilot = false } = {}) {
+  const oauth = claudePilot ? CLAUDE_OAUTH : { ...CHATGPT_OAUTH, ISSUER };
+  const { ISSUER: issuer, RESOURCE: resource, CLIENT_ID: clientId, CALLBACK: callback, ALLOWED_SCOPES: allowedScopes } = oauth;
   const router = express.Router();
+  const pilotUids = () => normalize(process.env.CLAUDE_PILOT_STUDENT_UIDS).split(",").map(normalize).filter(Boolean);
+  const pilotEnabled = () => process.env.CLAUDE_PILOT_ENABLED === "true" && pilotUids().length > 0;
+  const eligiblePilotUid = (uid) => !claudePilot || (pilotEnabled() && pilotUids().includes(uid));
+  const eligiblePilotStudent = (student) => !claudePilot ||
+    Boolean(safeStudentAccess(student?.data) && germanEnrollment(student).enrolledInGerman);
+  if (claudePilot) router.use((_req, res, next) => {
+    if (!pilotEnabled()) return res.status(404).set("Cache-Control", "no-store").json({ error: "Pilot unavailable" });
+    return next();
+  });
   router.use((_req, res, next) => { res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); next(); });
 
   router.get("/.well-known/oauth-protected-resource", (_req, res) => res.json({
-    resource: RESOURCE, authorization_servers: [ISSUER], scopes_supported: ALLOWED_SCOPES,
+    resource: resource, authorization_servers: [issuer], scopes_supported: allowedScopes,
     resource_documentation: SITE + "/help",
   }));
   router.get("/.well-known/oauth-authorization-server", (_req, res) => res.json({
-    issuer: ISSUER, authorization_endpoint: ISSUER + "/authorize",
-    token_endpoint: ISSUER + "/token",
+    issuer: issuer, authorization_endpoint: issuer + "/authorize",
+    token_endpoint: issuer + "/token",
+    ...(claudePilot ? { revocation_endpoint: issuer + "/revoke", revocation_endpoint_auth_methods_supported: ["none"] } : {}),
     response_types_supported: ["code"], grant_types_supported: ["authorization_code", "refresh_token"],
-    code_challenge_methods_supported: ["S256"], scopes_supported: ALLOWED_SCOPES,
+    code_challenge_methods_supported: ["S256"], scopes_supported: allowedScopes,
     token_endpoint_auth_methods_supported: ["none"], client_id_metadata_document_supported: true,
     authorization_response_iss_parameter_supported: true,
   }));
 
   router.get("/authorize", (req, res) => {
-    const params = oauthParameters(req.query);
+    const params = oauthParameters(req.query, oauth);
     if (!params) return res.status(400).json({ error: "Invalid OAuth authorization request" });
     const qs = new URLSearchParams(params);
-    return res.redirect(302, SITE + "/chatgpt/connect?" + qs.toString());
+    return res.redirect(302, SITE + (claudePilot ? "/claude/connect?" : "/chatgpt/connect?") + qs.toString());
   });
 
   router.post("/approve", async (req, res) => {
-    const params = oauthParameters(req.body || {});
+    const params = oauthParameters(req.body || {}, oauth);
     const idToken = normalize(req.body?.idToken);
     if (!params || !idToken) return res.status(400).json({ error: "Invalid authorization request" });
     try {
       const user = await admin.auth().verifyIdToken(idToken, true);
+      if (!eligiblePilotUid(user.uid) || (claudePilot && user.email_verified !== true)) {
+        return res.status(403).json({ error: "This Falowen account is not approved for the Claude pilot." });
+      }
       const student = await studentForIdentity(admin, user);
-      if (!student) return res.status(403).json({ error: "An active Falowen student account is required." });
+      if (!student || !eligiblePilotStudent(student)) return res.status(403).json({ error: "An active Falowen student account is required." });
       const code = randomToken();
       await admin.firestore().collection("chatgptOauthCodes").doc(sha256(code)).set({
         uid: user.uid, email: normalize(user.email).toLowerCase(),
         emailVerified: user.email_verified === true, studentId: student.id,
         clientId: params.client_id, redirectUri: params.redirect_uri,
-        challenge: params.code_challenge, resource: RESOURCE, scope: params.scope,
+        challenge: params.code_challenge, resource: resource, scope: params.scope,
         expiresAt: new Date(Date.now() + AUTH_CODE_MS),
       });
-      const url = new URL(CALLBACK);
+      const url = new URL(callback);
       url.searchParams.set("code", code);
       url.searchParams.set("state", params.state);
-      url.searchParams.set("iss", ISSUER);
+      url.searchParams.set("iss", issuer);
       return res.json({ redirectUrl: url.toString() });
     } catch (_error) {
       return res.status(401).json({ error: "Please sign in to Falowen again." });
@@ -1176,11 +1209,18 @@ function makeRouter(admin) {
     const now = Date.now();
     const base = {
       uid, studentId, email, emailVerified: emailVerified === true,
-      clientId: CLIENT_ID, resource: RESOURCE, scope,
+      clientId: clientId, resource: resource, scope,
     };
     const batch = db.batch();
-    batch.set(db.collection("chatgptOauthAccessTokens").doc(sha256(accessToken)), { ...base, expiresAt: new Date(now + ACCESS_MS) });
-    batch.set(db.collection("chatgptOauthRefreshTokens").doc(sha256(refreshToken)), { ...base, expiresAt: new Date(now + REFRESH_MS) });
+    const accessHash = sha256(accessToken);
+    const refreshHash = sha256(refreshToken);
+    const refreshMs = claudePilot ? 24 * 60 * 60 * 1000 : REFRESH_MS;
+    batch.set(db.collection("chatgptOauthAccessTokens").doc(accessHash), {
+      ...base, ...(claudePilot ? { refreshHash } : {}), expiresAt: new Date(now + ACCESS_MS),
+    });
+    batch.set(db.collection("chatgptOauthRefreshTokens").doc(refreshHash), {
+      ...base, ...(claudePilot ? { accessHash } : {}), expiresAt: new Date(now + refreshMs),
+    });
     await batch.commit();
     return { access_token: accessToken, refresh_token: refreshToken, token_type: "Bearer", expires_in: ACCESS_MS / 1000, scope };
   };
@@ -1188,7 +1228,8 @@ function makeRouter(admin) {
   router.post("/token", express.urlencoded({ extended: false, limit: "16kb" }), async (req, res) => {
     res.setHeader("Pragma", "no-cache");
     const body = req.body || {};
-    if (normalize(body.client_id) !== CLIENT_ID || normalize(body.resource) !== RESOURCE) {
+    const requestedResource = normalize(body.resource) || (claudePilot ? resource : "");
+    if (normalize(body.client_id) !== clientId || requestedResource !== resource) {
       return res.status(400).json({ error: "invalid_client" });
     }
     const grant = normalize(body.grant_type);
@@ -1198,7 +1239,7 @@ function makeRouter(admin) {
     if (!collection || !/^[A-Za-z0-9_-]{43}$/.test(secret)) return res.status(400).json({ error: "invalid_grant" });
     if (grant === "authorization_code") {
       const verifier = normalize(body.code_verifier);
-      if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || normalize(body.redirect_uri) !== CALLBACK) {
+      if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || normalize(body.redirect_uri) !== callback) {
         return res.status(400).json({ error: "invalid_grant" });
       }
     }
@@ -1208,29 +1249,65 @@ function makeRouter(admin) {
       const stored = await db.runTransaction(async (tx) => {
         const snap = await tx.get(ref);
         const item = snap.data();
-        if (!item || isExpired(item.expiresAt) || item.clientId !== CLIENT_ID ||
-          item.resource !== RESOURCE || !item.scope?.split(/\s+/).includes(SCOPE) ||
-          item.scope.split(/\s+/).some(scope => !ALLOWED_SCOPES.includes(scope)) ||
+        if (!item || !eligiblePilotUid(item.uid) || isExpired(item.expiresAt) || item.clientId !== clientId ||
+          item.resource !== resource || !item.scope?.split(/\s+/).includes(SCOPE) ||
+          item.scope.split(/\s+/).some(scope => !allowedScopes.includes(scope)) ||
           (grant === "authorization_code" && (
-            item.redirectUri !== CALLBACK ||
+            item.redirectUri !== callback ||
             crypto.createHash("sha256").update(body.code_verifier).digest("base64url") !== item.challenge
           ))) return null;
         tx.delete(ref);
+        if (claudePilot && grant === "refresh_token" && /^[a-f0-9]{64}$/.test(item.accessHash || "")) {
+          tx.delete(db.collection("chatgptOauthAccessTokens").doc(item.accessHash));
+        }
         return item;
       });
       if (!stored) return res.status(400).json({ error: "invalid_grant" });
       const student = await studentForIdentity(admin, {
         uid: stored.uid, email: stored.email, email_verified: stored.emailVerified,
       }, stored.studentId);
-      if (!student) return res.status(400).json({ error: "invalid_grant" });
+      if (!student || !eligiblePilotStudent(student)) return res.status(400).json({ error: "invalid_grant" });
       return res.json(await issueTokens(stored.uid, student.id, stored.email, stored.emailVerified, stored.scope));
     } catch (_error) {
       return res.status(503).json({ error: "temporarily_unavailable" });
     }
   });
 
+  if (claudePilot) router.post("/revoke", express.urlencoded({ extended: false, limit: "16kb" }), async (req, res) => {
+    if (normalize(req.body?.client_id) !== clientId) return res.status(400).json({ error: "invalid_client" });
+    const token = normalize(req.body?.token);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return res.status(200).end();
+    const db = admin.firestore();
+    try {
+      await db.runTransaction(async (tx) => {
+        const access = db.collection("chatgptOauthAccessTokens");
+        const refresh = db.collection("chatgptOauthRefreshTokens");
+        const digest = sha256(token);
+        const accessRef = access.doc(digest), refreshRef = refresh.doc(digest);
+        const [a, r] = await Promise.all([tx.get(accessRef), tx.get(refreshRef)]);
+        const belongs = (item) => item?.resource === resource && item?.clientId === clientId;
+        const accessItem = a.data(), refreshItem = r.data();
+        if (belongs(accessItem)) {
+          tx.delete(accessRef);
+          if (/^[a-f0-9]{64}$/.test(accessItem.refreshHash || "")) tx.delete(refresh.doc(accessItem.refreshHash));
+        }
+        if (belongs(refreshItem)) {
+          tx.delete(refreshRef);
+          if (/^[a-f0-9]{64}$/.test(refreshItem.accessHash || "")) tx.delete(access.doc(refreshItem.accessHash));
+        }
+      });
+      return res.status(200).end();
+    } catch {
+      return res.status(503).json({ error: "temporarily_unavailable" });
+    }
+  });
+
   const challenge = (res, id) => {
-    const description = 'Bearer resource_metadata="' + ISSUER + '/.well-known/oauth-protected-resource", error="insufficient_scope", error_description="Connect your Falowen student account"';
+    if (claudePilot) {
+      res.setHeader("WWW-Authenticate", 'Bearer resource_metadata="' + SITE + '/.well-known/oauth-protected-resource/api/claude/mcp", scope="' + SCOPE + '"');
+      return res.status(401).json({ jsonrpc: "2.0", id, error: { code: -32001, message: "Connect your Falowen student account" } });
+    }
+    const description = 'Bearer resource_metadata="' + issuer + '/.well-known/oauth-protected-resource", error="insufficient_scope", error_description="Connect your Falowen student account"';
     res.setHeader("WWW-Authenticate", description);
     return res.json({ jsonrpc: "2.0", id, result: {
       isError: true,
@@ -1245,6 +1322,54 @@ function makeRouter(admin) {
       return res.status(400).json({ jsonrpc: "2.0", id: message?.id ?? null, error: { code: -32600, message: "Invalid Request" } });
     }
     const id = message.id ?? null;
+    if (claudePilot) {
+      const match = normalize(req.headers.authorization).match(/^Bearer\s+([A-Za-z0-9_-]{43})$/i);
+      if (!match) return challenge(res, id);
+      try {
+        const token = await admin.firestore().collection("chatgptOauthAccessTokens").doc(sha256(match[1])).get();
+        const session = token.data();
+        if (!session || !eligiblePilotUid(session.uid) || isExpired(session.expiresAt) ||
+            session.scope !== SCOPE || session.resource !== resource || session.clientId !== clientId) {
+          return challenge(res, id);
+        }
+        if (message.method.startsWith("notifications/") && id === null) return res.status(202).end();
+        const send = (result) => res.json({ jsonrpc: "2.0", id, result });
+        if (message.method === "initialize") return send({
+          protocolVersion: ["2025-03-26", "2025-06-18", "2025-11-25"].includes(message.params?.protocolVersion)
+            ? message.params.protocolVersion : "2025-06-18",
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: { name: "falowen-claude-study-pilot", version: "0.1.0" },
+          instructions: "Use the connected learner's German level and exact Falowen source. Ask one practice question at a time; no saved work or official grades. If a lesson is unavailable, say so and link to Campus. Never request real personal details for practice.",
+        });
+        if (message.method === "ping") return send({});
+        if (message.method === "tools/list") return send({
+          tools: toolDefinitions.filter(({ name }) => Object.hasOwn(CLAUDE_STUDY_TITLES, name))
+            .map(({ name, description, inputSchema }) => ({
+              name, title: CLAUDE_STUDY_TITLES[name], description, inputSchema,
+              annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+            })),
+        });
+        if (message.method !== "tools/call") {
+          return res.json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
+        }
+        const name = message.params?.name;
+        if (typeof name !== "string" || !Object.hasOwn(CLAUDE_STUDY_TITLES, name)) {
+          return res.json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Tool is outside this read-only pilot" } });
+        }
+        const student = await studentForIdentity(admin, {
+          uid: session.uid, email: session.email, email_verified: session.emailVerified,
+        }, session.studentId);
+        if (!student || !eligiblePilotStudent(student)) return challenge(res, id);
+        const args = message.params?.arguments || {};
+        // By design Claude only gets the level, not the name, student ID or class profile.
+        const result = name === "get_my_falowen_profile"
+          ? { program: "german", germanLevel: studentView(student).level }
+          : await callTool(name, args, student, admin);
+        return send({ content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result });
+      } catch {
+        return res.status(503).json({ jsonrpc: "2.0", id, error: { code: -32000, message: "Falowen is temporarily unavailable" } });
+      }
+    }
     if (message.method === "notifications/initialized" || (message.method.startsWith("notifications/") && id === null)) return res.status(202).end();
     if (message.method === "initialize") {
       return res.json({ jsonrpc: "2.0", id, result: {
@@ -1419,13 +1544,18 @@ function makeRouter(admin) {
     }
   });
 
-  router.get("/mcp", (_req, res) => res.status(405).set("Allow", "POST").end());
-  router.delete("/mcp", (_req, res) => res.status(405).set("Allow", "POST").end());
+  const noStandaloneStream = (req, res) => {
+    if (claudePilot && !req.headers.authorization) return challenge(res, null);
+    return res.status(405).set("Allow", "POST").end();
+  };
+  router.get("/mcp", noStandaloneStream);
+  router.delete("/mcp", noStandaloneStream);
   return router;
 }
 
 module.exports = {
-  makeRouter, oauthParameters, safeStudentAccess, scoreRowsForStudent, summarizeStudentAssignments,
+  makeRouter, makeClaudeRouter: (admin) => makeRouter(admin, { claudePilot: true }), oauthParameters, safeStudentAccess, scoreRowsForStudent, summarizeStudentAssignments,
   lessonContentResponse, practiceGuideResponse, companionPrograms, swahiliLessonResponse, revisionEvidence,
   constants: { ISSUER, RESOURCE, SCOPE, PRACTICE_WRITE_SCOPE, ASSIGNMENT_WRITE_SCOPE, CLIENT_ID, CALLBACK },
+  CLAUDE_OAUTH,
 };

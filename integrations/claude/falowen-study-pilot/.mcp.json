@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "falowen-study-pilot": {
+      "type": "http",
+      "url": "https://www.falowen.app/api/claude/mcp"
+    }
+  }
+}
