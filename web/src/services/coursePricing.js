@@ -38,8 +38,11 @@ export function useCoursePricing() {
   return pricing;
 }
 
-export function signupCoursePrice(pricing, program, level, linkedOffer = false) {
-  const row = pricing?.courses?.[program + ":" + level];
+export function signupCoursePrice(pricing, program, level, linkedOffer = false, className = "") {
+  const key = program + ":" + level;
+  const selfStudy = pricing?.selfStudyCourses?.[key];
+  if (selfStudy && selfStudy.className === className) return selfStudy;
+  const row = pricing?.courses?.[key];
   if (!row) return null;
   return linkedOffer ? { ...row, total: row.original, percent: 0, endsAt: null } : row;
 }

@@ -53,6 +53,9 @@ jest.mock("../services/studentCode", () => ({
 jest.mock("../data/classCatalog", () => ({
   classCatalog: {
     "A1 Test Class": { startDate: "2099-01-01", schedule: [] },
+    "B2 Munich Klasse": { availability: "always", isSelfLearning: true, schedule: [] },
+    "B2 Live Test": { startDate: "2099-01-01", schedule: [] },
+    "C1 Self-learning": { availability: "always", isSelfLearning: true, schedule: [] },
   },
 }));
 
@@ -385,6 +388,51 @@ test("a new phone signup sees the tuition and start choices before entering name
     expect(mockSignup).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Back", exact: true }));
     expect(screen.getByRole("radio", { name: /Part payment now/ })).toBeChecked();
+  } finally {
+    window.matchMedia = prev;
+    isPaymentsEnabled.mockReturnValue(false);
+    useCoursePricing.mockReturnValue(null);
+    window.history.replaceState({}, "", "/");
+  }
+});
+
+test("phone signup shows GH₵2,000 and no 30% discount only on B2 and C1 self-study", async () => {
+  const prev = window.matchMedia;
+  window.matchMedia = jest.fn(() => ({ matches: true }));
+  isPaymentsEnabled.mockReturnValue(true);
+  useCoursePricing.mockReturnValue({
+    configured:true,
+    courses: {
+      "german:A1": { total: 3000 },
+      "german:B2": { original: 3000, total: 2100, percent: 30, endsAt: "2099-01-15T18:00:00Z" },
+    },
+    selfStudyCourses: {
+      "german:B2": { className: "B2 Munich Klasse", original: 2000, total: 2000, percent: 0 },
+      "german:C1": { className: "C1 Self-learning", original: 2000, total: 2000, percent: 0 },
+    },
+  });
+  try {
+    window.localStorage.clear();
+    window.history.replaceState({}, "", "/signup");
+    render(<SignUpPage />);
+    const level = screen.getByRole("combobox", { name: /level/i });
+    const selectedClass = screen.getByRole("combobox", { name: /class/i });
+    const fees = screen.getByRole("region", { name: "Your course" });
+    await userEvent.selectOptions(level, "B2");
+    await waitFor(() => expect(selectedClass).toBeEnabled());
+    await userEvent.selectOptions(selectedClass, "B2 Munich Klasse");
+    expect(fees).toHaveTextContent(/2,000/);
+    expect(fees).not.toHaveTextContent(/30%/);
+    expect(screen.getByText(/Self-study · No live classes/)).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Pay now" }));
+    expect(screen.queryByRole("radio", { name: /Part payment now/ })).toBeNull();
+    await userEvent.selectOptions(selectedClass, "B2 Live Test");
+    expect(fees).toHaveTextContent(/3,000.*2,100/);
+    expect(fees).toHaveTextContent(/30%/);
+    await userEvent.selectOptions(level, "C1");
+    await waitFor(() => expect(selectedClass).toHaveValue("C1 Self-learning"));
+    expect(fees).toHaveTextContent(/2,000/);
+    expect(fees).not.toHaveTextContent(/30%/);
   } finally {
     window.matchMedia = prev;
     isPaymentsEnabled.mockReturnValue(false);

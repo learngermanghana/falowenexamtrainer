@@ -501,6 +501,8 @@
     {
       "level": "B2",
       "availability": "always",
+      "tuitionGhs": 2000,
+      "centralPricing": true,
       "startDate": "2025-08-08",
       "endDate": "2025-10-08",
       "meetingDays": [
@@ -521,6 +523,8 @@
     {
       "level": "C1",
       "availability": "always",
+      "tuitionGhs": 2000,
+      "centralPricing": true,
       "title": "C1 Self-learning"
     }
   ],

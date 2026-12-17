@@ -1,5 +1,17 @@
 const LEVELS = { german: ["A1", "A2", "B1", "B2", "C1"], swahili: ["A1"] };
 const DEFAULT_GERMAN = 3000;
+// Exact existing signup choices, not other live cohorts at the same level.
+const SELF_STUDY_CLASS_NAMES = Object.freeze({ B2: "B2 Munich Klasse", C1: "C1 Self-learning" });
+const SELF_STUDY_TUITION = 2000;
+const selfStudyCourses = Object.fromEntries(Object.entries(SELF_STUDY_CLASS_NAMES).map(([level, className]) => [
+  "german:" + level, { className, original: SELF_STUDY_TUITION, total: SELF_STUDY_TUITION, percent: 0, endsAt: null },
+]));
+function selectRegistrationCoursePrice(pricing, program, level, className) {
+  const key = program + ":" + level;
+  const selfStudy = pricing.selfStudyCourses?.[key];
+  return (selfStudy && selfStudy.className === className) ? selfStudy :
+    pricing.configured ? pricing.courses[key] : null;
+}
 const DEFAULT_PRICING = { prices: { german: {}, swahili: {} }, promotion: null };
 const pricingRef = db => db.collection("coursePricing").doc("current");
 const asMoney = cents => cents / 100;
@@ -68,11 +80,11 @@ function presentPricing(config, now = Date.now()) {
     endsAt: active ? config.pricing.promotion.endsAt : null,
   }]));
   return {
-    configured: config != null, courses,
+    configured: config != null, courses, selfStudyCourses,
     nextChangeAt: config?.enabled
       ? (now < config.startsAtMs ? config.startsAtMs : now < config.endsAtMs ? config.endsAtMs : null)
       : null,
   };
 }
 
-module.exports = { buildPricing, readCoursePricing, presentPricing, pricingRef, DEFAULT_PRICING };
+module.exports = { buildPricing, readCoursePricing, presentPricing, pricingRef, DEFAULT_PRICING, selectRegistrationCoursePrice };
