@@ -107,6 +107,11 @@ export function buildCanonicalLiveClassSummary(options = {}) {
   return repairA1LiveClassChronology(base.buildCanonicalLiveClassSummary(options));
 }
 
+export async function fetchCanonicalClassTimetable(classId) {
+  const summary = await base.fetchCanonicalClassTimetable(classId);
+  return summary ? repairA1LiveClassChronology(summary) : null;
+}
+
 export function subscribeCanonicalLiveClass(options = {}) {
   const { onChange } = options;
   return base.subscribeCanonicalLiveClass({

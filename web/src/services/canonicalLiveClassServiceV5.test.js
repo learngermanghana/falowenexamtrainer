@@ -10,7 +10,7 @@ jest.mock("../firebase", () => ({
 }));
 
 import { getDoc, getDocs, onSnapshot } from "../firebase";
-import { __private__, subscribeCanonicalLiveClass } from "./canonicalLiveClassServiceV5";
+import { __private__, fetchCanonicalClassTimetable, subscribeCanonicalLiveClass } from "./canonicalLiveClassServiceV5";
 
 const classSnapshot = (id, data) => ({
   id,
@@ -166,4 +166,25 @@ describe("canonical live class V5 class-record selection", () => {
     expect(klass.id).toBe(uniqueClass.id);
     expect(klass.officialSessionCount).toBe(25);
   });
+});
+
+test("class preview loads the exact Firestore cohort once and never looks up its Zoom profile", async () => {
+  jest.clearAllMocks();
+  getDoc.mockResolvedValue(classSnapshot("chosen-cohort", {
+    id: "stale-embedded-id", name: "A2 Dortmund Klasse", level: "A2", zoomProfileId: "private-class:chosen-cohort",
+  }));
+  const session = {
+    id: "day-1", classId: "chosen-cohort", topic: "Day 1: Introductions",
+    startsAt: new Date("2099-08-22T18:00:00.000Z"), status: "scheduled",
+  };
+  getDocs.mockResolvedValue(sessionSnapshot(session));
+  const summary = await fetchCanonicalClassTimetable("chosen-cohort");
+  expect(summary.klass.id).toBe("chosen-cohort");
+  expect(summary.sessions).toHaveLength(1);
+  expect(summary.sessions[0].id).toBe("day-1");
+  expect(getDoc).toHaveBeenCalledTimes(1);
+  expect(getDocs.mock.calls.map(([query]) => query[1])).toEqual([
+    ["classId", "==", "chosen-cohort"], ["classRecordId", "==", "chosen-cohort"],
+  ]);
+  expect(onSnapshot).not.toHaveBeenCalled();
 });

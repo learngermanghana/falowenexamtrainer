@@ -14,7 +14,7 @@ describe("full class timetable identity", () => {
   test("the timetable reads classId from the route and passes it to the canonical subscription", () => {
     const timetable = source("./FullClassCalendarPage.js");
     expect(timetable).toContain("useSearchParams");
-    expect(timetable).toContain('const classId = String(searchParams.get("classId") || "").trim();');
+    expect(timetable).toContain('const classId = isPreview ? previewClass.id : String(searchParams.get("classId") || "").trim();');
     expect(timetable).toContain("const classIdentity = classId || className;");
     expect(timetable).toContain("subscribeCanonicalLiveClass({\n      classId,\n      className,");
   });

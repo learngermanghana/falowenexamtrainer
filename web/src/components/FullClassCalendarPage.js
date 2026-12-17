@@ -7,7 +7,7 @@ import { groupTimetableSessionsByMonth, selectFeaturedTimetableSession } from ".
 import { styles } from "../styles";
 import { classCatalog } from "../data/classCatalog";
 import { courseSchedulesByName } from "../data/courseSchedules";
-import { subscribeCanonicalLiveClass } from "../services/canonicalLiveClassService";
+import { fetchCanonicalClassTimetable, subscribeCanonicalLiveClass } from "../services/canonicalLiveClassService";
 import {
   GHANA_TIMEZONE,
   asLiveClassDate,
@@ -80,17 +80,19 @@ const statusTone = status => {
   return "upcoming";
 };
 
-const FullClassCalendarPage = () => {
+const FullClassCalendarPage = ({ previewClass = null }) => {
   const { className: encodedClassName = "" } = useParams();
   const [searchParams] = useSearchParams();
-  const className = useMemo(() => {
+  const routeClassName = useMemo(() => {
     try {
       return decodeURIComponent(encodedClassName);
     } catch (error) {
       return encodedClassName;
     }
   }, [encodedClassName]);
-  const classId = String(searchParams.get("classId") || "").trim();
+  const isPreview = Boolean(previewClass);
+  const className = isPreview ? previewClass.name : routeClassName;
+  const classId = isPreview ? previewClass.id : String(searchParams.get("classId") || "").trim();
   const classIdentity = classId || className;
 
   const [now, setNow] = useState(() => new Date());
@@ -107,6 +109,15 @@ const FullClassCalendarPage = () => {
     }
 
     setResolution({ identity: classIdentity, summary: null, status: "loading" });
+    if (isPreview) {
+      let stopped = false;
+      fetchCanonicalClassTimetable(classId).then(summary => {
+        if (!stopped) setResolution({ identity: classIdentity, summary, status: summary ? "ready" : "unavailable" });
+      }).catch(() => {
+        if (!stopped) setResolution({ identity: classIdentity, summary: null, status: "error" });
+      });
+      return () => { stopped = true; };
+    }
     return subscribeCanonicalLiveClass({
       classId,
       className,
@@ -125,12 +136,13 @@ const FullClassCalendarPage = () => {
         }));
       },
     });
-  }, [classId, classIdentity, className]);
+  }, [classId, classIdentity, className, isPreview]);
 
   useEffect(() => {
+    if (isPreview) return undefined;
     const timer = window.setInterval(() => setNow(new Date()), 60000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isPreview]);
 
   const currentResolution = resolution.identity === classIdentity
     ? resolution
@@ -168,25 +180,25 @@ const FullClassCalendarPage = () => {
   const overviewTime = timeRanges.length === 1
     ? timeRanges[0] + " " + zoneLabel
     : "Session times vary · " + zoneLabel;
-  const useStaticFallback = !summary && ["unavailable", "error"].includes(currentResolution.status);
+  const useStaticFallback = !isPreview && !summary && ["unavailable", "error"].includes(currentResolution.status);
   const classMeta = useStaticFallback ? classCatalog[className] || null : null;
   const fallbackSchedule = useStaticFallback ? courseSchedulesByName[className] || null : null;
 
   return (
     <div className="fct-page">
       <header className="fct-heading">
-        <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
+        {!isPreview && <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />}
         <div className="fct-heading__title-row">
           <h1>Full class timetable</h1>
           {summary ? (
-            <span className="fct-live-badge"><span aria-hidden="true" />Live timetable</span>
+            <span className="fct-live-badge"><span aria-hidden="true" />{isPreview ? "Read-only preview" : "Live timetable"}</span>
           ) : currentResolution.status === "loading" ? (
             <span className="fct-state-badge">Checking latest timetable…</span>
           ) : useStaticFallback ? (
             <span className="fct-state-badge fct-state-badge--offline">Offline timetable fallback</span>
           ) : null}
         </div>
-        <p>Your learning journey, one class at a time.</p>
+        <p>{isPreview ? `Previewing ${className}. Your actual class has not changed.` : "Your learning journey, one class at a time."}</p>
         {summary && deviceZone !== classZone ? <label>Display time zone <select value={useDeviceZone ? "device" : "class"} onChange={event => setUseDeviceZone(event.target.value === "device")}><option value="class">Class time ({classZone})</option><option value="device">My time ({deviceZone})</option></select></label> : null}
       </header>
 
@@ -202,9 +214,9 @@ const FullClassCalendarPage = () => {
               <p>{formatTime(featuredSession.startsAt, "en", timezone)}–{formatTime(featuredSession.endsAt, "en", timezone)} {zoneLabel}
                 {liveClassAssignmentLabel(featuredSession) ? " · " + liveClassAssignmentLabel(featuredSession) : ""}
               </p>
-              <a className="fct-feature__action" href={liveClassLessonLink(summary, featuredSession)}>
+              {!isPreview && <a className="fct-feature__action" href={liveClassLessonLink(summary, featuredSession)}>
                 Open lesson <span aria-hidden="true">→</span>
-              </a>
+              </a>}
             </section>
           ) : (
             <section className="fct-feature fct-feature--empty">
@@ -253,13 +265,13 @@ const FullClassCalendarPage = () => {
                   <th scope="col">Date &amp; time</th>
                   <th scope="col">Lesson</th>
                   <th scope="col">Status</th>
-                  <th scope="col"><span className="fct-visually-hidden">Lesson link</span></th>
+                  {!isPreview && <th scope="col"><span className="fct-visually-hidden">Lesson link</span></th>}
                 </tr>
               </thead>
               {groupedSessions.map(group => (
                 <tbody key={group.month}>
                   <tr className="fct-table__month">
-                    <th scope="rowgroup" colSpan={5}>{group.month}</th>
+                    <th scope="rowgroup" colSpan={isPreview ? 4 : 5}>{group.month}</th>
                   </tr>
                   {group.sessions.map((session, index) => {
                     const status = liveClassSessionStatus(session, now, timezone);
@@ -282,9 +294,9 @@ const FullClassCalendarPage = () => {
                           {status === "Today" || status === "Live now" ? <span className="fct-table__status-dot" aria-hidden="true" /> : null}
                           {status}
                         </span></td>
-                        <td className="fct-table__action-cell">
+                        {!isPreview && <td className="fct-table__action-cell">
                           <a href={liveClassLessonLink(summary, session)}>Open lesson <span aria-hidden="true">→</span></a>
-                        </td>
+                        </td>}
                       </tr>
                     );
                   })}
@@ -303,6 +315,10 @@ const FullClassCalendarPage = () => {
           <p>The old generated timetable is not shown while the current class record is loading.</p>
         </section>
       ) : null}
+
+      {isPreview && ["unavailable", "error"].includes(currentResolution.status) && (
+        <p role="status">The current timetable for this class could not be loaded.</p>
+      )}
 
       {useStaticFallback && classMeta ? (
         <section style={{ ...styles.card, display: "grid", gap: 10 }}>
