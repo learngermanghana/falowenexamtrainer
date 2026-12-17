@@ -118,7 +118,6 @@ export default function GameSoundFrame({ as: Element = "div", children, language
         </button>
         {pauseButton}
         <button ref={focusButton} type="button" className="city-secondary" data-game-silent="" aria-pressed={focused} onClick={()=>setFocused(v=>!v)}>{focused?"Ansicht schließen":"Großansicht"}</button>
-        {!streamlined && level && day && <GameSoundtrack level={level} day={day} language={language} paused={paused} />}
       </div>
   );
 
@@ -159,6 +158,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
       </aside>}
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {toast}
+      <GameSoundtrack muted={muted} paused={paused} />
       <GameNotice.Provider value={notify}>{children}</GameNotice.Provider>
     </Element>
   );
