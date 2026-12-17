@@ -252,6 +252,7 @@ const CLASSROOM_RECORDINGS = Object.freeze({
   'A2-17': Object.freeze({ id: 'a2-17-classroom', key: 'a2/day-17/apotheken-detektiv.mp3' }),
   'A2-26': Object.freeze({ id: 'a2-26-classroom', key: 'a2/day-26/gefuhle-beschreiben.mp3' }),
   'A2-28': Object.freeze({ id: 'a2-28-classroom', key: 'a2/day-28/uber-die-zukunft-sprechen.mp3' }),
+  'SWAHILI-A1-15': Object.freeze({ id: 'swahili-a1-day15-routine-classroom', key: 'swahili/A1/day-15/swahili-a1-day-15-shughuli-za-kila-siku(1).mp3' }),
   'SWAHILI-A1-13': Object.freeze({ id: 'swahili-a1-day13-routine-classroom', key: 'swahili/A1/day-13/swahili-a1-day-13-kutaja-saa-na-shughuli-za-kila-siku.mp3' }),
   'SWAHILI-B1-28': Object.freeze({ id: 'swahili-b1-day28-kutunza-classroom', key: 'swahili/B1/day-28/swahili-listening kuntasa.mp3' }),
   'SWAHILI-B1-27': Object.freeze({ id: 'swahili-b1-day27-kutunza-classroom', key: 'swahili/B1/day-27/kuntunza.mp3' }),

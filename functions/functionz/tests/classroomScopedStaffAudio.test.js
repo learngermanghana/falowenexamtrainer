@@ -116,3 +116,22 @@ test('B1 Day 2 Freunde fürs Leben signs only the approved classroom recording f
   expect((await request(createClassroomAudioHandler, query(2, 'b1/day-02/other.mp3', 'B1'), german)).code).toBe(400);
   expect((await request(createClassroomAudioHandler, query(1, key, 'B1'), german)).code).toBe(400);
 });
+
+
+test("Kiswahili A1 Day 15 signs only the teacher classroom recording for scoped staff", async () => {
+ const key = 'swahili/A1/day-15/swahili-a1-day-15-shughuli-za-kila-siku(1).mp3';
+ const path = '/course-media/classroom/swahili-a1/15/audio-url';
+ for (const [factory, url] of [[createClassroomRecordingPathHandler,path],[createClassroomAudioHandler,query(15,key,"SWAHILI-A1")]]) {
+  const res = await request(factory,url,swahili);
+  expect(res.code).toBe(200);
+  expect(decodeURIComponent(new URL(res.body.url).pathname)).toBe('/'+key);
+  expect(new URL(res.body.url).searchParams.has('X-Amz-Signature')).toBe(true);
+  for (const claims of [{},german,{...swahili,staffPages:['attendance']}, {staff:true}]) {
+   expect((await request(factory,url,claims)).code).toBe(403);
+  }
+  expect((await request(factory,url,swahili,{token:''})).code).toBe(401);
+  expect((await request(factory,url,swahili,{disabled:true})).code).toBe(401);
+ }
+ expect((await request(createClassroomRecordingPathHandler,path+'?key=other.mp3',swahili)).code).toBe(400);
+ expect((await request(createClassroomAudioHandler,query(15,'swahili/A1/day-15/day-15.mp3','SWAHILI-A1'),swahili)).code).toBe(400);
+});

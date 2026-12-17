@@ -245,3 +245,7 @@ The Admin presenter for `B1-1.2` uses the teacher-supplied private R2 recording 
 ## Kiswahili A1 Day 13 private classroom audio
 
 The Admin Day 13 presenter uses the teacher-supplied classroom recording through the fixed, staff-authenticated `/api/course-media/classroom/swahili-a1/13/audio-url` route. The learner server registers a single exact R2 object for this route; scoped staff require both Teaching Slides and Kiswahili permission. The existing learner Day 13 workbook recording, submitted answers, grade key and public Music track remain unchanged. Deploy this signer before the Admin slide update; test the actual recording with a scoped staff account.
+
+## Kiswahili A1 Day 15 private classroom audio
+
+The Admin Day 15 presenter uses the teacher-supplied classroom recording through the fixed, staff-authenticated `/api/course-media/classroom/swahili-a1/15/audio-url` signer. The single exact object is allowlisted; scoped staff need both Teaching Slides and Kiswahili permission. The graded learner Day 15 recording, submission version and tutor key remain separate and unchanged. Deploy the signer before the Admin slide update and verify playback using scoped staff.
