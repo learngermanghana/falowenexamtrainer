@@ -3209,10 +3209,11 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     "day": 15,
     "chapter": "Somo la 15",
     "title": "Shughuli za Kila Siku",
+    "contentVersion": 2,
     "objective": "Describe daily routines with -na- and hu-, sequence activities, and interview a partner about habits.",
-    "grammar": "Present tense and habitual hu-",
+    "grammar": "Present -na-, habitual hu-, daily routines and sequencing",
     "practiceOnly": false,
-    "rule": "The present uses a subject marker and -na-: ninakula, unakula, anakula. For a repeated habit, hu- can replace this subject-and-tense pattern; use an explicit subject if it is unclear who does it.",
+    "rule": "Build a present-tense verb with a subject prefix + -na- + the verb stem: ni-na-soma → ninasoma. To express a usual habit, use hu- + the stem without the subject prefix: mimi hu-soma → mimi husoma. Context words such as sasa (now) and kila siku (every day) clarify the meaning.",
     "examples": [
       {
         "swahili": "Ninasoma sasa.",
@@ -3258,26 +3259,216 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       }
     },
     "reading": {
-      "text": "Kila asubuhi Asha huamka mapema. Baadaye yeye hunywa chai. Jioni husoma nyumbani. Sasa anaandika barua.",
+      "title": "Mazoea ya Asha",
+      "text": "Kila asubuhi Asha huamka mapema. Baadaye yeye hunywa chai.\n\nJioni husoma nyumbani. Sasa anaandika barua.",
       "questions": [
         {
+          "id": "daily-v2-read-1",
           "question": "Asha hunywa nini asubuhi?",
-          "id": "read-1"
+          "choices": [
+            "Maji.",
+            "Chai.",
+            "Kahawa."
+          ]
         },
         {
-          "question": "Husoma wapi jioni?",
-          "id": "read-2"
+          "id": "daily-v2-read-2",
+          "question": "Asha husoma wapi jioni?",
+          "choices": [
+            "Nyumbani.",
+            "Sokoni.",
+            "Darasani."
+          ]
         },
         {
-          "question": "Anafanya nini sasa?",
-          "id": "read-3"
+          "id": "daily-v2-read-3",
+          "question": "Asha anafanya nini sasa?",
+          "choices": [
+            "Anapika chakula.",
+            "Anasoma kitabu.",
+            "Anaandika barua."
+          ]
+        },
+        {
+          "id": "daily-v2-read-4",
+          "question": "Asha huamka lini?",
+          "choices": [
+            "Kila usiku.",
+            "Kila asubuhi, mapema.",
+            "Kila jioni."
+          ]
+        },
+        {
+          "id": "daily-v2-read-5",
+          "question": "Asha hufanya nini jioni?",
+          "choices": [
+            "Husoma.",
+            "Hupika.",
+            "Huenda sokoni."
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "teacherLed": false,
+      "transcript": "A: Habari ya asubuhi, Juma.\nB: Habari za asubuhi, Amina.\nA: Unafanya nini leo asubuhi?\nB: Mimi ninasafisha nyumba yangu.\nA: Baadaye unaenda wapi?\nB: Ninaenda sokoni kununua mboga.\nA: Unapenda kununua nini sokoni?\nB: Ninunua nyanya, vitunguu na viazi.\nA: Je, unapika saa ngapi?\nB: Ninapika saa saba mchana.\nA: Unakunywa nini jioni?\nB: Ninakunywa chai na maziwa.\nA: Unalala saa ngapi usiku?\nB: Mimi hulala saa nne usiku.\nA: Asante kwa mazungumzo, Juma.\nB: Karibu sana, Amina. Tutaonana kesho.",
+      "audioUrlEndpoint": "/api/course-media/swahili/a1/day-15/audio-url",
+      "questions": [
+        {
+          "id": "daily-v2-listen-1",
+          "question": "Juma anafanya nini leo asubuhi?",
+          "choices": [
+            "Anapika chakula.",
+            "Anasafisha nyumba yake.",
+            "Anaenda kazini."
+          ]
+        },
+        {
+          "id": "daily-v2-listen-2",
+          "question": "Juma ananunua nini sokoni?",
+          "choices": [
+            "Nyanya, vitunguu na viazi.",
+            "Mkate, maziwa na mayai.",
+            "Ndizi, maembe na machungwa."
+          ]
+        },
+        {
+          "id": "daily-v2-listen-3",
+          "question": "Juma anapika saa ngapi?",
+          "choices": [
+            "Saa sita mchana.",
+            "Saa nane mchana.",
+            "Saa saba mchana."
+          ]
+        },
+        {
+          "id": "daily-v2-listen-4",
+          "question": "Juma anakunywa nini jioni?",
+          "choices": [
+            "Chai na maziwa.",
+            "Kahawa na maji.",
+            "Maji na juisi."
+          ]
+        },
+        {
+          "id": "daily-v2-listen-5",
+          "question": "Juma hulala saa ngapi usiku?",
+          "choices": [
+            "Saa mbili usiku.",
+            "Saa nne usiku.",
+            "Saa tano usiku."
+          ]
         }
       ]
     },
     "grammarSections": [
       {
-        "title": "Shughuli za asubuhi · Morning activities",
-        "rule": "Describe your own activities in short sentences.",
+        "title": "1. Wakati uliopo · Present -na-",
+        "rule": "Start with the subject prefix (who?), add -na-, then the verb stem. For kusoma, remove ku- to get soma. ni + na + soma = ninasoma. The subject pronoun is optional because the prefix already tells us who.",
+        "examples": [
+          {
+            "swahili": "Mimi: ni + na + soma = ninasoma.",
+            "english": "I study / am studying."
+          },
+          {
+            "swahili": "Wewe: u + na + soma = unasoma.",
+            "english": "You (singular) study / are studying."
+          },
+          {
+            "swahili": "Yeye: a + na + soma = anasoma.",
+            "english": "He/she studies / is studying."
+          },
+          {
+            "swahili": "Sisi: tu + na + soma = tunasoma.",
+            "english": "We study / are studying."
+          },
+          {
+            "swahili": "Ninyi: m + na + soma = mnasoma.",
+            "english": "You (plural) study / are studying."
+          },
+          {
+            "swahili": "Wao: wa + na + soma = wanasoma.",
+            "english": "They study / are studying."
+          }
+        ]
+      },
+      {
+        "title": "2. Wakati wa mazoea · Habitual hu-",
+        "rule": "For a repeated habit, use hu- + verb stem. The form does not change with the subject: mimi husoma, wewe husoma, Asha husoma. Do not add another subject or tense prefix (not *ninahusoma). Use a separate pronoun or name when needed.",
+        "examples": [
+          {
+            "swahili": "Mimi husoma kila siku.",
+            "english": "I study every day."
+          },
+          {
+            "swahili": "Wewe husoma kila siku.",
+            "english": "You study every day."
+          },
+          {
+            "swahili": "Asha husoma kila jioni.",
+            "english": "Asha studies every evening."
+          },
+          {
+            "swahili": "Sisi husoma nyumbani.",
+            "english": "We usually study at home."
+          },
+          {
+            "swahili": "Ninyi husoma asubuhi.",
+            "english": "You (plural) usually study in the morning."
+          },
+          {
+            "swahili": "Wao husoma usiku.",
+            "english": "They usually study at night."
+          }
+        ]
+      },
+      {
+        "title": "3. Vitenzi vifupi · Short verbs",
+        "rule": "Short stems such as -la (eat) and -nywa (drink) keep ku- after -na-, but drop ku- after hu-. Learn kwenda (to go) as ninaenda/ninakwenda and huenda.",
+        "examples": [
+          {
+            "swahili": "kula → ninakula → mimi hula",
+            "english": "to eat → I am eating → I usually eat"
+          },
+          {
+            "swahili": "kunywa → ninakunywa → mimi hunywa",
+            "english": "to drink → I am drinking → I usually drink"
+          },
+          {
+            "swahili": "kwenda → ninaenda → mimi huenda",
+            "english": "to go → I am going → I usually go"
+          }
+        ]
+      },
+      {
+        "title": "4. Sasa au kila siku? · Now or every day?",
+        "rule": "Use sasa for actions happening now; use kila siku or kwa kawaida to talk about routines. -na- can also describe habits, while hu- explicitly indicates a repeated habit.",
+        "examples": [
+          {
+            "swahili": "Sasa ninasafisha nyumba yangu.",
+            "english": "I am cleaning my house now."
+          },
+          {
+            "swahili": "Kila siku mimi husafisha nyumba yangu.",
+            "english": "I clean my house every day."
+          },
+          {
+            "swahili": "Kila siku ninasafisha nyumba yangu.",
+            "english": "I clean my house every day."
+          },
+          {
+            "swahili": "Sasa Asha anaandika barua.",
+            "english": "Asha is writing a letter now."
+          },
+          {
+            "swahili": "Kila jioni Asha husoma.",
+            "english": "Asha studies every evening."
+          }
+        ]
+      },
+      {
+        "title": "5. Shughuli za asubuhi · Morning activities",
+        "rule": "Use asubuhi (morning) and simple -na- or hu- verbs to describe morning activities. Both can describe a daily routine.",
         "examples": [
           {
             "swahili": "Ninaamka mapema.",
@@ -3298,12 +3489,16 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
           {
             "swahili": "Ninaenda chuo au kazini.",
             "english": "I go to university or work."
+          },
+          {
+            "swahili": "Kila asubuhi mimi husafisha nyumba.",
+            "english": "Every morning I clean the house."
           }
         ]
       },
       {
-        "title": "Mchana, jioni na usiku · Later activities",
-        "rule": "Use the part of day to organize your routine. Recall the clock from Day 13; no new clock conversion is needed.",
+        "title": "6. Mchana, jioni na usiku · Later activities",
+        "rule": "Start with the time of day or add a Swahili clock time after the activity. Review Day 13: saa saba mchana = 1 p.m.; saa nne usiku = 10 p.m.",
         "examples": [
           {
             "swahili": "Mchana, ninakula chakula cha mchana.",
@@ -3324,90 +3519,20 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
           {
             "swahili": "Usiku, ninalala.",
             "english": "At night I sleep."
+          },
+          {
+            "swahili": "Ninapika saa saba mchana.",
+            "english": "I cook at 1 p.m."
+          },
+          {
+            "swahili": "Mimi hulala saa nne usiku.",
+            "english": "I usually sleep at 10 p.m."
           }
         ]
       },
       {
-        "title": "Wakati uliopo · Present -na-",
-        "rule": "Subject prefix + na + verb stem; short verbs retain ku- in the present: ninakula, ninakunywa.",
-        "examples": [
-          {
-            "swahili": "Mimi ninaamka.",
-            "english": "I wake up / am waking up."
-          },
-          {
-            "swahili": "Wewe unaamka.",
-            "english": "You wake up / are waking up."
-          },
-          {
-            "swahili": "Yeye anaamka.",
-            "english": "He/she wakes up / is waking up."
-          },
-          {
-            "swahili": "Sisi tunaamka.",
-            "english": "We wake up / are waking up."
-          },
-          {
-            "swahili": "Nyinyi mnaamka.",
-            "english": "You (plural) wake up."
-          },
-          {
-            "swahili": "Wao wanaamka.",
-            "english": "They wake up."
-          }
-        ]
-      },
-      {
-        "title": "Wakati wa mazoea · Habitual hu-",
-        "rule": "hu- + verb stem; use the noun or pronoun separately. The form stays the same for all subjects. kula → hula, kunywa → hunywa, kwenda → huenda.",
-        "examples": [
-          {
-            "swahili": "Mimi huamka mapema.",
-            "english": "I usually wake up early."
-          },
-          {
-            "swahili": "Wewe huamka mapema.",
-            "english": "You usually wake up early."
-          },
-          {
-            "swahili": "Yeye huamka mapema.",
-            "english": "He/she usually wakes up early."
-          },
-          {
-            "swahili": "Sisi huenda chuo kila siku.",
-            "english": "We usually go to university every day."
-          }
-        ]
-      },
-      {
-        "title": "-na- au hu-? · Now or habit?",
-        "rule": "-na- can describe what is happening now or a routine with kila siku. hu- explicitly marks a habit.",
-        "examples": [
-          {
-            "swahili": "Ninasoma sasa.",
-            "english": "I am studying now."
-          },
-          {
-            "swahili": "Mimi husoma kila siku.",
-            "english": "I study every day."
-          },
-          {
-            "swahili": "Kila siku ninasoma.",
-            "english": "I study every day."
-          },
-          {
-            "swahili": "Sasa Asha anaandika barua.",
-            "english": "Asha is writing a letter now."
-          },
-          {
-            "swahili": "Kila jioni Asha husoma.",
-            "english": "Asha reads every evening."
-          }
-        ]
-      },
-      {
-        "title": "Viunganishi · Connect and sequence actions",
-        "rule": "Use na (and), kwanza (first), kisha (then), halafu (after that), baadaye (later), mwisho wa siku / mwishowe (finally).",
+        "title": "7. Viunganishi · Sequence your day",
+        "rule": "Use kwanza (first), kisha/halafu (then), baadaye (later), mwishowe (finally) and na (and) to link activities. When two actions have the same subject, you can repeat the finite verb or use the second verb in its ku- form: ninaoga na kuvaa.",
         "examples": [
           {
             "swahili": "Kwanza, ninaamka.",
@@ -3428,6 +3553,32 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
           {
             "swahili": "Mwisho wa siku, ninalala.",
             "english": "At the end of the day I sleep."
+          },
+          {
+            "swahili": "Baadaye, ninaenda sokoni kununua mboga.",
+            "english": "Later, I go to the market to buy vegetables."
+          }
+        ]
+      },
+      {
+        "title": "8. Maswali na majibu · Ask about routines",
+        "rule": "Use nini (what), wapi (where), saa ngapi (what time), and lini (when). In a question use u-na- for 'you'; reply with ni-na- for 'I' or mimi hu- for a habit.",
+        "examples": [
+          {
+            "swahili": "Unafanya nini asubuhi? — Ninasafisha nyumba yangu.",
+            "english": "What do you do in the morning? — I clean my house."
+          },
+          {
+            "swahili": "Unaenda wapi? — Ninaenda sokoni.",
+            "english": "Where are you going? — I am going to the market."
+          },
+          {
+            "swahili": "Unanunua nini? — Ninanunua nyanya.",
+            "english": "What are you buying? — I am buying tomatoes."
+          },
+          {
+            "swahili": "Unalala saa ngapi? — Mimi hulala saa nne usiku.",
+            "english": "What time do you sleep? — I usually sleep at 10 p.m."
           }
         ]
       }
@@ -3520,6 +3671,38 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
       {
         "sw": "mwishowe",
         "en": "finally"
+      },
+      {
+        "sw": "kusafisha nyumba",
+        "en": "to clean the house"
+      },
+      {
+        "sw": "kwenda sokoni",
+        "en": "to go to the market"
+      },
+      {
+        "sw": "kununua mboga",
+        "en": "to buy vegetables"
+      },
+      {
+        "sw": "nyanya",
+        "en": "tomatoes"
+      },
+      {
+        "sw": "vitunguu",
+        "en": "onions"
+      },
+      {
+        "sw": "viazi",
+        "en": "potatoes"
+      },
+      {
+        "sw": "kupika",
+        "en": "to cook"
+      },
+      {
+        "sw": "maziwa",
+        "en": "milk"
       }
     ],
     "groupPractice": {
@@ -3598,6 +3781,18 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
         {
           "swahili": "Kwanza ninaamka. Kisha ninaoga. Halafu ninakula. Mwishowe ninalala.",
           "english": "Sequence four activities."
+        },
+        {
+          "swahili": "Wewe unasoma sasa. → Mimi ninasoma sasa.",
+          "english": "Change the subject from you to I."
+        },
+        {
+          "swahili": "Mimi ninakula kila siku. → Mimi hula kila siku.",
+          "english": "Change the present to habitual; drop ku-."
+        },
+        {
+          "swahili": "Saa saba mchana / saa nne usiku",
+          "english": "1 p.m. / 10 p.m."
         }
       ]
     }
