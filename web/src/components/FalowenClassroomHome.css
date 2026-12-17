@@ -50,7 +50,8 @@
 .classroom-section-head>div { min-width:0; }
 .classroom-section-head h2,.falowen-classroom-final h2 { margin:0; font-size:clamp(30px,3.2vw,46px); letter-spacing:-.045em; line-height:1.12; color:var(--classroom-ink); font-weight:850; overflow-wrap:anywhere; }
 .classroom-section-head p,.falowen-classroom-final p { margin:8px 0 0; font-size:15px; color:var(--classroom-muted); line-height:1.6; }
-.classroom-mode-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+.classroom-mode-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:17px; }
+@media (max-width: 1000px) { .classroom-mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .classroom-mode-card { display:flex; flex-direction:column; min-width:0; border:1px solid var(--classroom-line); background:#fff; border-radius:14px; overflow:hidden; }
 .classroom-mode-photo { aspect-ratio:1.9; border-radius:0; }
 .classroom-mode-photo.classroom-screen-photo { background:#172038; }

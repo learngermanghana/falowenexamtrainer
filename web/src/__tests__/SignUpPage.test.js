@@ -61,7 +61,7 @@ jest.mock("../data/classCatalog", () => ({
 
 jest.mock("../services/publicClassCatalogService", () => ({
   loadPublicClasses: jest.fn(() => Promise.resolve([])),
-  findPublicClassName: jest.fn(() => ""),
+  findPublicClassName: jest.requireActual("../services/publicClassCatalogService").findPublicClassName,
   publicClassLabel: jest.fn((row) => row.title),
 }));
 
@@ -437,6 +437,22 @@ test("phone signup shows GH₵2,000 and no 30% discount only on B2 and C1 self-s
     window.matchMedia = prev;
     isPaymentsEnabled.mockReturnValue(false);
     useCoursePricing.mockReturnValue(null);
+    window.history.replaceState({}, "", "/");
+  }
+});
+
+test("an academy signup link selects the exact self-study class even with a live option", async () => {
+  const previous = window.matchMedia;
+  window.matchMedia = jest.fn(() => ({ matches: true }));
+  window.localStorage.clear();
+  window.history.replaceState({}, "", "/signup?program=german&level=B2&class=B2+Munich+Klasse");
+  try {
+    render(<SignUpPage />);
+    await waitFor(() => expect(screen.getByRole("combobox", { name: /class/i })).toHaveValue("B2 Munich Klasse"));
+    expect(screen.getByRole("combobox", { name: /level/i })).toHaveValue("B2");
+    expect(screen.getByText(/Self-study · No live classes/)).toBeVisible();
+  } finally {
+    window.matchMedia = previous;
     window.history.replaceState({}, "", "/");
   }
 });

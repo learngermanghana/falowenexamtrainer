@@ -26,6 +26,7 @@ test("keeps direct German and Kiswahili music destinations in the visible learni
   expect(within(resources).getByRole("link", { name: /^Music/ })).not.toHaveAttribute("target", "_blank");
   expect(within(resources).getByRole("link", { name: "Kiswahili songs" })).toHaveAttribute("href", MUSIC_URL + "?language=swahili");
   expect(container.querySelector('.falowen-home-footer a[href="' + MUSIC_URL + '"]')).toHaveTextContent("Music");
+  expect(screen.getByRole("link", { name: "Learn German Ghana" })).toHaveAttribute("href", "https://www.learngermanghana.com/");
 });
 
 test.each([

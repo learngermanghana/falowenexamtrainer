@@ -309,3 +309,13 @@ fee defaults, live cohorts, existing balances and course extensions are not
 changed. Coordinate the learner Vercel, Campus Functions and Firestore rules
 release; verify the production pricing response and a no-charge signup before
 announcing it.
+
+### Homepages: Learn German Ghana and Falowen
+
+Learn German Ghana remains the academy website at its own canonical domain,
+with the existing class and study-abroad pages. Registration and online
+learning happen on Falowen. Vercel serves a root-only homepage version of
+the built Falowen app shell, generated in postbuild with readable course
+copy and a link to Learn German Ghana. It reuses the same app bundle and
+startup recovery. Sign-in, signup, Campus and subdomain routes keep their
+existing HTML and behavior; there is no domain migration or new service.
