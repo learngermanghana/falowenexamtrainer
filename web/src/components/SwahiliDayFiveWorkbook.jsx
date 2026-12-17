@@ -1,4 +1,5 @@
 import SwahiliCourseGame from "./SwahiliCourseGame";
+import { A1StudyReading } from "./SwahiliA1StudySupport";
 import React, { useState } from "react";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
@@ -112,7 +113,7 @@ export default function SwahiliDayFiveWorkbook({ preview = false }) {
           <ol>{FAMILY_READING.questions.map(({ id, question }) => <li key={id}>
             <label>{question}<input value={reading[id] || ""} onChange={event => setReading(current => ({ ...current, [id]: event.target.value }))} /></label>
           </li>)}</ol>
-          
+          <A1StudyReading day={5} />
         </>}
         {activeTab === "submit" && <SwahiliAssignmentReview assignment={assignment} />}
         {activeTab === "hoeren" && <>

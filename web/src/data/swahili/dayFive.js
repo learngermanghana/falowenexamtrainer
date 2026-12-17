@@ -33,8 +33,8 @@ export const FAMILY_GRAMMAR = [
   {
     id: "siblings",
     title: "Nina / Una / Ana · Talk about siblings",
-    rule: "Nina means ‘I have’, una means ‘you have’, and ana means ‘he or she has’. Put the number after the noun. Compare mmoja and wawili in these phrases.",
-    examples: ["Nina kaka mmoja. · I have one brother.","Nina dada wawili. · I have two sisters.","Ana watoto wawili. · They have two children.","Una ndugu wangapi? · How many siblings do you have?"],
+    rule: "Nina means ‘I have’, una means ‘you have’, and ana means ‘he or she has’. For negatives, use sina (I do not have), huna (you do not have) or hana (he/she does not have). Put the number after the noun. Compare mmoja and wawili in these phrases.",
+    examples: ["Nina kaka mmoja. · I have one brother.","Nina dada wawili. · I have two sisters.","Ana watoto wawili. · He or she has two children.","Una ndugu wangapi? · How many siblings do you have?","Sina kaka. · I have no brother."],
     check: {"question":"Which sentence says ‘She has two sisters’?","options":["Ana dada wawili.","Nina dada wawili.","Ana dada mmoja."],"answer":0,"why":"Ana means ‘she has’ here, and wawili means ‘two’ with dada."},
   },
   {

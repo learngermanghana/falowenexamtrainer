@@ -16,6 +16,7 @@ import SwahiliReviewDraft, { SwahiliFinalSubmit, useSwahiliReviewDraft } from ".
 import { getCurrentSwahiliReview } from "../utils/swahiliWorkbookReview";
 import { normalizeCourseLevel } from "../utils/levelAccess";
 import { canSubmitSwahiliWorkbook } from "../utils/campusProgram";
+import { A1StudyGrammar, A1StudyReading } from "./SwahiliA1StudySupport";
 import "./SwahiliCourseBook.css";
 
 const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
@@ -153,6 +154,7 @@ function DayOneContent({
           why: "Ku is the second-to-last syllable in cha-ku-la.",
         }} />
       </div>
+      <A1StudyGrammar day={1} />
       <p className="swahili-book__note">Mwalimu asome tofauti za sauti: ng / ng’ · s / sh · t / th.</p>
       <details>
         <summary>Msamiati wa Somo la 1 · Day 1 vocabulary</summary>
@@ -231,6 +233,7 @@ function DayOneContent({
           </div>
         ))}
       </div>
+      <A1StudyReading day={1} />
     </section>
   );
 
