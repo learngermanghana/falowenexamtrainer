@@ -1,5 +1,5 @@
 import SwahiliCourseGame from "./SwahiliCourseGame";
-import { A1StudyReading } from "./SwahiliA1StudySupport";
+import { A1StudyGrammar, A1StudyReading } from "./SwahiliA1StudySupport";
 import React, { useState } from "react";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import SwahiliWorkbookRadio from "./SwahiliWorkbookRadio";
@@ -69,14 +69,11 @@ export default function SwahiliDayFiveWorkbook({ preview = false }) {
         {activeTab === "grammar" && <>
           <h2>Sarufi · Grammar</h2>
           <p>Learn how to introduce family members, say whose they are, and ask about their names and work.</p>
-          {FAMILY_GRAMMAR.map(({ id, title, rule, examples, check }, index) => (
-            <details className="swahili-book__tile" key={id} open={index === 0}>
-              <summary>{title}</summary>
-              <p>{rule}</p>
-              <ul>{examples.map((example) => <li key={example}>{example}</li>)}</ul>
-              <GrammarSelfCheck questionId={"day-five-" + id} item={check} />
-            </details>
-          ))}
+          <A1StudyGrammar day={5} />
+          <section className="swahili-book__activity">
+            <h3>Jaribu · Additional family grammar practice</h3>
+            {FAMILY_GRAMMAR.map(({id,check}) => <GrammarSelfCheck key={id} questionId={"day-five-" + id} item={check} />)}
+          </section>
           <details className="swahili-book__tile">
             <summary>Msamiati · Family words</summary>
             <p>mama · mother, baba · father, kaka · brother, dada · sister, wazazi · parents, ndugu · sibling or relative</p>

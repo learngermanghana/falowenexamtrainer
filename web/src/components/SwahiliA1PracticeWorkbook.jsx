@@ -11,7 +11,7 @@ import SwahiliAssignmentReview, { useSwahiliAssignment } from "./SwahiliAssignme
 import {getSwahiliLessonGame} from "../data/swahili/lessonGames";
 import SwahiliCourseGame from "./SwahiliCourseGame";
 import { A1_STUDY_SUPPORT } from "../data/swahili/a1StudySupport.js";
-import { A1StudyReading, GrammarRuleCheck } from "./SwahiliA1StudySupport";
+import { A1StudyReading, A1StudyGrammar } from "./SwahiliA1StudySupport";
 import "./SwahiliCourseBook.css";
 
 const baseTabs = A2_B1_WORKBOOK_TABS_WITH_GRAMMAR.map((tab) =>
@@ -49,7 +49,7 @@ function withStudyGuidance(lesson) {
       challenge: role[3] + " / " + role[4],
     },
     writing: {...lesson.writing,guide:lesson.writing.guide || {
-      heading:"Kuandika · " + (support?.title || "Sokoni"),
+      heading:lesson.day === 10 ? "Teil 2 · Kuandika (Writing)" : "Kuandika · " + support.title,
       steps,phrases:starters,placeholder:starters.join("\n"),
       minimumLines: ({4:3,7:3,9:3,10:5,14:3,16:2,17:4,18:3,19:4,20:4})[lesson.day] || 4,
     }},
@@ -66,7 +66,6 @@ function PracticeWorkbook({ lesson: originalLesson, preview }) {
   const { aiLecture, listening } = lesson;
   const {audio,setAudio,loadAudio:loadListeningAudio} = useSwahiliSignedAudio(user,listening?.audioUrlEndpoint,{signIn:"Sign in to play the recording.",failed:"Could not load the listening recording."});
   const lectureHeadingId = `swahili-ai-lecture-${lesson.day}`;
-  const grammarSections = lesson.grammarSections || A1_STUDY_SUPPORT[lesson.day]?.grammar || [{ rule: lesson.rule, examples: lesson.examples }];
   const hasLessonSong = [2, 10, 11, 12, 13].includes(lesson.day);
   const vocabulary = lesson.vocabulary;
   const writingId = "swahili-writing-" + lesson.day;
@@ -118,21 +117,7 @@ function PracticeWorkbook({ lesson: originalLesson, preview }) {
               src={`https://www.youtube-nocookie.com/embed/${aiLecture.youtubeId}`} />
             <a href={`https://youtu.be/${aiLecture.youtubeId}`} target="_blank" rel="noreferrer">Tazama kwenye YouTube</a>
           </section>}
-          {grammarSections.map(({ title, rule, examples, question, answer }) => (
-            <section key={title || rule} className="swahili-book__activity">
-              {title && <h3>{title}</h3>}
-              <p>{rule}</p>
-              <div className="swahili-book__grid">
-                {examples.map(({ swahili, english }) => (
-                  <div className="swahili-book__tile" key={swahili}>
-                    <strong lang="sw">{swahili}</strong>
-                    <div className="swahili-book__small">{english}</div>
-                  </div>
-                ))}
-              </div>
-              <GrammarRuleCheck question={question} answer={answer} />
-            </section>
-          ))}
+          <A1StudyGrammar day={lesson.day} />
           {vocabulary?.length > 0 && (
             <section className="swahili-book__activity">
               <h3>Msamiati · Vocabulary</h3>
@@ -147,10 +132,6 @@ function PracticeWorkbook({ lesson: originalLesson, preview }) {
             </section>
           )}
           <GrammarSelfCheck questionId={"swahili-grammar-" + lesson.day} item={lesson.check} />
-          {lesson.grammarSections && A1_STUDY_SUPPORT[lesson.day] && <section className="swahili-book__activity">
-            <h3>Jaribu · Extra grammar practice</h3>
-            {A1_STUDY_SUPPORT[lesson.day].grammar.map(rule => <GrammarRuleCheck key={rule.title} question={rule.question} answer={rule.answer} />)}
-          </section>}
         </>}
         {activeTab === "sprechen" && (lesson.groupPractice ? <div className="swahili-day2-practice">
           <header className="swahili-day2-practice__header"><span className="swahili-day2-practice__eyebrow">TEIL 1 · GROUP PRACTICE</span><h2>{lesson.groupPractice.heading || "Kuzungumza · Salamu na kujitambulisha"}</h2><p>{lesson.groupPractice.intro || "Practise together. Change partners and swap roles after every conversation."}</p></header>

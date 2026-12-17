@@ -100,61 +100,22 @@ function DayOneContent({
         <h2>Grammar · Sarufi na matamshi</h2>
         <p className="swahili-book__prompt">{lesson.objective}</p>
       </div>
-      <div>
-        <h2>Vokali tano · A E I O U</h2>
-        <p>Sikiliza, rudia, na linganisha vokali na maneno. Give each vowel its own clear sound. Keep the vowel in kiti short and steady.</p>
-        <div className="swahili-book__grid">
-          {lesson.vowels.map((item) => (
-            <div className="swahili-book__tile" key={item.letter}>
-              <div className="swahili-book__letter">{item.letter}</div>
-              <strong>{item.word}</strong>
-              <div className="swahili-book__small">{item.meaning}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div>
+      <A1StudyGrammar day={1} />
+      <section className="swahili-book__activity">
+        <h3>Matamshi · Pronunciation practice</h3>
         <GrammarSelfCheck questionId="day-one-vowels" item={{
           question: "Which vowel do you hear in both syllables of kiti?", options: ["A", "I", "U"], answer: 1,
           why: "Ki-ti contains i in both syllables.",
         }} />
-        <h2>Silabi · Kuunganisha konsonanti na vokali</h2>
-        <p>Join a consonant and a vowel to make a syllable. Change the vowel to make a new syllable: b + a gives ba, and b + e gives be. Say each syllable in one beat.</p>
-        <div className="swahili-book__grid">
-          {lesson.syllables.map((item) => (
-            <div className="swahili-book__tile" key={item.stem}>
-              <strong>{item.stem}</strong>
-              <p>{item.forms}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div>
-        <h2>Miunganiko ya herufi</h2>
-        <p>Read ch in chai, sh in shule and ny in nyanya together as single sounds. In ng’ombe the apostrophe marks ng’ as the sound at the end of English “sing”.</p>
         <GrammarSelfCheck questionId="day-one-combination" item={{
           question: "Which two letters work together at the start of shule?", options: ["ch", "ny", "sh"], answer: 2,
           why: "Shule begins with sh. Say shu-le in two beats.",
         }} />
-        <div className="swahili-book__grid">
-          {lesson.combinations.map((item) => (
-            <div className="swahili-book__tile" key={item.letters}>
-              <strong>{item.letters}</strong> · {item.word}
-              <div className="swahili-book__small">{item.meaning}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div>
-        <h2>Mkazo wa neno</h2>
-        <p>Kwa kawaida, mkazo huwa kwenye silabi ya pili kutoka mwisho. Silabi yenye herufi kubwa ina mkazo.</p>
-        <p><strong>{lesson.stress.join(" · ")}</strong></p>
         <GrammarSelfCheck questionId="day-one-stress" item={{
           question: "Which syllable takes the stress in chakula?", options: ["cha", "ku", "la"], answer: 1,
           why: "Ku is the second-to-last syllable in cha-ku-la.",
         }} />
-      </div>
-      <A1StudyGrammar day={1} />
+      </section>
       <p className="swahili-book__note">Mwalimu asome tofauti za sauti: ng / ng’ · s / sh · t / th.</p>
       <details>
         <summary>Msamiati wa Somo la 1 · Day 1 vocabulary</summary>

@@ -78,6 +78,15 @@ jobs:
           src/components/A1Day17StandardWorkbookPage.test.jsx
           src/components/A1TutorSpeakingCheckpoint.test.jsx
 
+      - name: Verify Kiswahili A1 shared grammar coverage and source tables
+        run: node --test tests/swahili-a1-grammar-parity.test.mjs tests/swahili-mgahawani-grammar-interactive.test.mjs
+
+      - name: Render Kiswahili A1 grammar notes for all twenty days
+        working-directory: web
+        env:
+          CI: true
+        run: npx jest --runInBand --runTestsByPath src/components/SwahiliA1GrammarParity.test.jsx
+
       - name: Build production web app without mutation hooks
         working-directory: web
         run: npx vite build
