@@ -832,6 +832,7 @@ test("discovery and PKCE grants separate draft writes from read-only and assignm
 describe("private Falowen Claude pilot", () => {
   const oldEnabled = process.env.CLAUDE_PILOT_ENABLED;
   const oldUids = process.env.CLAUDE_PILOT_STUDENT_UIDS;
+  const oldAudience = process.env.CLAUDE_PILOT_AUDIENCE;
   const authParams = {
     response_type: "code", client_id: CLAUDE_OAUTH.CLIENT_ID, redirect_uri: CLAUDE_OAUTH.CALLBACK,
     code_challenge: challenge, code_challenge_method: "S256", state: "claude-demo-consent",
@@ -844,12 +845,15 @@ describe("private Falowen Claude pilot", () => {
   beforeEach(() => {
     process.env.CLAUDE_PILOT_ENABLED = "true";
     process.env.CLAUDE_PILOT_STUDENT_UIDS = "b2-learner, exam-learner";
+    delete process.env.CLAUDE_PILOT_AUDIENCE;
   });
   afterEach(() => {
     if (oldEnabled === undefined) delete process.env.CLAUDE_PILOT_ENABLED;
     else process.env.CLAUDE_PILOT_ENABLED = oldEnabled;
     if (oldUids === undefined) delete process.env.CLAUDE_PILOT_STUDENT_UIDS;
     else process.env.CLAUDE_PILOT_STUDENT_UIDS = oldUids;
+    if (oldAudience === undefined) delete process.env.CLAUDE_PILOT_AUDIENCE;
+    else process.env.CLAUDE_PILOT_AUDIENCE = oldAudience;
   });
 
   test("keeps the pilot off without an explicit demo allowance", () => withServer(async (origin) => {
@@ -894,6 +898,31 @@ describe("private Falowen Claude pilot", () => {
     ]) {
       expect((await postJson(approve, { ...authParams, idToken: "b2-learner", ...altered })).status).toBe(400);
     }
+  }));
+
+  test("explicit enrolled-student mode needs no allowlist and does not grant exam-only or anonymous access", () => withServer(async (origin) => {
+    delete process.env.CLAUDE_PILOT_STUDENT_UIDS;
+    process.env.CLAUDE_PILOT_AUDIENCE = "eligible_german_students";
+    const url = origin + "/api/claude";
+    const anonymous = await postJson(url + "/mcp", rpc("initialize"));
+    expect(anonymous.status).toBe(401);
+    const examOnly = await postJson(url + "/approve", { ...authParams, idToken: "exam-learner" });
+    expect(examOnly.status).toBe(403);
+
+    for (const [uid, level] of [["student-1", "A2"], ["student-2", "B1"]]) {
+      const approval = await postJson(url + "/approve", { ...authParams, idToken: uid });
+      expect(approval.status).toBe(200);
+      const code = new URL(approval.data.redirectUrl).searchParams.get("code");
+      const exchange = await form(url + "/token", {
+        grant_type: "authorization_code", code, code_verifier: verifier, redirect_uri: CLAUDE_OAUTH.CALLBACK,
+      });
+      expect(exchange.status).toBe(200);
+      const token = (await exchange.json()).access_token;
+      const profile = await postJson(url + "/mcp", rpc("tools/call", { name: "get_my_falowen_profile" }), token);
+      expect(profile.data.result.structuredContent).toEqual({ program: "german", germanLevel: level });
+    }
+    delete process.env.CLAUDE_PILOT_ENABLED;
+    expect((await postJson(url + "/mcp", rpc("initialize"))).status).toBe(404);
   }));
 
   test("only reads the demo student's authorised course, rotates tokens and revokes the pair", () => withServer(async (origin) => {

@@ -41,9 +41,9 @@ export default function ClaudeConnectPage({ user, search = "" }) {
   return (
     <main style={{ minHeight: "100vh", background: "#f5f7fb", padding: "42px 18px", color: "#15253b" }}>
       <section aria-labelledby="claude-connect-title" style={{ maxWidth: 560, margin: "0 auto", background: "white", borderRadius: 18, padding: 28, lineHeight: 1.6 }}>
-        <p><strong>FALOWEN · PRIVATE PILOT</strong></p>
+        <p><strong>FALOWEN · READ-ONLY CONNECTION</strong></p>
         <h1 id="claude-connect-title">Connect Falowen to Claude</h1>
-        <p>Signed in as <strong>{user.email || "Falowen student"}</strong>. Only approved pilot accounts can connect.</p>
+        <p>Signed in as <strong>{user.email || "Falowen student"}</strong>. Use your own Falowen account with access to a German course.</p>
         <p>Claude can read your German course level and the learner-facing lessons and exercises that your Falowen account can access. It cannot read your grades, saved work or payment details, and cannot submit assignments.</p>
         <p>Your prompts and practice replies in Claude are handled by Anthropic and aren’t saved as Falowen results. See <a href="https://privacy.anthropic.com/" target="_blank" rel="noreferrer">Anthropic’s privacy information</a>. You can disconnect from Claude’s connector settings.</p>
         <p>After you approve, Falowen will return you to <strong>claude.ai</strong>.</p>
