@@ -5,8 +5,14 @@ import {C1_STORY_ID, C1_STORY_TITLE} from "../../data/c1StoryAdventure";
 import {saveGameStars} from "../../data/gameRewards";
 import {getEnding, scenes} from "./story";
 import {AdventureAction as Action, AdventureEnglishHelp as EnglishHelp, AdventureEnglishToggle, AdventureProgress, AdventureWorld} from "../FocusedStoryAdventure";
+import {SceneOutcome, SceneTrail} from "../StorySceneVisuals";
 import "./C1StoryAdventure.css";
 
+const SCENE_OBJECTS = {
+  library: ["📱","Frau Demir"],
+  archive: ["📑","Protokoll"],
+  hall: ["🎙️","Bürgerversammlung"],
+};
 const HELP_KEY = "falowen-c1-english";
 const INITIAL_GAME = {phase: "intro", index: 0, decisions: []};
 
@@ -90,6 +96,7 @@ export default function C1StoryAdventure({storageKey}) {
     setGame(INITIAL_GAME);
   }
 
+  const [sceneIcon, sceneObject] = SCENE_OBJECTS[scene.zone] || ["📁", scene.area];
   const title = ending?.title || (phase === "feedback" ? choice.response : phase === "choice" ? decision.title : intro.title);
   const kicker = complete ? "Abenteuer abgeschlossen" : phase === "feedback" ? "Deine Entscheidung" : `Szene ${index + 1} · ${scene.area}`;
 
@@ -113,7 +120,13 @@ export default function C1StoryAdventure({storageKey}) {
 
       <div className="game-grid">
         <AdventureWorld zone={complete ? "outside" : scene.zone} arrived={arrived} walking={moving}
-          place={complete ? "Leipzig · Nach der Versammlung" : scene.place} time={complete ? "20:18" : scene.time} />
+          place={complete ? "Leipzig · Nach der Versammlung" : scene.place} time={complete ? "20:18" : scene.time}>
+          {!moving && !complete && <SceneOutcome key={index+":"+phase} kind={phase==="feedback"?"dialogue":"preview"}
+            icon={sceneIcon} label={phase==="feedback"?choice.summary:sceneObject}>
+            {phase==="feedback"?choice.effect:clue?"Seite 2":null}
+          </SceneOutcome>}
+          <SceneTrail entries={decisions.slice(0,complete?decisions.length:index).map((entry,i)=>({icon:(SCENE_OBJECTS[scenes[i].zone]||["📁"])[0],label:entry.summary}))}/>
+        </AdventureWorld>
 
         <section className="story" aria-labelledby="c1-adventure-scene">
           <div>

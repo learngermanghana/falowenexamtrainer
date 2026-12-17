@@ -3,6 +3,8 @@ import React, {useEffect, useId, useRef, useState} from "react";
 import GameCompletion from "../GameCompletion";
 import {AdventureAction, AdventureEnglishHelp, AdventureEnglishToggle, AdventureProgress, AdventureWorld} from "../FocusedStoryAdventure";
 import {A2_STORY_TITLE, getFocusedA2Story} from "../../data/a2FocusedStories";
+import {LanguageSceneVisual} from "../StorySceneVisuals";
+import {A2_BEATS} from "../storyVisualBeats";
 import {playAdvance, playAnswer} from "../gameAudio";
 import "../B1FocusedAdventure/B1FocusedAdventure.css";
 
@@ -40,6 +42,9 @@ export default function A2FocusedAdventure({identity = "A2:1", storageKey}) {
   const {index, result, errors} = game;
   const finished = index === scenes.length;
   const scene = scenes[Math.min(index, scenes.length - 1)];
+  const beats = A2_BEATS[episode.day];
+  const stageIndex = Math.min(index, scenes.length - 1);
+  const travels = false;
   const correct = result === "correct";
   const wrong = result === "retry";
   const lastScene = index === scenes.length - 1;
@@ -87,8 +92,11 @@ export default function A2FocusedAdventure({identity = "A2:1", storageKey}) {
         <AdventureProgress total={scenes.length} index={index} completed={index + Number(correct)} finished={finished} />
       </div>
       <div className="game-grid">
-        <AdventureWorld place={scene.place} time={scene.time || `Tag ${episode.day}`} zone={scene.zone} start={scene.start} destination={scene.destination}
-          arrived={correct || finished} walking={correct} />
+        <AdventureWorld place={scene.place} time={scene.time || `Tag ${episode.day}`} zone={scene.zone}
+          start={24} destination={travels ? scene.destination : 24}
+          arrived={correct || finished} walking={correct && travels} anchored={!travels}>
+          <LanguageSceneVisual beats={beats} index={stageIndex} correct={correct} wrong={wrong} finished={finished} scene={scene} physicalScene={episode.day === 6 ? "shelf" : episode.day === 8 ? "table" : undefined} />
+        </AdventureWorld>
         <section className="story" aria-labelledby={taskId}>
           <div>
             <p className="story-kicker">{finished ? "Abenteuer abgeschlossen" : `Szene ${index + 1} · ${scene.place}`}</p>
