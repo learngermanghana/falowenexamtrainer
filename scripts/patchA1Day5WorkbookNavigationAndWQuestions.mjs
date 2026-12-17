@@ -55,24 +55,6 @@ workbook = replaceOnce({
 
 workbook = replaceOnce({
   source: workbook,
-  before: "<div>Your Teil 6 sentences are saved for your tutor and class after you post them.</div>",
-  after: "<div>Your Teil 5 sentences are saved for your tutor and class after you post them.</div>",
-  label: "progress Teil 6 label",
-  already: (source) =>
-    source.includes("<div>Your Teil 5 sentences are saved for your tutor and class after you post them.</div>") ||
-    source.includes("<span>Articles: {articleScore}/{articleWords.length}</span>"),
-});
-
-workbook = replaceOnce({
-  source: workbook,
-  before: `          <div style={infoBoxStyle}>\n            <strong>Progress</strong>\n            <div style={{ lineHeight: 1.7 }}>\n              <div>Article genders: {articleScore}/{articleWords.length}</div>\n              <div>W-words: {wWordScore}/{wWordQuestions.length}</div>\n              <div>Your introduction in Teil 3 is saved to your class profile and class discussion.</div>\n              <div>Your Teil 5 sentences are saved for your tutor and class after you post them.</div>\n            </div>\n          </div>`,
-  after: `          <div style={{ ...infoBoxStyle, padding: 10, gap: 6 }}>\n            <strong>Progress</strong>\n            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", color: "#334155" }}>\n              <span>Articles: {articleScore}/{articleWords.length}</span>\n              <span>W-words: {wWordScore}/{wWordQuestions.length}</span>\n            </div>\n          </div>`,
-  label: "compact Day 5 progress summary",
-  already: "<span>Articles: {articleScore}/{articleWords.length}</span>",
-});
-
-workbook = replaceOnce({
-  source: workbook,
   before: '<SectionCard title="Teil 4 · Mini Dialogue" subtitle="Read and practise the short conversation.">',
   after: '<SectionCard title="Teil 4 · W-Fragen" subtitle="Practise W-question word order, the model dialogue, and the correct question words.">',
   label: "Teil 4 title",
@@ -85,14 +67,6 @@ workbook = replaceOnce({
   after: `        </RevealAnswer>\n\n        <div style={{ ...boxBase, padding: 12 }}>\n          <div style={{ display: "grid", gap: 4 }}>\n            <h3 style={{ margin: 0, fontSize: 18 }}>W-Words practice</h3>\n            <p style={{ margin: 0, color: "#4b5563" }}>Choose the correct question word.</p>\n          </div>\n        </div>\n        <div style={infoBoxStyle}>`,
   label: "merge Teil 4 and Teil 5",
   already: (source) => source.includes("W-Words practice") && !source.includes('title="Teil 5 · W-Words"'),
-});
-
-workbook = replaceOnce({
-  source: workbook,
-  before: '<SectionCard title="Teil 6 · Scrambled Sentences" subtitle="Rearrange the words to form correct German sentences and mark each as a statement or question.">',
-  after: '<SectionCard title="Teil 5 · Scrambled Sentences" subtitle="Rearrange the words to form correct German sentences and mark each as a statement or question.">',
-  label: "renumber scrambled sentences",
-  already: '<SectionCard title="Teil 5 · Scrambled Sentences"',
 });
 
 fs.writeFileSync(workbookFile, workbook, "utf8");
@@ -158,11 +132,9 @@ fs.writeFileSync(workbookVideoFile, workbookVideo, "utf8");
 if (workbook.includes("heroImage") || workbook.includes("Students learning German together")) {
   throw new Error("A1 Day 5 workbook still contains the oversized hero image.");
 }
-if (workbook.includes("Teil 6 ·")) {
-  throw new Error("A1 Day 5 workbook still contains a Teil 6 heading after patching.");
-}
-if (!workbook.includes('title="Teil 4 · W-Fragen"') || !workbook.includes('title="Teil 5 · Scrambled Sentences"')) {
-  throw new Error("A1 Day 5 workbook section numbering did not resolve to five parts.");
+const sections = Array.from(workbook.matchAll(/<SectionCard title="Teil (\d+) ·/g), ([, number]) => number);
+if (sections.join(",") !== "1,2,3,4" || !workbook.includes('title="Teil 4 · W-Fragen"')) {
+  throw new Error("A1 Day 5 workbook must end at Teil 4 · W-Fragen.");
 }
 if (!workbook.includes("<span>Articles: {articleScore}/{articleWords.length}</span>")) {
   throw new Error("A1 Day 5 compact progress summary was not applied.");
@@ -177,4 +149,4 @@ if (!workbookVideo.includes("suppressInjectedVideo ? null : buildA1WorkbookVideo
   throw new Error("A1 Day 5 duplicate AI workbook video suppression was not applied.");
 }
 
-console.log("Patched A1 Day 5: single continuous workbook, no duplicate AI video, merged W-Fragen, five parts total.");
+console.log("Patched A1 Day 5: single continuous workbook, no duplicate AI video, merged W-Fragen, four parts total.");

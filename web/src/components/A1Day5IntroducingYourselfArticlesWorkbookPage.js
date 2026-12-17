@@ -1,22 +1,22 @@
 import React, { useMemo, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import PersonalInformationContributionBox from "./PersonalInformationContributionBox";
-import ScrambledSentencesContributionBox from "./ScrambledSentencesContributionBox";
 import { getDiscussionLesson } from "../utils/discussionLessons";
 import { styles } from "../styles";
 
 const pageWrap = {
   ...styles.container,
   display: "grid",
-  gap: 18,
+  gap: 12,
   paddingBottom: 32,
 };
 
 const cardStyle = {
   ...styles.card,
   display: "grid",
-  gap: 14,
+  gap: 12,
   padding: 16,
+  marginBottom: 0,
 };
 
 const boxBase = {
@@ -39,9 +39,6 @@ const successBoxStyle = {
   border: "1px solid #bbf7d0",
   background: "#f0fdf4",
 };
-
-const heroImage =
-  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80";
 
 const genderOptions = ["masculine", "feminine", "neuter"];
 
@@ -72,34 +69,6 @@ const wWordQuestions = [
   { stem: "3. ___ kommst du?", options: ["Wer", "Wie", "Was", "Wo", "Woher"], answer: "Woher", explanation: "Use Woher for origin.", englishHint: "Where do you come from?" },
   { stem: "4. ___ ist dein Lehrer?", options: ["Wer", "Wie", "Was", "Wo", "Woher"], answer: "Wer", explanation: "Use Wer for a person.", englishHint: "Who is your teacher?" },
   { stem: "5. ___ machst du am Wochenende?", options: ["Wer", "Wie", "Was", "Wo", "Woher"], answer: "Was", explanation: "Use Was for an action or thing.", englishHint: "What do you do at the weekend?" },
-];
-
-const sentenceReorderPhrases = [
-  "heiße, ich, Anna (Statement)",
-  "kommen, woher, Sie (Question)",
-  "bin, ich, Jahre alt, 25 (Statement)",
-  "aus, komme, ich, Deutschland (Statement)",
-  "ist, meine, Telefonnummer, 123456789 (Statement)",
-  "Entschuldigung, heißen, Sie, wie (Question)",
-  "wie, dir, es, geht (Question)",
-  "wie, Ihnen, es, geht (Question)",
-  "mir, gut, es, geht (Statement)",
-  "geht, mir, gut, es (Statement)",
-  "du, wohnst, wo (Question)",
-];
-
-const sentenceAnswers = [
-  "Ich heiße Anna. (Statement)",
-  "Woher kommen Sie? (Question)",
-  "Ich bin 25 Jahre alt. (Statement)",
-  "Ich komme aus Deutschland. (Statement)",
-  "Meine Telefonnummer ist 123456789. (Statement)",
-  "Entschuldigung, wie heißen Sie? (Question)",
-  "Wie geht es dir? (Question)",
-  "Wie geht es Ihnen? (Question)",
-  "Es geht mir gut. (Statement)",
-  "Mir geht es gut. (Statement)",
-  "Wo wohnst du? (Question)",
 ];
 
 const SectionCard = ({ title, subtitle, children }) => (
@@ -151,18 +120,13 @@ export default function A1Day5IntroducingYourselfArticlesWorkbookPage() {
 
   return (
     <div style={pageWrap}>
-      <header style={{ ...cardStyle, overflow: "hidden", padding: 0 }}>
-        <img
-          src={heroImage}
-          alt="Students learning German together"
-          style={{ width: "100%", height: "clamp(180px, 30vw, 240px)", objectFit: "cover", display: "block" }}
-        />
-        <div style={{ padding: 16, display: "grid", gap: 12 }}>
+      <header style={{ ...cardStyle }}>
+        <div style={{ display: "grid", gap: 8 }}>
           <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
           <div style={{ fontSize: 13, fontWeight: 700, color: "#1d4ed8", textTransform: "uppercase" }}>A1 · Day 5</div>
-          <h1 style={{ ...styles.title, margin: 0, lineHeight: 1.25 }}>Personal Information, Articles, Adjectives and W-Questions</h1>
+          <h1 style={{ ...styles.title, margin: 0, lineHeight: 1.25 }}>Self-Introduction Practice with Articles</h1>
           <p style={{ ...styles.subtitle, margin: 0 }}>Chapter 1.3 · Interactive workbook</p>
-          <p style={{ margin: 0, color: "#4b5563" }}>Articles · Adjectives · Personal information · Dialogues · W-questions · Sentence building</p>
+          <p style={{ margin: 0, color: "#4b5563" }}>Core focus: self-introduction and articles · Review: adjectives, W-questions and dialogues</p>
           <div data-a1-pdf-hide-ui="day5-live-progress" style={{ ...infoBoxStyle, padding: 10, gap: 6 }}>
             <strong>Progress</strong>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", color: "#334155" }}>
@@ -268,7 +232,7 @@ export default function A1Day5IntroducingYourselfArticlesWorkbookPage() {
         />
       </SectionCard>
 
-      <SectionCard title="Teil 4 · Mini Dialogue" subtitle="Read and practise the short conversation.">
+      <SectionCard title="Teil 4 · W-Fragen" subtitle="Practise W-question word order, the model dialogue, and the correct question words.">
         <div style={infoBoxStyle}>
           <strong>W-question rule</strong>
           <div>W-word + verb + subject</div>
@@ -285,9 +249,13 @@ export default function A1Day5IntroducingYourselfArticlesWorkbookPage() {
             <div><strong>B:</strong> Ich bin 24 Jahre alt.</div>
           </div>
         </RevealAnswer>
-      </SectionCard>
 
-      <SectionCard title="Teil 5 · W-Words" subtitle="Choose the correct question word.">
+        <div style={{ ...boxBase, padding: 12 }}>
+          <div style={{ display: "grid", gap: 4 }}>
+            <h3 style={{ margin: 0, fontSize: 18 }}>W-Words practice</h3>
+            <p style={{ margin: 0, color: "#4b5563" }}>Choose the correct question word.</p>
+          </div>
+        </div>
         <div style={infoBoxStyle}>
           <strong>Wer · Wie · Was · Wo · Woher</strong>
           <div>Who · How · What · Where · Where from</div>
@@ -317,42 +285,19 @@ export default function A1Day5IntroducingYourselfArticlesWorkbookPage() {
             </div>
           ))}
         </div>
-      </SectionCard>
 
-      <SectionCard title="Teil 6 · Scrambled Sentences" subtitle="Rearrange the words to form correct German sentences and mark each as a statement or question.">
-        <div style={infoBoxStyle}>
-          <strong>Instructions</strong>
-          <div style={{ lineHeight: 1.8 }}>
-            <div>1. Statements: Subject + Verb + Other elements.</div>
-            <div>2. W-questions: W-word + Verb + Pronoun.</div>
-            <div>3. Complete and post all sentences before viewing the class work and answer key.</div>
+        <div style={successBoxStyle}>
+          <h3 style={{ margin: 0, fontSize: 18 }}>Self-check</h3>
+          <div style={{ lineHeight: 1.9 }}>
+            <div>□ I can identify masculine, feminine and neuter nouns.</div>
+            <div>□ I can describe things with simple adjectives.</div>
+            <div>□ I can answer basic personal questions in German.</div>
+            <div>□ I can use Wer, Wie, Was, Wo and Woher.</div>
+            <div>□ I can write a short self-introduction.</div>
+            <div>□ I can build statements and W-questions in the correct order.</div>
           </div>
         </div>
-        <div style={boxBase}>
-          <strong>Rearrange these phrases</strong>
-          <div style={{ lineHeight: 1.8 }}>
-            {sentenceReorderPhrases.map((phrase, index) => <div key={phrase}>{index + 1}. {phrase}</div>)}
-          </div>
-        </div>
-        <ScrambledSentencesContributionBox
-          lessonId={discussionLesson.id}
-          lessonLabel={discussionLesson.label}
-          answers={sentenceAnswers}
-          expectedCount={sentenceReorderPhrases.length}
-        />
       </SectionCard>
-
-      <div style={successBoxStyle}>
-        <h2 style={{ margin: 0, fontSize: 22 }}>Self-check</h2>
-        <div style={{ lineHeight: 1.9 }}>
-          <div>□ I can identify masculine, feminine and neuter nouns.</div>
-          <div>□ I can describe things with simple adjectives.</div>
-          <div>□ I can answer basic personal questions in German.</div>
-          <div>□ I can use Wer, Wie, Was, Wo and Woher.</div>
-          <div>□ I can write a short self-introduction.</div>
-          <div>□ I can build statements and W-questions in the correct order.</div>
-        </div>
-      </div>
     </div>
   );
 }
