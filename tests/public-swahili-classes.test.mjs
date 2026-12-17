@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
 
-test('publishes open Swahili classes separately from the German registration catalogue', async () => {
+const coursePricing = createRequire(import.meta.url)('../functions/functionz/coursePricing.js');
+
+async function loadCatalogue(config = null) {
   const source = fs.readFileSync(new URL('../functions/functionz/routes/publicClasses.js', import.meta.url), 'utf8');
   const module = { exports: {} };
   const common = { startDate: '2099-01-01', levelId: 'A1', generationStatus: 'complete' };
@@ -21,8 +24,18 @@ test('publishes open Swahili classes separately from the German registration cat
   vm.runInNewContext(source, {
     module, console, URLSearchParams,
     require(name) {
+      if (name === '../coursePricing') return coursePricing;
       assert.equal(name, 'firebase-admin');
-      return { firestore: () => ({ collection: () => ({ get: async () => ({ docs }) }) }) };
+      return { firestore: () => ({
+        collection(collectionName) {
+          if (collectionName === 'classes') return { get: async () => ({ docs }) };
+          assert.equal(collectionName, 'coursePricing');
+          return { doc(id) {
+            assert.equal(id, 'current');
+            return { get: async () => ({ exists: Boolean(config), data: () => config }) };
+          } };
+        },
+      }) };
     },
   });
   let result;
@@ -37,6 +50,11 @@ test('publishes open Swahili classes separately from the German registration cat
     },
   };
   await module.exports.publicClassesHandler({ method: 'GET' }, res);
+  return result;
+}
+
+test('publishes open Swahili classes separately from the German registration catalogue', async () => {
+  const result = await loadCatalogue();
   assert.deepEqual(result.classes.map(course => course.id), ['german']);
   assert.deepEqual(result.swahiliClasses.map(course => course.id), ['swahili', 'unpriced']);
   const [published, unpriced] = result.swahiliClasses;
@@ -46,4 +64,23 @@ test('publishes open Swahili classes separately from the German registration cat
   assert.equal(published.scheduleUrl, '');
   assert.deepEqual(published.highlights, []);
   assert.equal(unpriced.tuitionGhs, 3000);
+});
+
+test('publishes the active managed price without exposing private classes', async () => {
+  const now = Date.now();
+  const config = coursePricing.buildPricing({
+    prices: { german: { A1: 3000 }, swahili: { A1: 2500 } },
+    promotion: {
+      enabled: true, percent: 30,
+      startsAt: new Date(now - 60000).toISOString(),
+      endsAt: new Date(now + 60000).toISOString(),
+    },
+  });
+  const result = await loadCatalogue(config);
+  assert.deepEqual(result.classes.map(course => course.id), ['german']);
+  assert.equal(result.classes[0].tuitionGhs, 2100);
+  assert.equal(result.classes[0].coursePrice.percent, 30);
+  assert.deepEqual(result.swahiliClasses.map(course => course.id), ['swahili', 'unpriced']);
+  assert.equal(result.swahiliClasses[0].tuitionGhs, 1750);
+  assert.equal(result.swahiliClasses[0].coursePrice.original, 2500);
 });
