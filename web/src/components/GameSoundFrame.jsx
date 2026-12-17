@@ -158,7 +158,7 @@ export default function GameSoundFrame({ as: Element = "div", children, language
       </aside>}
       {reaction && <span key={reaction.revision} aria-hidden="true" className={"game-reaction game-reaction-"+reaction.kind}>{reaction.kind === "retry" ? "↻" : reaction.kind === "complete" ? "★ ✨ ★" : reaction.streak >= 3 && reaction.streak % 3 === 0 ? `✦ ${reaction.streak}×` : "✦"}</span>}
       {toast}
-      <GameSoundtrack muted={muted} paused={paused} />
+      <GameSoundtrack level={level} day={day} language={language} muted={muted} paused={paused} />
       <GameNotice.Provider value={notify}>{children}</GameNotice.Provider>
     </Element>
   );
