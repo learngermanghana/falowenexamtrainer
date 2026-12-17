@@ -41,3 +41,27 @@ test("consent posts only to the Claude endpoint and refuses an unexpected callba
     }));
   } finally { global.fetch = original; }
 });
+
+test("write permissions start off and only checked permissions are sent", async () => {
+  const original = global.fetch;
+  global.fetch = jest.fn().mockResolvedValue({ ok: false, json: async () => ({ error: "Test response" }) });
+  try {
+    render(<ClaudeConnectPage {...propsFor({
+      optional_permissions: "falowen:student:read falowen:practice:write falowen:drafts:write",
+    })} />);
+    const read = screen.getByRole("checkbox", { name: /other Falowen study tools/ });
+    const practice = screen.getByRole("checkbox", { name: /practice notes/ });
+    const draft = screen.getByRole("checkbox", { name: /writing drafts/ });
+    expect(read).not.toBeChecked();
+    expect(practice).toBeDisabled();
+    fireEvent.click(read);
+    fireEvent.click(practice);
+    expect(draft).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Allow selected permissions" }));
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body).approvedPermissions).toEqual([
+      "falowen:student:read", "falowen:practice:write",
+    ]);
+    await screen.findByText("Test response");
+  } finally { global.fetch = original; }
+});
