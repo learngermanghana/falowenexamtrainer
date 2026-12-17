@@ -96,7 +96,10 @@ describe("Falowen classroom-led public homepage and iPhone navigation", () => {
     expect(container.querySelector(".falowen-home-support")).not.toBeInTheDocument();
     expect(screen.getByRole("link",{name:/Find your next class/})).toHaveAttribute("href","/classes");
     expect(container.querySelectorAll(".classroom-hero img")).toHaveLength(3);
-    expect(container.querySelectorAll(".classroom-mode-card")).toHaveLength(3);
+    const modes=within(screen.getByRole("region",{name:"Choose how you learn."}));
+    expect(modes.getAllByRole("heading",{level:3}).map(heading=>heading.textContent)).toEqual([
+      "In-person classes", "Live online classes", "Hybrid classes", "Self-paced learning",
+    ]);
     expect(container.querySelector(".classroom-hero-review")).not.toBeVisible();
   });
 });
