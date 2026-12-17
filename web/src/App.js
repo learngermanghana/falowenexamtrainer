@@ -97,6 +97,7 @@ import C1Day0ProgressionWorkbookPage from "./components/C1Day0ProgressionWorkboo
 import CourseResourceViewerPage from "./components/CourseResourceViewerPage";
 import FullClassCalendarPage from "./components/FullClassCalendarPage";
 import OwnerClassPreview from "./components/OwnerClassPreview";
+import OwnerClassBiographyPreview from "./components/OwnerClassBiographyPreview";
 import FormingBasicStatementsPage from "./components/FormingBasicStatementsPage";
 import GermanNumbersGrammarPage from "./components/GermanNumbersGrammarPage";
 import ObjectsAndColorsPage from "./components/ObjectsAndColorsPage";
@@ -1012,6 +1013,7 @@ const AppShell = ({
         <strong>Developer testing access · {testingProgram==="swahili"?"Kiswahili":"German"}</strong>
         <label>Testing level <select aria-label="Developer testing level" value={testingLevel} onChange={event=>changeTestingLevel(event.target.value)}><option value="">Off · actual enrollment</option>{ownerTestingLevels(testingProgram).map(level=><option key={level} value={level}>{level}</option>)}</select></label>
         <OwnerClassPreview key={JSON.stringify([user.uid, testingProgram, testingLevel])} user={user} program={testingProgram} level={testingLevel} />
+        {testingProgram === "german" && <OwnerClassBiographyPreview key={user.uid} user={user} studentProfile={studentProfile} />}
         {testingProgram === "german" && <Link to="/campus/professional/preview/healthcare">Preview Professional German · All industries</Link>}
         {testingLevel?<p role="status" style={{margin:0}}>Testing {testingLevel}. No enrollment or billing changes. This is live content, not a submission sandbox; avoid submitting test work. <button type="button" onClick={()=>changeTestingLevel("")}>Exit testing</button></p>:<small>Choose a level to inspect its Course Book. Switch language using the existing course menu. Resets when you reload or change language.</small>}
       </section>}

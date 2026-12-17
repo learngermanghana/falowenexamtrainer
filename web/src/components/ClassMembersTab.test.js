@@ -6,7 +6,9 @@ describe("Class Members current-student badge", () => {
     const source = fs.readFileSync(path.resolve(__dirname, "ClassMembersTab.js"), "utf8");
 
     expect(source).toContain("member.id === studentProfile?.id");
-    expect(source).toContain('data-testid="current-class-member-badge"');
-    expect(source).toContain("You");
+    expect(source).toContain("<ClassMemberCard");
+    const card = fs.readFileSync(path.resolve(__dirname, "ClassMemberCard.jsx"), "utf8");
+    expect(card).toContain('data-testid="current-class-member-badge"');
+    expect(card).toContain("You");
   });
 });
