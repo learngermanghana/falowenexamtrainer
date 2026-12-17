@@ -15,13 +15,8 @@ const replacements = [
   ],
   [
     "<p style={{ margin: 0, color: \"#4b5563\" }}>Articles · Adjectives · Personal information · Dialogues · W-questions · Sentence building</p>",
-    "<p style={{ margin: 0, color: \"#4b5563\" }}>Core focus: self-introduction and articles · Review: adjectives, W-questions, dialogues and sentence building</p>",
+    "<p style={{ margin: 0, color: \"#4b5563\" }}>Core focus: self-introduction and articles · Review: adjectives, W-questions and dialogues</p>",
     "Day 5 focus description",
-  ],
-  [
-    '  "heisse, ich, Anna (Statement)",',
-    '  "heiße, ich, Anna (Statement)",',
-    "Day 5 heißen spelling",
   ],
 ];
 

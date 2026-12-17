@@ -1,5 +1,14 @@
 import fs from "fs";
 import path from "path";
+import React from "react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import A1Day5IntroducingYourselfArticlesWorkbookPage from "./A1Day5IntroducingYourselfArticlesWorkbookPage";
+
+jest.mock("./PersonalInformationContributionBox", () => ({
+  __esModule: true,
+  default: () => "Biography contribution box",
+}));
 import { getCanonicalA1TeacherVideoResource } from "../data/a1TeacherVideoResources";
 
 const readComponent = (filename) =>
@@ -44,12 +53,35 @@ describe("A1 Course Book Day 2 through Day 12 audit guardrails", () => {
     expect(source).toContain('assignmentKey="A1-2" sectionKey="teil-3"');
   });
 
-  test("Day 5 uses the canonical self-introduction identity and correct heißen spelling", () => {
+  test("Day 5 uses the canonical self-introduction identity and ends at Teil 4", () => {
     const source = readComponent("A1Day5IntroducingYourselfArticlesWorkbookPage.js");
 
     expect(source).toContain("Self-Introduction Practice with Articles");
-    expect(source).toContain('"heiße, ich, Anna (Statement)"');
-    expect(source).not.toContain('"heisse, ich, Anna (Statement)"');
+    expect(Array.from(source.matchAll(/<SectionCard title="Teil (\d+) ·/g), ([, number]) => number)).toEqual(["1", "2", "3", "4"]);
+    expect(source).toContain("Teil 4 · W-Fragen");
+    expect(source).toContain("Wie heißt du?");
+    expect(source).toContain("W-Words practice");
+    expect(source).not.toContain("ScrambledSentencesContributionBox");
+  });
+
+  test("the Day 5 workbook renders its biography and ends with interactive W-Fragen", () => {
+    const { container } = render(
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: ["/campus/course/a1-day-5-introducing-yourself-and-articles-workbook?radio=done"] },
+        React.createElement(A1Day5IntroducingYourselfArticlesWorkbookPage)
+      )
+    );
+
+    const parts = screen.getAllByRole("heading", { level: 2 });
+    expect(parts.map(({ textContent }) => textContent.match(/^Teil (\d+)/)?.[1])).toEqual(["1", "2", "3", "4"]);
+    expect(within(parts[2].closest("section")).getByText("Biography contribution box")).toBeInTheDocument();
+    const lastPart = parts[3].closest("section");
+    expect(lastPart).toBe(container.firstElementChild.lastElementChild);
+    expect(within(lastPart).getByText("W-Words practice")).toBeInTheDocument();
+    fireEvent.click(within(lastPart).getByRole("button", { name: "Show model dialogue" }));
+    expect(within(lastPart).getByText("Wie heißt du?")).toBeInTheDocument();
+    expect(screen.queryByText("Your corrected sentences")).not.toBeInTheDocument();
   });
 
   test("Day 7 explains its review sections and models gern naturally", () => {
