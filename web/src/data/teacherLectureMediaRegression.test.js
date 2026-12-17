@@ -13,11 +13,27 @@ describe("teacher lecture media regressions", () => {
       lesen_hören: { chapter: "2" },
     });
     expect(lesson.resources.teacherVideo).toEqual(
-      expect.objectContaining({ url: "https://youtu.be/31pCzRKQ7aA", chapter: "2" }),
+      expect.objectContaining({ url: "https://youtu.be/T2TAqTAoKGw", chapter: "2" }),
     );
     expect(lesson.resources.videos.map((video) => video.url)).not.toContain(
       "https://youtu.be/lN7xxSbkPZ4",
     );
+  expect(lesson.resources.videos.map((video) => video.url)).not.toContain("https://youtu.be/31pCzRKQ7aA");
+  });
+
+
+  test("A1 Day 5 chapter 1.3 exposes only the newly supplied teacher lecture", () => {
+    const lesson = normalizeA1Lesson({ day: 5, chapter: "1.3", schreiben_sprechen: { chapter: "1.3", video: "https://youtu.be/emYqxezL9_U" } });
+    const lectures = lesson.resources.videos.filter(video => /teacher|tutor lecture/i.test(video.key + " " + video.title));
+    expect(lectures.map(video => video.url)).toEqual(["https://youtu.be/GcGfa1R5c-A"]);
+    expect(lesson.resources.teacherVideo).toEqual(expect.objectContaining({chapter: "1.3", url: "https://youtu.be/GcGfa1R5c-A"}));
+  });
+
+  test("B1 Day 3 chapter 1.3 keeps its AI video beside the new teacher lecture", () => {
+    const lesson = normalizeA2B1Lesson({ day: 3, chapter: "1.3", lesen_hören: { chapter: "1.3" } }, "B1");
+    const lectures = lesson.resources.videos.filter(video => /teacher|tutor lecture/i.test(video.key + " " + video.title));
+    expect(lectures.map(video => video.url)).toEqual(["https://youtu.be/foerKqneZAA"]);
+    expect(lesson.resources.aiVideo).toEqual(expect.objectContaining({chapter: "1.3", url: "https://youtu.be/7MAcDUgW_oQ"}));
   });
 
   test("B1 Day 18 chapter 6.18 exposes the new teacher lecture", () => {
