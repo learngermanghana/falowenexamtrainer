@@ -204,7 +204,7 @@ module.exports = (req, res) => {
     return swahiliDaySixAudioHandler(req, res);
   }
 
-  if (/^\/course-media\/classroom\/(?:a2|b1|swahili-b1)\/[1-9][0-9]?\/audio-url$/.test(req.url?.split("?")[0] || "")) {
+  if (/^\/course-media\/classroom\/(?:a2|b1|swahili-a1|swahili-b1)\/[1-9][0-9]?\/audio-url$/.test(req.url?.split("?")[0] || "")) {
     return classroomRecordingPathHandler(req, res);
   }
 
