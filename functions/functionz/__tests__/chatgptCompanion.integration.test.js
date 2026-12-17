@@ -829,6 +829,19 @@ test("discovery and PKCE grants separate draft writes from read-only and assignm
 });
 
 
+test("existing ChatGPT MCP acknowledges initialization and other notifications without a body", () => withServer(async origin => {
+  for (const message of [
+    { jsonrpc: "2.0", method: "notifications/initialized" },
+    { jsonrpc: "2.0", method: "notifications/cancelled", params: { requestId: 17 } },
+  ]) {
+    const response = await fetch(origin + "/api/chatgpt/mcp", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message),
+    });
+    expect(response.status).toBe(202);
+    expect(await response.text()).toBe("");
+  }
+}));
+
 describe("private Falowen Claude pilot", () => {
   const oldEnabled = process.env.CLAUDE_PILOT_ENABLED;
   const oldUids = process.env.CLAUDE_PILOT_STUDENT_UIDS;
