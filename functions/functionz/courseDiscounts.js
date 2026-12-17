@@ -1,5 +1,7 @@
 const { createHash, randomBytes } = require("node:crypto");
 
+const { buildPricing, readCoursePricing, presentPricing, pricingRef, DEFAULT_PRICING } = require("./coursePricing");
+
 const CODE_PATTERN = /^[a-f0-9]{24}$/;
 const LEVELS = new Set(["A1", "A2", "B1", "B2", "C1"]);
 const COURSES = "courseDiscountLinks";
@@ -66,7 +68,7 @@ function registerCourseDiscountRoutes(app, { admin, getAuthedUser, findStudentBy
       res.set("Cache-Control", "no-store");
       const user = needsAdmin ? await getAuthedUser(req) : null;
       if (needsAdmin && !discountAdmin(user)) throw error(403, "Admin access is required.");
-      await handler(req, res);
+      await handler(req, res, user);
     } catch (reason) {
       const status = reason.status || 500;
       if (status >= 500) console.error("Course discount request failed", reason?.code || "unknown");
@@ -77,6 +79,19 @@ function registerCourseDiscountRoutes(app, { admin, getAuthedUser, findStudentBy
     if (!CODE_PATTERN.test(req.params.code)) throw error(404, "Discount link not found.");
     return req.params.code;
   };
+
+  app.get("/course-discounts/pricing", route(async (_req, res) => {
+    res.json(presentPricing(await readCoursePricing(admin.firestore())));
+  }));
+  app.get("/course-discounts/admin/pricing", route(async (_req, res) => {
+    const config = await readCoursePricing(admin.firestore());
+    res.json({ pricing: config?.pricing ?? DEFAULT_PRICING });
+  }, true));
+  app.put("/course-discounts/admin/pricing", route(async (req, res, user) => {
+    const entry = buildPricing(req.body?.pricing);
+    await pricingRef(admin.firestore()).set({ ...entry, updatedAt: Date.now(), updatedBy: user.uid });
+    res.json({ pricing: entry.pricing });
+  }, true));
 
   app.get("/course-discounts/admin", route(async (_req, res) => {
     const snapshot = await collection().orderBy("createdAt", "desc").limit(100).get();
@@ -127,6 +142,7 @@ function registerCourseDiscountRoutes(app, { admin, getAuthedUser, findStudentBy
       if (student.courseDiscount?.id === offerRef.id && claim?.studentId === match.ref.id) {
         return { offer: claim.quote, balanceDue: normalizeStudentBilling(student).effectiveBalance };
       }
+      if (student.signupPriceType === "promotion") throw error(409, "An automatic course promotion is already applied. Offers cannot be combined.");
       if (student.courseDiscount || claim) throw error(409, "A discount is already attached to this account.");
       assertAvailable(offer, Date.now());
       assertEligible(student, offer, normalizeStudentBilling(student));

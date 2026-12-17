@@ -5,6 +5,7 @@ on:
     paths:
       - 'firestore.rules'
       - 'tests/firestore-submission-lock.test.cjs'
+      - 'tests/firestore-course-pricing.test.cjs'
       - 'web/src/services/submissionLockService.js'
       - 'web/src/components/VerifiedCloudDraftSubmissionPage.js'
       - '.github/workflows/student-submission-permissions.yml'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'firestore.rules'
       - 'tests/firestore-submission-lock.test.cjs'
+      - 'tests/firestore-course-pricing.test.cjs'
       - 'web/src/services/submissionLockService.js'
       - 'web/src/components/VerifiedCloudDraftSubmissionPage.js'
       - '.github/workflows/student-submission-permissions.yml'
@@ -31,8 +33,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install local emulator test dependencies
-        run: npm install --no-save --no-audit --no-fund firebase @firebase/rules-unit-testing firebase-tools
-      - name: Check first submission, timer expiry and owner isolation for A1–B1
+        run: npm install --no-save --no-audit --no-fund firebase@11 @firebase/rules-unit-testing@4 firebase-tools@14
+      - name: Check submission permissions and course pricing
         env:
           CI: 'true'
-        run: npx firebase emulators:exec --project demo-falowen-locks --only firestore "node --test tests/firestore-submission-lock.test.cjs"
+        run: npx firebase emulators:exec --project demo-falowen-locks --only firestore "node --test --test-concurrency=1 tests/firestore-submission-lock.test.cjs tests/firestore-course-pricing.test.cjs"

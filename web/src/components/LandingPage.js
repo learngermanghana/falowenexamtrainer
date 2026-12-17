@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useCoursePricing, ghanaPriceDate } from "../services/coursePricing";
 import LandingPageSimple from "./LandingPageSimple";
 import {
   rememberPublicFunnelContext,
@@ -8,6 +9,9 @@ import {
 const HOMEPAGE_REVIEWS_SCRIPT_ID = "falowen-homepage-reviews-script";
 
 export default function LandingPage(props) {
+  const pricing = useCoursePricing();
+  const offer = Object.values(pricing?.courses || {}).find(row => row.percent > 0);
+
   useEffect(() => {
     rememberPublicFunnelContext({
       lastStage: "landing",
@@ -34,5 +38,11 @@ export default function LandingPage(props) {
     };
   }, []);
 
-  return <LandingPageSimple {...props} />;
+  return <>
+    {offer && <aside aria-label="Falowen course promotion" style={{ background: "#d4f4e7", color: "#10362d", padding: "10px 16px", textAlign: "center" }}>
+      <strong>{offer.percent}% off eligible new language course enrollments</strong>{" "}
+      through {ghanaPriceDate(offer.endsAt)} Ghana time. <a href="/classes/">See course prices</a>
+    </aside>}
+    <LandingPageSimple {...props} />
+  </>;
 }

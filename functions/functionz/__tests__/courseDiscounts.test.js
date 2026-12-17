@@ -39,6 +39,7 @@ function setup() {
     path,
     collection: name => ({ doc: key => ref(path + "/" + name + "/" + key) }),
     get: async () => snap(path),
+    set: async value => data.set(path, value),
   });
   const snap = path => ({ exists: data.has(path), data: () => data.get(path) });
   const write = (target, patch) => data.set(target.path, { ...data.get(target.path), ...patch });
@@ -56,16 +57,16 @@ function setup() {
     },
   };
   const routes = {};
-  const app = { get: (path, fn) => { routes["GET " + path] = fn; }, post: (path, fn) => { routes["POST " + path] = fn; } };
+  const app = Object.fromEntries(["get", "post", "put"].map(method => [method, (path, fn) => { routes[method.toUpperCase() + " " + path] = fn; }]));
   registerCourseDiscountRoutes(app, {
     admin: { firestore: Object.assign(() => db, { FieldValue: { serverTimestamp: () => "timestamp" } }) },
     getAuthedUser: async req => req.user,
     findStudentByCodeOrEmail: async ({ studentCode }) => ({ ref: ref("students/" + studentCode) }),
     normalizeStudentBilling: billing,
   });
-  const call = async (route, uid, studentCode = uid) => {
+  const call = async (route, uid, studentCode = uid, body = {}) => {
     const res = { statusCode: 200, set() {}, status(status) { this.statusCode = status; return this; }, json(value) { this.payload = value; } };
-    await routes[route]({ params: { code }, body: { studentCode }, user: uid ? { uid } : null }, res);
+    await routes[route]({ params: { code }, body: { studentCode, ...body }, user: uid ? { uid, admin: uid === "admin" } : null }, res);
     return res;
   };
   return { data, db, ref, offerPath, call };
@@ -89,4 +90,31 @@ test("reserves one use transactionally; the same student can retry and payment r
   }
   expect(data.get(offerPath)).toMatchObject({ allocated: 1, redeemed: 1 });
   expect(data.get("paystackWebhookEvents/2250").status).toBe("handled");
+});
+
+test("only admins can publish a central price and public quotes omit private fields", async () => {
+  const { call, data } = setup();
+  const admin = "/course-discounts/admin/pricing";
+  const body = { pricing: {
+    prices: { german: { A1: 3000 }, swahili: {} },
+    promotion: { percent: 30, enabled: true, startsAt: new Date(Date.now()-10000).toISOString(), endsAt: new Date(Date.now()+60000).toISOString() },
+  } };
+  for (const uid of [null, "one"]) {
+    expect((await call("PUT " + admin, uid, uid, body)).statusCode).toBe(403);
+    expect((await call("GET " + admin, uid)).statusCode).toBe(403);
+  }
+  expect((await call("PUT " + admin, "admin", "admin", body)).statusCode).toBe(200);
+  expect(data.get("coursePricing/current").updatedBy).toBe("admin");
+  expect((await call("GET " + admin, "admin")).payload).toEqual({ pricing: body.pricing });
+  const { payload } = await call("GET /course-discounts/pricing", null);
+  expect(payload.courses["german:A1"]).toMatchObject({ original:3000, total:2100, percent:30 });
+  expect(JSON.stringify(payload)).not.toMatch(/updatedBy|courseDiscountLinks/);
+});
+
+test("a public offer cannot be stacked with an individual signup link", async () => {
+  const { data, call } = setup();
+  data.set("students/one", { ...initialStudent("one"), signupPriceType:"promotion" });
+  const res = await call("POST /course-discounts/:code/claim", "one");
+  expect(res.statusCode).toBe(409);
+  expect(res.payload.error).toMatch(/cannot be combined/);
 });

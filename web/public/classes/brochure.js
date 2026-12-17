@@ -275,16 +275,21 @@ async function loadBrochureData() {
       fallbackLiveLevelCount: missingLiveLevelChoices.length,
       selfLearningCount: staticSelfLearning.length,
     });
+    const applyPrice = course => {
+      const language = /^(kiswahili|swahili)$/i.test(course.language) ? "swahili" : "german";
+      const price = liveData.pricing?.configured && liveData.pricing.courses?.[language + ":" + course.level];
+      return price ? { ...course, centralPricing: true, coursePrice: price, tuitionGhs: price.total } : course;
+    };
     return {
       ...staticData,
       catalogSource: "firestore",
       catalogGeneratedAt: liveData.generatedAt || "",
-      swahiliClasses: Array.isArray(liveData.swahiliClasses) ? liveData.swahiliClasses : [],
+      swahiliClasses: Array.isArray(liveData.swahiliClasses) ? liveData.swahiliClasses.map(applyPrice) : [],
       classes: [
         ...liveClasses,
         ...missingLiveLevelChoices,
         ...staticSelfLearning.filter((course) => ![course.id, course.slug, course.title].some((token) => liveTokens.has(token))),
-      ],
+      ].map(applyPrice),
     };
   } catch (error) {
     console.warn("Live Falowen class catalogue unavailable", error);
@@ -320,6 +325,9 @@ function getClassShareUrl(course) {
 }
 
 function buildPaystackLink(course) {
+  // The brochure is public and has no student identity. Only authenticated
+  // signup/billing can attach centrally managed tuition to an account.
+  if (course.centralPricing) return "/signup/?" + new URLSearchParams({ class: course.slug, level: course.level });
   const base = brochureData.payment.paystackBaseLinks[course.level] || brochureData.payment.paystackBaseLinks.A1;
   try {
     const url = new URL(base);
@@ -705,7 +713,9 @@ function render() {
   setText("classTitle", course.title);
   setText("classFormat", course.format);
   setHtml("stats", [
-    ["Full course fee", dualPriceMarkup(course.tuitionGhs)],
+    ["Full course fee", course.coursePrice?.percent > 0
+      ? "<s>" + formatMoney(course.coursePrice.original) + "</s> · " + Number(course.coursePrice.percent) + "% off · " + dualPriceMarkup(course.tuitionGhs)
+      : dualPriceMarkup(course.tuitionGhs)],
     ["Installment option", dualPriceMarkup(firstPayment) + " first payment"],
     ["Balance after installment", dualPriceMarkup(balance) + " after 1 month"],
   ].map(([label, value]) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`).join(""));

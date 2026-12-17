@@ -168,6 +168,33 @@ Campus uses `web/src/data/swahili/a2B1TitleDictionary.json` for A2 and B1 lesson
 
 B1 Day 28 (chapter 10.28), *Kutunza Mazingira katika Maisha ya Kila Siku*, has status `workbook`. The B1 course card opens `/campus/course/swahili/b1/day-28`. The route supports signed-in Kiswahili learners enrolled at B1 or higher and staff. The radio transcript opens before the workbook. Continue opens the requested workbook section using the shared radio-first gate. The workbook includes bilingual lyrics, grammar, speaking, writing practice and self-review. Teil 3 contains the environmental-care reading, bilingual vocabulary support and five written comprehension questions. Teil 4 plays `swahili/B1/day-28/day-28.mp3` on request through the signed listening endpoint. Learners send their writing and all ten written comprehension responses to `users/{uid}/swahiliLessons/b1-day-28` for tutor marking. The answer key stays in Admin.
 
+### Central tuition and time-limited promotions
+
+Admin → Invitations → Pricing & Promotions manages public full-course signup
+rates in GHS by language and level. Blank German A1–C1 overrides use the
+existing GH₵3,000 rate; public Kiswahili A1 continues its unpriced trial flow
+until a base fee is explicitly configured. A single whole-percentage
+promotion can run between a start and end in Ghana time (start inclusive, end
+exclusive). No special signup link is required. It does not apply to
+institutional invitations, exam/professional products, books, renewals, or
+existing tuition balances and does not combine with individual links.
+
+`coursePricing/current` is private and changed through owner/admin GET/PUT
+`/api/course-discounts/admin/pricing`; the public pricing endpoint projects
+only current amounts and pricing boundaries. Public Classes uses those
+same amounts. Firestore validates new-account tuition against the published
+regular/promotion amounts and server clock. The amount saved on successful
+signup stays with the enrollment; a campaign ending does not reprice it.
+Pending admissions reviews use the eligible current price at approval. The
+existing authenticated Paystack checkout uses the saved balance, applies
+the same fee-sharing policy, and verifies payments as before.
+
+Release the learner Firestore rules and pricing-aware learner UI/API before
+opening the Admin panel for changes. Verify a test signup with a timed
+offer, expiry, and the initialized checkout total before creating a live
+promotion. The release includes no default live offer.
+
+
 ### Course discount links
 
 Admin creates offers through the Campus `/api/course-discounts/admin` API. A share link opens signup or sign-in tied to the offer's program and level. A learner's first checkout can allocate one use and save server-calculated GHS tuition. Allocation is transactional and bound to the learner; expiry and revocation stop new allocations. Already allocated offers keep their price for retries. A signed Paystack payment marks the first redemption while normal tuition, balance and contract rules still apply.
