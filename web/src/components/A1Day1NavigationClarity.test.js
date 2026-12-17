@@ -10,13 +10,12 @@ describe("A1 Day 1 navigation clarity", () => {
   });
 
   test("makes the learning path explicit", () => {
-    const guidance = read("A1TutorMarkedOverviewGuidance.jsx");
     const shell = read("A1TutorMarkedWorkbookShell.js");
-    expect(guidance).toContain("<strong>Grammar</strong>");
-    expect(guidance).toContain("<strong>Teil 1</strong>");
-    expect(guidance).toContain("<strong>Submit</strong>");
+    expect(shell).toContain('data-a1-day1-combined-guidance="true"');
+    expect(shell).toContain("Read the notes in <strong>Grammar</strong>, then open <strong>Workbook</strong> and select <strong>Reading + Questions</strong>");
+    expect(shell).toContain("Your answers are saved as drafts until you open <strong>Review &amp; Submit</strong> and press Submit Assignment");
     expect(shell).toContain("Grammar only.");
-    expect(shell).toContain("Your final answers are sent from the <strong>Submit</strong> tab");
+    expect(shell).toContain("Finish all required parts before opening <strong>Review &amp; Submit</strong>");
     expect(shell).toContain('assignment.assignmentKey === "A1-0.1"');
   });
 });
