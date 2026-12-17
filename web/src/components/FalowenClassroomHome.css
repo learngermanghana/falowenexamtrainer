@@ -139,3 +139,49 @@
   .classroom-actions { width:100%; }
   .classroom-actions a { flex:1 1 auto; min-height:46px; font-size:13px; padding:10px 12px; }
 }
+
+/* Phone entry prioritizes the two account actions. Desktop keeps the full nav and hero. */
+.falowen-classroom-home .falowen-phone-menu,
+.falowen-classroom-home .classroom-lead-phone { display:none; }
+@media (max-width:700px) {
+  .falowen-public-home.falowen-classroom-home { padding-top:max(10px,env(safe-area-inset-top)); }
+  .falowen-classroom-home .falowen-home-shell { gap:18px; }
+  .falowen-classroom-home .falowen-home-nav {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center;
+    gap:8px; min-height:auto; padding:0 0 10px;
+  }
+  .falowen-classroom-home .falowen-home-brand { grid-row:1; grid-column:1; justify-self:start; }
+  .falowen-classroom-home .falowen-home-nav-links[data-home-desktop-links] { display:none; }
+  .falowen-classroom-home .falowen-home-nav-actions { display:contents; }
+  .falowen-classroom-home .falowen-home-language-wrap { grid-row:1; grid-column:2; justify-self:end; }
+  .falowen-classroom-home .falowen-home-language { max-width:108px; }
+  .falowen-classroom-home .falowen-home-login,
+  .falowen-classroom-home .falowen-home-nav-signup { grid-row:2; width:100%; min-height:48px; font-size:15px; }
+  .falowen-classroom-home .falowen-home-login { grid-column:1; }
+  .falowen-classroom-home .falowen-home-nav-signup { grid-column:2; gap:6px; white-space:normal; }
+  .falowen-classroom-home .falowen-phone-menu { display:block; grid-column:1/-1; }
+  .falowen-phone-menu summary {
+    min-height:44px; padding:10px 8px; cursor:pointer; color:var(--classroom-ink);
+    font-size:14px; font-weight:750; width:fit-content;
+  }
+  .falowen-phone-menu summary:focus-visible { outline:3px solid #d5a84b; outline-offset:2px; }
+  .falowen-phone-menu-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .falowen-phone-menu-links a {
+    display:flex; align-items:center; min-height:44px; padding:8px;
+    color:var(--classroom-blue); border:1px solid var(--classroom-line); border-radius:9px;
+    text-decoration:none; font-size:13px; font-weight:700;
+  }
+  .falowen-classroom-home .classroom-hero { gap:14px; }
+  .falowen-classroom-home .classroom-hero-copy { gap:10px; }
+  .falowen-classroom-home .classroom-hero h1 { font-size:clamp(30px,7.8vw,44px); }
+  .falowen-classroom-home .classroom-desktop-break,
+  .falowen-classroom-home .classroom-lead-desktop,
+  .falowen-classroom-home .classroom-hero .classroom-primary-button,
+  .falowen-classroom-home .classroom-photo-mosaic figure:not(.classroom-mosaic-main) { display:none; }
+  .falowen-classroom-home .classroom-lead-phone { display:block; font-size:16px; line-height:1.5; }
+  .falowen-classroom-home .classroom-hero .classroom-secondary-button {
+    flex:0 1 auto; min-height:44px; padding:8px 2px; border-color:transparent;
+    color:var(--classroom-blue); text-decoration:underline; text-underline-offset:3px;
+  }
+  .falowen-classroom-home .classroom-photo-mosaic .classroom-mosaic-main { aspect-ratio:1.95; border-radius:14px; }
+}

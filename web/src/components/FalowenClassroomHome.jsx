@@ -169,8 +169,14 @@ export function ClassroomHomePrimary({ language = "en", onSignUp }) {
     <section className="classroom-hero" aria-labelledby="classroom-home-title">
       <div className="classroom-hero-copy">
         <p className="classroom-eyebrow">{copy.eyebrow}</p>
-        <h1 id="classroom-home-title">{copy.headline[0]} <br />{copy.headline[1]} <br /><span>{copy.headline[2]}</span></h1>
-        <p className="classroom-lead">{copy.intro}</p>
+        <h1 id="classroom-home-title">{copy.headline[0]} <br className="classroom-desktop-break" /> {copy.headline[1]} <br className="classroom-desktop-break" /> <span>{copy.headline[2]}</span></h1>
+        <p className="classroom-lead classroom-lead-desktop">{copy.intro}</p>
+        <p className="classroom-lead classroom-lead-phone">{({
+          en: "Learn German or Kiswahili with live classes or at your own pace.",
+          de: "Lerne Deutsch oder Kiswahili im Livekurs oder in deinem Tempo.",
+          fr: "Apprenez l’allemand ou le kiswahili en cours ou à votre rythme.",
+          sw: "Jifunze Kijerumani au Kiswahili darasani au kwa kasi yako.",
+        })[language] || copy.intro}</p>
         <div className="classroom-actions">
           <SignupLink onSignUp={onSignUp} className="classroom-primary-button">{copy.trial}</SignupLink>
           <a className="classroom-secondary-button" href="/classes">{copy.classes}</a>

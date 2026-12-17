@@ -12,7 +12,7 @@ describe("Falowen public landing calls to action", () => {
     expect(landing).toContain('start: "Start 7 days free trial"');
     expect(landing).toContain('start: "7 Tage kostenlos testen"');
     expect(landing).toContain('start: "Essayer gratuitement pendant 7 jours"');
-    expect(landing).toContain('onClick={signup}>{copy.signup} ↗');
+    expect(landing).toContain('onClick={signup}>{copy.signup}');
     expect(landing).toContain('onClick={login}>{copy.login}');
     expect(landing).toContain('onSignUp={signup}');
   });
@@ -20,7 +20,7 @@ describe("Falowen public landing calls to action", () => {
   test("sends all View live classes actions to the upcoming classes page", () => {
     expect(features).toContain('href: "/classes"');
     expect(features).toContain('scheduleHref: "/classes"');
-    expect(landing).toContain('href="/classes"');
+    expect(landing).toContain('["/classes", copy.navClasses]');
     expect(app).toContain('location.pathname === "/classes" || location.pathname === "/classes/"');
     expect(app).toContain('return <PublicUpcomingClassesPage />;');
   });
@@ -30,7 +30,7 @@ describe("Falowen public landing calls to action", () => {
     expect(landing).toContain('navHelp: "Über uns"');
     expect(landing).toContain('navHelp: "À propos"');
     expect(landing).toContain('footerHelp: "About us"');
-    expect(landing).toContain('href="/about-us">{copy.navHelp}');
+    expect(landing).toContain('["/about-us", copy.navHelp]');
     expect(landing).toContain('href="/about-us">{copy.all}');
     expect(landing).toContain('{ href: "/about-us", labelKey: "footerHelp" }');
     expect(app).toContain('location.pathname === "/about-us"');
