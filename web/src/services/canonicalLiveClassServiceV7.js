@@ -143,6 +143,7 @@ export function subscribeCanonicalLiveClass(options = {}) {
   };
 }
 
+export const fetchCanonicalClassTimetable = base.fetchCanonicalClassTimetable;
 export const buildCanonicalLiveClassSummary = base.buildCanonicalLiveClassSummary;
 export const findCanonicalClass = base.findCanonicalClass;
 export const normalizeCurriculumIds = base.normalizeCurriculumIds;

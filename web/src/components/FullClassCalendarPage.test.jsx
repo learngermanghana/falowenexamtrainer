@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, within, waitFor } from "@testing-library/react";
 import FullClassCalendarPage from "./FullClassCalendarPage";
-import { subscribeCanonicalLiveClass } from "../services/canonicalLiveClassService";
+import { fetchCanonicalClassTimetable, subscribeCanonicalLiveClass } from "../services/canonicalLiveClassService";
 
 jest.mock("react-router-dom", () => ({
   useParams: () => ({ className: "A1%20Stuttgart%20Klasse" }),
@@ -10,6 +10,7 @@ jest.mock("react-router-dom", () => ({
 jest.mock("./navigation/AppBackButton", () => () => null);
 jest.mock("../services/canonicalLiveClassService", () => ({
   subscribeCanonicalLiveClass: jest.fn(),
+  fetchCanonicalClassTimetable: jest.fn(),
 }));
 
 const makeSession = (id, date, day, status = "scheduled") => ({
@@ -70,4 +71,25 @@ test("does not fabricate a featured class when canonical schedule has no session
   expect(await screen.findByText("No current lessons scheduled")).toBeInTheDocument();
   expect(screen.getByText("No current sessions were found for this class.")).toBeInTheDocument();
   expect(screen.queryByRole("region", { name: "Class session plan" })).not.toBeInTheDocument();
+});
+
+test("owner timetable preview only reads the selected class and has no lesson actions", async () => {
+  fetchCanonicalClassTimetable.mockResolvedValue({
+    ...summary, klass: { id: "second-id", name: "A2 Dortmund Klasse", level: "A2" },
+  });
+  render(<FullClassCalendarPage previewClass={{ id: "second-id", name: "A2 Dortmund Klasse" }} />);
+  expect(await screen.findByText("Read-only preview")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "A2 Dortmund Klasse" })).toBeInTheDocument();
+  expect(screen.getByText(/actual class has not changed/)).toBeInTheDocument();
+  expect(fetchCanonicalClassTimetable).toHaveBeenCalledTimes(1);
+  expect(fetchCanonicalClassTimetable).toHaveBeenCalledWith("second-id");
+  expect(subscribeCanonicalLiveClass).not.toHaveBeenCalled();
+  expect(screen.queryByRole("link", { name: /Open lesson|Join|Check.in/i })).not.toBeInTheDocument();
+});
+
+test("preview never substitutes a legacy timetable for an unavailable selected class", async () => {
+  fetchCanonicalClassTimetable.mockResolvedValue(null);
+  render(<FullClassCalendarPage previewClass={{ id: "deleted", name: "A1 Stuttgart Klasse" }} />);
+  expect(await screen.findByText("The current timetable for this class could not be loaded.")).toBeInTheDocument();
+  expect(screen.queryByText("Offline timetable fallback")).not.toBeInTheDocument();
 });

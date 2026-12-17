@@ -178,6 +178,24 @@ function canonicalSessionLookups(klass = {}) {
   ]);
 }
 
+// A one-shot schedule read. Unlike the live student subscription, this
+// deliberately never resolves a Zoom profile or starts background listeners.
+export async function fetchCanonicalClassTimetable(classId) {
+  const id = normalize(classId);
+  if (!id || !db) return null;
+  const selected = await getDoc(doc(db, "classes", id));
+  if (!selected.exists()) return null;
+  const klass = base.__private__.applyOfficialSessionRequirement({ ...selected.data(), id: selected.id });
+  const snapshots = await Promise.all(canonicalSessionLookups(klass).map(({ field, identifier }) =>
+    getDocs(query(collection(db, "classSessions"), where(field, "==", identifier)))
+  ));
+  const sessions = new Map();
+  snapshots.forEach(snapshot => snapshot.docs.forEach(item => {
+    sessions.set(item.id, base.__private__.normalizeSession(item));
+  }));
+  return base.buildCanonicalLiveClassSummary({ klass, sessions: [...sessions.values()] });
+}
+
 export function subscribeCanonicalLiveClass({ classId, className, slug, onChange, onUnavailable, onError }) {
   let stopped = false;
   const unsubscribe = [];
