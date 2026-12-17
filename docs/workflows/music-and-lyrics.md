@@ -16,7 +16,7 @@ GitHub Actions can run a bounded CPU-only scan for candidate reports. Do not cop
 `timingStatus=estimated` is not the same as manually verified audio. Follow-lyrics highlighting and English text must continue to label estimates/drafts clearly.
 
 Swahili recordings use the same exact-line English registry. Their bilingual stories and learning prompts live in `song-stories.json`; the lyrics API includes the matching Swahili story for the teaching slides.
-Kiswahili A1 Day 13 uses **Tunasoma Saa Pamoja** in the Music tab. The owner's sung text is matched to the uploaded recording's embedded lyrics and exact R2 music key; the English lines use that same recording key and text. No timing cues are supplied. The graded Day 13 listening audio, task IDs and answers remain separate.
+Kiswahili A1 Day 13 uses **Tunasoma Saa Pamoja** in the Music tab. The owner's sung text is matched to the uploaded recording's embedded lyrics and exact R2 music key; the English lines use that same recording key and text. All 66 sung lines have estimated Swahili Whisper timings for highlighting and clip practice, pending listening review. The graded Day 13 listening audio, task IDs and answers remain separate.
 
 
 ## Student experience
