@@ -954,8 +954,8 @@ const RAW_COURSE_SCHEDULES = {
       instruction: "Open the in-app self-practice workbook and review the answer guide for self-check.",
       assignment: false,
       schreiben_sprechen: {
-        video: "https://youtu.be/emYqxezL9_U",
-        youtube_link: "https://youtu.be/emYqxezL9_U",
+        video: "https://youtu.be/GcGfa1R5c-A",
+        youtube_link: "https://youtu.be/GcGfa1R5c-A",
         grammarbook_link: "/campus/course/a1-day-3-kapitel-1-2-grammar-notes",
         workbook_link: "/campus/course/a1-day-5-introducing-yourself-and-articles-workbook",
         assignment: false,

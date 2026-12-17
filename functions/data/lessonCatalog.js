@@ -103,11 +103,11 @@ const lessonCatalog = Object.freeze([
     "kind": "schreiben_sprechen",
     "grammarPage": "/campus/course/a1-day-3-kapitel-1-2-grammar-notes",
     "workbookRoute": "/campus/course/a1-day-5-introducing-yourself-and-articles-workbook",
-    "video": "https://youtu.be/KuGq_0r0FCY",
+    "video": "https://youtu.be/GcGfa1R5c-A",
     "submissionRequired": false,
     "progressionEligible": false,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/KuGq_0r0FCY"
+    "teacherVideo": "https://youtu.be/GcGfa1R5c-A"
   },
   {
     "id": "A1-2.3",
