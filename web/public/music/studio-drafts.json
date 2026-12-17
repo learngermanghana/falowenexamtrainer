@@ -1384,6 +1384,15 @@
     },
     {
       "level": "C1",
+      "day": 6,
+      "assignmentKey": "C1-2.1",
+      "title": "Gesundheit zählt auch morgen",
+      "recordingObjectKey": "music/c1/day-06/Gesundheit zählt auch morgen.mp3",
+      "publishUntimedReference": true,
+      "lyrics": "[Verse 1]\nGesundheit ist mehr als ein Termin im Kalender,\nmehr als ein Rezept und ein gut gemeinter Ratgeber.\nWer trägt die Last, wenn der Zugang ungleich ist?\nPrävention beginnt dort, wo man Ursachen nicht vergisst.\n\n[Chorus]\nVorbeugen, bevor es brennt,\nfaire Chancen, die jede kennt.\nFrüh erkennen, gut versorgen,\nGesundheit zählt auch morgen.\n\n[Verse 2]\nIm Viertel fehlen Wege, Zeit und sichere Räume,\nwährend Fachkräfte kämpfen gegen volle Wartezeilen.\nAufklärung braucht Vertrauen, Angebote Nähe,\nund Politik muss handeln, damit ich nicht nur zusehe.\n(Genau da.)\nNicht Schuld verteilen, sondern Hürden abbauen,\nauf Daten, gute Schulen und Versorgung bauen.\n\n[Chorus]\nVorbeugen, bevor es brennt,\nfaire Chancen, die jede kennt.\nFrüh erkennen, gut versorgen,\nGesundheit zählt auch morgen.\n\n[Outro]\nNicht erst behandeln,\nBedingungen verwandeln."
+    },
+    {
+      "level": "C1",
       "day": 2,
       "assignmentKey": "C1-1.2",
       "title": "Zwischen allen Ufern",

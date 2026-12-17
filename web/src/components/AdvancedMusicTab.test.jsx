@@ -37,3 +37,19 @@ test("advanced music deep links open the music tab", () => {
   expect(normalizeAdvancedSectionView("game")).toBe("game");
   expect(normalizeAdvancedSectionView("ref")).toBe("references");
 });
+
+test("C1 Day 6 displays the uploaded health song and its exact reference lyrics", async () => {
+  const track = catalog.tracks.find(row => row.level === "C1" && row.day === 6);
+  const lyrics = "[Verse 1]\nGesundheit ist mehr als ein Termin im Kalender,";
+  global.fetch = jest.fn(url => Promise.resolve(mockJson(
+    String(url).includes("/api/music-lyrics") ? { objectKey: track.objectKey, lyrics, cues: [], referenceOnly: true } :
+    String(url).includes("/music/catalog.json") ? { tracks: [song, track] } :
+    String(url).includes("/api/music-library") ? { ok: true, tracks: [] } :
+    String(url).includes("english-translations") ? { recordings: [] } : { lessons: {} }
+  )));
+  const { container } = render(<MemoryRouter><AdvancedSelfLearningTabNav level="C1" day={6} activeTab="music" onChange={() => {}} /></MemoryRouter>);
+  expect(await screen.findByRole("heading", { name: "Gesundheit zählt auch morgen" })).toBeInTheDocument();
+  expect(container.querySelector("audio")).toHaveAttribute("src", track.audioUrl);
+  fireEvent.click(await screen.findByText("German lyrics · Mitlesen"));
+  expect(await screen.findByText("Gesundheit ist mehr als ein Termin im Kalender,")).toBeInTheDocument();
+});
