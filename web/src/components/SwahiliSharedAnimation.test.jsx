@@ -1,5 +1,5 @@
 import React from "react";
-import {render,screen,fireEvent} from "@testing-library/react";
+import {render,screen,fireEvent,within} from "@testing-library/react";
 import DecisionWorld from "./DecisionWorld";
 import {getLocalVoice} from "./GameListen";
 import {SWAHILI_LESSON_GAMES} from "../data/swahili/lessonGames";
@@ -21,6 +21,7 @@ test.each(worlds.map(([id,world])=>[id,world]))("%s uses localized scene and unc
  const choice=world.rounds[0].choices[0];
  fireEvent.click(screen.getByRole("button",{name:choice[0]}));
  expect(container.querySelector(".advanced-game-scene")).toHaveAttribute("data-phase","selected");
- expect(screen.getByText(choice[2])).toBeInTheDocument();
+ expect(within(screen.getByRole("status",{name:"Matokeo ya uamuzi wako"})).getByText(choice[2])).toBeInTheDocument();
+ expect(container.querySelector("[data-story-outcome=dialogue]")).toHaveTextContent(choice[2]);
  expect(container.querySelector(".game-npc-dialogue[data-reply=true] p")).toHaveAttribute("lang","sw");
 });
