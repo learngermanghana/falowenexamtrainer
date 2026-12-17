@@ -2,14 +2,17 @@ import fs from "fs";
 import path from "path";
 
 const read = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf8");
+const english = JSON.parse(read("../i18n/locales/en/translation.json")).signupDetails;
 
 describe("signup class cards and payment start choice", () => {
   test("filters visible class choices to the selected level", () => {
     const source = read("SignUpPageLegacy.js");
     expect(source).toContain("filteredClassOptions");
     expect(source).toContain("option.level === selectedLevel");
-    expect(source).toContain("We only show open classes for {selectedLevel}");
-    expect(source).toContain("Recommended for you");
+    expect(source).toContain('t("signupDetails.chooseClassHelp", { level: selectedLevel })');
+    expect(source).toContain('t("signupDetails.recommended")');
+    expect(english.chooseClassHelp).toContain("We only show open classes for {{level}}");
+    expect(english.recommended).toBe("Recommended for you");
   });
 
   test("keeps brochure enquiry levels selectable when no concrete class is returned", () => {
@@ -19,8 +22,8 @@ describe("signup class cards and payment start choice", () => {
     expect(legacy).toContain("signupQueryContext");
     expect(legacy).toContain('params.get("enquiry") === "1"');
     expect(legacy).toContain("Upcoming live class — date to be announced");
-    expect(legacy).toContain('option.source === "firestore"');
-    expect(legacy).toContain('option.source === "enquiry"');
+    expect(legacy).toContain('source: "firestore"');
+    expect(legacy).toContain('source: "enquiry"');
     expect(wrapper).toContain('(?:next|upcoming)-live-class');
     expect(wrapper).toContain("Upcoming live class");
   });
@@ -30,9 +33,10 @@ describe("signup class cards and payment start choice", () => {
     expect(source).toContain('value: "trial"');
     expect(source).toContain('value: "full"');
     expect(source).toContain('value: "part"');
-    expect(source).toContain("Start 7-day trial");
-    expect(source).toContain("Pay full fee now");
-    expect(source).toContain("Part payment now");
+    for (const [key, label] of [["trialTitle", "Start 7-day trial"], ["fullFeeTitle", "Pay full fee now"], ["partFeeTitle", "Part payment now"]]) {
+      expect(source).toContain(`t("signupDetails.${key}"`);
+      expect(english[key]).toContain(label);
+    }
   });
 
   test("trial choice records no immediate payment intent", () => {

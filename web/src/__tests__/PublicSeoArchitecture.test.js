@@ -65,7 +65,11 @@ describe("public SEO architecture", () => {
     const page = read(`../public${route.dest}`);
     expect(page).toContain('<link rel="canonical" href="https://www.falowen.app/learn-german-a1">');
     expect(page.match(/<h1\b/g)).toHaveLength(1);
+    const trialLink = '<a class="cta" href="/signup/?program=german&amp;level=A1&amp;source=german-a1">Start your 7-day free trial';
+    expect(page).toContain(trialLink);
+    expect(page).toContain("No payment is needed to start the trial.");
     expect(page).toContain('href="/classes/?language=german&amp;level=A1"');
+    expect(page.indexOf(trialLink)).toBeLessThan(page.indexOf('href="/classes/?language=german&amp;level=A1"'));
     expect(page).toContain('href="/exam-practice/a1"');
     expect(page).toContain('src="/classes/classroom/falowen-classroom-awoshie.jpg"');
     expect(page).not.toContain("falowen-startup");
