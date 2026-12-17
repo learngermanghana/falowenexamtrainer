@@ -3,6 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "../i18n";
 import SignUpPage from "../components/SignUpPage";
+import { isPaymentsEnabled } from "../lib/featureFlags";
+import { useCoursePricing } from "../services/coursePricing";
 
 const mockSignup = jest.fn();
 
@@ -37,6 +39,7 @@ jest.mock("../services/submissionService", () => ({
 
 jest.mock("../lib/featureFlags", () => ({
   isPaymentsEnabled: jest.fn(() => false),
+  isFalowenIOS: jest.fn(() => false),
 }));
 
 jest.mock("../lib/paystack", () => ({
@@ -57,6 +60,12 @@ jest.mock("../services/publicClassCatalogService", () => ({
   loadPublicClasses: jest.fn(() => Promise.resolve([])),
   findPublicClassName: jest.fn(() => ""),
   publicClassLabel: jest.fn((row) => row.title),
+}));
+
+jest.mock("../services/coursePricing", () => ({
+  ...jest.requireActual("../services/coursePricing"),
+  useCoursePricing: jest.fn(() => null),
+  loadCoursePricing: jest.fn(() => Promise.reject(new Error("offline test"))),
 }));
 
 const fillAccount = async () => {
@@ -345,4 +354,41 @@ describe("three-step signup", () => {
     expect(screen.getByPlaceholderText("you@example.com")).toHaveValue("learner@example.com");
     spy.mockRestore();
   });
+});
+
+test("a new phone signup sees the tuition and start choices before entering names", async () => {
+  mockSignup.mockClear();
+  const prev = window.matchMedia;
+  window.matchMedia = jest.fn(() => ({ matches: true }));
+  isPaymentsEnabled.mockReturnValue(true);
+  useCoursePricing.mockReturnValue({
+    configured: true,
+    courses: { "german:A1": { original: 3000, total: 2100, percent: 30, endsAt: "2099-01-15T18:00:00Z" } },
+  });
+  try {
+    window.localStorage.clear();
+    window.history.replaceState({}, "", "/signup");
+    render(<SignUpPage />);
+    expect(screen.getByText(/Step 1 of 3/)).toBeVisible();
+    expect(screen.queryByRole("textbox", { name: "First name (given name)" })).not.toBeInTheDocument();
+    const fees = screen.getByRole("region", { name: "Your course" });
+    expect(fees).toHaveTextContent(/3,000.*2,100/);
+    expect(fees).toHaveTextContent(/30%.*Ghana time/);
+    expect(screen.getByRole("button", { name: "Start 7-day trial" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Pay now" }));
+    expect(screen.getByRole("radio", { name: /Part payment now/ })).toBeVisible();
+    await userEvent.click(screen.getByRole("radio", { name: /Part payment now/ }));
+    await userEvent.click(await screen.findByRole("button", { name: /A1 Test Class/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Continue to account details/ }));
+    expect(screen.getByText(/Step 2 of 3/)).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "First name (given name)" })).toBeVisible();
+    expect(mockSignup).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Back", exact: true }));
+    expect(screen.getByRole("radio", { name: /Part payment now/ })).toBeChecked();
+  } finally {
+    window.matchMedia = prev;
+    isPaymentsEnabled.mockReturnValue(false);
+    useCoursePricing.mockReturnValue(null);
+    window.history.replaceState({}, "", "/");
+  }
 });

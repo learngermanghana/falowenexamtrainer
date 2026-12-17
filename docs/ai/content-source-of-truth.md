@@ -168,6 +168,16 @@ Campus uses `web/src/data/swahili/a2B1TitleDictionary.json` for A2 and B1 lesson
 
 B1 Day 28 (chapter 10.28), *Kutunza Mazingira katika Maisha ya Kila Siku*, has status `workbook`. The B1 course card opens `/campus/course/swahili/b1/day-28`. The route supports signed-in Kiswahili learners enrolled at B1 or higher and staff. The radio transcript opens before the workbook. Continue opens the requested workbook section using the shared radio-first gate. The workbook includes bilingual lyrics, grammar, speaking, writing practice and self-review. Teil 3 contains the environmental-care reading, bilingual vocabulary support and five written comprehension questions. Teil 4 plays `swahili/B1/day-28/day-28.mp3` on request through the signed listening endpoint. Learners send their writing and all ten written comprehension responses to `users/{uid}/swahiliLessons/b1-day-28` for tutor marking. The answer key stays in Admin.
 
+### Mobile course signup
+
+Standard new visitors on phones choose their course and see the current tuition
+before entering account details. Paid courses show a free-trial choice and a
+separate pay choice; permitted installments remain visible within the pay
+choice. The existing contact and policy review is still last. Desktop,
+returning drafts, invitation links, special signup links, and native iOS keep
+their established paths. Pricing and Paystack rules are unchanged.
+
+
 ### Central tuition and time-limited promotions
 
 Admin → Invitations → Pricing & Promotions manages public full-course signup

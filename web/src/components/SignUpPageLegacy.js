@@ -16,7 +16,7 @@ import { startTuitionPaystackCheckout } from "../lib/onboardingPaystackCheckout"
 import { ghanaPriceDate, loadCoursePricing, signupCoursePrice, useCoursePricing } from "../services/coursePricing";
 import { loadPreferredClass, savePreferredClass } from "../services/classSelectionStorage";
 import TuitionStatusCard from "./TuitionStatusCard";
-import { isPaymentsEnabled } from "../lib/featureFlags";
+import { isFalowenIOS, isPaymentsEnabled } from "../lib/featureFlags";
 import { useToast } from "../context/ToastContext";
 import PasswordGuidance from "./PasswordGuidance";
 import { formatCurrency } from "../lib/formatters";
@@ -24,6 +24,7 @@ import { useFalowenUsdGhsRate, indicativeCurrencyText } from "../lib/falowenFxRa
 import ProfessionalPrice from "./ProfessionalPrice";
 import {professionalCatalogue} from "../data/professionalIndustries";
 import "./SignupCourseChoices.css";
+import { navigateSignupStep, signupStepOrder } from "../lib/signupStepOrder";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { resolveUniversityInvitation } from "../lib/universityInvitations";
 import {
@@ -58,6 +59,13 @@ const COURSE_CHOICES = [
     description: "Learn German for your career through industry-specific, self-paced courses.",
   },
 ];
+
+const PHONE_SIGNUP_COPY = {
+  en: { other:"Other course types", course:"Your course", fee:"Total tuition", chosen:"Choose how to start", pay:"Pay now", web:"Pay on the web", details:"Continue to account details", whatsapp:"Ask on WhatsApp", loading:"Checking course price…", pending:"Admissions will confirm the fee.", ends:"Offer ends", time:"Ghana time", verify:"Check tuition", nextPay:"Create account and continue to payment" },
+  de: { other:"Weitere Kurstypen", course:"Dein Kurs", fee:"Gesamte Kursgebühr", chosen:"Wie möchtest du starten?", pay:"Jetzt zahlen", web:"Im Browser zahlen", details:"Weiter zu deinen Kontodaten", whatsapp:"Auf WhatsApp fragen", loading:"Kursgebühr wird geprüft…", pending:"Das Team bestätigt die Gebühr.", ends:"Angebot endet", time:"Ghana-Zeit", verify:"Kursgebühr prüfen", nextPay:"Konto erstellen und zur Zahlung" },
+  fr: { other:"Autres types de cours", course:"Votre cours", fee:"Frais de cours", chosen:"Comment commencer ?", pay:"Payer maintenant", web:"Payer sur le site", details:"Continuer vers les informations du compte", whatsapp:"Écrire sur WhatsApp", loading:"Vérification du prix…", pending:"Les admissions confirmeront le tarif.", ends:"Fin de l’offre", time:"heure du Ghana", verify:"Vérifier les frais", nextPay:"Créer le compte et passer au paiement" },
+  sw: { other:"Aina nyingine za kozi", course:"Kozi yako", fee:"Jumla ya ada", chosen:"Chagua jinsi ya kuanza", pay:"Lipa sasa", web:"Lipa kwenye tovuti", details:"Endelea na taarifa za akaunti", whatsapp:"Uliza kwenye WhatsApp", loading:"Tunaangalia ada ya kozi…", pending:"Timu ya udahili itathibitisha ada.", ends:"Ofa inaisha", time:"saa za Ghana", verify:"Angalia ada", nextPay:"Fungua akaunti na uendelee kulipa" },
+};
 
 const MIN_INITIAL_PAYMENT = 2000;
 
@@ -138,7 +146,19 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const { showToast } = useToast();
   const paymentsEnabled = isPaymentsEnabled();
   const now = useMemo(() => new Date(), []);
-  const [step, setStep] = useState(1);
+  const [stepOrder] = useState(() => {
+    const query = typeof window === "undefined" ? new URLSearchParams() : new URLSearchParams(window.location.search);
+    return signupStepOrder({
+      phone: typeof window !== "undefined" && Boolean(window.matchMedia?.("(max-width: 700px)").matches) && !isFalowenIOS(),
+      specialEntry: invitationCode || courseDiscount || query.has("professionalCourseId") || query.get("courseType") === "exam_preparation",
+      returningDraft: initialDraft?.email || initialDraft?.name || initialDraft?.courseType,
+    });
+  });
+  const mobileCourseFirst = stepOrder[0] === 2;
+  const mobileCopy = PHONE_SIGNUP_COPY[String(locale || "en").slice(0, 2)] || PHONE_SIGNUP_COPY.en;
+  const [step, setStep] = useState(stepOrder[0]);
+  const stepPosition = stepOrder.indexOf(step) + 1;
+  const [showMobileCourseTypes, setShowMobileCourseTypes] = useState(false);
   const [aiAssessmentAccepted, setAiAssessmentAccepted] = useState(false);
   const stepHeadingRef = useRef(null);
   const originalNameParts = normalizeWhitespace(initialDraft?.name || "").split(" ").filter(Boolean);
@@ -173,7 +193,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [professionalCourseId,setProfessionalCourseId]=useState(()=>professionalCatalogue.some(c=>c.id===(requestedProfessional||initialDraft?.professionalCourseId))?(requestedProfessional||initialDraft?.professionalCourseId):"healthcare-de");
   const chosenProfessional=professionalCatalogue.find(c=>c.id===professionalCourseId);
   const requestedExamPreparation = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("courseType") === "exam_preparation";
-  const [selectedCourseType, setCourseType] = useState(requestedProfessional ? "professional_german" : requestedExamPreparation ? "exam_preparation" : (initialDraft?.courseType || ""));
+  const [selectedCourseType, setCourseType] = useState(requestedProfessional ? "professional_german" : requestedExamPreparation ? "exam_preparation" : (initialDraft?.courseType || (mobileCourseFirst ? "full_course" : "")));
   const courseType = universityInvitation || courseDiscount ? "full_course" : selectedCourseType;
   const [examLevel, setExamLevel] = useState(initialDraft?.examLevel || requestedSignup.level || "A1");
   const professional = courseType === "professional_german";
@@ -190,6 +210,14 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [reviewPricing, setReviewPricing] = useState(null);
   useEffect(() => { setReviewPricing(null); }, [availablePricing]);
   const pricing = reviewPricing ?? availablePricing;
+  const [checkingPhonePrice, setCheckingPhonePrice] = useState(false);
+  async function retryPhonePrice() {
+    setCheckingPhonePrice(true);
+    setAuthError("");
+    try { setReviewPricing(await loadCoursePricing()); }
+    catch (error) { setAuthError(error.message); }
+    finally { setCheckingPhonePrice(false); }
+  }
   const signupPrice = !independentCourse && !universityInvitation
     ? signupCoursePrice(pricing, program, selectedLevel, Boolean(courseDiscount)) : null;
   const [publicClasses, setPublicClasses] = useState([]);
@@ -380,7 +408,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     resolveSupport("Continue");
     setAuthError("");
     setFieldErrors({});
-    setStep((current) => Math.min(current + 1, 3));
+    setStep((current) => navigateSignupStep(stepOrder, current, 1));
   };
 
   useEffect(() => {
@@ -433,6 +461,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     };
   };
 
+  const phoneTuition = (amount) => formatCurrency(amount, { locale, maximumFractionDigits: 2 });
   const initialPaymentAmount = paymentOption === "trial" ? 0 : paymentOption === "part" ? Math.min(MIN_INITIAL_PAYMENT, tuitionFeeForLevel) : tuitionFeeForLevel;
 
   const tuitionSummary = computeTuitionStatus({
@@ -773,6 +802,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {t("signup.interfaceNote", { program: t(`signup.programs.${program}`) })}
         </p>
         <div
+          className={mobileCourseFirst ? "signup-course-first-decoration" : undefined}
           style={{
             borderRadius: 14,
             overflow: "hidden",
@@ -806,11 +836,11 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         <form onSubmit={handleSubmit} noValidate data-signup-step={step} data-signup-error={authError} style={{ display: "grid", gap: 16 }}>
           <nav aria-label={t("uiLanguageFlow.progressLabel")}>
             <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-              {t("uiLanguageFlow.steps", { returnObjects: true }).map((label, index) => <li key={label} aria-current={step === index + 1 ? "step" : undefined} style={{ borderTop: `4px solid ${step >= index + 1 ? "#2563eb" : "#e2e8f0"}`, paddingTop: 10, color: step === index + 1 ? "#1d4ed8" : "#64748b", fontSize: 13, fontWeight: step === index + 1 ? 700 : 500 }}>{index + 1}. {label}</li>)}
+              {stepOrder.map((section, index) => <li key={section} aria-current={step === section ? "step" : undefined} style={{ borderTop: `4px solid ${stepPosition >= index + 1 ? "#2563eb" : "#e2e8f0"}`, paddingTop: 10, color: step === section ? "#1d4ed8" : "#64748b", fontSize: 13, fontWeight: step === section ? 700 : 500 }}>{index + 1}. {t("uiLanguageFlow.steps", { returnObjects: true })[section - 1]}</li>)}
             </ol>
           </nav>
           <div>
-            <p style={{ margin: "0 0 6px", color: "#64748b", fontSize: 13 }}>{t("uiLanguageFlow.stepCount", { step })}</p>
+            <p style={{ margin: "0 0 6px", color: "#64748b", fontSize: 13 }}>{t("uiLanguageFlow.stepCount", { step: stepPosition })}</p>
             <h3 ref={stepHeadingRef} tabIndex={-1} style={{ margin: 0, color: "#0f172a", fontSize: 23 }}>{t("uiLanguageFlow.headings", { returnObjects: true })[step - 1]}</h3>
             <p style={{ margin: "8px 0 0", color: "#475569", lineHeight: 1.6 }}>{t("uiLanguageFlow.descriptions", { returnObjects: true })[step - 1]}</p>
           </div>
@@ -955,7 +985,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             </div>
           ) : null}
           {courseDiscount && <p style={styles.helperText}>{t("signupDetails.offerTuition")} <strong>{formatMoney(courseDiscount.total)}</strong> ({t("signupDetails.discountOff", { amount: formatMoney(courseDiscount.discount) })}). {t("signupDetails.offerContinue")}</p>}
-          <fieldset className="signup-course-choices" disabled={Boolean(universityInvitation || courseDiscount)} aria-invalid={Boolean(fieldErrors.courseType)} aria-describedby={fieldErrors.courseType ? "signup-course-type-error" : undefined}>
+          {mobileCourseFirst && <button type="button" className="signup-course-first-plain" aria-expanded={showMobileCourseTypes} aria-controls="signup-course-type-options" onClick={() => setShowMobileCourseTypes(current => !current)}>{mobileCopy.other}</button>}
+          <fieldset id="signup-course-type-options" hidden={mobileCourseFirst && !showMobileCourseTypes} className="signup-course-choices" disabled={Boolean(universityInvitation || courseDiscount)} aria-invalid={Boolean(fieldErrors.courseType)} aria-describedby={fieldErrors.courseType ? "signup-course-type-error" : undefined}>
             <legend style={styles.label}>What would you like to study?</legend>
             {COURSE_CHOICES.map(({ value, title, description }, index) => (
               <label key={value} className="signup-course-choice" data-selected={courseType === value}>
@@ -979,7 +1010,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             ))}
           </fieldset>
           {fieldErrors.courseType && <p id="signup-course-type-error" style={styles.fieldError}>{fieldErrors.courseType}</p>}
-          {courseType === "full_course" && !universityInvitation && <p style={styles.helperText}>Tuition and enrolment apply to your selected level.</p>}
+          {courseType === "full_course" && !universityInvitation && !mobileCourseFirst && <p style={styles.helperText}>Tuition and enrolment apply to your selected level.</p>}
           {professional ? <>
             <label htmlFor="signup-professionalCourse" style={styles.label}>Professional course</label>
             <select id="signup-professionalCourse" name="professionalCourseId" value={professionalCourseId} onChange={e=>setProfessionalCourseId(e.target.value)} style={styles.select}>
@@ -1010,14 +1041,19 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {requestBothPrograms && !universityInvitation && !courseDiscount && (
             <p style={styles.helperText} role="status">{t("enrollmentRequest.signupNotice")}</p>
           )}
-          {signupPrice?.percent > 0 && <p role="status" style={styles.helperText}>
+          {!mobileCourseFirst && signupPrice?.percent > 0 && <p role="status" style={styles.helperText}>
             <strong>{signupPrice.percent}% off new course signup</strong>{" · "}
             <s>{formatMoney(signupPrice.original)}</s>{" "}<strong>{formatMoney(signupPrice.total)}</strong>
             {" · "}Ends {ghanaPriceDate(signupPrice.endsAt)} Ghana time. No code needed.
           </p>}
+          {mobileCourseFirst && isSwahili && <section className="signup-phone-price" aria-label={mobileCopy.course}>
+            <strong>{mobileCopy.course}: {t("signup.programs.swahili")} {selectedLevel}</strong>
+            <span>{mobileCopy.fee}: {signupPrice ? <>{signupPrice.percent > 0 && <s>{phoneTuition(signupPrice.original)}</s>} <b>{phoneTuition(signupPrice.total)}</b></> : mobileCopy.pending}</span>
+            {signupPrice?.percent > 0 && <span>{signupPrice.percent}% · {mobileCopy.ends} {ghanaPriceDate(signupPrice.endsAt)} ({mobileCopy.time})</span>}
+          </section>}
           {isSwahili ? (
             universityInvitation ? null : <p style={styles.helperText}>{t("signup.swahiliTrial")}
-              {signupPrice && !signupPrice.percent && <> Tuition: <strong>{formatMoney(signupPrice.total)}</strong>.</>}
+              {!mobileCourseFirst && signupPrice && !signupPrice.percent && <> Tuition: <strong>{formatMoney(signupPrice.total)}</strong>.</>}
             </p>
           ) : <>
           <label htmlFor="signup-selectedLevel" style={styles.label}>{t("signupPage.fields.currentLevel")}</label>
@@ -1146,7 +1182,28 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {!publicClassesLoaded ? ` ${t("signupDetails.loadingClasses")}` : ""}
           </p>
 
-          {!courseDiscount && <>
+          {mobileCourseFirst && <section className="signup-phone-price" aria-label={mobileCopy.course}>
+            <strong>{mobileCopy.course}: {t("signup.programs.german")} {selectedLevel}{classSelectionValid ? " · " + selectedClass : ""}</strong>
+            <span>{mobileCopy.fee}: {pricing ? <>
+              {signupPrice?.percent > 0 && <s>{phoneTuition(signupPrice.original)}</s>} <b>{phoneTuition(tuitionFeeForLevel)}</b>
+            </> : <>{mobileCopy.loading} <button className="signup-course-first-plain" type="button" disabled={checkingPhonePrice} onClick={retryPhonePrice}>{mobileCopy.verify}</button></>}</span>
+            {signupPrice?.percent > 0 && <span>{signupPrice.percent}% · {mobileCopy.ends} {ghanaPriceDate(signupPrice.endsAt)} ({mobileCopy.time})</span>}
+          </section>}
+          {mobileCourseFirst && !courseDiscount ? <section className="signup-phone-pay" aria-label={mobileCopy.chosen} ref={element => { fieldRefs.current.initialPaymentAmount = element?.querySelector("button"); }}>
+            <strong>{mobileCopy.chosen}</strong>
+            <div className="signup-phone-pay-choices">
+              <button type="button" aria-pressed={paymentOption === "trial"} onClick={() => setPaymentOption("trial")}>{t("signupDetails.trialTitle")}</button>
+              <button type="button" aria-pressed={paymentOption !== "trial"} disabled={!pricing || !(tuitionFeeForLevel > 0)} onClick={() => setPaymentOption("full")}>{paymentsEnabled ? mobileCopy.pay : mobileCopy.web}</button>
+            </div>
+            {paymentOption === "trial" ? <small>{t("signupDetails.trialDescription")}</small> : <>
+              {tuitionFeeForLevel <= MIN_INITIAL_PAYMENT && <small>{t("signupDetails.fullFeeTitle", { amount: phoneTuition(tuitionFeeForLevel) })}</small>}
+              {tuitionFeeForLevel > MIN_INITIAL_PAYMENT && <div className="signup-phone-payment-method">
+                <label><input type="radio" name="phonePaymentChoice" checked={paymentOption === "full"} onChange={() => setPaymentOption("full")} /> {t("signupDetails.fullFeeTitle", { amount: phoneTuition(tuitionFeeForLevel) })}</label>
+                <label><input type="radio" name="phonePaymentChoice" checked={paymentOption === "part"} onChange={() => setPaymentOption("part")} /> {t("signupDetails.partFeeTitle", { amount: phoneTuition(MIN_INITIAL_PAYMENT) })}</label>
+              </div>}
+            </>}
+            <a className="signup-phone-whatsapp" href="https://wa.me/233205706589">{mobileCopy.whatsapp}</a>
+          </section> : !courseDiscount && <>
           <label style={styles.label}>{t("uiLanguageFlow.startOption")}</label>
           <div
             ref={(element) => {
@@ -1200,6 +1257,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             })}
           </div>
           <small>EUR and USD are indicative estimates only. Tuition and Paystack charges remain in GHS; card exchange rates may differ.</small>
+          </>}
           <select
             id="initial-payment-amount"
             value={paymentOption}
@@ -1216,7 +1274,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <p style={styles.fieldError}>{fieldErrors.initialPaymentAmount}</p>
           ) : null}
 
-          <TuitionStatusCard
+          {!mobileCourseFirst && !courseDiscount && <TuitionStatusCard
             level={selectedLevel}
             // This card is a preview only... actual payment is confirmed via Paystack webhook.
             paidAmount={0}
@@ -1226,8 +1284,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             showPaymentAction={false}
             title={t("signupDetails.tuitionTitle")}
             description={t("signupDetails.tuitionDescription", { level: selectedLevel, amount: `${formatMoney(tuitionSummary.tuitionFee)}${indicativeCurrencyText(tuitionSummary.tuitionFee, fxQuote) ? ` (${indicativeCurrencyText(tuitionSummary.tuitionFee, fxQuote)})` : ""}` })}
-          />
-          </>}
+          />}
           </>}
           </>}
 
@@ -1405,8 +1462,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
 
           </fieldset>
           <div style={{ display: "flex", gap: 12, justifyContent: "space-between", flexWrap: "wrap" }}>
-            {step > 1 ? <button type="button" style={styles.secondaryButton} disabled={loading} onClick={() => { setAuthError(""); setStep((current) => current - 1); }}>{t("uiLanguageFlow.back")}</button> : null}
-            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading || (step === 2 && !independentCourse && !isSwahili && !publicClassesLoaded)}>{step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact")} →</button> : null}
+            {stepPosition > 1 ? <button type="button" style={styles.secondaryButton} disabled={loading} onClick={() => { setAuthError(""); setStep((current) => navigateSignupStep(stepOrder, current, -1)); }}>{t("uiLanguageFlow.back")}</button> : null}
+            {step < 3 ? <button type="submit" style={{ ...styles.primaryButton, flex: 1 }} disabled={loading || (step === 2 && !independentCourse && !isSwahili && !publicClassesLoaded)}>{mobileCourseFirst ? (step === 2 ? mobileCopy.details : t("uiLanguageFlow.continueContact")) : (step === 1 ? t("uiLanguageFlow.continueLearning") : t("uiLanguageFlow.continueContact"))} →</button> : null}
           </div>
           {step === 3 ? <>
           <section aria-label="Registration review" style={{ border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, display: "grid", gap: 8 }}>
@@ -1419,7 +1476,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {!registrationReady && <small>Complete the remaining requirements before creating your account. Select Create account to see which fields need attention.</small>}
           </section>
           <button style={{ ...styles.primaryButton, opacity: registrationReady ? 1 : 0.65 }} type="submit" disabled={loading}>
-            {loading ? t("signupPage.actions.creating") : professional ? "Create professional account" : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : t("uiLanguageFlow.createTrial")}
+            {loading ? t("signupPage.actions.creating") : professional ? "Create professional account" : examPreparation ? "Create exam account" : universityInvitation ? t("uiLanguageFlow.registerComplimentary") : mobileCourseFirst && paymentOption !== "trial" && paymentsEnabled ? mobileCopy.nextPay : t("uiLanguageFlow.createTrial")}
           </button>
           <p style={{ ...styles.helperText, margin: "-4px 0 0", textAlign: "center" }}>
             {professional ? "Your account will open the professional enrollment page. Lessons remain locked until full payment is verified." : examPreparation ? "You can review exam access after signup." : universityInvitation ? t("uiLanguageFlow.universityNote") : isSwahili ? t("signup.swahiliTrial") : t("uiLanguageFlow.trialNote")}
