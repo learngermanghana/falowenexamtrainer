@@ -414,3 +414,11 @@ match the teacher's supplied text and the MP3's embedded lyrics. They are
 shown as an untimed reference: the metadata match does not verify sung word
 timing. Admin uses the same recording for its optional music slide.
 Workbook Hören, answers, and grading do not change.
+
+## C1 Day 7 · Reis mit Maß
+
+Falowen Music and the optional workbook Music tab select
+`music/c1/day-07/Reis mit Maß.mp3`. The 18 lyric lines match the
+teacher's supplied text and the MP3's embedded lyrics. They are an untimed
+reference until the sung words and timings are reviewed. The Admin presenter
+uses the same optional song without changing the workbook Hören or grading.

@@ -614,6 +614,25 @@
       "autoDiscovered": true
     },
     {
+      "id": "r2-c1-day-07-b64_UmVpcyBtaXQgTWHDny5tcDM",
+      "title": "Reis mit Maß",
+      "level": "C1",
+      "day": 7,
+      "assignmentKey": "C1-2.2",
+      "topic": "Reisen und Nachhaltigkeit",
+      "type": "Learning song",
+      "genre": "",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-c1-day-07-b64_UmVpcyBtaXQgTWHDny5tcDM",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/c1/day-07/Reis mit Maß.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
+    {
       "id": "r2-c1-day-06-b64_R2VzdW5kaGVpdCB6w6RobHQgYXVjaCBtb3JnZW4ubXAz",
       "title": "Gesundheit zählt auch morgen",
       "level": "C1",
