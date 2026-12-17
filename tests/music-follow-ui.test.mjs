@@ -230,3 +230,29 @@ test('Swahili A1 Day 12 opens the published lyrics and offers seven self-check q
   dom.window.close();
  }
 });
+
+test('B1 Day 3 public song highlights all occurrences from the exact lyrics API', async () => {
+ const id = 'r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz';
+ const {createLyricsHandler}=createRequire(import.meta.url)('../server/musicLyrics.cjs');
+ const track=JSON.parse(read('web/public/music/catalog.json')).tracks.find(t=>t.id===id);
+ const reply={setHeader(){},status(code){this.code=code;return this;},json(pack){this.pack=pack;return this;}};
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:id}},reply);
+ assert.equal(reply.code,200);
+ const {w,a,dom}=await room(track,reply.pack);
+ try {
+  const d=w.document;
+  d.querySelector('[data-tab="lyrics"]').click();
+  assert.equal(d.getElementById('follow-lyrics').disabled,false);
+  assert.match(d.getElementById('follow-label').textContent,/estimated/);
+  const root=d.getElementById('lyrics-text');
+  assert.equal(root.querySelectorAll('.lyric-line').length,30);
+  for(const i of [0,4,8,12,20,24,29,4]) {
+   a.currentTime=reply.pack.cues[i].start+0.05;
+   a.dispatchEvent(new w.Event('timeupdate'));
+   assert.equal(root.querySelector('[aria-current="true"]')?.dataset.line,String(i));
+  }
+  a.currentTime=49;
+  a.dispatchEvent(new w.Event('seeked'));
+  assert.equal(root.querySelector('[aria-current="true"]'),null,'instrumental break has no highlighted line');
+ } finally {dom.window.close();}
+});

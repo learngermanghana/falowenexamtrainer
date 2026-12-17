@@ -360,3 +360,48 @@ test('Swahili A1 Day 13 classroom recording is available only to authorized teac
  assert.throws(()=>signTrack('swahili-a1-day13-routine-classroom',env),/Unknown/);
  assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname,'../api/index.js'),'utf8'), /a2\|b1\|swahili-a1\|swahili-b1/);
 });
+
+test('B1 Day 3 Erfolgsgeschichten classroom Hören signs only its exact staff-approved R2 key', async () => {
+ const {createClassroomAudioHandler,createClassroomBankAudioHandler}=require('../server/courseMusic.cjs');
+ const key='b1/day-03/falowen-b1-hoeren-erfolgsgeschichten.mp3';
+ const teacher={localId:'teacher',customAttributes:'{"role":"teacher"}'};
+ const scenarios=[
+   [null,'B1',3,key,401],
+   [{localId:'student',email:'learner@example.com'},'B1',3,key,403],
+   [teacher,'B1',3,key,200],
+   [{...teacher,disabled:true},'B1',3,key,401],
+   [teacher,'A2',3,key,400],
+   [teacher,'B1',27,key,400],
+   [teacher,'B1',3,'b1/day-03/other.mp3',400],
+   [teacher,'B1',3,'b1/day-03/../private.mp3',400],
+   [teacher,'B1',3,'b1/day-03/falowen-b1-hoeren-erfolgsgeschichten.wav',400],
+ ];
+ for (const [account,level,day,requestKey,expected] of scenarios) {
+   const responseObject=response();
+   const handler=createClassroomAudioHandler({
+     env,fetchImpl:async()=>({ok:true,json:async()=>({users:account?[account]:[]})}),
+   });
+   await handler({
+     method:'GET',
+     headers:account?{authorization:'Bearer test-staff-token',origin:'https://admin.falowen.app'}:{},
+     url:'/course-media/classroom/audio-url?'+new URLSearchParams({level,day:String(day),key:requestKey})
+   },responseObject);
+   assert.equal(responseObject.code,expected,`${level} ${day} ${requestKey}`);
+   assert.equal(Boolean(responseObject.body.url),expected===200);
+   if (expected===200) {
+     const url=new URL(responseObject.body.url);
+     assert.equal(url.pathname,'/'+key);
+     assert.equal(url.hostname,`falowen-course-audio.${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`);
+     assert.match(url.searchParams.get('X-Amz-Signature'),/^[a-f0-9]{64}$/);
+     assert.equal(responseObject.headers['Cache-Control'],'private, no-store');
+     assert.equal(responseObject.headers['Access-Control-Allow-Origin'],'https://admin.falowen.app');
+   }
+ }
+ const legacy=createClassroomBankAudioHandler({
+   env,fetchImpl:async()=>({ok:true,json:async()=>({users:[teacher]})}),
+ });
+ const legacyResult=response();
+ await legacy({method:'GET',headers:{authorization:'Bearer staff'},url:'/?'+new URLSearchParams({level:'B1',day:'3',key})},legacyResult);
+ assert.equal(legacyResult.code,400,'legacy A2 playback must not expose B1 Day 3');
+ assert.throws(()=>signTrack('b1-day3-erfolgsgeschichten-classroom',env),/Unknown/,'not part of the public music library');
+});
