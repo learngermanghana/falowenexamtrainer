@@ -187,3 +187,24 @@ test('C1 Day 6 selects the published health song and returns its exact untimed r
  assert.match(response.body.lyrics,/Bedingungen verwandeln\.$/);
  assert.deepEqual(response.body.cues,[]);
 });
+
+test('C1 Day 7 resolves Reis mit Maß and its exact untimed lyric reference', async () => {
+ const key='music/c1/day-07/Reis mit Maß.mp3';
+ const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
+ const track=require('../web/public/music/catalog.json').tracks.find(t=>t.level==='C1' && t.day===7);
+ assert.equal(track.objectKey,key);
+ assert.equal(track.assignmentKey,'C1-2.2');
+ assert.equal(track.coursebook,true);
+ assert.equal(musicTrackFromKey(key).id,track.id);
+ assert.equal(musicKeyFromAutoId(track.id),key);
+ const response=res();
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:track.id}},response);
+ assert.equal(response.code,200);
+ assert.equal(response.body.objectKey,key);
+ assert.equal(response.body.referenceOnly,true);
+ assert.deepEqual(response.body.cues,[]);
+ const lines=lyricLines(response.body.lyrics);
+ assert.equal(lines.length,18);
+ assert.deepEqual(lines.slice(4,8),lines.slice(12,16));
+ assert.equal(lines.at(-1),'Ein Ort ist kein Kulissenbild; er bleibt ein Zuhause zugleich.');
+});
