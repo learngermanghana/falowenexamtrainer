@@ -52,6 +52,9 @@ import { normalizeLesson } from "./lessonModel";
     );
     expect(normalized.resources.grammarBook.url).not.toContain("drive.google.com");
     expect(normalized.resources.workbook.url).not.toContain("drive.google.com");
+    expect(normalized.resources.aiVideo).toEqual(
+      expect.objectContaining({ chapter: "1.3", url: "https://youtu.be/7MAcDUgW_oQ" })
+    );
   });
 
   test("B1 Day 6 uses the corrected title and replaces both Drive lesson links", () => {
@@ -131,7 +134,7 @@ import { normalizeLesson } from "./lessonModel";
     expect(dictionary.B1[3].videoResources).toEqual([
       expect.objectContaining({
         chapter: "1.3",
-        url: "https://youtu.be/n6eCMJRWTy8",
+        url: "https://youtu.be/7MAcDUgW_oQ",
       }),
     ]);
     expect(getB1LessonResourceOverride(1).aiVideo).toBe(
@@ -141,7 +144,7 @@ import { normalizeLesson } from "./lessonModel";
       "https://youtu.be/uyj1X_QysZo"
     );
     expect(getB1LessonResourceOverride(3).aiVideo).toBe(
-      "https://youtu.be/n6eCMJRWTy8"
+      "https://youtu.be/7MAcDUgW_oQ"
     );
   });
 
