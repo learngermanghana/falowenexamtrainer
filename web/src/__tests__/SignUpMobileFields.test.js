@@ -4,7 +4,9 @@ import SignUpPage from "../components/SignUpPage";
 
 jest.mock("../components/SignUpPageLegacy", () => () => (
   <form>
-    <input aria-label="Full name" autoComplete="name" />
+    <input aria-label="First name" autoComplete="given-name" />
+    <input aria-label="Middle name" autoComplete="additional-name" />
+    <input aria-label="Surname" autoComplete="family-name" />
     <input aria-label="Email" autoComplete="email" />
     <input aria-label="Password" type="password" autoComplete="new-password" />
     <input aria-label="Confirm password" type="password" autoComplete="new-password" />
@@ -52,8 +54,10 @@ describe("mobile signup field behaviour", () => {
       expect(screen.getByLabelText("Email")).toHaveAttribute("inputmode", "email")
     );
 
-    expect(screen.getByLabelText("Full name")).toHaveAttribute("autocapitalize", "words");
-    expect(screen.getByLabelText("Full name")).toHaveAttribute("name", "fullName");
+    for (const [label, name] of [["First name", "firstName"], ["Middle name", "middleName"], ["Surname", "lastName"]]) {
+      expect(screen.getByLabelText(label)).toHaveAttribute("autocapitalize", "words");
+      expect(screen.getByLabelText(label)).toHaveAttribute("name", name);
+    }
     expect(screen.getByLabelText("Email")).toHaveAttribute("autocapitalize", "none");
     expect(screen.getByLabelText("Phone")).toHaveAttribute("inputmode", "tel");
     expect(screen.getByLabelText("Phone")).toHaveAttribute(
