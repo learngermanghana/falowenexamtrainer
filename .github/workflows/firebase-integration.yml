@@ -16,11 +16,11 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: Use Java 21 for Firebase emulators
+      - name: Use Java 25 for Firebase emulators
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Install root test dependencies
         # The root package-lock predates the current backend devDependencies.
