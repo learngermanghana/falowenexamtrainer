@@ -59,17 +59,24 @@ describe("Falowen classroom-led public homepage and iPhone navigation", () => {
 
   it("provides translated navigation and classroom content in all four languages",async()=>{
     renderHome();
-    const nav=within(screen.getByRole("navigation",{name:"Falowen"}));
-    expect(nav.getByRole("link",{name:"Learning tools"})).toHaveAttribute("href","#classroom-resources");
-    expect(nav.getByRole("link",{name:"Courses"})).toHaveAttribute("href","#classroom-programs");
+    const nav=screen.getByRole("navigation",{name:"Falowen"});
+    const desktop=within(nav.querySelector("[data-home-desktop-links]"));
+    const phone=within(nav.querySelector(".falowen-phone-menu"));
+    const expectBothLinks=(name,href)=>{
+      for(const links of [desktop,phone]){
+        expect(links.getByRole("link",{name})).toHaveAttribute("href",href);
+      }
+    };
+    expectBothLinks("Learning tools","#classroom-resources");
+    expectBothLinks("Courses","#classroom-programs");
     fireEvent.change(screen.getByRole("combobox",{name:"Language"}),{target:{value:"de"}});
-    await waitFor(()=>expect(nav.getByRole("link",{name:"Kommende Kurse"})).toHaveAttribute("href","/classes"));
+    await waitFor(()=>expectBothLinks("Kommende Kurse","/classes"));
     expect(screen.getByRole("heading",{name:/Lerne Deutsch.*Lerne Kiswahili/i})).toBeInTheDocument();
     fireEvent.change(screen.getByRole("combobox",{name:"Sprache"}),{target:{value:"fr"}});
-    await waitFor(()=>expect(nav.getByRole("link",{name:"Prochains cours"})).toHaveAttribute("href","/classes"));
+    await waitFor(()=>expectBothLinks("Prochains cours","/classes"));
     expect(screen.getByRole("heading",{name:/Apprenez l’allemand.*Apprenez le swahili/i})).toBeInTheDocument();
     fireEvent.change(screen.getByRole("combobox",{name:"Langue"}),{target:{value:"sw"}});
-    await waitFor(()=>expect(nav.getByRole("link",{name:"Madarasa yajayo"})).toHaveAttribute("href","/classes"));
+    await waitFor(()=>expectBothLinks("Madarasa yajayo","/classes"));
     expect(screen.getByRole("heading",{name:/Jifunze Kijerumani.*Jifunze Kiswahili/i})).toBeInTheDocument();
   });
 

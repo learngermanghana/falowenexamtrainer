@@ -172,7 +172,7 @@ describe("Falowen public help and AI discovery", () => {
     expect(sitemap).toContain("https://www.falowen.app/about-us");
     const helpUrl = "/about-us";
     expect(landing).toContain(`{ href: "${helpUrl}", labelKey: "footerHelp" }`);
-    expect(landing).toContain(`<a href="${helpUrl}">{copy.navHelp}</a>`);
+    expect(landing).toContain(`["${helpUrl}", copy.navHelp]`);
     expect(catalogueSource).toContain('["A1", "A2", "B1", "B2", "C1", "C2"]');
     expect(catalogueGenerator).toContain('{ key: "C2", slug: "german-c2"');
     expect(catalogueGenerator).toContain("day-by-day course schedule");
