@@ -23,14 +23,14 @@ On the signed-in home page, select **Connect ChatGPT as a study partner** below 
 
 The default `falowen:read` connection is read-only. Each request uses the authenticated learner's account and student level. Student accounts that can still sign in to Campus may connect even when trial-limited or trial-expired; the Companion does not treat trial expiry alone as an account deletion or payment block. Non-student and exam-only accounts, blocked payment states, ended contracts and deletion requests remain ineligible. Class-session lookup requires a verified assigned cohort, respects cancellations and reschedules, and does not reveal another cohort's Zoom details. Official work, payment, grades, student management and timed exam submissions remain in Campus.
 
-### Private Claude pilot (separate from ChatGPT)
+### Claude student connector (separate from ChatGPT)
 
 The upload sources live in [`integrations/claude/falowen-study-pilot`](../integrations/claude/falowen-study-pilot/). Zip the files *inside* that directory including the hidden manifest and `.mcp.json`, with both at the archive root. The target is the hosted Claude app; Claude Code loopback authentication is not part of this pilot.
 
 - Hosted MCP URL: `https://www.falowen.app/api/claude/mcp`. The pilot uses separate OAuth resource/issuer/callback binding. The production ChatGPT endpoint, consent and OAuth clients are unchanged.
-- Disabled unless the deployment has `CLAUDE_PILOT_ENABLED=true` and a comma-separated `CLAUDE_PILOT_STUDENT_UIDS` setting containing verified **demo** student Firebase UIDs. Set these only in the intended environment. Removing a UID or disabling the pilot blocks that credential immediately on the deployed configuration. No credentials belong in the package.
+- Disabled unless `CLAUDE_PILOT_ENABLED=true` and an audience is configured. For eligible German-course students, set `CLAUDE_PILOT_AUDIENCE=eligible_german_students` without any student UID list. For an isolated demo environment only, omit that setting and supply verified demo Firebase UIDs in `CLAUDE_PILOT_STUDENT_UIDS`. In either mode, the student must sign in with a verified Falowen account with an eligible German enrollment, and tool calls remain course-scoped. No credentials belong in the package.
 - Allowlisted tools return the German level, permitted Course Book sections and one-question-at-a-time practice. They do not expose names, marks, drafts, timetables, payments or writes. The learner signs in to Falowen and consents to Claude read-only access. Refresh tokens are rotated; the OAuth revocation endpoint accepts Claude’s access or refresh token.
-- Before a student-facing launch, verify an approved demo sign-in from hosted Claude, the exact enrolled lesson and a cross-level refusal; disconnect and verify token rejection or remove the demo allowance. Confirm callback and public discovery on the precise deployed revision. No Campus button or public directory listing is included in this pilot.
+- Verify a Falowen student sign-in from hosted Claude, the exact enrolled lesson and a cross-level refusal; disconnect and verify token rejection or disable the rollout flag. Confirm callback and public discovery on the precise deployed revision. No Campus button or public directory listing is included in this pilot.
 
 ### Student-facing MCP tools
 

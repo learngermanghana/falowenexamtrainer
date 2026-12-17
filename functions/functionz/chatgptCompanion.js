@@ -1142,8 +1142,10 @@ function makeRouter(admin, { claudePilot = false } = {}) {
   const { ISSUER: issuer, RESOURCE: resource, CLIENT_ID: clientId, CALLBACK: callback, ALLOWED_SCOPES: allowedScopes } = oauth;
   const router = express.Router();
   const pilotUids = () => normalize(process.env.CLAUDE_PILOT_STUDENT_UIDS).split(",").map(normalize).filter(Boolean);
-  const pilotEnabled = () => process.env.CLAUDE_PILOT_ENABLED === "true" && pilotUids().length > 0;
-  const eligiblePilotUid = (uid) => !claudePilot || (pilotEnabled() && pilotUids().includes(uid));
+  const enrolledAudience = () => process.env.CLAUDE_PILOT_AUDIENCE === "eligible_german_students";
+  const pilotEnabled = () => process.env.CLAUDE_PILOT_ENABLED === "true" && (enrolledAudience() || pilotUids().length > 0);
+  const eligiblePilotUid = (uid) => !claudePilot ||
+    Boolean(uid && pilotEnabled() && (enrolledAudience() || pilotUids().includes(uid)));
   const eligiblePilotStudent = (student) => !claudePilot ||
     Boolean(safeStudentAccess(student?.data) && germanEnrollment(student).enrolledInGerman);
   if (claudePilot) router.use((_req, res, next) => {
@@ -1180,7 +1182,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     try {
       const user = await admin.auth().verifyIdToken(idToken, true);
       if (!eligiblePilotUid(user.uid) || (claudePilot && user.email_verified !== true)) {
-        return res.status(403).json({ error: "This Falowen account is not approved for the Claude pilot." });
+        return res.status(403).json({ error: "Claude needs an eligible Falowen account with a verified email address." });
       }
       const student = await studentForIdentity(admin, user);
       if (!student || !eligiblePilotStudent(student)) return res.status(403).json({ error: "An active Falowen student account is required." });
