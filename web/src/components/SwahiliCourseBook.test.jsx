@@ -86,7 +86,7 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
       expect(readGameStars(storageKey, level + ":swahili")).toBe(0);
       for (const [index, round] of world.rounds.entries()) {
         click(round.choices[0][0]);
-        expect(screen.getByText(round.choices[0][2])).toBeVisible();
+        expect(within(screen.getByRole("status", { name: "Matokeo ya uamuzi wako" })).getByText(round.choices[0][2])).toBeVisible();
         click(index === world.rounds.length - 1 ? "Ona muhtasari" : "Endelea");
       }
       expect(screen.getByText(world.reflection)).toBeVisible();
