@@ -113,12 +113,16 @@ test("B1 apartment story walks between listings and completes a budget mission",
 });
 
 for (const id of ["sw:A1:general", "sw:A2:general", "sw:B1:general", "sw:B2:general"]) {
-  test(id + " decision keeps the avatar in view while it walks", async ({ page, context }) => {
+  test(id + " decision shows a response without moving the avatar", async ({ page, context }) => {
     await openGame(page, context, id);
     const choice = page.locator(".decision-options button").first();
     await choice.scrollIntoViewIfNeeded();
-    await walk(page, ".advanced-scene-view .game-motion-position", () => choice.click());
+    const actor = page.locator(".advanced-scene-view .game-motion-position");
+    const initial = await actor.evaluate(el => el.style.left);
+    await choice.click();
     await expect(page.locator(".advanced-game-scene")).toHaveAttribute("data-phase", "selected");
+    await expect(page.locator(".advanced-scene-view [data-story-outcome=dialogue]")).toBeVisible();
+    expect(await actor.evaluate(el => el.style.left)).toBe(initial);
     await expect(page.locator(".advanced-game-scene .avatar-art")).toHaveAttribute("data-expression", "neutral");
   });
 }
@@ -235,17 +239,21 @@ test("planning dialogue changes expression on retry without moving to the next s
   await expect(npc).toHaveAttribute("data-expression", "retry");
 });
 
-test("B2 Day 22 confirms three decisions and walks to completion", async ({ page, context }) => {
+test("B2 Day 22 records three decisions without walking during discussion", async ({ page, context }) => {
   await openGame(page, context, "B2:22");
   const game=page.locator("[data-b2-focused]");
   const answer=game.getByRole("button", {name:/Könnten Sie mir bis Freitag mitteilen/});
   await answer.click();
-  const actor=game.locator(".lukas");
-   const initial=await actor.evaluate(el=>parseFloat(getComputedStyle(el).left));
-   await game.getByRole("button",{name:"Antwort bestätigen"}).click();
-   await expect.poll(()=>actor.evaluate(el=>parseFloat(getComputedStyle(el).left))).toBeGreaterThan(initial+5);
+  const world=game.locator(".world");
+  const initial=await world.getAttribute("style");
+  const chosen=await answer.locator(".command-label").textContent();
+  await game.getByRole("button",{name:"Antwort bestätigen"}).click();
+  await expect(world).toHaveAttribute("style",initial);
+  await expect(world).not.toHaveClass(/walking/);
+  await expect(world.locator("[data-story-outcome=decision]")).toBeVisible();
   await expect(game.getByRole("button",{name:"Weiter",exact:true})).toBeVisible();
   await game.getByRole("button",{name:"Weiter",exact:true}).click();
+  await expect(world.locator(".story-scene-trail")).toContainText(chosen);
   for(const action of ["Weiter","Bilanz ansehen"]){
     await game.getByRole("group",{name:"Wähle eine Antwort"}).getByRole("button").first().click();
     await game.getByRole("button",{name:"Antwort bestätigen"}).click();
