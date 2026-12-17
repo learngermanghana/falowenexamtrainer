@@ -31,6 +31,7 @@ import AutoWorkbookStartGuide from "./components/AutoWorkbookStartGuide";
 import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./components/BookPdfDownloadInjector";
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
+import ClaudeConnectPage from "./components/ClaudeConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
 import { selfStudyCampusPath } from "./utils/selfStudyExtension";
 import { campusTuitionRecovery } from "./utils/levelUpgradeBilling";
@@ -556,6 +557,12 @@ function App() {
       renderSignup={(quote, onLogin, onBack) => <SignUpPage courseDiscount={quote} onLogin={onLogin} onBack={onBack} />}
       renderLogin={(onSignup, onBack) => <AuthGate initialMode="login" onBack={onBack} onSwitchToSignup={onSignup} />}
       onExit={() => { setAuthMode("landing"); navigate("/", { replace: true }); }} />;
+  }
+
+  if (/^\/claude\/connect\/?$/.test(location.pathname)) {
+    return user
+      ? <ClaudeConnectPage user={user} search={location.search} />
+      : <AuthGate initialMode="login" onBack={() => navigate("/")} onSwitchToSignup={() => navigate("/signup")} />;
   }
 
   if (/^\/chatgpt\/connect\/?$/.test(location.pathname)) {

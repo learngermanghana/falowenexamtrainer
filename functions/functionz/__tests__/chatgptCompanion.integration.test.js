@@ -2,7 +2,7 @@
 
 const express = require("express");
 const crypto = require("crypto");
-const { makeRouter, constants } = require("../chatgptCompanion");
+const { makeRouter, makeClaudeRouter, constants, CLAUDE_OAUTH } = require("../chatgptCompanion");
 const { getAssignmentSummary } = require("../routes/scoresSummaryCoursePlan");
 const rules = require("../../data/chatgptA1SubmissionRules.generated.json");
 
@@ -150,7 +150,9 @@ function mockFirebase() {
 async function withServer(test) {
   const app = express();
   app.use(express.json());
-  app.use("/api/chatgpt", makeRouter(mockFirebase()));
+  const admin = mockFirebase();
+  app.use("/api/chatgpt", makeRouter(admin));
+  app.use("/api/claude", makeClaudeRouter(admin));
   const server = await new Promise((resolve) => {
     const handle = app.listen(0, "127.0.0.1", () => resolve(handle));
   });
@@ -824,4 +826,124 @@ test("discovery and PKCE grants separate draft writes from read-only and assignm
     if (flag === undefined) delete process.env.CHATGPT_WRITING_DRAFTS_ENABLED;
     else process.env.CHATGPT_WRITING_DRAFTS_ENABLED = flag;
   }
+});
+
+
+describe("private Falowen Claude pilot", () => {
+  const oldEnabled = process.env.CLAUDE_PILOT_ENABLED;
+  const oldUids = process.env.CLAUDE_PILOT_STUDENT_UIDS;
+  const authParams = {
+    response_type: "code", client_id: CLAUDE_OAUTH.CLIENT_ID, redirect_uri: CLAUDE_OAUTH.CALLBACK,
+    code_challenge: challenge, code_challenge_method: "S256", state: "claude-demo-consent",
+  };
+  const rpc = (method, params) => ({ jsonrpc: "2.0", id: 11, method, params });
+  const form = (url, data) => fetch(url, {
+    method: "POST", body: new URLSearchParams({ client_id: CLAUDE_OAUTH.CLIENT_ID, ...data }),
+  });
+
+  beforeEach(() => {
+    process.env.CLAUDE_PILOT_ENABLED = "true";
+    process.env.CLAUDE_PILOT_STUDENT_UIDS = "b2-learner, exam-learner";
+  });
+  afterEach(() => {
+    if (oldEnabled === undefined) delete process.env.CLAUDE_PILOT_ENABLED;
+    else process.env.CLAUDE_PILOT_ENABLED = oldEnabled;
+    if (oldUids === undefined) delete process.env.CLAUDE_PILOT_STUDENT_UIDS;
+    else process.env.CLAUDE_PILOT_STUDENT_UIDS = oldUids;
+  });
+
+  test("keeps the pilot off without an explicit demo allowance", () => withServer(async (origin) => {
+    delete process.env.CLAUDE_PILOT_STUDENT_UIDS;
+    const off = await postJson(origin + "/api/claude/mcp", rpc("initialize"));
+    expect(off.status).toBe(404);
+    const unchanged = await postJson(origin + "/api/chatgpt/mcp", rpc("initialize"));
+    expect(unchanged.status).toBe(200);
+  }));
+
+  test("Claude discovery starts with HTTP 401 and an exact separate resource", () => withServer(async (origin) => {
+    const url = origin + "/api/claude";
+    const response = await fetch(url + "/mcp", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rpc("initialize")),
+    });
+    expect(response.status).toBe(401);
+    expect(response.headers.get("www-authenticate")).toContain("/.well-known/oauth-protected-resource/api/claude/mcp");
+    const metadata = await (await fetch(url + "/.well-known/oauth-protected-resource")).json();
+    expect(metadata).toMatchObject({ resource: CLAUDE_OAUTH.RESOURCE, scopes_supported: ["falowen:read"] });
+    const auth = await (await fetch(url + "/.well-known/oauth-authorization-server")).json();
+    expect(auth).toMatchObject({
+      issuer: CLAUDE_OAUTH.ISSUER, revocation_endpoint: CLAUDE_OAUTH.ISSUER + "/revoke",
+      client_id_metadata_document_supported: true, token_endpoint_auth_methods_supported: ["none"],
+    });
+    const redirect = await fetch(url + "/authorize?" + new URLSearchParams(authParams), { redirect: "manual" });
+    expect(redirect.status).toBe(302);
+    const consent = new URL(redirect.headers.get("location"));
+    expect(consent.pathname).toBe("/claude/connect");
+    expect(consent.searchParams.get("scope")).toBe("falowen:read");
+  }));
+
+  test("blocks non-pilot and exam-only students, foreign callbacks and write scopes", () => withServer(async (origin) => {
+    const approve = origin + "/api/claude/approve";
+    for (const uid of ["student-2", "exam-learner"]) {
+      expect((await postJson(approve, { ...authParams, idToken: uid })).status).toBe(403);
+    }
+    for (const altered of [
+      { scope: "falowen:read falowen:practice:write" },
+      { redirect_uri: constants.CALLBACK },
+      { client_id: constants.CLIENT_ID },
+      { resource: constants.RESOURCE },
+    ]) {
+      expect((await postJson(approve, { ...authParams, idToken: "b2-learner", ...altered })).status).toBe(400);
+    }
+  }));
+
+  test("only reads the demo student's authorised course, rotates tokens and revokes the pair", () => withServer(async (origin) => {
+    const url = origin + "/api/claude";
+    const approve = await postJson(url + "/approve", { ...authParams, idToken: "b2-learner" });
+    expect(approve.status).toBe(200);
+    const redirect = new URL(approve.data.redirectUrl);
+    expect(redirect.origin + redirect.pathname).toBe(CLAUDE_OAUTH.CALLBACK);
+    expect(redirect.searchParams.get("state")).toBe(authParams.state);
+
+    const exchange = {
+      grant_type: "authorization_code", code: redirect.searchParams.get("code"),
+      code_verifier: verifier, redirect_uri: CLAUDE_OAUTH.CALLBACK,
+    };
+    const wrongResource = await form(url + "/token", { ...exchange, resource: constants.RESOURCE });
+    expect(wrongResource.status).toBe(400);
+    const issued = await form(url + "/token", exchange);
+    expect(issued.status).toBe(200);
+    const tokens = await issued.json();
+    expect(tokens.scope).toBe("falowen:read");
+    expect((await form(url + "/token", exchange)).status).toBe(400);
+    const call = (method, params, bearer = tokens.access_token) => postJson(url + "/mcp", rpc(method, params), bearer);
+    const init = await call("initialize", { protocolVersion: "2025-11-25" });
+    expect(init.data.result.protocolVersion).toBe("2025-11-25");
+    const listing = await call("tools/list");
+    const tools = listing.data.result.tools;
+    expect(tools.map(({ name }) => name).sort()).toEqual([
+      "get_my_falowen_lesson_content", "get_my_falowen_practice_guide", "get_my_falowen_profile",
+    ]);
+    expect(tools.every((item) => item.title && item.annotations.readOnlyHint)).toBe(true);
+    const profile = await call("tools/call", { name: "get_my_falowen_profile" });
+    expect(profile.data.result.structuredContent).toEqual({ program: "german", germanLevel: "B2" });
+    const lesson = await call("tools/call", { name: "get_my_falowen_lesson_content", arguments: { level: "B2", day: 1, section: "overview" } });
+    expect(lesson.data.result.structuredContent).toMatchObject({ level: "B2", day: 1 });
+    const practice = await call("tools/call", { name: "get_my_falowen_practice_guide", arguments: { level: "B2", day: 1, skill: "grammar", language: "en" } });
+    expect(practice.data.result.structuredContent.level).toBe("B2");
+    const crossLevel = await call("tools/call", { name: "get_my_falowen_lesson_content", arguments: { level: "C1", day: 1 } });
+    expect(crossLevel.data.result.structuredContent).toMatchObject({ available: false, currentLevel: "B2" });
+    const write = await call("tools/call", { name: "submit_my_falowen_assignment" });
+    expect(write.data.error.message).toMatch(/read-only pilot/);
+    const wrongService = await postJson(origin + "/api/chatgpt/mcp", rpc("tools/call", { name: "get_my_falowen_profile" }), tokens.access_token);
+    expect(wrongService.data.result.isError).toBe(true);
+
+    const refresh = { grant_type: "refresh_token", refresh_token: tokens.refresh_token };
+    const next = await (await form(url + "/token", refresh)).json();
+    expect(next.access_token).not.toBe(tokens.access_token);
+    expect((await form(url + "/token", refresh)).status).toBe(400);
+    expect((await call("tools/list")).status).toBe(401);
+    expect((await form(url + "/revoke", { token: next.refresh_token })).status).toBe(200);
+    expect((await call("tools/list", undefined, next.access_token)).status).toBe(401);
+    expect((await form(url + "/token", { ...refresh, refresh_token: next.refresh_token })).status).toBe(400);
+  }));
 });
