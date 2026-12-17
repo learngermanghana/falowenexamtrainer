@@ -833,6 +833,7 @@ describe("private Falowen Claude pilot", () => {
   const oldEnabled = process.env.CLAUDE_PILOT_ENABLED;
   const oldUids = process.env.CLAUDE_PILOT_STUDENT_UIDS;
   const oldAudience = process.env.CLAUDE_PILOT_AUDIENCE;
+  const oldParity = process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED;
   const authParams = {
     response_type: "code", client_id: CLAUDE_OAUTH.CLIENT_ID, redirect_uri: CLAUDE_OAUTH.CALLBACK,
     code_challenge: challenge, code_challenge_method: "S256", state: "claude-demo-consent",
@@ -846,8 +847,11 @@ describe("private Falowen Claude pilot", () => {
     process.env.CLAUDE_PILOT_ENABLED = "true";
     process.env.CLAUDE_PILOT_STUDENT_UIDS = "b2-learner, exam-learner";
     delete process.env.CLAUDE_PILOT_AUDIENCE;
+    delete process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED;
   });
   afterEach(() => {
+    if (oldParity === undefined) delete process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED;
+    else process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED = oldParity;
     if (oldEnabled === undefined) delete process.env.CLAUDE_PILOT_ENABLED;
     else process.env.CLAUDE_PILOT_ENABLED = oldEnabled;
     if (oldUids === undefined) delete process.env.CLAUDE_PILOT_STUDENT_UIDS;
@@ -925,6 +929,83 @@ describe("private Falowen Claude pilot", () => {
     expect((await postJson(url + "/mcp", rpc("initialize"))).status).toBe(404);
   }));
 
+  test("requires separately selected student and write permissions and explicit note confirmation", () => withServer(async (origin) => {
+    process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED = "true";
+    const url = origin + "/api/claude";
+    const read = "falowen:read";
+    const studentRead = "falowen:student:read";
+    const write = "falowen:practice:write";
+    const requested = { ...authParams, scope: [read, studentRead, write].join(" "), idToken: "b2-learner" };
+    expect((await postJson(url + "/approve", { ...requested, approvedPermissions: [write] })).status).toBe(400);
+    expect((await postJson(url + "/approve", { ...requested, approvedPermissions: ["falowen:admin"] })).status).toBe(400);
+    const connect = async approvedPermissions => {
+      const approval = await postJson(url + "/approve", { ...requested, approvedPermissions });
+      expect(approval.status).toBe(200);
+      const code = new URL(approval.data.redirectUrl).searchParams.get("code");
+      const response = await form(url + "/token", {
+        grant_type: "authorization_code", code, code_verifier: verifier, redirect_uri: CLAUDE_OAUTH.CALLBACK,
+      });
+      expect(response.status).toBe(200);
+      return response.json();
+    };
+    const legacy = await connect([]);
+    expect(legacy.scope).toBe(read);
+    const expandedRead = await connect([studentRead]);
+    const optIn = await connect([studentRead, write]);
+    expect(optIn.scope).toBe([read, studentRead, write].join(" "));
+    const listing = token => postJson(url + "/mcp", rpc("tools/list"), token);
+    expect((await listing(legacy.access_token)).data.result.tools).toHaveLength(3);
+    expect((await listing(expandedRead.access_token)).data.result.tools.map(x => x.name)).not.toContain("save_my_falowen_practice_note");
+    const available = (await listing(optIn.access_token)).data.result.tools;
+    const noteTool = available.find(tool => tool.name === "save_my_falowen_practice_note");
+    expect(noteTool.annotations.readOnlyHint).toBe(false);
+    expect(noteTool.inputSchema.required).toContain("confirmed");
+    expect(available.some(tool => tool.name === "submit_my_falowen_assignment")).toBe(false);
+    const args = { day: 1, skill: "writing", note: "Fictional lesson note", requestId: "claude-test-1" };
+    const call = (token, extra) => postJson(url + "/mcp", rpc("tools/call", { name: noteTool.name, arguments: { ...args, ...extra } }), token);
+    expect((await call(legacy.access_token, { confirmed: true })).data.error.code).toBe(-32602);
+    expect((await call(optIn.access_token, {})).data.result.isError).toBe(true);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      expect((await call(optIn.access_token, { confirmed: true })).data.result.structuredContent).toMatchObject({ saved: true });
+    }
+    expect((await postJson(origin + "/api/chatgpt/mcp", rpc("tools/call", { name: noteTool.name, arguments: args }), optIn.access_token))
+      .data.result.isError).toBe(true);
+    delete process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED;
+    expect((await call(optIn.access_token, { confirmed: true })).status).toBe(401);
+  }));
+
+  test("an official Claude submission requires its own permission and final confirmation", async () => {
+    const original = process.env.FALOWEN_CHATGPT_OFFICIAL_SUBMIT_ENABLED;
+    try {
+      process.env.FALOWEN_CHATGPT_OFFICIAL_SUBMIT_ENABLED = "true";
+      process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED = "true";
+      await withServer(async origin => {
+        const url = origin + "/api/claude";
+        const approval = await postJson(url + "/approve", {
+          ...authParams, idToken: "b2-learner", approvedPermissions: ["falowen:student:read", "falowen:assignments:write"],
+        });
+        expect(approval.status).toBe(200);
+        const code = new URL(approval.data.redirectUrl).searchParams.get("code");
+        const exchange = await form(url + "/token", {
+          grant_type: "authorization_code", code, code_verifier: verifier, redirect_uri: CLAUDE_OAUTH.CALLBACK,
+        });
+        expect(exchange.status).toBe(200);
+        const { access_token } = await exchange.json();
+        const listing = await postJson(url + "/mcp", rpc("tools/list"), access_token);
+        const tool = listing.data.result.tools.find(item => item.name === "submit_my_falowen_assignment");
+        expect(tool.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: true });
+        expect(listing.data.result.tools.some(item => item.name === "save_my_falowen_practice_note")).toBe(false);
+        const result = await postJson(url + "/mcp", rpc("tools/call", {
+          name: tool.name, arguments: { assignmentId: "A1-7", answerText: "Synthetic test", requestId: "claude-test-2" },
+        }), access_token);
+        expect(result.data.result).toMatchObject({ isError: true, structuredContent: { submitted: false } });
+      });
+    } finally {
+      if (original === undefined) delete process.env.FALOWEN_CHATGPT_OFFICIAL_SUBMIT_ENABLED;
+      else process.env.FALOWEN_CHATGPT_OFFICIAL_SUBMIT_ENABLED = original;
+    }
+  });
+
   test("only reads the demo student's authorised course, rotates tokens and revokes the pair", () => withServer(async (origin) => {
     const url = origin + "/api/claude";
     const approve = await postJson(url + "/approve", { ...authParams, idToken: "b2-learner" });
@@ -962,7 +1043,7 @@ describe("private Falowen Claude pilot", () => {
     const crossLevel = await call("tools/call", { name: "get_my_falowen_lesson_content", arguments: { level: "C1", day: 1 } });
     expect(crossLevel.data.result.structuredContent).toMatchObject({ available: false, currentLevel: "B2" });
     const write = await call("tools/call", { name: "submit_my_falowen_assignment" });
-    expect(write.data.error.message).toMatch(/read-only pilot/);
+    expect(write.data.error.message).toMatch(/not available with this Falowen connection/);
     const wrongService = await postJson(origin + "/api/chatgpt/mcp", rpc("tools/call", { name: "get_my_falowen_profile" }), tokens.access_token);
     expect(wrongService.data.result.isError).toBe(true);
 

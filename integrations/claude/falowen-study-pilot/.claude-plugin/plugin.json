@@ -1,8 +1,8 @@
 {
   "name": "falowen-claude-study-pilot",
   "displayName": "Falowen German Study Companion",
-  "description": "Practise your enrolled Falowen German course in Claude, one question at a time. Connect your own eligible Falowen German course account to practise read-only.",
-  "version": "0.1.1",
+  "description": "Practise your enrolled Falowen German course in Claude, one question at a time. Connect your own Falowen account. Study read-only by default or select optional student tools when offered.",
+  "version": "0.2.0",
   "author": { "name": "Learn Language Education Academy" },
   "homepage": "https://www.falowen.app/help"
 }

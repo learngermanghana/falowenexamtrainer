@@ -32,6 +32,12 @@ The upload sources live in [`integrations/claude/falowen-study-pilot`](../integr
 - Allowlisted tools return the German level, permitted Course Book sections and one-question-at-a-time practice. They do not expose names, marks, drafts, timetables, payments or writes. The learner signs in to Falowen and consents to Claude read-only access. Refresh tokens are rotated; the OAuth revocation endpoint accepts Claude’s access or refresh token.
 - Verify a Falowen student sign-in from hosted Claude, the exact enrolled lesson and a cross-level refusal; disconnect and verify token rejection or disable the rollout flag. Confirm callback and public discovery on the precise deployed revision. No Campus button or public directory listing is included in this pilot.
 
+#### Opt-in Claude student tools
+- `CLAUDE_STUDENT_TOOL_PARITY_ENABLED=true` adds an optional Falowen consent for the existing authenticated student tools, while the base connection keeps the three original read-only tools. Existing read-only connections never get access to saved work, class information or results unless the learner reconnects and selects that permission.
+- Practice saves, draft editing and final submissions are separate unchecked permissions. Claude reuses the existing server checks for learner ownership, enrollment, task eligibility, revision/retry IDs, final confirmation and submission locks. Drafts and official submissions are offered only when their existing server features are enabled. Owner preview, external public tools, payments, management and grade writes are not enabled through this change.
+- Before enabling the flag in production, use a preview or separate reviewer deployment with synthetic student records. Test basic and opt-in connections in hosted Claude, reconnect and revoke, a confirmed note or draft and retry, and any supported confirmed final assignment on the test account only. Verify a different learner's or locked task is refused. Use `CLAUDE_STUDENT_TOOL_PARITY_ENABLED=false` and redeploy to remove expanded access without removing the base connector.
+- Students can add the hosted URL under Customize → Connectors → Add → Custom → Web. A public directory listing is a separate developer submission and review; no listing is implied by the live endpoint.
+
 ### Student-facing MCP tools
 
 1. `get_my_falowen_profile`: recognised student and enrolled level.
