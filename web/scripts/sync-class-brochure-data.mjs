@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import coursePricing from "../../functions/functionz/coursePricing.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,6 +28,7 @@ if (!levelFeesLiteral || !minimumInstallmentMatch) {
 }
 const tuitionGhsByLevel = new Function(`return (${levelFeesLiteral});`)();
 const minimumInstallmentGhs = Number(minimumInstallmentMatch[1]);
+const { selfStudyCourses } = coursePricing.presentPricing(null);
 const curriculum = JSON.parse(fs.readFileSync(curriculumPath, "utf8"));
 
 const curriculumByLevel = curriculum.reduce((acc, entry) => {
@@ -71,9 +73,11 @@ function normalizeSchedule(schedule = []) {
 function toClassEntry([className, details]) {
   const level = extractLevel(className);
   const isSelfLearning = details?.availability === "always" || details?.isSelfLearning;
+  const fixedPrice = selfStudyCourses["german:" + level];
   const entry = {
     level,
     ...(isSelfLearning ? { availability: "always" } : { city: extractCity(className, details) }),
+    ...(isSelfLearning && fixedPrice?.className === className ? { tuitionGhs: fixedPrice.total, centralPricing: true } : {}),
     ...(details?.startDate ? { startDate: details.startDate } : {}),
     ...(details?.orientationDate ? { orientationDate: details.orientationDate } : {}),
     ...(details?.endDate ? { endDate: details.endDate } : {}),

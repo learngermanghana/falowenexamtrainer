@@ -1,6 +1,6 @@
 "use strict";
 const { randomUUID } = require("node:crypto");
-const { pricingRef, presentPricing } = require("./coursePricing");
+const { pricingRef, presentPricing, selectRegistrationCoursePrice } = require("./coursePricing");
 const { reviewSignupNetwork, observedSignupIp, getSignupNetworkReviewRef } = require("./signupNetworkReview");
 
 // Public registration review: compare private student records on the server.
@@ -233,7 +233,7 @@ function registerSignupDuplicateReviewRoutes(app, { admin }) {
         const end = new Date(now.getTime()+7*86400000);
         const purge = new Date(end.getTime()+30*86400000);
         const config = (await tx.get(pricingRef(db))).data();
-        const price = config && presentPricing(config, now.getTime()).courses[draft.program + ":" + draft.level];
+        const price = selectRegistrationCoursePrice(presentPricing(config, now.getTime()), draft.program, draft.level, text("className"));
         const tuition = price?.total ?? (draft.program === "german" ? req.body?.tuitionFee : null);
         if (draft.program === "german" && (typeof tuition !== "number" || !Number.isFinite(tuition) || tuition <= 0 || tuition > 100000)) return {status:422,error:"Confirm the correct German tuition before approving."};
         const name = text("name");

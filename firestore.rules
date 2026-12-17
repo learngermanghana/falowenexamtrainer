@@ -545,7 +545,21 @@ service cloud.firestore {
       let data = request.resource.data;
       let kind = data.get('signupPriceType', '');
       return data.get('registrationSource', '') == 'university-invite' ? kind == '' :
-        (!exists(ref) ? kind == '' : matchesConfiguredTuition(get(ref).data, data, kind));
+        (isFixedSelfStudySignup(data) ? validFixedSelfStudyTuition(data, kind) :
+          (!exists(ref) ? kind == '' : matchesConfiguredTuition(get(ref).data, data, kind)));
+    }
+
+    function isFixedSelfStudySignup(data) {
+      return data.get('program', 'german') == 'german' &&
+        ((data.get('level', '') == 'B2' && data.get('className', '') == 'B2 Munich Klasse') ||
+          (data.get('level', '') == 'C1' && data.get('className', '') == 'C1 Self-learning'));
+    }
+
+    function validFixedSelfStudyTuition(data, kind) {
+      return kind == '' && data.get('tuitionCurrency', 'GHS') == 'GHS' &&
+        data.get('tuitionFee', null) == 2000 && data.get('balanceDue', null) == 2000 &&
+        data.get('balance', null) == null && data.get('paystackLink', '') == '' &&
+        !data.keys().hasAny(['classId', 'classRecordId', 'assignedClassId']);
     }
 
     function matchesConfiguredTuition(config, data, kind) {

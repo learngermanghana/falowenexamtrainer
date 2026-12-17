@@ -52,3 +52,17 @@ test("server rejects invalid amounts, percentages, course keys, and dates", () =
     { promotion: { ...offer, enabled: "true" } },
   ]) assert.throws(() => config(input), { status: 400 });
 });
+
+test("fixed 2000 rate applies only to the two self-study choices, never 30% off", () => {
+  const { selectRegistrationCoursePrice } = require("../functions/functionz/coursePricing");
+  const active = presentPricing(config({ promotion: offer }), at);
+  for (const [level, className] of [["B2", "B2 Munich Klasse"], ["C1", "C1 Self-learning"]]) {
+    for (const pricing of [active, presentPricing(null, at)]) {
+      const rate = selectRegistrationCoursePrice(pricing, "german", level, className);
+      assert.deepEqual(rate, { className, original: 2000, total: 2000, percent: 0, endsAt: null });
+    }
+    assert.equal(selectRegistrationCoursePrice(active, "german", level, level + " Live Klasse").total, 2100);
+    assert.equal(selectRegistrationCoursePrice(presentPricing(null, at), "german", level, level + " Live Klasse"), null);
+    assert.equal(selectRegistrationCoursePrice(active, "swahili", level, className), undefined);
+  }
+});

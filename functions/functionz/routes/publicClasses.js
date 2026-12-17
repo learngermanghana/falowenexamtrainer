@@ -1,5 +1,5 @@
 const admin = require("firebase-admin");
-const { readCoursePricing, presentPricing } = require("../coursePricing");
+const { readCoursePricing, presentPricing, selectRegistrationCoursePrice } = require("../coursePricing");
 
 const TUITION = { A1: 3000, A2: 3000, B1: 3000, B2: 3000, C1: 3000 };
 const SESSIONS = { A1: 24, A2: 28, B1: 28, B2: 28, C1: 28 };
@@ -154,9 +154,10 @@ async function publicClassesHandler(req, res) {
     const pricing = presentPricing(config);
     const projected = classes.map(course => {
       const program = course.language === "Swahili" ? "swahili" : "german";
-      const price = pricing.courses[program + ":" + course.level];
-      return pricing.configured && price
-        ? { ...course, tuitionGhs: price.total, coursePrice: price, centralPricing: true }
+      const price = selectRegistrationCoursePrice(pricing, program, course.level, course.title);
+      return price
+        ? { ...course, tuitionGhs: price.total, coursePrice: price, centralPricing: true,
+            ...(price.className ? { availability: "always", isSelfLearning: true } : {}) }
         : course;
     });
 

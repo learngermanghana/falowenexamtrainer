@@ -277,7 +277,15 @@ async function loadBrochureData() {
     });
     const applyPrice = course => {
       const language = /^(kiswahili|swahili)$/i.test(course.language) ? "swahili" : "german";
-      const price = liveData.pricing?.configured && liveData.pricing.courses?.[language + ":" + course.level];
+      const key = language + ":" + course.level;
+      const selfStudy = liveData.pricing?.selfStudyCourses?.[key];
+      const staticSelfStudy = staticSelfLearning.find(row => row.title === course.title && row.level === course.level && language === "german");
+      if (staticSelfStudy) {
+        const price = selfStudy?.className === course.title ? selfStudy :
+          { original: staticSelfStudy.tuitionGhs, total: staticSelfStudy.tuitionGhs, percent: 0 };
+        return { ...course, availability: "always", isSelfLearning: true, centralPricing: true, coursePrice: price, tuitionGhs: price.total };
+      }
+      const price = liveData.pricing?.configured && liveData.pricing.courses?.[key];
       return price ? { ...course, centralPricing: true, coursePrice: price, tuitionGhs: price.total } : course;
     };
     return {
@@ -327,7 +335,7 @@ function getClassShareUrl(course) {
 function buildPaystackLink(course) {
   // The brochure is public and has no student identity. Only authenticated
   // signup/billing can attach centrally managed tuition to an account.
-  if (course.centralPricing) return "/signup/?" + new URLSearchParams({ class: course.slug, level: course.level });
+  if (course.centralPricing || course.availability === "always") return "/signup/?" + new URLSearchParams({ class: course.slug, className: course.title, level: course.level });
   const base = brochureData.payment.paystackBaseLinks[course.level] || brochureData.payment.paystackBaseLinks.A1;
   try {
     const url = new URL(base);
@@ -625,18 +633,25 @@ function renderAgreement(course, firstPayment, balance) {
     ...(brochureData?.coursePolicy || {}),
   };
   const learningModes = (policy.learningModes || []).join(", ");
+  const selfStudy = course.availability === "always";
 
   intro.textContent = `This Payment Agreement is entered into on ${today} for ${course.title} students of Learn Language Education Academy and Felix Asadu (“Teacher”).`;
   const terms = [
     `<strong>Payment Amount:</strong> The student agrees to pay a total of ${formatMoney(course.tuitionGhs)}${currencyEstimates(course.tuitionGhs) ? ` (approximately ${currencyEstimates(course.tuitionGhs)})` : ""}.`,
-    `<strong>Payment Schedule:</strong> Payment may be made in full or in two installments. The first installment is ${priceWithIndicativeUsd(firstPayment)}, and the remaining balance of ${priceWithIndicativeUsd(balance)} is due one month after the first payment. The starter installment gives ${policy.installmentAccessMonths} month of access until the balance is due.`,
+    selfStudy && balance === 0
+      ? `<strong>Payment Schedule:</strong> Pay the full self-study fee of ${priceWithIndicativeUsd(course.tuitionGhs)} in one payment.`
+      : `<strong>Payment Schedule:</strong> Payment may be made in full or in two installments. The first installment is ${priceWithIndicativeUsd(firstPayment)}, and the remaining balance of ${priceWithIndicativeUsd(balance)} is due one month after the first payment. The starter installment gives ${policy.installmentAccessMonths} month of access until the balance is due.`,
     `<strong>Payment Currency:</strong> All contractual fees and Paystack payments are in Ghana cedis (GHS). EUR and USD conversions are informational estimates only, may change with exchange rates, and do not alter the agreed GHS amounts.`,
-    `<strong>Learning Mode & Attendance Rights:</strong> Available learning modes are ${learningModes}. The student may choose the suitable mode for each scheduled session.`,
-    `<strong>Class Duration & Contract Term:</strong> The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of course access from activation under the standard plan, including revision after scheduled classes end. Your recorded contract dates specify your access period.`,
+    selfStudy
+      ? "<strong>Learning Mode:</strong> Work through the online course at your own pace. This option does not include live classes or live attendance."
+      : `<strong>Learning Mode & Attendance Rights:</strong> Available learning modes are ${learningModes}. The student may choose the suitable mode for each scheduled session.`,
+    selfStudy
+      ? `<strong>Contract Term:</strong> Full payment gives ${policy.fullPaymentAccessMonths} months of self-study access from activation. Your recorded contract dates specify your access period.`
+      : `<strong>Class Duration & Contract Term:</strong> The taught course is approximately ${policy.courseDurationWeeks} weeks. Full payment gives ${policy.fullPaymentAccessMonths} months of course access from activation under the standard plan, including revision after scheduled classes end. Your recorded contract dates specify your access period.`,
     `<strong>Post-Contract Access:</strong> ${courseContractCopy.ended} ${courseContractCopy.extension}`,
-    `<strong>Attendance:</strong> Attendance is recorded for each session in My Results & Resources.`,
+    ...(!selfStudy ? ["<strong>Attendance:</strong> Attendance is recorded for each session in My Results & Resources."] : []),
     `<strong>Certification:</strong> Falowen issues a ${policy.certificateType} upon successful completion and required assignment submission. ${policy.officialCertificateNote}`,
-    `<strong>Late Payments:</strong> ${courseContractCopy.recovery}`,
+    ...(!selfStudy || balance > 0 ? [`<strong>Late Payments:</strong> ${courseContractCopy.recovery}`] : []),
     `<strong>Refunds:</strong> ${policy.refundPolicy}`,
     `<strong>How to Pay:</strong> Pay inside your Falowen account after choosing a class under Upcoming Classes. If you have payment issues, contact ${policy.paymentIssueContact} or use WhatsApp support.`,
     `<strong>Class Level & Start Date:</strong> Level, dates, and fees are shown on this page and may vary by cohort. Confirm your class details before paying. By making any payment, you acknowledge and agree to these terms.`,
@@ -716,12 +731,17 @@ function render() {
     ["Full course fee", course.coursePrice?.percent > 0
       ? "<s>" + formatMoney(course.coursePrice.original) + "</s> · " + Number(course.coursePrice.percent) + "% off · " + dualPriceMarkup(course.tuitionGhs)
       : dualPriceMarkup(course.tuitionGhs)],
-    ["Installment option", dualPriceMarkup(firstPayment) + " first payment"],
-    ["Balance after installment", dualPriceMarkup(balance) + " after 1 month"],
+    ...(balance > 0 ? [
+      ["Installment option", dualPriceMarkup(firstPayment) + " first payment"],
+      ["Balance after installment", dualPriceMarkup(balance) + " after 1 month"],
+    ] : course.availability === "always" ? [["Course format", "Self-study · No live classes"]] : []),
   ].map(([label, value]) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`).join(""));
   setHtml("highlights", (course.highlights || []).map((item) => `<li>${item}</li>`).join(""));
   const installmentAccessMonths = Number(brochureData?.coursePolicy?.installmentAccessMonths || 1);
   setText("paymentSummary", `${course.title}: you can pay the full fee of ${priceWithIndicativeUsd(course.tuitionGhs)} or start with an installment of ${priceWithIndicativeUsd(firstPayment)}. The balance of ${priceWithIndicativeUsd(balance)} is due after ${installmentAccessMonths} month${installmentAccessMonths === 1 ? "" : "s"}. All Paystack charges are in GHS; EUR and USD are only guides; card exchange rates may differ.`);
+  if (course.availability === "always" && balance === 0) {
+    setText("paymentSummary", course.title + ": " + priceWithIndicativeUsd(course.tuitionGhs) + " for self-study. No live classes. Paystack charges are in GHS.");
+  }
   setHref("payLink", paymentLink);
   setHref("payHero", "/signup/");
   setHref("shareLink", shareUrl);

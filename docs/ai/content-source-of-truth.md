@@ -295,3 +295,17 @@ The Admin Day 15 presenter uses the teacher-supplied classroom recording through
 The Campus workbook uses `web/src/data/swahili/a1StudySupport.js` for the supplemental readings, grammar rules and practice support for the previously sparse chapters. Keep it byte-identical with Admin `src/data/swahiliA1StudySupport.js`. The supplementary questions and answer reveals are ungraded and separate from submitted Lesen/Hören responses. Existing assessed prompts, task IDs and marks remain authoritative; do not change them when updating classroom practice. Missing audio remains pending until the teacher supplies a recording.
 
 The shared primary A1 grammar contract is now `web/src/data/swahili/a1GrammarNotes.js`, mirrored byte-for-byte in Admin `src/data/swahiliA1GrammarNotes.js`. All 20 Campus Grammar tabs and Admin grammar presenter pages use the same ordered rules, Swahili models, English explanations and ungraded checks. Day 6 retains the detailed original teacher tables, also available in the presenter. Keep the shared contract aligned before publishing; additional workbook multiple-choice self-checks remain independent ungraded practice.
+
+### Fixed B2/C1 self-study enrolment fee
+
+New registrations for the existing B2 self-learning choice (`B2 Munich Klasse`)
+and `C1 Self-learning` pay GH₵2,000 per level, with no automatic class promotion
+or live classes. The public pricing endpoint exposes these two exact class
+names separately as `selfStudyCourses`. The catalogue, brochure/print view,
+mobile and desktop signup, duplicate-applicant approval, and Firestore create
+validation use that distinction. The brochure sends learners to authenticated
+signup, and signed checkout uses the saved tuition balance. The shared level
+fee defaults, live cohorts, existing balances and course extensions are not
+changed. Coordinate the learner Vercel, Campus Functions and Firestore rules
+release; verify the production pricing response and a no-charge signup before
+announcing it.

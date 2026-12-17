@@ -46,3 +46,18 @@ test("an expired offer cannot reprice an existing signup or a new registration",
   const saved = await assertSucceeds(getDoc(doc(context("valid-promo"),"students","valid-promo")));
   if (saved.data().tuitionFee !== 2100 || saved.data().balanceDue !== 2100) throw new Error("Existing amount unexpectedly changed");
 });
+
+test("B2 and C1 self-study lock at 2000 without a promotion and do not reprice live cohorts", async () => {
+  const now = Date.now();
+  await seed(config(now-60000,now+60000));
+  for (const [level, className] of [["B2", "B2 Munich Klasse"], ["C1", "C1 Self-learning"]]) {
+    const selfStudy = { level, className };
+    await assertSucceeds(create(level + "-self-regular", 2000, selfStudy));
+    await assertFails(create(level + "-self-previous-price", 3000, selfStudy));
+    await assertFails(create(level + "-self-offer", 1400, { ...selfStudy, signupPriceType: "promotion" }));
+    await assertFails(create(level + "-self-wrong-balance", 2000, { ...selfStudy, balanceDue: 1 }));
+    await assertFails(create(level + "-self-wrong-cohort", 2000, { ...selfStudy, classId: "live" }));
+    await assertSucceeds(create(level + "-live-offer", 2100, { level, className: level + " Live Klasse", signupPriceType: "promotion" }));
+    await assertFails(create(level + "-live-incorrect", 2000, { level, className: level + " Live Klasse" }));
+  }
+});

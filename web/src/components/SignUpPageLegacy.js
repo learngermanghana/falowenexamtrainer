@@ -205,7 +205,11 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const [germanClass, setSelectedClass] = useState(initialDraft?.className || loadPreferredClass() || "");
   const selectedLevel = universityInvitation?.level || courseDiscount?.level || (isSwahili ? "A1" : germanLevel);
   const selectedClass = isSwahili ? "" : germanClass;
-  const paymentOption = isSwahili || courseDiscount ? "trial" : germanPayment;
+  const selfStudyRegistration = program === "german" &&
+    ((selectedLevel === "B2" && selectedClass === "B2 Munich Klasse") ||
+      (selectedLevel === "C1" && selectedClass === "C1 Self-learning"));
+  const paymentOption = isSwahili || courseDiscount ? "trial" :
+    selfStudyRegistration && germanPayment === "part" ? "full" : germanPayment;
   const availablePricing = useCoursePricing();
   const [reviewPricing, setReviewPricing] = useState(null);
   useEffect(() => { setReviewPricing(null); }, [availablePricing]);
@@ -219,7 +223,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     finally { setCheckingPhonePrice(false); }
   }
   const signupPrice = !independentCourse && !universityInvitation
-    ? signupCoursePrice(pricing, program, selectedLevel, Boolean(courseDiscount)) : null;
+    ? signupCoursePrice(pricing, program, selectedLevel, Boolean(courseDiscount), selectedClass) : null;
+  const selfStudyPriceReady = !selfStudyRegistration || signupPrice?.className === selectedClass;
   const [publicClasses, setPublicClasses] = useState([]);
   const [publicClassesLoaded, setPublicClassesLoaded] = useState(false);
   const [classReload, setClassReload] = useState(0);
@@ -598,9 +603,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         try {
           confirmedPricing = await loadCoursePricing();
         } catch (error) {
-          if (pricing?.configured) throw error;
+          if (pricing?.configured || selfStudyRegistration) throw error;
         }
-        const confirmedPrice = signupCoursePrice(confirmedPricing, program, selectedLevel, Boolean(courseDiscount));
+        const confirmedPrice = signupCoursePrice(confirmedPricing, program, selectedLevel, Boolean(courseDiscount), selectedClass);
+        if (selfStudyRegistration && confirmedPrice?.className !== selectedClass) {
+          throw new Error("Could not verify the current self-study fee. Try again before registering.");
+        }
         const priorTotal = signupPrice?.total ?? (isSwahili ? null : tuitionFeeForLevel);
         const currentTotal = confirmedPrice?.total ?? (isSwahili ? null : computeTuitionStatus({ level: selectedLevel }).tuitionFee);
         if (currentTotal !== priorTotal || (confirmedPrice?.percent ?? 0) !== (signupPrice?.percent ?? 0)) {
@@ -611,7 +619,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         }
       }
       const tuitionFee = isSwahili ? signupPrice?.total ?? null : tuitionSummary.tuitionFee;
-      const managedPrice = confirmedPricing?.configured && !universityInvitation;
+      const managedPrice = (selfStudyRegistration || confirmedPricing?.configured) && !universityInvitation;
       const appliedPromotion = signupPrice?.percent > 0;
       // IMPORTANT: don't mark money as paid until the Paystack webhook confirms it.
       const intendedPaymentAmount = paymentOption === "trial"
@@ -1182,9 +1190,10 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             {!publicClassesLoaded ? ` ${t("signupDetails.loadingClasses")}` : ""}
           </p>
 
+          {selfStudyRegistration && <p style={styles.helperText}>Self-study · No live classes · Standard self-study fee, separate from class promotions.</p>}
           {mobileCourseFirst && <section className="signup-phone-price" aria-label={mobileCopy.course}>
             <strong>{mobileCopy.course}: {t("signup.programs.german")} {selectedLevel}{classSelectionValid ? " · " + selectedClass : ""}</strong>
-            <span>{mobileCopy.fee}: {pricing ? <>
+            <span>{mobileCopy.fee}: {pricing && selfStudyPriceReady ? <>
               {signupPrice?.percent > 0 && <s>{phoneTuition(signupPrice.original)}</s>} <b>{phoneTuition(tuitionFeeForLevel)}</b>
             </> : <>{mobileCopy.loading} <button className="signup-course-first-plain" type="button" disabled={checkingPhonePrice} onClick={retryPhonePrice}>{mobileCopy.verify}</button></>}</span>
             {signupPrice?.percent > 0 && <span>{signupPrice.percent}% · {mobileCopy.ends} {ghanaPriceDate(signupPrice.endsAt)} ({mobileCopy.time})</span>}
@@ -1193,9 +1202,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
             <strong>{mobileCopy.chosen}</strong>
             <div className="signup-phone-pay-choices">
               <button type="button" aria-pressed={paymentOption === "trial"} onClick={() => setPaymentOption("trial")}>{t("signupDetails.trialTitle")}</button>
-              <button type="button" aria-pressed={paymentOption !== "trial"} disabled={!pricing || !(tuitionFeeForLevel > 0)} onClick={() => setPaymentOption("full")}>{paymentsEnabled ? mobileCopy.pay : mobileCopy.web}</button>
+              <button type="button" aria-pressed={paymentOption !== "trial"} disabled={!pricing || !selfStudyPriceReady || !(tuitionFeeForLevel > 0)} onClick={() => setPaymentOption("full")}>{paymentsEnabled ? mobileCopy.pay : mobileCopy.web}</button>
             </div>
-            {paymentOption === "trial" ? <small>{t("signupDetails.trialDescription")}</small> : <>
+            {paymentOption === "trial" ? <small>{t("signupDetails.trialDescription")}</small> : selfStudyPriceReady && <>
               {tuitionFeeForLevel <= MIN_INITIAL_PAYMENT && <small>{t("signupDetails.fullFeeTitle", { amount: phoneTuition(tuitionFeeForLevel) })}</small>}
               {tuitionFeeForLevel > MIN_INITIAL_PAYMENT && <div className="signup-phone-payment-method">
                 <label><input type="radio" name="phonePaymentChoice" checked={paymentOption === "full"} onChange={() => setPaymentOption("full")} /> {t("signupDetails.fullFeeTitle", { amount: phoneTuition(tuitionFeeForLevel) })}</label>
@@ -1203,7 +1212,9 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
               </div>}
             </>}
             <a className="signup-phone-whatsapp" href="https://wa.me/233205706589">{mobileCopy.whatsapp}</a>
-          </section> : !courseDiscount && <>
+          </section> : !courseDiscount && !selfStudyPriceReady ? (
+            <p role="status">{mobileCopy.loading} <button type="button" disabled={checkingPhonePrice} onClick={retryPhonePrice}>{mobileCopy.verify}</button></p>
+          ) : !courseDiscount && <>
           <label style={styles.label}>{t("uiLanguageFlow.startOption")}</label>
           <div
             ref={(element) => {
