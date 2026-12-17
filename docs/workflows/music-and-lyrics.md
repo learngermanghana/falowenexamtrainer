@@ -393,3 +393,15 @@ rebuilding the queue. The lyric tab remains accessible when no text is
 published and explains that limitation. Newly loaded lyrics and next-track
 navigation retain the selected learning tab when available. Existing recording,
 cue, translation and practice verification rules remain unchanged.
+
+### B1 Day 3 · Wo ein Wille ist
+
+The exact replacement MP3 `music/b1/day-03/Träume warten auf mich.mp3`
+has 30 line highlights. Word timing was extracted locally with Whisper
+small from that recording, then matched by line and chorus occurrence to
+the teacher's text. The fingerprint and cue bounds are included; this is
+an **estimate**, not a teacher-verified transcript or timing review. English
+remains tied to the same German text. The public song and Admin Music slide
+consume the existing lyrics API. Separately, the exact teacher-uploaded Day
+3 Hören MP3 is available only via the staff classroom signer and does not
+replace or regrade the learner workbook exercise.

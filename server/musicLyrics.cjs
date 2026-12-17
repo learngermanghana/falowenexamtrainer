@@ -18,6 +18,7 @@ const englishTranslations = {...englishRegistry,transcripts:[...(englishRegistry
   day4NumberTiming.englishTranslation],drafts:[...(englishRegistry.drafts || []),b1InterviewTiming.englishTranslation,screenBreakTiming.englishTranslation,detourTiming.englishTranslation]};
 const day12MusicPractice = require('./data/swahili-a1-day-12-music-practice.json');
 const studioDrafts = require('../web/public/music/studio-drafts.json');
+const day3SuccessTiming = require('../web/public/music/b1-day-03-success-timing.json');
 function validateLyrics(data, objectKey) {
   if (!data || data.objectKey !== objectKey) return null;
   if (data.cues !== undefined && !Array.isArray(data.cues)) return null;
@@ -130,9 +131,15 @@ function createLyricsHandler({env=process.env,fetchImpl=fetch,timings=builtInTim
     const ownerFallback = approved ? validateLyrics(approved, objectKey) : null;
     // Owner-supplied song text is a reference until checked against its MP3.
     const draft = studioDrafts.tracks?.find(row => (row.publishUntimedReference === true || row.publishEstimatedReference === true) && row.recordingObjectKey === objectKey);
-    const timedDraft = draft?.publishEstimatedReference === true && draft.timingStatus === 'estimated' && /^[a-f0-9]{64}$/.test(draft.recordingSha256 || '');
-    const checkedDraft = draft && validateLyrics({objectKey, lyrics:draft.lyrics, ...(timedDraft ? {cues:draft.cues} : {})}, objectKey);
-    const draftFallback = checkedDraft ? {...checkedDraft, referenceOnly:true, draftTitle:draft.title, assignmentKey:draft.assignmentKey, ...(timedDraft ? {timingStatus:'estimated',recordingSha256:draft.recordingSha256} : {})} : null;
+    // Keep the course draft and exact-recording cue pack separate. The same
+    // full-text cue validator rejects stale timing if the draft text changes.
+    const draftTiming = draft?.recordingObjectKey === day3SuccessTiming.objectKey &&
+      draft?.assignmentKey === day3SuccessTiming.assignmentKey ? day3SuccessTiming : null;
+    const timedReference = draftTiming || draft;
+    const timedDraft = (draftTiming || draft?.publishEstimatedReference === true) && timedReference.timingStatus === 'estimated' && /^[a-f0-9]{64}$/.test(timedReference.recordingSha256 || '');
+    const checkedDraft = draft && validateLyrics({objectKey, lyrics:draft.lyrics, ...(timedDraft ? {cues:timedReference.cues} : {})}, objectKey) ||
+      (draft && validateLyrics({objectKey,lyrics:draft.lyrics},objectKey));
+    const draftFallback = checkedDraft ? {...checkedDraft, referenceOnly:true, draftTitle:draft.title, assignmentKey:draft.assignmentKey, ...(timedDraft && checkedDraft.cues.length ? {timingStatus:'estimated',recordingSha256:timedReference.recordingSha256} : {})} : null;
     const estimate=validateEstimate(estimates.recordings?.find(pack=>pack.objectKey===objectKey),objectKey,approved);
     // A fresh word-aligned estimate can replace a coarse estimate for the same
     // fingerprint. Reviewed bundled timing and owner R2 sidecars still win.

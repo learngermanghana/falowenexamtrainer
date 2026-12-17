@@ -146,14 +146,19 @@ test('B1 Day 3 replaces the old recording without inheriting its timings', () =>
 });
 
 
-test('B1 Day 3 lyrics API returns exact bilingual reference without fabricated timing', async () => {
+test('B1 Day 3 lyrics API returns bilingual reference with recording-specific estimated highlighting', async () => {
  const result=res();
  const key='music/b1/day-03/Träume warten auf mich.mp3';
  await createLyricsHandler({env:{}})({method:'GET',query:{track:'r2-b1-day-03-b64_VHLDpHVtZSB3YXJ0ZW4gYXVmIG1pY2gubXAz'}},result);
  assert.equal(result.code,200);
  assert.equal(result.body.objectKey,key);
  assert.equal(result.body.referenceOnly,true);
- assert.equal(result.body.cues.length,0);
+ assert.equal(result.body.cues.length,30);
+ assert.equal(result.body.timingStatus,'estimated');
+ assert.match(result.body.recordingSha256,/^[a-f0-9]{64}$/);
+ assert.deepEqual(result.body.cues.map(c=>c.text),lyricLines(result.body.lyrics));
+ assert.ok(result.body.cues.every((c,i,list)=>c.end>c.start && (!i || list[i-1].end<=c.start)));
+ assert.ok(result.body.cues[0].start>10 && result.body.cues[12].start>53 && result.body.cues[29].end<109);
  const sections=result.body.lyrics.split(/\n\n(?=\[)/).map(lyricLines);
  assert.deepEqual(sections.map(lines=>lines.length),[4,8,8,8,2]);
  assert.deepEqual(sections[1],sections[3]);

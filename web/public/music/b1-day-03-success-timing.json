@@ -1,0 +1,159 @@
+{
+  "objectKey": "music/b1/day-03/Träume warten auf mich.mp3",
+  "assignmentKey": "B1-1.3",
+  "recordingSha256": "d0ec6c5c6d42f77fb6a3527bca729c16e0f6e0e17eda6c5507647ecce7e03cfc",
+  "timingStatus": "estimated",
+  "method": "Whisper-small word timestamps; chorus/outro line boundaries mapped in recording order",
+  "cues": [
+    {
+      "text": "Ich hatte einen großen Traum,",
+      "start": 10.8,
+      "end": 13.46
+    },
+    {
+      "text": "doch viele glaubten an mich kaum.",
+      "start": 13.46,
+      "end": 15.6
+    },
+    {
+      "text": "Ich musste oft von vorne anfangen,",
+      "start": 15.6,
+      "end": 18.88
+    },
+    {
+      "text": "doch ich ließ den Kopf nicht hängen.",
+      "start": 19.04,
+      "end": 21.78
+    },
+    {
+      "text": "Wo ein Wille ist, ist auch ein Weg,",
+      "start": 24.04,
+      "end": 26.62
+    },
+    {
+      "text": "auch wenn mir vieles im Wege steht.",
+      "start": 26.86,
+      "end": 28.9
+    },
+    {
+      "text": "Ich gebe nicht auf, ich glaube an mich,",
+      "start": 28.9,
+      "end": 31.82
+    },
+    {
+      "text": "denn meine Träume warten auf mich.",
+      "start": 31.82,
+      "end": 34.58
+    },
+    {
+      "text": "Wo ein Wille ist, ist auch ein Weg,",
+      "start": 34.58,
+      "end": 37.34
+    },
+    {
+      "text": "auch wenn mir vieles im Wege steht.",
+      "start": 37.34,
+      "end": 39.24
+    },
+    {
+      "text": "Ich gebe nicht auf, ich glaube an mich,",
+      "start": 39.24,
+      "end": 42.22
+    },
+    {
+      "text": "denn meine Träume warten auf mich.",
+      "start": 42.22,
+      "end": 45.24
+    },
+    {
+      "text": "Ich ging durch Höhen und Tiefen,",
+      "start": 53.7,
+      "end": 56.9
+    },
+    {
+      "text": "während andere noch schliefen.",
+      "start": 56.9,
+      "end": 59.32
+    },
+    {
+      "text": "Ich biss die Zähne zusammen,",
+      "start": 59.32,
+      "end": 61.24
+    },
+    {
+      "text": "auch wenn neue Zweifel kamen.",
+      "start": 62.04,
+      "end": 64.68
+    },
+    {
+      "text": "Ich sprang über meinen Schatten,",
+      "start": 64.68,
+      "end": 66.8
+    },
+    {
+      "text": "statt auf bessere Zeiten zu warten.",
+      "start": 67.12,
+      "end": 69.34
+    },
+    {
+      "text": "Ich nahm mein Leben selbst in die Hand,",
+      "start": 69.34,
+      "end": 72.22
+    },
+    {
+      "text": "bis ich endlich meinen Weg fand.",
+      "start": 72.22,
+      "end": 74.94
+    },
+    {
+      "text": "Wo ein Wille ist, ist auch ein Weg,",
+      "start": 76.34,
+      "end": 78.72
+    },
+    {
+      "text": "auch wenn mir vieles im Wege steht.",
+      "start": 79.16,
+      "end": 80.98
+    },
+    {
+      "text": "Ich gebe nicht auf, ich glaube an mich,",
+      "start": 80.98,
+      "end": 84.04
+    },
+    {
+      "text": "denn meine Träume warten auf mich.",
+      "start": 84.04,
+      "end": 86.76
+    },
+    {
+      "text": "Wo ein Wille ist, ist auch ein Weg,",
+      "start": 86.76,
+      "end": 89.18
+    },
+    {
+      "text": "auch wenn mir vieles im Wege steht.",
+      "start": 89.18,
+      "end": 91.38
+    },
+    {
+      "text": "Ich gebe nicht auf, ich glaube an mich,",
+      "start": 91.38,
+      "end": 94.42
+    },
+    {
+      "text": "denn meine Träume warten auf mich.",
+      "start": 94.42,
+      "end": 97.28
+    },
+    {
+      "text": "Träume warten auf mich …",
+      "start": 99.7,
+      "end": 102.58
+    },
+    {
+      "text": "Oh, Träume warten auf mich …",
+      "start": 102.94,
+      "end": 107.64
+    }
+  ]
+}
