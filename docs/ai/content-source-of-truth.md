@@ -249,3 +249,7 @@ The Admin Day 13 presenter uses the teacher-supplied classroom recording through
 ## Kiswahili A1 Day 15 private classroom audio
 
 The Admin Day 15 presenter uses the teacher-supplied classroom recording through the fixed, staff-authenticated `/api/course-media/classroom/swahili-a1/15/audio-url` signer. The single exact object is allowlisted; scoped staff need both Teaching Slides and Kiswahili permission. The graded learner Day 15 recording, submission version and tutor key remain separate and unchanged. Deploy the signer before the Admin slide update and verify playback using scoped staff.
+
+### Kiswahili A1 guided classroom practice (Days 1–20)
+
+The Campus workbook uses `web/src/data/swahili/a1StudySupport.js` for the supplemental readings, grammar rules and practice support for the previously sparse chapters. Keep it byte-identical with Admin `src/data/swahiliA1StudySupport.js`. The supplementary questions and answer reveals are ungraded and separate from submitted Lesen/Hören responses. Existing assessed prompts, task IDs and marks remain authoritative; do not change them when updating classroom practice. Missing audio remains pending until the teacher supplies a recording.

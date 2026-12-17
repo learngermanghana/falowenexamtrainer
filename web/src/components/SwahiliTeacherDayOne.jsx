@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { collectionGroup, db, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, startAfter, where } from "../firebase";
+import { A1_STUDY_SUPPORT } from "../data/swahili/a1StudySupport.js";
 import { SWAHILI_DAY_ONE } from "../data/swahili/dayOne";
 import { SWAHILI_DAY_SIX } from "../data/swahili/daySix";
 import { canonicalSwahiliSubmission } from "../utils/swahiliReviewQueue";
 
 // Instructor-only companion to Day 1 and Lesson 6. It does not add a workbook tab.
 // Student submissions remain in their original user-owned Firestore documents.
+const DAY_ONE_GUIDE = A1_STUDY_SUPPORT[1];
 const SLIDES = [
   { title: "Somo la 1 · Alfabeti, sauti na matamshi", prompt: "Leo tunajifunza vokali, silabi na matamshi.", hint: "Introduce the learning goal; model each sound before asking students to repeat." },
   { title: "Vokali tano", prompt: "A · E · I · O · U", hint: "Students repeat forward and backward. Ask: Ni vokali gani unayosikia?" },
@@ -15,6 +17,9 @@ const SLIDES = [
   { title: "Silabi za CH", prompt: "cha · che · chi · cho · chu", hint: "Compare CH with plain consonant combinations and repeat." },
   { title: "Miunganiko ya herufi", prompt: SWAHILI_DAY_ONE.combinations.map(({ letters, word }) => letters + " — " + word).join("  |  "), hint: "Focus on ng / ng’, s / sh and t / th. Correct pronunciation gently." },
   { title: "Mkazo wa neno", prompt: SWAHILI_DAY_ONE.stress.join("  |  "), hint: "Explain that stress usually falls on the penultimate syllable." },
+  { title: DAY_ONE_GUIDE.reading.title, prompt: DAY_ONE_GUIDE.reading.paragraphs.map(p=>p.map(([sw])=>sw).join(" ")).join("\n\n"), hint: "Read with the class before opening the comprehension questions." },
+  ...DAY_ONE_GUIDE.reading.questions.map(({prompt,choices,answer})=>({title:"Kusoma · Reading",prompt:prompt+"\n"+choices.join("\n"),hint:"Answer: "+answer})),
+  ...DAY_ONE_GUIDE.grammar.map(({title,rule,examples,question,answer})=>({title,prompt:rule+"\n"+examples.map(e=>e.swahili+" · "+e.english).join("\n"),hint:question+" — "+answer})),
   { title: "Mazoezi ya kuzungumza", prompt: "A · E · I · O · U\nba · be · bi · bo · bu\nchai · shule · nyanya · ng’ombe", hint: "Pair work: one student reads, the other repeats. Switch roles." },
   { title: "Kusikiliza · mazoezi ya mwalimu", prompt: "Sikiliza neno, kisha chagua vokali.", hint: "Teacher reads: " + SWAHILI_DAY_ONE.listening.map(x => x.word).join(", ") + ". Recorded audio is not yet available." },
   { title: "Kazi ya nyumbani", prompt: "Teil 2 · Kuandika\nTeil 3 · Kusoma\nSubmit · Wasilisha", hint: "Students complete writing and reading in the course book, then submit." },
