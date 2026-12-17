@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { A1_GRAMMAR_NOTES } from "../data/swahili/a1GrammarNotes.js";
+import { GrammarRuleCheck } from "./SwahiliA1StudySupport";
 import { MGAHAWANI_GRAMMAR } from "../data/swahili/mgahawaniGrammarAndSong";
 import { SWAHILI_DAY_SIX } from "../data/swahili/daySix";
 import SwahiliDictionary from "./SwahiliDictionary";
@@ -26,18 +28,6 @@ function Subtopic({ title, explanation, example, columns, rows }) {
 }
 
 
-// These English study guides restate the examples already present in the
-// teacher's seven grammar topics; they do not replace any source material.
-const STUDY_GUIDES = {
-  polite: { rule:"Use Naomba or Ninaomba to make a polite request at the restaurant.", example:"Naomba wali na samaki.", translation:"Rice and fish, please.", explanation:"Naomba introduces what you would like. Add tafadhali for extra politeness." },
-  persons: { rule:"The pronoun identifies who is speaking or being discussed.", example:"Mimi ninataka wali.", translation:"I want rice.", explanation:"Mimi = I, wewe = you, yeye = he/she, sisi = we, ninyi = you (plural), wao = they. The verb prefix also identifies the person." },
-  present: { rule:"Affirmative: subject prefix + -na- + -taka. Negative: use the negative person prefix and -taki.", example:"Mimi ninataka wali. / Mimi sitaki wali.", translation:"I want rice. / I do not want rice.", explanation:"The -na- present marker disappears in this regular present-tense negative, and final -a changes to -i." },
-  questions: { rule:"Use Mna…? to ask restaurant staff what they have, and ngapi to ask the amount.", example:"Jumla ni shilingi ngapi?", translation:"How much is the total?", explanation:"Jumla = total, shilingi = shillings, ngapi = how much/how many." },
-  numbers: { rule:"Elfu means thousand, mia means hundred; the price follows shilingi.", example:"Jumla ni shilingi elfu tano.", translation:"The total is five thousand shillings.", explanation:"This is a practice price from the notes, not a real restaurant price." },
-  agreement: { rule:"For numerals such as two, agree with the noun class and place the number after the noun.", example:"Naomba vikombe viwili vya chai.", translation:"Two cups of tea, please.", explanation:"Vikombe, viwili, and vya all carry the VI-class agreement." },
-  locative: { rule:"Add -ni to a suitable common noun to describe a place or destination.", example:"Ninakula mgahawani.", translation:"I am eating at the restaurant.", explanation:"Mgahawa means restaurant. Mgahawani expresses being at or going to the restaurant, depending on the verb." },
-};
-
 function VerbBreakdown() {
   return <div className="mgahawani-grammar__verb-breakdown" aria-label="Colour-coded present-tense verb formation">
     <h4>Build the verb · Tengeneza kitenzi</h4>
@@ -60,6 +50,7 @@ function VerbBreakdown() {
 }
 
 export default function MgahawaniGrammar() {
+  const notes = A1_GRAMMAR_NOTES[6];
   const [openChapter, setOpenChapter] = useState("polite");
   const chooseChapter = (id) => setOpenChapter(current => current === id ? null : id);
   return <section className="swahili-book__card swahili-book__activity mgahawani-grammar" aria-label="Grammar">
@@ -83,18 +74,18 @@ export default function MgahawaniGrammar() {
       <span lang="en">Rice and fish, please.</span>
     </div>
     <p className="swahili-book__small">Choose a topic to see its rule, example, explanation and one quick practice question. Only one topic stays open at a time. All original teacher notes and tables remain available.</p>
-    {MGAHAWANI_GRAMMAR.chapters.map((chapter, index) =>
+    {notes.map((note, index) => { const chapter = note.reference; return (
       <details className="mgahawani-grammar__chapter" id={"mgahawani-grammar-" + chapter.id} key={chapter.id} open={openChapter === chapter.id}>
         <summary onClick={event => { event.preventDefault(); chooseChapter(chapter.id); }}>
           <span className="mgahawani-grammar__number">{chapter.number}</span>
-          <span className="mgahawani-grammar__chapter-label"><strong>{chapter.title}</strong><small>{chapter.sw}</small></span>
+          <span className="mgahawani-grammar__chapter-label"><strong>{note.title}</strong><small>{chapter.sw}</small></span>
           <span className="mgahawani-grammar__toggle" aria-hidden="true">⌄</span>
         </summary>
         <div className="mgahawani-grammar__chapter-body">
           <div className="mgahawani-grammar__rule-example">
-            <div><span className="mgahawani-grammar__eyebrow">Rule</span><p>{STUDY_GUIDES[chapter.id].rule}</p></div>
-            <div><span className="mgahawani-grammar__eyebrow">Example</span><p className="mgahawani-grammar__model">{STUDY_GUIDES[chapter.id].example}</p><p lang="en" className="mgahawani-grammar__translation">{STUDY_GUIDES[chapter.id].translation}</p></div>
-            <div><span className="mgahawani-grammar__eyebrow">English explanation</span><p>{STUDY_GUIDES[chapter.id].explanation}</p></div>
+            <div><span className="mgahawani-grammar__eyebrow">Rule</span><p>{note.rule}</p></div>
+            <div><span className="mgahawani-grammar__eyebrow">Example</span><p className="mgahawani-grammar__model" style={{whiteSpace:"pre-line"}}>{note.body}</p></div>
+            <div><span className="mgahawani-grammar__eyebrow">English explanation</span><p style={{whiteSpace:"pre-line"}} lang="en">{note.english}</p></div>
           </div>
           <div className="mgahawani-grammar__source-explanation"><strong>Detailed grammar note</strong><p>{chapter.explanation}</p></div>
           {chapter.id === "present" && <VerbBreakdown />}
@@ -104,6 +95,7 @@ export default function MgahawaniGrammar() {
           <Subtopic title={chapter.negativeTitle} explanation={chapter.negativeExplanation}
             example={chapter.negativeExamples} columns={chapter.negativeColumns} rows={chapter.negativeRows} />
           {chapter.note && <p className="mgahawani-grammar__tip"><strong>Remember:</strong> {chapter.note}</p>}
+          <GrammarRuleCheck question={note.question} answer={note.answer} />
           <GrammarSelfCheck questionId={"mgahawani-check-" + chapter.id} item={MGAHAWANI_GRAMMAR_CHECKS[chapter.id]} />
           <div className="mgahawani-grammar__chapter-footer">
             <span>Topic {chapter.number} of {MGAHAWANI_GRAMMAR.chapters.length}</span>
@@ -115,7 +107,7 @@ export default function MgahawaniGrammar() {
           </div>
         </div>
       </details>
-    )}
+    ); })}
     <MgahawaniRestaurantChallenge />
     <section className="mgahawani-grammar__dialogue" aria-labelledby="mgahawani-model-dialogue">
       <p className="mgahawani-grammar__eyebrow">Use it in context</p>

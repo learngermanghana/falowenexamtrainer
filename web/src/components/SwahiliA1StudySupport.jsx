@@ -1,26 +1,33 @@
 import React from "react";
+import { A1_GRAMMAR_NOTES } from "../data/swahili/a1GrammarNotes.js";
 import { A1_STUDY_SUPPORT } from "../data/swahili/a1StudySupport.js";
 
 export function GrammarRuleCheck({ question, answer }) {
   if (!question || !answer) return null;
   return <details className="swahili-book__tile">
-    <summary>Jaribu · {question}</summary>
-    <p lang="sw"><strong>{answer}</strong></p>
+    <summary style={{whiteSpace:"pre-line"}}>Jaribu · {question}</summary>
+    <p lang="sw" style={{whiteSpace:"pre-line"}}><strong>{answer}</strong></p>
   </details>;
 }
 
-export function A1StudyGrammar({ day }) {
-  const pack = A1_STUDY_SUPPORT[day];
-  if (!pack) return null;
+// Grammar models in the workbook and classroom presenter come from the same document.
+export function A1GrammarNote({ note }) {
   return <section className="swahili-book__activity">
-    <h2>Sarufi · Building sentences</h2>
-    {pack.grammar.map(({ title, rule, examples, question, answer }) => <section key={title} className="swahili-book__activity">
-      <h3>{title}</h3><p>{rule}</p>
-      <div className="swahili-book__grid">{examples.map(({swahili, english}) => <div key={swahili} className="swahili-book__tile">
-        <strong lang="sw">{swahili}</strong><div className="swahili-book__small">{english}</div>
-      </div>)}</div>
-      <GrammarRuleCheck question={question} answer={answer} />
-    </section>)}
+    <h3>{note.title}</h3>
+    <p>{note.rule}</p>
+    <div className="swahili-book__tile">
+      {note.body.split("\n").map((line,i) => <p key={i} lang="sw"><strong>{line}</strong></p>)}
+      <p className="swahili-book__small" lang="en" style={{whiteSpace:"pre-line"}}>{note.english}</p>
+    </div>
+    <GrammarRuleCheck question={note.question} answer={note.answer} />
+  </section>;
+}
+
+export function A1StudyGrammar({ day }) {
+  const notes = A1_GRAMMAR_NOTES[day];
+  if (!notes) return null;
+  return <section className="swahili-book__activity" aria-label="Classroom grammar notes">
+    {notes.map(note => <A1GrammarNote key={note.title} note={note} />)}
   </section>;
 }
 
