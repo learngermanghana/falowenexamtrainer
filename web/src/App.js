@@ -32,6 +32,7 @@ import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./com
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import ClaudeConnectPage from "./components/ClaudeConnectPage";
+import GeminiConnectPage from "./components/GeminiConnectPage";
 import CampusMusicPage from "./components/CampusMusicPage";
 import { selfStudyCampusPath } from "./utils/selfStudyExtension";
 import { campusTuitionRecovery } from "./utils/levelUpgradeBilling";
@@ -557,6 +558,12 @@ function App() {
       renderSignup={(quote, onLogin, onBack) => <SignUpPage courseDiscount={quote} onLogin={onLogin} onBack={onBack} />}
       renderLogin={(onSignup, onBack) => <AuthGate initialMode="login" onBack={onBack} onSwitchToSignup={onSignup} />}
       onExit={() => { setAuthMode("landing"); navigate("/", { replace: true }); }} />;
+  }
+
+  if (/^\/gemini\/connect\/?$/.test(location.pathname)) {
+    return user
+      ? <GeminiConnectPage user={user} search={location.search} />
+      : <AuthGate initialMode="login" onBack={() => navigate("/")} onSwitchToSignup={() => navigate("/signup")} />;
   }
 
   if (/^\/claude\/connect\/?$/.test(location.pathname)) {

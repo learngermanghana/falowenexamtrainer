@@ -16,7 +16,7 @@ const { registerBookCommerceRoutes, processBookWebhook } = require("./bookCommer
 const { registerLiveSpeakRoutes } = require("./liveSpeak");
 const { registerStaffSpeakingReviewRoutes } = require("./staffSpeakingReview");
 const { getScoresForStudent } = require("./scoresSheet");
-const { makeRouter: makeChatGPTCompanionRouter, makeClaudeRouter } = require("./chatgptCompanion");
+const { makeRouter: makeChatGPTCompanionRouter, makeClaudeRouter, makeGeminiRouter } = require("./chatgptCompanion");
 const { getCanonicalTutorAssignmentSet } = require("./routes/scoresSummaryCoursePlan");
 
 const DEFAULT_TUITION_CURRENCY = "GHS";
@@ -43,6 +43,7 @@ registerSignupDuplicateReviewRoutes(app, { admin });
 // ChatGPT learning companion uses its own scoped, read-only OAuth flow.
 app.use("/chatgpt", makeChatGPTCompanionRouter(admin));
 app.use("/claude", makeClaudeRouter(admin));
+app.use("/gemini", makeGeminiRouter(admin));
 
 const roundMoney = (value) =>
   Math.round((Number(value) + Number.EPSILON) * 100) / 100;
