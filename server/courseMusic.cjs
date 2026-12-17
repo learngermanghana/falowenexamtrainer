@@ -248,6 +248,7 @@ const CLASSROOM_RECORDINGS = Object.freeze({
   'A2-17': Object.freeze({ id: 'a2-17-classroom', key: 'a2/day-17/apotheken-detektiv.mp3' }),
   'A2-26': Object.freeze({ id: 'a2-26-classroom', key: 'a2/day-26/gefuhle-beschreiben.mp3' }),
   'A2-28': Object.freeze({ id: 'a2-28-classroom', key: 'a2/day-28/uber-die-zukunft-sprechen.mp3' }),
+  'SWAHILI-A1-13': Object.freeze({ id: 'swahili-a1-day13-routine-classroom', key: 'swahili/A1/day-13/swahili-a1-day-13-kutaja-saa-na-shughuli-za-kila-siku.mp3' }),
   'SWAHILI-B1-28': Object.freeze({ id: 'swahili-b1-day28-kutunza-classroom', key: 'swahili/B1/day-28/swahili-listening kuntasa.mp3' }),
   'SWAHILI-B1-27': Object.freeze({ id: 'swahili-b1-day27-kutunza-classroom', key: 'swahili/B1/day-27/kuntunza.mp3' }),
   'SWAHILI-B1-26': Object.freeze({ id: 'swahili-b1-day26-safari-classroom', key: 'swahili/B1/day-26/swahili-listening matitizo.mp3' }),
@@ -294,11 +295,11 @@ function createClassroomRecordingPathHandler(options = {}) {
   return createMusicHandler({ ...options,
     isAuthorized: options.isAuthorized || ((account, env, req) => {
       const path = new URL(req.url, 'https://www.falowen.app').pathname;
-      return isClassroomStaff(account, env, path.startsWith('/course-media/classroom/swahili-b1/') ? 'swahili' : 'german');
+      return isClassroomStaff(account, env, /^\/course-media\/classroom\/swahili-(?:a1|b1)\//.test(path) ? 'swahili' : 'german');
     }),
     prepare: async (req, env) => {
     const url = new URL(req.url, 'https://www.falowen.app');
-    const match = url.pathname.match(/^\/course-media\/classroom\/(a2|b1|swahili-b1)\/([1-9][0-9]?)\/audio-url$/);
+    const match = url.pathname.match(/^\/course-media\/classroom\/(a2|b1|swahili-a1|swahili-b1)\/([1-9][0-9]?)\/audio-url$/);
     const lookupKey = match ? match[1].toUpperCase() + '-' + Number(match[2]) : '';
     const recording = Object.hasOwn(CLASSROOM_RECORDINGS, lookupKey) ? CLASSROOM_RECORDINGS[lookupKey] : null;
     if (!recording) throw Object.assign(new Error('Classroom recording is not registered.'), {status:404});
@@ -312,7 +313,7 @@ function createClassroomAudioHandler(options = {}) {
   return createMusicHandler({ ...options,
     isAuthorized: options.isAuthorized || ((account, env, req) => {
       const level = new URL(req.url, 'https://www.falowen.app').searchParams.get('level');
-      return isClassroomStaff(account, env, level === 'SWAHILI-B1' ? 'swahili' : 'german');
+      return isClassroomStaff(account, env, ['SWAHILI-A1','SWAHILI-B1'].includes(level) ? 'swahili' : 'german');
     }),
     prepare: async (req, env) => {
     const params = new URL(req.url, 'https://www.falowen.app').searchParams;
@@ -320,7 +321,7 @@ function createClassroomAudioHandler(options = {}) {
     const dayText = params.get('day') || '';
     const key = params.get('key') || '';
     const day = Number(dayText);
-    const lookupKey = /^(A2|B1|SWAHILI-B1)$/.test(level) && /^[1-9][0-9]?$/.test(dayText)
+    const lookupKey = /^(A2|B1|SWAHILI-A1|SWAHILI-B1)$/.test(level) && /^[1-9][0-9]?$/.test(dayText)
       ? `${level}-${day}` : '';
     const recording = Object.hasOwn(CLASSROOM_RECORDINGS, lookupKey) ? CLASSROOM_RECORDINGS[lookupKey] : null;
     if (!recording || key !== recording.key) {

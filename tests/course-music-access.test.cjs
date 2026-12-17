@@ -331,3 +331,32 @@ test('B1 Day 28 climate-friendly classroom Hören signs only its exact staff-app
  assert.equal(legacyResult.code,400,'legacy A2 playback must not expose B1 Day 28');
  assert.throws(()=>signTrack('b1-day28-klimafreundlich-leben',env),/Unknown/,'not part of the public music library');
 });
+
+test('Swahili A1 Day 13 classroom recording is available only to authorized teaching staff', async () => {
+ const {createClassroomRecordingPathHandler,createClassroomAudioHandler}=require('../server/courseMusic.cjs');
+ const key='swahili/A1/day-13/swahili-a1-day-13-kutaja-saa-na-shughuli-za-kila-siku.mp3';
+ const path='/course-media/classroom/swahili-a1/13/audio-url';
+ const staff={staff:true,staffPages:['teaching-slides'],staffLanguages:['swahili']};
+ const query=(requested=key,day=13)=>'/course-media/classroom/audio-url?'+new URLSearchParams({level:'SWAHILI-A1',day:String(day),key:requested});
+ async function request(factory,url,claims,token=true) {
+  const res=response();
+  await factory({env,fetchImpl:async()=>({ok:true,json:async()=>({users:[{localId:'test',customAttributes:JSON.stringify(claims)}]})})})({method:'GET',url,headers:token?{authorization:'Bearer test',origin:'https://admin.falowen.app'}:{}},res);
+  return res;
+ }
+ for (const [factory,url] of [[createClassroomRecordingPathHandler,path],[createClassroomAudioHandler,query()]]) {
+  for (const claims of [staff,{admin:true}]) {
+   const res=await request(factory,url,claims);
+   assert.equal(res.code,200);
+   assert.equal(decodeURIComponent(new URL(res.body.url).pathname),'/'+key);
+   assert.equal(res.headers['Cache-Control'],'private, no-store');
+  }
+  for (const claims of [{},{...staff,staffLanguages:['german']},{...staff,staffPages:['attendance']}]) assert.equal((await request(factory,url,claims)).code,403);
+  assert.equal((await request(factory,url,staff,false)).code,401);
+ }
+ assert.equal((await request(createClassroomRecordingPathHandler,path+'?key=other.mp3',staff)).code,400);
+ assert.equal((await request(createClassroomRecordingPathHandler,path.replace('/13/','/12/'),staff)).code,404);
+ assert.equal((await request(createClassroomAudioHandler,query('other.mp3'),staff)).code,400);
+ assert.equal((await request(createClassroomAudioHandler,query(key,12),staff)).code,400);
+ assert.throws(()=>signTrack('swahili-a1-day13-routine-classroom',env),/Unknown/);
+ assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname,'../api/index.js'),'utf8'), /a2\|b1\|swahili-a1\|swahili-b1/);
+});
