@@ -1347,6 +1347,8 @@ function makeRouter(admin, { claudePilot = false } = {}) {
       return res.status(400).json({ jsonrpc: "2.0", id: message?.id ?? null, error: { code: -32600, message: "Invalid Request" } });
     }
     const id = message.id ?? null;
+    if (!claudePilot && (message.method === "notifications/initialized" ||
+        (message.method.startsWith("notifications/") && id === null))) return res.status(202).end();
     let claudeSession;
     let claudeStudent;
     let claudeTools;
