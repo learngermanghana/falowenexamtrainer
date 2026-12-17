@@ -614,6 +614,25 @@
       "autoDiscovered": true
     },
     {
+      "id": "r2-c1-day-06-b64_R2VzdW5kaGVpdCB6w6RobHQgYXVjaCBtb3JnZW4ubXAz",
+      "title": "Gesundheit zählt auch morgen",
+      "level": "C1",
+      "day": 6,
+      "assignmentKey": "C1-2.1",
+      "topic": "Gesundheit und Lebensstil",
+      "type": "Learning song",
+      "genre": "",
+      "language": "German",
+      "audioUrl": "https://www.falowen.app/api/music?track=r2-c1-day-06-b64_R2VzdW5kaGVpdCB6w6RobHQgYXVjaCBtb3JnZW4ubXAz",
+      "featured": false,
+      "attendance": true,
+      "coursebook": true,
+      "slides": true,
+      "objectKey": "music/c1/day-06/Gesundheit zählt auch morgen.mp3",
+      "approved": true,
+      "autoDiscovered": true
+    },
+    {
       "id": "r2-c1-day-02-b64_Wndpc2NoZW4gYWxsZW4gVWZlcm4ubXAz",
       "title": "Zwischen allen Ufern",
       "level": "C1",

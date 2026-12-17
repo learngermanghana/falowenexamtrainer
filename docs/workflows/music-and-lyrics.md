@@ -405,3 +405,12 @@ remains tied to the same German text. The public song and Admin Music slide
 consume the existing lyrics API. Separately, the exact teacher-uploaded Day
 3 Hören MP3 is available only via the staff classroom signer and does not
 replace or regrade the learner workbook exercise.
+
+## C1 Day 6 · Gesundheit zählt auch morgen
+
+The Falowen Music catalogue and the optional C1 Day 6 workbook Music tab
+use `music/c1/day-06/Gesundheit zählt auch morgen.mp3`. Its 21 lyric lines
+match the teacher's supplied text and the MP3's embedded lyrics. They are
+shown as an untimed reference: the metadata match does not verify sung word
+timing. Admin uses the same recording for its optional music slide.
+Workbook Hören, answers, and grading do not change.

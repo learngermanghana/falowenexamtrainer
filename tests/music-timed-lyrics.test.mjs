@@ -166,3 +166,24 @@ test('B1 Day 3 lyrics API returns bilingual reference with recording-specific es
  assert.doesNotMatch(result.body.lyrics,/Meine Mühe/);
  assert.deepEqual(result.body.englishTranslation.lines.map(line=>line.de),lyricLines(result.body.lyrics));
 });
+
+test('C1 Day 6 selects the published health song and returns its exact untimed reference lyrics', async () => {
+ const key='music/c1/day-06/Gesundheit zählt auch morgen.mp3';
+ const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
+ const {tracks}=require('../web/public/music/catalog.json');
+ const track=tracks.find(t=>t.level==='C1' && t.day===6);
+ assert.equal(track.objectKey,key);
+ assert.equal(track.assignmentKey,'C1-2.1');
+ assert.equal(track.coursebook,true);
+ assert.equal(musicTrackFromKey(key).id,track.id);
+ assert.equal(musicKeyFromAutoId(track.id),key);
+ const response=res();
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:track.id}},response);
+ assert.equal(response.code,200);
+ assert.equal(response.body.objectKey,key);
+ assert.equal(response.body.referenceOnly,true);
+ assert.equal(lyricLines(response.body.lyrics).length,21);
+ assert.match(response.body.lyrics,/\(Genau da\.\)/);
+ assert.match(response.body.lyrics,/Bedingungen verwandeln\.$/);
+ assert.deepEqual(response.body.cues,[]);
+});
