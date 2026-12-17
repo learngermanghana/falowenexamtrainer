@@ -1,5 +1,5 @@
 import React from "react";
-import {render,screen,fireEvent} from "@testing-library/react";
+import {render,screen,fireEvent,within} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
@@ -283,7 +283,7 @@ test("the focused B1 story records its choices and awards participation at the d
  expect(screen.getByText("Anna möchte über eure Zukunft sprechen.")).toBeVisible();
  click("Weiter");
  click("Ich würde zuerst selbstständiger werden.");
- expect(screen.getByText("Eine eigene Wohnung wäre ein guter Anfang.")).toBeVisible();
+ expect(within(screen.getByRole("region",{name:"Deine Antwort"})).getByText(/Eine eigene Wohnung wäre ein guter Anfang\./)).toBeVisible();
  click("Weiter");
  click("Eigene Wohnung");
  expect(localStorage.getItem("falowen:city:v1:one:rewards:v1:B1:1")).toBeNull();
