@@ -795,6 +795,7 @@ export const AuthProvider = ({ children }) => {
         initialPaymentAmount: profile.initialPaymentAmount ?? 0,
         tuitionFee: profile.tuitionFee ?? null,
         balanceDue: profile.balanceDue ?? null,
+        ...(profile.signupPriceType === "promotion" && !universityInvitation ? { signupPriceType: "promotion" } : {}),
         paymentStatus: universityInvitation ? "exempt_pending" : (profile.paymentStatus || "pending"),
         paystackLink: profile.paystackLink || "",
         paymentIntentAmount: profile.paymentIntentAmount ?? null,

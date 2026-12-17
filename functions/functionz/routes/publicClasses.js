@@ -1,4 +1,5 @@
 const admin = require("firebase-admin");
+const { readCoursePricing, presentPricing } = require("../coursePricing");
 
 const TUITION = { A1: 3000, A2: 3000, B1: 3000, B2: 3000, C1: 3000 };
 const SESSIONS = { A1: 24, A2: 28, B1: 28, B2: 28, C1: 28 };
@@ -149,7 +150,15 @@ function publicGermanTuition(level) {
 async function publicClassesHandler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
-    const classes = await loadOpenPublicClasses();
+    const [classes, config] = await Promise.all([loadOpenPublicClasses(), readCoursePricing(admin.firestore())]);
+    const pricing = presentPricing(config);
+    const projected = classes.map(course => {
+      const program = course.language === "Swahili" ? "swahili" : "german";
+      const price = pricing.courses[program + ":" + course.level];
+      return pricing.configured && price
+        ? { ...course, tuitionGhs: price.total, coursePrice: price, centralPricing: true }
+        : course;
+    });
 
     // Live Classes updates must appear immediately. Do not allow the browser,
     // Vercel edge cache, or another CDN to serve an older class catalogue.
@@ -160,8 +169,9 @@ async function publicClassesHandler(req, res) {
     res.setHeader("Expires", "0");
 
     return res.status(200).json({
-      classes: classes.filter((course) => course.language !== "Swahili"),
-      swahiliClasses: classes.filter((course) => course.language === "Swahili"),
+      classes: projected.filter((course) => course.language !== "Swahili"),
+      swahiliClasses: projected.filter((course) => course.language === "Swahili"),
+      pricing,
       source: "firestore",
       generatedAt: new Date().toISOString(),
     });

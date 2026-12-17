@@ -11,6 +11,9 @@ import { classCatalog } from "../data/classCatalog";
 import { findPublicClassName, loadPublicClasses, publicClassLabel } from "../services/publicClassCatalogService";
 import { computeTuitionStatus, paystackLinkForLevel } from "../data/levelFees";
 import { buildPaystackCheckoutLink } from "../lib/paystack";
+import { auth } from "../firebase";
+import { startTuitionPaystackCheckout } from "../lib/onboardingPaystackCheckout";
+import { ghanaPriceDate, loadCoursePricing, signupCoursePrice, useCoursePricing } from "../services/coursePricing";
 import { loadPreferredClass, savePreferredClass } from "../services/classSelectionStorage";
 import TuitionStatusCard from "./TuitionStatusCard";
 import { isPaymentsEnabled } from "../lib/featureFlags";
@@ -183,6 +186,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   const selectedLevel = universityInvitation?.level || courseDiscount?.level || (isSwahili ? "A1" : germanLevel);
   const selectedClass = isSwahili ? "" : germanClass;
   const paymentOption = isSwahili || courseDiscount ? "trial" : germanPayment;
+  const availablePricing = useCoursePricing();
+  const [reviewPricing, setReviewPricing] = useState(null);
+  useEffect(() => { setReviewPricing(null); }, [availablePricing]);
+  const pricing = reviewPricing ?? availablePricing;
+  const signupPrice = !independentCourse && !universityInvitation
+    ? signupCoursePrice(pricing, program, selectedLevel, Boolean(courseDiscount)) : null;
   const [publicClasses, setPublicClasses] = useState([]);
   const [publicClassesLoaded, setPublicClassesLoaded] = useState(false);
   const [classReload, setClassReload] = useState(0);
@@ -306,8 +315,8 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
   }, [isSwahili, independentCourse, publicClassesLoaded, publicClasses, filteredClassOptions, classSelectionValid, selectedClass, recommendedClass]);
 
   const tuitionFeeForLevel = useMemo(
-    () => computeTuitionStatus({ level: selectedLevel, paidAmount: 0 }).tuitionFee,
-    [selectedLevel]
+    () => signupPrice?.total ?? computeTuitionStatus({ level: selectedLevel, paidAmount: 0 }).tuitionFee,
+    [selectedLevel, signupPrice?.total]
   );
 
   const inputStyle = { ...styles.textArea, minHeight: "auto", height: 46 };
@@ -424,11 +433,12 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
     };
   };
 
-  const initialPaymentAmount = paymentOption === "trial" ? 0 : paymentOption === "part" ? MIN_INITIAL_PAYMENT : tuitionFeeForLevel;
+  const initialPaymentAmount = paymentOption === "trial" ? 0 : paymentOption === "part" ? Math.min(MIN_INITIAL_PAYMENT, tuitionFeeForLevel) : tuitionFeeForLevel;
 
   const tuitionSummary = computeTuitionStatus({
     level: selectedLevel,
     paidAmount: 0,
+    tuitionFee: signupPrice?.total,
   });
 
   const registrationChecks = [
@@ -468,7 +478,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       validationIssues.initialPaymentAmount = "Initial payment cannot be negative. Remove the minus sign and try again.";
     }
 
-    if (!independentCourse && paymentOption !== "trial" && (!numericInitialPayment || numericInitialPayment < MIN_INITIAL_PAYMENT)) {
+    if (!independentCourse && paymentOption !== "trial" && (!numericInitialPayment || (numericInitialPayment < MIN_INITIAL_PAYMENT && paymentOption !== "full" && numericInitialPayment !== tuitionFeeForLevel))) {
       validationIssues.initialPaymentAmount = `Enter ${formatMoney(
         MIN_INITIAL_PAYMENT
       )} or more to reserve your class.`;
@@ -554,20 +564,39 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         window.location.assign(receipt.trial ? "/exams/mocks" : "/mock/payment");
         return;
       }
-      const tuitionFee = isSwahili ? null : tuitionSummary.tuitionFee;
+      let confirmedPricing = pricing;
+      if (!universityInvitation) {
+        try {
+          confirmedPricing = await loadCoursePricing();
+        } catch (error) {
+          if (pricing?.configured) throw error;
+        }
+        const confirmedPrice = signupCoursePrice(confirmedPricing, program, selectedLevel, Boolean(courseDiscount));
+        const priorTotal = signupPrice?.total ?? (isSwahili ? null : tuitionFeeForLevel);
+        const currentTotal = confirmedPrice?.total ?? (isSwahili ? null : computeTuitionStatus({ level: selectedLevel }).tuitionFee);
+        if (currentTotal !== priorTotal || (confirmedPrice?.percent ?? 0) !== (signupPrice?.percent ?? 0)) {
+          setReviewPricing(confirmedPricing);
+          setAuthError("Course pricing changed. Review the current tuition before continuing.");
+          setStep(2);
+          return;
+        }
+      }
+      const tuitionFee = isSwahili ? signupPrice?.total ?? null : tuitionSummary.tuitionFee;
+      const managedPrice = confirmedPricing?.configured && !universityInvitation;
+      const appliedPromotion = signupPrice?.percent > 0;
       // IMPORTANT: don't mark money as paid until the Paystack webhook confirms it.
       const intendedPaymentAmount = paymentOption === "trial"
         ? 0
         : Math.max(Number(numericInitialPayment) || 0, 0);
       const paidAmount = 0;
-      const balanceDue = isSwahili ? null : Math.max(Number(tuitionFee) || 0, 0);
+      const balanceDue = tuitionFee == null ? null : Math.max(Number(tuitionFee) || 0, 0);
       const paymentStatus = "pending";
       const studentCode = generateStudentCode({ name: cleanedName });
       // Store the base Paystack link, but create the actual checkout URL on-demand
       // via the backend so we can validate amounts and attach clear metadata.
-      const paystackLink = isSwahili ? "" : paystackLinkForLevel(selectedLevel);
+      const paystackLink = isSwahili || managedPrice ? "" : paystackLinkForLevel(selectedLevel);
       const immediateCheckoutLink =
-        paymentOption !== "trial" && paymentsEnabled
+        paymentOption !== "trial" && paymentsEnabled && !managedPrice
           ? buildPaystackCheckoutLink({
               baseLink: paystackLink,
               amount: intendedPaymentAmount,
@@ -605,6 +634,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
         initialPaymentAmount: paidAmount,
         tuitionFee,
         balanceDue,
+        ...(appliedPromotion ? { signupPriceType: "promotion" } : {}),
         paymentStatus,
         paystackLink,
         paymentIntentAmount: intendedPaymentAmount || null,
@@ -644,6 +674,19 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
       savePreferredClass(selectedClass);
       rememberStudentCodeForEmail(cleanedEmail, studentCode);
       const balanceText = balanceDue > 0 ? ` Your tuition balance is ${formatMoney(balanceDue)}.` : "";
+      if (managedPrice && paymentsEnabled && paymentOption !== "trial") {
+        try {
+          const checkout = await startTuitionPaystackCheckout({
+            amount: intendedPaymentAmount,
+            studentProfile: { studentCode: signupReceipt?.studentCode || studentCode },
+            idToken: await auth.currentUser?.getIdToken(),
+          });
+          window.location.assign(checkout);
+          return;
+        } catch {
+          showToast("Account created. Open Account & Billing to retry checkout.", "warning");
+        }
+      }
       if (immediateCheckoutLink) {
         showToast("Account created. Opening secure Paystack checkout…", "success");
         window.location.assign(immediateCheckoutLink);
@@ -967,8 +1010,15 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
           {requestBothPrograms && !universityInvitation && !courseDiscount && (
             <p style={styles.helperText} role="status">{t("enrollmentRequest.signupNotice")}</p>
           )}
+          {signupPrice?.percent > 0 && <p role="status" style={styles.helperText}>
+            <strong>{signupPrice.percent}% off new course signup</strong>{" · "}
+            <s>{formatMoney(signupPrice.original)}</s>{" "}<strong>{formatMoney(signupPrice.total)}</strong>
+            {" · "}Ends {ghanaPriceDate(signupPrice.endsAt)} Ghana time. No code needed.
+          </p>}
           {isSwahili ? (
-            universityInvitation ? null : <p style={styles.helperText}>{t("signup.swahiliTrial")}</p>
+            universityInvitation ? null : <p style={styles.helperText}>{t("signup.swahiliTrial")}
+              {signupPrice && !signupPrice.percent && <> Tuition: <strong>{formatMoney(signupPrice.total)}</strong>.</>}
+            </p>
           ) : <>
           <label htmlFor="signup-selectedLevel" style={styles.label}>{t("signupPage.fields.currentLevel")}</label>
           <select
@@ -1120,7 +1170,7 @@ const SignUpPage = ({ onLogin, onBack, onAccountCreated, initialProgram, invitat
                 title: t("signupDetails.partFeeTitle", { amount: `${formatMoney(MIN_INITIAL_PAYMENT)}${indicativeCurrencyText(MIN_INITIAL_PAYMENT, fxQuote) ? ` (${indicativeCurrencyText(MIN_INITIAL_PAYMENT, fxQuote)})` : ""}` }),
                 copy: t("signupDetails.partFeeDescription"),
               },
-            ].map((option) => {
+            ].filter(option => option.value !== "part" || tuitionFeeForLevel > MIN_INITIAL_PAYMENT).map((option) => {
               const selected = paymentOption === option.value;
               return (
                 <button

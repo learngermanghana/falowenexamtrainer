@@ -536,6 +536,34 @@ service cloud.firestore {
           (get(permit).data.studentCode == '' && studentId == request.auth.uid)));
     }
 
+    // Price cells are written only by the authenticated pricing API. Rules use
+    // the same pre-rounded GHS amounts and the server clock, not browser time.
+    match /coursePricing/{key} { allow read, write: if false; }
+
+    function validConfiguredTuition() {
+      let ref = /databases/$(database)/documents/coursePricing/current;
+      let data = request.resource.data;
+      let kind = data.get('signupPriceType', '');
+      return data.get('registrationSource', '') == 'university-invite' ? kind == '' :
+        (!exists(ref) ? kind == '' : matchesConfiguredTuition(get(ref).data, data, kind));
+    }
+
+    function matchesConfiguredTuition(config, data, kind) {
+      let key = data.get('program', 'german') + ':' + data.get('level', '');
+      let price = config.entries.get(key, {});
+      let base = price.get('base', null);
+      let total = price.get('discounted', null);
+      let matchesWindow = config.enabled == true &&
+        request.time.toMillis() >= config.startsAtMs && request.time.toMillis() < config.endsAtMs;
+      let tuition = data.get('tuitionFee', null);
+      // Base price is intentionally still accepted for individual signup links.
+      // It cannot be cheaper than the current promotion or stacked with it.
+      return data.get('tuitionCurrency', 'GHS') == 'GHS' &&
+        data.get('balanceDue', null) == tuition && data.get('balance', null) == null &&
+        ((kind == '' && tuition == base) ||
+          (kind == 'promotion' && base != null && total < base && matchesWindow && tuition == total));
+    }
+
     match /students/{studentId} {
       // Recovery may look up a missing UID document before querying the legacy
       // student-code profile. Only the root profile is readable while paused.
@@ -545,6 +573,7 @@ service cloud.firestore {
         && (!existsAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)) ||
           getAfter(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid)).data.status == 'approved')
         && validSignupTrialPermit(studentId)
+        && validConfiguredTuition()
         && request.resource.data.get('role', 'student') == 'student'
         && request.resource.data.get('isTutor', false) == false
         && request.resource.data.get('paymentStatus', 'pending') in ['pending', 'exempt_pending']
@@ -577,7 +606,7 @@ service cloud.firestore {
           || studentId == request.auth.uid
           || (resource.data.get('uid', '') == '' && resource.data.get('email', '') == request.auth.token.email))
         && (!isExamOnly() || resource.data.get('uid', '') == request.auth.uid)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'role', 'studentCode', 'studentcode', 'program', 'signupTrialPermit'])
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'role', 'studentCode', 'studentcode', 'program', 'signupTrialPermit', 'signupPriceType'])
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['accountDeletionStatus', 'notificationsPausedForDeletion', 'systemDeletionTest', 'accountType', 'courseType', 'courseEnrollmentPreserved', 'secondaryProgram', 'coursePlacements',
           'institutionId', 'institutionName', 'cohortId', 'instructorName', 'registrationSource', 'universityInvitationCode', 'institutionVerification', 'accessType', 'courseDiscount', 'courseCheckoutStartedAt'])
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny([

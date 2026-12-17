@@ -8,8 +8,8 @@ describe("signup class cards and payment start choice", () => {
     const source = read("SignUpPageLegacy.js");
     expect(source).toContain("filteredClassOptions");
     expect(source).toContain("option.level === selectedLevel");
-    expect(source).toContain("We only show open classes for {selectedLevel}");
-    expect(source).toContain("Recommended for you");
+    expect(source).toContain("signupDetails.chooseClassHelp");
+    expect(source).toContain("signupDetails.recommended");
   });
 
   test("keeps brochure enquiry levels selectable when no concrete class is returned", () => {
@@ -19,8 +19,8 @@ describe("signup class cards and payment start choice", () => {
     expect(legacy).toContain("signupQueryContext");
     expect(legacy).toContain('params.get("enquiry") === "1"');
     expect(legacy).toContain("Upcoming live class — date to be announced");
-    expect(legacy).toContain('option.source === "firestore"');
-    expect(legacy).toContain('option.source === "enquiry"');
+    expect(legacy).toContain("liveOptions");
+    expect(legacy).toContain('source: "enquiry"');
     expect(wrapper).toContain('(?:next|upcoming)-live-class');
     expect(wrapper).toContain("Upcoming live class");
   });
@@ -30,9 +30,9 @@ describe("signup class cards and payment start choice", () => {
     expect(source).toContain('value: "trial"');
     expect(source).toContain('value: "full"');
     expect(source).toContain('value: "part"');
-    expect(source).toContain("Start 7-day trial");
-    expect(source).toContain("Pay full fee now");
-    expect(source).toContain("Part payment now");
+    expect(source).toContain("signupDetails.trialTitle");
+    expect(source).toContain("signupDetails.fullFeeTitle");
+    expect(source).toContain("signupDetails.partFeeTitle");
   });
 
   test("trial choice records no immediate payment intent", () => {
@@ -47,5 +47,6 @@ describe("signup class cards and payment start choice", () => {
     expect(source).toContain("buildPaystackCheckoutLink");
     expect(source).toContain("immediateCheckoutLink");
     expect(source).toContain("window.location.assign(immediateCheckoutLink)");
+    expect(source).toContain("await startTuitionPaystackCheckout");
   });
 });

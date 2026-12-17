@@ -51,7 +51,7 @@ function normalizeClass(course = {}, defaults = {}) {
     startDate: String(course.startDate || "").slice(0, 10),
     endDate: String(course.endDate || "").slice(0, 10),
     meetingDays,
-    tuitionGhs: Number(getTuitionFeeForLevel(level) || course.tuitionGhs || defaults.tuitionGhsByLevel?.[level] || 3000),
+    tuitionGhs: Number(course.centralPricing ? course.tuitionGhs : getTuitionFeeForLevel(level) || course.tuitionGhs || defaults.tuitionGhsByLevel?.[level] || 3000),
     registrationOpen: course.registrationOpen !== false,
     publicVisible: course.publicVisible !== false,
   };
@@ -110,7 +110,10 @@ export async function loadPublicClasses({onLiveUnavailable} = {}) {
       .filter((course) => course.availability === "always");
     const liveTokens = new Set(liveClasses.flatMap((course) => [course.id, course.slug, course.title]));
     return [...liveClasses, ...alwaysOpen.filter((course) => ![course.id, course.slug, course.title].some((token) => liveTokens.has(token)))]
-      .filter(isPublicClassOpen);
+      .filter(isPublicClassOpen).map(course => {
+        const price = live.pricing?.configured && live.pricing.courses?.["german:" + course.level];
+        return price ? { ...course, centralPricing: true, coursePrice: price, tuitionGhs: price.total } : course;
+      });
   } catch (_error) {
     onLiveUnavailable?.();
     return (fallback.classes || [])

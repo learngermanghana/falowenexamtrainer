@@ -1,0 +1,54 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { buildPricing, presentPricing, DEFAULT_PRICING } = require("../functions/functionz/coursePricing");
+
+const start = "2026-12-18T00:00:00Z";
+const end = "2026-12-21T00:00:00Z";
+const offer = { percent: 30, enabled: true, startsAt: start, endsAt: end };
+const at = Date.parse(start);
+const config = (pricing = {}) => buildPricing({ ...DEFAULT_PRICING, ...pricing });
+
+test("existing rates remain unchanged before configuration", () => {
+  const state = presentPricing(null, at);
+  assert.equal(state.configured, false);
+  assert.equal(state.courses["german:A1"].total, 3000);
+  assert.equal(state.courses["swahili:A1"], undefined);
+  assert.equal(state.nextChangeAt, null);
+});
+
+test("one offer prices 3000 at 2100 and expires at the boundary", () => {
+  const state = config({ promotion: offer });
+  assert.equal(presentPricing(state, at - 1).courses["german:A1"].total, 3000);
+  assert.equal(presentPricing(state, at - 1).nextChangeAt, at);
+  assert.deepEqual(presentPricing(state, at).courses["german:A1"], {
+    original: 3000, total: 2100, percent: 30, endsAt: new Date(end).toISOString(),
+  });
+  assert.equal(presentPricing(state, Date.parse(end) - 1).courses["german:C1"].total, 2100);
+  assert.equal(presentPricing(state, Date.parse(end)).courses["german:C1"].total, 3000);
+  assert.equal(presentPricing(state, Date.parse(end)).nextChangeAt, null);
+});
+
+test("price overrides round discounts once and keep the other rates", () => {
+  const state = config({ prices: { german: { B2: 2950.25 }, swahili: { A1: 2500 } }, promotion: offer });
+  assert.equal(presentPricing(state, at).courses["german:B2"].total, 2065.18);
+  assert.equal(presentPricing(state, at).courses["german:B1"].total, 2100);
+  assert.equal(presentPricing(state, at).courses["swahili:A1"].total, 1750);
+});
+
+test("disabled promotion keeps all regular prices", () => {
+  const state = config({ promotion: { ...offer, enabled: false } });
+  assert.equal(presentPricing(state, at).courses["german:A1"].percent, 0);
+  assert.equal(presentPricing(state, at).courses["german:A1"].total, 3000);
+});
+
+test("server rejects invalid amounts, percentages, course keys, and dates", () => {
+  for (const input of [
+    { prices: { german: { A1: "3000" } } }, { prices: { german: { B1: 3 } } },
+    { prices: { german: { A1: 199.999 } } }, { prices: { swahili: { B1: 1500 } } },
+    { prices: { german: { A1: 10 } }, promotion: offer },
+    { promotion: { ...offer, percent: 100 } }, { promotion: { ...offer, percent: 29.5 } },
+    { promotion: { ...offer, endsAt: start } },
+    { promotion: { ...offer, startsAt: "2026-12-18T00:00" } },
+    { promotion: { ...offer, enabled: "true" } },
+  ]) assert.throws(() => config(input), { status: 400 });
+});

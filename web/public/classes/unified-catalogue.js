@@ -53,12 +53,16 @@
   }
   function zone(c) {return c.timezone||"Africa/Accra";}
   let usdRate=0, eurRate=0;
-  function tuition(c) {return c.language==="swahili"&&c.level==="A1"?3000:Number(c.tuitionGhs);}
+  function tuition(c) {return !c.centralPricing&&c.language==="swahili"&&c.level==="A1"?3000:Number(c.tuitionGhs);}
   function fee(c) {return tuition(c)>0?"GHS "+tuition(c).toLocaleString("en-GH"):"Fee on enquiry";}
   function usd(c) {return usdRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(tuition(c)/usdRate)+" USD (indicative)":"";}
   function eur(c) {return eurRate&&tuition(c)>0?"≈ "+new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(tuition(c)*eurRate)+" EUR (indicative)":"";}
   function estimates(c) {return [eur(c),usd(c)].filter(Boolean).join(" · ");}
   function showFee(parent,c) {
+    if(c.coursePrice?.percent>0){
+      add(parent,"s","uc-muted","GHS "+Number(c.coursePrice.original).toLocaleString("en-GH"));
+      add(parent,"span","uc-tag",Number(c.coursePrice.percent)+"% off new enrollments");
+    }
     add(parent,"strong","uc-fee",fee(c));
     const estimate=add(parent,"small","uc-muted uc-usd",estimates(c));
     estimate.dataset.tuition=String(tuition(c));

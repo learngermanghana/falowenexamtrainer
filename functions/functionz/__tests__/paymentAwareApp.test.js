@@ -156,6 +156,21 @@ describe("Paystack billing normalization", () => {
     expect(mockStudentSet.mock.invocationCallOrder[0]).toBeLessThan(global.fetch.mock.invocationCallOrder[0]);
   });
 
+  it("uses a saved promotion total at Paystack and rejects the original full fee", async () => {
+    const app = loadApp();
+    mockStudent({ uid:"uid-1", tuitionFee:2100, paid:0, balanceDue:2100, signupPriceType:"promotion" });
+    const headers = { Authorization:"Bearer learner" };
+    const stale = await request(app, "/paystack/initialize", { headers, body:{ studentCode:"STU123", amount:3000 } });
+    expect(stale.status).toBe(400);
+    expect(global.fetch).not.toHaveBeenCalled();
+    const result = await request(app, "/paystack/initialize", { headers, body:{ studentCode:"STU123", amount:2100 } });
+    expect(result.status).toBe(200);
+    const payload = JSON.parse(global.fetch.mock.calls[0][1].body);
+    expect(payload.currency).toBe("GHS");
+    expect(payload.metadata).toMatchObject({ tuitionFee:2100, balanceBefore:2100, tuitionAmount:2100 });
+    expect(payload.amount).toBe(Math.round(payload.metadata.checkoutAmount * 100));
+  });
+
   it("accepts GH₵200 as final payment when paid is current and initialPaymentAmount is stale", async () => {
     const app = loadApp();
     mockStudent({ tuitionFee: 3000, paid: 2800, initialPaymentAmount: 0, balanceDue: 200 });
