@@ -72,6 +72,36 @@ describe("public SEO architecture", () => {
     expect(page).not.toMatch(/<script[^>]+src=/);
   });
 
+  test.each([
+    ["b2", "B2", "B2 Munich Klasse"],
+    ["c1", "C1", "C1 Self-learning"],
+  ])("serves the %s self-study course directly at its existing public URL", (slug, level, className) => {
+    const url = `/learn-german-${slug}`;
+    const { routes } = JSON.parse(vercel);
+    const route = routes.find(({ src }) => src && new RegExp(`^${src}$`).test(url));
+    expect(route.dest).toBe(`/__seo/learn-german-${slug}.html`);
+    expect(routes.indexOf(route)).toBeLessThan(routes.findIndex(({ handle }) => handle === "filesystem"));
+
+    const page = read(`../public${route.dest}`);
+    expect(page).toContain(`<link rel="canonical" href="https://www.falowen.app${url}">`);
+    expect(page.match(/<h1\b/g)).toHaveLength(1);
+    expect(page).toContain(`Learn ${level} German Online in Ghana`);
+    expect(page).toContain("No live classes.");
+    expect(page).toContain("Read a sample answer");
+    expect(page).toContain(`href="/goethe-${slug}-preparation"`);
+    const signupQuery = new URLSearchParams({ program: "german", level, class: className });
+    expect(page).toContain(`href="/signup?${signupQuery.toString().replace(/&/g, "&amp;")}"`);
+    expect(page).toContain("https://wa.me/233205706589?");
+    expect(page).toContain(`your+${level}+German+course+page`);
+    expect(page).not.toContain("falowen-startup");
+    expect(page).not.toMatch(/<script[^>]+src=/);
+    const hero = `/images/advanced-german/${slug}-lesson-preview.webp`;
+    expect(page.match(/<img\b/g)).toHaveLength(1);
+    expect(page).toContain(`src="${hero}"`);
+    expect(fs.statSync(path.resolve(root, `../public${hero}`)).size).toBeLessThan(120_000);
+    expect(sitemap).toContain(`<loc>https://www.falowen.app${url}</loc>`);
+  });
+
   test("keeps the public Goethe and ÖSD exam landing indexable with signup and login", () => {
     const page = read("../public/exams-landing.html");
     const routes = JSON.parse(vercel).routes;

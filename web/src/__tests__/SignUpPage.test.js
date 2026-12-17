@@ -441,15 +441,19 @@ test("phone signup shows GH₵2,000 and no 30% discount only on B2 and C1 self-s
   }
 });
 
-test("an academy signup link selects the exact self-study class even with a live option", async () => {
+test.each([
+  ["B2", "B2 Munich Klasse"],
+  ["C1", "C1 Self-learning"],
+])("a %s course link selects the exact self-study class", async (level, className) => {
   const previous = window.matchMedia;
   window.matchMedia = jest.fn(() => ({ matches: true }));
   window.localStorage.clear();
-  window.history.replaceState({}, "", "/signup?program=german&level=B2&class=B2+Munich+Klasse");
+  const query = new URLSearchParams({ program: "german", level, class: className });
+  window.history.replaceState({}, "", "/signup?" + query);
   try {
     render(<SignUpPage />);
-    await waitFor(() => expect(screen.getByRole("combobox", { name: /class/i })).toHaveValue("B2 Munich Klasse"));
-    expect(screen.getByRole("combobox", { name: /level/i })).toHaveValue("B2");
+    await waitFor(() => expect(screen.getByRole("combobox", { name: /class/i })).toHaveValue(className));
+    expect(screen.getByRole("combobox", { name: /level/i })).toHaveValue(level);
     expect(screen.getByText(/Self-study · No live classes/)).toBeVisible();
   } finally {
     window.matchMedia = previous;
