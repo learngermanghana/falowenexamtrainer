@@ -2,7 +2,7 @@
 
 const express = require("express");
 const crypto = require("crypto");
-const { makeRouter, makeClaudeRouter, constants, CLAUDE_OAUTH } = require("../chatgptCompanion");
+const { makeRouter, makeClaudeRouter, makeGeminiRouter, constants, CLAUDE_OAUTH } = require("../chatgptCompanion");
 const { getAssignmentSummary } = require("../routes/scoresSummaryCoursePlan");
 const rules = require("../../data/chatgptA1SubmissionRules.generated.json");
 
@@ -153,6 +153,7 @@ async function withServer(test) {
   const admin = mockFirebase();
   app.use("/api/chatgpt", makeRouter(admin));
   app.use("/api/claude", makeClaudeRouter(admin));
+  app.use("/api/gemini", makeGeminiRouter(admin));
   const server = await new Promise((resolve) => {
     const handle = app.listen(0, "127.0.0.1", () => resolve(handle));
   });
@@ -1068,5 +1069,113 @@ describe("private Falowen Claude pilot", () => {
     expect((await form(url + "/revoke", { token: next.refresh_token })).status).toBe(200);
     expect((await call("tools/list", undefined, next.access_token)).status).toBe(401);
     expect((await form(url + "/token", { ...refresh, refresh_token: next.refresh_token })).status).toBe(400);
+  }));
+});
+
+describe("Gemini Connected Apps private preview", () => {
+  const CLIENT_ID = "falowen-gemini-synthetic-client";
+  const CLIENT_SECRET = "synthetic-test-fixture-only-abcdef0123456789";
+  const CALLBACK = "https://oauth-redirect-test.googleusercontent.com/r/test-falowen";
+  const CALLBACK_OTHER = "https://oauth-redirect-sandbox.googleusercontent.com/a/test-falowen";
+  const setup = {
+    GEMINI_MCP_ENABLED: "true",
+    GEMINI_MCP_CLIENT_ID: CLIENT_ID,
+    GEMINI_MCP_CLIENT_SECRET: CLIENT_SECRET,
+    GEMINI_MCP_REDIRECT_URIS: CALLBACK + "," + CALLBACK_OTHER,
+    GEMINI_MCP_TEST_UIDS: "student-1,exam-learner",
+  };
+  const prior = Object.fromEntries(Object.keys(setup).map(k => [k, process.env[k]]));
+  const request = {
+    response_type: "code", client_id: CLIENT_ID, redirect_uri: CALLBACK, state: "gemini-fixture",
+    code_challenge: challenge, code_challenge_method: "S256",
+  };
+  const rpc = (method, params) => ({ jsonrpc: "2.0", id: 5, method, params });
+  beforeEach(() => Object.assign(process.env, setup));
+  afterEach(() => {
+    for (const [k, v] of Object.entries(prior)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+
+  test.each(["GEMINI_MCP_ENABLED", "GEMINI_MCP_CLIENT_SECRET", "GEMINI_MCP_TEST_UIDS"])(
+    "stays disabled without %s", async key => {
+      delete process.env[key];
+      await withServer(async origin => {
+        expect((await fetch(origin + "/api/gemini/.well-known/oauth-authorization-server")).status).toBe(404);
+        expect((await postJson(origin + "/api/gemini/mcp", rpc("initialize"))).status).toBe(404);
+        expect((await postJson(origin + "/api/chatgpt/mcp", rpc("initialize"))).status).toBe(200);
+      });
+    },
+  );
+
+  test("advertises exact Gemini discovery and rejects foreign redirects and unapproved learners", () => withServer(async origin => {
+    const url = origin + "/api/gemini";
+    const metadata = await (await fetch(url + "/.well-known/oauth-authorization-server")).json();
+    expect(metadata).toMatchObject({
+      issuer: "https://www.falowen.app/api/gemini", response_types_supported: ["code"],
+      token_endpoint_auth_methods_supported: ["client_secret_post", "client_secret_basic"], scopes_supported: ["falowen:read"],
+    });
+    const unauth = await fetch(url + "/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(rpc("initialize")) });
+    expect(unauth.status).toBe(401);
+    expect(unauth.headers.get("www-authenticate")).toContain("/.well-known/oauth-protected-resource/api/gemini/mcp");
+    expect((await fetch(url + "/mcp")).status).toBe(405);
+    const auth = await fetch(url + "/authorize?" + new URLSearchParams(request), { redirect: "manual" });
+    expect(auth.status).toBe(302);
+    expect(new URL(auth.headers.get("location")).pathname).toBe("/gemini/connect");
+    for (const invalid of [
+      { redirect_uri: "https://oauth-redirect-test.googleusercontent.com/r/unlisted-app" },
+      { redirect_uri: "https://oauth-redirect-test.googleusercontent.com.evil.test/r/test-falowen" },
+      { redirect_uri: CALLBACK + "?next=other" },
+      { redirect_uri: constants.CALLBACK },
+      { client_id: CLAUDE_OAUTH.CLIENT_ID },
+      { scope: "falowen:read falowen:assignments:write" },
+      { resource: CLAUDE_OAUTH.RESOURCE },
+    ]) {
+      expect((await postJson(url + "/approve", { ...request, ...invalid, idToken: "student-1" })).status).toBe(400);
+    }
+    for (const uid of ["student-2", "exam-learner"]) {
+      expect((await postJson(url + "/approve", { ...request, idToken: uid })).status).toBe(403);
+    }
+  }));
+
+  test("requires client secret and matching PKCE, isolates tokens and only permits approved read tools", () => withServer(async origin => {
+    const url = origin + "/api/gemini";
+    const approve = await postJson(url + "/approve", { ...request, idToken: "student-1" });
+    expect(approve.status).toBe(200);
+    const callback = new URL(approve.data.redirectUrl);
+    expect(callback.origin + callback.pathname).toBe(CALLBACK);
+    expect(callback.searchParams.get("state")).toBe(request.state);
+    const grant = { grant_type: "authorization_code", code: callback.searchParams.get("code"), redirect_uri: CALLBACK,
+      code_verifier: verifier, client_id: CLIENT_ID };
+    const form = (suffix, body, headers) => fetch(url + suffix, { method: "POST", headers, body: new URLSearchParams(body) });
+    expect((await form("/token", grant)).status).toBe(400);
+    expect((await form("/token", { ...grant, client_secret: "wrong-value" })).status).toBe(400);
+    for (const fields of [{ code_verifier: "z".repeat(43) }, { redirect_uri: CALLBACK_OTHER }, { resource: CLAUDE_OAUTH.RESOURCE }]) {
+      expect((await form("/token", { ...grant, client_secret: CLIENT_SECRET, ...fields })).status).toBe(400);
+    }
+    const response = await form("/token", grant, { authorization: "Basic " + Buffer.from(CLIENT_ID + ":" + CLIENT_SECRET).toString("base64") });
+    expect(response.status).toBe(200);
+    const tokens = await response.json();
+    expect(tokens.scope).toBe("falowen:read");
+    expect((await form("/token", { ...grant, client_secret: CLIENT_SECRET })).status).toBe(400);
+    const call = (method, params) => postJson(url + "/mcp", rpc(method, params), tokens.access_token);
+    expect((await call("initialize", { protocolVersion: "2025-11-25" })).data.result.protocolVersion).toBe("2025-11-25");
+    const tools = (await call("tools/list")).data.result.tools;
+    expect(tools).toHaveLength(3);
+    expect(tools.every(t => t.annotations.readOnlyHint)).toBe(true);
+    const profile = await call("tools/call", { name: "get_my_falowen_profile" });
+    expect(profile.data.result.structuredContent).toEqual({ program: "german", germanLevel: "A2" });
+    const lesson = await call("tools/call", { name: "get_my_falowen_lesson_content", arguments: { level: "A2", day: 1, section: "overview" } });
+    expect(lesson.data.result.structuredContent).toMatchObject({ level: "A2", day: 1 });
+    const differentLevel = await call("tools/call", { name: "get_my_falowen_lesson_content", arguments: { level: "B2", day: 1, section: "overview" } });
+    expect(differentLevel.data.result.structuredContent).not.toMatchObject({ level: "B2", day: 1 });
+    const blocked = await call("tools/call", { name: "submit_my_falowen_assignment" });
+    expect(blocked.data.error.code).toBe(-32602);
+    const crossClient = await postJson(origin + "/api/chatgpt/mcp", rpc("tools/call", { name: "get_my_falowen_profile" }), tokens.access_token);
+    expect(crossClient.data.result.isError).toBe(true);
+    expect((await form("/revoke", { client_id: CLIENT_ID, token: tokens.refresh_token })).status).toBe(400);
+    expect((await form("/revoke", { client_id: CLIENT_ID, client_secret: CLIENT_SECRET, token: tokens.refresh_token })).status).toBe(200);
+    expect((await call("tools/list")).status).toBe(401);
   }));
 });

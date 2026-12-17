@@ -1,3 +1,4 @@
+const { geminiCompanionConfig } = require("./geminiCompanionConfig");
 const drafts = require("./chatgptWritingDraft");
 const {verifiedOwnerIdentity,verifiedOwnerPreview,previewInfo} = require("./chatgptOwnerCourseTesting");
 "use strict";
@@ -178,19 +179,20 @@ const isExpired = (value) => {
 
 function oauthParameters(input, oauth = CHATGPT_OAUTH) {
   const { CLIENT_ID, CALLBACK, RESOURCE, ALLOWED_SCOPES } = oauth;
-  const claudePilot = CLIENT_ID === CLAUDE_OAUTH.CLIENT_ID;
+  const restricted = CLIENT_ID === CLAUDE_OAUTH.CLIENT_ID || typeof oauth.acceptsRedirect === "function";
+  const redirectAllowed = oauth.acceptsRedirect || (uri => uri === CALLBACK);
   const params = {
     response_type: normalize(input.response_type),
     client_id: normalize(input.client_id),
     redirect_uri: normalize(input.redirect_uri),
     code_challenge: normalize(input.code_challenge),
     code_challenge_method: normalize(input.code_challenge_method),
-    scope: normalize(input.scope) || (claudePilot ? SCOPE : ""),
-    resource: normalize(input.resource) || (claudePilot ? RESOURCE : ""),
+    scope: normalize(input.scope) || (restricted ? SCOPE : ""),
+    resource: normalize(input.resource) || (restricted ? RESOURCE : ""),
     state: normalize(input.state),
   };
   if (params.response_type !== "code" || params.client_id !== CLIENT_ID ||
-      params.redirect_uri !== CALLBACK || params.code_challenge_method !== "S256" ||
+      !redirectAllowed(params.redirect_uri) || params.code_challenge_method !== "S256" ||
       !/^[A-Za-z0-9_-]{43,128}$/.test(params.code_challenge) ||
       params.resource !== RESOURCE ||
       !params.scope.split(/\s+/).includes(SCOPE) ||
@@ -1139,8 +1141,14 @@ async function callTool(name, args, student, admin) {
   throw new Error("Unknown tool");
 }
 
-function makeRouter(admin, { claudePilot = false } = {}) {
-  const oauth = claudePilot ? CLAUDE_OAUTH : { ...CHATGPT_OAUTH, ISSUER };
+function makeRouter(admin, { claudePilot = false, gemini = false } = {}) {
+  const limited = claudePilot || gemini;
+  const geminiConfig = gemini ? geminiCompanionConfig() : null;
+  const provider = gemini ? "gemini" : "claude";
+  const oauth = gemini ? {
+    ISSUER: SITE + "/api/gemini", RESOURCE: SITE + "/api/gemini/mcp",
+    CLIENT_ID: geminiConfig.clientId, acceptsRedirect: geminiConfig.acceptsRedirect, ALLOWED_SCOPES: [SCOPE],
+  } : claudePilot ? CLAUDE_OAUTH : { ...CHATGPT_OAUTH, ISSUER };
   const claudeParity = () => process.env.CLAUDE_STUDENT_TOOL_PARITY_ENABLED === "true";
   const scopesForClient = () => !claudePilot || !claudeParity() ? oauth.ALLOWED_SCOPES : [
     SCOPE, CLAUDE_STUDENT_SCOPE, PRACTICE_WRITE_SCOPE,
@@ -1154,12 +1162,15 @@ function makeRouter(admin, { claudePilot = false } = {}) {
   const pilotUids = () => normalize(process.env.CLAUDE_PILOT_STUDENT_UIDS).split(",").map(normalize).filter(Boolean);
   const enrolledAudience = () => process.env.CLAUDE_PILOT_AUDIENCE === "eligible_german_students";
   const pilotEnabled = () => process.env.CLAUDE_PILOT_ENABLED === "true" && (enrolledAudience() || pilotUids().length > 0);
-  const eligiblePilotUid = (uid) => !claudePilot ||
+  const eligiblePilotUid = uid => gemini ? geminiConfig.acceptsUser(uid) : !claudePilot ||
     Boolean(uid && pilotEnabled() && (enrolledAudience() || pilotUids().includes(uid)));
-  const eligiblePilotStudent = (student) => !claudePilot ||
+  const eligiblePilotStudent = student => !limited ||
     Boolean(safeStudentAccess(student?.data) && germanEnrollment(student).enrolledInGerman);
-  if (claudePilot) router.use((_req, res, next) => {
-    if (!pilotEnabled()) return res.status(404).set("Cache-Control", "no-store").json({ error: "Pilot unavailable" });
+  const redirectAllowed = oauth.acceptsRedirect || (uri => uri === callback);
+  if (limited) router.use((_req, res, next) => {
+    if (gemini ? !geminiConfig.enabled : !pilotEnabled()) {
+      return res.status(404).set("Cache-Control", "no-store").json({ error: "Preview unavailable" });
+    }
     return next();
   });
   router.use((_req, res, next) => { res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); next(); });
@@ -1171,10 +1182,12 @@ function makeRouter(admin, { claudePilot = false } = {}) {
   router.get("/.well-known/oauth-authorization-server", (_req, res) => res.json({
     issuer: issuer, authorization_endpoint: issuer + "/authorize",
     token_endpoint: issuer + "/token",
-    ...(claudePilot ? { revocation_endpoint: issuer + "/revoke", revocation_endpoint_auth_methods_supported: ["none"] } : {}),
+    ...(limited ? { revocation_endpoint: issuer + "/revoke",
+      revocation_endpoint_auth_methods_supported: gemini ? ["client_secret_post", "client_secret_basic"] : ["none"] } : {}),
     response_types_supported: ["code"], grant_types_supported: ["authorization_code", "refresh_token"],
     code_challenge_methods_supported: ["S256"], scopes_supported: scopesForClient(),
-    token_endpoint_auth_methods_supported: ["none"], client_id_metadata_document_supported: true,
+    token_endpoint_auth_methods_supported: gemini ? ["client_secret_post", "client_secret_basic"] : ["none"],
+    ...(gemini ? {} : { client_id_metadata_document_supported: true }),
     authorization_response_iss_parameter_supported: true,
   }));
 
@@ -1183,7 +1196,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     if (!params) return res.status(400).json({ error: "Invalid OAuth authorization request" });
     const qs = new URLSearchParams(params);
     if (claudePilot && claudeParity()) qs.set("optional_permissions", scopesForClient().slice(1).join(" "));
-    return res.redirect(302, SITE + (claudePilot ? "/claude/connect?" : "/chatgpt/connect?") + qs.toString());
+    return res.redirect(302, SITE + (limited ? "/" + provider + "/connect?" : "/chatgpt/connect?") + qs.toString());
   });
 
   router.post("/approve", async (req, res) => {
@@ -1204,8 +1217,8 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     }
     try {
       const user = await admin.auth().verifyIdToken(idToken, true);
-      if (!eligiblePilotUid(user.uid) || (claudePilot && user.email_verified !== true)) {
-        return res.status(403).json({ error: "Claude needs an eligible Falowen account with a verified email address." });
+      if (!eligiblePilotUid(user.uid) || (limited && user.email_verified !== true)) {
+        return res.status(403).json({ error: (gemini ? "Gemini" : "Claude") + " needs an eligible Falowen account with a verified email address." });
       }
       const student = await studentForIdentity(admin, user);
       if (!student || !eligiblePilotStudent(student)) return res.status(403).json({ error: "An active Falowen student account is required." });
@@ -1217,7 +1230,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
         challenge: params.code_challenge, resource: resource, scope: grantedScope,
         expiresAt: new Date(Date.now() + AUTH_CODE_MS),
       });
-      const url = new URL(callback);
+      const url = new URL(params.redirect_uri);
       url.searchParams.set("code", code);
       url.searchParams.set("state", params.state);
       url.searchParams.set("iss", issuer);
@@ -1241,10 +1254,10 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     const refreshHash = sha256(refreshToken);
     const refreshMs = claudePilot ? 24 * 60 * 60 * 1000 : REFRESH_MS;
     batch.set(db.collection("chatgptOauthAccessTokens").doc(accessHash), {
-      ...base, ...(claudePilot ? { refreshHash } : {}), expiresAt: new Date(now + ACCESS_MS),
+      ...base, ...(limited ? { refreshHash } : {}), expiresAt: new Date(now + ACCESS_MS),
     });
     batch.set(db.collection("chatgptOauthRefreshTokens").doc(refreshHash), {
-      ...base, ...(claudePilot ? { accessHash } : {}), expiresAt: new Date(now + refreshMs),
+      ...base, ...(limited ? { accessHash } : {}), expiresAt: new Date(now + refreshMs),
     });
     await batch.commit();
     return { access_token: accessToken, refresh_token: refreshToken, token_type: "Bearer", expires_in: ACCESS_MS / 1000, scope };
@@ -1253,8 +1266,8 @@ function makeRouter(admin, { claudePilot = false } = {}) {
   router.post("/token", express.urlencoded({ extended: false, limit: "16kb" }), async (req, res) => {
     res.setHeader("Pragma", "no-cache");
     const body = req.body || {};
-    const requestedResource = normalize(body.resource) || (claudePilot ? resource : "");
-    if (normalize(body.client_id) !== clientId || requestedResource !== resource) {
+    const requestedResource = normalize(body.resource) || (limited ? resource : "");
+    if ((gemini ? !geminiConfig.authenticatesClient(req) : normalize(body.client_id) !== clientId) || requestedResource !== resource) {
       return res.status(400).json({ error: "invalid_client" });
     }
     const grant = normalize(body.grant_type);
@@ -1264,7 +1277,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     if (!collection || !/^[A-Za-z0-9_-]{43}$/.test(secret)) return res.status(400).json({ error: "invalid_grant" });
     if (grant === "authorization_code") {
       const verifier = normalize(body.code_verifier);
-      if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || normalize(body.redirect_uri) !== callback) {
+      if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || !redirectAllowed(normalize(body.redirect_uri))) {
         return res.status(400).json({ error: "invalid_grant" });
       }
     }
@@ -1278,11 +1291,11 @@ function makeRouter(admin, { claudePilot = false } = {}) {
           item.resource !== resource || !item.scope?.split(/\s+/).includes(SCOPE) ||
           item.scope.split(/\s+/).some(scope => !scopesForClient().includes(scope)) ||
           (grant === "authorization_code" && (
-            item.redirectUri !== callback ||
+            item.redirectUri !== normalize(body.redirect_uri) ||
             crypto.createHash("sha256").update(body.code_verifier).digest("base64url") !== item.challenge
           ))) return null;
         tx.delete(ref);
-        if (claudePilot && grant === "refresh_token" && /^[a-f0-9]{64}$/.test(item.accessHash || "")) {
+        if (limited && grant === "refresh_token" && /^[a-f0-9]{64}$/.test(item.accessHash || "")) {
           tx.delete(db.collection("chatgptOauthAccessTokens").doc(item.accessHash));
         }
         return item;
@@ -1298,8 +1311,10 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     }
   });
 
-  if (claudePilot) router.post("/revoke", express.urlencoded({ extended: false, limit: "16kb" }), async (req, res) => {
-    if (normalize(req.body?.client_id) !== clientId) return res.status(400).json({ error: "invalid_client" });
+  if (limited) router.post("/revoke", express.urlencoded({ extended: false, limit: "16kb" }), async (req, res) => {
+    if (gemini ? !geminiConfig.authenticatesClient(req) : normalize(req.body?.client_id) !== clientId) {
+      return res.status(400).json({ error: "invalid_client" });
+    }
     const token = normalize(req.body?.token);
     if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return res.status(200).end();
     const db = admin.firestore();
@@ -1328,8 +1343,8 @@ function makeRouter(admin, { claudePilot = false } = {}) {
   });
 
   const challenge = (res, id) => {
-    if (claudePilot) {
-      res.setHeader("WWW-Authenticate", 'Bearer resource_metadata="' + SITE + '/.well-known/oauth-protected-resource/api/claude/mcp", scope="' + SCOPE + '"');
+    if (limited) {
+      res.setHeader("WWW-Authenticate", 'Bearer resource_metadata="' + SITE + '/.well-known/oauth-protected-resource/api/' + provider + '/mcp", scope="' + SCOPE + '"');
       return res.status(401).json({ jsonrpc: "2.0", id, error: { code: -32001, message: "Connect your Falowen student account" } });
     }
     const description = 'Bearer resource_metadata="' + issuer + '/.well-known/oauth-protected-resource", error="insufficient_scope", error_description="Connect your Falowen student account"';
@@ -1347,12 +1362,12 @@ function makeRouter(admin, { claudePilot = false } = {}) {
       return res.status(400).json({ jsonrpc: "2.0", id: message?.id ?? null, error: { code: -32600, message: "Invalid Request" } });
     }
     const id = message.id ?? null;
-    if (!claudePilot && (message.method === "notifications/initialized" ||
+    if (!limited && (message.method === "notifications/initialized" ||
         (message.method.startsWith("notifications/") && id === null))) return res.status(202).end();
     let claudeSession;
     let claudeStudent;
     let claudeTools;
-    if (claudePilot) {
+    if (limited) {
       const match = normalize(req.headers.authorization).match(/^Bearer\s+([A-Za-z0-9_-]{43})$/i);
       if (!match) return challenge(res, id);
       try {
@@ -1364,7 +1379,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
         }
         const scopes = (claudeSession.scope || "").split(/\s+/);
         if (!scopes.includes(SCOPE) || scopes.some(scope => !scopesForClient().includes(scope))) return challenge(res, id);
-        const expanded = claudeParity() && scopes.includes(CLAUDE_STUDENT_SCOPE);
+        const expanded = claudePilot && claudeParity() && scopes.includes(CLAUDE_STUDENT_SCOPE);
         claudeTools = toolDefinitions.filter(tool => {
           if (Object.hasOwn(CLAUDE_STUDY_TITLES, tool.name)) return true;
           if (!expanded) return false;
@@ -1376,10 +1391,10 @@ function makeRouter(admin, { claudePilot = false } = {}) {
         if (message.method.startsWith("notifications/") && id === null) return res.status(202).end();
         const send = result => res.json({ jsonrpc: "2.0", id, result });
         if (message.method === "initialize") return send({
-          protocolVersion: ["2025-03-26", "2025-06-18", "2025-11-25"].includes(message.params?.protocolVersion)
+          protocolVersion: gemini ? "2025-11-25" : ["2025-03-26", "2025-06-18", "2025-11-25"].includes(message.params?.protocolVersion)
             ? message.params.protocolVersion : "2025-06-18",
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "falowen-claude-study-pilot", version: expanded ? "0.2.0" : "0.1.0" },
+          serverInfo: { name: gemini ? "falowen-gemini-study" : "falowen-claude-study-pilot", version: expanded ? "0.2.0" : "0.1.0" },
           instructions: expanded
             ? "Use only the connected learner's authorized Falowen material. Ask one question at a time. Before every save, show the exact proposed change and wait for explicit approval. For a final assignment, show all answers and explain that the submission locks before asking for separate confirmation. Never submit timed work or turn practice into an official result. Never ask for real sensitive personal details."
             : "Use the connected learner's German level and exact Falowen source. Ask one practice question at a time; no saved work or official grades. If a lesson is unavailable, say so and link to Campus. Never request real personal details for practice.",
@@ -1429,7 +1444,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
       return res.json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
     }
     // Only exact, allowlisted public tools bypass OAuth. They never receive admin or student data.
-    if (!claudePilot && PUBLIC_TOOLS.has(message.params?.name)) {
+    if (!limited && PUBLIC_TOOLS.has(message.params?.name)) {
       const args = message.params.arguments === undefined ? {} : message.params.arguments;
       const result = await publicDiscoveryResponse(message.params.name, args, admin);
       if (!result) return res.json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Invalid public tool arguments" } });
@@ -1438,7 +1453,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
     try {
       let session = claudeSession;
       let student = claudeStudent;
-      if (!claudePilot) {
+      if (!limited) {
         const match = normalize(req.headers.authorization).match(/^Bearer\s+([A-Za-z0-9_-]{43})$/i);
         if (!match) return challenge(res, id);
         const token = await admin.firestore().collection("chatgptOauthAccessTokens").doc(sha256(match[1])).get();
@@ -1500,7 +1515,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
       // Owner preview is deliberately separate from real enrollment permissions.
       // Do not synthesize a student profile, unlock Exams Room or pass this flag to write tools.
       const previewArgs=message.params?.arguments||{};
-      const ownerPreview=!claudePilot && await verifiedOwnerPreview({session,student,admin,name,args:previewArgs});
+      const ownerPreview=!limited && await verifiedOwnerPreview({session,student,admin,name,args:previewArgs});
       if(ownerPreview && name!=="get_my_falowen_revision_levels"){
         const result=name==="get_my_falowen_practice_guide"
           ? practiceGuideResponse(previewArgs.level,previewArgs.day,previewArgs.skill,previewArgs.mode||"study",previewArgs.language||"en")
@@ -1601,7 +1616,7 @@ function makeRouter(admin, { claudePilot = false } = {}) {
 }
 
 module.exports = {
-  makeRouter, makeClaudeRouter: (admin) => makeRouter(admin, { claudePilot: true }), oauthParameters, safeStudentAccess, scoreRowsForStudent, summarizeStudentAssignments,
+  makeRouter, makeGeminiRouter: (admin) => makeRouter(admin, { gemini: true }), makeClaudeRouter: (admin) => makeRouter(admin, { claudePilot: true }), oauthParameters, safeStudentAccess, scoreRowsForStudent, summarizeStudentAssignments,
   lessonContentResponse, practiceGuideResponse, companionPrograms, swahiliLessonResponse, revisionEvidence,
   constants: { ISSUER, RESOURCE, SCOPE, PRACTICE_WRITE_SCOPE, ASSIGNMENT_WRITE_SCOPE, CLIENT_ID, CALLBACK },
   CLAUDE_OAUTH,

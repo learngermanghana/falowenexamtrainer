@@ -957,6 +957,23 @@
       "dest": "/help.html"
     },
     {
+      "src": "/gemini/connect/?",
+      "headers": {
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "dest": "/index.html"
+    },
+    {
+      "src": "/\\.well-known/oauth-protected-resource/api/gemini/mcp",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/\\.well-known/oauth-authorization-server/api/gemini",
+      "dest": "/api/index.js"
+    },
+    {
       "src": "/claude/connect/?",
       "headers": {
         "Cache-Control": "no-store",
