@@ -80,12 +80,12 @@ describe("getLessonVideoResources", () => {
     ]);
   });
 
-  test("returns the A1 Day 6 English AI video alongside the existing teacher lecture", () => {
+  test("returns the A1 Day 6 English AI video alongside the updated teacher lecture", () => {
     expect(getLessonVideoResources("A1", 6)).toEqual([
       expect.objectContaining({
         chapter: "2.3",
         key: "a1-day6-chapter-2-3-teacher-video",
-        url: "https://youtu.be/sHYGyoOZ31Q",
+        url: "https://youtu.be/z4WjxI_JHwk",
       }),
       expect.objectContaining({
         chapter: "2.3",

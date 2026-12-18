@@ -5,7 +5,7 @@ const A1_TEACHER_VIDEO_ENTRIES = [
   [3, "1.2", "Personal Pronouns and Verb Conjugation", "https://youtu.be/PxV62u_UJko"],
   [4, "2", "German Numbers", "https://youtu.be/T2TAqTAoKGw"],
   [5, "1.3", "Introducing Yourself and Articles", "https://youtu.be/GcGfa1R5c-A"],
-  [6, "2.3", "Family and Hobbies", "https://youtu.be/sHYGyoOZ31Q"],
+  [6, "2.3", "Family and Hobbies", "https://youtu.be/z4WjxI_JHwk"],
   [7, "3", "Asking About Prices", "https://youtu.be/8Z4-XfHmXIM"],
   [8, "4", "Countries and Languages", "https://youtu.be/xa3aXfTHR3E"],
   [9, "5", "German Cases", "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0"],
