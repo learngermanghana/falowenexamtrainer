@@ -731,6 +731,11 @@ function render() {
     ["Full course fee", course.coursePrice?.percent > 0
       ? "<s>" + formatMoney(course.coursePrice.original) + "</s> · " + Number(course.coursePrice.percent) + "% off · " + dualPriceMarkup(course.tuitionGhs)
       : dualPriceMarkup(course.tuitionGhs)],
+    ...(course.coursePrice?.percent > 0 && Number.isFinite(Date.parse(course.coursePrice.endsAt)) ? [
+      ["Offer ends (Ghana time)", new Intl.DateTimeFormat("en-GH", {
+        dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Accra",
+      }).format(new Date(course.coursePrice.endsAt))],
+    ] : []),
     ...(balance > 0 ? [
       ["Installment option", dualPriceMarkup(firstPayment) + " first payment"],
       ["Balance after installment", dualPriceMarkup(balance) + " after 1 month"],
