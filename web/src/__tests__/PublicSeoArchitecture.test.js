@@ -87,7 +87,114 @@ describe("public SEO architecture", () => {
     expect(page.match(/<h1\b/g)).toHaveLength(1);
     expect(page).toContain(`Learn ${level} German Online in Ghana`);
     expect(page).toContain("No live classes.");
-    expect(page).toContain("Read a sample answer");
+    expect(page).toContain("Read a short practice example");
+    expect(page).toContain("seven-day trial");
+    expect(page).toContain(`Enrol in ${level} self-study`);
+    expect(page).toContain(slug === "b2" ? "20 chapters" : "28 chapters");
+    expect(page).toContain("Debate training");
+    expect(page).toContain("Songs &amp; thinking games");
+    expect(page).toContain('href="/games"');
+    expect(page).toContain('href="https://music.falowen.app/"');
+    for (const fragment of [...page.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])) {
+      expect(page).toContain(`id="${fragment}"`);
+    }
+    expect(page).toContain('"@type":"BreadcrumbList"');
+    const rawHtml = `/__seo/learn-german-${slug}.html`;
+    const redirect = routes.find(({ src, status }) => status === 308 && new RegExp(`^${src}import fs from "fs";
+import path from "path";
+
+const root = path.resolve(__dirname, "..");
+const read = (relativePath) => fs.readFileSync(path.resolve(root, relativePath), "utf8");
+
+describe("public SEO architecture", () => {
+  const app = read("App.js");
+  const levelPage = read("components/GermanLevelSeoPage.js");
+  const marketPage = read("components/SeoLandingPage.js");
+  const home = read("components/LandingPageSimple.js");
+  const indexHtml = fs.readFileSync(path.resolve(root, "../index.html"), "utf8");
+  const sitemap = fs.readFileSync(path.resolve(root, "../public/sitemap.xml"), "utf8");
+  const robots = fs.readFileSync(path.resolve(root, "../public/robots.txt"), "utf8");
+  const llms = fs.readFileSync(path.resolve(root, "../public/llms.txt"), "utf8");
+  const help = fs.readFileSync(path.resolve(root, "../public/falowen-help.md"), "utf8");
+  const studyBuddy = read("services/studyBuddyService.js");
+  const vercel = fs.readFileSync(path.resolve(root, "../../vercel.json"), "utf8");
+
+  test("publishes A1-C2 course and exam landing routes before authentication", () => {
+    expect(app).toContain("/^\\/learn-german-(a1|a2|b1|b2|c1|c2)");
+    expect(app).toContain("/^\\/goethe-(a1|a2|b1|b2|c1|c2)-preparation");
+    expect(app).toContain("<GermanLevelSeoPage");
+    expect(levelPage).toContain('"@type": "Course"');
+    expect(levelPage).toContain('"@type": "LearningResource"');
+    expect(levelPage).toContain("Falowen is an independent learning platform");
+  });
+
+  test("uses A1-C2 in the homepage and country SEO copy", () => {
+    expect(indexHtml).toContain("Learn German A1–C2 in Ghana or online with Falowen");
+    expect(indexHtml).toContain("professional German courses and Kiswahili");
+    expect(indexHtml).toContain('"educationalLevel": ["A1", "A2", "B1", "B2", "C1", "C2"]');
+    expect(home).toContain("German A1–C2");
+    expect(marketPage).toContain("A1 to C2");
+    expect(marketPage).toContain("A1-C2 German Classes");
+  });
+
+  test("indexes public SEO pages instead of authenticated Campus and Exam routes", () => {
+    ["a1", "a2", "b1", "b2", "c1", "c2"].forEach((level) => {
+      expect(sitemap).toContain(`/learn-german-${level}`);
+      expect(sitemap).toContain(`/goethe-${level}-preparation`);
+    });
+    expect(sitemap).not.toContain("/campus/");
+    expect(sitemap).not.toContain("/exams/");
+    expect(vercel).toContain('"source": "/campus/:path*"');
+    expect(vercel).toContain('"source": "/exams/:path*"');
+    expect(vercel).toContain('"key": "X-Robots-Tag"');
+    expect(vercel).toContain('"value": "noindex, nofollow, noarchive"');
+    expect(robots).not.toContain("Disallow: /campus/");
+    expect(robots).not.toContain("Disallow: /exams/");
+  });
+
+  test("keeps strong internal links between the homepage, levels and exam preparation", () => {
+    expect(home).toContain("/learn-german-");
+    expect(home).toContain("/goethe-");
+    expect(marketPage).toContain("/learn-german-");
+    expect(marketPage).toContain("/goethe-");
+  });
+
+  test("serves the German A1 course without the app shell and links to filtered live class details", () => {
+    const routes = JSON.parse(vercel).routes;
+    const url = "/learn-german-a1";
+    const route = routes.find(({ src }) => src && new RegExp(`^${src}$`).test(url));
+    expect(route.dest).toBe("/__seo/learn-german-a1.html");
+    const page = read(`../public${route.dest}`);
+    expect(page).toContain('<link rel="canonical" href="https://www.falowen.app/learn-german-a1">');
+    expect(page.match(/<h1\b/g)).toHaveLength(1);
+    expect(page).toContain('href="/classes/?language=german&amp;level=A1"');
+    expect(page).toContain('href="/exam-practice/a1"');
+    expect(page).toContain('src="/classes/classroom/falowen-classroom-awoshie.jpg"');
+    expect(page).not.toContain("falowen-startup");
+    expect(page).not.toMatch(/<script[^>]+src=/);
+  });
+
+  test.each([
+    ["b2", "B2", "B2 Munich Klasse"],
+    ["c1", "C1", "C1 Self-learning"],
+  ])("serves the %s self-study course directly at its existing public URL", (slug, level, className) => {
+    const url = `/learn-german-${slug}`;
+    const { routes } = JSON.parse(vercel);
+    const route = routes.find(({ src }) => src && new RegExp(`^${src}$`).test(url));
+    expect(route.dest).toBe(`/__seo/learn-german-${slug}.html`);
+    expect(routes.indexOf(route)).toBeLessThan(routes.findIndex(({ handle }) => handle === "filesystem"));
+
+    const page = read(`../public${route.dest}`);
+    expect(page).toContain(`<link rel="canonical" href="https://www.falowen.app${url}">`);
+    expect(page.match(/<h1\b/g)).toHaveLength(1);
+    expect(page).toContain(`Learn ${level} German Online in Ghana`);
+    expect(page).toContain("No live classes.");
+    ).test(rawHtml));
+    expect(redirect.headers.Location).toBe("/learn-german-$1");
+    const overview = read("../public/__seo/german-ghana.html");
+    expect(overview).not.toContain("GH₵3,000 per level");
+    expect(overview).toContain("Check fees at signup");
+    if (slug === "c1") expect(page).toContain("not a full four-module mock");
     expect(page).toContain(`href="/goethe-${slug}-preparation"`);
     const signupQuery = new URLSearchParams({ program: "german", level, class: className });
     expect(page).toContain(`href="/signup?${signupQuery.toString().replace(/&/g, "&amp;")}"`);

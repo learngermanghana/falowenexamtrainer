@@ -815,6 +815,13 @@
       "dest": "/__seo/learn-german-a1.html"
     },
     {
+      "src": "/__seo/learn-german-(b2|c1)\\.html/?",
+      "status": 308,
+      "headers": {
+        "Location": "/learn-german-$1"
+      }
+    },
+    {
       "src": "/learn-german-b2/?",
       "dest": "/__seo/learn-german-b2.html"
     },
