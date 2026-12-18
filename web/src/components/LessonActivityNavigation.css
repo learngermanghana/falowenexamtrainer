@@ -139,3 +139,42 @@
 @media (max-width: 600px) {
   .a2-b1-header-resources .a2-b1-resource-links { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (max-width: 600px) {
+  [data-mobile-workbook-resources]:not([hidden]):not(:empty) {
+    display: grid;
+    gap: 12px;
+    margin-block: 12px;
+  }
+  .lesson-activity-navigation--compact[data-workbook-tab-navigation] .lesson-activity-primary {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .lesson-activity-navigation--compact[data-workbook-tab-navigation] .lesson-activity-primary > button {
+    min-height: 44px;
+    font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
+    white-space: nowrap;
+  }
+  .a2-b1-open-assignment {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #1d4ed8;
+    border-radius: 10px;
+    background: #1d4ed8;
+    color: #fff;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .a2-b1-optional-note {
+    color: #475569;
+    font-size: .8rem;
+    text-align: center;
+  }
+}
+
+@media print {
+  [data-mobile-workbook-resources], .a2-b1-open-assignment { display: none !important; }
+}

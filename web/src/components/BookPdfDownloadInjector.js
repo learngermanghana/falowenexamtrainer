@@ -1,4 +1,6 @@
 import { useMemo } from "react";
+import { createPortal } from "react-dom";
+import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./LessonActivityNavigation.css";
 import CourseBookOffer from "./A1CourseBookOffer";
@@ -290,7 +292,7 @@ const WorkbookVideoLink = ({ resource, teacher = false }) => {
   );
 };
 
-export const A2B1LearningResources = ({ level, day, includeBook = false }) => {
+export const A2B1LearningResources = ({ level, day, includeBook = false, bookLast = false }) => {
   const entry = (courseSchedules?.[level] || []).find((item) => Number(item?.day) === Number(day));
   const resources = getLessonVideoResources(level, day, entry || {});
   // A schedule's generic video can share a URL with a typed AI dictionary entry.
@@ -308,14 +310,15 @@ export const A2B1LearningResources = ({ level, day, includeBook = false }) => {
   const hasVideos = teacherResources.length > 0 || aiResources.length > 0;
   if (!includeBook && !hasVideos) return null;
   return (
-    <section className={`lesson-activity-panel a2-b1-learning-resources${includeBook ? " a2-b1-header-resources" : ""}`} aria-label="Learning resources">
+    <section className={`lesson-activity-panel a2-b1-learning-resources${includeBook && !bookLast ? " a2-b1-header-resources" : ""}`} aria-label="Learning resources">
       <h2>Learning resources</h2>
       {hasVideos && <p>Watch the lesson or review the grammar when you need extra support.</p>}
-      {includeBook && <CourseBookOffer level={level} />}
+      {includeBook && !bookLast && <CourseBookOffer level={level} />}
       {hasVideos && <div className="a2-b1-resource-links">
         {teacherResources.map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} teacher />)}
         {aiResources.filter((resource) => !teacherResources.some((teacher) => teacher.url === resource.url)).map((resource) => <WorkbookVideoLink key={resource.url} resource={resource} />)}
       </div>}
+      {includeBook && bookLast && <CourseBookOffer level={level} />}
     </section>
   );
 };
@@ -326,6 +329,30 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
   const nextDay = day < MAX_A2_B1_DAY ? day + 1 : null;
   const previousDestination = previousDay ? getA2B1WorkbookNavigationDestination(level, previousDay) : "";
   const nextDestination = nextDay ? getA2B1WorkbookNavigationDestination(level, nextDay) : "";
+  const layout = useA2B1MobileWorkbookLayout();
+  const mobileSlot = layout?.phone && layout.resourceSlot?.dataset.mobileWorkbookResources === `${level}-${day}`
+    ? layout.resourceSlot
+    : null;
+  const lessonNavigation = (
+      <div style={actionRowStyle}>
+        <button
+          type="button"
+          style={previousDestination ? inlineButtonStyle : disabledActionStyle}
+          disabled={!previousDestination}
+          onClick={() => previousDestination && onNavigate(previousDestination)}
+        >
+          ← Previous lesson
+        </button>
+        <button
+          type="button"
+          style={nextDestination ? inlineButtonStyle : disabledActionStyle}
+          disabled={!nextDestination}
+          onClick={() => nextDestination && onNavigate(nextDestination)}
+        >
+          Next lesson →
+        </button>
+      </div>
+  );
 
   return (
     <section className="book-pdf-download-action a2-b1-workbook-experience" style={experienceStyle} aria-label={`${level} workbook tools`}>
@@ -345,25 +372,17 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
         Lesson position · Day {day} of {MAX_A2_B1_DAY}
       </p>
 
-      <div style={actionRowStyle}>
-        <button
-          type="button"
-          style={previousDestination ? inlineButtonStyle : disabledActionStyle}
-          disabled={!previousDestination}
-          onClick={() => previousDestination && onNavigate(previousDestination)}
-        >
-          ← Previous lesson
-        </button>
-        <button
-          type="button"
-          style={nextDestination ? inlineButtonStyle : disabledActionStyle}
-          disabled={!nextDestination}
-          onClick={() => nextDestination && onNavigate(nextDestination)}
-        >
-          Next lesson →
-        </button>
-      </div>
-      <A2B1LearningResources level={level} day={day} includeBook />
+      {!mobileSlot && <>
+        {lessonNavigation}
+        <A2B1LearningResources level={level} day={day} includeBook />
+      </>}
+      {mobileSlot && createPortal(
+        <>
+          <A2B1LearningResources level={level} day={day} includeBook bookLast />
+          {lessonNavigation}
+        </>,
+        mobileSlot,
+      )}
     </section>
   );
 };
