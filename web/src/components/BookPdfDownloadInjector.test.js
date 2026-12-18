@@ -1,5 +1,6 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { A2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
 import BookPdfDownloadInjector, {
@@ -247,4 +248,60 @@ it("uses the top resource group for every regular A2 and B1 canonical day", () =
     expect(within(group).getByRole("link", { name: /Buy book/ })).toHaveAttribute("href", `/books/deutsch-${level.toLowerCase()}-course-workbook`);
     unmount();
   }
+});
+
+describe("A2/B1 phone lesson layout", () => {
+  let originalMatchMedia;
+  let phone;
+  let notify;
+  beforeEach(() => {
+    originalMatchMedia = window.matchMedia;
+    phone = true;
+    window.matchMedia = jest.fn((media) => ({
+      media,
+      matches: phone,
+      addEventListener: (_event, listener) => { if (media === "(max-width: 600px)") notify = listener; },
+      removeEventListener: () => {},
+    }));
+  });
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+    notify = undefined;
+  });
+
+  it.each([
+    ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook"],
+    ["B1", 1, "/campus/course/lesson/B1/1"],
+  ])("leads with the %s Day %s assignment on phones and restores desktop order", (level, day, path) => {
+    const label = `${level} Day ${day} workbook sections`;
+    function Lesson() {
+      const [view, setView] = React.useState("overview");
+      return <A2B1MobileWorkbookLayout>
+        <BookPdfDownloadInjector />
+        <WorkbookTabNav activeTab={view} onChange={setView} ariaLabel={label} />
+      </A2B1MobileWorkbookLayout>;
+    }
+
+    render(<MemoryRouter initialEntries={[path + "?view=overview&radio=done"]}><Lesson /></MemoryRouter>);
+    const nav = screen.getByRole("navigation", { name: label });
+    const guidance = screen.getByRole("heading", { name: "What to do today" });
+    const resources = screen.getByRole("region", { name: "Learning resources" });
+    expect(nav.compareDocumentPosition(guidance) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(guidance.compareDocumentPosition(resources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getAllByRole("region", { name: "Learning resources" })).toHaveLength(1);
+    expect(within(resources).getByRole("link", { name: /Buy book/ })).toBeInTheDocument();
+    expect(within(nav).getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Open assignment" }));
+    expect(within(nav).getByRole("button", { name: "Assignment" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("region", { name: "Learning resources" })).not.toBeInTheDocument();
+    fireEvent.click(within(nav).getByRole("button", { name: "Overview" }));
+    expect(screen.getByRole("region", { name: "Learning resources" })).toBeInTheDocument();
+
+    act(() => { phone = false; notify?.(); });
+    expect(screen.getByRole("heading", { name: "How to use this lesson" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open assignment" })).not.toBeInTheDocument();
+    const header = screen.getByRole("region", { name: `${level} workbook tools` });
+    expect(within(header).getByRole("region", { name: "Learning resources" })).toBeInTheDocument();
+  });
 });

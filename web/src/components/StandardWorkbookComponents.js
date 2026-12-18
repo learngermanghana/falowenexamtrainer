@@ -1,3 +1,4 @@
+import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import LessonRevisionPanel from "./LessonRevisionPanel";
 import "./AdvancedWorkbookLayout.css";
 import "./WorkbookMobileLayout.css";
@@ -164,7 +165,7 @@ const TabButton = ({ active, onClick, label, description, disabled = false, lock
 const workbookPartNumbers = { sprechen: 1, schreiben: 2, lesen: 3, hoeren: 4, lesen2: 4 };
 const englishList = new Intl.ListFormat("en", { type: "conjunction" });
 
-function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts, part4 }) {
+function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts, part4, mobile, onOpenAssignment }) {
   const tabLabels = [...primaryTabs.map(({ label }) => label), "Assignment", "Game"];
   const availableParts = [...new Set(workbookTabs.map(({ key }) => workbookPartNumbers[key]).filter(Boolean))];
   const assignedParts = availableParts.filter((number) => requiredParts.has(number));
@@ -179,8 +180,8 @@ function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts
 
   return (
     <section className="lesson-activity-panel" aria-label="Lesson overview">
-      <h2>How to use this lesson</h2>
-      <p>This lesson has {tabLabels.length === 4 ? "four" : "three"} tabs: <strong>{englishList.format(tabLabels)}</strong>. {tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>
+      <h2>{mobile ? "What to do today" : "How to use this lesson"}</h2>
+      {!mobile && <p>This lesson has {tabLabels.length === 4 ? "four" : "three"} tabs: <strong>{englishList.format(tabLabels)}</strong>. {tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>}
       <p>Open <strong>Assignment</strong> to {sections.length ? `find ${englishList.format(sections)}.` : "find your work."}</p>
       {availableParts.includes(1) && <p><strong>Part 1 is group speaking practice.</strong> Prepare your ideas before class, then do the activity together in class.</p>}
       {assignedParts.length > 0 && (
@@ -190,6 +191,10 @@ function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts
           {workbookTabs.some(({ key }) => key === "submit") && <> When you’re ready, choose <strong>Submit</strong> inside the Assignment tab.</>}
         </p>
       )}
+      {mobile && <>
+        {onOpenAssignment && <button type="button" className="a2-b1-open-assignment" onClick={onOpenAssignment}>Open assignment <span aria-hidden="true">→</span></button>}
+        <p className="a2-b1-optional-note">{tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>
+      </>}
     </section>
   );
 }
@@ -206,6 +211,7 @@ export const WorkbookTabNav = ({
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const mobileLayout = useA2B1MobileWorkbookLayout();
   const [progressHost, setProgressHost] = useState(null);
   const {
     context: legacyGrammarContext,
@@ -254,6 +260,7 @@ export const WorkbookTabNav = ({
 
   const navRef = useRef(null);
   const overviewLesson = legacyGrammarContext ? getA2B1LessonProfile(legacyGrammarContext.level, legacyGrammarContext.day) : null;
+  const mobile = Boolean(mobileLayout?.phone && legacyGrammarContext);
   const requiredParts = new Set((overviewLesson?.requiredSubmissionParts || []).map(({ number }) => Number(number)));
   const workbookNavigationKey = activeTab !== "overview" && legacyGrammarContext
     ? `${legacyGrammarContext.level}-${legacyGrammarContext.day}`
@@ -280,6 +287,7 @@ export const WorkbookTabNav = ({
     ...displayTabs.filter(({ key }) => key === "references").map(({ key, label }) => ({ key, label })),
   ];
   const workbookTabs = displayTabs.filter(({ key }) => key !== "references");
+  const firstAssignmentTab = workbookTabs.find(({ key }) => canOpenPart(key));
   const workbookTools = (
     <>
       <TimedAssignmentPanel />
@@ -307,7 +315,7 @@ export const WorkbookTabNav = ({
             onSelect={selectTab}
             isLocked={isTabLocked}
           />
-          {workbookTools}
+          {(!mobile || activeTab !== "overview") && workbookTools}
           {activeTab === "overview" && (
             <div className="a2-b1-overview">
               <WorkbookOverviewInstructions
@@ -315,9 +323,19 @@ export const WorkbookTabNav = ({
                 workbookTabs={workbookTabs}
                 requiredParts={requiredParts}
                 part4={sectionProfile?.part4}
+                mobile={mobile}
+                onOpenAssignment={firstAssignmentTab ? () => selectTab(firstAssignmentTab.key) : undefined}
               />
             </div>
           )}
+          {mobile && (
+            <div
+              ref={mobileLayout.setResourceSlot}
+              data-mobile-workbook-resources={`${legacyGrammarContext.level}-${legacyGrammarContext.day}`}
+              hidden={activeTab !== "overview"}
+            />
+          )}
+          {mobile && activeTab === "overview" && workbookTools}
           {activeTab === "game" && <LessonGamePanel level={legacyGrammarContext.level} day={legacyGrammarContext.day} onBackToStudy={() => selectTab("overview")} />}
         </>
       ) : <nav

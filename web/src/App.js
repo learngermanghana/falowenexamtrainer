@@ -29,6 +29,7 @@ import NextLevelPreviewPage from "./components/NextLevelPreviewPage";
 import CourseLessonPage from "./components/CourseLessonPage";
 import AutoWorkbookStartGuide from "./components/AutoWorkbookStartGuide";
 import BookPdfDownloadInjector, { getA2B1WorkbookExperienceContext } from "./components/BookPdfDownloadInjector";
+import { A2B1MobileWorkbookLayout } from "./components/A2B1MobileWorkbookLayout";
 import BookStoreCheckout from "./components/BookStoreCheckout";
 import ChatGPTConnectPage from "./components/ChatGPTConnectPage";
 import ClaudeConnectPage from "./components/ClaudeConnectPage";
@@ -1038,6 +1039,7 @@ const AppShell = ({
       ) : null}
 
       <main className="layout-main" style={{ minWidth: 0 }}>
+        <A2B1MobileWorkbookLayout>
         {!isOnboarding ? <AutoWorkbookStartGuide /> : null}
         {!isOnboarding ? <BookPdfDownloadInjector /> : null}
         <AssessmentRulesNotice restricted={mockAssessment} />
@@ -1614,6 +1616,7 @@ const AppShell = ({
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>}
+        </A2B1MobileWorkbookLayout>
       </main>
       {!isOnboarding && location.pathname.startsWith("/campus") && (
         <CampusNavigation allowedSections={allowedSections} mobile />

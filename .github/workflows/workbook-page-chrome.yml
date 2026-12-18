@@ -5,6 +5,10 @@ on:
     paths:
       - "web/src/App.js"
       - "web/src/components/BookPdfDownloadInjector.js"
+      - "web/src/components/BookPdfDownloadInjector.test.js"
+      - "web/src/components/A2B1MobileWorkbookLayout.jsx"
+      - "web/src/components/StandardWorkbookComponents.js"
+      - "web/src/components/LessonActivityNavigation.css"
       - "web/src/components/RouteScopedAppServices.js"
       - "web/src/components/UniversalWorkbookLessonNavigator.js"
       - "web/src/components/WorkbookPageChromeOwnership.test.js"
@@ -15,6 +19,10 @@ on:
     paths:
       - "web/src/App.js"
       - "web/src/components/BookPdfDownloadInjector.js"
+      - "web/src/components/BookPdfDownloadInjector.test.js"
+      - "web/src/components/A2B1MobileWorkbookLayout.jsx"
+      - "web/src/components/StandardWorkbookComponents.js"
+      - "web/src/components/LessonActivityNavigation.css"
       - "web/src/components/RouteScopedAppServices.js"
       - "web/src/components/UniversalWorkbookLessonNavigator.js"
       - "web/src/components/WorkbookPageChromeOwnership.test.js"
@@ -33,11 +41,11 @@ jobs:
       - name: Install web dependencies
         working-directory: web
         run: npm install --legacy-peer-deps --no-audit --no-fund
-      - name: Test single workbook chrome ownership
+      - name: Test workbook chrome ownership and responsive lesson order
         working-directory: web
         env:
           CI: true
-        run: npm run test:ci -- --runTestsByPath src/components/WorkbookPageChromeOwnership.test.js
+        run: npm run test:ci -- --runTestsByPath src/components/WorkbookPageChromeOwnership.test.js src/components/BookPdfDownloadInjector.test.js
       - name: Build production web app
         working-directory: web
         run: npm run build
