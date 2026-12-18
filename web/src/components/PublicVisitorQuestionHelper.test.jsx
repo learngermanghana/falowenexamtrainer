@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import PublicVisitorQuestionHelper from './PublicVisitorQuestionHelper';
 import VisitorQuestionHelper from './VisitorQuestionHelper';
 import { sendVisitorEvent } from '../services/visitorEnquiries';
-import { isPublicVisitorPath } from '../utils/publicVisitorPaths';
+import { isMusicVisitorSurface, isPublicVisitorPath } from '../utils/publicVisitorPaths';
 import { visitorAnswer } from '../data/visitorQuestions';
 jest.mock('../services/publicClassCatalogService',()=>({loadPublicClasses:jest.fn()}));
 jest.mock('../services/visitorEnquiries',()=>({sendVisitorEvent:jest.fn().mockResolvedValue({ok:true})}));
@@ -23,7 +23,8 @@ test('exam and book fees never return course tuition',()=>{
   expect(isPublicVisitorPath('/campus/course/private')).toBe(false);
 });
 
-test.each(['landing','music'])('direct WhatsApp mode on %s retains the existing contact number', surface => {
+test('landing WhatsApp retains the existing contact number', () => {
+  const surface = 'landing';
   render(<VisitorQuestionHelper whatsappSurface={surface} />);
   const link = screen.getByRole('link', {name:'Chat with us on WhatsApp'});
   expect(link).toHaveAttribute('href','https://wa.me/233205706589');
@@ -32,8 +33,16 @@ test.each(['landing','music'])('direct WhatsApp mode on %s retains the existing 
   fireEvent.click(link);
   expect(sendVisitorEvent).toHaveBeenCalledWith('whatsapp_clicked',surface);
 });
-test.each(['/music','/music/song/example'])('music route %s uses direct contact only', path => {
+test.each(['/music','/music/','/music/index.html','/music/song/example','/music/songs/example.html'])('music route %s has no floating visitor helper', path => {
   render(<MemoryRouter initialEntries={[path]}><PublicVisitorQuestionHelper /></MemoryRouter>);
-  expect(screen.getByRole('link',{name:'Chat with us on WhatsApp'})).toBeInTheDocument();
-  expect(screen.queryByRole('button',{name:/Questions\? Ask us/})).toBeNull();
+  expect(screen.queryByRole('link',{name:'Chat with us on WhatsApp'})).not.toBeInTheDocument();
+  expect(screen.queryByRole('button',{name:/Questions\? Ask us/})).not.toBeInTheDocument();
+  expect(isPublicVisitorPath(path)).toBe(false);
+});
+
+test('the music subdomain is excluded at the root and on clean song URLs', () => {
+  expect(isMusicVisitorSurface('music.falowen.app', '/')).toBe(true);
+  expect(isMusicVisitorSurface('music.falowen.app', '/song/example')).toBe(true);
+  expect(isMusicVisitorSurface('www.falowen.app', '/classes')).toBe(false);
+  expect(isPublicVisitorPath('/classes')).toBe(true);
 });
