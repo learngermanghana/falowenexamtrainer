@@ -1,5 +1,6 @@
 const LEVELS = { german: ["A1", "A2", "B1", "B2", "C1"], swahili: ["A1"] };
 const DEFAULT_GERMAN = 3000;
+const PROMOTION_TARGETS = new Set(Object.entries(LEVELS).flatMap(([program, levels]) => levels.map(level => `${program}:${level}`)));
 // Exact existing signup choices, not other live cohorts at the same level.
 const SELF_STUDY_CLASS_NAMES = Object.freeze({ B2: "B2 Munich Klasse", C1: "C1 Self-learning" });
 const SELF_STUDY_TUITION = 2000;
@@ -49,7 +50,16 @@ function buildPricing(input) {
     if (!record(input.promotion) || !Number.isInteger(percent) || percent < 1 || percent > 99 ||
       !Number.isFinite(startsAtMs) || !Number.isFinite(endsAtMs) || endsAtMs <= startsAtMs ||
       typeof enabled !== "boolean") throw invalid("Choose a whole percentage and an end after the start (Ghana time).");
-    promotion = { percent, startsAt: new Date(startsAtMs).toISOString(), endsAt: new Date(endsAtMs).toISOString(), enabled };
+    const { targets } = input.promotion;
+    if (targets !== undefined && (!Array.isArray(targets) || targets.length === 0 ||
+      targets.some(key => !PROMOTION_TARGETS.has(key)) || new Set(targets).size !== targets.length)) {
+      throw invalid("Choose at least one valid course for the offer.");
+    }
+    if (enabled && targets?.includes("swahili:A1") && prices.swahili.A1 == null) {
+      throw invalid("Set a standard price before including Kiswahili A1.");
+    }
+    promotion = { percent, startsAt: new Date(startsAtMs).toISOString(), endsAt: new Date(endsAtMs).toISOString(), enabled,
+      ...(targets === undefined ? {} : { targets: [...targets].sort() }) };
   }
 
   const entries = {};
@@ -57,7 +67,8 @@ function buildPricing(input) {
     const base = prices[program][level] ?? (program === "german" ? DEFAULT_GERMAN : null);
     if (base == null) continue;
     const cents = Math.round(base * 100);
-    const discounted = promotion ? Math.round(cents * (100 - promotion.percent) / 100) : cents;
+    const included = promotion && (!promotion.targets || promotion.targets.includes(program + ":" + level));
+    const discounted = included ? Math.round(cents * (100 - promotion.percent) / 100) : cents;
     if (promotion?.enabled && discounted < 1000) throw invalid("Each discounted tuition must be at least GH₵10.");
     entries[program + ":" + level] = { base, discounted: asMoney(discounted) };
   }
@@ -73,12 +84,15 @@ async function readCoursePricing(db) {
 function presentPricing(config, now = Date.now()) {
   const active = config?.enabled && now >= config.startsAtMs && now < config.endsAtMs;
   const entries = config?.entries ?? defaults.entries;
-  const courses = Object.fromEntries(Object.entries(entries).map(([key, price]) => [key, {
-    original: price.base,
-    total: active ? price.discounted : price.base,
-    percent: active ? config.pricing.promotion.percent : 0,
-    endsAt: active ? config.pricing.promotion.endsAt : null,
-  }]));
+  const courses = Object.fromEntries(Object.entries(entries).map(([key, price]) => {
+    const applies = active && price.discounted < price.base;
+    return [key, {
+      original: price.base,
+      total: applies ? price.discounted : price.base,
+      percent: applies ? config.pricing.promotion.percent : 0,
+      endsAt: applies ? config.pricing.promotion.endsAt : null,
+    }];
+  }));
   return {
     configured: config != null, courses, selfStudyCourses,
     nextChangeAt: config?.enabled
