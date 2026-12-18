@@ -208,3 +208,26 @@ test('C1 Day 7 resolves Reis mit Maß and its exact untimed lyric reference', as
  assert.deepEqual(lines.slice(4,8),lines.slice(12,16));
  assert.equal(lines.at(-1),'Ein Ort ist kein Kulissenbild; er bleibt ein Zuhause zugleich.');
 });
+
+test('B2 original Day 2 plays the recycling song and serves its recording-specific transcript', async () => {
+ const key="music/b2/day-02/Kreislauf des Lebens — Marimba & New Lead.mp3";
+ const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
+ const matches=require('../web/public/music/catalog.json').tracks.filter(t=>t.level==='B2' && t.day===2);
+ assert.equal(matches.length,1);
+ const [track]=matches;
+ assert.equal(track.objectKey,key);
+ assert.equal(track.assignmentKey,'B2-1.2');
+ assert.equal(track.coursebook,true);
+ assert.equal(musicTrackFromKey(key).id,track.id);
+ assert.equal(musicKeyFromAutoId(track.id),key);
+ const response=res();
+ await createLyricsHandler({env:{}})({method:'GET',query:{track:track.id}},response);
+ assert.equal(response.code,200);
+ assert.equal(response.body.objectKey,key);
+ assert.equal(response.body.referenceOnly,true);
+ assert.deepEqual(response.body.cues,[]);
+ const sections=response.body.lyrics.split(/\n\n(?=\[)/).map(lyricLines);
+ assert.deepEqual(sections.map(lines=>lines.length),[8,4,6,12,6,4,6,2]);
+ assert.deepEqual(sections[2],sections[4]);
+ assert.deepEqual(sections[2],sections[6]);
+});
