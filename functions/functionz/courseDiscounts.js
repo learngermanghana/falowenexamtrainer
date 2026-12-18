@@ -85,12 +85,12 @@ function registerCourseDiscountRoutes(app, { admin, getAuthedUser, findStudentBy
   }));
   app.get("/course-discounts/admin/pricing", route(async (_req, res) => {
     const config = await readCoursePricing(admin.firestore());
-    res.json({ pricing: config?.pricing ?? DEFAULT_PRICING });
+    res.json({ pricing: config?.pricing ?? DEFAULT_PRICING, promotionTargetsSupported: true });
   }, true));
   app.put("/course-discounts/admin/pricing", route(async (req, res, user) => {
     const entry = buildPricing(req.body?.pricing);
     await pricingRef(admin.firestore()).set({ ...entry, updatedAt: Date.now(), updatedBy: user.uid });
-    res.json({ pricing: entry.pricing });
+    res.json({ pricing: entry.pricing, promotionTargetsSupported: true });
   }, true));
 
   app.get("/course-discounts/admin", route(async (_req, res) => {
