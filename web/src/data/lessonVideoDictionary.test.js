@@ -80,12 +80,18 @@ describe("getLessonVideoResources", () => {
     ]);
   });
 
-  test("returns the configured A1 Day 6 family and hobbies AI video", () => {
+  test("returns the A1 Day 6 English AI video alongside the existing teacher lecture", () => {
     expect(getLessonVideoResources("A1", 6)).toEqual([
       expect.objectContaining({
         chapter: "2.3",
+        key: "a1-day6-chapter-2-3-teacher-video",
+        url: "https://youtu.be/sHYGyoOZ31Q",
+      }),
+      expect.objectContaining({
+        chapter: "2.3",
+        key: "ai-grammar-video-family-hobbies-day-6",
         title: "Kapitel 2.3 · Family and Hobbies · AI video",
-        url: "https://youtu.be/XbvzygJg16E",
+        url: "https://youtu.be/5DJl3H3pABk",
       }),
     ]);
   });
