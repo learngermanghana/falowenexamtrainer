@@ -64,6 +64,10 @@
       add(parent,"span","uc-tag",Number(c.coursePrice.percent)+"% off new enrollments");
     }
     add(parent,"strong","uc-fee",fee(c));
+    if(c.coursePrice?.percent>0&&Number.isFinite(Date.parse(c.coursePrice.endsAt))){
+      const deadline=new Intl.DateTimeFormat("en-GH",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Accra"}).format(new Date(c.coursePrice.endsAt));
+      add(parent,"small","uc-muted","Offer ends "+deadline+" (Ghana time)");
+    }
     const estimate=add(parent,"small","uc-muted uc-usd",estimates(c));
     estimate.dataset.tuition=String(tuition(c));
     estimate.hidden=!estimates(c);

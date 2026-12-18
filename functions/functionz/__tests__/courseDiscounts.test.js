@@ -105,7 +105,7 @@ test("only admins can publish a central price and public quotes omit private fie
   }
   expect((await call("PUT " + admin, "admin", "admin", body)).statusCode).toBe(200);
   expect(data.get("coursePricing/current").updatedBy).toBe("admin");
-  expect((await call("GET " + admin, "admin")).payload).toEqual({ pricing: body.pricing });
+  expect((await call("GET " + admin, "admin")).payload).toEqual({ pricing: body.pricing, promotionTargetsSupported: true });
   const { payload } = await call("GET /course-discounts/pricing", null);
   expect(payload.courses["german:A1"]).toMatchObject({ original:3000, total:2100, percent:30 });
   expect(JSON.stringify(payload)).not.toMatch(/updatedBy|courseDiscountLinks/);
