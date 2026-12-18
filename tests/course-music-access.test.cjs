@@ -405,3 +405,26 @@ test('B1 Day 3 Erfolgsgeschichten classroom Hören signs only its exact staff-ap
  assert.equal(legacyResult.code,400,'legacy A2 playback must not expose B1 Day 3');
  assert.throws(()=>signTrack('b1-day3-erfolgsgeschichten-classroom',env),/Unknown/,'not part of the public music library');
 });
+
+test('B1 Day 4 signs the uploaded private Hören object through the staff-only presenter route', async () => {
+ const {createClassroomRecordingPathHandler}=require('../server/courseMusic.cjs');
+ const path='/course-media/classroom/b1/4/audio-url';
+ const teacher={localId:'teacher',customAttributes:'{"role":"teacher"}'};
+ for (const [account,requestPath,status] of [
+   [null,path,401],
+   [{localId:'student',email:'learner@example.com'},path,403],
+   [teacher,path,200],
+   [teacher,path+'?key=music%2Fb1%2Fday-04%2Fother.mp3',400],
+ ]) {
+   const res=response();
+   const handler=createClassroomRecordingPathHandler({env,fetchImpl:async()=>({ok:true,json:async()=>({users:account?[account]:[]})})});
+   await handler({method:'GET',url:requestPath,headers:account?{authorization:'Bearer staff',origin:'https://admin.falowen.app'}:{}},res);
+   assert.equal(res.code,status);
+   assert.equal(Boolean(res.body.url),status===200);
+   if(status===200){
+     assert.equal(new URL(res.body.url).pathname,'/b1/day-04/falowen-b1-hoeren-wohnung-suchen.mp3');
+     assert.equal(res.headers['Cache-Control'],'private, no-store');
+   }
+ }
+ assert.throws(()=>signTrack('b1-day4-wohnung-suchen-classroom',env),/Unknown/);
+});
