@@ -318,7 +318,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       ai_grammar_video: getB1LessonResourceOverride(1).aiVideo,
     },
     4: {
-      ai_grammar_video: "https://youtu.be/ACEq0gpykN0",
+      ai_grammar_video: "https://youtu.be/i_p0a0Smp6k",
     },
   },
   B2: {},
