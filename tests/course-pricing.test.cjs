@@ -66,3 +66,26 @@ test("fixed 2000 rate applies only to the two self-study choices, never 30% off"
     assert.equal(selectRegistrationCoursePrice(active, "swahili", level, className), undefined);
   }
 });
+
+test("10% target offer affects German A1 through B1 only, including at expiry", () => {
+  const targets = ["german:A1", "german:A2", "german:B1"];
+  const state = config({ prices: { german: {}, swahili: { A1: 2500 } },
+    promotion: { ...offer, percent: 10, targets } });
+  for (const key of targets) {
+    assert.equal(state.entries[key].discounted, 2700);
+    assert.equal(presentPricing(state, at).courses[key].percent, 10);
+    assert.equal(presentPricing(state, Date.parse(end)).courses[key].total, 3000);
+  }
+  const rates = presentPricing(state, at);
+  for (const [key, expected] of [["german:B2", 3000], ["german:C1", 3000], ["swahili:A1", 2500]]) {
+    assert.deepEqual(rates.courses[key], { original: expected, total: expected, percent: 0, endsAt: null });
+    assert.equal(state.entries[key].discounted, expected);
+  }
+  assert.equal(rates.selfStudyCourses["german:B2"].total, 2000);
+  assert.equal(rates.selfStudyCourses["german:C1"].total, 2000);
+});
+test("invalid explicit targets cannot become an all-course promotion", () => {
+  for (const targets of [null, [], ["german:C2"], ["german:A1", "german:A1"], ["swahili:A1"]]) {
+    assert.throws(() => config({ promotion: { ...offer, targets } }), { status: 400 });
+  }
+});
