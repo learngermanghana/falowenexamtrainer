@@ -306,7 +306,7 @@ describe("A2/B1 phone lesson layout", () => {
   });
 });
 
-it("shows the new B1 Day 4 grammar video beside the unchanged teacher lecture", () => {
+it("shows the new B1 Day 4 grammar video beside the updated teacher lecture", () => {
   render(
     <MemoryRouter initialEntries={["/campus/course/b1-day-4-wohnung-suchen-workbook?radio=done"]}>
       <BookPdfDownloadInjector />
@@ -314,5 +314,5 @@ it("shows the new B1 Day 4 grammar video beside the unchanged teacher lecture", 
   );
   const group = screen.getByRole("region", { name: "Learning resources" });
   expect(within(group).getByRole("link", { name: /Watch grammar explanation/ })).toHaveAttribute("href", "https://youtu.be/i_p0a0Smp6k");
-  expect(within(group).getByRole("link", { name: /Watch lesson/ })).toHaveAttribute("href", "https://youtu.be/FiC2obM4qHU");
+  expect(within(group).getByRole("link", { name: /Watch lesson/ })).toHaveAttribute("href", "https://youtu.be/_fCMtHApTaM");
 });
