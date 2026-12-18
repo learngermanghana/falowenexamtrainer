@@ -88,8 +88,8 @@ export const LESSON_VIDEO_DICTIONARY = {
           chapter: "2.3",
           title: "Kapitel 2.3 · Family and Hobbies · AI video",
           description:
-            "AI video lesson for family vocabulary and talking about hobbies.",
-          url: "https://youtu.be/XbvzygJg16E",
+            "English-language explanation with German practice examples for family, languages, and hobbies.",
+          url: "https://youtu.be/5DJl3H3pABk",
         },
       ],
     },
