@@ -266,6 +266,11 @@ export const validateA1SubmissionForm = (form) => {
 
 const mirrorFinalSubmissionError = (form) => {
   const root = form.closest(A1_ROOT_SELECTOR);
+  // The React form already renders an actionable error beside Submit.
+  if (root?.getAttribute("data-final-submission-consent-required") === "true") {
+    clearA1SubmitError(form);
+    return;
+  }
   const finalError = normalize(root?.getAttribute("data-final-submission-error") || "");
   const finalState = String(root?.getAttribute("data-final-submission-state") || "").toLowerCase();
   if (finalError) {
@@ -382,6 +387,7 @@ const installA1SubmissionConsistencyRuntime = () => {
       "data-completion-checklist-ready",
       "data-disabled-by-completion-checklist",
       "data-final-submission-error",
+      "data-final-submission-consent-required",
       "data-final-submission-state",
       "data-draft-conflict",
     ],

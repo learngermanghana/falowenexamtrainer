@@ -1,4 +1,4 @@
-import { ensureCourseSubmissionAccess, requireAiSubmissionPermission } from "./courseSubmissionAccess";
+import { ensureCourseSubmissionAccess, explainA1FinalWriteFailure, requireAiSubmissionPermission } from "./courseSubmissionAccess";
 
 jest.mock("./backendUrl", () => ({ getBackendUrl: () => "/api" }));
 
@@ -35,4 +35,46 @@ test("401 sign-in and 403 course eligibility are distinguishable from assessment
   await expect(ensureCourseSubmissionAccess(user)).rejects.toMatchObject({ code: "unauthenticated" });
   await expect(ensureCourseSubmissionAccess(user)).rejects.toMatchObject({ code: "course-access-denied" });
   await expect(requireAiSubmissionPermission(user)).rejects.toMatchObject({ code: "assessment-consent-required" });
+});
+
+describe("A1 final submission consent recovery", () => {
+  const user = { uid: "demo", getIdToken: async () => "token" };
+  const denied = Object.assign(new Error("Missing or insufficient permissions"), { code: "permission-denied" });
+
+  test.each([null, false])("recognizes permission off (%s) only after a denied final write", async (allowed) => {
+    fetch.mockResolvedValue({ ok: true, json: async () => ({ version: 1, allowed }) });
+    await expect(explainA1FinalWriteFailure(denied, user, "A1-12.1")).resolves.toMatchObject({
+      code: "assessment-consent-required",
+    });
+    expect(fetch).toHaveBeenCalledWith("/api/privacy/ai", expect.objectContaining({ cache: "no-store" }));
+  });
+
+  test.each([{ version: 1, allowed: true }, {}, null])("leaves the original denial intact when consent is not confirmed missing (%j)", async (data) => {
+    fetch.mockResolvedValue({ ok: true, json: async () => data });
+    await expect(explainA1FinalWriteFailure(denied, user, "A1-12.1")).resolves.toBe(denied);
+  });
+
+  test("leaves the original denial intact when the AI account service is unavailable", async () => {
+    fetch.mockResolvedValue({ ok: false, status: 503 });
+    await expect(explainA1FinalWriteFailure(denied, user, "A1-12.1")).resolves.toBe(denied);
+  });
+
+  test.each(["A1-7", "A1-8"])("doesn't prompt the tutor-only path (%s)", async (assignmentKey) => {
+    await expect(explainA1FinalWriteFailure(denied, user, assignmentKey)).resolves.toBe(denied);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  test("doesn't interpret network failures as missing permission", async () => {
+    const error = Object.assign(new Error("Offline"), { code: "unavailable" });
+    await expect(explainA1FinalWriteFailure(error, user, "A1-12.1")).resolves.toBe(error);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  test("an explicit acceptance is seen on retry without signing in again", async () => {
+    fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ version: 1, allowed: null }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ version: 1, allowed: true }) });
+    await expect(requireAiSubmissionPermission(user)).rejects.toMatchObject({ code: "assessment-consent-required" });
+    await expect(requireAiSubmissionPermission(user)).resolves.toBeUndefined();
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
 });

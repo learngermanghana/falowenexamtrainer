@@ -16,7 +16,8 @@ import { getFamilyRecording, parseFamilyResubmission, replaceFamilyTranscript, v
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/AuthContext";
 import { courseTrial } from "./TrialPractice";
-import { ensureCourseSubmissionAccess, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
+import { ensureCourseSubmissionAccess, isAiSubmissionConsentRequired, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
+import AiSubmissionConsentNotice, { AI_SUBMISSION_CONSENT_NOTICE } from "./AiSubmissionConsentNotice";
 import { useAccessLock, courseLockInfo } from "./AccessLockDialog";
 import { courseSchedules } from "../data/courseSchedule";
 import { resolveAssignmentCanonicalKey } from "../utils/assignmentIdentity";
@@ -895,6 +896,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   });
 
   const [status, setStatus] = useState({ loading: false, error: "", success: "" });
+  const showAiAgreement = status.aiAgreementRequired && status.error === AI_SUBMISSION_CONSENT_NOTICE;
   const [automaticSubmissionId, setAutomaticSubmissionId] = useState("");
   const [automaticResult, setAutomaticResult] = useState(null);
   const [automaticResultDelayed, setAutomaticResultDelayed] = useState(false);
@@ -2337,7 +2339,13 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       }
     } catch (error) {
       console.error("Failed to save submission", error);
-      setStatus({ loading: false, error: getSubmissionSaveError(error), success: "" });
+      const aiAgreementRequired = isAiSubmissionConsentRequired(error);
+      setStatus({
+        loading: false,
+        error: aiAgreementRequired ? AI_SUBMISSION_CONSENT_NOTICE : getSubmissionSaveError(error),
+        aiAgreementRequired,
+        success: "",
+      });
     }
   };
 
@@ -2435,6 +2443,13 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
         timedAssignment.onSubmissionVerified?.();
       } catch (error) {
         console.error("Timed automatic submission failed", error);
+        if (isAiSubmissionConsentRequired(error)) {
+          // Automatic retries cannot change consent; keep the saved answer
+          // available for the learner's explicit retry after accepting.
+          setStatus({ loading: false, error: AI_SUBMISSION_CONSENT_NOTICE, aiAgreementRequired: true, success: "" });
+          timedAssignment.onSubmissionError?.(AI_SUBMISSION_CONSENT_NOTICE);
+          return;
+        }
         const delays = [2000, 5000, 12000];
         const attempt = timedAutoSubmitRetryCountRef.current;
         const willRetry = attempt < delays.length;
@@ -2878,7 +2893,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           </p>
         </div>
 
-        {status.error ? <InfoBox tone="error">{status.error}</InfoBox> : null}
+        {status.error && !showAiAgreement ? <InfoBox tone="error">{status.error}</InfoBox> : null}
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
         {!isSelectedLocked && reassessments.some(isSameSelectedAssignment) ? <InfoBox tone="success"><strong>Reassessment available</strong><p>{reassessments.find(isSameSelectedAssignment)?.reassessmentMessage || "Your tutor has reopened this assignment."} Your previous attempt will not count against your academic record.</p></InfoBox> : null}
         {automaticSubmissionId ? <AutomaticMarkingStatus result={automaticResult} delayed={automaticResultDelayed} /> : null}
@@ -3149,6 +3164,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
               <div style={styles.helperText}>Class: {studentProfile?.className || "–"}</div>
             </div>
           </details>
+
+          {showAiAgreement ? <AiSubmissionConsentNotice /> : null}
 
           <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <button
