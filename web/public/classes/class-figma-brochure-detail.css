@@ -202,6 +202,17 @@ body.figma-brochure-detail .page > .card:has(#classTabs) {
   letter-spacing: .15em;
   margin-bottom: 10px;
 }
+.figma-brochure-promotion {
+  color: #50635a;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+.figma-brochure-offer {
+  color: #12634e;
+  font-weight: 700;
+  margin: 7px 0 0;
+}
 .figma-brochure-price {
   display: block;
   font-size: clamp(31px, 2.8vw, 44px);
