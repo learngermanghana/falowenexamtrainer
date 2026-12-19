@@ -188,8 +188,13 @@
     var priceRow = make("div", "figma-brochure-price-row");
     var priceCopy = make("div", "");
     appendText(priceCopy, "span", "figma-brochure-overline", "COURSE FEE");
+    var originalLine = appendText(priceCopy, "div", "figma-brochure-promotion", "Regular fee: ");
+    var originalPrice = appendText(originalLine, "s", "", "");
+    originalLine.hidden = true;
     var price = appendText(priceCopy, "strong", "figma-brochure-price", "Check class fee");
     price.id = "figmaBrochurePrice";
+    var promotionLine = appendText(priceCopy, "div", "figma-brochure-promotion figma-brochure-offer", "");
+    promotionLine.hidden = true;
     priceRow.appendChild(priceCopy);
     var mode = appendText(priceRow, "span", "figma-brochure-mode", "Live class");
     mode.id = "figmaBrochureMode";
@@ -242,6 +247,25 @@
         price.textContent = Number.isFinite(cost) && cost > 0
           ? "GHS " + cost.toLocaleString("en-GH")
           : "Fee on request";
+        var coursePrice = course.coursePrice;
+        var originalCost = Number(coursePrice?.original);
+        var percentOff = Number(coursePrice?.percent);
+        var discounted = Number.isFinite(cost) && cost > 0 &&
+          Number.isFinite(originalCost) && originalCost > cost && percentOff > 0 && percentOff < 100;
+        originalPrice.textContent = discounted ? "GHS " + originalCost.toLocaleString("en-GH") : "";
+        originalLine.hidden = !discounted;
+        promotionLine.hidden = !discounted;
+        promotionLine.textContent = "";
+        if (discounted) {
+          var end = Date.parse(coursePrice.endsAt);
+          promotionLine.textContent = percentOff + "% off";
+          if (Number.isFinite(end)) {
+            var deadline = new Intl.DateTimeFormat("en-GH", {
+              dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Accra"
+            }).format(new Date(end));
+            promotionLine.textContent += " · Offer ends " + deadline + " (Ghana time)";
+          }
+        }
         mode.textContent = isSelf ? "Self-learning" : /hybrid/i.test(String(course.format || "")) ? "Hybrid" : "Live class";
 
         var meeting = formatMeeting(course);
