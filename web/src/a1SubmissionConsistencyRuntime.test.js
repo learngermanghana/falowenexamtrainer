@@ -134,6 +134,22 @@ describe("A1 submission consistency runtime", () => {
     expect(submit.getAttribute("aria-describedby")).toBe(error.id);
   });
 
+  test("leaves the actionable AI consent notice intact instead of mirroring a generic error", () => {
+    const { form } = renderA1Form({ wordCount: 25 });
+    const root = form.closest('[data-cloud-draft-persistence="react-owned"]');
+    const error = showA1SubmitError(form, "Older error", { focus: false });
+    const link = document.createElement("a");
+    link.href = "/campus/account?tab=ai";
+    link.textContent = "Accept the AI agreement";
+    form.querySelector("[data-a1-submission-actions]").prepend(link);
+    root.setAttribute("data-final-submission-state", "error");
+    root.setAttribute("data-final-submission-error", "assessment-consent-required");
+    root.setAttribute("data-final-submission-consent-required", "true");
+    syncA1SubmissionForm(form);
+    expect(error.hidden).toBe(true);
+    expect(form.contains(link)).toBe(true);
+  });
+
   test("still respects the required Teil checklist gate", () => {
     const { form } = renderA1Form({ wordCount: 25, confirmed: true, teilChecked: false });
 

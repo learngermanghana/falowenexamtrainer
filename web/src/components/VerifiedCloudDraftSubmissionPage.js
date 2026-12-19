@@ -1,4 +1,5 @@
-import { ensureCourseSubmissionAccess } from "../services/courseSubmissionAccess";
+import { ensureCourseSubmissionAccess, explainA1FinalWriteFailure, isAiSubmissionConsentRequired } from "../services/courseSubmissionAccess";
+import AiSubmissionConsentNotice, { AI_SUBMISSION_CONSENT_NOTICE } from "./AiSubmissionConsentNotice";
 import { recoverA1TimeSubmission, describeA1TimeSubmissionFailure } from "../services/a1TimeSubmissionRecovery";
 import { readA1WorkbookDraft } from "../utils/a1WorkbookDraft";
 import { buildA1RecordingSubmission } from "../utils/a1RecordingSubmission";
@@ -169,6 +170,7 @@ const VerifiedCloudDraftSubmissionPage = ({
   const [lockData, setLockData] = useState(null);
   const [reassessment, setReassessment] = useState(null);
   const [status, setStatus] = useState({ loading: false, error: "", success: "" });
+  const showAiAgreement = status.aiAgreementRequired && status.error === AI_SUBMISSION_CONSENT_NOTICE;
   const [pendingRemoteDraft, setPendingRemoteDraft] = useState(null);
   const [cloudState, setCloudState] = useState(() => makeInitialCloudState(draftDocId));
   const [finalSubmissionState, setFinalSubmissionState] = useState({
@@ -861,7 +863,11 @@ const VerifiedCloudDraftSubmissionPage = ({
         }
       } else {
         await ensureCourseSubmissionAccess(user, { force: true });
-        await commit();
+        try {
+          await commit();
+        } catch (error) {
+          throw await explainA1FinalWriteFailure(error, user, assignmentKey);
+        }
       }
       const verifiedSubmission = await getDoc(submissionRef);
       const verifiedData = verifiedSubmission.exists() ? verifiedSubmission.data() || {} : null;
@@ -917,11 +923,14 @@ const VerifiedCloudDraftSubmissionPage = ({
         fallback: false,
         verifiedAt: null,
       });
-      const message = assignmentKey === "A1-7"
-        ? describeA1TimeSubmissionFailure(error)
-        : `Could not save your submission. ${exactError}`;
-      setStatus({ loading: false, error: message, success: "" });
-      if (assignmentKey === "A1-7") onSubmissionError?.(message);
+      const aiAgreementRequired = isAiSubmissionConsentRequired(error);
+      const message = aiAgreementRequired
+        ? AI_SUBMISSION_CONSENT_NOTICE
+        : assignmentKey === "A1-7"
+          ? describeA1TimeSubmissionFailure(error)
+          : `Could not save your submission. ${exactError}`;
+      setStatus({ loading: false, error: message, aiAgreementRequired, success: "" });
+      if (aiAgreementRequired || assignmentKey === "A1-7") onSubmissionError?.(message);
       else onSubmissionError?.(exactError);
     }
   };
@@ -964,6 +973,7 @@ const VerifiedCloudDraftSubmissionPage = ({
     "data-final-submission-id": finalSubmissionState.submissionId || lockData?.submissionId || "",
     "data-final-submission-path": finalSubmissionState.path || lockData?.submissionPath || "",
     "data-final-submission-error": finalSubmissionState.error || "",
+    "data-final-submission-consent-required": showAiAgreement ? "true" : undefined,
     "data-final-submission-fallback": finalSubmissionState.fallback ? "true" : "false",
     "data-final-submission-verified-at": finalSubmissionState.verifiedAt
       ? finalSubmissionState.verifiedAt.toISOString()
@@ -1041,7 +1051,7 @@ const VerifiedCloudDraftSubmissionPage = ({
           </div>
         ) : null}
 
-        {status.error ? <InfoBox tone="error">{status.error}</InfoBox> : null}
+        {status.error && !showAiAgreement ? <InfoBox tone="error">{status.error}</InfoBox> : null}
         {status.success ? <InfoBox tone="success">{status.success}</InfoBox> : null}
         {!locked && reassessment ? <InfoBox tone="success"><strong>Reassessment available</strong><p>{reassessment.reassessmentMessage || "Your tutor has reopened this assignment."} Your previous attempt will not count against your academic record.</p></InfoBox> : null}
 
@@ -1189,6 +1199,9 @@ const VerifiedCloudDraftSubmissionPage = ({
               alignItems: "center",
             }}
           >
+            {showAiAgreement ? (
+              <div style={{ gridColumn: "1 / -1" }}><AiSubmissionConsentNotice /></div>
+            ) : null}
             {!compact ? (
               <button
                 type="button"
