@@ -44,7 +44,7 @@ describe("B2 media reset after the topic redesign", () => {
     });
   });
 
-  test("uses the approved B2 Day 1 Chapter 1.1 AI lecture", () => {
+  test("uses the approved B2 Days 1 and 2 AI grammar videos", () => {
     expect(getAdditionalLessonVideoResources("B2", 1)).toEqual([
       expect.objectContaining({
         key: "b2-day1-umweltschutz-im-alltag-ai-video",
@@ -52,7 +52,14 @@ describe("B2 media reset after the topic redesign", () => {
         url: "https://youtu.be/Ajp5-ZGUFJo",
       }),
     ]);
-    expect(getAdditionalLessonVideoResources("B2", 2)).toEqual([]);
+    expect(getAdditionalLessonVideoResources("B2", 2)).toEqual([
+      expect.objectContaining({
+        key: "b2-day2-muelltrennung-recycling-ai-video",
+        chapter: "1.2",
+        title: expect.stringContaining("Mülltrennung, Recycling und Kreislaufwirtschaft"),
+        url: "https://youtu.be/OvwMBOWvMag",
+      }),
+    ]);
   });
 
   test("keeps the B2 Day 0 onboarding video and the approved Day 28 AI video", () => {
