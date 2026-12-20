@@ -174,11 +174,11 @@ const lessonCatalog = Object.freeze([
     "kind": "lesen_hören",
     "grammarPage": "/campus/course/a1-day-9-nominative-and-accusative-cases",
     "workbookRoute": "https://drive.google.com/file/d/1zjAqvQqNb7iKknuhJ79bUclimEaTg-mt/view?usp=sharing",
-    "video": "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0",
+    "video": "https://youtu.be/fA3i7tvhA1w",
     "submissionRequired": true,
     "progressionEligible": true,
     "contentStatus": "published",
-    "teacherVideo": "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0"
+    "teacherVideo": "https://youtu.be/fA3i7tvhA1w"
   },
   {
     "id": "A1-6",

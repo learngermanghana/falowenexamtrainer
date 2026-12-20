@@ -646,8 +646,8 @@ const courseSchedules = {
       grammar_topic: "Nominative & Akkusative, Definite & Indefinite Articles",
       assignment: true,
       lesen_hören: {
-        video: "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0",
-        youtube_link: "https://youtu.be/Yi5ZA-XD-GY?si=nCX_pceEYgAL-FU0",
+        video: "https://youtu.be/fA3i7tvhA1w",
+        youtube_link: "https://youtu.be/fA3i7tvhA1w",
         grammarbook_link: "/campus/course/a1-day-9-nominative-and-accusative-cases",
         workbook_link: "https://drive.google.com/file/d/1zjAqvQqNb7iKknuhJ79bUclimEaTg-mt/view?usp=sharing",
         assignment: true,
