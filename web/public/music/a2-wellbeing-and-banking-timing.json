@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "objectKey": "music/a2/day-16/Kleine Schritte.mp3",
+      "recordingSha256": "5634b38c73c45f41cdf6c6be4f5e40a43dd9805fcfced693603194d0b113ae4d",
+      "duration": 113.64,
+      "timingStatus": "estimated",
+      "timingMethod": "German Whisper small word timestamps aligned to existing recording lyrics; manual listening review still pending.",
+      "matchCoverage": 0.941,
+      "weakestLineCoverage": 0.7,
+      "lyrics": "[Verse 1]\nIch stehe morgens früh auf, trinke Wasser, mache mich fit.\nZum Frühstück esse ich gern Obst, und Vollkornbrot gehört dazu.\nIch koche meistens selbst zu Haus, mit Gemüse, Reis und Fisch.\nFastfood esse ich nur selten, frisches Essen tut mir gut.\n\n[Chorus]\nIch lebe gesund.\nIch fühle mich gut.\nBewegung gibt mir neue Kraft.\nIch achte auf mich.\nTag für Tag,\nweil Gesundheit wichtig ist.\n\n[Verse 2]\nNach der Arbeit gehe ich laufen, manchmal trainiere ich im Park.\nIch fahre oft mit meinem Fahrrad statt mit dem Auto durch die Stadt.\nAm Abend mache ich eine Pause, lege mein Handy einfach weg.\nIch schlafe meistens sieben Stunden, damit ich morgen wieder fit bin.\n\n[Chorus]\nIch lebe gesund.\nIch fühle mich gut.\nBewegung gibt mir neue Kraft.\nIch achte auf mich.\nTag für Tag,\nweil Gesundheit wichtig ist.\n\n[Outro]\nNicht jeder Tag läuft perfekt.\nDoch ich bleibe weiter dran.\nMit kleinen Schritten jeden Tag\nfängt ein gutes Leben an.",
+      "cues": [
+        {
+          "start": 13.26,
+          "end": 17.0,
+          "text": "Ich stehe morgens früh auf, trinke Wasser, mache mich fit."
+        },
+        {
+          "start": 17.0,
+          "end": 20.68,
+          "text": "Zum Frühstück esse ich gern Obst, und Vollkornbrot gehört dazu."
+        },
+        {
+          "start": 20.68,
+          "end": 24.56,
+          "text": "Ich koche meistens selbst zu Haus, mit Gemüse, Reis und Fisch."
+        },
+        {
+          "start": 25.4,
+          "end": 28.28,
+          "text": "Fastfood esse ich nur selten, frisches Essen tut mir gut."
+        },
+        {
+          "start": 28.28,
+          "end": 30.06,
+          "text": "Ich lebe gesund."
+        },
+        {
+          "start": 30.54,
+          "end": 32.12,
+          "text": "Ich fühle mich gut."
+        },
+        {
+          "start": 32.12,
+          "end": 35.78,
+          "text": "Bewegung gibt mir neue Kraft."
+        },
+        {
+          "start": 35.78,
+          "end": 37.74,
+          "text": "Ich achte auf mich."
+        },
+        {
+          "start": 38.14,
+          "end": 39.68,
+          "text": "Tag für Tag,"
+        },
+        {
+          "start": 39.68,
+          "end": 43.54,
+          "text": "weil Gesundheit wichtig ist."
+        },
+        {
+          "start": 51.24,
+          "end": 55.4,
+          "text": "Nach der Arbeit gehe ich laufen, manchmal trainiere ich im Park."
+        },
+        {
+          "start": 55.4,
+          "end": 59.1,
+          "text": "Ich fahre oft mit meinem Fahrrad statt mit dem Auto durch die Stadt."
+        },
+        {
+          "start": 59.1,
+          "end": 62.9,
+          "text": "Am Abend mache ich eine Pause, lege mein Handy einfach weg."
+        },
+        {
+          "start": 62.9,
+          "end": 67.0,
+          "text": "Ich schlafe meistens sieben Stunden, damit ich morgen wieder fit bin."
+        },
+        {
+          "start": 67.0,
+          "end": 68.48,
+          "text": "Ich lebe gesund."
+        },
+        {
+          "start": 68.98,
+          "end": 70.5,
+          "text": "Ich fühle mich gut."
+        },
+        {
+          "start": 70.5,
+          "end": 74.2,
+          "text": "Bewegung gibt mir neue Kraft."
+        },
+        {
+          "start": 74.2,
+          "end": 76.12,
+          "text": "Ich achte auf mich."
+        },
+        {
+          "start": 76.12,
+          "end": 78.04,
+          "text": "Tag für Tag,"
+        },
+        {
+          "start": 78.26,
+          "end": 82.38,
+          "text": "weil Gesundheit wichtig ist."
+        },
+        {
+          "start": 83.8,
+          "end": 85.32,
+          "text": "Nicht jeder Tag läuft perfekt."
+        },
+        {
+          "start": 85.72,
+          "end": 89.38,
+          "text": "Doch ich bleibe weiter dran."
+        },
+        {
+          "start": 90.4,
+          "end": 93.54,
+          "text": "Mit kleinen Schritten jeden Tag"
+        },
+        {
+          "start": 93.54,
+          "end": 96.66,
+          "text": "fängt ein gutes Leben an."
+        }
+      ]
+    },
+    {
+      "objectKey": "music/a2/day-18/Ein neues Leben.mp3",
+      "recordingSha256": "43a22c6d964966f63cd0bf31439d7e2c3273adce14ad5002fe7c582156aadc06",
+      "duration": 134.28,
+      "timingStatus": "estimated",
+      "timingMethod": "German Whisper small word timestamps aligned to existing recording lyrics; manual listening review still pending.",
+      "matchCoverage": 0.976,
+      "weakestLineCoverage": 0.6,
+      "lyrics": "[Verse 1]\nIch bin gerade in Deutschland gelandet,\nmein Studium fängt bald an.\nAm Bahnhof suche ich den Zug,\nund schaue auf den Stadtplan.\n\nMein Zimmer liegt nicht weit vom Campus,\nich packe meinen Koffer aus.\nJetzt brauche ich ein Bankkonto,\ndamit ich meine Miete zahlen kann.\n\n[Chorus]\nEin neues Land, ein neues Leben,\nso viele Dinge muss ich verstehen.\nIch frage nach, wenn ich Hilfe brauche,\nund finde meinen Weg hier in Deutschland.\n\n[Verse 2]\nAm Montag gehe ich zur Bank,\nmein Reisepass ist mit dabei.\nIch sage: „Ich möchte ein Konto eröffnen,\nist es für Studenten kostenlos?“\n\nDie Mitarbeiterin prüft meine Daten,\nund fragt mich nach meiner Adresse.\nSie erklärt mir das Online-Banking,\nund zeigt mir, wie ich Geld überweise.\n\n[Chorus]\nEin neues Land, ein neues Leben,\nso viele Dinge muss ich verstehen.\nIch frage nach, wenn ich Hilfe brauche,\nund finde meinen Weg hier in Deutschland.\n\n[Outro]\nJetzt habe ich meine IBAN,\ndie Bankkarte kommt bald mit der Post.\nMein neues Leben hat begonnen,\nund ich freue mich auf meine Studienzeit.",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.24,
+          "text": "Ich bin gerade in Deutschland gelandet,"
+        },
+        {
+          "start": 3.96,
+          "end": 6.46,
+          "text": "mein Studium fängt bald an."
+        },
+        {
+          "start": 7.0,
+          "end": 10.24,
+          "text": "Am Bahnhof suche ich den Zug,"
+        },
+        {
+          "start": 10.24,
+          "end": 13.3,
+          "text": "und schaue auf den Stadtplan."
+        },
+        {
+          "start": 14.3,
+          "end": 17.62,
+          "text": "Mein Zimmer liegt nicht weit vom Campus,"
+        },
+        {
+          "start": 18.3,
+          "end": 20.78,
+          "text": "ich packe meinen Koffer aus."
+        },
+        {
+          "start": 20.78,
+          "end": 24.28,
+          "text": "Jetzt brauche ich ein Bankkonto,"
+        },
+        {
+          "start": 24.58,
+          "end": 26.98,
+          "text": "damit ich meine Miete zahlen kann."
+        },
+        {
+          "start": 26.98,
+          "end": 30.54,
+          "text": "Ein neues Land, ein neues Leben,"
+        },
+        {
+          "start": 30.7,
+          "end": 33.88,
+          "text": "so viele Dinge muss ich verstehen."
+        },
+        {
+          "start": 33.88,
+          "end": 37.64,
+          "text": "Ich frage nach, wenn ich Hilfe brauche,"
+        },
+        {
+          "start": 37.64,
+          "end": 41.5,
+          "text": "und finde meinen Weg hier in Deutschland."
+        },
+        {
+          "start": 49.02,
+          "end": 51.66,
+          "text": "Am Montag gehe ich zur Bank,"
+        },
+        {
+          "start": 52.96,
+          "end": 55.06,
+          "text": "mein Reisepass ist mit dabei."
+        },
+        {
+          "start": 55.06,
+          "end": 59.0,
+          "text": "Ich sage: „Ich möchte ein Konto eröffnen,"
+        },
+        {
+          "start": 59.34,
+          "end": 62.1,
+          "text": "ist es für Studenten kostenlos?“"
+        },
+        {
+          "start": 62.1,
+          "end": 65.82,
+          "text": "Die Mitarbeiterin prüft meine Daten,"
+        },
+        {
+          "start": 65.82,
+          "end": 69.34,
+          "text": "und fragt mich nach meiner Adresse."
+        },
+        {
+          "start": 70.06,
+          "end": 73.08,
+          "text": "Sie erklärt mir das Online-Banking,"
+        },
+        {
+          "start": 73.08,
+          "end": 76.42,
+          "text": "und zeigt mir, wie ich Geld überweise."
+        },
+        {
+          "start": 76.42,
+          "end": 79.9,
+          "text": "Ein neues Land, ein neues Leben,"
+        },
+        {
+          "start": 80.12,
+          "end": 83.26,
+          "text": "so viele Dinge muss ich verstehen."
+        },
+        {
+          "start": 83.26,
+          "end": 87.04,
+          "text": "Ich frage nach, wenn ich Hilfe brauche,"
+        },
+        {
+          "start": 87.04,
+          "end": 90.86,
+          "text": "und finde meinen Weg hier in Deutschland."
+        },
+        {
+          "start": 103.82,
+          "end": 105.48,
+          "text": "Jetzt habe ich meine IBAN,"
+        },
+        {
+          "start": 107.08,
+          "end": 109.88,
+          "text": "die Bankkarte kommt bald mit der Post."
+        },
+        {
+          "start": 109.88,
+          "end": 113.58,
+          "text": "Mein neues Leben hat begonnen,"
+        },
+        {
+          "start": 113.58,
+          "end": 118.2,
+          "text": "und ich freue mich auf meine Studienzeit."
+        }
+      ]
+    }
+  ]
+}
