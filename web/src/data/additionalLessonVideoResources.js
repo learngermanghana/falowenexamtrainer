@@ -22,6 +22,13 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
           "AI video lesson for food vocabulary, negation and talking about food in daily life.",
         url: "https://youtu.be/AbgxP6beek4?si=PJax7B2CUyC8PiDq",
       },
+      {
+        key: "a1-day16-chapter-10-food-daily-life-ai-video",
+        chapter: "10",
+        title: "A1 Day 16 · Kapitel 10 · Food and Daily Life · AI video",
+        description: "A1 revision for grocery shopping, the weekly market, and everyday cooking.",
+        url: "https://youtu.be/_CK6mKHlbNw",
+      },
     ],
     18: [
       {

@@ -3,14 +3,28 @@ import { normalizeLesson } from "./lessonModel";
 import { applyA1LessonVideoResourceOverrides } from "./a1LessonVideoResourceOverrides";
 
 describe("additional A1 AI lesson videos", () => {
-  test("Day 16 uses the Food and Negation + Food and Daily Life video", () => {
+  test("Day 16 preserves Chapter 9 and has a separate Chapter 10 AI video", () => {
     expect(getAdditionalLessonVideoResources("A1", 16)).toEqual([
       expect.objectContaining({
         chapter: "9",
         title: "A1 Day 16 · Food and Negation + Food and Daily Life · AI video",
         url: "https://youtu.be/AbgxP6beek4?si=PJax7B2CUyC8PiDq",
       }),
+      expect.objectContaining({
+        key: "a1-day16-chapter-10-food-daily-life-ai-video",
+        chapter: "10",
+        url: "https://youtu.be/_CK6mKHlbNw",
+      }),
     ]);
+  });
+
+  test("Day 16 chapter-specific lesson views keep the videos separate", () => {
+    const chapter9 = normalizeLesson({ level: "A1", day: 16, chapter: "9" });
+    const chapter10 = normalizeLesson({ level: "A1", day: 16, chapter: "10" });
+    expect(chapter9.resources.aiVideo?.url).toBe("https://youtu.be/AbgxP6beek4?si=PJax7B2CUyC8PiDq");
+    expect(chapter10.resources.aiVideo?.url).toBe("https://youtu.be/_CK6mKHlbNw");
+    expect(chapter9.resources.videos.some(({ url }) => url === "https://youtu.be/_CK6mKHlbNw")).toBe(false);
+    expect(chapter10.resources.videos.some(({ url }) => url.includes("AbgxP6beek4"))).toBe(false);
   });
 
   test("Day 18 uses the Chapter 12.1 Two-way Prepositions video", () => {
