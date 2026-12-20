@@ -237,6 +237,16 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/OvwMBOWvMag",
       },
     ],
+    3: [
+      {
+        key: "b2-day3-lebensmittelverschwendung-ai-video",
+        chapter: "1.3",
+        title: "B2 Day 3 · Lebensmittelverschwendung und nachhaltiger Konsum · AI video",
+        description:
+          "Grammatik-Wiederholung zu je … desto, obwohl/trotz und ohne … zu/statt … zu.",
+        url: "https://youtu.be/UsMO_S9I77w",
+      },
+    ],
     28: [
       {
         key: "b2-day28-chapter-6-3-ai-video",
