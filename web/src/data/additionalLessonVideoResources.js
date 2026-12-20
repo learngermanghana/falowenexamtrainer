@@ -227,6 +227,16 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/Ajp5-ZGUFJo",
       },
     ],
+    2: [
+      {
+        key: "b2-day2-muelltrennung-recycling-ai-video",
+        chapter: "1.2",
+        title: "B2 Day 2 · Mülltrennung, Recycling und Kreislaufwirtschaft · AI video",
+        description:
+          "Grammatik-Wiederholung zu Vorgangspassiv, Zustandspassiv, Modalpassiv und Nominalisierung.",
+        url: "https://youtu.be/OvwMBOWvMag",
+      },
+    ],
     28: [
       {
         key: "b2-day28-chapter-6-3-ai-video",
