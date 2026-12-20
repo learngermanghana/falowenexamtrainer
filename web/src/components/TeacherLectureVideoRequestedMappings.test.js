@@ -85,8 +85,8 @@ test("B1 Day 21 Lebensformen heute uses the requested teacher lecture video", ()
 
 test("A1 Day 11 Chapter 7 and Day 12 Chapter 8 use their requested lectures without old teacher duplicates", () => {
   const updates = [
-    { day: 11, chapter: "7", url: "https://youtu.be/I_bDa_Vz4JE", old: "https://youtu.be/8FnvD8LQEu0" },
-    { day: 12, chapter: "8", url: "https://youtu.be/O10ziTyE3Ww", old: "https://youtu.be/ckuH1McZqJk" },
+    { day: 11, chapter: "7", url: "https://youtu.be/k_NuYQFfCxU", old: "https://youtu.be/I_bDa_Vz4JE" },
+    { day: 12, chapter: "8", url: "https://youtu.be/iUaAtLdBXCY", old: "https://youtu.be/O10ziTyE3Ww" },
   ];
   for (const { day, chapter, url, old } of updates) {
     const teacher = getA1TeacherVideoResources(day, chapter);
