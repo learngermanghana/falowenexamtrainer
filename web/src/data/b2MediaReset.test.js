@@ -28,7 +28,7 @@ describe("B2 media reset after the topic redesign", () => {
 
   test("removes all retired B2 lesson and grammar-video mappings", () => {
     expect(B2_C1_LESSON_VIDEO_OVERRIDES.B2).toEqual({});
-    expect(getAdditionalLessonVideoResources("B2", 3)).toEqual([]);
+    expect(getAdditionalLessonVideoResources("B2", 4)).toEqual([]);
   });
 
   test("removes direct old-topic lesson videos from B2 Days 1-7", () => {
@@ -58,6 +58,17 @@ describe("B2 media reset after the topic redesign", () => {
         chapter: "1.2",
         title: expect.stringContaining("Mülltrennung, Recycling und Kreislaufwirtschaft"),
         url: "https://youtu.be/OvwMBOWvMag",
+      }),
+    ]);
+  });
+
+  test("links the approved B2 Day 3 grammar revision video", () => {
+    expect(getAdditionalLessonVideoResources("B2", 3)).toEqual([
+      expect.objectContaining({
+        key: "b2-day3-lebensmittelverschwendung-ai-video",
+        chapter: "1.3",
+        title: expect.stringContaining("Lebensmittelverschwendung und nachhaltiger Konsum"),
+        url: "https://youtu.be/UsMO_S9I77w",
       }),
     ]);
   });
