@@ -2493,6 +2493,11 @@ export const SWAHILI_A1_PRACTICE_UNITS = Object.freeze({
     "chapter": "Somo la 13",
     "title": "Kutaja Saa na Shughuli za Kila Siku",
     "contentVersion": 4,
+    "aiLecture": {
+      "title": "Video ya AI · Kutaja Saa na Shughuli za Kila Siku",
+      "placement": "grammar",
+      "youtubeId": "mvGPYNtHuYI"
+    },
     "objective": "Tell at least five times in Kiswahili, describe daily routines, compare -na- and hu-, and connect actions using sequencing words.",
     "grammar": "Saa, wakati uliopo -na-, wakati wa mazoea hu- na mpangilio",
     "practiceOnly": false,
