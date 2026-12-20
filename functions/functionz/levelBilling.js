@@ -166,8 +166,9 @@ async function processLevelEnrollmentWebhook({admin,data}){
       return {status:200,body:{status:"paid_unallocated",reference}};
     }
     const patch={...lifecycle,paid:(moneyCents(row.paid)+amount)/100,balanceDue:remaining/100,paymentStatus:remaining?"Partially Paid":"Paid",sheetVersion:Number(row.sheetVersion||1)+1,sheetSyncStatus:"pending"};
-    tx.set(unique,{...record,createdAt:stamp});
-    tx.set(ref.collection("payments").doc(key),{...record,createdAt:stamp});
+    const receiptTotals={totalPaid:patch.paid,balanceRemaining:patch.balanceDue,tuitionFee:row.tuitionFee,className:row.className||""};
+    tx.set(unique,{...record,receiptTotals,createdAt:stamp});
+    tx.set(ref.collection("payments").doc(key),{...record,receiptTotals,createdAt:stamp});
     tx.update(ref,{...patch,lastPaystackReference:reference,updatedAt:stamp});
     tx.update(paymentRef,{status:"paid",paidAt:stamp,levelEnrollmentAllocation:p.enrollmentId,paystackTransactionId:data.id||null});
     tx.set(db.collection("auditLogs").doc(),{...record,type:"student.levelPaymentRecorded",after:patch,createdAt:stamp});
