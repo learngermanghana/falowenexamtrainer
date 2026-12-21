@@ -186,7 +186,7 @@ describe("getLessonVideoResources", () => {
     [14, "https://youtu.be/qWy7yMgwmvQ"],
     [17, "https://youtu.be/8xybaJbs89I"],
     [18, "https://youtu.be/jdhvRlRMiIc"],
-    [19, "https://youtu.be/aL_CJ75l11s?si=mQTO5LEU3SsOj5xe"],
+    [19, "https://youtu.be/MI1bT7Pmgtk"],
     [20, "https://youtu.be/P_ruQxHKzPg"],
     [21, "https://youtu.be/iLnCuTEoWec"],
     [22, "https://youtu.be/xwOKasZ7nsU?si=oUw6qXJQR6tMyKH4"],
