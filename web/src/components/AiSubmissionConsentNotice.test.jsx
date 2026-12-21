@@ -15,7 +15,10 @@ test("offers the real Account agreement in a new tab without navigating away or 
   expect(link.getAttribute("href")).toBe("/campus/account?tab=ai");
   expect(link.getAttribute("target")).toBe("_blank");
   expect(link.getAttribute("rel")).toContain("noopener");
-  expect(screen.getByRole("alert").textContent).toContain("Your work wasn’t submitted");
+  const alert = screen.getByRole("alert");
+  expect(alert.textContent).toBe("Your work wasn’t submitted. The AI agreement is required.");
+  expect(alert.nextElementSibling).toBe(link);
+  expect(link.nextElementSibling.textContent).toContain("then return here to submit");
   link.click();
   expect(submit).not.toHaveBeenCalled();
   expect(screen.getByRole("textbox", { name: "Assignment answer" }).value).toBe("Meine Antwort bleibt hier.");
