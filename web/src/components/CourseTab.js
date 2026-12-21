@@ -1279,7 +1279,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                         {isA1CourseBook && timedPhase && Number(getCourseBookDisplayDay(entry)) === timedPhase.startDay ? (
                           <TimedPhaseNotice phase={timedPhase} level={normalizedSelectedCourseLevel} />
                         ) : null}
-                      <article className="course-book-lesson-card" data-a1-final-mock-card={isA1FinalMock ? "true" : undefined} style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
+                      <article className="course-book-lesson-card" style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
                         <div style={courseBookStyles.lessonTop}>
                           <div style={courseBookStyles.lessonMain}>
                             <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
@@ -1388,6 +1388,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                               <button type="button" style={styles.secondaryButton} aria-label={"Locked: " + getCourseBookEntryTitle(entry)} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>🔒 Locked · Why?</button>
                             ) : (<a
                               href={getLessonHref(entry)}
+                              data-a1-final-mock-action={isA1FinalMock ? "true" : undefined}
                               style={{ ...styles.primaryButton, textDecoration: "none" }}
                               onClick={(event) => handleLessonLinkClick(event, entry)}
                             >
