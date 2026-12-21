@@ -28,6 +28,7 @@ export default function A2Day19EinkaufenWoUndWieWorkbookPage() {
       title="Einkaufen? Wo und wie?"
       chapter="7.19"
       workbookId="A2Day19EinkaufenWoUndWie"
+      workbookSong={{ id: "r2-a2-day-19-b64_TWVpbiBibGF1ZXIgUHVsbGkubXAz", title: "Mein blauer Pulli" }}
       topicPrompt="Wo kaufst du gern ein? Sprich über Geschäft oder Online-Shop, Produkte, Preis, Qualität und deine Meinung."
       schreibenTask="Einladung zum Einkaufen"
       schreibenContent={schreibenContent}
