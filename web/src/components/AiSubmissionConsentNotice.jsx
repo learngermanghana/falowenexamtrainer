@@ -3,16 +3,12 @@ import { InfoBox } from "./ui";
 import { styles } from "../styles";
 
 export const AI_SUBMISSION_CONSENT_NOTICE =
-  "Your work wasn’t submitted. Accept the AI agreement to submit this assignment.";
+  "Your work wasn’t submitted. The AI agreement is required.";
 
 export default function AiSubmissionConsentNotice() {
   return (
     <InfoBox tone="error">
       <p role="alert" style={{ margin: 0 }}>{AI_SUBMISSION_CONSENT_NOTICE}</p>
-      <p style={{ margin: 0 }}>
-        The agreement opens in a new tab. After accepting, return here and submit again.
-        Your answers stay in this tab.
-      </p>
       <a
         href="/campus/account?tab=ai"
         target="_blank"
@@ -21,6 +17,10 @@ export default function AiSubmissionConsentNotice() {
       >
         Accept the AI agreement
       </a>
+      <p style={{ margin: 0 }}>
+        The link opens in a new tab. Read and accept the agreement, then return here to submit.
+        Your answers stay in this tab.
+      </p>
     </InfoBox>
   );
 }
