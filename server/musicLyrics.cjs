@@ -4,7 +4,10 @@ const { musicTrackFromKey, musicKeyFromAutoId } = require('./musicDiscovery.cjs'
 const { signObject } = require('./courseMusic.cjs');
 const catalog = require('../web/public/music/catalog.json');
 const builtInTimings = require('../web/public/music/timings.json');
-const approvedRecordingLyrics = require('../web/public/music/approved-recording-lyrics.json');
+const approvedLyricsRegistry = require('../web/public/music/approved-recording-lyrics.json');
+const pulliTiming = require('../web/public/music/a2-day-19-pulli-timing.json');
+const approvedRecordingLyrics = {...approvedLyricsRegistry,
+  recordings:[...approvedLyricsRegistry.recordings,pulliTiming.recording]};
 const acousticTimings = require('../web/public/music/estimated-timings.json');
 const libraryTimings = require('../web/public/music/library-timing-estimates.json');
 const day4NumberTiming = require('../web/public/music/a1-day-04-number-timing.json');
@@ -14,7 +17,7 @@ const detourTiming = require('../web/public/music/b1-day-12-detour-timing.json')
 const estimatedTimings = { recordings:[...acousticTimings.recordings,...libraryTimings.recordings,day4NumberTiming,b1InterviewTiming,screenBreakTiming,detourTiming] };
 const songStories = require('../web/public/music/song-stories.json');
 const englishRegistry = require('../web/public/music/english-translations.json');
-const englishTranslations = {...englishRegistry,transcripts:[...(englishRegistry.transcripts || []),
+const englishTranslations = {...englishRegistry,recordings:[...(englishRegistry.recordings || []),pulliTiming.translation],transcripts:[...(englishRegistry.transcripts || []),
   day4NumberTiming.englishTranslation],drafts:[...(englishRegistry.drafts || []),b1InterviewTiming.englishTranslation,screenBreakTiming.englishTranslation,detourTiming.englishTranslation]};
 const day12MusicPractice = require('./data/swahili-a1-day-12-music-practice.json');
 const studioDrafts = require('../web/public/music/studio-drafts.json');

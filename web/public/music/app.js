@@ -655,9 +655,10 @@ function renderLyrics(lesson) {
   renderedCues = validateCues(lesson.cues, lesson.lyrics);
   const transcriptTrack = selected?.level === "ALL" && lesson.objectKey === "catalog:" + selected.id
     ? {...selected, objectKey:lesson.objectKey} : selected;
+  const apiEnglishPack = matchingEnglishTranslation({recordings:[{...lesson.englishTranslation,objectKey:lesson.objectKey}]},selected?.objectKey,lesson.lyrics);
   activeEnglishPack = lesson.transcriptionStatus === "automatic" ? matchingTranscriptEnglishTranslation(englishTranslations, transcriptTrack, lesson) : lesson.referenceOnly
-    ? matchingDraftEnglishTranslation(englishTranslations, selected, lesson) || matchingEnglishTranslation({recordings:[{...lesson.englishTranslation,objectKey:lesson.objectKey}]},selected?.objectKey,lesson.lyrics)
-    : matchingEnglishTranslation(englishTranslations, selected?.objectKey, lesson.lyrics);
+    ? matchingDraftEnglishTranslation(englishTranslations, selected, lesson) || apiEnglishPack
+    : matchingEnglishTranslation(englishTranslations, selected?.objectKey, lesson.lyrics) || apiEnglishPack;
   const translateControl = byId("show-english");
   translateControl.disabled = !activeEnglishPack;
   translateControl.checked = Boolean(activeEnglishPack && showEnglish);

@@ -1,0 +1,273 @@
+{
+  "recording": {
+    "trackId": "r2-a2-day-19-b64_TWVpbiBibGF1ZXIgUHVsbGkubXAz",
+    "objectKey": "music/a2/day-19/Mein blauer Pulli.mp3",
+    "title": "Mein blauer Pulli",
+    "lyrics": "Ich wollte einen neuen Pulli. Online oder im Laden?\nIch ging lieber in den Laden, denn dort konnte ich ihn anprobieren.\nBlau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.\nBar oder mit Karte? Ich nahm die Karte,\ndenn ich hatte kein Bargeld dabei.\nIm Laden sah ich zwei Pullis.\nIch nahm beide mit zur Kabine.\nDer grüne war mir zu groß.\nDer blaue passte mir genau.\nIch ging mit ihm zur Kasse.\nDort bezahlte ich mit Karte.\nIch steckte ihn in meine Tasche.\nDann ging ich froh nach Hause.\nBlau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.\nBar oder mit Karte? Ich nahm die Karte,\ndenn ich hatte kein Bargeld dabei.\nZu Hause zog ich den Pulli an.\nEr passte gut zu meiner Jeans.\nIch sah mich im Spiegel an.\nDer Einkauf hat sich gelohnt.\nMein blauer Pulli.\n… ich zog den Pulli an.\nDenn der Wind war stark.\nSo ging ich dann nach Haus.\nBlau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.\nBar oder mit Karte? Ich nahm die Karte,\ndenn ich hatte kein Bargeld dabei.\nMein blauer Pulli.",
+    "source": "Recording-matched phrase estimates from the A2 Day 19 approved MP3; includes the extended verse and chorus. Indistinct words and ad-libs are left uncued.",
+    "recordingSha256": "def75521692b104ccca3758f6ce01bf488a5eec0c64b48c3d3bce50a980e9256",
+    "strictRecordingLyrics": true,
+    "duration": 116.376,
+    "timingStatus": "estimated",
+    "cues": [
+      {
+        "start": 9.64,
+        "end": 15,
+        "text": "Ich wollte einen neuen Pulli. Online oder im Laden?"
+      },
+      {
+        "start": 15,
+        "end": 20.6,
+        "text": "Ich ging lieber in den Laden, denn dort konnte ich ihn anprobieren."
+      },
+      {
+        "start": 20.6,
+        "end": 25.84,
+        "text": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut."
+      },
+      {
+        "start": 25.84,
+        "end": 28.98,
+        "text": "Bar oder mit Karte? Ich nahm die Karte,"
+      },
+      {
+        "start": 28.98,
+        "end": 32.16,
+        "text": "denn ich hatte kein Bargeld dabei."
+      },
+      {
+        "start": 32.16,
+        "end": 34.26,
+        "text": "Im Laden sah ich zwei Pullis."
+      },
+      {
+        "start": 34.26,
+        "end": 37.18,
+        "text": "Ich nahm beide mit zur Kabine."
+      },
+      {
+        "start": 37.18,
+        "end": 39.86,
+        "text": "Der grüne war mir zu groß."
+      },
+      {
+        "start": 39.86,
+        "end": 42.58,
+        "text": "Der blaue passte mir genau."
+      },
+      {
+        "start": 42.58,
+        "end": 44.94,
+        "text": "Ich ging mit ihm zur Kasse."
+      },
+      {
+        "start": 44.94,
+        "end": 47.5,
+        "text": "Dort bezahlte ich mit Karte."
+      },
+      {
+        "start": 47.5,
+        "end": 50.3,
+        "text": "Ich steckte ihn in meine Tasche."
+      },
+      {
+        "start": 50.3,
+        "end": 52.62,
+        "text": "Dann ging ich froh nach Hause."
+      },
+      {
+        "start": 52.62,
+        "end": 57.9,
+        "text": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut."
+      },
+      {
+        "start": 57.9,
+        "end": 60.9,
+        "text": "Bar oder mit Karte? Ich nahm die Karte,"
+      },
+      {
+        "start": 60.9,
+        "end": 63.88,
+        "text": "denn ich hatte kein Bargeld dabei."
+      },
+      {
+        "start": 63.88,
+        "end": 66.64,
+        "text": "Zu Hause zog ich den Pulli an."
+      },
+      {
+        "start": 66.64,
+        "end": 69.66,
+        "text": "Er passte gut zu meiner Jeans."
+      },
+      {
+        "start": 69.66,
+        "end": 71.98,
+        "text": "Ich sah mich im Spiegel an."
+      },
+      {
+        "start": 71.98,
+        "end": 74.22,
+        "text": "Der Einkauf hat sich gelohnt."
+      },
+      {
+        "start": 74.22,
+        "end": 75.38,
+        "text": "Mein blauer Pulli."
+      },
+      {
+        "start": 86.12,
+        "end": 89.1,
+        "text": "… ich zog den Pulli an."
+      },
+      {
+        "start": 89.1,
+        "end": 91.66,
+        "text": "Denn der Wind war stark."
+      },
+      {
+        "start": 91.66,
+        "end": 95.2,
+        "text": "So ging ich dann nach Haus."
+      },
+      {
+        "start": 95.2,
+        "end": 100.64,
+        "text": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut."
+      },
+      {
+        "start": 100.64,
+        "end": 103.66,
+        "text": "Bar oder mit Karte? Ich nahm die Karte,"
+      },
+      {
+        "start": 103.66,
+        "end": 106.28,
+        "text": "denn ich hatte kein Bargeld dabei."
+      },
+      {
+        "start": 106.28,
+        "end": 107,
+        "text": "Mein blauer Pulli."
+      }
+    ]
+  },
+  "translation": {
+    "objectKey": "music/a2/day-19/Mein blauer Pulli.mp3",
+    "source": "recording",
+    "lines": [
+      {
+        "de": "Ich wollte einen neuen Pulli. Online oder im Laden?",
+        "en": "I wanted a new sweater. Online or in the shop?"
+      },
+      {
+        "de": "Ich ging lieber in den Laden, denn dort konnte ich ihn anprobieren.",
+        "en": "I preferred to go to the shop, because I could try it on there."
+      },
+      {
+        "de": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.",
+        "en": "Blue or green? I chose blue, because the blue sweater looked good on me."
+      },
+      {
+        "de": "Bar oder mit Karte? Ich nahm die Karte,",
+        "en": "Cash or card? I chose to pay by card,"
+      },
+      {
+        "de": "denn ich hatte kein Bargeld dabei.",
+        "en": "because I didn’t have any cash with me."
+      },
+      {
+        "de": "Im Laden sah ich zwei Pullis.",
+        "en": "I saw two sweaters in the shop."
+      },
+      {
+        "de": "Ich nahm beide mit zur Kabine.",
+        "en": "I took both to the fitting room."
+      },
+      {
+        "de": "Der grüne war mir zu groß.",
+        "en": "The green one was too big for me."
+      },
+      {
+        "de": "Der blaue passte mir genau.",
+        "en": "The blue one fit me perfectly."
+      },
+      {
+        "de": "Ich ging mit ihm zur Kasse.",
+        "en": "I took it to the checkout."
+      },
+      {
+        "de": "Dort bezahlte ich mit Karte.",
+        "en": "I paid by card there."
+      },
+      {
+        "de": "Ich steckte ihn in meine Tasche.",
+        "en": "I put it in my bag."
+      },
+      {
+        "de": "Dann ging ich froh nach Hause.",
+        "en": "Then I went home happy."
+      },
+      {
+        "de": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.",
+        "en": "Blue or green? I chose blue, because the blue sweater looked good on me."
+      },
+      {
+        "de": "Bar oder mit Karte? Ich nahm die Karte,",
+        "en": "Cash or card? I chose to pay by card,"
+      },
+      {
+        "de": "denn ich hatte kein Bargeld dabei.",
+        "en": "because I didn’t have any cash with me."
+      },
+      {
+        "de": "Zu Hause zog ich den Pulli an.",
+        "en": "At home I put the sweater on."
+      },
+      {
+        "de": "Er passte gut zu meiner Jeans.",
+        "en": "It went well with my jeans."
+      },
+      {
+        "de": "Ich sah mich im Spiegel an.",
+        "en": "I looked at myself in the mirror."
+      },
+      {
+        "de": "Der Einkauf hat sich gelohnt.",
+        "en": "The purchase was worth it."
+      },
+      {
+        "de": "Mein blauer Pulli.",
+        "en": "My blue sweater."
+      },
+      {
+        "de": "… ich zog den Pulli an.",
+        "en": "… I put the sweater on."
+      },
+      {
+        "de": "Denn der Wind war stark.",
+        "en": "Because the wind was strong."
+      },
+      {
+        "de": "So ging ich dann nach Haus.",
+        "en": "So then I went home."
+      },
+      {
+        "de": "Blau oder grün, ich nahm Blau, denn der blaue Pulli stand mir gut.",
+        "en": "Blue or green? I chose blue, because the blue sweater looked good on me."
+      },
+      {
+        "de": "Bar oder mit Karte? Ich nahm die Karte,",
+        "en": "Cash or card? I chose to pay by card,"
+      },
+      {
+        "de": "denn ich hatte kein Bargeld dabei.",
+        "en": "because I didn’t have any cash with me."
+      },
+      {
+        "de": "Mein blauer Pulli.",
+        "en": "My blue sweater."
+      }
+    ]
+  }
+}
