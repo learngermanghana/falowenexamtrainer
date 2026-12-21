@@ -170,17 +170,17 @@ describe("A1 workbook AI video header", () => {
     expect(document.querySelector('[data-a1-workbook-video-header="true"]')).toBeNull();
   });
 
-  test("hides the AI lesson video block when no approved video exists", () => {
+  test("shows the approved Day 16 Chapter 10 Food and Daily Life AI video", () => {
     buildWorkbookDom();
+    const route = {
+      pathname: "/campus/course/a1-day-16-food-and-negation-kapitel-10-workbook",
+      search: "?assignmentKey=A1-10&level=A1",
+    };
 
-    expect(
-      applyA1WorkbookVideoHeader({
-        pathname: "/campus/course/a1-day-16-food-and-negation-kapitel-10-workbook",
-        search: "?assignmentKey=A1-10&level=A1",
-      }),
-    ).toBe(0);
-
-    expect(document.querySelector('[data-a1-workbook-video-header="true"]')).toBeNull();
+    expect(buildA1WorkbookVideoModel(route)?.youtubeId).toBe("_CK6mKHlbNw");
+    expect(applyA1WorkbookVideoHeader(route)).toBe(1);
+    expect(document.querySelector('[data-a1-workbook-video-header="true"] iframe'))
+      .toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/_CK6mKHlbNw");
   });
 
   test("does not show an AI lesson video placeholder on the A1 Final Mock Exam", () => {
