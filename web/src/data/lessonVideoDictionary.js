@@ -283,7 +283,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       ai_grammar_video: "https://youtu.be/jdhvRlRMiIc",
     },
     19: {
-      ai_grammar_video: "https://youtu.be/aL_CJ75l11s?si=mQTO5LEU3SsOj5xe",
+      ai_grammar_video: "https://youtu.be/MI1bT7Pmgtk",
     },
     20: {
       ai_grammar_video: "https://youtu.be/P_ruQxHKzPg",
