@@ -1299,6 +1299,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                     {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
                                   </span>
                                 ) : null}
+                                {isA1FinalMock ? <span style={{ ...courseBookStyles.chip, background: "#ecfdf5", borderColor: "#a7f3d0", color: "#065f46" }}>Required for A1 certificate</span> : null}
                                 {entry.timedConfig ? (
                                   <span
                                     data-timed-coursebook-chip={entry.assignmentKey}
