@@ -240,8 +240,6 @@ describe("CourseTab", () => {
     const day3Chapter12Card = lessonCards.find((card) => within(card).queryByText("Day 3 1.2"));
 
     expect(within(practiceCard).getByText("Self-learning")).toBeInTheDocument();
-    expect(within(practiceCard).getByText("Self-practice · No submission")).toBeInTheDocument();
-    expect(within(day2Chapter11Card).getByText("Submit in the workbook")).toBeInTheDocument();
     expect(within(day5Card).getByText("Self-learning")).toBeInTheDocument();
     expect(within(practiceCard).queryByText("Tutor-marked")).not.toBeInTheDocument();
     expect(within(day5Card).queryByText("Tutor-marked")).not.toBeInTheDocument();

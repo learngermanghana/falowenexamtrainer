@@ -213,7 +213,7 @@ export default function VerbotenErlaubtPage() {
     <A1TutorMarkedWorkbookShell
       fallbackAssignmentKey="A1-5.9"
       subtitle="Goethe A1 Sprechen · Tutor-marked assignment"
-      assignmentIntro="Study the models in Grammar. When you are ready, start the 15-minute timer, open Assignment and save your recording for each Teil. You can submit early in Review & Submit. When time runs out, Falowen sends the work you have saved for tutor review."
+      assignmentIntro="Use the Grammar models for self-practice; do not submit them. The Assignment is the three recordings your tutor will review. When you are ready, start the 15-minute timer, open Assignment and save your recording for each Teil. You can submit early in Review & Submit. When time runs out, Falowen sends the work you have saved for tutor review."
       grammarContent={<SpeakingGrammar />}
       draftOwnerUid={user?.uid || ""}
       groupAssignmentSections
