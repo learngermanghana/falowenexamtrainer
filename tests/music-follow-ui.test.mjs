@@ -256,3 +256,36 @@ test('B1 Day 3 public song highlights all occurrences from the exact lyrics API'
   assert.equal(root.querySelector('[aria-current="true"]'),null,'instrumental break has no highlighted line');
  } finally {dom.window.close();}
 });
+
+test('Mein blauer Pulli public song uses bilingual recording cues through its extended ending', async () => {
+ const {recording}=JSON.parse(read('web/public/music/a2-day-19-pulli-timing.json'));
+ const id='r2-a2-day-19-b64_TWVpbiBibGF1ZXIgUHVsbGkubXAz';
+ assert.equal(recording.trackId,id);
+ const {createLyricsHandler}=createRequire(import.meta.url)('../server/musicLyrics.cjs');
+ // Simulate the stale draft at the same key, not an R2 write.
+ const stale={objectKey:recording.objectKey,lyrics:'Ich wollte einen neuen Pulli.'};
+ const handler=createLyricsHandler({env:{R2_ACCOUNT_ID:'test',R2_AUDIO_BUCKET:'test',R2_ACCESS_KEY_ID:'test',R2_SECRET_ACCESS_KEY:'test'},fetchImpl:async()=>Response.json(stale)});
+ let pack;
+ await handler({method:'GET',query:{track:id}},{setHeader(){},status(code){assert.equal(code,200);return this;},json(value){pack=value;}});
+ assert.equal(pack.timingStatus,'estimated');
+ assert.equal(pack.recordingSha256,recording.recordingSha256);
+ assert.equal(pack.cues.length,28);
+ assert.equal(pack.englishTranslation.lines.length,28);
+ assert.match(pack.englishTranslation.lines[22].en,/wind was strong/);
+ const track={id,title:recording.title,objectKey:pack.objectKey,level:'A2',day:19,autoDiscovered:true,coursebook:true,audioUrl:'/api/music?track='+id};
+ const {w,a,dom}=await room(track,pack);
+ try {
+  const d=w.document;
+  d.querySelector('[data-tab="lyrics"]').click();
+  assert.equal(d.getElementById('follow-lyrics').disabled,false);
+  const toggle=d.getElementById('show-english');
+  assert.equal(toggle.disabled,false);
+  if(!toggle.checked) toggle.click();
+  assert.equal([...d.querySelectorAll('.english-line')].filter(x=>!x.hidden).length,28);
+  for(const [time,index] of [[10,0],[84,null],[90,22],[97,24],[106.5,27],[110,null]]){
+   a.currentTime=time;
+   a.dispatchEvent(new w.Event('timeupdate'));
+   assert.equal(d.querySelector('#lyrics-text [aria-current="true"]')?.dataset.line ?? null,index===null ? null : String(index));
+  }
+ } finally {dom.window.close();}
+});
