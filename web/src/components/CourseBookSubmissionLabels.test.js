@@ -10,6 +10,8 @@ test("Course Book cards distinguish in-app exams, tutor assignments and self-pra
   );
   expect(courseBook).toContain("open A1 Final Mock on Day 23");
   expect(courseBook).toContain("A1 Final Mock Exam · All 4 Skills");
+  expect(courseBook).toContain("Required for A1 certificate");
+  expect(source("A1FinalMockExamPage.jsx")).toContain("Your first verified full mock must score at least 60/100");
   expect(courseBook).toContain('isA1FinalMock ? "Open Final Mock" : "Open Lesson"');
   expect(courseBook).toContain('!entry.isTutorMarked && !isA1FinalMock');
   expect(source("A1FinalMockExamPage.jsx")).toContain("Teil 1, 2 and 3 are speaking tasks within this skill");
