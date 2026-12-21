@@ -1,3 +1,4 @@
+import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -78,6 +79,7 @@ const SpeakingBuilder = ({ lesson }) => {
 
 export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = null }) {
   const navigate = useNavigate();
+  const grammarVideo = getAdditionalLessonVideoResources("C1", lesson.day)[0] || null;
   const location = useLocation();
   const { showToast } = useToast();
   const { studentProfile, user } = useAuth();
@@ -147,6 +149,21 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         
         <C1TopicIntroduction day={Number(lesson.day)} title={lesson.title} />
         <C1AcademicGrammarPractice day={lesson.day} />
+        {grammarVideo && (
+          <section aria-label="AI grammar video" style={{ display: "grid", gap: 8 }}>
+            <h3>{grammarVideo.title}</h3>
+            <p>{grammarVideo.description}</p>
+            <iframe
+              title={grammarVideo.title}
+              src={grammarVideo.url.replace("https://youtu.be/", "https://www.youtube-nocookie.com/embed/")}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              allowFullScreen
+              style={{ width: "100%", aspectRatio: "16 / 9", border: 0 }}
+            />
+            <a href={grammarVideo.url} target="_blank" rel="noreferrer">Open AI video on YouTube</a>
+          </section>
+        )}
         <C1AcademicExamPractice day={lesson.day} tab="learn" />
         <C1KnowledgeChoicePractice
           lesson={lesson}

@@ -28,7 +28,7 @@ describe("B2 media reset after the topic redesign", () => {
 
   test("removes all retired B2 lesson and grammar-video mappings", () => {
     expect(B2_C1_LESSON_VIDEO_OVERRIDES.B2).toEqual({});
-    expect(getAdditionalLessonVideoResources("B2", 4)).toEqual([]);
+
   });
 
   test("removes direct old-topic lesson videos from B2 Days 1-7", () => {
@@ -71,6 +71,17 @@ describe("B2 media reset after the topic redesign", () => {
         url: "https://youtu.be/UsMO_S9I77w",
       }),
     ]);
+  });
+
+  test("uses the reviewed videos for the current B2 Day 4 and C1 Day 6 lessons", () => {
+    expect(getAdditionalLessonVideoResources("B2", 4)).toEqual([
+      expect.objectContaining({ chapter: "1.4", url: "https://youtu.be/FXuvriL5dOM" }),
+    ]);
+    expect(getAdditionalLessonVideoResources("C1", 6)).toEqual([
+      expect.objectContaining({ chapter: "2.1", url: "https://youtu.be/3Qlyf12t6fE" }),
+    ]);
+    expect(getAdditionalLessonVideoResources("C1", 5)).toEqual([]);
+    expect(getAdditionalLessonVideoResources("C1", 7)).toEqual([]);
   });
 
   test("keeps the B2 Day 0 onboarding video and the approved Day 28 AI video", () => {
