@@ -3,6 +3,15 @@
   "source": "Falowen Admin original course-song drafts; reference text, NOT verified against individual MP3 recordings",
   "tracks": [
     {
+      "level": "A2",
+      "day": 19,
+      "assignmentKey": "A2-7.19",
+      "title": "Mein blauer Pulli",
+      "recordingObjectKey": "music/a2/day-19/Mein blauer Pulli.mp3",
+      "publishUntimedReference": true,
+      "lyrics": "[Verse 1]\nIch wollte einen neuen Pulli.\nOnline oder im Laden?\nIch ging lieber in den Laden,\ndenn dort konnte ich ihn anprobieren.\n\n[Chorus]\nBlau oder grün, ich nahm Blau,\ndenn der blaue Pulli stand mir gut.\nBar oder mit Karte? Ich nahm die Karte,\ndenn ich hatte kein Bargeld dabei.\n\n[Verse 2]\nIm Laden sah ich zwei Pullis.\nIch nahm beide mit zur Kabine.\nDer grüne war mir zu groß.\nDer blaue passte mir genau.\nIch ging mit ihm zur Kasse.\nDort bezahlte ich mit Karte.\nIch steckte ihn in meine Tasche.\nDann ging ich froh nach Hause.\n\n[Final Chorus]\nBlau oder grün, ich nahm Blau,\ndenn der blaue Pulli stand mir gut.\nBar oder mit Karte? Ich nahm die Karte,\ndenn ich hatte kein Bargeld dabei.\nZu Hause zog ich den Pulli an.\nEr passte gut zu meiner Jeans.\nIch sah mich im Spiegel an.\nDer Einkauf hat sich gelohnt.\n\n[Outro]\nMein blauer Pulli, uh yoo."
+    },
+    {
       "level": "C1",
       "day": 9,
       "assignmentKey": "C1-2.4",
