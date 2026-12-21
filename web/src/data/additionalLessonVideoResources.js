@@ -254,6 +254,15 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/UsMO_S9I77w",
       },
     ],
+    4: [
+      {
+        key: "b2-day4-plastik-verpackungen-ai-video",
+        chapter: "1.4",
+        title: "B2 Day 4 · Plastik, Verpackungen und bewusster Einkauf · AI video",
+        description: "Grammatik: ohne … zu / statt … zu, nicht nur … sondern auch, indem / dadurch, dass.",
+        url: "https://youtu.be/FXuvriL5dOM",
+      },
+    ],
     28: [
       {
         key: "b2-day28-chapter-6-3-ai-video",
@@ -265,7 +274,17 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
       },
     ],
   },
-  C1: {},
+  C1: {
+    6: [
+      {
+        key: "c1-day6-gesundheitspolitik-praevention-ai-video",
+        chapter: "2.1",
+        title: "C1 Day 6 · Gesundheitspolitik und Prävention · AI video",
+        description: "Grammatik: Passiversatzformen und Ursache–Folge.",
+        url: "https://youtu.be/3Qlyf12t6fE",
+      },
+    ],
+  },
 };
 
 export const getAdditionalLessonVideoResources = (level, day) => {
