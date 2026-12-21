@@ -1273,6 +1273,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                       : (practiceState.completed ? ASSIGNMENT_STATUSES.selfMarkedComplete : ASSIGNMENT_STATUSES.practiceOnly);
                     const instruction = formatCourseBookInstruction(entry.instruction);
                     const locked = Boolean(trialLevel && (!day1Available || Number(entry.day) !== 1));
+                    const isA1FinalMock = isA1CourseBook && entry.sessionType === "app_assessment" && Number(getCourseBookDisplayDay(entry)) === 23;
                     return (
                       <React.Fragment key={`day-${entry.day}-occurrence-${entry.occurrence || 1}`}>
                         {isA1CourseBook && timedPhase && Number(getCourseBookDisplayDay(entry)) === timedPhase.startDay ? (
@@ -1283,7 +1284,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                           <div style={courseBookStyles.lessonMain}>
                             <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
                             <div style={{ minWidth: 0 }}>
-                              <h3 style={courseBookStyles.lessonTitle}>{getCourseBookEntryTitle(entry)}</h3>
+                              <h3 style={courseBookStyles.lessonTitle}>{isA1FinalMock ? "A1 Final Mock Exam · All 4 Skills" : getCourseBookEntryTitle(entry)}</h3>
                               <div style={courseBookStyles.lessonMeta}>
                                 {isCurrent ? <span style={{ ...courseBookStyles.chip, background: "#dbeafe", borderColor: "#93c5fd", color: "#1d4ed8" }}>Current</span> : null}
                                 {isC2CourseBook ? <span style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getC2SkillLabel(entry.day)?.label}</span> : null}
@@ -1320,7 +1321,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                   ))}
                                 </div>
                               ) : null}
-                              {!entry.isTutorMarked ? (
+                              {!entry.isTutorMarked && !isA1FinalMock ? (
                                 isC2CourseBook ? (() => {
                                   const dayProgress = c2ProgressByDay[Number(entry.day)] || {};
                                   const skill = getC2SkillLabel(entry.day)?.label || "Skill";
@@ -1389,7 +1390,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                               style={{ ...styles.primaryButton, textDecoration: "none" }}
                               onClick={(event) => handleLessonLinkClick(event, entry)}
                             >
-                              Open Lesson
+                              {isA1FinalMock ? "Open Final Mock" : "Open Lesson"}
                             </a>)}
                           </div>
                         </div>

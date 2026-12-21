@@ -9,6 +9,10 @@ test("Course Book cards distinguish in-app exams, tutor assignments and self-pra
     'entry.sessionType === "app_assessment" ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"',
   );
   expect(courseBook).toContain("open A1 Final Mock on Day 23");
+  expect(courseBook).toContain("A1 Final Mock Exam · All 4 Skills");
+  expect(courseBook).toContain('isA1FinalMock ? "Open Final Mock" : "Open Lesson"');
+  expect(courseBook).toContain('!entry.isTutorMarked && !isA1FinalMock');
+  expect(source("A1FinalMockExamPage.jsx")).toContain("Teil 1, 2 and 3 are speaking tasks within this skill");
 });
 
 test("A1 Day 19 distinguishes the Grammar models from recordings to hand in", () => {
