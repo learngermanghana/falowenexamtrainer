@@ -1251,7 +1251,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                         communicating more independently as you prepare for the A1 exam and future A2 study.
                       </p>
                       <p>
-                        After the final Conjunctions lesson on Day 24, continue to Day 25 for official Goethe exam practice directly from the Course Book.
+                        For a full four-skill Goethe-style mock, open A1 Final Mock on Day 23. It runs inside Falowen and does not use the workbook Submit tab.
                       </p>
                     </div>
                   ) : null}
@@ -1273,6 +1273,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                       : (practiceState.completed ? ASSIGNMENT_STATUSES.selfMarkedComplete : ASSIGNMENT_STATUSES.practiceOnly);
                     const instruction = formatCourseBookInstruction(entry.instruction);
                     const locked = Boolean(trialLevel && (!day1Available || Number(entry.day) !== 1));
+                    const isA1FinalMock = isA1CourseBook && Number(getCourseBookDisplayDay(entry)) === 23 && (entry.sessionType === "app_assessment" || String(entry.chapter) === "5.10");
                     return (
                       <React.Fragment key={`day-${entry.day}-occurrence-${entry.occurrence || 1}`}>
                         {isA1CourseBook && timedPhase && Number(getCourseBookDisplayDay(entry)) === timedPhase.startDay ? (
@@ -1283,7 +1284,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                           <div style={courseBookStyles.lessonMain}>
                             <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
                             <div style={{ minWidth: 0 }}>
-                              <h3 style={courseBookStyles.lessonTitle}>{getCourseBookEntryTitle(entry)}</h3>
+                              <h3 style={courseBookStyles.lessonTitle}>{isA1FinalMock ? "A1 Final Mock Exam · All 4 Skills" : getCourseBookEntryTitle(entry)}</h3>
                               <div style={courseBookStyles.lessonMeta}>
                                 {isCurrent ? <span style={{ ...courseBookStyles.chip, background: "#dbeafe", borderColor: "#93c5fd", color: "#1d4ed8" }}>Current</span> : null}
                                 {isC2CourseBook ? <span style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getC2SkillLabel(entry.day)?.label}</span> : null}
@@ -1292,7 +1293,13 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                 {isB2CourseBook && section?.key === "b2-exam-preparation" ? <span style={courseBookStyles.chip}>Optional exam practice</span> : null}
                                 {entry.chapter ? <span style={courseBookStyles.chip}>Chapter {entry.chapter}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
-                                {entry.sessionType === "app_assessment" ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
+                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
+                                {!isFrenchProgram && (isA1CourseBook || usesSharedA2B1Design) ? (
+                                  <span style={{ ...courseBookStyles.chip, ...(entry.isTutorMarked && entry.sessionType !== "app_assessment" ? { background: "#fffbeb", borderColor: "#fcd34d", color: "#92400e" } : {}) }}>
+                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
+                                  </span>
+                                ) : null}
+                                {isA1FinalMock ? <span style={{ ...courseBookStyles.chip, background: "#ecfdf5", borderColor: "#a7f3d0", color: "#065f46" }}>Required for A1 certificate</span> : null}
                                 {entry.timedConfig ? (
                                   <span
                                     data-timed-coursebook-chip={entry.assignmentKey}
@@ -1315,7 +1322,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                   ))}
                                 </div>
                               ) : null}
-                              {!entry.isTutorMarked ? (
+                              {!entry.isTutorMarked && !isA1FinalMock ? (
                                 isC2CourseBook ? (() => {
                                   const dayProgress = c2ProgressByDay[Number(entry.day)] || {};
                                   const skill = getC2SkillLabel(entry.day)?.label || "Skill";
@@ -1381,10 +1388,11 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                               <button type="button" style={styles.secondaryButton} aria-label={"Locked: " + getCourseBookEntryTitle(entry)} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>🔒 Locked · Why?</button>
                             ) : (<a
                               href={getLessonHref(entry)}
+                              data-a1-final-mock-action={isA1FinalMock ? "true" : undefined}
                               style={{ ...styles.primaryButton, textDecoration: "none" }}
                               onClick={(event) => handleLessonLinkClick(event, entry)}
                             >
-                              Open Lesson
+                              {isA1FinalMock ? "Open Final Mock" : "Open Lesson"}
                             </a>)}
                           </div>
                         </div>

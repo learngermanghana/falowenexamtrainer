@@ -61,7 +61,7 @@ const OFFICIAL_TOPICS = [
   ["Day 12: The 24 Hour Clock and Dates", ["A1-8"]],
   ["Day 13: Numbers, Time and Prices Revision", ["A1-3.5"]],
   ["Day 14: Modal Verbs", ["A1-3.6"]],
-  ["Day 15: Goethe A1 Speaking Exam Structure", ["A1-4.7"]],
+  ["Day 15: A1 Speaking Teil 3: Imperative and Polite Requests", ["A1-4.7"]],
   ["Day 16: Food and Negation + Food and Daily Life", ["A1-9", "A1-10"]],
   ["Day 17: Instructions and the German Imperative", ["A1-11"]],
   ["Day 18: Two-way Prepositions + Professions and Prepositions", ["A1-12.1", "A1-12.2"]],

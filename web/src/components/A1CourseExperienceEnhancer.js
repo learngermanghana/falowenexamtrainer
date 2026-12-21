@@ -537,7 +537,9 @@ export const applyA1CourseBookFormatting = (root = document, pathname = window.l
 
     const cardText = normalizeText(card.textContent);
     const isCurrent = Array.from(card.querySelectorAll("span")).some((chip) => normalizeText(chip.textContent) === "current");
-    const nextLabel = resolveA1LessonActionLabel({ statusText: cardText, isCurrent });
+    const nextLabel = action.getAttribute("data-a1-final-mock-action") === "true"
+      ? "Open Final Mock"
+      : resolveA1LessonActionLabel({ statusText: cardText, isCurrent });
     if (action.textContent !== nextLabel) {
       action.textContent = nextLabel;
       changed += 1;

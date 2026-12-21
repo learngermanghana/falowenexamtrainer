@@ -186,7 +186,7 @@ const a1Intro = `                  {section?.key === "a1-2" && lessons.some((ent
                         communicating more independently as you prepare for the A1 exam and future A2 study.
                       </p>
                       <p>
-                        After the final Conjunctions lesson on Day 24, continue to Day 25 for official Goethe exam practice directly from the Course Book.
+                        For a full four-skill Goethe-style mock, open A1 Final Mock on Day 23. It runs inside Falowen and does not use the workbook Submit tab.
                       </p>
                     </div>
                   ) : null}`;

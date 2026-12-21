@@ -1155,7 +1155,7 @@ function A1TimedMockExamPage({ mockId = A1_FINAL_MOCK_ID }) {
         </div>
 
         <p className="a1-final-mock-certificate-note">
-          This mock is repeatable readiness practice and does not add a new certificate assignment.
+          {isAdditionalMock ? "This mock is repeatable readiness practice and does not add a new certificate assignment." : "Only your first verified result counts toward A1 certificate eligibility. Retakes are for practice."}
         </p>
       </article>
     );
@@ -1166,11 +1166,12 @@ function A1TimedMockExamPage({ mockId = A1_FINAL_MOCK_ID }) {
       <main className="a1-goethe-mock-shell a1-final-mock-shell">
         <div className="a1-goethe-mock-topbar">
           <AppBackButton label={isAdditionalMock ? "Back to Mock Exams" : "Back to Course Book"} fallbackPath={isAdditionalMock ? "/exams/mocks" : "/campus/course"} />
-          <span className="a1-goethe-mock-preview-badge">{title} · repeatable practice</span>
+          <span className="a1-goethe-mock-preview-badge">{isAdditionalMock ? `${title} · repeatable practice` : "A1 Final Mock Exam · All 4 Skills"}</span>
         </div>
         <article className="a1-final-mock-intro">
           <p className="a1-goethe-mock-kicker">{isAdditionalMock ? "Exams Room · A1" : "Day 23 · A1"}</p>
           <h1>{title}</h1>
+          {!isAdditionalMock ? <p><strong>Required for A1 certificate.</strong> Your first verified full mock must score at least 60/100, and you must also pass the 18 required assignments. Retakes are for practice.</p> : null}
           <p>{isKombiThree ? "Complete Lesen, Schreiben and Sprechen. Hören is not included in this historic attempt." : "Complete all four sections in order. Answers and AI feedback are revealed only after the full mock is finished."}</p>
 
           {showFullMockGuide ? <FullMockGuide level="A1" stage="intro" /> : null}
@@ -1183,7 +1184,7 @@ function A1TimedMockExamPage({ mockId = A1_FINAL_MOCK_ID }) {
 
           <div className="a1-final-mock-rules">
             <strong>{isKombiThree ? "Pass mark: 60% · three modules /75" : "Pass mark: 60/100"}</strong>
-            <p>Your first completed attempt is kept as your readiness score. Later attempts are saved as practice attempts.</p>
+            <p>{isAdditionalMock ? "Your first completed attempt is kept as your readiness score. Later attempts are saved as practice attempts." : "Falowen saves your result here. There’s nothing to send or submit separately."}</p>
             <p>Your progress is saved automatically. Completed sections are locked. <strong>Leaving does not pause the section timer.</strong> Return to this page to resume the unfinished attempt; it is not a failed mock.</p>
           </div>
 
@@ -1205,7 +1206,7 @@ function A1TimedMockExamPage({ mockId = A1_FINAL_MOCK_ID }) {
         </span>
       </div>
 
-      {exam.stage !== "result" && showFullMockGuide ? <FullMockGuide level="A1" stage={exam.stage} completedSkills={completedSkillKeys} /> : null}
+      {exam.stage !== "result" && showFullMockGuide ? <FullMockGuide level="A1" stage={exam.stage} completedSkills={completedSkillKeys} detail={!isAdditionalMock && exam.stage === "sprechen" ? "You’re in Sprechen, the fourth skill of your full mock. Teil 1, 2 and 3 are speaking tasks within this skill, not separate assignments. Your completed skills stay saved." : ""} /> : null}
 
       {exam.stage === "lesen" ? renderLesen() : null}
       {exam.stage === "hoeren" ? renderHoeren() : null}

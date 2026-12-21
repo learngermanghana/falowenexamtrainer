@@ -53,3 +53,10 @@ test("opens the existing Day 15 game from the self-practice navigation", async (
   fireEvent.click(screen.getByRole("tab", { name: "Workbook" }));
   expect(screen.getByRole("heading", { name: "Picture-card verbs you really need" })).toBeVisible();
 });
+
+test("labels Day 15 as Teil 3 self-practice, not a submission", () => {
+  render(<MemoryRouter><SpeakingExamIntroPage /></MemoryRouter>);
+  expect(screen.getByRole("heading", {name:"A1 Speaking Teil 3: Imperative and Polite Requests"})).toBeInTheDocument();
+  expect(screen.getByText("Self-practice · No submission.")).toBeInTheDocument();
+  expect(screen.getByText(/Nothing here is sent to your tutor/)).toBeInTheDocument();
+});
