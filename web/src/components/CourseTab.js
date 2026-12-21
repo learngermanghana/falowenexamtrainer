@@ -1251,7 +1251,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                         communicating more independently as you prepare for the A1 exam and future A2 study.
                       </p>
                       <p>
-                        After the final Conjunctions lesson on Day 24, continue to Day 25 for official Goethe exam practice directly from the Course Book.
+                        For a full four-skill Goethe-style mock, open A1 Final Mock on Day 23. It runs inside Falowen and does not use the workbook Submit tab.
                       </p>
                     </div>
                   ) : null}
@@ -1293,6 +1293,11 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                 {entry.chapter ? <span style={courseBookStyles.chip}>Chapter {entry.chapter}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
                                 {entry.sessionType === "app_assessment" ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
+                                {!isFrenchProgram && (isA1CourseBook || usesSharedA2B1Design) ? (
+                                  <span style={{ ...courseBookStyles.chip, ...(entry.isTutorMarked && entry.sessionType !== "app_assessment" ? { background: "#fffbeb", borderColor: "#fcd34d", color: "#92400e" } : {}) }}>
+                                    {entry.sessionType === "app_assessment" ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
+                                  </span>
+                                ) : null}
                                 {entry.timedConfig ? (
                                   <span
                                     data-timed-coursebook-chip={entry.assignmentKey}

@@ -1183,7 +1183,7 @@ function A1TimedMockExamPage({ mockId = A1_FINAL_MOCK_ID }) {
 
           <div className="a1-final-mock-rules">
             <strong>{isKombiThree ? "Pass mark: 60% · three modules /75" : "Pass mark: 60/100"}</strong>
-            <p>Your first completed attempt is kept as your readiness score. Later attempts are saved as practice attempts.</p>
+            <p>Your first completed attempt is kept as your readiness score. Later attempts are saved as practice attempts. Falowen saves the result here, so there’s nothing to send or submit separately.</p>
             <p>Your progress is saved automatically. Completed sections are locked. <strong>Leaving does not pause the section timer.</strong> Return to this page to resume the unfinished attempt; it is not a failed mock.</p>
           </div>
 
