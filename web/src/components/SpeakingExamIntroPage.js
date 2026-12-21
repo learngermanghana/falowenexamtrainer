@@ -5,6 +5,7 @@ import A1ExamObjectPicture from "./A1ExamObjectPicture";
 import { LessonGamePanel } from "./LessonActivityNavigation";
 import { styles } from "../styles";
 
+const lessonTitle = "A1 Speaking Teil 3: Imperative and Polite Requests";
 const A1Teil3SpeakingPracticePanel = lazy(() => import("./A1Teil3SpeakingPracticePanel"));
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -70,11 +71,12 @@ const SpeakingExamIntroPage = ({ initialTab = "overview" }) => {
     </div>
 
     <header style={{ ...card, padding: "clamp(20px, 4vw, 34px)", background: "linear-gradient(135deg, #f8fafc, #eef2ff)" }}>
-      <h1 style={{ ...styles.title, margin: 0 }}>Introduction to the Goethe A1 Speaking Exam</h1>
+      <h1 style={{ ...styles.title, margin: 0 }}>{lessonTitle}</h1>
+      <p style={{ margin: 0 }}><strong>Self-practice · No submission.</strong> Use the notes and activities to practise. Nothing here is sent to your tutor.</p>
       <p style={{ margin: 0, lineHeight: 1.7, color: "#334155", maxWidth: 850 }}>
         First understand the complete speaking exam. Then practise today’s main skill in detail: <strong>Teil 3</strong>, where you make a polite request and react to a request.
       </p>
-      {activeTab !== "game" && <A1StudyPartner lesson={{ kind: "practice", day: 15, chapter: "4.7", title: "Introduction to the Goethe A1 Speaking Exam" }} section={tabs.find(tab => tab.id === activeTab)?.label || ""} />}
+      {activeTab !== "game" && <A1StudyPartner lesson={{ kind: "practice", day: 15, chapter: "4.7", title: lessonTitle }} section={tabs.find(tab => tab.id === activeTab)?.label || ""} />}
     </header>
 
     <div role="tablist" aria-label="Speaking lesson sections" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 6, padding: 6, background: "#f1f5f9", borderRadius: 12 }}>

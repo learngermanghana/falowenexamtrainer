@@ -114,7 +114,7 @@ export const A1_RADIO_RESOURCES = Object.freeze({
   15: Object.freeze({
     key: "a1-day15-speaking-exams-introduction-falowen-radio",
     chapter: "4.7",
-    title: "Speaking Exams Introduction · Kapitel 4.7",
+    title: "A1 Speaking Teil 3: Imperative and Polite Requests · Kapitel 4.7",
     youtubeId: "HfNlBfUwGBo",
     duration: "",
     instruction:

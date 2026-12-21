@@ -274,7 +274,7 @@ const lessonCatalog = Object.freeze([
     "sequence": 18,
     "day": 15,
     "chapter": "4.7",
-    "title": "Introduction to Speaking Exams",
+    "title": "A1 Speaking Teil 3: Imperative and Polite Requests",
     "assignmentId": "A1-4.7",
     "assignmentType": "Schreiben & Sprechen",
     "kind": "schreiben_sprechen",

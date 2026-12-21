@@ -1273,13 +1273,13 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                       : (practiceState.completed ? ASSIGNMENT_STATUSES.selfMarkedComplete : ASSIGNMENT_STATUSES.practiceOnly);
                     const instruction = formatCourseBookInstruction(entry.instruction);
                     const locked = Boolean(trialLevel && (!day1Available || Number(entry.day) !== 1));
-                    const isA1FinalMock = isA1CourseBook && entry.sessionType === "app_assessment" && Number(getCourseBookDisplayDay(entry)) === 23;
+                    const isA1FinalMock = isA1CourseBook && Number(getCourseBookDisplayDay(entry)) === 23 && (entry.sessionType === "app_assessment" || String(entry.chapter) === "5.10");
                     return (
                       <React.Fragment key={`day-${entry.day}-occurrence-${entry.occurrence || 1}`}>
                         {isA1CourseBook && timedPhase && Number(getCourseBookDisplayDay(entry)) === timedPhase.startDay ? (
                           <TimedPhaseNotice phase={timedPhase} level={normalizedSelectedCourseLevel} />
                         ) : null}
-                      <article className="course-book-lesson-card" style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
+                      <article className="course-book-lesson-card" data-a1-final-mock-card={isA1FinalMock ? "true" : undefined} style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
                         <div style={courseBookStyles.lessonTop}>
                           <div style={courseBookStyles.lessonMain}>
                             <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
@@ -1293,10 +1293,10 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                 {isB2CourseBook && section?.key === "b2-exam-preparation" ? <span style={courseBookStyles.chip}>Optional exam practice</span> : null}
                                 {entry.chapter ? <span style={courseBookStyles.chip}>Chapter {entry.chapter}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
-                                {entry.sessionType === "app_assessment" ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
+                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
                                 {!isFrenchProgram && (isA1CourseBook || usesSharedA2B1Design) ? (
                                   <span style={{ ...courseBookStyles.chip, ...(entry.isTutorMarked && entry.sessionType !== "app_assessment" ? { background: "#fffbeb", borderColor: "#fcd34d", color: "#92400e" } : {}) }}>
-                                    {entry.sessionType === "app_assessment" ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
+                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
                                   </span>
                                 ) : null}
                                 {entry.timedConfig ? (

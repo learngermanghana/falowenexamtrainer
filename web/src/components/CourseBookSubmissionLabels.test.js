@@ -6,7 +6,7 @@ const source = (file) => fs.readFileSync(path.join(__dirname, file), "utf8");
 test("Course Book cards distinguish in-app exams, tutor assignments and self-practice", () => {
   const courseBook = source("CourseTab.js");
   expect(courseBook).toContain(
-    'entry.sessionType === "app_assessment" ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"',
+    '(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"',
   );
   expect(courseBook).toContain("open A1 Final Mock on Day 23");
   expect(courseBook).toContain("A1 Final Mock Exam · All 4 Skills");

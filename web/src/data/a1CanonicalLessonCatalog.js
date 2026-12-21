@@ -77,7 +77,7 @@ const PRACTICE_LESSONS = [
   practice({
     chapter: "4.7",
     day: 15,
-    title: "Speaking Exams Introduction",
+    title: "A1 Speaking Teil 3: Imperative and Polite Requests",
     destination: "/campus/course/speaking-exams-intro-4-7",
   }),
   practice({

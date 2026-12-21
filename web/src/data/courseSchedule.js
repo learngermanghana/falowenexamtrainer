@@ -1101,12 +1101,12 @@ const RAW_COURSE_SCHEDULES = {
     },
     {
       day: 15,
-      topic: "Introduction to Speaking Exams",
+      topic: "A1 Speaking Teil 3: Imperative and Polite Requests",
       chapter: "4.7",
       assignment: false,
       goal: "Understand imperative statements and learn how to use them in your Sprechen exams, especially in Teil 3.",
       instruction:
-        "Open Chat • Grammar • Exams, pick A1, and ask for Teil 3-style prompts to practice polite request structures.",
+        "Self-practice · No submission. Use the workbook and AI Practice to practise polite requests and responses for Sprechen Teil 3.",
       grammar_topic: "Imperative",
       schreiben_sprechen: {
         video: "https://youtu.be/o9nn_hSDzw8",

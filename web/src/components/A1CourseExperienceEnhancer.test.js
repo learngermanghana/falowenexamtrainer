@@ -241,3 +241,12 @@ describe("A1CourseExperienceEnhancer", () => {
   });
 
 });
+
+test("legacy Course Book formatting preserves the Day 23 mock action", () => {
+  document.body.innerHTML = `<select aria-label="Level"><option>A1</option><option>A2</option></select>
+  <article data-a1-final-mock-card="true"><div>Day 23</div>
+  <h3>A1 Final Mock Exam · All 4 Skills</h3>
+  <a href="/campus/course/lesson/A1/23?chapter=5.10">Open Final Mock</a></article>`;
+  expect(applyA1CourseBookFormatting(document, "/campus/course")).toBeGreaterThan(0);
+  expect(document.querySelector("article a").textContent).toBe("Open Final Mock");
+});
