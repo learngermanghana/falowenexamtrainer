@@ -17,10 +17,10 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
       {
         key: "a1-day16-food-negation-daily-life-ai-video",
         chapter: "9",
-        title: "A1 Day 16 · Food and Negation + Food and Daily Life · AI video",
+        title: "A1 Day 16 · Kapitel 9 · Food and Negation · AI video",
         description:
-          "AI video lesson for food vocabulary, negation and talking about food in daily life.",
-        url: "https://youtu.be/AbgxP6beek4?si=PJax7B2CUyC8PiDq",
+          "Illustrated A1 revision of nein, nicht, and kein using café examples and a short quiz.",
+        url: "https://youtu.be/TapLvFNfdP8",
       },
       {
         key: "a1-day16-chapter-10-food-daily-life-ai-video",
