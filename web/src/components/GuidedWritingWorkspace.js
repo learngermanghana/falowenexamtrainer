@@ -242,7 +242,9 @@ const getTemplateForMode = ({ formalMode, opinionMode, config }) => {
   return config?.template || (["B2", "C1"].includes(String(config?.level || "").toUpperCase()) ? OPINION_ESSAY_TEMPLATE : "");
 };
 
-const hasUnfilledPlaceholders = (text = "") => /\[[^\]]+\]/.test(String(text || ""));
+const BRACKET_PLACEHOLDER = /\[[^\]]+\]/g;
+const hasUnfilledPlaceholders = (text = "") => String(text || "").search(BRACKET_PLACEHOLDER) !== -1;
+const countDraftWords = (text = "") => countWords(String(text || "").replace(BRACKET_PLACEHOLDER, " "));
 
 const isAdvancedWritingLevel = (level) => ["B2", "C1", "C2"].includes(String(level || "").trim().toUpperCase());
 
@@ -335,7 +337,7 @@ export default function GuidedWritingWorkspace({
   const completeCount = questions.filter((question) => question.complete).length;
   const placeholderWarning = hasUnfilledPlaceholders(finalEssay);
   const starterEllipsisWarning = singleBoxMode && /(^|\s)\.\.\.(?=\s|$)/m.test(String(finalEssay || ""));
-  const finalWordCount = countWords(finalEssay);
+  const finalWordCount = countDraftWords(finalEssay);
   const minimumWordCount = Math.max(0, Number(config.minimumWords || 0));
   const meetsMinimumWords = minimumWordCount === 0 || finalWordCount >= minimumWordCount;
   const allComplete = singleBoxMode
@@ -889,7 +891,7 @@ export default function GuidedWritingWorkspace({
         {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
         {placeholderWarning ? (
           <div style={{ border: "1px solid #fecaca", borderRadius: 12, padding: 10, background: "#fff7f7", color: "#991b1b", fontWeight: 800 }}>
-            Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text.
+            Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text. They don’t count toward your word total.
           </div>
         ) : null}
         <PrepositionCaseCoachField
