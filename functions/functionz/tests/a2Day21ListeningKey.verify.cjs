@@ -4,7 +4,7 @@ const manifest = require("../../data/answerKeyManifest.json");
 const { validateA2AudioKey } = require("../r2CourseAudio");
 
 test("A2 Day 21 reviewed small-talk Hören has exactly five A/B/C answers", () => {
-  const entry = manifest["A2 8.21 Ein Wochenende planen"];
+  const entry = manifest["A2 8.21 Termine vereinbaren, verschieben und absagen"];
   assert.equal(entry.assignment_id, "A2-8.21");
   assert.equal(Object.keys(entry.answers.teil3).length, 5);
   assert.deepEqual(Object.values(entry.answers.teil4), [

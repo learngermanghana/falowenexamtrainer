@@ -583,8 +583,8 @@ export const A2_PRESENTATION_CARDS = {
       "Grund für den Wechsel",
       "Neuer Kurs"
     ],
-    "instruction": "Sprich zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
-    "instructionEn": "Speak in full sentences about all four points. Give a reason and a specific example.",
+    "instruction": "Sprich in ganzen Sätzen zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
+    "instructionEn": "Give a short individual talk in full sentences about all four points. Give a reason and a specific example.",
     "branches": [
       {
         "id": "point-1",
@@ -891,8 +891,8 @@ export const A2_PRESENTATION_CARDS = {
       "Ersatztermin",
       "Bestätigung"
     ],
-    "instruction": "Sprich zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
-    "instructionEn": "Speak in full sentences about all four points. Give a reason and a specific example.",
+    "instruction": "Sprich in ganzen Sätzen zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
+    "instructionEn": "Give a short individual talk in full sentences about all four points. Give a reason and a specific example.",
     "branches": [
       {
         "id": "point-1",
