@@ -13,10 +13,12 @@ on:
     paths:
       - 'firestore.indexes.json'
       - 'scripts/deployFirestoreIndexes.cjs'
-      - 'scripts/deployFirestoreIndexes.test.cjs'
-      - 'firebase.json'
-      - '.github/workflows/deploy-firestore-indexes.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Create missing composite indexes (leave off for a read-only check)'
+        type: boolean
+        default: false
 
 concurrency:
   group: falowenexamtrainer-firestore-indexes
@@ -31,12 +33,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node --test scripts/deployFirestoreIndexes.test.cjs
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -45,6 +52,8 @@ jobs:
       GCLOUD_PROJECT: falowen-examiner-trainer
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -69,32 +78,49 @@ jobs:
           }
           console.log("Firestore index manifest validated for both Speaking Review queries");
           NODE
-      - name: Authenticate using existing Falowen deployment identity
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_FALOWEN }}'
+      - name: Check dedicated index identity configuration
+        env:
+          INDEX_PROVIDER: ${{ vars.FALOWEN_INDEX_WIF_PROVIDER }}
+          INDEX_SERVICE_ACCOUNT: ${{ vars.FALOWEN_INDEX_SERVICE_ACCOUNT }}
+        shell: bash
+        run: |
+          if [[ -z "$INDEX_PROVIDER" || -z "$INDEX_SERVICE_ACCOUNT" ]]; then
+            echo "::error::Set both FALOWEN_INDEX_WIF_PROVIDER and FALOWEN_INDEX_SERVICE_ACCOUNT before using the index workflow."
+            exit 1
+          fi
       - name: Install Firebase Admin deployment dependencies
         run: npm install --prefix functions --no-audit --no-fund
       - name: Test index comparison and creation payload
         run: node --test scripts/deployFirestoreIndexes.test.cjs
-      - name: Reconcile indexes through Firestore API without Firestore Rules validation
+      - name: Authenticate to Google Cloud for indexes only
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.FALOWEN_INDEX_WIF_PROVIDER }}
+          service_account: ${{ vars.FALOWEN_INDEX_SERVICE_ACCOUNT }}
+      - name: Check declared indexes without writing
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
+        run: |
+          node - <<'NODE'
+          const { google } = require("./functions/node_modules/googleapis");
+          const { listIndexes, signature } = require("./scripts/deployFirestoreIndexes.cjs");
+          const { indexes } = require("./firestore.indexes.json");
+          (async () => {
+            const client = await new google.auth.GoogleAuth({
+              scopes: ["https://www.googleapis.com/auth/cloud-platform"]
+            }).getClient();
+            const root = `https://firestore.googleapis.com/v1/projects/${process.env.FIREBASE_PROJECT_ID}/databases/(default)`;
+            for (const group of new Set(indexes.map(index => index.collectionGroup))) {
+              const existing = await listIndexes(client, `${root}/collectionGroups/${encodeURIComponent(group)}/indexes`);
+              for (const index of indexes.filter(index => index.collectionGroup === group)) {
+                const match = existing.find(remote => signature(remote) === signature(index));
+                console.log(group, signature(index), match?.state || (match ? "UNKNOWN" : "MISSING"));
+              }
+            }
+          })().catch(error => {
+            console.error("Could not read Firestore indexes:", error.response?.status || error.code || "unknown");
+            process.exitCode = 1;
+          });
+          NODE
+      - name: Create missing indexes without changing rules or deleting indexes
+        if: github.event_name == 'push' || inputs.publish
         run: node scripts/deployFirestoreIndexes.cjs
-      - name: Explain one-time index deployment IAM permission if blocked
-        if: failure()
-        shell: bash
-        run: |
-          account="$(node -e 'const fs=require("fs");const path=process.env.GOOGLE_APPLICATION_CREDENTIALS;try{console.log(JSON.parse(fs.readFileSync(path,"utf8")).client_email||"unknown")}catch{console.log("unknown")}' )"
-          {
-            echo '### Index deployment needs one-time Firestore IAM permission'
-            echo ''
-            echo "Deployment service account: \`$account\`"
-            echo 'Grant **Cloud Datastore Index Admin** (`roles/datastore.indexAdmin`) for project `falowen-examiner-trainer`, then rerun this workflow.'
-            echo 'Google Cloud IAM: https://console.cloud.google.com/iam-admin/iam?project=falowen-examiner-trainer'
-            echo 'The account does **not** need Owner/Editor and no learner recordings need to be stored.'
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "::error::Grant roles/datastore.indexAdmin to $account; then rerun the index workflow."
-      - name: Deployment note
-        run: |
-          echo '### Firestore indexes submitted' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Missing indexes were submitted to falowen-examiner-trainer using the Firestore index API.' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Firebase may continue building indexes after deployment; check query readiness separately.' >> "$GITHUB_STEP_SUMMARY"

@@ -6,16 +6,10 @@ on:
       - main
     paths:
       - 'firestore.rules'
-      - 'firestore.indexes.json'
-      - 'scripts/deployFirestoreIndexes.cjs'
-      - 'scripts/deployFirestoreIndexes.test.cjs'
-      - 'scripts/deploySpeakingIndexes.cjs'
-      - 'scripts/deploySwahiliIndexes.cjs'
       - 'scripts/deployFirestoreRules.cjs'
       - 'scripts/composeFirestoreRules.cjs'
       - 'firebase.json'
       - '.firebaserc'
-      - '.github/workflows/deploy-firestore-rules.yml'
   workflow_dispatch:
 
 concurrency:
@@ -54,7 +48,7 @@ jobs:
       - name: Verify rule composition and assemble the deployment bundle
         shell: bash
         run: |
-          node --test tests/compose-firestore-rules.test.cjs scripts/deployFirestoreIndexes.test.cjs
+          node --test tests/compose-firestore-rules.test.cjs
           node scripts/composeFirestoreRules.cjs firestore.rules .firestore-admin-source/firestore.rules > "$RUNNER_TEMP/falowen-firestore.rules"
 
       - name: Authenticate to Google Cloud
@@ -68,18 +62,6 @@ jobs:
           set -o pipefail
           node scripts/deployFirestoreRules.cjs "$RUNNER_TEMP/falowen-firestore.rules" 2>&1 | tee firebase-rules-deploy.log
 
-      - name: Provision speaking review indexes without deleting other indexes
-        shell: bash
-        run: |
-          set -o pipefail
-          node scripts/deploySpeakingIndexes.cjs 2>&1 | tee firestore-speaking-indexes.log
-
-      - name: Provision Swahili review index without deleting other indexes
-        shell: bash
-        run: |
-          set -o pipefail
-          node scripts/deploySwahiliIndexes.cjs 2>&1 | tee firestore-swahili-indexes.log
-
       - name: Verify legacy-profile deletion recovery
         run: node scripts/testLiveAccountDeletion.cjs
 
@@ -90,8 +72,6 @@ jobs:
           name: firestore-rules-deploy-diagnostics-${{ github.run_id }}
           path: |
             firebase-rules-deploy.log
-            firestore-speaking-indexes.log
-            firestore-swahili-indexes.log
             firebase-debug.log
           if-no-files-found: warn
           retention-days: 7
