@@ -184,7 +184,7 @@ const MiniPractice = () => {
 const FocusedGrammarContent = () => (
   <div data-a2-day14-focused-grammar="true" style={{ display: "grid", gap: 14 }}>
     <header style={{ ...styles.card, display: "grid", gap: 10 }}>
-      <span style={{ ...styles.badge, width: "fit-content" }}>A2 · 5.14 · Grammar notes</span>
+      <span style={{ ...styles.badge, width: "fit-content" }}>A2 · 5.14 · Sich für einen Kurs anmelden und den Kurs wechseln</span>
       <h1 style={{ margin: 0 }}>um ... zu + Infinitiv</h1>
       <p style={{ margin: 0, lineHeight: 1.7 }}>
         <strong>Meaning:</strong> <em>in order to / to</em>. We use <strong>um ... zu</strong> to explain
@@ -192,6 +192,14 @@ const FocusedGrammarContent = () => (
         Ask <strong>Wozu?</strong> — <em>What for?</em>
       </p>
       <div style={formulaStyle}>Main clause (action) + comma + um + other words + zu + infinitive (goal)</div>
+      <Example german="Ich melde mich für einen Kurs an, um besser Deutsch zu sprechen."
+        english="I’m signing up for a course to speak German better." />
+      <Example german="Ich möchte den Kurs wechseln, weil ich vormittags arbeite."
+        english="I want to change courses because I work in the mornings." />
+      <Example german="Kann ich in den Abendkurs wechseln?"
+        english="Can I switch to the evening class?" />
+      <p><strong>wechseln</strong> means to change or switch. <strong>verwechseln</strong> means to mix things up. „Ich habe die Kurszeiten verwechselt“ means “I mixed up the class times.”</p>
+      <p>With separable verbs, put <strong>zu</strong> inside the infinitive. Ich rufe an, um mich für den Kurs <strong>anzumelden</strong>.</p>
       <Example german="Ich lerne Deutsch, um in Deutschland zu arbeiten."
         english="I am learning German in order to work in Germany." />
     </header>
@@ -266,7 +274,7 @@ const FocusedGrammarContent = () => (
         english="I practise questions to prepare for the interview. (vor + zu + bereiten)" />
     </SectionCard>
 
-    <SectionCard title="5. Career vocabulary · German and English">
+    <SectionCard title="5. Course vocabulary · German and English">
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
           <thead>
@@ -275,12 +283,17 @@ const FocusedGrammarContent = () => (
           </thead>
           <tbody>
             {[
-              ["eine Ausbildung machen", "to do vocational training / an apprenticeship"],
+              ["sich für einen Kurs anmelden", "to register for a course"],
+              ["den Kurs wechseln", "to change courses"],
+              ["in den Abendkurs wechseln", "to switch to the evening class"],
+              ["sich vom Kurs abmelden", "to withdraw from the course"],
+              ["die Kursgebühr", "the course fee"],
+              ["die Anmeldung bestätigen", "to confirm registration"],
               ["eine Weiterbildung machen", "to take further professional training"],
               ["Berufserfahrung sammeln", "to gain work experience"],
-              ["sich um eine Stelle bewerben", "to apply for a position"],
-              ["eine Stelle finden", "to find a job / position"],
-              ["sich auf ein Vorstellungsgespräch vorbereiten", "to prepare for a job interview"],
+              ["auf die Warteliste kommen", "to join the waiting list"],
+              ["das Formular ausfüllen", "to fill in the form"],
+              ["sich nach freien Plätzen erkundigen", "to ask about available places"],
             ].map(([de, en]) => (
               <tr key={de}>
                 <td lang="de" style={{ padding: "10px 12px", borderBottom: "1px solid #e2e8f0" }}>{de}</td>

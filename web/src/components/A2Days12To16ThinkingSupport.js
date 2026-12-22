@@ -96,21 +96,56 @@ const speakingHelp = {
     modelAnswer: "Guten Tag, vielen Dank für die Einladung. Mein Name ist Ama Mensah und ich wohne in Accra. Ich habe eine Ausbildung als Bürokauffrau gemacht und bereits im Verkauf gearbeitet. Dort konnte ich Erfahrung mit Kunden sammeln und musste auch Bestellungen organisieren. Ich bin freundlich, zuverlässig und arbeite gern im Team. Ich interessiere mich für diese Stelle bei Amazon, weil ich mich beruflich weiterentwickeln möchte. Vielen Dank für das Gespräch.",
   },
   14: {
-    title: "More speaking help: Beruf und Karriere",
-    instructions: [
-      "Answer the four mind-map branches in order and connect them into one career story.",
-      "Give one concrete example of a task or experience.",
-      "Use um ... zu for your future career goal if possible.",
+    "title": "More speaking help: Sich für einen Kurs anmelden und den Kurs wechseln",
+    "instructions": [
+      "Ask about fees and times, register, then explain a timetable conflict and request a course change or cancellation.",
+      "Use all four points. Change one detail and try again."
     ],
-    phraseGroups: [
-      { title: "Beruf", items: ["Ich bin Verkäuferin.", "Ich arbeite in einem Einkaufszentrum.", "Ich arbeite im Kundenservice."] },
-      { title: "Aufgaben", items: ["Ich berate Kunden.", "Ich organisiere Bestellungen.", "Ich arbeite gern mit anderen zusammen."] },
-      { title: "Weg zum Beruf", items: ["Ich habe eine Ausbildung als ... gemacht.", "Danach habe ich ein Praktikum gemacht.", "Dann habe ich mich bei ... beworben."] },
-      { title: "Stärken", items: ["Ich bin zuverlässig und organisiert.", "Ich kann gut mit Kunden sprechen.", "Ich arbeite gern im Team."] },
-      { title: "Zukunft", items: ["Ich möchte Kurse besuchen, um neue Fähigkeiten zu lernen.", "Später möchte ich mehr Verantwortung übernehmen.", "In fünf Jahren möchte ich ..."] },
+    "phraseGroups": [
+      {
+        "title": "Kurs und Ziel",
+        "items": [
+          "Ich besuche ...",
+          "Ich besuche einen Deutschkurs, um mich auf die A2-Prüfung vorzubereiten."
+        ]
+      },
+      {
+        "title": "Anmeldung",
+        "items": [
+          "Ich habe mich ...",
+          "Ich habe mich online für den Vormittagskurs angemeldet."
+        ]
+      },
+      {
+        "title": "Grund für den Wechsel",
+        "items": [
+          "Ich möchte den Kurs wechseln, weil ...",
+          "Ich möchte den Kurs wechseln, weil ich jetzt vormittags arbeite."
+        ]
+      },
+      {
+        "title": "Neuer Kurs",
+        "items": [
+          "Ich würde gern ...",
+          "Ich würde gern in den Abendkurs wechseln."
+        ]
+      }
     ],
-    vocabulary: ["der Beruf", "der Arbeitsplatz", "die Aufgabe", "die Ausbildung", "das Praktikum", "sich bewerben", "die Stärke", "zuverlässig", "Verantwortung übernehmen", "sich weiterentwickeln"],
-    modelAnswer: "Ich bin Verkäuferin und arbeite in einem Einkaufszentrum. Dort berate ich Kunden und organisiere Bestellungen. Nach meiner Ausbildung habe ich ein Praktikum gemacht und mich dann um diese Stelle beworben. Ich bin zuverlässig und kann gut im Team arbeiten. In Zukunft möchte ich eine Weiterbildung machen, um mehr Verantwortung zu übernehmen.",
+    "vocabulary": [
+      "einen Deutschkurs besuchen",
+      "Deutsch lernen",
+      "sich auf die Prüfung vorbereiten",
+      "sich für einen Kurs anmelden",
+      "das Formular ausfüllen",
+      "die Kursgebühr bezahlen",
+      "den Kurs wechseln",
+      "vormittags arbeiten",
+      "keine Zeit mehr haben",
+      "in den Abendkurs wechseln",
+      "nach freien Plätzen fragen",
+      "eine Bestätigung bekommen"
+    ],
+    "modelAnswer": "Ich besuche einen Deutschkurs, um mich auf die A2-Prüfung vorzubereiten. Ich habe mich online für den Vormittagskurs angemeldet. Ich möchte den Kurs wechseln, weil ich jetzt vormittags arbeite. Ich würde gern in den Abendkurs wechseln."
   },
   15: {
     title: "More speaking help: Mein Lieblingssport",

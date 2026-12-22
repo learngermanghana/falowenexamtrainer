@@ -19,7 +19,7 @@ describe("A2 Days 17-21 thinking flow", () => {
       "More speaking help: Die Bank anrufen",
       "More speaking help: Einkaufen – wo und wie?",
       "More speaking help: Eine Reklamation machen",
-      "More speaking help: Ein Wochenende planen",
+      "More speaking help: Termine vereinbaren, verschieben und absagen",
     ].forEach((marker) => expect(source).toContain(marker));
     expect(source).toContain("Idea → decision → German sentence");
     expect(source).toContain("modelAnswer");
@@ -49,7 +49,7 @@ describe("A2 Days 17-21 thinking flow", () => {
     ["A2Day17InDieApothekeGehenWorkbookPage.js", "Beschreiben Sie kurz, warum Sie das Medikament benötigen.", "Fragen Sie nach der richtigen Dosierung oder möglichen Nebenwirkungen."],
     ["A2Day18DieBankAnrufenWorkbookPage.js", "fragen, ob Ihre Karte entsperrt werden kann.", "fragen, wie lange der Vorgang dauern wird."],
     ["A2Day19EinkaufenWoUndWieWorkbookPage.js", "Laden Sie ihn oder sie zum Einkaufen ein und erklären Sie den Grund.", "Bitten Sie um seine oder ihre Meinung zu Ihrer Idee."],
-    ["A2Day21EinWochenendePlanenWorkbookPage.js", "Beschreiben Sie Ihre Wochenendpläne und erklären Sie, warum sie besonders sind", "Erklären Sie, was die Person mitbringen sollte oder was sie erwarten kann"],
+    ["../data/a2GoetheWritingTasks.js", "Entschuldigen Sie sich und sagen Sie den Termin ab.", "Erklären Sie, warum Sie nicht kommen können."],
   ])("%s keeps a clear Teil 2 situation with visible bullet points", (file, firstBullet, secondBullet) => {
     const source = read(file);
     expect(source).toContain(firstBullet);

@@ -108,12 +108,8 @@ const historicalPromptChecks = [
   },
   {
     day: 21,
-    file: "A2Day21EinWochenendePlanenWorkbookPage.js",
-    markers: [
-      "Schreiben Sie einen Brief an einen Freund oder eine Freundin",
-      "Beschreiben Sie Ihre Wochenendpläne und erklären Sie, warum sie besonders sind",
-      "Erklären Sie, was die Person mitbringen sollte oder was sie erwarten kann",
-    ],
+    file: "../data/a2GoetheWritingTasks.js",
+    markers: ["Entschuldigen Sie sich und sagen Sie den Termin ab.","Erklären Sie, warum Sie nicht kommen können.","Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor."],
   },
 ];
 

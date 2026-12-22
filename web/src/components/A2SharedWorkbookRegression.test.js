@@ -1,3 +1,4 @@
+import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
 import fs from "fs";
 import path from "path";
 import { A2_READING_TASKS } from "../data/a2ReadingTasks";
@@ -77,13 +78,13 @@ describe("shared A2 workbook regression", () => {
     expect(day20).not.toMatch(/1BWtDeohvS8Qekv0ZLsexBxqNqFhlwtf3|1OfbZTKr9ePe5OqV9GNgE7D3tfoMAPOAD/);
   });
 
-  it("keeps Day 21 weekend-focused while preserving its historical Teil 2 prompt", () => {
-    expect(day21).toContain('title="Ein Wochenende planen"');
+  it("aligns Day 21 with the appointment email and keeps the graded recording", () => {
+    expect(day21).toContain('title="Termine vereinbaren, verschieben und absagen"');
     expect(day21).toContain('chapter="8.21"');
-    expect(A2_READING_TASKS[21].title).toBe("Unser Wochenende in Köln");
-    expect(day21).toContain("Schreiben Sie einen Brief an einen Freund oder eine Freundin");
-    expect(day21).toContain("Beschreiben Sie Ihre Wochenendpläne und erklären Sie, warum sie besonders sind");
-    expect(day21).toContain("Erklären Sie, was die Person mitbringen sollte oder was sie erwarten kann");
+    expect(A2_READING_TASKS[21].title).toBe("Ein neuer Termin für Herrn Mensah");
+    const email = getA2GoetheWritingTask(21);
+    expect(email.situation).toMatch(/Zahnarzttermin/);
+    expect(email.points).toEqual(["Entschuldigen Sie sich und sagen Sie den Termin ab.","Erklären Sie, warum Sie nicht kommen können.","Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor."]);
     expect(A2_LISTENING_TASKS[21].audioKey).toBe("a2/day-21/day-21.mp3");
     expect(A2_LISTENING_TASKS[21].audioUrl).toBe("");
     expect(A2_LISTENING_TASKS[21].mode).toBe(A2_LISTENING_MODES.GRADED);

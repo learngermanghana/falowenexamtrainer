@@ -41,11 +41,11 @@ describe("A2 Course Book continuation audit · Days 19–24", () => {
     expect(source).not.toMatch(/Frauensachen|Berufswahl|vor 50 Jahren/i);
   });
 
-  test("keeps Day 21 fully focused on weekend planning with a separate Teil 4 Hören", () => {
+  test("keeps Day 21 fully focused on appointments with a separate Teil 4 Hören", () => {
     const source = readComponent("A2Day21EinWochenendePlanenWorkbookPage.js");
     expect(source).toContain("A2StandardTabbedWorkbookPage");
     expect(source).toContain('chapter="8.21"');
-    expect(A2_READING_TASKS[21].title).toBe("Unser Wochenende in Köln");
+    expect(A2_READING_TASKS[21].title).toBe("Ein neuer Termin für Herrn Mensah");
     expect(A2_LISTENING_TASKS[21].audioKey).toBe("a2/day-21/day-21.mp3");
     expect(A2_LISTENING_TASKS[21].audioUrl).toBe("");
     expect(A2_LISTENING_TASKS[21].mode).toBe(A2_LISTENING_MODES.GRADED);

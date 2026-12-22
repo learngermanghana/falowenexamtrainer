@@ -5,9 +5,9 @@ const A2Day14BerufUndKarriereWorkbookPage = () => (
   <A2StandardTabbedWorkbookPage
     day={14}
     chapter="5.14"
-    title="Beruf und Karriere"
+    title="Sich für einen Kurs anmelden und den Kurs wechseln"
     workbookId="A2Day14BerufUndKarriere"
-    topicPrompt="Beruf und Karriere"
+    topicPrompt="Sich für einen Kurs anmelden und den Kurs wechseln"
     mindMapOnlySpeaking
   />
 );

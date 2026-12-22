@@ -17,7 +17,7 @@ describe("A2 Days 12-16 thinking flow", () => {
     [
       "More speaking help: Mein Traumberuf",
       "More speaking help: Vorstellungsgespräch",
-      "More speaking help: Beruf und Karriere",
+      "More speaking help: Sich für einen Kurs anmelden und den Kurs wechseln",
       "More speaking help: Mein Lieblingssport",
       "More speaking help: Wohlbefinden und Entspannung",
     ].forEach((marker) => expect(source).toContain(marker));
@@ -64,7 +64,7 @@ describe("A2 Days 12-16 thinking flow", () => {
 
   test.each([
     ["A2Day12MeinTraumberufWorkbookPageLegacy.js", "Fragen, ob es noch offene Stellen in der Firma gibt.", "Ihre Fähigkeiten und Fertigkeiten beschreiben"],
-    ["A2Day14BerufUndKarriereWorkbookPage.js", "Bedanken Sie sich für den Vorschlag.", "Fragen Sie nach weiteren Details: Inhalt, Termine und Kosten."],
+    ["../data/a2GoetheWritingTasks.js", "Erklären Sie, warum Sie vormittags nicht mehr kommen können.", "Bitten Sie um einen Wechsel in den Abendkurs."],
     ["A2Day15MeinLieblingssportWorkbookPageLegacy.js", "Fragen, ob es noch freie Plätze im Sportkurs gibt.", "Nach Trainingszeiten und Kosten fragen."],
     ["A2Day16WohlbefindenUndEntspannungWorkbookPage.js", "Fragen Sie nach einem Termin", "Fragen Sie nach den Kosten oder ob Ihre Versicherung die Behandlung abdeckt."],
   ])("%s keeps a clear Teil 2 situation with visible bullet points", (file, firstBullet, secondBullet) => {

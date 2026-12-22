@@ -64,10 +64,10 @@ const rows = [
     "Beschreiben Sie Ihre Erfahrungen und Stärken.",
     "Fragen Sie nach den Arbeitszeiten, den Aufgaben oder den Weiterbildungsmöglichkeiten.",
   ]],
-  [14, "A2-5.14", "E-Mail an einen Kollegen: Karriereseminar", "Ihr Kollege hat Ihnen ein berufliches Seminar vorgeschlagen, das Ihre Karriere fördern könnte. Schreiben Sie ihm eine formelle E-Mail.", [
-    "Bedanken Sie sich für den Vorschlag und sagen Sie, dass Sie interessiert sind.",
-    "Fragen Sie nach dem Inhalt und den Terminen des Seminars.",
-    "Fragen Sie nach den Kosten.",
+  [14, "A2-5.14", "E-Mail an die Sprachschule: Kurswechsel", "Sie besuchen einen Deutschkurs am Vormittag. Ab nächster Woche müssen Sie vormittags arbeiten. Schreiben Sie an das Kursbüro.", [
+    "Erklären Sie, warum Sie vormittags nicht mehr kommen können.",
+    "Bitten Sie um einen Wechsel in den Abendkurs.",
+    "Fragen Sie nach der Anfangszeit und bitten Sie um eine Bestätigung.",
   ]],
   [15, "A2-6.15", "E-Mail an Jan: Mein Lieblingssport", "Ihr Freund Jan hat Sie in einer Nachricht gefragt, welchen Sport Sie gerne machen. Schreiben Sie eine kurze informelle E-Mail an Jan.", [
     "Nennen Sie Ihren Lieblingssport und sagen Sie, wie oft Sie ihn machen.",
@@ -99,10 +99,10 @@ const rows = [
     "Beschreiben Sie das Problem genau.",
     "Bitten Sie höflich um Umtausch, Reparatur oder Rückerstattung.",
   ]],
-  [21, "A2-8.21", "E-Mail an einen Freund / eine Freundin: Wochenende", "Sie möchten einen Freund oder eine Freundin zu einem gemeinsamen Wochenende einladen. Schreiben Sie eine E-Mail.", [
-    "Beschreiben Sie Ihre Wochenendpläne und erklären Sie, warum sie besonders sind.",
-    "Nennen Sie wichtige Details, zum Beispiel Datum, Ort, Treffpunkt oder Dauer.",
-    "Erklären Sie, was die Person mitbringen sollte oder was sie erwarten kann.",
+  [21, "A2-8.21", "E-Mail an die Zahnarztpraxis: Termin verschieben", "Sie haben am Montag um 9 Uhr einen Zahnarzttermin. Leider können Sie nicht kommen. Schreiben Sie an die Praxis.", [
+    "Entschuldigen Sie sich und sagen Sie den Termin ab.",
+    "Erklären Sie, warum Sie nicht kommen können.",
+    "Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor.",
   ]],
   [22, "A2-8.22", "E-Mail an einen Freund / eine Freundin: Meine Woche", "Sie möchten einem Freund oder einer Freundin von Ihrer kommenden Woche erzählen und ein Treffen planen. Schreiben Sie eine E-Mail.", [
     "Nennen Sie mindestens drei Termine oder Aktivitäten in Ihrer Woche.",

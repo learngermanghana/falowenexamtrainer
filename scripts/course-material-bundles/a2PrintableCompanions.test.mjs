@@ -4,15 +4,15 @@ import { buildA2ReadOnlyPrintHtml } from "./a2PrintableCompanions.mjs";
 
 test("Day 21 locked Schreiben is populated from canonical A2 writing prompts", async () => {
   const html = await buildA2ReadOnlyPrintHtml({ day: 21, part: "teil-2" });
-  assert.match(html, /Wochenende/);
+  assert.match(html, /Zahnarzttermin/);
   assert.match(html, /Schreiben/);
-  assert.match(html, /Datum/);
+  assert.match(html, /einen Tag und eine Uhrzeit/);
   assert.doesNotMatch(html, /type="password"|startCourseSpeakingMock|localStorage|fetch\(/);
 });
 
 test("A2 reading and listening printouts use source-controlled questions, not answers", async () => {
   const reading = await buildA2ReadOnlyPrintHtml({ day: 21, part: "teil-3" });
-  assert.match(reading, /Unser Wochenende in Köln/);
+  assert.match(reading, /Ein neuer Termin für Herrn Mensah/);
   assert.match(reading, /Fragen/);
   const listening = await buildA2ReadOnlyPrintHtml({ day: 26, part: "teil-4" });
   assert.match(listening, /Hörverstehen/);
