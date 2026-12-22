@@ -102,3 +102,12 @@ test('unpublishes a cached lesson renamed as paid or unrelated while keeping old
   assert.equal(fs.existsSync(watchPath), false);
   assert.doesNotMatch(fs.readFileSync(path.join(outputRoot, 'sitemap-videos.xml'), 'utf8'), /AbCdEfGhI12/);
 });
+
+
+test('accepts YouTube’s short feed header only for the expected channel', () => {
+  const shortenedFeed = feed.replace('<yt:channelId>' + id, '<yt:channelId>' + id.slice(2));
+  assert.equal(parseFeed(shortenedFeed, id).length, 2);
+  assert.throws(() => parseFeed(shortenedFeed, 'UC' + 'b'.repeat(22)), /mismatch/);
+  assert.throws(() => parseFeed(feed.replace('<yt:channelId>' + id + '</yt:channelId>', ''), id), /mismatch/);
+  assert.throws(() => parseFeed(shortenedFeed.replace('<entry>', '<entry><yt:channelId>UC' + 'b'.repeat(22) + '</yt:channelId>'), id), /entry channel ID mismatch/);
+});
