@@ -193,9 +193,19 @@ service cloud.firestore {
         data.get('canonicalAssignmentKey', key) == key &&
         (g.mode == 'full' || (!timed && g.mode == 'trial' && key in g.day1Keys));
     }
+    // Mirror courseUser for workbook writes without pairing exists and get.
+    // The submission and lock share a batch. Each write has a ten-call limit.
+    function workbookAccountAllowed() {
+      let policy = get(/databases/$(database)/documents/courseAccountAccess/$(request.auth.uid));
+      let signup = get(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid));
+      let member = get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid));
+      return (policy == null ? request.auth.token.get('examOnly', false) != true : policy.data.examOnly != true) &&
+        (isStaff() || ((signup == null || signup.data.status == 'approved') &&
+          (member == null || member.data.get('courseAccessAllowed', false) == true)));
+    }
     function canWriteCourseWork(data, timed) {
       let ref = /databases/$(database)/documents/courseSubmissionAccess/$(request.auth.uid);
-      return courseUser() && exists(ref) && validWorkGrant(get(ref).data, data, timed);
+      return signedIn() && workbookAccountAllowed() && validWorkGrant(get(ref).data, data, timed);
     }
 
     // Assignment submission persistence.
@@ -227,8 +237,9 @@ service cloud.firestore {
     // Read at write time so revocation also invalidates previously issued grants.
     function hasCurrentAiPermission() {
       let ref = /databases/$(database)/documents/learnerAiConsent/$(request.auth.uid);
-      return signedIn() && exists(ref) && get(ref).data.get('version', 0) == 1 &&
-        get(ref).data.get('allowed', false) == true;
+      let consent = get(ref);
+      return signedIn() && consent != null && consent.data.get('version', 0) == 1 &&
+        consent.data.get('allowed', false) == true;
     }
     match /learnerAiConsent/{uid} { allow read, write: if false; }
 

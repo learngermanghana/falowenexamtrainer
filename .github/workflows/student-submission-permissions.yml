@@ -33,7 +33,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install local emulator test dependencies
-        run: npm install --no-save --no-audit --no-fund firebase@11 @firebase/rules-unit-testing@4 firebase-tools@14
+        run: npm install --no-save --no-audit --no-fund firebase@11 @firebase/rules-unit-testing@4 firebase-tools@15.40.0
       - name: Check submission permissions and course pricing
         env:
           CI: 'true'

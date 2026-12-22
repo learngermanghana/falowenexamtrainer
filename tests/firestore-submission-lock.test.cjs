@@ -1,7 +1,8 @@
 const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { initializeTestEnvironment, assertSucceeds, assertFails } = require('@firebase/rules-unit-testing');
-const { collection, doc, getDoc, getDocs, query, where, setDoc, serverTimestamp, writeBatch } = require('firebase/firestore');
+const { collection, doc, getDoc, getDocs, query, where, setDoc, deleteDoc, serverTimestamp, writeBatch } = require('firebase/firestore');
 let env;
 async function seedAccess(uid,level,mode='full',expiresAtMs=Date.now()+600000) {
   const profile={uid,program:'german',level,paymentStatus:mode==='full'?'paid':'pending'};
@@ -348,3 +349,105 @@ test('A1-7 canonical workbook can submit and lock atomically for tutor review wi
   const locked = await assertSucceeds(getDoc(lock));
   if (!saved.exists() || locked.data()?.submissionId !== target.id) throw new Error('Day 11 should save and lock together.');
 });
+
+for (const key of ['A1-4', 'A1-9']) {
+  test(`${key} approved learner with a current enrollment can submit and verify both writes`, async () => {
+    const uid = 'approved-' + key;
+    await seedAccess(uid, 'A1');
+    await env.withSecurityRulesDisabled(async context => {
+      const db = context.firestore();
+      await setDoc(doc(db, 'pendingSignupApplications', uid), { status: 'approved' });
+      await setDoc(doc(db, 'students', uid, 'levelEnrollments', 'german-A1'),
+        { program: 'german', level: 'A1', status: 'active', sheetVersion: 2 });
+      await setDoc(doc(db, 'courseSubmissionAccess', uid), { enrollmentVersions: { A1: 2 } }, { merge: true });
+    });
+    const db = env.authenticatedContext(uid).firestore();
+    const fields = {
+      studentId: uid, userId: uid, uid, ownerUid: uid, level: 'A1',
+      assignmentKey: key, assignmentId: key, assignment_id: key, canonicalAssignmentKey: key,
+    };
+    const submission = doc(collection(db, 'submissions'));
+    const lock = doc(db, 'submissionLocks', uid);
+    await assertSucceeds(getDocs(query(collection(db, 'submissionLocks'), where('studentId', '==', uid))));
+    const batch = writeBatch(db);
+    batch.set(submission, { ...fields, status: 'submitted', submissionText: 'Mock workbook answers' });
+    batch.set(lock, { ...fields, submissionId: submission.id }, { merge: true });
+    await assertSucceeds(batch.commit());
+    if ((await getDoc(submission)).data()?.studentId !== uid ||
+        (await getDoc(lock)).data()?.submissionId !== submission.id) {
+      throw new Error('Missing workbook submission or matching lock');
+    }
+  });
+}
+
+
+for (const key of ['A1-4', 'A1-9']) {
+  test(`${key} overlapping course policies respect live decisions and token fallback`, async () => {
+    const uid = 'overlap-' + key;
+    await seedAccess(uid, 'A1');
+    const writePolicy = (collectionName, value) => env.withSecurityRulesDisabled(async context => {
+      const target = doc(context.firestore(), collectionName, uid);
+      if (value === null) await deleteDoc(target);
+      else await setDoc(target, value);
+    });
+    const owner = env.authenticatedContext(uid).firestore();
+    const examClaim = env.authenticatedContext(uid, { examOnly: true }).firestore();
+    const fields = {
+      studentId: uid, uid, ownerUid: uid, userId: uid, level: 'A1',
+      assignmentKey: key, assignmentId: key, assignment_id: key, canonicalAssignmentKey: key,
+    };
+    const attempt = async (db, allowed = false) => {
+      const submission = doc(collection(db, 'submissions'));
+      const lock = doc(db, 'submissionLocks', submission.id);
+      const batch = writeBatch(db);
+      batch.set(submission, { ...fields, status: 'submitted', submissionText: 'Mock answers' });
+      batch.set(lock, { ...fields, submissionId: submission.id }, { merge: true });
+      if (allowed) {
+        await assertSucceeds(batch.commit());
+        assert.equal((await getDoc(submission)).data().studentId, uid);
+        assert.equal((await getDoc(lock)).data().submissionId, submission.id);
+      } else {
+        await assertFails(batch.commit());
+        await env.withSecurityRulesDisabled(async context => {
+          const check = context.firestore();
+          for (const ref of [submission, lock]) assert.equal((await getDoc(doc(check, ref.path))).exists(), false);
+        });
+      }
+    };
+
+    await writePolicy('pendingSignupApplications', { status: 'approved' });
+    await writePolicy('organisationPartnerMembers', { courseAccessAllowed: true });
+    await attempt(examClaim); // No account policy, so the exam-only claim applies.
+    await writePolicy('courseAccountAccess', { examOnly: false });
+    await attempt(owner, true);
+    await attempt(examClaim, true); // An explicit policy takes precedence.
+    await writePolicy('accountDeletionRequests', { status: 'cancelled' });
+    await env.withSecurityRulesDisabled(async context => {
+      const db = context.firestore();
+      await setDoc(doc(db, 'students', uid, 'levelEnrollments', 'german-A1'),
+        { program: 'german', level: 'A1', status: 'active', sheetVersion: 3 });
+      await setDoc(doc(db, 'courseSubmissionAccess', uid), { enrollmentVersions: { A1: 3 } }, { merge: true });
+    });
+    await attempt(owner, true);
+    await attempt(env.unauthenticatedContext().firestore());
+    await seedAccess(uid + '-other', 'A1');
+    await attempt(env.authenticatedContext(uid + '-other').firestore());
+
+    for (const [name, denied, restored] of [
+      ['organisationPartnerMembers', [{ courseAccessAllowed: false }, {}], { courseAccessAllowed: true }],
+      ['courseAccountAccess', [{ examOnly: true }, {}], { examOnly: false }],
+      ['pendingSignupApplications', [{ status: 'pending' }, {}], { status: 'approved' }],
+      ['accountDeletionRequests', [{ status: 'pending' }], { status: 'cancelled' }],
+      ['learnerAiConsent', [null, { version: 1, allowed: false }, { version: 0, allowed: true }], { version: 1, allowed: true }],
+    ]) {
+      for (const value of denied) {
+        await writePolicy(name, value);
+        await attempt(owner);
+      }
+      await writePolicy(name, restored);
+      await attempt(owner, true);
+    }
+    await writePolicy('courseSubmissionAccess', null);
+    await attempt(owner);
+  });
+}
