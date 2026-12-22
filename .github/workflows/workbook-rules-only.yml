@@ -1,0 +1,136 @@
+name: Review pinned workbook Firestore rules
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish only after explicit release approval
+        required: true
+        type: boolean
+        default: false
+      verified_fingerprint:
+        description: Leave blank to verify. For publication enter the fingerprint from the verification run.
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: falowenexamtrainer-firestore-rules
+  cancel-in-progress: false
+jobs:
+  workbook:
+    if: github.repository == 'learngermanghana/falowenexamtrainer' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: learngermanghana/falowenexamtrainer
+          ref: 1ef8babf60ac3c151a3347b5886de819ebcd95cd
+          persist-credentials: false
+          path: base
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /firestore.rules
+            /scripts/composeFirestoreRules.cjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: learngermanghana/falowenexamtrainer
+          ref: 7a7c2a26258717c4a6f5f1c45a67592bb370279e
+          persist-credentials: false
+          path: candidate
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /firestore.rules
+            /scripts/composeFirestoreRules.cjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: learngermanghana/falowenadmin
+          ref: be8435b84c2609cdc5e382a7d4d50738a6431638
+          persist-credentials: false
+          path: admin
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /firestore.rules
+            /scripts/composeFirestoreRules.cjs
+      - name: Check exact reviewed sources
+        run: |
+          set -eu
+          for variant in base candidate; do
+            node base/scripts/composeFirestoreRules.cjs "$variant/firestore.rules" admin/firestore.rules > "$variant.rules"
+          done
+          echo '820e661b69cac8755b403573ae1b1737f2ec81ec0eb83faea9f43272b8322c78  base.rules' | sha256sum -c -
+          echo '0c072bbe5dc3853f7dae011ee658d4dc8768aa696a7513549b45a698b99917a0  candidate.rules' | sha256sum -c -
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        id: auth
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FALOWEN }}
+          token_format: access_token
+          create_credentials_file: false
+      - name: Reject drift or publish only the approved rules
+        env:
+          PUBLISH: ${{ inputs.publish }}
+          APPROVED: ${{ inputs.verified_fingerprint }}
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          process.on('uncaughtException', () => {
+            console.error('Release check failed. Verify permissions, pinned sources and active release before retrying.');
+            process.exit(1);
+          });
+          const project = 'projects/falowen-examiner-trainer';
+          const release = project + '/releases/cloud.firestore';
+          const approved = process.env.APPROVED;
+          const expected = readFileSync('base.rules','utf8');
+          const desired = readFileSync('candidate.rules','utf8');
+          const valid = name => typeof name === 'string' && /^projects\/falowen-examiner-trainer\/rulesets\/[a-zA-Z0-9_-]+$/.test(name);
+          async function api(path,method='GET',body) {
+            const res = await fetch('https://firebaserules.googleapis.com/v1/'+path, {
+              method,redirect:'error',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
+              body:body && JSON.stringify(body)
+            });
+            if(!res.ok) {
+              console.error(method+' failed with HTTP '+res.status);
+              throw Error('Rules API request failed');
+            }
+            return res.json();
+          }
+          async function source(name) {
+            assert(valid(name));
+            const rules = await api(name);
+            assert.equal(rules.name,name);
+            const files = rules.source.files;
+            assert.equal(files.length,1);
+            assert.equal(files[0].name,'firestore.rules');
+            return files[0].content;
+          }
+          const before = await api(release);
+          assert.equal(before.name,release);
+          const active = await source(before.rulesetName);
+          assert(typeof before.updateTime === 'string' && before.updateTime.length > 0);
+          const fingerprint = createHash('sha256')
+            .update(JSON.stringify([before.rulesetName,before.updateTime,expected,desired])).digest('hex');
+          if(active===desired) console.log('Already current. No writes.');
+          else {
+            if(active!==expected) {
+              console.error('Active rules differ from reviewed base. No writes.');
+              throw Error('Drift');
+            }
+            if(process.env.PUBLISH !== 'true') console.log('Base verified. No writes. Fingerprint',fingerprint);
+            else {
+              assert.equal(approved,fingerprint);
+              const created = await api(project+'/rulesets','POST',{source:{files:[{name:'firestore.rules',content:desired}]}});
+              assert(await source(created.name)===desired);
+              const current = await api(release);
+              assert.equal(current.rulesetName,before.rulesetName);
+              assert.equal(current.updateTime,before.updateTime);
+              await api(release,'PATCH',{release:{name:release,rulesetName:created.name},updateMask:'rulesetName'});
+              const after = await api(release);
+              assert.equal(after.rulesetName,created.name);
+              assert(await source(after.rulesetName)===desired);
+              console.log('Verified exact workbook release.');
+            }
+          }
+          NODE
