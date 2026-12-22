@@ -145,12 +145,12 @@
   "A2-5.14": {
     "day": 14,
     "assignmentKey": "A2-5.14",
-    "title": "E-Mail an einen Kollegen: Karriereseminar",
-    "situation": "Ihr Kollege hat Ihnen ein berufliches Seminar vorgeschlagen, das Ihre Karriere fördern könnte. Schreiben Sie ihm eine formelle E-Mail.",
+    "title": "E-Mail an die Sprachschule: Kurswechsel",
+    "situation": "Sie besuchen einen Deutschkurs am Vormittag. Ab nächster Woche müssen Sie vormittags arbeiten. Schreiben Sie an das Kursbüro.",
     "points": [
-      "Bedanken Sie sich für den Vorschlag und sagen Sie, dass Sie interessiert sind.",
-      "Fragen Sie nach dem Inhalt und den Terminen des Seminars.",
-      "Fragen Sie nach den Kosten."
+      "Erklären Sie, warum Sie vormittags nicht mehr kommen können.",
+      "Bitten Sie um einen Wechsel in den Abendkurs.",
+      "Fragen Sie nach der Anfangszeit und bitten Sie um eine Bestätigung."
     ]
   },
   "A2-6.15": {
@@ -222,12 +222,12 @@
   "A2-8.21": {
     "day": 21,
     "assignmentKey": "A2-8.21",
-    "title": "E-Mail an einen Freund / eine Freundin: Wochenende",
-    "situation": "Sie möchten einen Freund oder eine Freundin zu einem gemeinsamen Wochenende einladen. Schreiben Sie eine E-Mail.",
+    "title": "E-Mail an die Zahnarztpraxis: Termin verschieben",
+    "situation": "Sie haben am Montag um 9 Uhr einen Zahnarzttermin. Leider können Sie nicht kommen. Schreiben Sie an die Praxis.",
     "points": [
-      "Beschreiben Sie Ihre Wochenendpläne und erklären Sie, warum sie besonders sind.",
-      "Nennen Sie wichtige Details, zum Beispiel Datum, Ort, Treffpunkt oder Dauer.",
-      "Erklären Sie, was die Person mitbringen sollte oder was sie erwarten kann."
+      "Entschuldigen Sie sich und sagen Sie den Termin ab.",
+      "Erklären Sie, warum Sie nicht kommen können.",
+      "Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor."
     ]
   },
   "A2-8.22": {

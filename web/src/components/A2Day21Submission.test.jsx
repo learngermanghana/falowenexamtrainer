@@ -2,7 +2,7 @@ import React from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
-const ASSIGNMENT_LABEL = "A2 • Day 21: Ein Wochenende planen 8.21 • Chapter 8.21";
+const ASSIGNMENT_LABEL = "A2 • Day 21: Termine vereinbaren, verschieben und absagen 8.21 • Chapter 8.21";
 
 jest.mock("../context/AuthContext", () => {
   const value = {
@@ -12,8 +12,8 @@ jest.mock("../context/AuthContext", () => {
       level: "A2",
       studentCode: "ST-1",
       assignmentTitle: "Day 0 · Orientation",
-      assignmentTitles: ["Day 0 · Orientation", "Day 21 · Ein Wochenende planen 8.21"],
-      assignments: ["Day 0 · Orientation", "Day 21 · Ein Wochenende planen 8.21"],
+      assignmentTitles: ["Day 0 · Orientation", "Day 21 · Termine vereinbaren, verschieben und absagen 8.21"],
+      assignments: ["Day 0 · Orientation", "Day 21 · Termine vereinbaren, verschieben und absagen 8.21"],
       name: "Ada Student",
     },
   };
@@ -35,14 +35,14 @@ jest.mock("../data/courseSchedule", () => ({
   courseSchedules: {
     A2: [
       { day: 0, topic: "Orientation", assignment: false, chapter: "0" },
-      { day: 21, topic: "Ein Wochenende planen 8.21", assignment: true, chapter: "8.21", assignmentId: "A2-8.21" },
+      { day: 21, topic: "Termine vereinbaren, verschieben und absagen 8.21", assignment: true, chapter: "8.21", assignmentId: "A2-8.21" },
     ],
   },
 }));
 
 jest.mock("../data/germanAssignmentCatalog", () => ({
   getCurriculumEntriesForLevel: jest.fn(() => [
-    { assignmentDay: 21, topic: "Ein Wochenende planen 8.21", assignment: true, chapter: "8.21", assignment_id: "A2-8.21" },
+    { assignmentDay: 21, topic: "Termine vereinbaren, verschieben und absagen 8.21", assignment: true, chapter: "8.21", assignment_id: "A2-8.21" },
   ]),
 }));
 

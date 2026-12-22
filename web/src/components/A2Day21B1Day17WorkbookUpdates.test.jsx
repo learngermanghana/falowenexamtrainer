@@ -3,23 +3,14 @@ import { render, screen } from "@testing-library/react";
 import A2Day21EinWochenendePlanenWorkbookPage from "./A2Day21EinWochenendePlanenWorkbookPage";
 import { B1_DAY17_WIE_LERNT_MAN_AM_BESTEN_WORKBOOK_CONFIG } from "./B1Day17WieLerntManAmBestenWorkbookPage";
 
-jest.mock("./A2StandardTabbedWorkbookPage", () => function MockA2Workbook({ sprechenContent }) {
-  return <main data-testid="a2-teil-1-content">{sprechenContent}</main>;
+jest.mock("./A2StandardTabbedWorkbookPage", () => function MockA2Workbook({ day, title, chapter, workbookId }) {
+  return <main>{day} · {title} · {chapter} · {workbookId}</main>;
 });
 
 describe("A2 Day 21 and B1 Day 17 workbook updates", () => {
-  test("shows a discussion question and the existing Day 21 interactive brain map", () => {
+  test("shows the new title and retains the original submission route", () => {
     render(<A2Day21EinWochenendePlanenWorkbookPage />);
-
-    expect(screen.getByTestId("a2-teil-1-content")).toBeInTheDocument();
-    expect(screen.getByText("Frage für die Diskussion")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Wie planst du dein ideales Wochenende\?/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Ein Wochenende planen interactive brain map" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Was planst du für das Wochenende?")).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveTextContent("21 · Termine vereinbaren, verschieben und absagen · 8.21 · A2Day21EinWochenendePlanen");
   });
 
   test("uses the Anna and Ben podcast questions for B1 Day 17 Teil 4 Hören", () => {

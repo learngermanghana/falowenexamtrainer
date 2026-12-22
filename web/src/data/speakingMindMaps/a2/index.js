@@ -291,24 +291,24 @@ const practicePhrasesByDay = {
   ],
   "14": [
     [
-      "als Verkäuferin arbeiten",
-      "studieren",
-      "in einem Büro arbeiten"
+      "einen Deutschkurs besuchen",
+      "Deutsch lernen",
+      "sich auf die Prüfung vorbereiten"
     ],
     [
-      "Kunden beraten",
-      "Waren einräumen",
-      "E-Mails schreiben"
+      "sich für einen Kurs anmelden",
+      "das Formular ausfüllen",
+      "die Kursgebühr bezahlen"
     ],
     [
-      "eine Ausbildung machen",
-      "ein Praktikum machen",
-      "eine Stelle finden"
+      "den Kurs wechseln",
+      "vormittags arbeiten",
+      "keine Zeit mehr haben"
     ],
     [
-      "einen Kurs besuchen",
-      "mehr lernen",
-      "sich weiterentwickeln"
+      "in den Abendkurs wechseln",
+      "nach freien Plätzen fragen",
+      "eine Bestätigung bekommen"
     ]
   ],
   "15": [
@@ -445,24 +445,24 @@ const practicePhrasesByDay = {
   ],
   "21": [
     [
-      "einen Ausflug machen",
-      "ins Kino gehen",
-      "Sport treiben"
+      "einen Termin vereinbaren",
+      "beim Zahnarzt anrufen",
+      "einen Termin haben"
     ],
     [
-      "mit Freunden",
-      "an den See",
-      "in den Park"
+      "sich entschuldigen",
+      "den Termin absagen",
+      "länger arbeiten"
     ],
     [
-      "am Samstag",
-      "um neun Uhr",
-      "mit dem Bus losfahren"
+      "einen Termin verschieben",
+      "einen anderen Tag vorschlagen",
+      "nachmittags Zeit haben"
     ],
     [
-      "falls es regnet",
-      "ins Museum gehen",
-      "einen anderen Plan machen"
+      "Datum und Uhrzeit wiederholen",
+      "den Termin bestätigen",
+      "eine E-Mail schicken"
     ]
   ],
   "22": [
@@ -690,7 +690,7 @@ const lessons = [
   [
     14,
     "a2-day-14-beruf-karriere",
-    "Beruf und Karriere"
+    "Sich für einen Kurs anmelden und den Kurs wechseln"
   ],
   [
     15,
@@ -725,7 +725,7 @@ const lessons = [
   [
     21,
     "a2-day-21-wochenende",
-    "Ein Wochenende planen"
+    "Termine vereinbaren, verschieben und absagen"
   ],
   [
     22,

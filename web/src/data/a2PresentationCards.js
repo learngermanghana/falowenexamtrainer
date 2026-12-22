@@ -575,44 +575,44 @@ export const A2_PRESENTATION_CARDS = {
   "14": {
     "day": 14,
     "mode": "presentation",
-    "prompt": "Wie sieht dein Berufsleben aus?",
-    "centralQuestion": "Wie sieht dein Berufsleben aus?",
+    "prompt": "Welchen Kurs möchtest du besuchen und warum möchtest du den Kurs wechseln?",
+    "centralQuestion": "Welchen Kurs möchtest du besuchen und warum möchtest du den Kurs wechseln?",
     "keywords": [
-      "Beruf oder Studium",
-      "Aufgaben",
-      "Weg zum Beruf",
-      "Zukunft"
+      "Kurs und Ziel",
+      "Anmeldung",
+      "Grund für den Wechsel",
+      "Neuer Kurs"
     ],
-    "instruction": "Erzähle etwas über dich und dein Leben. Sprich zu allen vier Stichpunkten in ganzen Sätzen. Ergänze Details, Beispiele oder einen Grund.",
-    "instructionEn": "Give a short individual talk about yourself and your life. Cover all four keywords in full sentences and add details, examples or a reason. This is classroom practice for Goethe A2 Speaking Part 2.",
+    "instruction": "Sprich zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
+    "instructionEn": "Speak in full sentences about all four points. Give a reason and a specific example.",
     "branches": [
       {
         "id": "point-1",
-        "label": "Beruf oder Studium",
-        "question": "Was arbeitest oder studierst du zurzeit?",
-        "starter": "Ich arbeite als ...",
-        "modelSentence": "Ich arbeite als Verkäuferin in einem Geschäft."
+        "label": "Kurs und Ziel",
+        "question": "Welchen Kurs möchtest du besuchen und warum?",
+        "starter": "Ich besuche ...",
+        "modelSentence": "Ich besuche einen Deutschkurs, um mich auf die A2-Prüfung vorzubereiten."
       },
       {
         "id": "point-2",
-        "label": "Aufgaben",
-        "question": "Welche Aufgaben hast du im Alltag?",
-        "starter": "Bei der Arbeit ...",
-        "modelSentence": "Bei der Arbeit berate ich Kunden und räume die Waren ein."
+        "label": "Anmeldung",
+        "question": "Wie hast du dich angemeldet?",
+        "starter": "Ich habe mich ...",
+        "modelSentence": "Ich habe mich online für den Vormittagskurs angemeldet."
       },
       {
         "id": "point-3",
-        "label": "Weg zum Beruf",
-        "question": "Wie bist du zu diesem Beruf gekommen?",
-        "starter": "Nach meiner Ausbildung ...",
-        "modelSentence": "Nach meiner Ausbildung habe ich ein Praktikum gemacht und eine Stelle gefunden."
+        "label": "Grund für den Wechsel",
+        "question": "Warum möchtest du den Kurs wechseln?",
+        "starter": "Ich möchte den Kurs wechseln, weil ...",
+        "modelSentence": "Ich möchte den Kurs wechseln, weil ich jetzt vormittags arbeite."
       },
       {
         "id": "point-4",
-        "label": "Zukunft",
-        "question": "Was möchtest du beruflich in Zukunft machen?",
-        "starter": "In Zukunft möchte ich ...",
-        "modelSentence": "In Zukunft möchte ich einen Kurs besuchen, um mehr zu lernen."
+        "label": "Neuer Kurs",
+        "question": "In welchen Kurs möchtest du wechseln?",
+        "starter": "Ich würde gern ...",
+        "modelSentence": "Ich würde gern in den Abendkurs wechseln."
       }
     ]
   },
@@ -883,44 +883,44 @@ export const A2_PRESENTATION_CARDS = {
   "21": {
     "day": 21,
     "mode": "presentation",
-    "prompt": "Was möchtest du am nächsten Wochenende machen?",
-    "centralQuestion": "Was möchtest du am nächsten Wochenende machen?",
+    "prompt": "Wie vereinbarst und verschiebst du einen Termin?",
+    "centralQuestion": "Wie vereinbarst und verschiebst du einen Termin?",
     "keywords": [
-      "Aktivitäten",
-      "Mit wem und wohin?",
-      "Zeit und Anreise",
-      "Wetter und Plan B"
+      "Termin",
+      "Absage",
+      "Ersatztermin",
+      "Bestätigung"
     ],
-    "instruction": "Erzähle etwas über dich und dein Leben. Sprich zu allen vier Stichpunkten in ganzen Sätzen. Ergänze Details, Beispiele oder einen Grund.",
-    "instructionEn": "Give a short individual talk about yourself and your life. Cover all four keywords in full sentences and add details, examples or a reason. This is classroom practice for Goethe A2 Speaking Part 2.",
+    "instruction": "Sprich zu allen vier Punkten. Nenne einen Grund und ein konkretes Beispiel.",
+    "instructionEn": "Speak in full sentences about all four points. Give a reason and a specific example.",
     "branches": [
       {
         "id": "point-1",
-        "label": "Aktivitäten",
-        "question": "Was möchtest du am Wochenende machen?",
-        "starter": "Am Wochenende möchte ich ...",
-        "modelSentence": "Am Wochenende möchte ich einen Ausflug machen."
+        "label": "Termin",
+        "question": "Wo hast du einen Termin?",
+        "starter": "Ich habe ...",
+        "modelSentence": "Ich habe am Montag um neun Uhr einen Termin beim Zahnarzt."
       },
       {
         "id": "point-2",
-        "label": "Mit wem und wohin?",
-        "question": "Mit wem möchtest du wohin gehen?",
-        "starter": "Ich möchte mit ...",
-        "modelSentence": "Ich möchte mit meinen Freunden an den See fahren."
+        "label": "Absage",
+        "question": "Warum musst du absagen?",
+        "starter": "Leider muss ich ...",
+        "modelSentence": "Leider muss ich den Termin absagen, weil ich arbeiten muss."
       },
       {
         "id": "point-3",
-        "label": "Zeit und Anreise",
-        "question": "Wann möchtest du losfahren und wie kommst du dorthin?",
-        "starter": "Wir fahren ...",
-        "modelSentence": "Wir fahren am Samstag um neun Uhr mit dem Bus los."
+        "label": "Ersatztermin",
+        "question": "Wann hast du wieder Zeit?",
+        "starter": "Wenn es möglich ist, ...",
+        "modelSentence": "Wenn es möglich ist, möchte ich den Termin auf Freitag verschieben."
       },
       {
         "id": "point-4",
-        "label": "Wetter und Plan B",
-        "question": "Was machst du, wenn das Wetter schlecht ist?",
-        "starter": "Falls es regnet, ...",
-        "modelSentence": "Falls es regnet, gehen wir ins Museum. Ich weiß noch nicht, ob alle Zeit haben."
+        "label": "Bestätigung",
+        "question": "Wie bestätigst du den neuen Termin?",
+        "starter": "Ich bestätige ...",
+        "modelSentence": "Ich bestätige den neuen Termin am Freitag um 15 Uhr per E-Mail."
       }
     ]
   },

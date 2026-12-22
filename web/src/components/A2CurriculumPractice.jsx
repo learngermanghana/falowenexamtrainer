@@ -44,6 +44,15 @@ export default function A2CurriculumPractice({ day }) {
           )}
         </section>
       ))}
+      {practice.partnerCall && (
+        <section>
+          <h3>Hören zu zweit · Telefonat</h3>
+          <p>Eine Person liest das Gespräch zweimal vor. Die andere hört zu und beantwortet die Fragen. Tauscht dann die Rollen.</p>
+          <p>{practice.partnerCall.listen}</p>
+          <details><summary>Gespräch zum Vorlesen</summary><p>{practice.partnerCall.call}</p></details>
+          <details><summary>Antworten prüfen</summary><p>{practice.partnerCall.solution}</p></details>
+        </section>
+      )}
       {practice.fields && (
         <fieldset style={{ display: "grid", gap: 8, maxWidth: 440 }}>
           <legend>Anmeldung zum Abendkurs</legend>

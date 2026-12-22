@@ -54,9 +54,9 @@ const grammarThinking = {
       "Condition / Bedingung → wenn or falls.",
       "Yes/no uncertainty / indirekte Ja-Nein-Frage → ob.",
       "In the subordinate clause, the verb goes to the end.",
-      "Use the structure to create a real weekend plan and a Plan B.",
+      "Use the structure to offer a different appointment.",
     ],
-    example: "Idea: weather condition + alternative → Wenn das Wetter gut ist, gehen wir in den Park. Falls es regnet, gehen wir ins Kino.",
+    example: "Idea: alternative → Falls Montag nicht geht, kann ich am Dienstag kommen.",
   },
 };
 
@@ -128,21 +128,56 @@ const speakingHelp = {
     modelAnswer: "Guten Tag. Ich habe gestern diese Kopfhörer bei Ihnen gekauft, aber sie funktionieren nicht. Ich habe sie bereits neu gestartet, aber das Problem bleibt. Könnten Sie die Kopfhörer bitte umtauschen oder mir den Kaufpreis zurückerstatten? Den Kassenbon habe ich dabei.",
   },
   21: {
-    title: "More speaking help: Ein Wochenende planen",
-    instructions: [
-      "Choose a real Saturday or Sunday plan.",
-      "Build the plan in this order: day/time → activity → people → place → condition/Plan B.",
-      "Use wenn/falls for conditions and ob for a yes/no question.",
+    "title": "More speaking help: Termine vereinbaren, verschieben und absagen",
+    "instructions": [
+      "Make an appointment, apologise, explain a conflict, suggest another time and confirm or cancel by phone and email.",
+      "Use all four points. Change one detail and try again."
     ],
-    phraseGroups: [
-      { title: "Day and time", items: ["Am Samstag habe ich ab 14 Uhr Zeit.", "Sonntagvormittag passt mir gut."] },
-      { title: "Activity", items: ["Wir könnten ins Kino gehen.", "Ich möchte im Park spazieren gehen.", "Wir können zusammen kochen."] },
-      { title: "People and place", items: ["Ich treffe mich mit zwei Freunden.", "Wir treffen uns am Bahnhof.", "Danach gehen wir in ein Café."] },
-      { title: "Condition", items: ["Wenn das Wetter gut ist, gehen wir in den Park.", "Falls es regnet, gehen wir ins Kino."] },
-      { title: "Question", items: ["Weißt du, ob Anna auch Zeit hat?", "Kannst du fragen, ob das Restaurant geöffnet ist?"] },
+    "phraseGroups": [
+      {
+        "title": "Termin",
+        "items": [
+          "Ich habe ...",
+          "Ich habe am Montag um neun Uhr einen Termin beim Zahnarzt."
+        ]
+      },
+      {
+        "title": "Absage",
+        "items": [
+          "Leider muss ich ...",
+          "Leider muss ich den Termin absagen, weil ich arbeiten muss."
+        ]
+      },
+      {
+        "title": "Ersatztermin",
+        "items": [
+          "Wenn es möglich ist, ...",
+          "Wenn es möglich ist, möchte ich den Termin auf Freitag verschieben."
+        ]
+      },
+      {
+        "title": "Bestätigung",
+        "items": [
+          "Ich bestätige ...",
+          "Ich bestätige den neuen Termin am Freitag um 15 Uhr per E-Mail."
+        ]
+      }
     ],
-    vocabulary: ["das Wochenende", "planen", "sich treffen", "passen", "wenn", "falls", "ob", "Plan B", "gemeinsam", "reservieren"],
-    modelAnswer: "Am Samstag möchte ich mich mit meinen Freunden treffen. Wenn das Wetter gut ist, gehen wir am Nachmittag in den Park und spielen Fußball. Danach können wir etwas essen. Falls es regnet, gehen wir stattdessen ins Kino. Ich frage noch, ob Anna auch Zeit hat.",
+    "vocabulary": [
+      "einen Termin vereinbaren",
+      "beim Zahnarzt anrufen",
+      "einen Termin haben",
+      "sich entschuldigen",
+      "den Termin absagen",
+      "länger arbeiten",
+      "einen Termin verschieben",
+      "einen anderen Tag vorschlagen",
+      "nachmittags Zeit haben",
+      "Datum und Uhrzeit wiederholen",
+      "den Termin bestätigen",
+      "eine E-Mail schicken"
+    ],
+    "modelAnswer": "Ich habe am Montag um neun Uhr einen Termin beim Zahnarzt. Leider muss ich den Termin absagen, weil ich arbeiten muss. Wenn es möglich ist, möchte ich den Termin auf Freitag verschieben. Ich bestätige den neuen Termin am Freitag um 15 Uhr per E-Mail."
   },
 };
 

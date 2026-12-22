@@ -274,22 +274,58 @@ Personalabteilung Novak`,
     ],
   },
   14: {
-    chapter: "5.14",
-    format: "Information am Arbeitsplatz",
-    title: "Willkommen bei TechPlus",
-    strategy: "Lies nach Regeln, Zeiten und Ansprechpartnern. Solche Informationen stehen oft in kurzen Absätzen.",
-    text: `Willkommen bei TechPlus!
-
-Die Arbeitszeit beginnt zwischen 8:00 und 9:00 Uhr. Wer später kommt, informiert bitte das Team. Die Mittagspause dauert mindestens 30 Minuten. Urlaub muss vorher im Online-System beantragt werden. Bei Krankheit informieren Sie Ihre Teamleitung am ersten Tag vor 9:00 Uhr. Ab dem dritten Krankheitstag brauchen Sie eine ärztliche Bescheinigung.
-
-Für Fragen zu Weiterbildung sprechen Sie mit Frau König aus der Personalabteilung. Jeden ersten Mittwoch im Monat gibt es außerdem eine kurze Informationsveranstaltung für neue Mitarbeitende.`,
-    questions: [
-      { stem: "Wann kann die Arbeit beginnen?", options: ["A) Zwischen 8:00 und 9:00 Uhr", "B) Nur um 7:00 Uhr", "C) Nach 10:00 Uhr", "D) Immer um 12:00 Uhr"] },
-      { stem: "Wie lange dauert die Mittagspause mindestens?", options: ["A) 15 Minuten", "B) 20 Minuten", "C) 30 Minuten", "D) 60 Minuten"] },
-      { stem: "Wie beantragt man Urlaub?", options: ["A) Per Telefon", "B) Im Online-System", "C) Beim Kollegen", "D) Gar nicht"] },
-      { stem: "Wann muss man bei Krankheit die Teamleitung informieren?", options: ["A) Am ersten Tag vor 9:00 Uhr", "B) Erst nach drei Tagen", "C) Am Wochenende", "D) Nur nach dem Arztbesuch"] },
-      { stem: "Wer hilft bei Fragen zur Weiterbildung?", options: ["A) Herr Berger", "B) Frau König", "C) Die Kantine", "D) Die Teamleitung immer"] },
-    ],
+    "chapter": "5.14",
+    "format": "Information der Sprachschule",
+    "title": "Vom Vormittagskurs in den Abendkurs",
+    "strategy": "Unterscheide die erste Anmeldung vom späteren Kurswechsel. Wer bestätigt den Wechsel?",
+    "text": "Liebe Kursteilnehmerinnen und Kursteilnehmer,\n\nunsere neuen A2-Kurse beginnen am 6. Mai. Der Vormittagskurs beginnt um 9 Uhr. Der Abendkurs findet dienstags und donnerstags von 18 bis 20 Uhr statt. Beide Kurse kosten jeweils 120 Euro. Die Bücher kosten zusätzlich 15 Euro.\n\nMelden Sie sich bitte über das Formular auf unserer Webseite an. Möchten Sie später den Kurs wechseln? Dann schreiben Sie bis Freitag an Frau König im Kursbüro. Nennen Sie Ihren bisherigen Kurs und den gewünschten Kurs. Bitte kommen Sie erst in die neue Gruppe, wenn Sie eine Bestätigung per E-Mail bekommen haben. Wenn kein Platz frei ist, können wir Sie auf die Warteliste setzen.\n\nIhr Kursbüro",
+    "questions": [
+      {
+        "stem": "Wie meldet man sich für einen Kurs an?",
+        "options": [
+          "A) Über ein Online-Formular",
+          "B) Telefonisch",
+          "C) Im Unterricht",
+          "D) Per Post"
+        ]
+      },
+      {
+        "stem": "Wann beginnt der Abendkurs?",
+        "options": [
+          "A) Um 9 Uhr",
+          "B) Um 20 Uhr",
+          "C) Um 18 Uhr",
+          "D) Um 15 Uhr"
+        ]
+      },
+      {
+        "stem": "Wie viel kostet der Kurs ohne Bücher?",
+        "options": [
+          "A) 15 Euro",
+          "B) 120 Euro",
+          "C) 135 Euro",
+          "D) 105 Euro"
+        ]
+      },
+      {
+        "stem": "Wem schreibt man bei einem Kurswechsel?",
+        "options": [
+          "A) Frau König",
+          "B) Der Lehrerin",
+          "C) Der neuen Gruppe",
+          "D) Dem Buchladen"
+        ]
+      },
+      {
+        "stem": "Wann darf man in die neue Gruppe kommen?",
+        "options": [
+          "A) Sofort nach der Anfrage",
+          "B) Nach der Bestätigung",
+          "C) Immer am Freitag",
+          "D) Nach dem Kauf der Bücher"
+        ]
+      }
+    ]
   },
   15: {
     chapter: "6.15",
@@ -420,20 +456,58 @@ Secondhand-Laden: Mittwoch bis Freitag, 11–18 Uhr. Kleidung und kleine Haushal
     ],
   },
   21: {
-    chapter: "8.21",
-    format: "Wochenendplan",
-    title: "Unser Wochenende in Köln",
-    strategy: "Bei Plänen können Bedingungen etwas verändern. Achte besonders auf wenn und falls.",
-    text: `Mara und Daniel fahren am Samstagmorgen mit dem Zug nach Köln. Ihr Zug kommt um 10:15 Uhr an. Zuerst bringen sie ihre Taschen ins Hotel. Danach möchten sie am Rhein spazieren und den Dom besuchen. Falls es stark regnet, gehen sie stattdessen in ein Museum.
-
-Am Abend haben sie um 19 Uhr einen Tisch in einem Restaurant reserviert. Danach gehen sie zu einem Konzert. Am Sonntag frühstücken sie lange und kaufen noch kleine Geschenke. Ihr Zug nach Hause fährt um 17 Uhr.`,
-    questions: [
-      { stem: "Wie reisen Mara und Daniel nach Köln?", options: ["A) Mit dem Zug", "B) Mit dem Auto", "C) Mit dem Bus", "D) Mit dem Flugzeug"] },
-      { stem: "Was möchten sie nach dem Hotel zuerst machen?", options: ["A) Einkaufen", "B) Am Rhein spazieren", "C) Zum Konzert gehen", "D) Nach Hause fahren"] },
-      { stem: "Was machen sie am Samstagabend?", options: ["A) Museum und Hotel", "B) Restaurant und Konzert", "C) Shopping und Kino", "D) Nur einen Spaziergang"] },
-      { stem: "Was machen sie bei starkem Regen?", options: ["A) Sie gehen in ein Museum.", "B) Sie fahren sofort nach Hause.", "C) Sie bleiben am Bahnhof.", "D) Sie machen eine Fahrradtour."] },
-      { stem: "Wann fährt ihr Zug am Sonntag nach Hause?", options: ["A) Um 10:15 Uhr", "B) Um 14:00 Uhr", "C) Um 17:00 Uhr", "D) Um 19:00 Uhr"] },
-    ],
+    "chapter": "8.21",
+    "format": "E-Mail-Wechsel",
+    "title": "Ein neuer Termin für Herrn Mensah",
+    "strategy": "Markiere den alten Termin, den Wunsch von Herrn Mensah und den Vorschlag der Praxis getrennt.",
+    "text": "Sehr geehrte Frau Klein,\n\nleider muss ich meinen Termin am Montag um 9 Uhr absagen, weil ich an diesem Morgen arbeiten muss. Das tut mir leid. Könnten wir den Termin auf Mittwoch um 15 Uhr verschieben? Falls das nicht geht, habe ich auch am Freitag nach 14 Uhr Zeit.\n\nMit freundlichen Grüßen\nPaul Mensah\n\nGuten Tag, Herr Mensah,\n\nvielen Dank für Ihre Nachricht. Am Mittwoch ist leider kein Termin mehr frei. Wir können Ihnen aber Freitag um 16 Uhr anbieten. Bitte bestätigen Sie den Termin bis Dienstag um 12 Uhr per E-Mail. Falls Sie später noch etwas ändern möchten, rufen Sie uns bitte an.\n\nViele Grüße\nSandra Klein, Praxis am Park",
+    "questions": [
+      {
+        "stem": "Welchen Termin sagt Herr Mensah ab?",
+        "options": [
+          "A) Montag um 9 Uhr",
+          "B) Dienstag um 12 Uhr",
+          "C) Mittwoch um 15 Uhr",
+          "D) Freitag um 16 Uhr"
+        ]
+      },
+      {
+        "stem": "Warum kann er nicht kommen?",
+        "options": [
+          "A) Er ist krank.",
+          "B) Er muss arbeiten.",
+          "C) Er ist im Urlaub.",
+          "D) Er hat den Termin vergessen."
+        ]
+      },
+      {
+        "stem": "Was bietet die Praxis an?",
+        "options": [
+          "A) Mittwoch um 15 Uhr",
+          "B) Freitag um 16 Uhr",
+          "C) Freitag um 14 Uhr",
+          "D) Dienstag um 12 Uhr"
+        ]
+      },
+      {
+        "stem": "Wie soll er den Termin bestätigen?",
+        "options": [
+          "A) Per E-Mail",
+          "B) Per Post",
+          "C) Persönlich",
+          "D) Per Telefon"
+        ]
+      },
+      {
+        "stem": "Bis wann muss er bestätigen?",
+        "options": [
+          "A) Bis Montag um 9 Uhr",
+          "B) Bis Mittwoch um 15 Uhr",
+          "C) Bis Dienstag um 12 Uhr",
+          "D) Bis Freitag um 16 Uhr"
+        ]
+      }
+    ]
   },
   22: {
     chapter: "8.22",

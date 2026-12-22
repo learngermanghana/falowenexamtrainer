@@ -14,12 +14,12 @@ describe("A2 Day 14 bilingual um ... zu grammar notes", () => {
     expect(screen.getByText(/Same subject → um \.\.\. zu \(or damit\)/)).toBeInTheDocument();
   });
 
-  test("shows modal and separable-verb word order as well as translated career vocabulary", () => {
+  test("shows modal and separable-verb word order as well as translated course vocabulary", () => {
     show();
     expect(screen.getAllByText(/übernehmen zu können\./).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/vorzubereiten\./).length).toBeGreaterThan(0);
     expect(screen.getByText("to take further professional training")).toBeInTheDocument();
-    expect(screen.getByText("to apply for a position")).toBeInTheDocument();
+    expect(screen.getByText("to switch to the evening class")).toBeInTheDocument();
   });
 
   test("practice reveals bilingual guidance after selection, has varied answer positions and can reset", () => {

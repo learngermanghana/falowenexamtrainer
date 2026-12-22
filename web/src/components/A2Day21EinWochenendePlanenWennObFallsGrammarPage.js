@@ -2,13 +2,56 @@ import React from "react";
 import AppBackButton from "./navigation/AppBackButton";
 import A2MiniLearningBlock from "./A2MiniLearningBlock";
 import { styles } from "../styles";
-const box={...styles.card,display:"grid",gap:12}; const list={margin:0,paddingLeft:22,lineHeight:1.75};
-export default function A2Day21EinWochenendePlanenWennObFallsGrammarPage(){return <div style={{...styles.container,display:"grid",gap:16}}><AppBackButton label="Back to Course Book" fallbackPath="/campus/course"/><header style={box}><h1 style={{...styles.title,margin:0}}>A2 Day 21 · Ein Wochenende planen</h1><p style={{...styles.subtitle,margin:0}}>Grammatik: wenn, falls und ob für Bedingungen und indirekte Fragen.</p></header><section style={box}><h2 style={{margin:0}}>1. wenn: eine Bedingung</h2>
-<p lang="en" style={{ margin: 0, lineHeight: 1.75 }}>Wenn means if for a condition here. The conjugated verb goes to the end of the wenn-clause: Wenn das Wetter gut ist, gehen wir wandern. = If the weather is good, we will go hiking. If the subordinate clause comes first, the main verb follows the comma immediately: Wenn du Zeit hast, treffen wir uns. = If you have time, we will meet. You can also put the condition last: Wir treffen uns, wenn du Zeit hast.</p>
-<p style={{margin:0,lineHeight:1.75}}><strong>wenn</strong> bedeutet hier ungefähr „if/when“. Im wenn-Satz steht das konjugierte Verb am Ende: „Wenn das Wetter gut <strong>ist</strong>, gehen wir wandern.“</p><p style={{margin:0,lineHeight:1.75}}>Der Nebensatz kann auch hinten stehen: „Wir gehen wandern, wenn das Wetter gut ist.“ Beginnt der Satz mit dem Nebensatz, folgt im Hauptsatz direkt das Verb: „Wenn du Zeit hast, <strong>treffen</strong> wir uns.“</p></section><section style={box}><h2 style={{margin:0}}>2. falls: eine mögliche Bedingung</h2>
-<p lang="en" style={{ margin: 0, lineHeight: 1.75 }}>Falls means if or in the event that. Use it for a possible condition, especially a backup plan: Falls es regnet, gehen wir ins Museum. = If it rains, we will go to the museum. It has the same verb-final pattern as wenn. Both can express conditions; falls puts more emphasis on the possibility.</p>
-<p style={{margin:0,lineHeight:1.75}}><strong>falls</strong> benutzt du, wenn etwas möglicherweise passiert: „Falls es regnet, gehen wir ins Museum.“ Auch hier steht das Verb im Nebensatz am Ende.</p><p style={{margin:0,lineHeight:1.75}}>Merke: <strong>wenn</strong> ist sehr häufig; <strong>falls</strong> betont stärker „für den Fall, dass ...“ und eignet sich gut für einen Plan B.</p></section><section style={box}><h2 style={{margin:0}}>3. ob: indirekte Ja/Nein-Fragen</h2>
-<p lang="en" style={{ margin: 0, lineHeight: 1.75 }}>Ob means whether (or if) in an indirect yes/no question: Ich weiß nicht, ob Anna mitkommt. = I do not know whether Anna is coming along. It expresses an unanswered question, not a condition. Compare Wenn Anna mitkommt, fahren wir zu dritt. = If Anna comes along, three of us will go. English uses if in both cases, but German distinguishes ob from wenn.</p>
-<p style={{margin:0,lineHeight:1.75}}><strong>ob</strong> bedeutet „whether/if“ bei einer indirekten Frage: „Ich weiß nicht, ob Anna mitkommt.“ / „Kannst du fragen, ob das Museum geöffnet ist?“ Das Verb steht am Ende.</p><p style={{margin:0,lineHeight:1.75}}>Nicht verwechseln: „Wenn Anna mitkommt, fahren wir zu dritt.“ = Bedingung. „Ich weiß nicht, ob Anna mitkommt.“ = Unsicherheit.</p></section><section style={box}><h2 style={{margin:0}}>4. Wochenendplanung in der Praxis</h2>
-<p lang="en" style={{ margin: 0, lineHeight: 1.75 }}>Build a plan with a suggestion, condition, backup option, uncertainty and meeting time. Wie wäre es mit einem Ausflug? = How about a trip? Ich weiß noch nicht, ob Kofi mitkommt. = I do not yet know whether Kofi is coming along. Dann treffen wir uns um zehn Uhr. = Then we will meet at ten.</p>
-<ul style={list}><li>„Wie wäre es mit einem Ausflug?“</li><li>„Wenn das Wetter schön ist, können wir an den See fahren.“</li><li>„Falls es regnet, gehen wir ins Kino.“</li><li>„Ich weiß noch nicht, ob Kofi mitkommt.“</li><li>„Gut, dann treffen wir uns um zehn Uhr.“</li></ul></section><A2MiniLearningBlock title="Knowledge Test · wenn, falls oder ob?" rule="wenn/falls = Bedingung; ob = indirekte Ja/Nein-Frage. In allen drei Nebensätzen steht das Verb am Ende." examples={["Wenn du Zeit hast, treffen wir uns.","Falls es regnet, bleiben wir drinnen.","Ich weiß nicht, ob Lea kommt.","Kannst du fragen, ob das Café geöffnet ist?"]} questions={[{stem:"___ das Wetter gut ist, gehen wir wandern.",options:["Wenn","Ob","Denn"],answer:0,explanation:"wenn nennt die Bedingung."},{stem:"___ es regnet, können wir ins Museum gehen.",options:["Falls","Oder","Denn"],answer:0,explanation:"falls eignet sich für eine mögliche Bedingung."},{stem:"Ich weiß nicht, ___ Tom mitkommt.",options:["wenn","ob","denn"],answer:1,explanation:"ob steht bei einer indirekten Ja/Nein-Frage."},{stem:"Welcher Satz ist richtig?",options:["Wenn du Zeit hast, wir treffen uns.","Wenn du Zeit hast, treffen wir uns.","Wenn hast du Zeit, treffen wir uns."],answer:1,explanation:"Im Nebensatz steht hast am Ende; danach beginnt der Hauptsatz mit treffen."},{stem:"Welcher ob-Satz ist richtig?",options:["Ich weiß nicht, ob kommt Mia.","Ich weiß nicht, ob Mia kommt.","Ich weiß nicht, Mia ob kommt."],answer:1,explanation:"Im ob-Nebensatz steht das Verb am Ende."},{stem:"Was ist ein Plan B?",options:["Falls es regnet, gehen wir ins Kino.","Ich heiße Paul.","Das Kino ist groß."],answer:0,explanation:"falls eignet sich für eine Alternative bei einer Bedingung."},{stem:"Welche Aussage beschreibt ob?",options:["Es verbindet Alternativen.","Es leitet eine indirekte Ja/Nein-Frage ein.","Es nennt immer einen Grund."],answer:1,explanation:"ob zeigt Unsicherheit oder eine indirekte Ja/Nein-Frage."},{stem:"Welche Planung ist vollständig?",options:["Vorschlag → Bedingung → Plan B → Zeit/Treffpunkt","Abschied → Name","Nur ob-Sätze"],answer:0,explanation:"So entsteht eine praktische Wochenendplanung."}]} outputPrompt="Plane ein Wochenende in 5–6 Sätzen. Mache einen Vorschlag, benutze wenn, gib mit falls einen Plan B und benutze ob für eine Unsicherheit." starters={["Wie wäre es mit ...?","Wenn das Wetter ...","Falls ...","Ich weiß noch nicht, ob ...","Dann treffen wir uns ..."]}/></div>}
+const box = { ...styles.card, display: "grid", gap: 12 };
+const examples = [
+  "Wenn ich später komme, rufe ich an.",
+  "Falls Freitag nicht geht, kann ich am Montag kommen.",
+  "Könnten Sie mir sagen, ob noch ein Termin frei ist?",
+  "Ich würde gern einen Termin vereinbaren.",
+];
+
+export default function A2Day21EinWochenendePlanenWennObFallsGrammarPage({ embedded = false }) {
+  return (
+    <div style={{ ...styles.container, display: "grid", gap: 16 }}>
+      {!embedded && <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />}
+      <header style={box}>
+        <h1 style={styles.title}>A2 Day 21 · Termine vereinbaren, verschieben und absagen</h1>
+        <p lang="en">English uses if in both cases. German uses <strong>wenn / falls</strong> for a condition and <strong>ob</strong> for an indirect yes/no question.</p>
+      </header>
+      <section style={box}>
+        <h2>1. Wenn und falls</h2>
+        <p>Wenn ich später <strong>komme</strong>, <strong>rufe</strong> ich an. — If I’m running late, I’ll call.</p>
+        <p>Falls Freitag nicht <strong>geht</strong>, <strong>kann</strong> ich am Montag kommen. — If Friday doesn’t work, I can come on Monday.</p>
+        <p lang="en">The verb comes last in the condition. When the condition comes first, put the main verb directly after the comma.</p>
+      </section>
+      <section style={box}>
+        <h2>2. Höflich fragen mit ob</h2>
+        <p>Ist noch ein Termin frei? → Könnten Sie mir sagen, <strong>ob</strong> noch ein Termin frei <strong>ist</strong>?</p>
+        <p lang="en">Could you tell me whether an appointment is still available? Use ob and move ist to the end.</p>
+      </section>
+      <section style={box}>
+        <h2>3. Am Telefon</h2>
+        <p><strong>Vereinbaren · Book</strong> — Ich würde gern einen Termin vereinbaren.</p>
+        <p><strong>Absagen · Cancel</strong> — Es tut mir leid. Ich muss meinen Termin am Montag absagen.</p>
+        <p><strong>Verschieben · Reschedule</strong> — Könnten wir den Termin von Montag auf Freitag verschieben?</p>
+        <p><strong>Bestätigen · Confirm</strong> — Ja, Freitag um 15 Uhr passt mir. Vielen Dank!</p>
+        <p lang="en">Absagen separates in a normal statement. Ich sage den Termin ab. After müssen, use the whole infinitive at the end. Ich muss den Termin absagen.</p>
+      </section>
+      <A2MiniLearningBlock
+        title="Knowledge Test · wenn, falls oder ob?"
+        rule="Wenn und falls nennen eine Bedingung. Ob leitet eine indirekte Ja/Nein-Frage ein."
+        examples={examples}
+        questions={[
+          { stem: "___ ich später komme, rufe ich an.", options: ["Wenn", "Ob", "Denn"], answer: 0, explanation: "Wenn nennt eine Bedingung." },
+          { stem: "Wissen Sie, ___ der Arzt Zeit hat?", options: ["falls", "ob", "wenn"], answer: 1, explanation: "Hat der Arzt Zeit? Die indirekte Frage beginnt mit ob." },
+          { stem: "Falls Montag nicht geht, ...", options: ["ich komme am Dienstag.", "komme ich am Dienstag.", "am Dienstag ich komme."], answer: 1, explanation: "Das Verb steht direkt nach dem Komma." },
+          { stem: "Ich sage den Termin ___.", options: ["an", "aus", "ab"], answer: 2, explanation: "Absagen ist trennbar." },
+          { stem: "Sie möchten einen anderen Tag. Was sagen Sie?", options: ["Ich bestätige den Termin.", "Können wir den Termin verschieben?", "Ich bin pünktlich."], answer: 1, explanation: "Verschieben bedeutet, einen neuen Zeitpunkt zu wählen." },
+          { stem: "Welcher Satz ist höflich und richtig?", options: ["Könnten Sie mir sagen, ob ist Freitag frei?", "Könnten Sie mir sagen, ob Freitag frei ist?", "Ob Freitag ist frei?"], answer: 1, explanation: "Nach ob steht ist am Ende." },
+        ]}
+        outputPrompt="Sagen Sie Ihren Termin ab. Nennen Sie einen Grund und fragen Sie mit ob nach einer Alternative."
+        starters={["Es tut mir leid, ...", "Ich muss ...", "Könnten Sie mir sagen, ob ...", "Falls das nicht geht, ...", "Vielen Dank für ..."]}
+      />
+    </div>
+  );
+}

@@ -8,7 +8,7 @@ jest.mock("../context/AuthContext", () => ({
 
 const route = "/campus/course/a2-day-14-beruf-und-karriere-workbook?assignmentKey=A2-5.14&assignmentId=A2-5.14&level=A2&radio=done&view=grammar";
 
-describe("A2 Day 14 Beruf und Karriere workbook", () => {
+describe("A2 Day 14 Sich für einen Kurs anmelden und den Kurs wechseln workbook", () => {
   test("uses the standard workbook tabs without a Teil 4 Hören tab", () => {
     render(
       <MemoryRouter initialEntries={[route]}>
@@ -38,7 +38,7 @@ describe("A2 Day 14 Beruf und Karriere workbook", () => {
     expect(screen.getByText("I am learning German in order to work in Germany.")).toBeInTheDocument();
     expect(screen.getAllByText(/to gain work experience/).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: "4. Word order: comma and infinitive position" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "5. Career vocabulary · German and English" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "5. Course vocabulary · German and English" })).toBeInTheDocument();
     expect(screen.getByText(/same subject; damit is also correct/i)).toBeInTheDocument();
 
     expect(screen.queryByText(/Verben mit Präpositionen/i)).not.toBeInTheDocument();
@@ -65,6 +65,6 @@ describe("A2 Day 14 Beruf und Karriere workbook", () => {
     expect(screen.queryByText(/Think first/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Verben mit Präpositionen/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/How this workbook works/i)).not.toBeInTheDocument();
-    expect(screen.getAllByText("Willkommen bei TechPlus").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Vom Vormittagskurs in den Abendkurs").length).toBeGreaterThan(0);
   });
 });
