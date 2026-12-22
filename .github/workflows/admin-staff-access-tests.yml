@@ -20,7 +20,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install isolated rules test tools
-        run: npm install --prefix "$RUNNER_TEMP/falowen-rules-tests" --no-audit --no-fund firebase-tools@14 @firebase/rules-unit-testing@4 firebase@11
+        run: npm install --prefix "$RUNNER_TEMP/falowen-rules-tests" --no-audit --no-fund firebase-tools@15.40.0 @firebase/rules-unit-testing@4 firebase@11
       - name: Check role permissions in the local emulator
         env:
           NODE_PATH: ${{ runner.temp }}/falowen-rules-tests/node_modules

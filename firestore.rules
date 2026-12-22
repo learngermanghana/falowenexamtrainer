@@ -193,9 +193,19 @@ service cloud.firestore {
         data.get('canonicalAssignmentKey', key) == key &&
         (g.mode == 'full' || (!timed && g.mode == 'trial' && key in g.day1Keys));
     }
+    // Mirror courseUser for workbook writes without pairing exists and get.
+    // The submission and lock share a batch. Each write has a ten-call limit.
+    function workbookAccountAllowed() {
+      let policy = get(/databases/$(database)/documents/courseAccountAccess/$(request.auth.uid));
+      let signup = get(/databases/$(database)/documents/pendingSignupApplications/$(request.auth.uid));
+      let member = get(/databases/$(database)/documents/organisationPartnerMembers/$(request.auth.uid));
+      return (policy == null ? request.auth.token.get('examOnly', false) != true : policy.data.examOnly != true) &&
+        (isStaff() || ((signup == null || signup.data.status == 'approved') &&
+          (member == null || member.data.get('courseAccessAllowed', false) == true)));
+    }
     function canWriteCourseWork(data, timed) {
       let ref = /databases/$(database)/documents/courseSubmissionAccess/$(request.auth.uid);
-      return courseUser() && validWorkGrant(get(ref).data, data, timed);
+      return signedIn() && workbookAccountAllowed() && validWorkGrant(get(ref).data, data, timed);
     }
 
     // Assignment submission persistence.
