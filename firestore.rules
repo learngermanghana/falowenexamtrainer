@@ -195,7 +195,7 @@ service cloud.firestore {
     }
     function canWriteCourseWork(data, timed) {
       let ref = /databases/$(database)/documents/courseSubmissionAccess/$(request.auth.uid);
-      return courseUser() && exists(ref) && validWorkGrant(get(ref).data, data, timed);
+      return courseUser() && validWorkGrant(get(ref).data, data, timed);
     }
 
     // Assignment submission persistence.
@@ -227,8 +227,9 @@ service cloud.firestore {
     // Read at write time so revocation also invalidates previously issued grants.
     function hasCurrentAiPermission() {
       let ref = /databases/$(database)/documents/learnerAiConsent/$(request.auth.uid);
-      return signedIn() && exists(ref) && get(ref).data.get('version', 0) == 1 &&
-        get(ref).data.get('allowed', false) == true;
+      let consent = get(ref);
+      return signedIn() && consent != null && consent.data.get('version', 0) == 1 &&
+        consent.data.get('allowed', false) == true;
     }
     match /learnerAiConsent/{uid} { allow read, write: if false; }
 

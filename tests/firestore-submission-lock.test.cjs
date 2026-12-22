@@ -348,3 +348,33 @@ test('A1-7 canonical workbook can submit and lock atomically for tutor review wi
   const locked = await assertSucceeds(getDoc(lock));
   if (!saved.exists() || locked.data()?.submissionId !== target.id) throw new Error('Day 11 should save and lock together.');
 });
+
+for (const key of ['A1-4', 'A1-9']) {
+  test(`${key} approved learner with a current enrollment can submit and verify both writes`, async () => {
+    const uid = 'approved-' + key;
+    await seedAccess(uid, 'A1');
+    await env.withSecurityRulesDisabled(async context => {
+      const db = context.firestore();
+      await setDoc(doc(db, 'pendingSignupApplications', uid), { status: 'approved' });
+      await setDoc(doc(db, 'students', uid, 'levelEnrollments', 'german-A1'),
+        { program: 'german', level: 'A1', status: 'active', sheetVersion: 2 });
+      await setDoc(doc(db, 'courseSubmissionAccess', uid), { enrollmentVersions: { A1: 2 } }, { merge: true });
+    });
+    const db = env.authenticatedContext(uid).firestore();
+    const fields = {
+      studentId: uid, userId: uid, uid, ownerUid: uid, level: 'A1',
+      assignmentKey: key, assignmentId: key, assignment_id: key, canonicalAssignmentKey: key,
+    };
+    const submission = doc(collection(db, 'submissions'));
+    const lock = doc(db, 'submissionLocks', uid);
+    await assertSucceeds(getDocs(query(collection(db, 'submissionLocks'), where('studentId', '==', uid))));
+    const batch = writeBatch(db);
+    batch.set(submission, { ...fields, status: 'submitted', submissionText: 'Mock workbook answers' });
+    batch.set(lock, { ...fields, submissionId: submission.id }, { merge: true });
+    await assertSucceeds(batch.commit());
+    if ((await getDoc(submission)).data()?.studentId !== uid ||
+        (await getDoc(lock)).data()?.submissionId !== submission.id) {
+      throw new Error('Missing workbook submission or matching lock');
+    }
+  });
+}
