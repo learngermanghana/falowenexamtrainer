@@ -9,7 +9,7 @@ const source = fs.readFileSync(targetPath, "utf8");
 const requiredMarkers = [
   'uses the standard workbook shell for all remaining cleaned Days 20–28',
   'replaces Day 22 with a complete graded Goethe A2 speaking mock',
-  'keeps Day 21 weekend-focused while preserving its historical Teil 2 prompt',
+  'aligns Day 21 with the appointment email and keeps the graded recording',
   'keeps Day 25 aligned with canonical Lesen and no Teil 4',
   'keeps Day 28 future-focused with standard Grammar and Submit ownership',
 ];
