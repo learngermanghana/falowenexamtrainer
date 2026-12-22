@@ -52,3 +52,31 @@ test("C1 Day 5 puts the newest saved draft first and syncs its marked revision w
   expect(saveReferenceEntry.mock.calls[0][1].materials.original[0].claim).toBe(latest.originalText);
   expect(markLetterWithAI).not.toHaveBeenCalled();
 });
+
+test("C1 Day 7 excludes bracketed template instructions from its writing word count", async () => {
+  loadWritingAttempts.mockResolvedValue([]);
+  render(
+    <MemoryRouter>
+      <GuidedWritingWorkspace
+        config={{ level: "C1", day: 7, title: "Reisen und Nachhaltigkeit", targetWords: 230 }}
+        storageKey="word-count-day-7"
+      />
+    </MemoryRouter>
+  );
+  const draft = screen.getByRole("textbox", { name: /your (opinion essay|formal letter|text|combined text)/i });
+  const analyse = screen.getByRole("button", { name: /analyse/i });
+
+  fireEvent.change(draft, { target: { value: "[replace this instruction]" } });
+  expect(screen.getByText("0 words", { exact: true })).toBeVisible();
+  expect(analyse).toBeDisabled();
+
+  fireEvent.change(draft, { target: { value: "Reisen ist wichtig. [explain why, with the verb at the end] Das hilft. [add an example]" } });
+  expect(screen.getByText("5 words", { exact: true })).toBeVisible();
+  expect(screen.getByText(/Replace all bracket placeholders/)).toBeVisible();
+  expect(analyse).toBeDisabled();
+
+  fireEvent.change(draft, { target: { value: "Reisen ist wichtig. Zugfahren spart Energie. Das hilft." } });
+  expect(screen.getByText("8 words", { exact: true })).toBeVisible();
+  expect(screen.queryByText(/Replace all bracket placeholders/)).not.toBeInTheDocument();
+  expect(analyse).toBeEnabled();
+});
