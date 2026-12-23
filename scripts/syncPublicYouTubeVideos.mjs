@@ -16,6 +16,7 @@ const videosDir = path.join(publicRoot, 'videos');
 const cataloguePath = path.join(videosDir, 'catalog.json');
 const sitemapPath = path.join(publicRoot, 'sitemap-videos.xml');
 const channelUrl = 'https://www.youtube.com/@LLEAGhana';
+const academyChannelId = 'UC-oO5vT3IFdPKaAyh41UB_A';
 const siteUrl = 'https://www.falowen.app';
 const educationWords = /\b(german|deutsch|deutsche|deutschen|germany|goethe|grammatik|grammar|vocabulary|vokabel|wortschatz|sprechen|hoeren|hören|lesen|schreiben|pronunciation|a1|a2|b1|b2|c1|c2)\b/i;
 const validId = /^[A-Za-z0-9_-]{11}$/;
@@ -52,11 +53,15 @@ export function channelIdFromHtml(markup) {
 }
 
 export function parseFeed(feed, channelId = '') {
-  const feedChannelId = tag(feed, 'yt:channelId');
-  if (channelId && feedChannelId && feedChannelId !== channelId) throw new Error('YouTube feed channel ID mismatch');
+  // YouTube's feed header can omit UC, while video entries use the full ID.
+  const headerChannelId = tag(String(feed).split(/<entry\b/i, 1)[0], 'yt:channelId');
+  const feedChannelId = /^[A-Za-z0-9_-]{22}$/.test(headerChannelId) ? 'UC' + headerChannelId : headerChannelId;
+  if (channelId && feedChannelId !== channelId) throw new Error('YouTube feed channel ID mismatch');
   const entries = String(feed).match(/<entry\b[^>]*>[\s\S]*?<\/entry>/gi) || [];
   if (!entries.length) throw new Error('YouTube feed has no video entries; refusing to overwrite the catalogue');
   return entries.map(xml => {
+    const entryChannelId = tag(xml, 'yt:channelId');
+    if (channelId && entryChannelId && entryChannelId !== channelId) throw new Error('YouTube feed entry channel ID mismatch');
     const id = tag(xml, 'yt:videoId');
     const title = tag(xml, 'title').replace(/\s+/g, ' ').trim().slice(0, 180);
     const published = tag(xml, 'published');
@@ -187,14 +192,13 @@ export async function sync({ feedXml, channelHtml, channelId, fetchImpl = fetch,
   const dir = path.join(outputRoot, 'videos');
   const priorPath = path.join(dir, 'catalog.json');
   const old = fs.existsSync(priorPath) ? JSON.parse(fs.readFileSync(priorPath, 'utf8')) : { videos: [], channelId: '' };
-  const id = channelId || process.env.YOUTUBE_CHANNEL_ID || old.channelId ||
-    channelIdFromHtml(channelHtml || await requestText(channelUrl, fetchImpl));
+  const id = channelId || process.env.YOUTUBE_CHANNEL_ID || (channelHtml ? channelIdFromHtml(channelHtml) : academyChannelId);
   if (!validChannelId.test(id)) throw new Error('Could not resolve @LLEAGhana channel ID; set YOUTUBE_CHANNEL_ID to its UC... ID');
   const source = feedXml || await requestText('https://www.youtube.com/feeds/videos.xml?channel_id=' + id, fetchImpl);
   const entries = parseFeed(source, id);
   const excludedFile = path.join(repoRoot, 'web', 'video-library-exclusions.json');
   const excluded = new Set(fs.existsSync(excludedFile) ? JSON.parse(fs.readFileSync(excludedFile, 'utf8')) : []);
-  const merged = new Map((old.videos || []).filter(v => validId.test(v.id) && !excluded.has(v.id)).map(v => [v.id, v]));
+  const merged = new Map((old.videos || []).filter(v => validId.test(v.id) && !excluded.has(v.id) && (!old.channelId || old.channelId === id)).map(v => [v.id, v]));
   for (const video of entries) {
     // The current feed is authoritative for IDs it includes. A renamed video
     // that no longer qualifies must also disappear from the cached catalogue.
