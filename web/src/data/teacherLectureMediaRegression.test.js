@@ -163,7 +163,7 @@ describe("teacher lecture media regressions", () => {
       {
         day: 14,
         chapter: "5.14",
-        topic: "Beruf und Karriere",
+        topic: "Sich für einen Kurs anmelden und den Kurs wechseln",
       },
       "A2",
     );
@@ -176,16 +176,30 @@ describe("teacher lecture media regressions", () => {
     );
     expect(lesson.resources.aiVideo).toEqual(
       expect.objectContaining({
-        url: "https://youtu.be/qWy7yMgwmvQ",
+        url: "https://youtu.be/LgJhBVGTCxQ",
       }),
     );
     expect(lesson.resources.videos).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ url: "https://youtu.be/peuEAMRsFKI" }),
-        expect.objectContaining({ url: "https://youtu.be/qWy7yMgwmvQ" }),
+        expect.objectContaining({ url: "https://youtu.be/LgJhBVGTCxQ" }),
       ]),
     );
     expect(lesson.resources.videos.map((resource) => resource.url)).not.toContain("https://youtu.be/hGK64aXtARk");
+  });
+
+  test("exposes the new A2 Day 21 AI appointment video without changing Day 26", () => {
+    const day21 = normalizeA2B1Lesson(
+      { day: 21, chapter: "8.21", topic: "Termine vereinbaren, verschieben und absagen" },
+      "A2",
+    );
+    expect(day21.resources.aiVideo).toEqual(
+      expect.objectContaining({ url: "https://youtu.be/xQwBC3fIB7w" }),
+    );
+    const day26 = normalizeA2B1Lesson({ day: 26 }, "A2");
+    expect(day26.resources.aiVideo).toEqual(
+      expect.objectContaining({ url: "https://youtu.be/qWy7yMgwmvQ" }),
+    );
   });
 
   test("registers the B1 Day 8 Kapitel 3.8 tutor lecture", () => {
