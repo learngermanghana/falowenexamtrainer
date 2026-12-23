@@ -260,7 +260,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       ai_grammar_video: "https://youtu.be/TtIjTf0qBOo",
     },
     14: {
-      ai_grammar_video: "https://youtu.be/qWy7yMgwmvQ",
+      ai_grammar_video: "https://youtu.be/LgJhBVGTCxQ",
     },
     15: {
       ai_grammar_video: "https://youtu.be/274w4offV2I",
@@ -289,7 +289,7 @@ export const LESSON_VIDEO_DICTIONARY = {
       ai_grammar_video: "https://youtu.be/P_ruQxHKzPg",
     },
     21: {
-      ai_grammar_video: "https://youtu.be/iLnCuTEoWec",
+      ai_grammar_video: "https://youtu.be/xQwBC3fIB7w",
     },
     22: {
       ai_grammar_video: "https://youtu.be/xwOKasZ7nsU?si=oUw6qXJQR6tMyKH4",
