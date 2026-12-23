@@ -82,9 +82,9 @@ describe("shared A2 workbook regression", () => {
     expect(day21).toContain('title="Termine vereinbaren, verschieben und absagen"');
     expect(day21).toContain('chapter="8.21"');
     expect(A2_READING_TASKS[21].title).toBe("Ein neuer Termin für Herrn Mensah");
-    const email = getA2GoetheWritingTask(21);
-    expect(email.situation).toMatch(/Zahnarzttermin/);
-    expect(email.points).toEqual(["Entschuldigen Sie sich und sagen Sie den Termin ab.","Erklären Sie, warum Sie nicht kommen können.","Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor."]);
+    const message = getA2GoetheWritingTask(21);
+    expect(message.situation).toMatch(/Mia eine SMS/);
+    expect(message.points).toEqual(["Entschuldigen Sie sich und sagen Sie das Treffen ab.", "Erklären Sie kurz den Grund.", "Schlagen Sie einen neuen Tag und eine Uhrzeit vor."]);
     expect(A2_LISTENING_TASKS[21].audioKey).toBe("a2/day-21/day-21.mp3");
     expect(A2_LISTENING_TASKS[21].audioUrl).toBe("");
     expect(A2_LISTENING_TASKS[21].mode).toBe(A2_LISTENING_MODES.GRADED);

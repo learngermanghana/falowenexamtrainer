@@ -112,23 +112,18 @@ describe("B1WritingWorkspace", () => {
     expect(germanDraft.value).toContain("Liebe Grüße");
   });
 
-  test("A2 only offers letters and inserts one greeting for the question’s recipient", () => {
-    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 4, draftPlaceholder: "Alter Anfang" }} />);
-
-    expect(screen.queryByText("B1 Writing Cheat Sheet")).not.toBeInTheDocument();
-    const picker = screen.getByRole("combobox", { name: "Writing template" });
-    expect(picker).toHaveValue("formal");
-    expect(within(picker).getAllByRole("option")).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
+  test("Day 4 has one SMS draft with a live word count and no letter picker", () => {
+    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 4 }} />);
+    expect(screen.getByText("SMS · du")).toBeVisible();
+    expect(screen.queryByRole("combobox", { name: "Writing template" })).not.toBeInTheDocument();
     const draft = screen.getByLabelText("A2 German writing draft");
-    expect(draft.value).toMatch(/^Sehr geehrter Herr Asadu,\n\nich schreibe Ihnen/);
-    expect(draft.value).not.toMatch(/Alter Anfang|Sehr geehrte Damen und Herren/);
-    expect(draft.value).toContain("[say why you are writing; put the verb last]");
-    expect(screen.queryByText(/your own version/i)).not.toBeInTheDocument();
-    fireEvent.change(picker, { target: { value: "informal" } });
-    fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
-    expect(draft.value).toMatch(/^Hallo/);
-    expect(draft.value).not.toContain("Sehr geehrter Herr Asadu");
+    expect(draft.value).toBe("");
+    const message = "Hallo Anna, der Eingang am Bahnhof ist gesperrt. Treffen wir uns vor der Bäckerei gegenüber? Passt dir 15 Uhr noch?";
+    fireEvent.change(draft, { target: { value: message } });
+    expect(screen.getByText(/20 \/ 20–30 Wörter · Länge passt/)).toBeVisible();
+    expect(screen.getByTestId("analyse-text")).toHaveAttribute("data-text", message);
+    fireEvent.change(draft, { target: { value: message + " " + message } });
+    expect(screen.getByText(/Bitte kürzen/)).toBeVisible();
   });
 
   test("B1 forum prompts select the opinion template without letter formatting", () => {
@@ -141,15 +136,14 @@ describe("B1WritingWorkspace", () => {
     expect(draft).toContain("Zusammenfassend lässt sich sagen");
   });
 
-  test("the German example follows the selected letter register", () => {
-    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 4 }} />);
-    fireEvent.click(screen.getByText("See a German example"));
-    expect(screen.getByText(/ich mich für Ihren Deutschkurs interessiere/)).toBeVisible();
-    fireEvent.change(screen.getByRole("combobox", { name: "Writing template" }), { target: { value: "informal" } });
-    fireEvent.click(screen.getByText("See a German example"));
-    expect(screen.getByText(/Kannst du einen Salat mitbringen/)).toBeVisible();
-    expect(screen.queryByText(/ich mich für Ihren Deutschkurs interessiere/)).not.toBeInTheDocument();
-  });
+  test.each([[14, "Formelle E-Mail · Sie"], [16, "Informelle E-Mail · du"]])(
+    "A2 Day %i shows only the assigned email register", (day, label) => {
+      render(<B1WritingWorkspace writingContext={{ level: "A2", day }} />);
+      expect(screen.getByText(label)).toBeVisible();
+      expect(screen.getByText(/30–40 Wörter/)).toBeVisible();
+      expect(screen.queryByRole("combobox", { name: "Writing template" })).not.toBeInTheDocument();
+    },
+  );
 
   test("keeps the planning box and shared writing analyser connected to the draft", () => {
     render(

@@ -109,7 +109,7 @@ const historicalPromptChecks = [
   {
     day: 21,
     file: "../data/a2GoetheWritingTasks.js",
-    markers: ["Entschuldigen Sie sich und sagen Sie den Termin ab.","Erklären Sie, warum Sie nicht kommen können.","Bitten Sie um einen neuen Termin und schlagen Sie einen Tag und eine Uhrzeit vor."],
+    markers: ["Entschuldigen Sie sich und sagen Sie das Treffen ab.", "Erklären Sie kurz den Grund.", "Schlagen Sie einen neuen Tag und eine Uhrzeit vor."],
   },
 ];
 

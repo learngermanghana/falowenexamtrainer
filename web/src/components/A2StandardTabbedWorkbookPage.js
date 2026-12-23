@@ -291,9 +291,9 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
           {writingRequired && displayedActiveTab === "schreiben" && <div style={card}>
             <HeroImage type="schreiben" alt="Learner writing a German workbook answer" />
             <h2 style={sectionTitle}>Teil 2 · Schreiben (Assignment)</h2>
-            <A2SecondStageWritingUpgrade day={day} />
+            {!canonicalWritingTask && <A2SecondStageWritingUpgrade day={day} />}
             {canonicalWritingTask ? <A2GoetheWritingTaskCard day={day} /> : (schreibenContent ? schreibenContent : <WorkbookTaskCard eyebrow="Writing task" title="Write your final text"><p style={{ margin: 0, lineHeight: 1.7 }}>{schreibenTask || "Write a short A2 email or message about the lesson topic. Include greeting, reason, two clear details and a closing."}</p></WorkbookTaskCard>)}
-            <CourseInlinePracticePanel type="writing" title="A2 writing workspace" description="Plan your points in English, write your German text, then use Analyse my text to check your work before submitting." writingContext={{ level: "A2", courseLevel: "A2", day, lessonId: `A2-day-${day}`, workbookId: resolvedWorkbookId, writingTaskId: `${resolvedWorkbookId}-teil-2-writing`, taskTitle: writingTaskTitle, draftPlaceholder: schreibenPlaceholder }} />
+            <CourseInlinePracticePanel type="writing" title="A2 writing workspace" description="Plan your points in English, write your German text, then use Analyse my text to check your work before submitting." writingContext={{ level: "A2", courseLevel: "A2", day, lessonId: `A2-day-${day}`, workbookId: resolvedWorkbookId, writingTaskId: `${resolvedWorkbookId}-teil-2-writing`, taskTitle: writingTaskTitle, taskPoints: canonicalWritingTask?.points, draftPlaceholder: canonicalWritingTask ? "" : schreibenPlaceholder }} />
             <WorkbookSubmissionReminder />
           </div>}
 

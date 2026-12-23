@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
 import { styles } from "../styles";
 import B1InlineWritingAnalyser from "./B1InlineWritingAnalyser";
+import { getA2WritingFormat } from "../data/a2WritingSchedule";
 import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { suggestWritingStyle } from "../data/consistentWritingPatterns";
@@ -420,6 +421,10 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
   const level = String(writingContext.level || writingContext.courseLevel || "B1").toUpperCase() === "A2" ? "A2" : "B1";
   const supportItems = resolveWritingSupportItems(writingContext, level);
   const task = level === "A2" ? getA2GoetheWritingTask(writingContext.day) : getB1WritingTask(writingContext.day);
+  const format = level === "A2" ? getA2WritingFormat(writingContext.day) : null;
+  const isSms = format === "sms";
+  const min = isSms ? 20 : 30;
+  const count = germanDraft.replace(/\[[^\]]*\]/g, " ").split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
   const prompt = [
     writingContext.taskTitle,
     writingContext.question,
@@ -462,7 +467,7 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
           </p>
         </div>
 
-        {supportItems.length ? (
+        {supportItems.length && !format ? (
           <div>
             <strong>Points you must cover</strong>
             <ul style={{ margin: "8px 0 0", paddingLeft: 22, lineHeight: 1.7 }}>
@@ -488,22 +493,30 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
 
         {level === "B1" && <B1WritingSupport day={writingContext.day} />}
 
+        {format ? (
+          <div style={{ display: "grid", gap: 8 }}>
+            <strong>{isSms ? "SMS · du" : format === "formal" ? "Formelle E-Mail · Sie" : "Informelle E-Mail · du"}</strong>
+            <span>{isSms ? "Write one short message. A full email greeting and sign-off are optional." : format === "formal" ? "Start politely and close with Mit freundlichen Grüßen." : "Address your friend by name and finish with a friendly greeting."}</span>
+            <output aria-live="polite">{count} / {min}–{min + 10} Wörter · {count < min ? "Noch " + (min - count) + " Wörter" : count > min + 10 ? "Bitte kürzen" : "Länge passt"}</output>
+          </div>
+        ) : <>
         <WritingTemplateControl key={`${level}:${taskIdentity}:${prompt}`} level={level} prompt={prompt} onInsert={insertTemplate} />
 
         <p style={{ margin: 0, color: "#475569" }}>Replace each English prompt in brackets with German. Answer every point in the task before you analyse your text.</p>
 
+        </>}
         <textarea
           aria-label={`${level} German writing draft`}
           value={germanDraft}
           onChange={(event) => setGermanDraft(event.target.value)}
-          placeholder="Write your complete German text here..."
-          style={{ ...textareaStyle, minHeight: 260, whiteSpace: "pre-wrap" }}
+          placeholder={isSms ? "Hallo …" : format === "formal" ? "Sehr geehrte Damen und Herren, …" : format === "informal" ? "Hallo …, …" : "Write your complete German text here..."}
+          style={{ ...textareaStyle, minHeight: isSms ? 135 : 260, whiteSpace: "pre-wrap" }}
         />
 
         <B1InlineWritingAnalyser
           text={germanDraft}
           level={level}
-          taskTitle={writingContext.taskTitle || `${level} writing task`}
+          taskTitle={format && task ? [task.title, task.situation, ...task.points].join(" ") : writingContext.taskTitle || `${level} writing task`}
         />
       </section>
     </div>

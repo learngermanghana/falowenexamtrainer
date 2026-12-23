@@ -46,7 +46,7 @@ export default function B1InlineWritingAnalyser({
         studentName: resolveStudentName({ studentProfile, user }),
         program: studentProfile?.program,
         submissionContext: `course-task:${taskTitle}`,
-        promptType: "opinion",
+        promptType: resolvedLevel === "A2" ? "letter" : "opinion",
         idToken,
       });
       const latestDraft = String(latestTextRef.current || "").trim();
