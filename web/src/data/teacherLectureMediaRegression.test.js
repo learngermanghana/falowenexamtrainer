@@ -176,13 +176,13 @@ describe("teacher lecture media regressions", () => {
     );
     expect(lesson.resources.aiVideo).toEqual(
       expect.objectContaining({
-        url: "https://youtu.be/LgJhBVGTCxQ",
+        url: "https://youtu.be/KQm0HPLRrjg",
       }),
     );
     expect(lesson.resources.videos).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ url: "https://youtu.be/peuEAMRsFKI" }),
-        expect.objectContaining({ url: "https://youtu.be/LgJhBVGTCxQ" }),
+        expect.objectContaining({ url: "https://youtu.be/KQm0HPLRrjg" }),
       ]),
     );
     expect(lesson.resources.videos.map((resource) => resource.url)).not.toContain("https://youtu.be/hGK64aXtARk");
@@ -194,7 +194,7 @@ describe("teacher lecture media regressions", () => {
       "A2",
     );
     expect(day21.resources.aiVideo).toEqual(
-      expect.objectContaining({ url: "https://youtu.be/xQwBC3fIB7w" }),
+      expect.objectContaining({ url: "https://youtu.be/1fetGVB51I4" }),
     );
     const day26 = normalizeA2B1Lesson({ day: 26 }, "A2");
     expect(day26.resources.aiVideo).toEqual(
