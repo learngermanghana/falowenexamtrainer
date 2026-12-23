@@ -25,7 +25,7 @@ export default function A2GoetheWritingTaskCard({ day }) {
       <p style={paragraph}>{task.situation}</p>
       <p style={paragraph}><strong>Schreiben Sie zu allen drei Punkten:</strong></p>
       <ul style={list}>
-        {task.points.map((point) => <li key={point}><label><input type="checkbox" /> <span>{point}</span></label></li>)}
+        {task.points.map((point) => <li key={point}><label><input type="checkbox" style={{ marginRight: 8 }} /><span>{point}</span></label></li>)}
       </ul>
       {Number(day) === 16 && (
         <section aria-label="A2 Redemittel zur Entspannung" style={{ display: "grid", gap: 10, lineHeight: 1.65 }}>

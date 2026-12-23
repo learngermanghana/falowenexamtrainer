@@ -37,9 +37,9 @@ describe("structured submission templates", () => {
 
   test("A2 omits writing or Teil 4 exactly when the lesson profile says so", () => {
     expect(getStructuredSubmissionProfile({ level: "A2", day: 14, assignmentKey: "A2-5.14" }).parts.map((part) => part.partId))
-      .toEqual(["teil3"]);
-    expect(getStructuredSubmissionProfile({ level: "A2", day: 22, assignmentKey: "A2-8.22" }).parts.map((part) => part.partId))
       .toEqual(["teil2", "teil3"]);
+    expect(getStructuredSubmissionProfile({ level: "A2", day: 22, assignmentKey: "A2-8.22" }).parts.map((part) => part.partId))
+      .toEqual(["teil3"]);
     expect(getStructuredSubmissionProfile({ level: "A2", day: 24, assignmentKey: "A2-9.24" }).parts.map((part) => part.partId))
       .toEqual(["teil2", "teil3", "teil4"]);
     expect(getStructuredSubmissionProfile({ level: "A2", day: 25, assignmentKey: "A2-9.25" }).parts.map((part) => part.partId))

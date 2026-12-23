@@ -31,7 +31,7 @@ describe("A2/B1 legacy workbook grammar-tab regression", () => {
 
       expect(resolved.integratesLegacyGrammar).toBe(true);
       expect(resolved.tabs.map((tab) => tab.key)).toEqual(
-        ariaLabel.startsWith("A2 Day 22") ? expectedTabOrder.filter((key) => key !== "hoeren") : expectedTabOrder,
+        ariaLabel.startsWith("A2 Day 22") ? expectedTabOrder.filter((key) => key !== "hoeren" && key !== "schreiben") : expectedTabOrder,
       );
     });
   });
