@@ -4,9 +4,9 @@ import { buildA2ReadOnlyPrintHtml } from "./a2PrintableCompanions.mjs";
 
 test("Day 21 locked Schreiben is populated from canonical A2 writing prompts", async () => {
   const html = await buildA2ReadOnlyPrintHtml({ day: 21, part: "teil-2" });
-  assert.match(html, /Zahnarzttermin/);
+  assert.match(html, /Mia eine SMS/);
   assert.match(html, /Schreiben/);
-  assert.match(html, /einen Tag und eine Uhrzeit/);
+  assert.match(html, /neuen Tag und eine Uhrzeit/);
   assert.doesNotMatch(html, /type="password"|startCourseSpeakingMock|localStorage|fetch\(/);
 });
 

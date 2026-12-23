@@ -47,6 +47,7 @@ test("the shared workbook shell owns the canonical Goethe writing card", () => {
 });
 
 test.each([
+  [14, A2Day14BerufUndKarriereWorkbookPage],
   [12, A2Day12MeinTraumberufWorkbookPage],
   [13, A2Day13VorstellungsgespraechWorkbookPage],
 ])("Day %i really renders the three-point Goethe card on the Schreiben route", (day, Workbook) => {
@@ -64,7 +65,6 @@ test.each([
 });
 
 test.each([
-  [14, A2Day14BerufUndKarriereWorkbookPage],
   [17, A2Day17InDieApothekeGehenWorkbookPage],
 ])("Day %i deliberately excludes graded Schreiben and cannot render a hidden Goethe card", (day, Workbook) => {
   expect(isA2WritingRequired(day)).toBe(false);

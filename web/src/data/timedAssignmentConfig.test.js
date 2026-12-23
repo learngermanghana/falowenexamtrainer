@@ -80,7 +80,7 @@ describe("shared timed assignment configuration", () => {
     expect(getTimedAssignmentConfig("A2-9.24")?.timedTabs).toEqual(["schreiben", "lesen", "hoeren"]);
     expect(getTimedAssignmentConfig("A2-9.25")?.timedTabs).toEqual(["lesen"]);
     expect(getTimedAssignmentConfig("A2-10.26")?.timedTabs).toEqual(["schreiben", "lesen", "hoeren"]);
-    expect(getTimedAssignmentConfig("A2-10.27")?.timedTabs).toEqual(["lesen", "hoeren"]);
+    expect(getTimedAssignmentConfig("A2-10.27")?.timedTabs).toEqual(["schreiben", "lesen", "hoeren"]);
     expect(getTimedAssignmentConfig("A2-10.28")?.mode).toBe("mock");
     expect(getTimedAssignmentDurationSeconds("A2-10.28")).toBe(45 * 60);
   });

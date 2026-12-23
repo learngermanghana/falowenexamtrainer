@@ -18,7 +18,7 @@ describe("A2 Day 14 Sich für einen Kurs anmelden und den Kurs wechseln workbook
 
     expect(screen.getByRole("button", { name: /^Grammar/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Teil 1/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Teil 2/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Teil 2/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Teil 3/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Teil 4/ })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Music/ })).toBeInTheDocument();

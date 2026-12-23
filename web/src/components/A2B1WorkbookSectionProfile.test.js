@@ -88,6 +88,7 @@ describe("A2/B1 workbook section profiles", () => {
     expect(getA2B1WorkbookIncludedSectionLabels("A2", 14)).toEqual([
       "Grammar",
       "Sprechen",
+      "Schreiben",
       "Lesen",
     ]);
 
