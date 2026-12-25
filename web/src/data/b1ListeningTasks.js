@@ -11,11 +11,11 @@ const task = (value) => Object.freeze({ ...value, questions: value.questions ? O
 export const B1_LISTENING_TASKS = Object.freeze({
   1: task({
     title: "Hören Sie den Beitrag zweimal und beantworten Sie alle fünf Fragen.",
-    instructions: "Read the questions first. Listen for discoveries, famous people, nightmares, lucid dreams and sleep phases.",
+    instructions: "Read the questions first. Use the workbook audio below for these five questions. Listen for discoveries, famous people, nightmares, lucid dreams and sleep phases.",
     image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Headphones and laptop for listening comprehension",
-    audioKey: "b1/day-01/day-01.mp3",
-    videoTitle: "B1 Day 1 Traumwelt listening exercise",
+    audioKey: "b1/day-01/b1-day-01-teil-4-workbook-verified.mp3",
+    videoTitle: "Traumwelten · Teil 4 Workbook Audio",
     submitRequired: true,
     submissionNote: "Submit only the answer letters in this format: 1A, 2B, 3C ...",
     questions: [

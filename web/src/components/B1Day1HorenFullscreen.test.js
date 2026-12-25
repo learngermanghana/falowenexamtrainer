@@ -1,16 +1,16 @@
 import fs from "fs";
 import path from "path";
 
-describe("B1 Day 1 Hören video", () => {
-  test("keeps fullscreen playback available in the declarative workbook migration", () => {
-    const source = fs.readFileSync(
-      path.resolve(__dirname, "B1Day1TraumweltWorkbookPage.js"),
-      "utf8",
-    );
+const read = (relative) => fs.readFileSync(path.resolve(__dirname, relative), "utf8");
 
-    expect(source).toContain('src="https://www.youtube.com/embed/dZDgNxPWox8?rel=0"');
-    expect(source).toContain("allowFullScreen");
-    expect(source).toContain("picture-in-picture");
-    expect(source).toContain("web-share");
+describe("B1 Day 1 Hören playback", () => {
+  test("uses the shared protected player without a duplicate YouTube exercise", () => {
+    const day = read("B1Day1TraumweltWorkbookPage.js");
+    const shell = read("B1StandardWorkbookPage.js");
+
+    expect(day).toContain("<B1StandardWorkbookPage");
+    expect(day).not.toMatch(/dZDgNxPWox8|hoerenQuestions|activeTab === "hoeren"/);
+    expect(shell).toContain("<B1ProtectedAudioPlayer");
+    expect(shell).toContain("audioKey={listening.audioKey}");
   });
 });
