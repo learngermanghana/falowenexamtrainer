@@ -68,7 +68,7 @@ describe("B2 media reset after the topic redesign", () => {
         key: "b2-day3-lebensmittelverschwendung-ai-video",
         chapter: "1.3",
         title: expect.stringContaining("Lebensmittelverschwendung und nachhaltiger Konsum"),
-        url: "https://youtu.be/UsMO_S9I77w",
+        url: "https://youtu.be/sjle2lILuwo",
       }),
     ]);
   });
