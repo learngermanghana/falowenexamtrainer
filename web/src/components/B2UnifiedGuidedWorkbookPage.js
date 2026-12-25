@@ -243,8 +243,11 @@ function ListeningPractice({ day, progress, setProgress }) {
     ? practice.transcript.filter(Boolean)
     : String(practice?.transcript || "").split(/\n\s*\n/).map((value) => value.trim()).filter(Boolean);
   const questions = Array.isArray(practice?.questions) ? practice.questions : [];
-  const answers = progress.listeningAnswers || {};
-  const firstAttempts = progress.listeningFirstAttempts || {};
+  // New recordings use a separate answer slot so old choices are never scored against a new key.
+  const answerField = practice?.answerVersion ? `listeningAnswers_${practice.answerVersion}` : "listeningAnswers";
+  const firstAttemptField = practice?.answerVersion ? `listeningFirstAttempts_${practice.answerVersion}` : "listeningFirstAttempts";
+  const answers = progress[answerField] || {};
+  const firstAttempts = progress[firstAttemptField] || {};
   const [showTranscript, setShowTranscript] = useState(false);
   const [signedAudioUrl, setSignedAudioUrl] = useState("");
   const [audioState, setAudioState] = useState(audioKey ? "loading" : "idle");
@@ -296,10 +299,10 @@ function ListeningPractice({ day, progress, setProgress }) {
   const choose = (index, optionIndex) => {
     setProgress((old) => ({
       ...old,
-      listeningAnswers: { ...(old.listeningAnswers || {}), [index]: optionIndex },
-      listeningFirstAttempts: Number.isInteger(old.listeningFirstAttempts?.[index])
-        ? old.listeningFirstAttempts
-        : { ...(old.listeningFirstAttempts || {}), [index]: optionIndex },
+      [answerField]: { ...(old[answerField] || {}), [index]: optionIndex },
+      [firstAttemptField]: Number.isInteger(old[firstAttemptField]?.[index])
+        ? old[firstAttemptField]
+        : { ...(old[firstAttemptField] || {}), [index]: optionIndex },
     }));
   };
 
