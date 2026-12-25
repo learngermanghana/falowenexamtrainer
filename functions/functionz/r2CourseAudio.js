@@ -96,7 +96,12 @@ const validateCourseAudioKey = ({ level, day, key }) => {
   if (!COURSE_LISTENING_DAYS[normalizedLevel]) return null;
   if (!normalizedDay || !normalizedKey) return null;
   if (normalizedKey.includes("..") || normalizedKey.includes("\\")) return null;
-  if (normalizedLevel === "B1" && normalizedDay === 1 && normalizedKey !== "b1/day-01/day-01.mp3") return null;
+  if (normalizedLevel === "B1" && normalizedDay === 1) {
+    // Keep the previous key valid during the backend-first web rollout.
+    const isDay1Workbook = normalizedKey === "b1/day-01/b1-day-01-teil-4-workbook-verified.mp3"
+      || normalizedKey === "b1/day-01/day-01.mp3";
+    return isDay1Workbook ? { level: normalizedLevel, day: normalizedDay, key: normalizedKey } : null;
+  }
   if (normalizedLevel === "B1" && normalizedDay === 2 && normalizedKey !== "b1/day-02/day-02.mp3") return null;
   if (normalizedLevel === "B1") {
     const legacyFlatStem = `audio/day_${normalizedDay}.`;

@@ -94,13 +94,6 @@ const tabImageStyle = {
   objectFit: "cover",
 };
 
-const audioPreviewStyle = {
-  width: "100%",
-  minHeight: 220,
-  border: 0,
-  borderRadius: 10,
-};
-
 const brainMapBranches = [
   {
     title: "Traumberuf (Dream Job)",
@@ -152,29 +145,6 @@ const lesenQuestions = [
   {
     stem: "Was bleibt trotz aller wissenschaftlichen Fortschritte über Träume?",
     options: ["a) Ein völlig verstandenes Gebiet", "b) Ein geheimnisvolles und faszinierendes Gebiet", "c) Ein bedeutungsloses Phänomen", "d) Eine exakt erklärte Tatsache"],
-  },
-];
-
-const hoerenQuestions = [
-  {
-    stem: "Was hat Friedrich August Kekulé in einem Traum erkannt?",
-    options: ["a) Die Struktur des Benzolmoleküls", "b) Die Lösung für ein mathematisches Problem", "c) Eine neue Art von Medikament", "d) Die Idee für einen Roman"],
-  },
-  {
-    stem: "Was soll Mary Shelley in einem Traum gehabt haben?",
-    options: ["a) Die Idee für \"Frankenstein\"", "b) Die Lösung für ein chemisches Problem", "c) Eine neue Erfindung", "d) Die Idee für ein Gemälde"],
-  },
-  {
-    stem: "Was können Albträume verursachen?",
-    options: ["a) Angst und Unwohlsein", "b) Freude und Motivation", "c) Kreative Ideen", "d) Neue Erfindungen"],
-  },
-  {
-    stem: "Was ist luzides Träumen?",
-    options: ["a) Wenn man im Traum bewusst ist, dass man träumt", "b) Wenn man nie träumt", "c) Wenn man in Träumen nur Schwarz-Weiß sieht", "d) Wenn man sich an keinen Traum erinnern kann"],
-  },
-  {
-    stem: "In welcher Schlafphase sind die Träume am intensivsten?",
-    options: ["a) In der REM-Phase", "b) In der Tiefschlafphase", "c) In der Leichtschlafphase", "d) In der Einschlafphase"],
   },
 ];
 
@@ -320,45 +290,6 @@ const B1Day1PreservedSections = ({ activeTab }) => {
         </section>
       )}
 
-{activeTab === "hoeren" && (
-        <section style={card}>
-          <h2 style={sectionTitle}>Teil 4 · Hören (Assignment)</h2>
-          <WorkbookTaskCard
-            eyebrow="Your assignment · Listening"
-            title="Hören Sie den Beitrag zweimal und beantworten Sie alle fünf Fragen."
-            submissionNote="Submit only the answer letters in this format: 1A, 2B, 3C ..."
-          >
-            <p style={{ margin: 0 }}>
-              Read the questions first. Listen for discoveries, famous people, nightmares, lucid dreams and sleep phases.
-            </p>
-          </WorkbookTaskCard>
-
-          <img
-            src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80"
-            alt="Headphones and laptop for listening comprehension"
-            loading="lazy"
-            style={tabImageStyle}
-          />
-          <p style={{ margin: 0 }}>
-            Hören video – {" "}
-            <a href="https://youtu.be/dZDgNxPWox8" target="_blank" rel="noreferrer">
-              Open Hören video on YouTube
-            </a>
-          </p>
-
-          <iframe
-            title="Traumwelt listening exercise"
-            src="https://www.youtube.com/embed/dZDgNxPWox8?rel=0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            style={audioPreviewStyle}
-          />
-
-          <h3 style={sectionTitle}>Questions</h3>
-          <QuestionList questions={hoerenQuestions} />
-          <WorkbookSubmissionReminder />
-        </section>
-      )}
     </>
   );
 };
