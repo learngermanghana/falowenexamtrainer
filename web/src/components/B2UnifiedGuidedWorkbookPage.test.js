@@ -1,3 +1,4 @@
+import { getB2SpeakingPractice } from "./B2SpeakingSupportGuide";
 import fs from "fs";
 import path from "path";
 import { B2_SKILL_DAYS, getB2DayTabs, getB2SkillFocus } from "../data/b2SkillCycle";
@@ -19,6 +20,26 @@ describe("B2 unified C2-style course structure", () => {
   const courseTab = read("CourseTab.js");
   const writingPrompt = read("WritingTaskPrompt.js");
   const writingWorkspace = read("GuidedWritingWorkspace.js");
+
+  test("keeps B2 speaking to one question and short topic-specific ideas", () => {
+    const lesson = { day: 3, speakingBuilder: { question: "Wie können wir weniger Lebensmittel wegwerfen?" } };
+    const day3 = getB2SpeakingPractice(lesson);
+    expect(day3.question).toBe(lesson.speakingBuilder.question);
+    expect(day3.points).toEqual(expect.arrayContaining([
+      "Einkäufe und Mahlzeiten im Voraus planen", "Reste verwerten oder einfrieren", "Krummes Obst und Gemüse nutzen",
+    ]));
+    for (const day of B2_SKILL_DAYS.speak) {
+      const { points } = getB2SpeakingPractice({ day });
+      expect(points.length).toBeGreaterThan(0);
+      expect(points.length).toBeLessThanOrEqual(5);
+    }
+    const guide = read("B2SpeakingSupportGuide.jsx");
+    for (const legacyControl of ["Leitfrage:", "Satzanfang:", "Mit Hilfe", "Prüfungsmodus"]) {
+      expect(guide).not.toContain(legacyControl);
+    }
+    expect(page).toContain("<EmbeddedSpeechPracticePanel />");
+    expect(page).toContain('source="b2-workbook"');
+  });
 
   test("uses the agreed four-day rotating main-skill cycle", () => {
     expect(B2_SKILL_DAYS.lesen).toEqual([1, 5, 9, 13, 17, 21, 25]);
