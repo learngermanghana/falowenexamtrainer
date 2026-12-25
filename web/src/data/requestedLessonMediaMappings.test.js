@@ -1,3 +1,4 @@
+import { getAdditionalLessonVideoResources } from "./additionalLessonVideoResources";
 import { getA1RadioResource } from "./a1RadioResources";
 import { getA1TeacherVideoResources } from "./a1TeacherVideoResources";
 import {
@@ -132,4 +133,16 @@ describe("requested lesson media mappings", () => {
       expect(lesson.resources.videos).toEqual([]);
     }
   });
+});
+
+test("maps only the requested C1 Day 8 Chapter 2.3 grammar video", () => {
+  expect(getAdditionalLessonVideoResources("C1", 8)).toEqual([
+    expect.objectContaining({
+      key: "c1-day8-wohnen-stadtentwicklung-ai-video",
+      chapter: "2.3",
+      url: "https://youtu.be/o9GFN2Ko4FM",
+    }),
+  ]);
+  expect(getAdditionalLessonVideoResources("C1", 9)).toEqual([]);
+  expect(getAdditionalLessonVideoResources("C1", 10)).toEqual([]);
 });
