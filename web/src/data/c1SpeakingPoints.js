@@ -41,11 +41,11 @@ const points = {
 ["Verkehrsmittel", "Bei kürzeren Strecken könnte ...", "Bei kürzeren Strecken könnte die Bahn eine umweltfreundlichere Alternative zum Flugzeug sein."],
 ["Verantwortung", "Nachhaltiger Tourismus setzt voraus, dass ...", "Nachhaltiger Tourismus setzt voraus, dass Umwelt und Interessen der Bevölkerung berücksichtigt werden."]],
 8: [
-["Wohnraummangel", "Ein Grund für steigende Mieten ist, dass ...", "Ein Grund für steigende Mieten ist, dass in vielen Städten mehr Menschen eine Wohnung suchen als Wohnraum verfügbar ist."],
-["Bezahlbarkeit", "Bezahlbarer Wohnraum ist wichtig, weil ...", "Bezahlbarer Wohnraum ist wichtig, weil Menschen verschiedener Einkommen in der Stadt leben können sollten."],
-["Stadtentwicklung", "Bei der Stadtplanung sollte berücksichtigt werden, dass ...", "Bei der Stadtplanung sollte berücksichtigt werden, dass Wohnungen, Schulen und Verkehrsanbindung zusammengehören."],
-["Umwelt", "Grünflächen tragen dazu bei, dass ...", "Grünflächen tragen dazu bei, dass Städte im Sommer kühler bleiben und Erholungsräume bieten."],
-["Lösungen", "Eine mögliche Maßnahme bestünde darin, ...", "Eine mögliche Maßnahme bestünde darin, zusätzlichen sozialen Wohnraum zu schaffen."]],
+["Wohnraummangel", "Ein Grund für steigende Mieten ist, dass ...", "Wenn mehr Menschen in eine Stadt ziehen, als dort Wohnungen frei werden oder neu entstehen, verschärft sich die Konkurrenz um Wohnraum. Das kann die Mieten in die Höhe treiben."],
+["Bezahlbarkeit", "Bezahlbarer Wohnraum ist wichtig, weil ...", "Wenn die Mieten schneller steigen als die Einkommen, werden Haushalte mit geringem Einkommen häufig an den Stadtrand verdrängt. Für viele verlängert sich dadurch der Arbeitsweg."],
+["Stadtentwicklung", "Bei der Stadtplanung sollte berücksichtigt werden, dass ...", "Neue Wohnungen allein machen noch kein lebenswertes Viertel. Schulen, Einkaufsmöglichkeiten und eine gute Anbindung an den Nahverkehr sollten von Anfang an mitgeplant werden."],
+["Umwelt", "Grünflächen tragen dazu bei, dass ...", "Mehr Wohnraum muss nicht auf Kosten von Parks entstehen. Statt Grünflächen zu bebauen, könnten Städte etwa leer stehende Bürogebäude zu Wohnungen umbauen."],
+["Lösungen", "Eine mögliche Maßnahme bestünde darin, ...", "Eine mögliche Maßnahme bestünde darin, bei größeren Neubauprojekten einen festen Anteil an Sozialwohnungen vorzusehen. So bliebe auch in gut angebundenen Vierteln Wohnraum für Menschen mit geringerem Einkommen."]],
 9: [
 ["Werbung", "Werbung beeinflusst Kaufentscheidungen, indem ...", "Werbung beeinflusst Kaufentscheidungen, indem sie Produkte mit bestimmten Lebensgefühlen verbindet."],
 ["Bedürfnisse", "Vor einem Kauf sollte man prüfen, ob ...", "Vor einem Kauf sollte man prüfen, ob das Produkt tatsächlich benötigt wird."],

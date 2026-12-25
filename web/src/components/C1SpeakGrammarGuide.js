@@ -35,6 +35,17 @@ export const getC1SpeakGrammarData = (lesson, branchesOverride = null) => {
   };
 };
 
+export function C1SpeakingIdeaList({ points, showIdeas = true }) {
+  return <section className="workbook-task-points" aria-label="Ideen für deine Antwort">
+    <h3 style={{ margin: 0 }}>Ideen für deine Antwort</h3>
+    <p style={{ margin: 0 }}>Wähle passende Ideen und begründe deine eigene Position.</p>
+    {points.map((point) => <article key={point.id || point.title}>
+      <strong>{point.title}</strong>
+      {showIdeas ? <ul style={{ ...listStyle, marginTop: 6 }}><li>{point.example}</li></ul> : null}
+    </article>)}
+  </section>;
+}
+
 export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, showGrammar = false, showSpeaking = true, pointsOnly = false }) {
   const guide = getC1SpeakGrammarData(lesson, branchesOverride);
   const [support, setSupport] = useState("full");
@@ -46,14 +57,7 @@ export default function C1SpeakGrammarGuide({ lesson, branchesOverride = null, s
       <div className="workbook-support-tabs" role="group" aria-label="Sprechhilfe">
         {[["full", "1. Mit Hilfe"], ["keywords", "2. Weniger Hilfe"], ["exam", "3. Prüfungsmodus"]].map(([value, label]) => <button key={value} type="button" onClick={() => setSupport(value)} aria-pressed={support === value}>{label}</button>)}
       </div>
-      {support !== "exam" ? <section className="workbook-task-points" aria-label="Sprechpunkte mit Satzanfängen und Beispielen">
-        <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
-        <p style={{ margin: 0 }}>Wähle passende Punkte und entwickle deine eigene Antwort.</p>
-        {points.map((point) => <article key={point.id || point.title}>
-          <strong>{point.title}</strong>
-          {support === "full" ? <ul style={{ ...listStyle, marginTop: 6 }}><li>{point.starter}</li><li>{point.example}</li></ul> : null}
-        </article>)}
-      </section> : <NoteBox tone="green">Bereite deine Antwort ohne Sprechpunkte vor.</NoteBox>}
+      {support !== "exam" ? <C1SpeakingIdeaList points={points} showIdeas={support === "full"} /> : <NoteBox tone="green">Bereite deine Antwort ohne Sprechpunkte vor.</NoteBox>}
     </div>;
   }
 

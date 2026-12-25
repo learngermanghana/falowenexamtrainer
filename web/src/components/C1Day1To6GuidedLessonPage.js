@@ -6,7 +6,7 @@ import AppBackButton from "./navigation/AppBackButton";
 import C1TopicIntroduction from "./C1TopicIntroduction";
 import C1AcademicExamPractice, { C1AcademicGrammarPractice } from "./C1AcademicExamPractice";
 import C1KnowledgeChoicePractice from "./C1KnowledgeChoicePractice";
-import C1SpeakGrammarGuide from "./C1SpeakGrammarGuide";
+import C1SpeakGrammarGuide, { C1SpeakingIdeaList } from "./C1SpeakGrammarGuide";
 import { C1_DAY3_SPEAKING_POINTS } from "../data/c1Day3SpeakingPoints";
 import { EmbeddedSpeechPracticePanel, EmbeddedWritingPracticePanel } from "./selfLearning/EmbeddedPracticePanels";
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
@@ -62,14 +62,7 @@ const SpeakingBuilder = ({ lesson }) => {
   const day = Number(lesson.day);
   if (day === 3) return <div style={{ display: "grid", gap: 12 }}>
     <NoteBox tone="amber"><strong>Sprechfrage:</strong> {lesson.speakingBuilder?.question || lesson.speakingTopic}</NoteBox>
-    <section aria-label="Sprechpunkte mit Satzanfängen und Beispielen" className="workbook-task-points">
-      <h3 style={{ margin: 0 }}>Sprechpunkte mit Beispielen</h3>
-      <p style={{ margin: 0 }}>Wähle passende Punkte und entwickle deine eigene Antwort.</p>
-      {C1_DAY3_SPEAKING_POINTS.map((point) => <article key={point.title}>
-        <strong>{point.title}</strong>
-        <ul style={{ marginBottom: 0, lineHeight: 1.7 }}><li>{point.starter}</li><li>{point.example}</li></ul>
-      </article>)}
-    </section>
+    <C1SpeakingIdeaList points={C1_DAY3_SPEAKING_POINTS} />
   </div>;
   const branches = day === 2
     ? c1Day2LearningSpeakingGuide.speaking.branches
