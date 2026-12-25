@@ -1,3 +1,4 @@
+import { B2_CORE_CHAPTERS } from "../data/b2CoreCurriculum";
 import { getB2SpeakingPractice } from "./B2SpeakingSupportGuide";
 import fs from "fs";
 import path from "path";
@@ -25,13 +26,21 @@ describe("B2 unified C2-style course structure", () => {
     const lesson = { day: 3, speakingBuilder: { question: "Wie können wir weniger Lebensmittel wegwerfen?" } };
     const day3 = getB2SpeakingPractice(lesson);
     expect(day3.question).toBe(lesson.speakingBuilder.question);
-    expect(day3.points).toEqual(expect.arrayContaining([
-      "Einkäufe und Mahlzeiten im Voraus planen", "Reste verwerten oder einfrieren", "Krummes Obst und Gemüse nutzen",
-    ]));
-    for (const day of B2_SKILL_DAYS.speak) {
+    expect(day3.points).toEqual([
+      ["Ursache", "Sonderangebote → mehr kaufen als nötig"],
+      ["Folge", "mehr Geld für ungenutzte Lebensmittel, mehr Abfall"],
+      ["Zu Hause", "Einkaufsliste schreiben; Reste einfrieren"],
+      ["Im Supermarkt", "krummes Obst verkaufen; Überschüsse spenden"],
+      ["Herausforderung", "Spenden organisieren; Kühlkette einhalten"],
+    ]);
+    expect(B2_CORE_CHAPTERS).toHaveLength(20);
+    const coreNotes = B2_CORE_CHAPTERS.map(({ coreDay }) => getB2SpeakingPractice({ day: coreDay }).points);
+    expect(new Set(coreNotes.map((points) => JSON.stringify(points))).size).toBe(20);
+    for (let day = 1; day <= 28; day += 1) {
       const { points } = getB2SpeakingPractice({ day });
-      expect(points.length).toBeGreaterThan(0);
+      expect(points.length).toBeGreaterThanOrEqual(4);
       expect(points.length).toBeLessThanOrEqual(5);
+      expect(points.every(([label, cue]) => label.length > 0 && cue.length > label.length)).toBe(true);
     }
     const guide = read("B2SpeakingSupportGuide.jsx");
     for (const legacyControl of ["Leitfrage:", "Satzanfang:", "Mit Hilfe", "Prüfungsmodus"]) {
