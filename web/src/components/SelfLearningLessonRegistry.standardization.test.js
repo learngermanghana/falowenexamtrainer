@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import C1SpeakGrammarGuide from "./C1SpeakGrammarGuide";
 import { getC1SpeakingPoints } from "../data/c1SpeakingPoints";
 import { getSelfLearningLessonComponent, SELF_LEARNING_LESSONS } from "./SelfLearningLessonRegistry";
@@ -39,19 +39,33 @@ test("does not replace B1 Day 0 orientation", () => {
   expect(getSelfLearningLessonComponent("B1", 0)).toBeNull();
 });
 
-test.each([3, 4, 10, 19, 20, 28])("C1 Day %i renders five topic-specific speaking points", (day) => {
+test.each(Array.from({ length: 28 }, (_, index) => index + 1))("C1 Day %i renders five topic-specific speaking points", (day) => {
   const lesson = SELF_LEARNING_LESSONS.C1.find((entry) => entry.day === day);
   const expected = getC1SpeakingPoints(day);
   render(<C1SpeakGrammarGuide lesson={lesson} />);
 
-  const guide = within(screen.getByRole("region", { name: "Sprechpunkte mit Satzanfängen und Beispielen" }));
+  const guide = within(screen.getByRole("region", { name: "Ideen für deine Antwort" }));
   const articles = guide.getAllByRole("article");
   expect(articles).toHaveLength(5);
   expect(new Set(expected.map(({ title }) => title)).size).toBe(5);
   articles.forEach((article, index) => {
     const point = expected[index];
     expect(within(article).getByText(point.title)).toBeVisible();
-    expect(within(article).getByText(point.starter)).toBeVisible();
+    expect(within(article).getAllByRole("listitem")).toHaveLength(1);
+    expect(within(article).queryByText(point.starter)).not.toBeInTheDocument();
     expect(within(article).getByText(point.example)).toBeVisible();
   });
+});
+
+test("C1 Day 8 offers full housing ideas while preserving keyword and exam modes", () => {
+  const lesson = SELF_LEARNING_LESSONS.C1.find(({ day }) => day === 8);
+  render(<C1SpeakGrammarGuide lesson={lesson} />);
+  expect(screen.getAllByText(/Sprechfrage:/i)).toHaveLength(1);
+  expect(screen.getByText(/leer stehende Bürogebäude zu Wohnungen umbauen/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: /Weniger Hilfe/ }));
+  expect(screen.getByText("Wohnraummangel")).toBeVisible();
+  expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+  fireEvent.click(screen.getByRole("button", { name: /Prüfungsmodus/ }));
+  expect(screen.queryByText("Wohnraummangel")).not.toBeInTheDocument();
+  expect(screen.getAllByText(/Sprechfrage:/i)).toHaveLength(1);
 });

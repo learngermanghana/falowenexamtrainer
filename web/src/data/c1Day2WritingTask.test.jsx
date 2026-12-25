@@ -53,11 +53,12 @@ test.each([
   expect(screen.queryByText("Step 1 · My points first")).toBeNull();
 });
 
-test("Day 2 speaking presents one question and five points with starters and examples", () => {
+test("Day 2 speaking presents one question and five complete ideas without separate starters", () => {
   const aligned = alignC1LessonContent(lesson);
   render(<C1SpeakGrammarGuide lesson={aligned} branchesOverride={guide.speaking.branches} pointsOnly />);
   expect(screen.getByText(/Inwiefern entsteht kulturelle Identität/)).toBeTruthy();
-  expect(screen.getAllByRole("listitem")).toHaveLength(10);
+  expect(screen.getAllByRole("listitem")).toHaveLength(5);
+  expect(screen.queryByText("Die Sprache prägt die Identität, indem ...")).toBeNull();
   expect(screen.getByText("Sprache")).toBeTruthy();
   expect(screen.queryByText("Leitfrage:")).toBeNull();
 });
