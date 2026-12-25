@@ -1,3 +1,4 @@
+import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
@@ -48,6 +49,7 @@ const SpeakingBuilder = ({ lesson }) => <C1SpeakGrammarGuide lesson={lesson} />;
 export default function C1Day8To10GuidedLessonPage({ lesson, canonicalLesson = null }) {
   const { showToast } = useToast();
   const day = Number(lesson.day);
+  const grammarVideo = day === 8 ? getAdditionalLessonVideoResources("C1", day).find(({ chapter }) => chapter === "2.3") : null;
   const [active, setActive] = useState("learn");
   const storageKey = getStandardLessonStorageKey(lesson, "progress");
   const [progress, setProgress] = useState(() => { try { return { learnDone: false, speakDone: false, completed: false, ...JSON.parse(localStorage.getItem(storageKey) || "{}") }; } catch { return { learnDone: false, speakDone: false, completed: false }; } });
@@ -60,7 +62,15 @@ export default function C1Day8To10GuidedLessonPage({ lesson, canonicalLesson = n
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
     <header style={{ borderRadius: 22, overflow: "hidden", color: "#fff", backgroundImage: `linear-gradient(135deg,rgba(2,6,23,.94),rgba(30,64,175,.72)),url(${lesson.heroImage || ""})`, backgroundSize: "cover", backgroundPosition: "center", padding: "clamp(22px,4vw,42px)", display: "grid", gap: 16, minHeight: 240, alignContent: "space-between" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>C1</span><span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>Day {day}</span><span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>Chapter {lesson.chapter}</span></div><div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.4rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />
-    {active === "learn" ? <><C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicGrammarPractice day={day} /><C1AcademicExamPractice day={day} tab="learn" /><C1KnowledgeChoicePractice lesson={lesson} completed={progress.learnDone} onCompleteChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /></> : null}
+    {active === "learn" ? <>{grammarVideo ? (
+      <Section title="AI grammar video">
+        <div style={{ position: "relative", width: "100%", maxWidth: 340, aspectRatio: "9 / 16" }}>
+          <iframe title={grammarVideo.title} src={grammarVideo.url.replace("https://youtu.be/", "https://www.youtube-nocookie.com/embed/")}
+            loading="lazy" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
+        </div>
+        <a href={grammarVideo.url} target="_blank" rel="noreferrer">Open AI video on YouTube</a>
+      </Section>
+    ) : null}<C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicGrammarPractice day={day} /><C1AcademicExamPractice day={day} tab="learn" /><C1KnowledgeChoicePractice lesson={lesson} completed={progress.learnDone} onCompleteChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /></> : null}
     {active === "speak" ? <Section title="Speaking builder"><C1AcademicExamPractice day={day} tab="speak" /><SpeakingBuilder lesson={lesson} /><EmbeddedSpeechPracticePanel /><label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={{ ...styles.linkButton, width: "fit-content" }}>Open lesson workbook</a> : null}<GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${day}`} /> : null}

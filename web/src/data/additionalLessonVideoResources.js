@@ -284,6 +284,15 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/3Qlyf12t6fE",
       },
     ],
+    8: [
+      {
+        key: "c1-day8-wohnen-stadtentwicklung-ai-video",
+        chapter: "2.3",
+        title: "C1 Day 8 · Wohnen und Stadtentwicklung · AI video",
+        description: "Grammatik im Kontext: Wohnen und Stadtentwicklung.",
+        url: "https://youtu.be/o9GFN2Ko4FM",
+      },
+    ],
   },
 };
 
