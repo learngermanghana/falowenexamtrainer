@@ -489,6 +489,27 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     </header>
 
     <AdvancedSelfLearningTabNav level="B2" day={day} activeTab={active} onChange={changeView} />
+    {active === "learn" && grammarVideo?.url ? (
+    <div data-b2-grammar-video-status="ready" style={{ ...sub, background: "#eff6ff", borderColor: "#bfdbfe" }}>
+      <strong>{grammarVideo.title || "AI video"}</strong>
+      {grammarVideo.description ? <span>{grammarVideo.description}</span> : null}
+      {grammarVideoEmbed ? (
+        <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", borderRadius: 14, overflow: "hidden", background: "#0f172a" }}>
+          <iframe
+            title={grammarVideo.title || `B2 Day ${day} AI video`}
+            src={grammarVideoEmbed}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+          />
+        </div>
+      ) : null}
+      <a href={grammarVideo.url} target="_blank" rel="noreferrer" style={{ color: "#1d4ed8", fontWeight: 800, width: "fit-content" }}>
+        Open AI video on YouTube
+      </a>
+    </div>
+    ) : null}
     {active !== "game" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
 
     {active === "learn" ? <>
@@ -498,32 +519,12 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
       <Section title="Grammar / Learn">
         <GrammarLessonContent day={day} />
         <ChapterTransformations day={day} />
-        {grammarVideo?.url ? (
-          <div data-b2-grammar-video-status="ready" style={{ ...sub, background: "#eff6ff", borderColor: "#bfdbfe" }}>
-            <strong>{grammarVideo.title || "AI video"}</strong>
-            {grammarVideo.description ? <span>{grammarVideo.description}</span> : null}
-            {grammarVideoEmbed ? (
-              <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", borderRadius: 14, overflow: "hidden", background: "#0f172a" }}>
-                <iframe
-                  title={grammarVideo.title || `B2 Day ${day} AI video`}
-                  src={grammarVideoEmbed}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-                />
-              </div>
-            ) : null}
-            <a href={grammarVideo.url} target="_blank" rel="noreferrer" style={{ color: "#1d4ed8", fontWeight: 800, width: "fit-content" }}>
-              Open AI video on YouTube
-            </a>
-          </div>
-        ) : (
+        {!grammarVideo?.url ? (
           <div data-b2-grammar-video-status="missing" style={{ ...sub, background: "#fffbeb", borderColor: "#fde68a" }}>
             <strong>Grammar video not added yet</strong>
             <span>Für diesen B2-Tag wurde noch kein passendes Grammatikvideo hinzugefügt. Falowen zeigt bewusst kein altes oder themenfremdes Video.</span>
           </div>
-        )}
+        ) : null}
         <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700, lineHeight: 1.5 }}><input type="checkbox" checked={Boolean(progress.learnDone)} onChange={(event) => setProgress((old) => ({ ...old, learnDone: event.target.checked }))} style={{ marginTop: 4 }} />Ich habe das Thema und den Grammatikfokus verstanden.</label>
       </Section>
     </> : null}

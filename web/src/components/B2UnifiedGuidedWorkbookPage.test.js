@@ -226,6 +226,19 @@ describe("B2 unified C2-style course structure", () => {
     expect(page).toContain('/campus/course/lesson/B2/${nextDay}?radio=done');
   });
 
+  test("shows the existing B2 Day 3 grammar video first, only in Grammar", () => {
+    expect(getAdditionalLessonVideoResources("B2", 3)[0]).toEqual(
+      expect.objectContaining({ chapter: "1.3", url: "https://youtu.be/UsMO_S9I77w" }),
+    );
+    const videoGate = page.indexOf('{active === "learn" && grammarVideo?.url ? (');
+    const videoCard = page.indexOf('data-b2-grammar-video-status="ready"');
+    expect(videoGate).toBeGreaterThan(page.indexOf('<AdvancedSelfLearningTabNav level="B2"'));
+    expect(videoCard).toBeGreaterThan(videoGate);
+    expect(videoCard).toBeLessThan(page.indexOf('<B2TopicIntroduction day={day} />'));
+    expect(page.slice(videoGate, page.indexOf('<StudyPartner key={day}'))).toContain('paddingTop: "56.25%"');
+    expect(page).toContain('{!grammarVideo?.url ? (');
+  });
+
   test("uses the approved AI video on B2 Day 28 Chapter 6.3", () => {
     expect(getAdditionalLessonVideoResources("B2", 28)).toEqual([
       expect.objectContaining({
