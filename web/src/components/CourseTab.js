@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { styles } from "../styles";
 import { useAuth } from "../context/AuthContext";
@@ -224,11 +225,12 @@ const buildEntryLabel = (entry) => entry?.topic || entry?.title || entry?.chapte
 
 const getCourseBookDisplayDay = (entry = {}) => entry.displayDay || entry.day;
 
-const getCourseBookDayLabel = (entry = {}, dayTaskCounts = {}) => {
+const getCourseBookDayLabel = (entry = {}, dayTaskCounts = {}, t) => {
   const day = getCourseBookDisplayDay(entry);
   const chapter = String(entry.displayChapter || entry.chapter || "").trim();
   const taskCount = Number(dayTaskCounts[String(day)] || 0);
-  return chapter && taskCount > 1 ? `Day ${day} ${chapter}` : `Day ${day}`;
+  const label = t("courseBookUi.day", { defaultValue: "Day {{day}}", day });
+  return chapter && taskCount > 1 ? `${label} ${chapter}` : label;
 };
 
 const getCourseBookEntryTitle = (entry = {}) =>
@@ -532,6 +534,8 @@ const normalizeSearchText = (value) => String(value || "").trim().toLowerCase();
 const lessonMatchesSearch = (entry, searchTerm) => {
   const query = normalizeSearchText(searchTerm);
   if (!query) return true;
+  const dayQuery = query.match(/^(?:day|tag)\s+(\d+)$/);
+  if (dayQuery) return Number(getCourseBookDisplayDay(entry)) === Number(dayQuery[1]);
   const haystack = [
     getCourseBookEntryTitle(entry),
     entry.topic,
@@ -569,6 +573,7 @@ const readPracticeProgress = (key) => {
 const ReferenceBank = React.lazy(() => import("./ReferenceBank"));
 
 const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const { studentProfile, user } = useAuth();
@@ -1004,7 +1009,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             <div data-a1-coursebook-hero-header="true" style={courseBookStyles.heroHeader}>
               <div>
                 <p style={courseBookStyles.heroEyebrow}>{selectedCourseLevel || "Course"} learning journey</p>
-                <h2 style={courseBookStyles.heroTitle}>Course Book</h2>
+                <h2 style={courseBookStyles.heroTitle}>{t("courseBookUi.title", { defaultValue: "Course Book" })}</h2>
                 <p style={courseBookStyles.heroText}>
                   {isC2CourseBook
                     ? "Follow the 28-day C2 rotation. Grammar/Learn and the daily main skill sync automatically across your devices."
@@ -1095,8 +1100,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             />
           </section>
 
-          <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <YouTubeSubscribeButton />
+          <div data-course-book-subscribe="true" style={{ display: "flex", justifyContent: "flex-end" }}>
+            <YouTubeSubscribeButton label={t("courseBookUi.youtube", { defaultValue: "Subscribe on YouTube" })} />
           </div>
 
           {canShowCourseSubmit ? (
@@ -1114,24 +1119,23 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
           ) : null}
 
           {canShowCourseSubmit && courseSubmitOpen ? (
-            <div role="dialog" aria-modal="true" aria-label={`${selectedCourseLevel} assignment submit`} style={courseBookStyles.submitOverlay}>
+            <div role="dialog" aria-modal="true" aria-label={t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })} style={courseBookStyles.submitOverlay}>
               <div style={courseBookStyles.submitBackdrop} onClick={() => setCourseSubmitOpen(false)} />
               <section className="course-book-submit-sheet" style={courseBookStyles.submitPanel}>
                 <div style={courseBookStyles.submitPanelHeader}>
                   <div>
                     <p style={{ margin: 0, color: "#1d4ed8", fontSize: 12, fontWeight: 900, letterSpacing: ".04em", textTransform: "uppercase" }}>
-                      {selectedCourseLevel} assignment submit
+                      {t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })}
                     </p>
-                    <h3 style={{ margin: "3px 0 0", color: "#0f172a" }}>Submit your workbook answers</h3>
+                    <h3 style={{ margin: "3px 0 0", color: "#0f172a" }}>{t("courseBookUi.submitHeading", { defaultValue: "Submit your workbook answers" })}</h3>
                   </div>
                   <button type="button" style={styles.secondaryButton} onClick={() => setCourseSubmitOpen(false)}>
-                    Close
+                    {t("courseBookUi.close", { defaultValue: "Close" })}
                   </button>
                 </div>
                 <div style={{ display: "grid", gap: 12 }}>
                   <p style={{ margin: 0, color: "#475569", lineHeight: 1.6 }}>
-                    Submissions now live inside each workbook in the Course Book. Open the assignment workbook for your lesson, then use its
-                    <strong> Submit</strong> tab. Falowen will automatically select the correct assignment number so you only type your final answers and submit.
+                    {t("courseBookUi.submitGuidance")}
                   </p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button type="button" style={styles.primaryButton} onClick={() => nextLesson && openLesson(nextLesson)}>
@@ -1153,7 +1157,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                     {nextLesson.isTutorMarked ? "Next assignment" : "Next self-study lesson"}
                   </p>
                   <h3 style={{ margin: 0, color: "#0f172a" }}>
-                    {getCourseBookDayLabel(nextLesson, dayTaskCounts)}: {nextLessonTitle}
+                    {getCourseBookDayLabel(nextLesson, dayTaskCounts, t)}: {nextLessonTitle}
                   </h3>
                   <p style={{ ...styles.helperText, margin: 0 }}>
                     {nextLesson.isTutorMarked
@@ -1200,19 +1204,19 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             {trialLevel && <a href="/campus/account?tab=billing">Join the full course</a>}
             <div style={courseBookStyles.toolbarTop}>
               <div>
-                <h3 style={{ margin: 0, fontSize: 18 }}>{isB2CourseBook && !isFrenchProgram ? `${B2_CORE_CHAPTERS.length} core chapters` : "Lessons"}</h3>
+                <h3 style={{ margin: 0, fontSize: 18 }}>{isB2CourseBook && !isFrenchProgram ? t("courseBookUi.core", { defaultValue: "{{count}} core chapters", count: B2_CORE_CHAPTERS.length }) : t("courseBookUi.lessons", { defaultValue: "Lessons" })}</h3>
                 {isB2CourseBook && !isFrenchProgram ? <p style={{ ...styles.helperText, margin: "4px 0 0" }}>Follow the 28-day plan. Days 1–20 cover the core chapters. Days 21–28 outline exam training.</p> : null}
-                {(!isB2CourseBook || isFrenchProgram) && <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visibleLessons.length} shown from {decoratedSchedule.length}</p>}
+                {(!isB2CourseBook || isFrenchProgram) && <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{t("courseBookUi.shown", { defaultValue: "{{visible}} shown from {{total}}", visible: visibleLessons.length, total: decoratedSchedule.length })}</p>}
               </div>
-              <div className="course-book-filter-row" data-a1-coursebook-tabs="true" role="group" aria-label="Course Book lesson filters" style={courseBookStyles.filterRow}>
+              <div className="course-book-filter-row" data-a1-coursebook-tabs="true" role="group" aria-label={t("courseBookUi.filterLabel", { defaultValue: "Course Book lesson filters" })} style={courseBookStyles.filterRow}>
                 {COURSE_BOOK_FILTERS.map((filter) => (
                   <button key={filter.key} type="button" style={activeFilter === filter.key ? courseBookStyles.filterButtonActive : courseBookStyles.filterButton} onClick={() => setActiveFilter(filter.key)}>
-                    {filter.label}
+                    {t("courseBookUi.filters." + filter.key, { defaultValue: filter.label })}
                   </button>
                 ))}
               </div>
             </div>
-            <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search by day, topic, chapter or grammar point..." style={courseBookStyles.searchInput} />
+            <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder={t("courseBookUi.search", { defaultValue: "Search by day, topic, chapter or grammar point..." })} style={courseBookStyles.searchInput} />
           </section>
 
           {weekEntries.length ? (
@@ -1227,11 +1231,11 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   style={courseBookStyles.weekSection}
                 >
                   <summary className={`course-book-week-summary${section ? " course-book-section-summary" : ""}`} style={courseBookStyles.weekHeader}>
-                    <h3 style={courseBookStyles.weekTitle}>{section?.title || weekLabel}</h3>
+                    <h3 style={courseBookStyles.weekTitle}>{section ? t("courseBookUi.sections." + section.key + ".title", { defaultValue: section.title }) : /^Week \d+$/.test(weekLabel) ? t("courseBookUi.week", { defaultValue: weekLabel, week: weekLabel.slice(5) }) : weekLabel}</h3>
                     <div style={courseBookStyles.weekLine} />
-                    {section ? <span className="course-book-section-days">{isB2CourseBook && section.number ? `Day ${section.number}` : section.days}</span> : null}
+                    {section ? <span className="course-book-section-days">{isB2CourseBook && section.number ? t("courseBookUi.day", { defaultValue: "Day {{day}}", day: section.number }) : section.firstDay === section.lastDay && Number.isFinite(section.firstDay) ? t("courseBookUi.day", { defaultValue: "Day {{day}}", day: section.firstDay }) : Number.isFinite(section.firstDay) && Number.isFinite(section.lastDay) ? t("courseBookUi.range", { defaultValue: "Days {{first}}–{{last}}", first: section.firstDay, last: section.lastDay }) : section.days}</span> : null}
                     {usesSharedA2B1Design && lessons.every((entry) => isCourseBookEntryComplete(entry, practiceProgress)) ? (
-                      <span className="course-book-week-complete">Completed · tap to review</span>
+                      <span className="course-book-week-complete">{t("courseBookUi.review", { defaultValue: "Completed · tap to review" })}</span>
                     ) : null}
                   </summary>
                   {section?.key === "b2-exam-preparation" && (
@@ -1279,24 +1283,24 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                         {isA1CourseBook && timedPhase && Number(getCourseBookDisplayDay(entry)) === timedPhase.startDay ? (
                           <TimedPhaseNotice phase={timedPhase} level={normalizedSelectedCourseLevel} />
                         ) : null}
-                      <article className="course-book-lesson-card" style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
+                      <article className="course-book-lesson-card" data-course-book-day={getCourseBookDisplayDay(entry)} style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>
                         <div style={courseBookStyles.lessonTop}>
                           <div style={courseBookStyles.lessonMain}>
-                            <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts)}</div>
+                            <div style={courseBookStyles.dayBubble}>{isB2CourseBook && section ? (Number(entry.day) === section.coreDay ? "Core lesson" : "Practice") : getCourseBookDayLabel(entry, dayTaskCounts, t)}</div>
                             <div style={{ minWidth: 0 }}>
                               <h3 style={courseBookStyles.lessonTitle}>{isA1FinalMock ? "A1 Final Mock Exam · All 4 Skills" : getCourseBookEntryTitle(entry)}</h3>
                               <div style={courseBookStyles.lessonMeta}>
-                                {isCurrent ? <span style={{ ...courseBookStyles.chip, background: "#dbeafe", borderColor: "#93c5fd", color: "#1d4ed8" }}>Current</span> : null}
+                                {isCurrent ? <span style={{ ...courseBookStyles.chip, background: "#dbeafe", borderColor: "#93c5fd", color: "#1d4ed8" }}>{t("courseBookUi.current", { defaultValue: "Current" })}</span> : null}
                                 {isC2CourseBook ? <span style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getC2SkillLabel(entry.day)?.label}</span> : null}
                                 {isB2CourseBook ? <span data-b2-main-skill={getB2SkillLabel(entry.day)?.label || ""} style={{ ...courseBookStyles.chip, background: "#eef2ff", borderColor: "#c7d2fe", color: "#3730a3" }}>Main: {getB2SkillLabel(entry.day)?.label}</span> : null}
                                 {isB2CourseBook && section?.coreDay && Number(entry.day) !== section.coreDay ? <span style={courseBookStyles.chip}>Vertiefung · Optional</span> : null}
                                 {isB2CourseBook && section?.key === "b2-exam-preparation" ? <span style={courseBookStyles.chip}>Optional exam practice</span> : null}
-                                {entry.chapter ? <span style={courseBookStyles.chip}>Chapter {entry.chapter}</span> : null}
+                                {entry.chapter ? <span style={courseBookStyles.chip}>{t("courseBookUi.chapter", { defaultValue: "Chapter {{chapter}}", chapter: entry.chapter })}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
-                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>Tutor-marked</span> : <span style={courseBookStyles.chip}>Self-learning</span>}
+                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>{t("courseBookUi.tutorMarked", { defaultValue: "Tutor Marked Assignment" })}</span> : <span style={courseBookStyles.chip}>{t("courseBookUi.self", { defaultValue: "Self-learning" })}</span>}
                                 {!isFrenchProgram && (isA1CourseBook || usesSharedA2B1Design) ? (
                                   <span style={{ ...courseBookStyles.chip, ...(entry.isTutorMarked && entry.sessionType !== "app_assessment" ? { background: "#fffbeb", borderColor: "#fcd34d", color: "#92400e" } : {}) }}>
-                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? "Submit in the workbook" : "Self-practice · No submission"}
+                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? t("courseBookUi.submitInBook", { defaultValue: "Submit in the workbook" }) : t("courseBookUi.practice", { defaultValue: "Self-practice · No submission" })}
                                   </span>
                                 ) : null}
                                 {isA1FinalMock ? <span style={{ ...courseBookStyles.chip, background: "#ecfdf5", borderColor: "#a7f3d0", color: "#065f46" }}>Required for A1 certificate</span> : null}
@@ -1375,31 +1379,31 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                             {entry.isTutorMarked ? (
                               <>
                                 <span style={{ ...courseBookStyles.statusChip, color: entry.statusMeta.color, border: `1px solid ${entry.statusMeta.border}`, background: entry.statusMeta.background }}>
-                                  {entry.statusMeta.key}
+                                  {t("courseBookUi.status." + entry.statusMeta.key, { defaultValue: entry.statusMeta.key })}
                                 </span>
                                 {entry.scoreBadge ? (
                                   <span style={{ ...courseBookStyles.chip, background: entry.scoreBadge.tone === "awaiting" ? "#fffbeb" : "#ecfdf5", borderColor: entry.scoreBadge.tone === "awaiting" ? "#fde68a" : "#a7f3d0", color: entry.scoreBadge.tone === "awaiting" ? "#92400e" : "#065f46" }}>
-                                    {entry.scoreBadge.text}
+                                    {entry.scoreBadge.tone === "awaiting" ? t("courseBookUi.awaitingScore", { defaultValue: entry.scoreBadge.text }) : entry.scoreBadge.text}
                                   </span>
                                 ) : null}
                               </>
                             ) : null}
                             {locked ? (
-                              <button type="button" style={styles.secondaryButton} aria-label={"Locked: " + getCourseBookEntryTitle(entry)} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>🔒 Locked · Why?</button>
+                              <button type="button" style={styles.secondaryButton} aria-label={t("courseBookUi.lockedTitle", { defaultValue: "Locked: {{title}}", title: getCourseBookEntryTitle(entry) })} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>{t("courseBookUi.locked", { defaultValue: "🔒 Locked · Why?" })}</button>
                             ) : (<a
                               href={getLessonHref(entry)}
                               data-a1-final-mock-action={isA1FinalMock ? "true" : undefined}
                               style={{ ...styles.primaryButton, textDecoration: "none" }}
                               onClick={(event) => handleLessonLinkClick(event, entry)}
                             >
-                              {isA1FinalMock ? "Open Final Mock" : "Open Lesson"}
+                              {isA1FinalMock ? "Open Final Mock" : t("courseBookUi.open", { defaultValue: "Open Lesson" })}
                             </a>)}
                           </div>
                         </div>
                         {entry.goal ? <p style={{ margin: 0, fontSize: 14, color: "#475569", lineHeight: 1.45 }}>{entry.goal}</p> : null}
                         {instruction ? (
                           <p style={{ margin: 0, fontSize: 14, color: "#334155", lineHeight: 1.5 }}>
-                            <strong>Instruction:</strong> {instruction}
+                            <strong>{t("courseBookUi.instruction", { defaultValue: "Instruction:" })}</strong> {instruction}
                           </p>
                         ) : null}
                       </article>
@@ -1411,8 +1415,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             </div>
           ) : (
             <section style={courseBookStyles.emptyState}>
-              <h3 style={{ marginTop: 0 }}>No lessons found</h3>
-              <p style={{ ...styles.helperText, margin: 0 }}>Try another search word or choose a different filter.</p>
+              <h3 style={{ marginTop: 0 }}>{t("courseBookUi.notFound", { defaultValue: "No lessons found" })}</h3>
+              <p style={{ ...styles.helperText, margin: 0 }}>{t("courseBookUi.retrySearch", { defaultValue: "Try another search word or choose a different filter." })}</p>
             </section>
           )}
 

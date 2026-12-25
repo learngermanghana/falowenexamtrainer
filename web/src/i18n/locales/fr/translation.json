@@ -1,4 +1,347 @@
 {
+  "courseBookUi": {
+    "title": "Livre de cours",
+    "level": "Niveau",
+    "day": "Jour {{day}}",
+    "dayWord": "Jour",
+    "daysWord": "Jours",
+    "course": "Cours {{level}}",
+    "next": "À suivre :",
+    "finished": "Cours terminé",
+    "passRate": "{{percent}} % de réussite",
+    "latest": "Dernière note : {{score}}/100",
+    "progress": "{{percent}} % terminé",
+    "complete": "Tous les travaux obligatoires sont terminés.",
+    "sync": "Synchronisation de la progression…",
+    "continue": "Poursuivre le prochain devoir",
+    "submit": "Remettre le travail",
+    "completed": "Terminé",
+    "nextLesson": "Leçon suivante",
+    "mastery": "Maîtrise",
+    "back": "← Retour au campus",
+    "shown": "{{visible}} sur {{total}} affichées",
+    "chapter": "Chapitre {{chapter}}",
+    "core": "{{count}} chapitres principaux",
+    "lessons": "Leçons",
+    "youtube": "S’abonner sur YouTube",
+    "filterLabel": "Filtres du livre de cours",
+    "current": "En cours",
+    "review": "Terminé · ouvrir pour réviser",
+    "instruction": "Consigne :",
+    "awaitingScore": "En attente de la note",
+    "tutorMarked": "Devoir évalué par l’enseignant",
+    "self": "Apprentissage autonome",
+    "open": "Ouvrir la leçon",
+    "search": "Rechercher par jour, sujet, chapitre ou point de grammaire…",
+    "submitInBook": "Remettre dans le cahier d’exercices",
+    "practice": "Exercice autonome · rien à remettre",
+    "weekOutcome": "Objectif de la semaine {{week}}",
+    "weekIntro": "À la fin de cette semaine, vous devriez pouvoir :",
+    "week": "Semaine {{week}}",
+    "filters": {
+      "all": "Toutes les leçons",
+      "next": "Leçon suivante",
+      "assignments": "Devoirs",
+      "selfLearning": "Apprentissage autonome",
+      "available": "Disponibles",
+      "toDo": "À terminer",
+      "needsRevision": "À corriger"
+    },
+    "status": {
+      "Not started": "Non commencé",
+      "In progress": "En cours",
+      "Passed": "Réussi",
+      "Needs improvement": "À améliorer",
+      "Submitted": "Remis",
+      "Resubmitted": "Remis à nouveau",
+      "Complete": "Terminé",
+      "Practice only": "Entraînement uniquement",
+      "Self-marked complete": "Marqué comme terminé par l’apprenant"
+    },
+    "testing": {
+      "title": "Accès de test développeur",
+      "level": "Niveau de test",
+      "levelAria": "Niveau de test développeur",
+      "off": "Désactivé · inscription réelle",
+      "professional": "Aperçu de l’allemand professionnel · tous secteurs",
+      "help": "Choisissez un niveau pour consulter son livre de cours. Changez la langue du cours dans le menu du cours. L’aperçu se réinitialise au rechargement ou au changement de langue.",
+      "active": "Test du niveau {{level}}. Aucun changement d’inscription ni de facturation. Il s’agit du cours en ligne : ne remettez pas de devoir de test.",
+      "exit": "Quitter le mode test",
+      "classClose": "Fermer l’aperçu du planning",
+      "classOpen": "Voir un planning de cours",
+      "bioOpen": "Voir la biographie A1",
+      "bioClose": "Fermer l’aperçu de la biographie"
+    },
+    "sections": {
+      "orientation": {
+        "title": "Orientation"
+      },
+      "a1-1": {
+        "title": "A1.1 – Les bases"
+      },
+      "a1-2": {
+        "title": "A1.2 – Mise en pratique et préparation"
+      },
+      "a1-exam": {
+        "title": "Examen blanc final A1"
+      },
+      "a2-1": {
+        "title": "A2.1 – Gagner en autonomie"
+      },
+      "a2-2": {
+        "title": "A2.2 – Communiquer en autonomie"
+      },
+      "a2-exam": {
+        "title": "Aperçu de l’examen blanc A2"
+      },
+      "b1-1": {
+        "title": "B1.1 – Communiquer seul au quotidien"
+      },
+      "b1-2": {
+        "title": "B1.2 – S’exprimer avec cohérence et préparer l’examen"
+      },
+      "b1-exam": {
+        "title": "Introduction à l’examen B1"
+      },
+      "c1-1": {
+        "title": "C1.1 – Expression et analyse avancées"
+      },
+      "c1-2": {
+        "title": "C1.2 – Précision, structure et préparation à l’examen"
+      },
+      "b2-exam-preparation": {
+        "title": "Préparation à l’examen B2"
+      }
+    },
+    "range": "Jours {{first}}–{{last}}",
+    "sw": {
+      "title": "Livre de cours de kiswahili",
+      "eyebrow": "Kiswahili {{level}} · Avec un enseignant",
+      "home": "← Accueil Falowen",
+      "receive": "Recevoir et remettre",
+      "published": "Publiées",
+      "reviewLessons": "Réviser les leçons",
+      "continue": "Continuer à apprendre",
+      "submitted": "Devoirs publiés remis",
+      "notPublished": "Non publié",
+      "review": "Évaluation par l’enseignant",
+      "reviewed": "{{count}} évalués",
+      "game": "Jeu",
+      "search": "Rechercher par jour, sujet ou chapitre…",
+      "searchLabel": "Rechercher des leçons",
+      "guide": "Guide",
+      "openDay": "Ouvrir la leçon {{day}}",
+      "openBook": "Ouvrir le cahier d’exercices",
+      "openPractice": "Ouvrir l’aperçu des exercices",
+      "coming": "Bientôt disponible",
+      "preparing": "Bientôt disponible · en préparation",
+      "previews": "Aperçu du programme",
+      "counts": "{{shown}} unités sur {{total}} en {{level}} · {{availability}}",
+      "availableCount": "{{count}} disponibles",
+      "previewCount": "{{count}} aperçus d’exercices",
+      "finished": "Tous les devoirs publiés ont été remis. Les chapitres non publiés ne sont pas encore terminés.",
+      "b2Preview": "Les 20 chapitres sont accessibles pour un aperçu. Aucun devoir officiel n’est ouvert.",
+      "inPreparation": "Les cahiers de ce niveau sont en préparation.",
+      "personal": "Votre progression personnelle est disponible dans le campus.",
+      "failure": "Impossible de charger la progression. Rouvrez cette page pour réessayer.",
+      "progress": "Progression du cours de kiswahili",
+      "submittedProgress": "{{completed}} devoirs obligatoires sur {{total}} remis · {{percent}} % terminé",
+      "noAssignments": "Aucun devoir évalué n’est encore publié à ce niveau.",
+      "publishedNote": "{{count}} cahiers évalués publiés. Les leçons non publiées sont des aperçus du programme.",
+      "activities": "Activités du cours de kiswahili",
+      "gameLoading": "Chargement du jeu…",
+      "noRevision": "Aucune leçon n’est à corriger pour le moment.",
+      "noMatch": "Aucune leçon ne correspond à votre recherche ou à votre filtre.",
+      "reviewPreview": "Aperçu de l’évaluation",
+      "badgeReviewed": "Évalué",
+      "requestedRevision": "L’enseignant demande des corrections",
+      "resubmit": "Voir les retours et remettre à nouveau",
+      "tutorReviewed": "Évalué par votre enseignant",
+      "feedback": "Voir les retours de l’enseignant",
+      "dayComing": "Leçon {{day}} bientôt disponible"
+    },
+    "locked": "🔒 Verrouillé · Pourquoi ?",
+    "lockedTitle": "Verrouillé : {{title}}",
+    "notFound": "Aucune leçon trouvée",
+    "retrySearch": "Essayez un autre terme ou changez de filtre.",
+    "practiceOnly": "Entraînement",
+    "included": "Au programme :",
+    "includes": "Au programme de cette leçon : {{sections}}",
+    "music": "Musique",
+    "grammar": "Grammaire",
+    "reading": "Compréhension écrite",
+    "listening": "Compréhension orale",
+    "speaking": "Expression orale",
+    "writing": "Expression écrite",
+    "reviewSubmit": "Vérifier et remettre",
+    "part": "Partie {{number}}",
+    "close": "Fermer",
+    "submitDialog": "Remise des devoirs {{level}}",
+    "submitHeading": "Remettre les réponses du cahier",
+    "submitGuidance": "Ouvrez le cahier de la leçon et utilisez l’onglet de remise pour envoyer vos réponses. Falowen sélectionne automatiquement le devoir.",
+    "outcomes": {
+      "A1": {
+        "1": {
+          "0": "saluer, vous présenter et échanger des informations personnelles",
+          "1": "comprendre et répondre à des questions très simples sur vous",
+          "2": "former de courtes phrases correctes avec les structures apprises"
+        },
+        "2": {
+          "0": "parler de personnes connues, de vos intérêts et préférences",
+          "1": "poser des questions simples et y répondre avec plus d’assurance",
+          "2": "comprendre l’essentiel de courts échanges quotidiens"
+        },
+        "3": {
+          "0": "communiquer sur l’heure, les dates et la vie quotidienne",
+          "1": "dire ce que vous pouvez, voulez ou devez faire",
+          "2": "rédiger de courts messages contenant les informations essentielles"
+        },
+        "4": {
+          "0": "gérer des demandes, des repas et des indications simples",
+          "1": "choisir des structures familières sans copier les modèles",
+          "2": "relier quelques idées simples à l’oral ou à l’écrit"
+        },
+        "5": {
+          "0": "vous débrouiller dans des situations courantes avec moins d’aide",
+          "1": "combiner les structures essentielles du niveau A1",
+          "2": "répondre plus clairement et plus librement aux tâches de niveau A1"
+        }
+      },
+      "A2": {
+        "1": {
+          "0": "donner des réponses plus développées et poser des questions de suivi",
+          "1": "relier des idées simples sans vous limiter à des phrases isolées",
+          "2": "comprendre de courts textes et conversations pour répondre avec des détails pertinents"
+        },
+        "2": {
+          "0": "décrire vos expériences, les personnes et les situations en détail",
+          "1": "comparer des possibilités et expliquer vos choix",
+          "2": "rédiger des paragraphes cohérents plutôt que des phrases séparées"
+        },
+        "3": {
+          "0": "exprimer vos préférences, vos raisons et vos expériences avec assurance",
+          "1": "varier les structures tout en restant clair",
+          "2": "parler plus longtemps sans réciter de réponses apprises"
+        },
+        "4": {
+          "0": "résoudre des problèmes du quotidien par des demandes et des messages",
+          "1": "relier les causes, les conséquences et les solutions",
+          "2": "organiser vos réponses orales et écrites pour qu’elles soient faciles à suivre"
+        },
+        "5": {
+          "0": "adapter votre langue à la situation et à la personne",
+          "1": "repérer et corriger des erreurs de grammaire et d’ordre des mots",
+          "2": "utiliser des informations lues ou entendues dans votre réponse"
+        },
+        "6": {
+          "0": "communiquer plus spontanément sur le présent, le passé et l’avenir",
+          "1": "développer des réponses avec un début, un développement et une fin",
+          "2": "utiliser seul les compétences essentielles pour aborder le B1"
+        }
+      },
+      "B1": {
+        "1": {
+          "0": "décrire expériences, objectifs et opinions avec cohérence",
+          "1": "développer une idée avec une raison et un exemple",
+          "2": "rédiger un texte personnel structuré"
+        },
+        "2": {
+          "0": "comparer des possibilités et leurs avantages ou inconvénients",
+          "1": "justifier votre opinion",
+          "2": "tenir une conversation suivie sur des sujets familiers"
+        },
+        "3": {
+          "0": "discuter de problèmes du quotidien et de leurs effets",
+          "1": "organiser des idées avec des connecteurs et des subordonnées",
+          "2": "exprimer une opinion avec des raisons, des exemples et des conséquences"
+        },
+        "4": {
+          "0": "expliquer les causes, les problèmes et les solutions de façon structurée",
+          "1": "adapter votre langue aux échanges formels ou ciblés",
+          "2": "structurer clairement vos prises de parole et vos textes"
+        },
+        "5": {
+          "0": "justifier vos réactions à des problèmes, des choix et des opinions",
+          "1": "relier les idées sur plusieurs phrases",
+          "2": "adapter la grammaire et le vocabulaire connus à de nouvelles situations"
+        },
+        "6": {
+          "0": "présenter un avis nuancé et répondre à un autre point de vue",
+          "1": "réussir de façon autonome les tâches d’expression du B1",
+          "2": "structurer, clarifier et corriger vos réponses en vue de l’examen"
+        }
+      },
+      "B2": {
+        "1": {
+          "0": "défendre un point de vue avec des raisons et exemples convaincants",
+          "1": "comparer les perspectives plutôt que décrire seulement",
+          "2": "communiquer avec plus d’autonomie et de précision à l’oral et à l’écrit"
+        },
+        "2": {
+          "0": "analyser un sujet sous plusieurs angles",
+          "1": "organiser logiquement affirmations, raisons et exemples",
+          "2": "répondre de façon pertinente aux avis différents"
+        },
+        "3": {
+          "0": "formuler un avis, une analyse et des solutions cohérentes",
+          "1": "exprimer l’opposition, la cause et la conséquence",
+          "2": "parler plus spontanément sans perdre le fil"
+        },
+        "4": {
+          "0": "évaluer des situations complexes et expliquer les solutions",
+          "1": "réunir les informations de différentes parties en une réponse",
+          "2": "corriger les faiblesses de précision, de structure et de vocabulaire"
+        },
+        "5": {
+          "0": "discuter de sujets abstraits ou professionnels avec des détails pertinents",
+          "1": "adapter le ton et le registre au contexte et au public",
+          "2": "défendre un avis en reconnaissant ses limites ou d’autres perspectives"
+        },
+        "6": {
+          "0": "structurer les tâches orales et écrites du B2 en conditions d’examen",
+          "1": "choisir des mots et structures plus précis sans perdre en fluidité",
+          "2": "relire et améliorer votre travail avant de le remettre"
+        }
+      },
+      "C1": {
+        "1": {
+          "0": "exprimer un avis nuancé sur des sujets complexes",
+          "1": "développer un argument avec un vocabulaire précis et des structures variées",
+          "2": "passer d’une simple opinion à une analyse étayée"
+        },
+        "2": {
+          "0": "analyser des questions sociales et culturelles sous plusieurs angles",
+          "1": "peser les arguments et nuancer les affirmations",
+          "2": "maintenir la cohésion et le registre dans une réponse longue"
+        },
+        "3": {
+          "0": "structurer vos productions formelles ou universitaires",
+          "1": "intégrer naturellement exemples, preuves et explications",
+          "2": "vous corriger sans rompre le fil de votre réponse"
+        },
+        "4": {
+          "0": "réagir avec souplesse à des sujets complexes inconnus",
+          "1": "reformuler, clarifier et nuancer vos idées",
+          "2": "garder un raisonnement cohérent dans les tâches exigeantes"
+        },
+        "5": {
+          "0": "synthétiser des idées, évaluer les positions et traiter les objections",
+          "1": "maîtriser le registre, les nuances et la précision dans des réponses longues",
+          "2": "produire des réponses autonomes et non stéréotypées"
+        },
+        "6": {
+          "0": "structurer des productions complexes dans des conditions d’examen",
+          "1": "choisir une langue précise et naturelle sans perdre en fluidité",
+          "2": "réviser et renforcer votre réponse de façon autonome"
+        }
+      },
+      "fallback": {
+        "0": "réutiliser la langue de la semaine avec plus d’autonomie à l’oral et à l’écrit",
+        "1": "relier les idées au lieu de répéter des phrases modèles",
+        "2": "relire votre travail et corriger les erreurs importantes"
+      }
+    }
+  },
   "common": {
     "open": "Ouvrir",
     "minute_one": "{{formattedCount}} minute",

@@ -1,4 +1,347 @@
 {
+  "courseBookUi": {
+    "title": "Course Book",
+    "level": "Level",
+    "day": "Day {{day}}",
+    "dayWord": "Day",
+    "daysWord": "Days",
+    "course": "{{level}} course",
+    "next": "Next:",
+    "finished": "Course complete",
+    "passRate": "{{percent}}% passed",
+    "latest": "Latest: {{score}}/100",
+    "progress": "{{percent}}% complete",
+    "complete": "All required course work is complete.",
+    "sync": "Syncing progress…",
+    "continue": "Continue next assignment",
+    "submit": "Submit work",
+    "completed": "Completed",
+    "nextLesson": "Next lesson",
+    "mastery": "Mastery",
+    "back": "← Back to Campus",
+    "shown": "{{visible}} shown from {{total}}",
+    "chapter": "Chapter {{chapter}}",
+    "core": "{{count}} core chapters",
+    "lessons": "Lessons",
+    "youtube": "Subscribe on YouTube",
+    "filterLabel": "Course Book lesson filters",
+    "current": "Current",
+    "review": "Completed · tap to review",
+    "instruction": "Instruction:",
+    "awaitingScore": "Awaiting score",
+    "tutorMarked": "Tutor Marked Assignment",
+    "self": "Self-learning",
+    "open": "Open Lesson",
+    "search": "Search by day, topic, chapter or grammar point...",
+    "submitInBook": "Submit in the workbook",
+    "practice": "Self-practice · No submission",
+    "weekOutcome": "Week {{week}} outcome",
+    "weekIntro": "By the end of this week, you should be able to:",
+    "week": "Week {{week}}",
+    "filters": {
+      "all": "All lessons",
+      "next": "Next lesson",
+      "assignments": "Assignments",
+      "selfLearning": "Self-learning",
+      "available": "Available",
+      "toDo": "To complete",
+      "needsRevision": "Needs revision"
+    },
+    "status": {
+      "Not started": "Not started",
+      "In progress": "In progress",
+      "Passed": "Passed",
+      "Needs improvement": "Needs improvement",
+      "Submitted": "Submitted",
+      "Resubmitted": "Resubmitted",
+      "Complete": "Complete",
+      "Practice only": "Practice only",
+      "Self-marked complete": "Self-marked complete"
+    },
+    "testing": {
+      "title": "Developer testing access",
+      "level": "Testing level",
+      "levelAria": "Developer testing level",
+      "off": "Off · actual enrollment",
+      "professional": "Preview Professional German · All industries",
+      "help": "Choose a level to inspect its Course Book. Switch language using the existing course menu. Resets when you reload or change language.",
+      "active": "Testing {{level}}. No enrollment or billing changes. This is live content, not a submission sandbox; avoid submitting test work.",
+      "exit": "Exit testing",
+      "classClose": "Close class preview",
+      "classOpen": "Preview a class timetable",
+      "bioOpen": "Preview A1 biography",
+      "bioClose": "Close biography preview"
+    },
+    "sections": {
+      "orientation": {
+        "title": "Orientation"
+      },
+      "a1-1": {
+        "title": "A1.1 – Foundations"
+      },
+      "a1-2": {
+        "title": "A1.2 – Application and Readiness"
+      },
+      "a1-exam": {
+        "title": "A1 Final Mock"
+      },
+      "a2-1": {
+        "title": "A2.1 – Building Independence"
+      },
+      "a2-2": {
+        "title": "A2.2 – Independent Communication"
+      },
+      "a2-exam": {
+        "title": "A2 Mock Preview"
+      },
+      "b1-1": {
+        "title": "B1.1 – Independent Everyday Communication"
+      },
+      "b1-2": {
+        "title": "B1.2 – Connected Communication and Exam Readiness"
+      },
+      "b1-exam": {
+        "title": "B1 Exam Orientation"
+      },
+      "c1-1": {
+        "title": "C1.1 – Advanced Expression and Analysis"
+      },
+      "c1-2": {
+        "title": "C1.2 – Precision, Structure and Exam Readiness"
+      },
+      "b2-exam-preparation": {
+        "title": "B2 exam training"
+      }
+    },
+    "range": "Days {{first}}–{{last}}",
+    "sw": {
+      "title": "Kitabu cha Kozi ya Kiswahili",
+      "eyebrow": "Kiswahili {{level}} · Tutor guided",
+      "home": "← Falowen Home",
+      "receive": "Receive & Submit",
+      "published": "Published",
+      "reviewLessons": "Review lessons",
+      "continue": "Continue learning",
+      "submitted": "Published work submitted",
+      "notPublished": "Not published",
+      "review": "Tutor review",
+      "reviewed": "{{count}} reviewed",
+      "game": "Game",
+      "search": "Search by day, topic or chapter…",
+      "searchLabel": "Search lessons",
+      "guide": "Mwongozo",
+      "openDay": "Fungua Somo la {{day}}",
+      "openBook": "Open workbook",
+      "openPractice": "Open practice preview",
+      "coming": "Coming soon",
+      "preparing": "Coming soon · In preparation",
+      "previews": "Curriculum preview",
+      "counts": "{{shown}} shown from {{total}} {{level}} units · {{availability}}",
+      "availableCount": "{{count}} available",
+      "previewCount": "{{count}} practice previews",
+      "finished": "All currently published tutor assignments submitted; unpublished chapters are not yet complete.",
+      "b2Preview": "All 20 chapters are available for owner practice preview. No official assignments are open.",
+      "inPreparation": "Workbooks for this level are in preparation.",
+      "personal": "Personal progress is available in Campus.",
+      "failure": "Progress could not be loaded. Reopen this page to retry.",
+      "progress": "Kiswahili course progress",
+      "submittedProgress": "{{completed}} of {{total}} required assignments submitted · {{percent}}% complete",
+      "noAssignments": "No tutor assignments published for this level yet.",
+      "publishedNote": "{{count}} published tutor-marked workbooks. Unpublished lessons are curriculum previews.",
+      "activities": "Kiswahili course activities",
+      "gameLoading": "Inapakia mchezo…",
+      "noRevision": "No lessons currently need revision.",
+      "noMatch": "No lessons match your search or filter.",
+      "reviewPreview": "Tutor-review preview",
+      "badgeReviewed": "Reviewed",
+      "requestedRevision": "Tutor requested revisions",
+      "resubmit": "View feedback and resubmit",
+      "tutorReviewed": "Reviewed by your tutor",
+      "feedback": "View tutor feedback",
+      "dayComing": "Somo la {{day}} coming soon"
+    },
+    "locked": "🔒 Locked · Why?",
+    "lockedTitle": "Locked: {{title}}",
+    "notFound": "No lessons found",
+    "retrySearch": "Try another search word or choose a different filter.",
+    "practiceOnly": "Practice",
+    "included": "Included:",
+    "includes": "Included in this day: {{sections}}",
+    "music": "Music",
+    "grammar": "Grammar",
+    "reading": "Reading",
+    "listening": "Listening",
+    "speaking": "Speaking",
+    "writing": "Writing",
+    "reviewSubmit": "Review & Submit",
+    "part": "Part {{number}}",
+    "close": "Close",
+    "submitDialog": "{{level}} assignment submit",
+    "submitHeading": "Submit your workbook answers",
+    "submitGuidance": "Open the workbook for your lesson and use its Submit tab to hand in your answers. Falowen selects the assignment automatically.",
+    "outcomes": {
+      "A1": {
+        "1": {
+          "0": "greet people, introduce yourself and exchange basic personal information",
+          "1": "understand and answer very simple questions about yourself",
+          "2": "build short, correct sentences with the basic patterns you have learned"
+        },
+        "2": {
+          "0": "talk about familiar people, interests and everyday preferences",
+          "1": "ask and answer simple questions with greater confidence",
+          "2": "understand the main information in short everyday exchanges"
+        },
+        "3": {
+          "0": "handle basic time, date and daily-life communication",
+          "1": "combine familiar grammar to say what you can, want or need to do",
+          "2": "write short messages that communicate the essential information clearly"
+        },
+        "4": {
+          "0": "manage simple everyday situations such as requests, food and directions",
+          "1": "choose familiar sentence patterns more independently instead of copying models",
+          "2": "connect a few simple ideas when speaking or writing"
+        },
+        "5": {
+          "0": "communicate about common practical situations with less support",
+          "1": "combine the main A1 structures in short speaking and writing tasks",
+          "2": "complete basic A1-style tasks with clearer and more independent answers"
+        }
+      },
+      "A2": {
+        "1": {
+          "0": "give fuller answers about familiar situations and ask useful follow-up questions",
+          "1": "connect simple ideas instead of speaking only in isolated sentences",
+          "2": "understand short texts and conversations well enough to respond with relevant detail"
+        },
+        "2": {
+          "0": "describe experiences, people and situations with more detail",
+          "1": "compare options and explain simple reasons for your choices",
+          "2": "write connected paragraphs rather than separate basic sentences"
+        },
+        "3": {
+          "0": "express preferences, reasons and personal experiences more confidently",
+          "1": "use a wider range of sentence patterns while keeping your meaning clear",
+          "2": "speak for longer about familiar topics without depending on memorised answers"
+        },
+        "4": {
+          "0": "solve common everyday problems through requests, explanations and practical messages",
+          "1": "explain reasons, consequences and simple solutions in a connected way",
+          "2": "organise short spoken and written responses so another person can follow them easily"
+        },
+        "5": {
+          "0": "adapt your language to different everyday situations and communication partners",
+          "1": "notice and correct common grammar or word-order mistakes in your own work",
+          "2": "combine information from reading or listening when giving your own response"
+        },
+        "6": {
+          "0": "communicate more spontaneously about present, past and future situations",
+          "1": "produce longer answers with a clear beginning, development and ending",
+          "2": "show that you can work independently with the core skills needed to move toward B1"
+        }
+      },
+      "B1": {
+        "1": {
+          "0": "describe experiences, goals and opinions in connected language",
+          "1": "develop an answer with an idea, a reason and a relevant example",
+          "2": "write a structured personal text that goes beyond short isolated sentences"
+        },
+        "2": {
+          "0": "compare different options and explain advantages or disadvantages",
+          "1": "support your opinion with reasons instead of only stating what you think",
+          "2": "maintain a connected conversation on familiar everyday topics"
+        },
+        "3": {
+          "0": "discuss everyday issues and explain how they affect people",
+          "1": "use connectors and subordinate clauses to organise longer ideas",
+          "2": "give a clearer opinion with reasons, examples and consequences"
+        },
+        "4": {
+          "0": "explain causes, problems and possible solutions in a structured way",
+          "1": "handle more formal or goal-oriented communication with appropriate language",
+          "2": "organise speaking and writing into clear paragraphs or stages"
+        },
+        "5": {
+          "0": "respond to problems, choices and different viewpoints with relevant justification",
+          "1": "keep longer answers coherent by linking ideas across sentences",
+          "2": "adapt familiar grammar and vocabulary to new situations instead of repeating models"
+        },
+        "6": {
+          "0": "present a balanced viewpoint and respond to another perspective",
+          "1": "communicate independently across typical B1 speaking and writing tasks",
+          "2": "show exam-ready control of structure, clarity and self-correction"
+        }
+      },
+      "B2": {
+        "1": {
+          "0": "present a detailed viewpoint and support it with convincing reasons and examples",
+          "1": "compare perspectives rather than only describing a situation",
+          "2": "communicate with greater independence and precision in speaking and writing"
+        },
+        "2": {
+          "0": "analyse a social or everyday issue from more than one perspective",
+          "1": "organise an argument so that claims, reasons and examples follow logically",
+          "2": "respond meaningfully to opinions that differ from your own"
+        },
+        "3": {
+          "0": "produce coherent opinion, analysis and problem-solving responses",
+          "1": "use more advanced linking structures to show contrast, cause and consequence",
+          "2": "speak with greater spontaneity while keeping your argument organised"
+        },
+        "4": {
+          "0": "evaluate complex situations and propose well-explained solutions",
+          "1": "combine information from different parts of a task into one clear response",
+          "2": "identify and correct weaknesses in accuracy, structure and word choice"
+        },
+        "5": {
+          "0": "discuss more abstract or professional issues with relevant detail",
+          "1": "adapt tone and register to the situation and intended reader or listener",
+          "2": "defend a viewpoint while acknowledging limitations or alternative perspectives"
+        },
+        "6": {
+          "0": "deliver well-organised B2 speaking and writing under exam-style conditions",
+          "1": "choose more precise language and sentence structures without losing fluency",
+          "2": "review and improve your own work independently before submitting or finishing"
+        }
+      },
+      "C1": {
+        "1": {
+          "0": "express nuanced viewpoints on complex topics with clear reasoning",
+          "1": "use precise vocabulary and varied sentence structures to develop an argument",
+          "2": "move beyond simple opinion statements into well-supported analysis"
+        },
+        "2": {
+          "0": "analyse abstract social or cultural questions from several perspectives",
+          "1": "weigh arguments and qualify claims instead of presenting ideas as absolute",
+          "2": "maintain cohesion and an appropriate register across longer responses"
+        },
+        "3": {
+          "0": "produce structured formal or academic-style speaking and writing",
+          "1": "integrate examples, evidence and explanation naturally into your argument",
+          "2": "self-correct grammar and wording without weakening the flow of your response"
+        },
+        "4": {
+          "0": "respond flexibly to unfamiliar complex topics without relying on memorised language",
+          "1": "reformulate, clarify and qualify ideas when greater precision is needed",
+          "2": "maintain a coherent line of reasoning even when the task becomes demanding"
+        },
+        "5": {
+          "0": "synthesise ideas, evaluate competing positions and address counterarguments",
+          "1": "control register, nuance and precision across extended communication",
+          "2": "produce independent responses that sound purposeful rather than formulaic"
+        },
+        "6": {
+          "0": "perform complex exam-style speaking and writing with strong organisation",
+          "1": "select precise and natural language while maintaining fluency",
+          "2": "edit, refine and strengthen your own response independently before finalising it"
+        }
+      },
+      "fallback": {
+        "0": "use this week's language more independently in your own speaking and writing",
+        "1": "connect your ideas clearly instead of relying on isolated model sentences",
+        "2": "review your own work and correct important mistakes before moving on"
+      }
+    }
+  },
   "common": {
     "open": "Open",
     "minute_one": "{{formattedCount}} minute",

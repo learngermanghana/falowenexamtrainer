@@ -21,7 +21,7 @@ const findNextCourseCard = (root = document) => {
 
 const findYouTubeWrapper = (root = document) => {
   if (!root?.querySelectorAll) return null;
-  const subscribeLink = Array.from(root.querySelectorAll("a")).find(
+  const subscribeLink = root.querySelector('[data-course-book-subscribe="true"] a') || Array.from(root.querySelectorAll("a")).find(
     (anchor) => normalizeText(anchor.textContent) === "subscribe on youtube"
   );
   return subscribeLink?.parentElement || null;

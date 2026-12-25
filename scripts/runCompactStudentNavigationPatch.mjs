@@ -43,7 +43,7 @@ if (!source.includes('className="course-book-back-to-campus"')) {
   }
   source = source.replace(
     heroActionsAnchor,
-    `${heroActionsAnchor}\n                <button\n                  type="button"\n                  className="course-book-back-to-campus"\n                  style={{ ...styles.secondaryButton, minHeight: 44, background: "#ffffff", fontWeight: 800 }}\n                  onClick={() => navigate("/")}\n                >\n                  ← Back to Campus\n                </button>`,
+    `${heroActionsAnchor}\n                <button\n                  type="button"\n                  className="course-book-back-to-campus"\n                  style={{ ...styles.secondaryButton, minHeight: 44, background: "#ffffff", fontWeight: 800 }}\n                  onClick={() => navigate("/")}\n                >\n                  {t("courseBookUi.back", { defaultValue: "← Back to Campus" })}\n                </button>`,
   );
 }
 

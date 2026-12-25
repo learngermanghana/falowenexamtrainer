@@ -316,6 +316,354 @@
       "helper": "Verfolge deine Anwesenheitsserie, behalte die nächsten Kurstermine im Blick und prüfe den Kalender, damit du keine Stunde verpasst."
     }
   },
+  "courseBookUi": {
+    "current": "Aktuell",
+    "title": "Kursbuch",
+    "level": "Niveau",
+    "submit": "Aufgabe abgeben",
+    "completed": "Abgeschlossen",
+    "nextLesson": "Nächste Lektion",
+    "mastery": "Bestehensquote",
+    "back": "← Zurück zum Campus",
+    "day": "Tag {{day}}",
+    "daysWord": "Tage",
+    "dayWord": "Tag",
+    "course": "{{level}}-Kurs",
+    "next": "Als Nächstes:",
+    "finished": "Kurs abgeschlossen",
+    "passRate": "{{percent}} % bestanden",
+    "latest": "Zuletzt: {{score}}/100",
+    "progress": "{{percent}} % abgeschlossen",
+    "complete": "Alle Pflichtaufgaben für diesen Kurs sind erledigt.",
+    "sync": "Fortschritt wird synchronisiert …",
+    "continue": "Nächste Aufgabe bearbeiten",
+    "shown": "{{visible}} von {{total}} angezeigt",
+    "chapter": "Kapitel {{chapter}}",
+    "core": "{{count}} Hauptkapitel",
+    "lessons": "Lektionen",
+    "youtube": "Auf YouTube abonnieren",
+    "filterLabel": "Lektionen im Kursbuch filtern",
+    "review": "Abgeschlossen · zur Wiederholung öffnen",
+    "instruction": "Anleitung:",
+    "awaitingScore": "Bewertung ausstehend",
+    "tutorMarked": "Von der Lehrkraft bewertete Aufgabe",
+    "self": "Selbstlernen",
+    "open": "Lektion öffnen",
+    "search": "Nach Tag, Thema, Kapitel oder Grammatik suchen …",
+    "submitInBook": "Im Arbeitsbuch abgeben",
+    "practice": "Selbstübung · keine Abgabe",
+    "weekOutcome": "Lernziel für Woche {{week}}",
+    "weekIntro": "Am Ende dieser Woche kannst du:",
+    "filters": {
+      "all": "Alle Lektionen",
+      "next": "Nächste Lektion",
+      "assignments": "Aufgaben",
+      "selfLearning": "Selbstlernen",
+      "available": "Verfügbar",
+      "toDo": "Zu erledigen",
+      "needsRevision": "Überarbeitung nötig"
+    },
+    "testing": {
+      "title": "Entwickler-Testzugang",
+      "level": "Testniveau",
+      "levelAria": "Testniveau für Entwickler",
+      "off": "Aus · tatsächliche Kurseinschreibung",
+      "professional": "Berufsdeutsch ansehen · alle Branchen",
+      "help": "Wähle ein Niveau aus, um das Kursbuch anzusehen. Die Kurssprache kannst du im Kursmenü ändern. Beim Neuladen oder Sprachwechsel wird die Vorschau zurückgesetzt.",
+      "active": "Testniveau {{level}}. Einschreibung und Abrechnung bleiben unverändert. Das sind echte Kursinhalte. Bitte reiche keine Testaufgaben ein.",
+      "exit": "Testmodus verlassen",
+      "classClose": "Stundenplanvorschau schließen",
+      "classOpen": "Stundenplan ansehen",
+      "bioOpen": "A1-Biografie ansehen",
+      "bioClose": "Biografievorschau schließen"
+    },
+    "sections": {
+      "a2-1": {
+        "title": "A2.1 – Selbstständiger kommunizieren",
+        "days": "Tage 1–14"
+      },
+      "a2-2": {
+        "title": "A2.2 – Selbstständig kommunizieren",
+        "days": "Tage 15–28",
+        "introTitle": "Willkommen in A2.2",
+        "intro": "Baue auf A2.1 auf und übe, in Alltagssituationen selbstständig zu kommunizieren."
+      },
+      "a2-exam": {
+        "title": "Vorschau auf die A2-Modellprüfung",
+        "days": "Tag 29"
+      },
+      "orientation": {
+        "title": "Einführung"
+      },
+      "a1-1": {
+        "title": "A1.1 – Grundlagen"
+      },
+      "a1-2": {
+        "title": "A1.2 – Anwenden und Vorbereiten"
+      },
+      "a1-exam": {
+        "title": "A1-Abschlussmodellprüfung"
+      },
+      "b1-1": {
+        "title": "B1.1 – Selbstständig im Alltag kommunizieren"
+      },
+      "b1-2": {
+        "title": "B1.2 – Zusammenhängend kommunizieren und die Prüfung vorbereiten"
+      },
+      "b1-exam": {
+        "title": "Einführung in die B1-Prüfung"
+      },
+      "c1-1": {
+        "title": "C1.1 – Differenzierter Ausdruck und Analyse"
+      },
+      "c1-2": {
+        "title": "C1.2 – Präzision, Struktur und Prüfungsvorbereitung"
+      },
+      "b2-exam-preparation": {
+        "title": "B2-Prüfungstraining"
+      }
+    },
+    "status": {
+      "Not started": "Nicht begonnen",
+      "In progress": "In Bearbeitung",
+      "Passed": "Bestanden",
+      "Needs improvement": "Übungsbedarf",
+      "Submitted": "Eingereicht",
+      "Resubmitted": "Erneut eingereicht",
+      "Complete": "Abgeschlossen",
+      "Practice only": "Nur zur Übung",
+      "Self-marked complete": "Selbst als erledigt markiert"
+    },
+    "outcomes": {
+      "A2": {
+        "1": {
+          "0": "ausführlicher über vertraute Situationen sprechen und gezielt nachfragen",
+          "1": "einfache Gedanken miteinander verknüpfen, statt nur einzelne Sätze zu sagen",
+          "2": "kurze Texte und Gespräche so gut verstehen, dass du mit passenden Einzelheiten antworten kannst"
+        },
+        "2": {
+          "0": "Erlebnisse, Personen und Situationen genauer beschreiben",
+          "1": "Möglichkeiten vergleichen und deine Wahl einfach begründen",
+          "2": "zusammenhängende Absätze statt einzelner einfacher Sätze schreiben"
+        },
+        "3": {
+          "0": "Vorlieben, Gründe und persönliche Erfahrungen sicherer ausdrücken",
+          "1": "mehr Satzmuster verwenden und dich dabei klar ausdrücken",
+          "2": "länger über vertraute Themen sprechen, ohne Antworten auswendig zu lernen"
+        },
+        "4": {
+          "0": "alltägliche Probleme mit Bitten, Erklärungen und praktischen Nachrichten lösen",
+          "1": "Gründe, Folgen und einfache Lösungen verständlich miteinander verknüpfen",
+          "2": "kurze mündliche und schriftliche Antworten klar gliedern"
+        },
+        "5": {
+          "0": "deine Sprache an verschiedene Alltagssituationen und Gesprächspartner anpassen",
+          "1": "häufige Grammatik- und Satzbaufehler in deinen eigenen Texten erkennen und verbessern",
+          "2": "Informationen aus Lese- oder Hörtexten in deiner eigenen Antwort verbinden"
+        },
+        "6": {
+          "0": "spontaner über gegenwärtige, vergangene und zukünftige Situationen sprechen",
+          "1": "längere Antworten mit einem klaren Anfang, Hauptteil und Schluss formulieren",
+          "2": "die wichtigsten Fertigkeiten für den Übergang zu B1 selbstständig anwenden"
+        }
+      },
+      "A1": {
+        "1": {
+          "0": "Menschen begrüßen, dich vorstellen und persönliche Angaben austauschen",
+          "1": "sehr einfache Fragen zu deiner Person verstehen und beantworten",
+          "2": "kurze, korrekte Sätze mit bekannten Mustern bilden"
+        },
+        "2": {
+          "0": "über vertraute Personen, Interessen und Vorlieben sprechen",
+          "1": "einfache Fragen sicherer stellen und beantworten",
+          "2": "das Wichtigste in kurzen Alltagsgesprächen verstehen"
+        },
+        "3": {
+          "0": "dich über Uhrzeiten, Daten und den Alltag verständigen",
+          "1": "sagen, was du tun kannst, willst oder musst",
+          "2": "kurze Nachrichten mit den wichtigsten Informationen schreiben"
+        },
+        "4": {
+          "0": "einfache Alltagssituationen wie Bitten, Essen und Wegbeschreibungen meistern",
+          "1": "vertraute Satzmuster selbstständiger auswählen",
+          "2": "beim Sprechen oder Schreiben einige einfache Gedanken verbinden"
+        },
+        "5": {
+          "0": "dich in typischen Situationen mit weniger Hilfe verständigen",
+          "1": "die wichtigsten A1-Strukturen in kurzen Aufgaben anwenden",
+          "2": "A1-Aufgaben klarer und selbstständiger lösen"
+        }
+      },
+      "B1": {
+        "1": {
+          "0": "Erfahrungen, Ziele und Meinungen zusammenhängend beschreiben",
+          "1": "eine Aussage mit Grund und Beispiel entwickeln",
+          "2": "einen strukturierten persönlichen Text schreiben"
+        },
+        "2": {
+          "0": "Möglichkeiten und ihre Vor- und Nachteile vergleichen",
+          "1": "deine Meinung begründen",
+          "2": "ein zusammenhängendes Gespräch über vertraute Themen führen"
+        },
+        "3": {
+          "0": "Alltagsprobleme und ihre Auswirkungen erläutern",
+          "1": "längere Gedanken mit Konnektoren und Nebensätzen ordnen",
+          "2": "eine Meinung mit Gründen, Beispielen und Folgen erklären"
+        },
+        "4": {
+          "0": "Ursachen, Probleme und mögliche Lösungen gegliedert erklären",
+          "1": "in formellen oder zielgerichteten Situationen angemessen kommunizieren",
+          "2": "mündliche und schriftliche Beiträge klar gliedern"
+        },
+        "5": {
+          "0": "Reaktionen auf Probleme, Entscheidungen und Standpunkte begründen",
+          "1": "längere Antworten logisch verbinden",
+          "2": "bekannte Grammatik und Wörter auf neue Situationen übertragen"
+        },
+        "6": {
+          "0": "eine ausgewogene Sicht darstellen und auf andere eingehen",
+          "1": "B1-Sprech- und Schreibaufgaben selbstständig lösen",
+          "2": "prüfungsreife Struktur, Klarheit und Selbstkorrektur zeigen"
+        }
+      },
+      "B2": {
+        "1": {
+          "0": "einen Standpunkt mit überzeugenden Gründen und Beispielen vertreten",
+          "1": "Perspektiven vergleichen, statt nur zu beschreiben",
+          "2": "mündlich und schriftlich selbstständiger und präziser kommunizieren"
+        },
+        "2": {
+          "0": "ein Thema aus mehreren Perspektiven analysieren",
+          "1": "Behauptungen, Gründe und Beispiele logisch ordnen",
+          "2": "auf abweichende Meinungen sachlich eingehen"
+        },
+        "3": {
+          "0": "zusammenhängend Stellung nehmen, analysieren und Lösungen erläutern",
+          "1": "Gegensätze, Ursachen und Folgen sprachlich verbinden",
+          "2": "spontaner sprechen, ohne den Aufbau zu verlieren"
+        },
+        "4": {
+          "0": "komplexe Situationen beurteilen und Lösungen begründen",
+          "1": "Informationen aus Aufgabenteilen zu einer Antwort verbinden",
+          "2": "Fehler bei Korrektheit, Struktur und Wortwahl verbessern"
+        },
+        "5": {
+          "0": "abstrakte oder berufliche Themen mit passenden Details diskutieren",
+          "1": "Ton und Register der Situation und den Adressaten anpassen",
+          "2": "einen Standpunkt vertreten und seine Grenzen anerkennen"
+        },
+        "6": {
+          "0": "mündliche und schriftliche B2-Aufgaben unter Prüfungsbedingungen strukturieren",
+          "1": "präzisere Wörter und Satzmuster flüssig verwenden",
+          "2": "eigene Arbeiten vor der Abgabe selbstständig verbessern"
+        }
+      },
+      "C1": {
+        "1": {
+          "0": "differenzierte Ansichten zu komplexen Themen begründen",
+          "1": "ein Argument mit präzisem Wortschatz und variablen Satzstrukturen entwickeln",
+          "2": "über eine bloße Meinungsäußerung hinaus fundiert analysieren"
+        },
+        "2": {
+          "0": "abstrakte gesellschaftliche und kulturelle Fragen aus mehreren Perspektiven analysieren",
+          "1": "Argumente abwägen und Aussagen einschränken",
+          "2": "Kohärenz und passendes Register in langen Antworten wahren"
+        },
+        "3": {
+          "0": "formelle oder akademische Beiträge klar strukturieren",
+          "1": "Beispiele, Belege und Erklärungen flüssig einbauen",
+          "2": "Grammatik und Formulierungen korrigieren, ohne den Gedankenfluss zu unterbrechen"
+        },
+        "4": {
+          "0": "auf unbekannte komplexe Themen flexibel reagieren",
+          "1": "Gedanken für mehr Präzision umformulieren und erläutern",
+          "2": "auch bei anspruchsvollen Aufgaben eine schlüssige Argumentation beibehalten"
+        },
+        "5": {
+          "0": "Ideen zusammenführen, Positionen prüfen und Gegenargumente behandeln",
+          "1": "Register, Nuancen und Genauigkeit in längeren Beiträgen steuern",
+          "2": "eigenständige Antworten ohne Schablonensprache formulieren"
+        },
+        "6": {
+          "0": "anspruchsvolle Prüfungsaufgaben mündlich und schriftlich klar aufbauen",
+          "1": "eine präzise, natürliche Sprache flüssig verwenden",
+          "2": "eigene Antworten selbstständig redigieren und stärken"
+        }
+      },
+      "fallback": {
+        "0": "die Sprache dieser Woche selbstständiger beim Sprechen und Schreiben verwenden",
+        "1": "Gedanken klar verbinden, statt nur Mustersätze zu wiederholen",
+        "2": "deine Arbeit prüfen und wichtige Fehler korrigieren"
+      }
+    },
+    "week": "Woche {{week}}",
+    "range": "Tage {{first}}–{{last}}",
+    "sw": {
+      "title": "Kiswahili-Kursbuch",
+      "eyebrow": "Kiswahili {{level}} · Mit Lehrkraft",
+      "home": "← Zur Falowen-Startseite",
+      "receive": "Aufgabe holen und abgeben",
+      "published": "Veröffentlicht",
+      "reviewLessons": "Lektionen wiederholen",
+      "continue": "Weiterlernen",
+      "submitted": "Veröffentlichte Aufgaben abgegeben",
+      "notPublished": "Nicht veröffentlicht",
+      "review": "Bewertung durch die Lehrkraft",
+      "reviewed": "{{count}} bewertet",
+      "game": "Spiel",
+      "search": "Nach Tag, Thema oder Kapitel suchen …",
+      "searchLabel": "Lektionen suchen",
+      "guide": "Leitfaden",
+      "openDay": "Lektion {{day}} öffnen",
+      "openBook": "Arbeitsbuch öffnen",
+      "openPractice": "Übungsvorschau öffnen",
+      "coming": "Demnächst",
+      "preparing": "Demnächst · in Vorbereitung",
+      "previews": "Lehrplanvorschau",
+      "counts": "{{shown}} von {{total}} Einheiten in {{level}} angezeigt · {{availability}}",
+      "availableCount": "{{count}} verfügbar",
+      "previewCount": "{{count}} Übungsvorschauen",
+      "finished": "Alle veröffentlichten bewerteten Aufgaben wurden abgegeben. Unveröffentlichte Kapitel sind noch nicht abgeschlossen.",
+      "b2Preview": "Alle 20 Kapitel stehen zur Übungsvorschau zur Verfügung. Es gibt keine offenen offiziellen Aufgaben.",
+      "inPreparation": "Die Arbeitsbücher für dieses Niveau werden vorbereitet.",
+      "personal": "Den persönlichen Fortschritt findest du im Campus.",
+      "failure": "Der Fortschritt konnte nicht geladen werden. Öffne diese Seite erneut.",
+      "progress": "Fortschritt im Kiswahili-Kurs",
+      "submittedProgress": "{{completed}} von {{total}} Pflichtaufgaben abgegeben · {{percent}} % abgeschlossen",
+      "noAssignments": "Für dieses Niveau wurden noch keine bewerteten Aufgaben veröffentlicht.",
+      "publishedNote": "{{count}} veröffentlichte Arbeitsbücher mit Bewertung. Unveröffentlichte Lektionen sind eine Lehrplanvorschau.",
+      "activities": "Aktivitäten im Kiswahili-Kurs",
+      "gameLoading": "Spiel wird geladen …",
+      "noRevision": "Derzeit sind keine Überarbeitungen nötig.",
+      "noMatch": "Keine Lektionen passen zur Suche oder zum Filter.",
+      "reviewPreview": "Vorschau zur Bewertung",
+      "badgeReviewed": "Bewertet",
+      "requestedRevision": "Die Lehrkraft bittet um Überarbeitung",
+      "resubmit": "Rückmeldung ansehen und erneut abgeben",
+      "tutorReviewed": "Von deiner Lehrkraft bewertet",
+      "feedback": "Rückmeldung der Lehrkraft ansehen",
+      "dayComing": "Lektion {{day}} folgt demnächst"
+    },
+    "locked": "🔒 Gesperrt · Warum?",
+    "lockedTitle": "Gesperrt: {{title}}",
+    "notFound": "Keine Lektionen gefunden",
+    "retrySearch": "Versuche einen anderen Suchbegriff oder Filter.",
+    "practiceOnly": "Übung",
+    "included": "Enthalten:",
+    "includes": "In dieser Lektion: {{sections}}",
+    "music": "Musik",
+    "grammar": "Grammatik",
+    "reading": "Lesen",
+    "listening": "Hören",
+    "speaking": "Sprechen",
+    "writing": "Schreiben",
+    "reviewSubmit": "Prüfen und abgeben",
+    "part": "Teil {{number}}",
+    "close": "Schließen",
+    "submitDialog": "Aufgabe für {{level}} abgeben",
+    "submitHeading": "Antworten aus dem Arbeitsbuch abgeben",
+    "submitGuidance": "Öffne das Arbeitsbuch der Lektion und gib die Antworten unter „Abgeben“ ab. Falowen wählt die richtige Aufgabe automatisch aus."
+  },
   "courseTab": {
     "instructionLabel": "Anleitung",
     "title": "Kursbuch",

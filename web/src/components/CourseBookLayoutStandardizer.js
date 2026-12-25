@@ -29,6 +29,8 @@ const hideElement = (element) => {
 };
 
 const findCourseBookHero = (root = document) => {
+  const structuredHero = root?.querySelector?.(".course-book-hero");
+  if (structuredHero) return structuredHero;
   if (!root?.querySelectorAll) return null;
   const heading = Array.from(root.querySelectorAll("h1, h2, h3")).find(
     (element) => normalizeText(element.textContent) === "course book",
@@ -45,6 +47,7 @@ const readSelectedCourseLevel = (hero) => {
 
 const isDayZeroLessonCard = (article) => {
   if (!article?.querySelectorAll) return false;
+  if (article.hasAttribute("data-course-book-day")) return article.getAttribute("data-course-book-day") === "0";
   return Array.from(article.querySelectorAll("div, span, p")).some((element) =>
     /^day\s*0(?:\s|$)/i.test(String(element.textContent || "").trim()),
   );
@@ -98,11 +101,9 @@ export const hidePinnedDayZeroLessonCards = (root = document) => {
 
 const compactCourseBookBanner = (root = document) => {
   if (normalizePath(window.location.pathname) !== "/campus/course") return;
-  const heading = Array.from(root.querySelectorAll("h2")).find(
-    (element) => normalizeText(element.textContent) === "course book",
-  );
-  const hero = heading?.closest("section");
-  if (!hero) return;
+  const hero = findCourseBookHero(root);
+  const heading = hero?.querySelector("h2");
+  if (!heading) return;
 
   hero.setAttribute("data-compact-course-book-banner", "true");
   Object.assign(hero.style, {
