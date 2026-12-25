@@ -92,6 +92,8 @@ const StudyBuddyBar = ({ studentProfile }) => {
   const chatEndRef = useRef(null);
   const launcherRef = useRef(null);
   const launcherDragRef = useRef(null);
+  const panelDragRef = useRef(null);
+  const [panelDock, setPanelDock] = useState("center");
   const suppressLauncherClickRef = useRef(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
   // Keep workbook content unobstructed until the student deliberately opens
@@ -715,6 +717,24 @@ const StudyBuddyBar = ({ studentProfile }) => {
     }
   }, [isHighContrast]);
 
+  const startPanelDrag = (event) => {
+    if (isCollapsed || !window.matchMedia?.("(min-width: 901px)").matches ||
+        event.button !== 0 || event.target.closest("button, a, input, select, textarea, [role=button]")) return;
+    panelDragRef.current = { id: event.pointerId, x: event.clientX };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const movePanelDrag = (event) => {
+    const drag = panelDragRef.current;
+    if (drag?.id !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (Math.abs(delta) >= 24) setPanelDock(delta < 0 ? "left" : "right");
+  };
+
+  const stopPanelDrag = (event) => {
+    if (panelDragRef.current?.id === event.pointerId) panelDragRef.current = null;
+  };
+
   if (isDismissed) {
     return renderStudyBuddyOverlay(
       <button
@@ -756,14 +776,35 @@ const StudyBuddyBar = ({ studentProfile }) => {
       className={`study-buddy-bar${isCollapsed ? " is-collapsed" : ""}${
         isHighContrast ? " is-high-contrast" : ""
       }`}
+      data-study-buddy-dock={isCollapsed ? "center" : panelDock}
       aria-label={t("studyBuddy.ariaLabel")}
     >
       <div className="study-buddy-inner">
-        <div className="study-buddy-header">
+        <div className="study-buddy-header"
+          onPointerDown={startPanelDrag}
+          onPointerMove={movePanelDrag}
+          onPointerUp={stopPanelDrag}
+          onPointerCancel={stopPanelDrag}
+          onLostPointerCapture={stopPanelDrag}
+        >
           <div>
             <div className="study-buddy-title">{t("studyBuddy.title")}</div>
             <div className="study-buddy-subtitle">{t("studyBuddy.subtitle")}</div>
           </div>
+          {!isCollapsed && (
+            <div className="study-buddy-dock-controls" role="group" aria-label="Move Study Buddy">
+              {[
+                ["left", "Dock left", "←"],
+                ["center", "Reset position", "↔"],
+                ["right", "Dock right", "→"],
+              ].map(([position, label, icon]) => (
+                <button key={position} className="study-buddy-toggle" type="button"
+                  aria-label={label} title={label} aria-pressed={panelDock === position}
+                  onClick={() => setPanelDock(position)}
+                >{icon}</button>
+              ))}
+            </div>
+          )}
           <div className="study-buddy-buttons">
             <button
               className="study-buddy-toggle"
