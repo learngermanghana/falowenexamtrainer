@@ -1009,7 +1009,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             <div data-a1-coursebook-hero-header="true" style={courseBookStyles.heroHeader}>
               <div>
                 <p style={courseBookStyles.heroEyebrow}>{selectedCourseLevel || "Course"} learning journey</p>
-                <h2 style={courseBookStyles.heroTitle}>Course Book</h2>
+                <h2 style={courseBookStyles.heroTitle}>{t("courseBookUi.title", { defaultValue: "Course Book" })}</h2>
                 <p style={courseBookStyles.heroText}>
                   {isC2CourseBook
                     ? "Follow the 28-day C2 rotation. Grammar/Learn and the daily main skill sync automatically across your devices."

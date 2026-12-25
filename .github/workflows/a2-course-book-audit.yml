@@ -56,7 +56,7 @@ jobs:
         env:
           CI: true
         run: >-
-          npx jest --runInBand --runTestsByPath
+          npm run test:ci -- --runTestsByPath
           src/__tests__/A2CourseTabSections.test.js
           src/data/a2Day1CourseBookAudit.test.js
           src/data/a2Days1To12CourseBookAudit.test.js

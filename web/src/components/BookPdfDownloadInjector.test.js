@@ -102,7 +102,7 @@ describe("BookPdfDownloadInjector helpers", () => {
     expect(teacherVideo).toHaveAttribute("href", expect.stringContaining("peuEAMRsFKI"));
     expect(screen.getByRole("link", { name: /Watch grammar explanation.*AI grammar video/i })).toHaveAttribute(
       "href",
-      expect.stringContaining("qWy7yMgwmvQ")
+      expect.stringContaining("EmIKYHMg_NI")
     );
     expect(screen.getByLabelText("Lesson position")).toHaveTextContent("Day 14 of 28");
     expect(screen.queryByRole("progressbar", { name: "Course progress" })).not.toBeInTheDocument();
@@ -197,7 +197,7 @@ it("shows the configured A2 Day 4 AI grammar preview alongside the teacher previ
 });
 
 it.each([
-  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "Part 3.", "reading task."],
+  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "Parts 2 and 3.", "writing and reading tasks."],
   ["B1", 1, "/campus/course/lesson/B1/1?view=workbook", "Parts 2, 3, and 4.", "writing, reading, and listening tasks."],
 ])("explains %s Day %s in plain English using the actual required parts", (level, day, path, parts, tasks) => {
   render(<MemoryRouter initialEntries={[path]}>
@@ -214,7 +214,7 @@ it.each([
 });
 
 it.each([
-  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "qWy7yMgwmvQ"],
+  ["A2", 14, "/campus/course/a2-day-14-beruf-und-karriere-workbook", "EmIKYHMg_NI"],
   ["B1", 1, "/campus/course/lesson/B1/1", "vStrXxfGBEs"],
 ])("groups %s Day %s book and videos above the tabs without duplicating Overview", (level, day, path, videoId) => {
   for (const view of ["overview", "sprechen", "lesen", "submit", "game", "references"]) {
