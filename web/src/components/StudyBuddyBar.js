@@ -90,6 +90,8 @@ const StudyBuddyBar = ({ studentProfile }) => {
   const locale = i18n.language;
   const quickQuestionInputRef = useRef(null);
   const chatEndRef = useRef(null);
+  const chatErrorRef = useRef(null);
+  const replyInFlightRef = useRef(false);
   const launcherRef = useRef(null);
   const launcherDragRef = useRef(null);
   const panelDragRef = useRef(null);
@@ -258,9 +260,13 @@ const StudyBuddyBar = ({ studentProfile }) => {
   }, [historyLevel, idToken]);
 
   useEffect(() => {
-    if (!conversationHistory.length && !isReplyLoading) return;
-    window.setTimeout(() => chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
-  }, [conversationHistory, isReplyLoading]);
+    if (isCollapsed || (!conversationHistory.length && !isReplyLoading && !quickReplyError)) return;
+    const timer = window.setTimeout(() => {
+      const target = quickReplyError ? chatErrorRef.current : chatEndRef.current;
+      target?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [isCollapsed, conversationHistory, isReplyLoading, quickReplyError]);
 
   const examDaysLeft = useMemo(() => {
     const examDateMs = toDateMs(
@@ -513,7 +519,9 @@ const StudyBuddyBar = ({ studentProfile }) => {
   const submitQuickQuestion = useCallback(
     async (question) => {
       const trimmed = question.trim();
-      if (!trimmed) return;
+      if (!trimmed || replyInFlightRef.current) return;
+      replyInFlightRef.current = true;
+      setIsCollapsed(false);
       const priorHistory = readStudyBuddyConversationHistory({ idToken, level: historyLevel });
       setConversationHistory([...priorHistory, { role: "user", content: trimmed }]);
       setQuestionInput("");
@@ -521,7 +529,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
       setQuickReply("");
       setQuickReplyError("");
       try {
-        await logStudyBuddyUsage({
+        void logStudyBuddyUsage({
           event: "quick_question",
           studentCode,
           studentEmail,
@@ -530,7 +538,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
           userId: user?.uid || null,
           level: resolvedLevel,
           questionLength: trimmed.length,
-        });
+        }).catch((error) => console.warn("Study Buddy usage logging failed", error));
         const response = await requestStudyBuddyReply({
           message: trimmed,
           level: historyLevel,
@@ -538,7 +546,11 @@ const StudyBuddyBar = ({ studentProfile }) => {
         });
         setQuickReply(response?.reply || "");
         if (response?.reply) {
-          setConversationHistory(readStudyBuddyConversationHistory({ idToken, level: historyLevel }));
+          setConversationHistory([
+            ...priorHistory,
+            { role: "user", content: trimmed },
+            { role: "assistant", content: response.reply },
+          ]);
           trackStudyBuddyEvent("quick_question_reply", { questionLength: trimmed.length, replyLength: response.reply.length });
           triggerInteractionFeedback({ sound: "success" });
         } else {
@@ -550,6 +562,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
         setQuickReplyError(error?.message || t("studyBuddy.qa.error"));
         triggerInteractionFeedback({ sound: "error" });
       } finally {
+        replyInFlightRef.current = false;
         setIsReplyLoading(false);
       }
     },
@@ -929,7 +942,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
               <p className="study-buddy-qa-helper">{t("studyBuddy.qa.helper")}</p>
             </div>
             {quickReplyError ? (
-              <p className="study-buddy-qa-response study-buddy-chat-error" aria-live="polite">
+              <p ref={chatErrorRef} className="study-buddy-qa-response study-buddy-chat-error" aria-live="polite">
                 {quickReplyError}
               </p>
             ) : null}

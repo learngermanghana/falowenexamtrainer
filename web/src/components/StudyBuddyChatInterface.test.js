@@ -18,6 +18,20 @@ describe("Study Buddy chat interface", () => {
     expect(componentSource).toContain("createPortal(node, document.body)");
   });
 
+  test("expands the compact chat and prevents duplicate requests before awaiting a reply", () => {
+    const submit = componentSource.slice(
+      componentSource.indexOf("const submitQuickQuestion"),
+      componentSource.indexOf("const startNewConversation"),
+    );
+    expect(submit).toMatch(/if \(!trimmed \|\| replyInFlightRef\.current\) return;/);
+    expect(submit.indexOf("setIsCollapsed(false)")).toBeGreaterThan(0);
+    expect(submit.indexOf("setIsCollapsed(false)")).toBeLessThan(submit.indexOf("await requestStudyBuddyReply"));
+    expect(submit).toContain('role: "assistant", content: response.reply');
+    expect(submit).toContain("replyInFlightRef.current = false");
+    expect(submit).not.toContain("await logStudyBuddyUsage");
+    expect(componentSource).toContain("quickReplyError ? chatErrorRef.current : chatEndRef.current");
+  });
+
   test("styles user and assistant messages separately", () => {
     expect(chatCssSource).toContain("study-buddy-chat-row--user");
     expect(chatCssSource).toContain("study-buddy-chat-row--assistant");
