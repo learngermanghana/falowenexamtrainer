@@ -72,10 +72,18 @@ describe("B2 unified C2-style course structure", () => {
     expect(Object.keys(B2_LISTENING_PRACTICE).map(Number)).toEqual([2, 6, 10, 14, 18, 22, 26]);
 
     const day2 = B2_LISTENING_PRACTICE[2];
-    expect(day2.audioKey).toBe("b2/day-02/day.02.m4a");
+    expect(day2.audioKey).toBe("b2/day-02/Falowen-B2-Tag-02-Hoeren.mp3");
     expect(day2.audioUrl).toBeUndefined();
     expect(Array.isArray(day2.transcript)).toBe(true);
-    expect(day2.transcript.length).toBeGreaterThanOrEqual(10);
+    expect(day2.transcript).toHaveLength(9);
+    expect(day2.answerVersion).toBe("recyclingDialogue20261225");
+    expect(day2.questions.map(({ answerIndex }) => answerIndex)).toEqual([1, 0, 2, 0, 1]);
+    expect(page).toContain("progress[answerField]");
+    expect(page).toContain("progress[firstAttemptField]");
+    for (const question of day2.questions) {
+      const evidence = question.explanation.match(/„(.+)“/)[1];
+      expect(day2.transcript.join(" ")).toContain(evidence);
+    }
     expect(day2.vocabulary).toHaveLength(8);
     expect(day2.questions).toHaveLength(5);
 
@@ -92,7 +100,7 @@ describe("B2 unified C2-style course structure", () => {
 
     [day2, day6].forEach((practice) => {
       practice.questions.forEach((question) => {
-        expect(question.options).toHaveLength(4);
+        expect(question.options).toHaveLength(practice === day2 ? 3 : 4);
         expect(Number.isInteger(question.answerIndex)).toBe(true);
         expect(question.explanation.length).toBeGreaterThan(20);
       });
