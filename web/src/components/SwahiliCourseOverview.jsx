@@ -1,4 +1,6 @@
 import React, { lazy, Suspense, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "../i18n";
 import { useSwahiliProgress } from "../hooks/useSwahiliProgress";
 import { Link } from "react-router-dom";
 import { SWAHILI_LEVELS, summarizeSwahiliLevel } from "../data/swahili/curriculumRegistry";
@@ -26,6 +28,10 @@ const FILTERS = [
 ];
 
 export default function SwahiliCourseOverview({ basePath, preview, uid, assignedLevel, testingLevel = "" }) {
+  const { t } = useTranslation();
+  const ui = (key, options) => t("courseBookUi." + key, options);
+  const sw = (key, options) => ui("sw." + key, options);
+  const dayLabel = day => ui("day", { day });
   const levels = !preview && SWAHILI_LEVELS.includes(testingLevel) ? [testingLevel] : getAccessibleLevels(preview ? "A1" : assignedLevel, SWAHILI_LEVELS);
   const enrollment = normalizeCourseLevel(assignedLevel) || "A1";
   const defaultLevel = levels.at(-1);
@@ -50,7 +56,7 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
 
   const levelSelector = <CourseBookLevelSelector levels={levels} value={level} onChange={selectLevel} />;
 
-  const nextLabel = allSubmitted ? "Review lessons" : "Continue learning";
+  const nextLabel = allSubmitted ? sw("reviewLessons") : sw("continue");
   const lessonPath = lesson => basePath + lesson.route;
   const submitPath = lesson => lessonPath(lesson) + "?view=submit";
   const query = search.trim().toLowerCase();
@@ -62,14 +68,14 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
       (filter === "toDo" && published && !lesson.practiceOnly && (record?.submitted !== true || record.review?.status === "needs_revision")) ||
       (filter === "needsRevision" && published && record?.review?.status === "needs_revision");
     return matchesFilter &&
-      [`Day ${lesson.day}`, `Somo la ${lesson.day}`, lesson.title, lesson.objective, lesson.chapter, lesson.grammar]
+      [`Day ${lesson.day}`, `Somo la ${lesson.day}`, dayLabel(lesson.day), lesson.title, lesson.objective, lesson.chapter, lesson.grammar]
         .some((value) => String(value).toLowerCase().includes(query));
   });
   const metrics = [
-    ["Published", `${PUBLISHED.length}/${LESSONS.filter(lesson => lesson.day > 0).length}`],
-    ["Completed", submissionKnown && ASSIGNMENTS.length ? `${completed}/${ASSIGNMENTS.length}` : `—/${ASSIGNMENTS.length}`],
-    ["Next lesson", nextLabel === "Review lessons" ? "Published work submitted" : next ? `Somo la ${next.day}` : "Not published"],
-    ["Tutor review", submissionKnown ? `${reviewed} reviewed` : "—"],
+    [sw("published"), `${PUBLISHED.length}/${LESSONS.filter(lesson => lesson.day > 0).length}`],
+    [ui("completed"), submissionKnown && ASSIGNMENTS.length ? `${completed}/${ASSIGNMENTS.length}` : `—/${ASSIGNMENTS.length}`],
+    [ui("nextLesson"), allSubmitted ? sw("submitted") : next ? dayLabel(next.day) : sw("notPublished")],
+    [sw("review"), submissionKnown ? sw("reviewed", { count: reviewed }) : "—"],
   ];
 
   return (
@@ -78,15 +84,15 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
       <section className="course-book-hero course-book-hero--compact" style={book.hero}>
         <div data-a1-coursebook-hero-header="true" style={book.heroHeader}>
           <div className="course-book-hero-copy">
-            <p style={book.heroEyebrow}>Kiswahili {level} · Tutor guided</p>
-            <h2 style={book.heroTitle}>Kitabu cha Kozi ya Kiswahili</h2>
-            <p style={book.heroText}>{allSubmitted ? "All currently published tutor assignments submitted; unpublished chapters are not yet complete." : next ? <>Next: <strong>Somo la {next.day} · {next.title}</strong></> : b2PracticePreview ? "All 20 chapters are available for owner practice preview. No official assignments are open." : "Workbooks for this level are in preparation."}</p>
+            <p style={book.heroEyebrow}>{sw("eyebrow", { level })}</p>
+            <h2 style={book.heroTitle}>{sw("title")}</h2>
+            <p style={book.heroText}>{allSubmitted ? sw("finished") : next ? <>{ui("next")} <strong>{dayLabel(next.day)} · {next.title}</strong></> : b2PracticePreview ? sw("b2Preview") : sw("inPreparation")}</p>
           </div>
           <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={book.heroActions}>
             {levelSelector}
-            {!preview && <Link style={{ ...styles.secondaryButton, ...styles.primaryButtonLink, minHeight: 44 }} to="/">← Falowen Home</Link>}
+            {!preview && <Link style={{ ...styles.secondaryButton, ...styles.primaryButtonLink, minHeight: 44 }} to="/">{sw("home")}</Link>}
             {next && <Link className="course-book-continue-button" style={primaryLink} to={lessonPath(next)}>{nextLabel}</Link>}
-            {next?.required && <Link className="course-book-submit-secondary" style={{ ...styles.secondaryButton, ...styles.primaryButtonLink, minHeight: 44 }} to={submitPath(next)}>Receive &amp; Submit</Link>}
+            {next?.required && <Link className="course-book-submit-secondary" style={{ ...styles.secondaryButton, ...styles.primaryButtonLink, minHeight: 44 }} to={submitPath(next)}>{sw("receive")}</Link>}
           </div>
         </div>
         <div className="course-book-quick-stats" style={book.statGrid}>
@@ -99,93 +105,93 @@ export default function SwahiliCourseOverview({ basePath, preview, uid, assigned
         </div>
         <div style={{ display: "grid", gap: 8 }}>
           {percent !== null && (
-            <div role="progressbar" aria-label="Kiswahili course progress" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} style={book.progressShell}>
+            <div role="progressbar" aria-label={sw("progress")} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} style={book.progressShell}>
               <div style={{ ...book.progressFill, width: `${percent}%` }} />
             </div>
           )}
           <p style={{ ...book.heroText, fontSize: 13 }} role="status">
-            {!personal ? "Personal progress is available in Campus." : failed ? "Progress could not be loaded. Reopen this page to retry." : !records ? "Syncing progress…" :
-              ASSIGNMENTS.length ? `${completed} of ${ASSIGNMENTS.length} required assignments submitted · ${percent}% complete` : "No tutor assignments published for this level yet."}
+            {!personal ? sw("personal") : failed ? sw("failure") : !records ? ui("sync") :
+              ASSIGNMENTS.length ? sw("submittedProgress", { completed, total: ASSIGNMENTS.length, percent }) : sw("noAssignments")}
           </p>
         </div>
       </section>
 
       {personal && (
-        <nav className="lesson-activity-navigation" aria-label="Course Book activities">
-          <ActivityRow label="Kiswahili course activities" tabs={COURSE_TABS} activeKey={activeTab}
+        <nav className="lesson-activity-navigation" aria-label={sw("activities")}>
+          <ActivityRow label={sw("activities")} tabs={COURSE_TABS.map(tab => ({ ...tab, label: tab.key === "game" ? sw("game") : ui("lessons") }))} activeKey={activeTab}
             onSelect={setActiveTab} isLocked={() => false} primary />
         </nav>
       )}
       {gameOpen ? (
-        <Suspense fallback={<p role="status">Inapakia mchezo…</p>}>
+        <Suspense fallback={<p role="status">{sw("gameLoading")}</p>}>
           <SwahiliCourseGame key={`${uid}:${level}`} uid={uid} level={level} />
         </Suspense>
       ) : <>
 
       <section className="course-book-toolbar" style={book.toolbar}>
-        <p style={{ ...styles.helperText, margin: 0 }}>{ASSIGNMENTS.length} published tutor-marked workbooks. Unpublished lessons are curriculum previews.</p>
+        <p style={{ ...styles.helperText, margin: 0 }}>{sw("publishedNote", { count: ASSIGNMENTS.length })}</p>
         <div style={book.toolbarTop}>
           <div>
-            <h3 style={{ margin: 0, fontSize: 18 }}>Lessons</h3>
-            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{visible.filter(lesson => lesson.day > 0).length} shown from {LESSONS.filter(lesson => lesson.day > 0).length} {level} units · {b2PracticePreview ? LESSONS.length + " practice previews" : PUBLISHED.length + " available"}</p>
+            <h3 style={{ margin: 0, fontSize: 18 }}>{ui("lessons")}</h3>
+            <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{sw("counts", { shown: visible.filter(lesson => lesson.day > 0).length, total: LESSONS.filter(lesson => lesson.day > 0).length, level, availability: b2PracticePreview ? sw("previewCount", { count: LESSONS.length }) : sw("availableCount", { count: PUBLISHED.length }) })}</p>
           </div>
-          <div className="course-book-filter-row" role="group" aria-label="Course Book lesson filters" style={book.filterRow}>
-            {FILTERS.map(({ key, label }) => (
+          <div className="course-book-filter-row" role="group" aria-label={ui("filterLabel")} style={book.filterRow}>
+            {FILTERS.map(({ key }) => (
               <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}
-                style={filter === key ? book.filterButtonActive : book.filterButton}>{label}</button>
+                style={filter === key ? book.filterButtonActive : book.filterButton}>{ui("filters." + key)}</button>
             ))}
           </div>
         </div>
-        <input aria-label="Search lessons" placeholder="Search by day, topic or chapter…" value={search}
+        <input aria-label={sw("searchLabel")} placeholder={sw("search")} value={search}
           onChange={(event) => setSearch(event.target.value)} style={book.searchInput} />
       </section>
 
-      {visible.length === 0 && <p style={book.emptyState}>{filter === "needsRevision" ? "No lessons currently need revision." : "No lessons match your search or filter."}</p>}
+      {visible.length === 0 && <p style={book.emptyState}>{filter === "needsRevision" ? sw("noRevision") : sw("noMatch")}</p>}
       {visible.map((lesson) => {
         const published = lesson.published;
         const record = published ? records?.find(({ day }) => day === lesson.day) : null;
-        const badge = !published ? (b2PracticePreview ? "Tutor-review preview" : "Coming soon") : record?.submitted ? {
-          reviewed: "Reviewed",
-          needs_revision: "Needs revision",
-        }[record.review?.status] || "Submitted" : record?.submitted === false ? "Not started" : "Available";
+        const badge = !published ? (b2PracticePreview ? sw("reviewPreview") : sw("coming")) : record?.submitted ? {
+          reviewed: sw("badgeReviewed"),
+          needs_revision: ui("filters.needsRevision"),
+        }[record.review?.status] || ui("status.Submitted") : record?.submitted === false ? ui("status.Not started") : ui("filters.available");
         return (
           <article key={lesson.day} className="course-book-lesson-card"
             style={{ ...book.lessonCard, ...(lesson === next ? book.lessonCardCurrent : {}) }}>
             <div style={book.lessonTop}>
               <div style={book.lessonMain}>
-                <span style={book.dayBubble}>{lesson.day === 0 ? "Mwongozo" : `Somo la ${lesson.day}`}</span>
+                <span style={book.dayBubble}>{lesson.day === 0 ? sw("guide") : dayLabel(lesson.day)}</span>
                 <div>
                   <h3 style={book.lessonTitle}>{lesson.title}</h3>
                   {lesson.objective && <p style={{ ...styles.helperText, margin: "4px 0 0" }}>{lesson.objective}</p>}
-                  {lesson.chapter && <p style={styles.helperText}>Chapter {lesson.chapter}</p>}
-                  {lesson.grammar && <p style={{ ...styles.helperText, margin: "6px 0 0" }}><strong>Sarufi · Grammar:</strong> {lesson.grammar}</p>}
+                  {lesson.chapter && <p style={styles.helperText}>{ui("chapter", { chapter: lesson.chapter })}</p>}
+                  {lesson.grammar && <p style={{ ...styles.helperText, margin: "6px 0 0" }}><strong>{ui("grammar")}:</strong> {lesson.grammar}</p>}
                   <div style={book.lessonMeta}>
-                    <span style={book.chip}>{!published ? "Curriculum preview" : lesson.practiceOnly ? "Practice" : "Tutor-marked"}</span>
+                    <span style={book.chip}>{!published ? sw("previews") : lesson.practiceOnly ? ui("practiceOnly") : ui("tutorMarked")}</span>
                     <span style={book.chip}>{badge}</span>
                   </div>
                   {published && level === "A1" && <div className="course-book-included" style={book.includedRow}>
-                    {["Music", "Grammar", "Teil 1", "Teil 2", "Teil 3", "Teil 4", "Review & Submit"].map((label) =>
+                    {[ui("music"), ui("grammar"), ...[1, 2, 3, 4].map(number => ui("part", { number })), ui("reviewSubmit")].map((label) =>
                       <span key={label} style={book.includedChip}>{label}</span>)}
                   </div>}
                   {record?.review?.status === "needs_revision" && (
                     <div className="swahili-course-feedback" role="status">
-                      <strong>Tutor requested revisions</strong>
+                      <strong>{sw("requestedRevision")}</strong>
                       {record.review.feedback && <p>{record.review.feedback}</p>}
-                      <Link to={submitPath(lesson)}>View feedback and resubmit</Link>
+                      <Link to={submitPath(lesson)}>{sw("resubmit")}</Link>
                     </div>
                   )}
                   {record?.review?.status === "reviewed" && (
                     <div className="swahili-course-feedback swahili-course-feedback--reviewed">
-                      <strong>Reviewed by your tutor</strong>
+                      <strong>{sw("tutorReviewed")}</strong>
                       {record.review.feedback && <p>{record.review.feedback}</p>}
-                      <Link to={submitPath(lesson)}>View tutor feedback</Link>
+                      <Link to={submitPath(lesson)}>{sw("feedback")}</Link>
                     </div>
                   )}
                 </div>
               </div>
               <div className="course-book-lesson-actions" style={book.lessonActions}>
-                {published || b2PracticePreview ? <Link to={lessonPath(lesson)} style={primaryLink}>{b2PracticePreview ? "Open practice preview" : level === "A1" ? `Fungua Somo la ${lesson.day}` : "Open workbook"}</Link> :
-                  <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={`Somo la ${lesson.day} coming soon`}>Coming soon · In preparation</span>}
+                {published || b2PracticePreview ? <Link to={lessonPath(lesson)} style={primaryLink}>{b2PracticePreview ? sw("openPractice") : level === "A1" ? sw("openDay", { day: lesson.day }) : sw("openBook")}</Link> :
+                  <span style={{ ...book.chip, padding: "10px 14px" }} aria-label={sw("dayComing", { day: lesson.day })}>{sw("preparing")}</span>}
               </div>
             </div>
           </article>

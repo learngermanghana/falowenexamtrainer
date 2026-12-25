@@ -5,7 +5,8 @@ function workbookSections() {
   }
   return screen.getAllByRole("button", { name: /^(Music|Grammar|Teil [1-4]|Review & Submit) ·/ });
 }
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import i18n from "../i18n";
 import { MemoryRouter } from "react-router-dom";
 import SwahiliCourseBook, { getMissingSwahiliDayOneWork } from "./SwahiliCourseBook";
 import SwahiliDictionary from "./SwahiliDictionary";
@@ -464,4 +465,18 @@ describe("Kiswahili Day 1 follows the native A2/B1 workbook", () => {
     expect(paths.every((path) => !path.includes("german") && !path.includes("results"))).toBe(true);
   });
 
+});
+
+test("the Kiswahili overview follows French and Kiswahili display settings without changing lesson URLs", async () => {
+  render(<MemoryRouter><SwahiliCourseBook preview /></MemoryRouter>);
+  try {
+    await act(() => i18n.changeLanguage("fr"));
+    expect(screen.getByRole("heading", { name: "Livre de cours de kiswahili" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ouvrir la leçon 1" })).toHaveAttribute("href", "/swahili/day-1");
+    await act(() => i18n.changeLanguage("sw"));
+    expect(screen.getByRole("heading", { name: "Kitabu cha Kozi ya Kiswahili" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Fungua Somo la 1" })).toHaveAttribute("href", "/swahili/day-1");
+  } finally {
+    await act(() => i18n.changeLanguage("en"));
+  }
 });

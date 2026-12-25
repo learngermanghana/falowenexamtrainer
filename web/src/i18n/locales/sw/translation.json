@@ -1,4 +1,347 @@
 {
+  "courseBookUi": {
+    "title": "Kitabu cha kozi",
+    "level": "Kiwango",
+    "day": "Siku ya {{day}}",
+    "dayWord": "Siku ya",
+    "daysWord": "Siku",
+    "course": "Kozi ya {{level}}",
+    "next": "Kinachofuata:",
+    "finished": "Kozi imekamilika",
+    "passRate": "{{percent}}% yamefaulu",
+    "latest": "Alama za hivi karibuni: {{score}}/100",
+    "progress": "{{percent}}% imekamilika",
+    "complete": "Kazi zote za lazima za kozi zimekamilika.",
+    "sync": "Maendeleo yanasawazishwa…",
+    "continue": "Endelea na kazi inayofuata",
+    "submit": "Wasilisha kazi",
+    "completed": "Imekamilika",
+    "nextLesson": "Somo linalofuata",
+    "mastery": "Umahiri",
+    "back": "← Rudi Kampasi",
+    "shown": "{{visible}} kati ya {{total}} yanaonyeshwa",
+    "chapter": "Sura ya {{chapter}}",
+    "core": "Sura kuu {{count}}",
+    "lessons": "Masomo",
+    "youtube": "Jisajili kwenye YouTube",
+    "filterLabel": "Vichujio vya masomo",
+    "current": "La sasa",
+    "review": "Imekamilika · fungua ili kurudia",
+    "instruction": "Maelekezo:",
+    "awaitingScore": "Inasubiri alama",
+    "tutorMarked": "Kazi inayotathminiwa na mwalimu",
+    "self": "Kujifunza mwenyewe",
+    "open": "Fungua somo",
+    "search": "Tafuta kwa siku, mada, sura au kipengele cha sarufi…",
+    "submitInBook": "Wasilisha kwenye kitabu cha mazoezi",
+    "practice": "Zoezi binafsi · halihitaji kuwasilishwa",
+    "weekOutcome": "Lengo la wiki ya {{week}}",
+    "weekIntro": "Mwishoni mwa wiki hii, unapaswa kuweza:",
+    "week": "Wiki ya {{week}}",
+    "filters": {
+      "all": "Masomo yote",
+      "next": "Somo linalofuata",
+      "assignments": "Kazi",
+      "selfLearning": "Kujifunza mwenyewe",
+      "available": "Yanayopatikana",
+      "toDo": "Ya kukamilisha",
+      "needsRevision": "Yanayohitaji marekebisho"
+    },
+    "status": {
+      "Not started": "Haijaanza",
+      "In progress": "Inaendelea",
+      "Passed": "Imefaulu",
+      "Needs improvement": "Inahitaji kuboreshwa",
+      "Submitted": "Imewasilishwa",
+      "Resubmitted": "Imewasilishwa tena",
+      "Complete": "Imekamilika",
+      "Practice only": "Mazoezi tu",
+      "Self-marked complete": "Mwanafunzi ameweka kuwa imekamilika"
+    },
+    "testing": {
+      "title": "Ufikiaji wa majaribio ya msanidi",
+      "level": "Kiwango cha majaribio",
+      "levelAria": "Kiwango cha majaribio ya msanidi",
+      "off": "Imezimwa · usajili halisi",
+      "professional": "Hakiki Kijerumani cha kazi · sekta zote",
+      "help": "Chagua kiwango ili kuona kitabu chake. Badili lugha ya kozi kwenye menyu ya kozi. Mwonekano wa majaribio huwekwa upya unapopakia ukurasa tena au kubadili lugha.",
+      "active": "Unajaribu {{level}}. Usajili na malipo hayabadiliki. Haya ni maudhui halisi ya kozi; usiwasilishe kazi ya majaribio.",
+      "exit": "Ondoka kwenye hali ya majaribio",
+      "classClose": "Funga hakikisho la ratiba",
+      "classOpen": "Angalia ratiba ya darasa",
+      "bioOpen": "Angalia wasifu wa A1",
+      "bioClose": "Funga hakikisho la wasifu"
+    },
+    "sections": {
+      "orientation": {
+        "title": "Utangulizi"
+      },
+      "a1-1": {
+        "title": "A1.1 – Misingi"
+      },
+      "a1-2": {
+        "title": "A1.2 – Matumizi na maandalizi"
+      },
+      "a1-exam": {
+        "title": "Mtihani wa majaribio wa mwisho wa A1"
+      },
+      "a2-1": {
+        "title": "A2.1 – Kujenga uwezo wa kuwasiliana kwa kujitegemea"
+      },
+      "a2-2": {
+        "title": "A2.2 – Kuwasiliana kwa kujitegemea"
+      },
+      "a2-exam": {
+        "title": "Hakikisho la mtihani wa majaribio wa A2"
+      },
+      "b1-1": {
+        "title": "B1.1 – Kuwasiliana kwa kujitegemea katika maisha ya kila siku"
+      },
+      "b1-2": {
+        "title": "B1.2 – Mawasiliano yenye mtiririko na maandalizi ya mtihani"
+      },
+      "b1-exam": {
+        "title": "Utangulizi wa mtihani wa B1"
+      },
+      "c1-1": {
+        "title": "C1.1 – Uchanganuzi na mawasiliano ya kiwango cha juu"
+      },
+      "c1-2": {
+        "title": "C1.2 – Usahihi, mpangilio na maandalizi ya mtihani"
+      },
+      "b2-exam-preparation": {
+        "title": "Maandalizi ya mtihani wa B2"
+      }
+    },
+    "range": "Siku {{first}}–{{last}}",
+    "sw": {
+      "title": "Kitabu cha Kozi ya Kiswahili",
+      "eyebrow": "Kiswahili {{level}} · Kwa mwongozo wa mwalimu",
+      "home": "← Mwanzo wa Falowen",
+      "receive": "Pokea na wasilisha",
+      "published": "Yamechapishwa",
+      "reviewLessons": "Rudia masomo",
+      "continue": "Endelea kujifunza",
+      "submitted": "Kazi zilizochapishwa zimewasilishwa",
+      "notPublished": "Haijachapishwa",
+      "review": "Tathmini ya mwalimu",
+      "reviewed": "{{count}} zimetathminiwa",
+      "game": "Mchezo",
+      "search": "Tafuta kwa siku, mada au sura…",
+      "searchLabel": "Tafuta masomo",
+      "guide": "Mwongozo",
+      "openDay": "Fungua Somo la {{day}}",
+      "openBook": "Fungua kitabu cha mazoezi",
+      "openPractice": "Fungua hakikisho la mazoezi",
+      "coming": "Linakuja hivi karibuni",
+      "preparing": "Linakuja hivi karibuni · linaandaliwa",
+      "previews": "Hakikisho la mtaala",
+      "counts": "Vipengele {{shown}} kati ya {{total}} vya {{level}} · {{availability}}",
+      "availableCount": "{{count}} vinapatikana",
+      "previewCount": "Hakikisho {{count}} za mazoezi",
+      "finished": "Kazi zote zilizochapishwa zimewasilishwa. Sura ambazo hazijachapishwa bado hazijakamilika.",
+      "b2Preview": "Sura zote 20 zinapatikana kwa hakikisho la mazoezi. Hakuna kazi rasmi zilizo wazi.",
+      "inPreparation": "Vitabu vya mazoezi vya kiwango hiki vinaandaliwa.",
+      "personal": "Maendeleo yako yanaonekana Kampasini.",
+      "failure": "Maendeleo hayakuweza kupakiwa. Fungua ukurasa huu tena.",
+      "progress": "Maendeleo ya kozi ya Kiswahili",
+      "submittedProgress": "Kazi {{completed}} kati ya {{total}} za lazima zimewasilishwa · {{percent}}% imekamilika",
+      "noAssignments": "Hakuna kazi za kutathminiwa zilizochapishwa kwa kiwango hiki bado.",
+      "publishedNote": "Vitabu {{count}} vya mazoezi ya kutathminiwa vimechapishwa. Masomo ambayo hayajachapishwa ni hakikisho la mtaala.",
+      "activities": "Shughuli za kozi ya Kiswahili",
+      "gameLoading": "Inapakia mchezo…",
+      "noRevision": "Kwa sasa hakuna masomo yanayohitaji marekebisho.",
+      "noMatch": "Hakuna masomo yanayolingana na utafutaji au kichujio chako.",
+      "reviewPreview": "Hakikisho la tathmini",
+      "badgeReviewed": "Imetathminiwa",
+      "requestedRevision": "Mwalimu ameomba marekebisho",
+      "resubmit": "Angalia maoni na uwasilishe tena",
+      "tutorReviewed": "Imetathminiwa na mwalimu wako",
+      "feedback": "Angalia maoni ya mwalimu",
+      "dayComing": "Somo la {{day}} linakuja hivi karibuni"
+    },
+    "locked": "🔒 Imefungwa · Kwa nini?",
+    "lockedTitle": "Imefungwa: {{title}}",
+    "notFound": "Hakuna masomo yaliyopatikana",
+    "retrySearch": "Jaribu neno lingine au kichujio tofauti.",
+    "practiceOnly": "Mazoezi",
+    "included": "Yaliyomo:",
+    "includes": "Yaliyomo katika somo hili: {{sections}}",
+    "music": "Muziki",
+    "grammar": "Sarufi",
+    "reading": "Kusoma",
+    "listening": "Kusikiliza",
+    "speaking": "Kuzungumza",
+    "writing": "Kuandika",
+    "reviewSubmit": "Hakiki na uwasilishe",
+    "part": "Sehemu ya {{number}}",
+    "close": "Funga",
+    "submitDialog": "Wasilisha kazi ya {{level}}",
+    "submitHeading": "Wasilisha majibu ya kitabu cha mazoezi",
+    "submitGuidance": "Fungua kitabu cha mazoezi cha somo, kisha wasilisha majibu katika kichupo cha kuwasilisha. Falowen huchagua kazi inayofaa kiotomatiki.",
+    "outcomes": {
+      "A1": {
+        "1": {
+          "0": "kusalimia, kujitambulisha na kubadilishana taarifa za msingi",
+          "1": "kuelewa na kujibu maswali rahisi kukuhusu",
+          "2": "kutunga sentensi fupi sahihi kwa kutumia miundo uliyojifunza"
+        },
+        "2": {
+          "0": "kuzungumza kuhusu watu unaowajua, mambo unayopenda na mapendeleo",
+          "1": "kuuliza na kujibu maswali rahisi kwa kujiamini zaidi",
+          "2": "kuelewa habari muhimu katika mazungumzo mafupi ya kila siku"
+        },
+        "3": {
+          "0": "kuwasiliana kuhusu saa, tarehe na shughuli za kila siku",
+          "1": "kueleza unachoweza, unachotaka au unachopaswa kufanya",
+          "2": "kuandika ujumbe mfupi wenye habari muhimu"
+        },
+        "4": {
+          "0": "kushughulikia hali rahisi kama maombi, chakula na maelekezo",
+          "1": "kuchagua miundo ya sentensi bila kunakili mifano",
+          "2": "kuunganisha mawazo rahisi unapozungumza au kuandika"
+        },
+        "5": {
+          "0": "kuwasiliana katika hali za kawaida kwa msaada mdogo",
+          "1": "kutumia miundo muhimu ya A1 katika kazi fupi",
+          "2": "kujibu kazi za A1 kwa uwazi zaidi na kwa kujitegemea"
+        }
+      },
+      "A2": {
+        "1": {
+          "0": "kutoa majibu yenye maelezo zaidi na kuuliza maswali ya kufuatilia",
+          "1": "kuunganisha mawazo rahisi badala ya kutumia sentensi zilizotengana",
+          "2": "kuelewa maandishi na mazungumzo mafupi ili kujibu kwa maelezo yanayofaa"
+        },
+        "2": {
+          "0": "kueleza tajriba, watu na hali kwa maelezo zaidi",
+          "1": "kulinganisha machaguo na kutoa sababu za uamuzi wako",
+          "2": "kuandika aya zenye mtiririko badala ya sentensi zilizotengana"
+        },
+        "3": {
+          "0": "kueleza mapendeleo, sababu na tajriba kwa kujiamini",
+          "1": "kutumia miundo mbalimbali ya sentensi bila kupoteza uwazi",
+          "2": "kuzungumza kwa muda mrefu bila kukariri majibu"
+        },
+        "4": {
+          "0": "kutatua matatizo ya kila siku kwa maombi, maelezo na ujumbe",
+          "1": "kuunganisha sababu, matokeo na suluhisho",
+          "2": "kupanga majibu ya mdomo na maandishi ili yaeleweke kwa urahisi"
+        },
+        "5": {
+          "0": "kurekebisha lugha yako kulingana na hali na mtu unayezungumza naye",
+          "1": "kutambua na kusahihisha makosa ya sarufi na mpangilio wa maneno",
+          "2": "kutumia habari ulizosoma au kusikia katika majibu yako"
+        },
+        "6": {
+          "0": "kuwasiliana kwa urahisi zaidi kuhusu wakati wa sasa, uliopita na ujao",
+          "1": "kutoa majibu marefu yenye mwanzo, maelezo na mwisho",
+          "2": "kutumia stadi muhimu kwa kujitegemea ili kujiandaa kwa B1"
+        }
+      },
+      "B1": {
+        "1": {
+          "0": "kueleza tajriba, malengo na maoni kwa mtiririko",
+          "1": "kukuza wazo kwa sababu na mfano",
+          "2": "kuandika matini binafsi yenye mpangilio"
+        },
+        "2": {
+          "0": "kulinganisha machaguo, faida na hasara zake",
+          "1": "kutetea maoni yako kwa sababu",
+          "2": "kuendeleza mazungumzo kuhusu mada unazozijua"
+        },
+        "3": {
+          "0": "kujadili matatizo ya kila siku na athari zake",
+          "1": "kupanga mawazo kwa viunganishi na sentensi tegemezi",
+          "2": "kueleza maoni kwa sababu, mifano na matokeo"
+        },
+        "4": {
+          "0": "kueleza sababu, matatizo na suluhisho kwa mpangilio",
+          "1": "kutumia lugha inayofaa katika hali rasmi au zenye lengo maalum",
+          "2": "kupanga mazungumzo na maandishi kwa uwazi"
+        },
+        "5": {
+          "0": "kutoa sababu unapojibu matatizo, machaguo na maoni tofauti",
+          "1": "kuunganisha mawazo katika majibu marefu",
+          "2": "kutumia sarufi na msamiati uliojifunza katika hali mpya"
+        },
+        "6": {
+          "0": "kuwasilisha maoni yenye uwiano na kujibu mtazamo mwingine",
+          "1": "kushughulikia kazi za B1 za kuzungumza na kuandika kwa kujitegemea",
+          "2": "kupanga, kufafanua na kusahihisha majibu tayari kwa mtihani"
+        }
+      },
+      "B2": {
+        "1": {
+          "0": "kutetea mtazamo kwa sababu na mifano inayoshawishi",
+          "1": "kulinganisha mitazamo badala ya kueleza hali pekee",
+          "2": "kuwasiliana kwa usahihi na kujitegemea zaidi kwa mdomo na maandishi"
+        },
+        "2": {
+          "0": "kuchanganua mada kwa mitazamo zaidi ya mmoja",
+          "1": "kupanga madai, sababu na mifano kwa mantiki",
+          "2": "kujibu maoni tofauti kwa hoja zinazofaa"
+        },
+        "3": {
+          "0": "kutoa maoni, uchanganuzi na suluhisho kwa mtiririko",
+          "1": "kuonyesha tofauti, sababu na matokeo kwa viunganishi",
+          "2": "kuzungumza kwa uhuru zaidi huku ukidumisha mpangilio wa hoja"
+        },
+        "4": {
+          "0": "kutathmini hali tata na kueleza suluhisho",
+          "1": "kuunganisha habari za sehemu mbalimbali za kazi katika jibu moja",
+          "2": "kurekebisha makosa ya usahihi, muundo na uchaguzi wa maneno"
+        },
+        "5": {
+          "0": "kujadili mada dhahania au za kikazi kwa maelezo yanayofaa",
+          "1": "kulinganisha mtindo na sauti ya lugha na hali pamoja na hadhira",
+          "2": "kutetea mtazamo huku ukitambua mipaka au mitazamo mingine"
+        },
+        "6": {
+          "0": "kupanga kazi za B2 za kuzungumza na kuandika chini ya masharti ya mtihani",
+          "1": "kutumia maneno na miundo sahihi zaidi bila kupoteza ufasaha",
+          "2": "kukagua na kuboresha kazi yako kabla ya kuiwasilisha"
+        }
+      },
+      "C1": {
+        "1": {
+          "0": "kueleza mitazamo yenye undani kuhusu mada tata",
+          "1": "kukuza hoja kwa msamiati sahihi na miundo mbalimbali",
+          "2": "kutoa uchanganuzi unaoungwa mkono na sababu badala ya maoni rahisi"
+        },
+        "2": {
+          "0": "kuchanganua masuala ya jamii na utamaduni kwa mitazamo mbalimbali",
+          "1": "kupima hoja na kuweka mipaka kwa madai",
+          "2": "kudumisha mshikamano na mtindo unaofaa katika majibu marefu"
+        },
+        "3": {
+          "0": "kupanga mazungumzo na maandishi rasmi au ya kitaaluma",
+          "1": "kujumuisha mifano, ushahidi na maelezo kwa mtiririko wa kawaida",
+          "2": "kusahihisha sarufi na maneno bila kukatiza mtiririko"
+        },
+        "4": {
+          "0": "kujibu kwa unyumbufu kuhusu mada tata usizozijua",
+          "1": "kufafanua mawazo kwa maneno mengine inapohitajika",
+          "2": "kudumisha mantiki ya hoja hata katika kazi ngumu"
+        },
+        "5": {
+          "0": "kuunganisha mawazo, kutathmini misimamo na kushughulikia hoja pinzani",
+          "1": "kudhibiti mtindo, tofauti ndogo za maana na usahihi katika majibu marefu",
+          "2": "kutoa majibu yanayolenga kusudi badala ya kutumia fomula"
+        },
+        "6": {
+          "0": "kupanga mazungumzo na maandishi tata kwa mtindo wa mtihani",
+          "1": "kutumia lugha sahihi na ya kawaida bila kupoteza ufasaha",
+          "2": "kuhariri na kuboresha majibu yako kwa kujitegemea"
+        }
+      },
+      "fallback": {
+        "0": "kutumia lugha ya wiki hii kwa kujitegemea zaidi unapozungumza na kuandika",
+        "1": "kuunganisha mawazo kwa uwazi badala ya kurudia sentensi za mfano",
+        "2": "kukagua kazi yako na kusahihisha makosa muhimu"
+      }
+    }
+  },
   "common": {
     "open": "Fungua",
     "minute_one": "Dakika {{formattedCount}}",

@@ -1119,24 +1119,23 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
           ) : null}
 
           {canShowCourseSubmit && courseSubmitOpen ? (
-            <div role="dialog" aria-modal="true" aria-label={`${selectedCourseLevel} assignment submit`} style={courseBookStyles.submitOverlay}>
+            <div role="dialog" aria-modal="true" aria-label={t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })} style={courseBookStyles.submitOverlay}>
               <div style={courseBookStyles.submitBackdrop} onClick={() => setCourseSubmitOpen(false)} />
               <section className="course-book-submit-sheet" style={courseBookStyles.submitPanel}>
                 <div style={courseBookStyles.submitPanelHeader}>
                   <div>
                     <p style={{ margin: 0, color: "#1d4ed8", fontSize: 12, fontWeight: 900, letterSpacing: ".04em", textTransform: "uppercase" }}>
-                      {selectedCourseLevel} assignment submit
+                      {t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })}
                     </p>
-                    <h3 style={{ margin: "3px 0 0", color: "#0f172a" }}>Submit your workbook answers</h3>
+                    <h3 style={{ margin: "3px 0 0", color: "#0f172a" }}>{t("courseBookUi.submitHeading", { defaultValue: "Submit your workbook answers" })}</h3>
                   </div>
                   <button type="button" style={styles.secondaryButton} onClick={() => setCourseSubmitOpen(false)}>
-                    Close
+                    {t("courseBookUi.close", { defaultValue: "Close" })}
                   </button>
                 </div>
                 <div style={{ display: "grid", gap: 12 }}>
                   <p style={{ margin: 0, color: "#475569", lineHeight: 1.6 }}>
-                    Submissions now live inside each workbook in the Course Book. Open the assignment workbook for your lesson, then use its
-                    <strong> Submit</strong> tab. Falowen will automatically select the correct assignment number so you only type your final answers and submit.
+                    {t("courseBookUi.submitGuidance")}
                   </p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button type="button" style={styles.primaryButton} onClick={() => nextLesson && openLesson(nextLesson)}>
@@ -1232,9 +1231,9 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                   style={courseBookStyles.weekSection}
                 >
                   <summary className={`course-book-week-summary${section ? " course-book-section-summary" : ""}`} style={courseBookStyles.weekHeader}>
-                    <h3 style={courseBookStyles.weekTitle}>{section ? t("courseBookUi.sections." + section.key + ".title", { defaultValue: section.title }) : weekLabel}</h3>
+                    <h3 style={courseBookStyles.weekTitle}>{section ? t("courseBookUi.sections." + section.key + ".title", { defaultValue: section.title }) : /^Week \d+$/.test(weekLabel) ? t("courseBookUi.week", { defaultValue: weekLabel, week: weekLabel.slice(5) }) : weekLabel}</h3>
                     <div style={courseBookStyles.weekLine} />
-                    {section ? <span className="course-book-section-days">{isB2CourseBook && section.number ? `Day ${section.number}` : t("courseBookUi.sections." + section.key + ".days", { defaultValue: section.days })}</span> : null}
+                    {section ? <span className="course-book-section-days">{isB2CourseBook && section.number ? t("courseBookUi.day", { defaultValue: "Day {{day}}", day: section.number }) : section.firstDay === section.lastDay && Number.isFinite(section.firstDay) ? t("courseBookUi.day", { defaultValue: "Day {{day}}", day: section.firstDay }) : Number.isFinite(section.firstDay) && Number.isFinite(section.lastDay) ? t("courseBookUi.range", { defaultValue: "Days {{first}}–{{last}}", first: section.firstDay, last: section.lastDay }) : section.days}</span> : null}
                     {usesSharedA2B1Design && lessons.every((entry) => isCourseBookEntryComplete(entry, practiceProgress)) ? (
                       <span className="course-book-week-complete">{t("courseBookUi.review", { defaultValue: "Completed · tap to review" })}</span>
                     ) : null}
@@ -1390,7 +1389,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                               </>
                             ) : null}
                             {locked ? (
-                              <button type="button" style={styles.secondaryButton} aria-label={"Locked: " + getCourseBookEntryTitle(entry)} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>🔒 Locked · Why?</button>
+                              <button type="button" style={styles.secondaryButton} aria-label={t("courseBookUi.lockedTitle", { defaultValue: "Locked: {{title}}", title: getCourseBookEntryTitle(entry) })} onClick={event => openLock(courseLockInfo({ title: getCourseBookEntryTitle(entry), examOnly: studentProfile?.accountType === "exam_only", day1Available, level: normalizedSelectedCourseLevel }), event)}>{t("courseBookUi.locked", { defaultValue: "🔒 Locked · Why?" })}</button>
                             ) : (<a
                               href={getLessonHref(entry)}
                               data-a1-final-mock-action={isA1FinalMock ? "true" : undefined}
@@ -1416,8 +1415,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             </div>
           ) : (
             <section style={courseBookStyles.emptyState}>
-              <h3 style={{ marginTop: 0 }}>No lessons found</h3>
-              <p style={{ ...styles.helperText, margin: 0 }}>Try another search word or choose a different filter.</p>
+              <h3 style={{ marginTop: 0 }}>{t("courseBookUi.notFound", { defaultValue: "No lessons found" })}</h3>
+              <p style={{ ...styles.helperText, margin: 0 }}>{t("courseBookUi.retrySearch", { defaultValue: "Try another search word or choose a different filter." })}</p>
             </section>
           )}
 

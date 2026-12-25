@@ -128,3 +128,27 @@ test("switching the interface to Deutsch translates the A2 overview without chan
 
   expect(screen.getByRole("heading", { name: "Course Book" })).toBeInTheDocument();
 });
+
+const interfaceCopy = {
+  en: ["Course Book", "All lessons"],
+  de: ["Kursbuch", "Alle Lektionen"],
+  fr: ["Livre de cours", "Toutes les leçons"],
+  sw: ["Kitabu cha kozi", "Masomo yote"],
+};
+
+test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
+  "the %s overview follows each interface language without changing the selected level",
+  async (level) => {
+    const { container } = render(<CourseTab defaultLevel={level} />);
+    try {
+      for (const [language, [title, filter]] of Object.entries(interfaceCopy)) {
+        await act(() => i18n.changeLanguage(language));
+        expect(screen.getByRole("heading", { name: title, exact: true })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: filter, exact: true })).toBeInTheDocument();
+        expect(container.querySelector(".course-book-hero select")).toHaveValue(level);
+      }
+    } finally {
+      await act(() => i18n.changeLanguage("en"));
+    }
+  },
+);

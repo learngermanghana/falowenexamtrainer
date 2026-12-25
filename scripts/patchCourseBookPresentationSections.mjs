@@ -364,7 +364,7 @@ if (!source.includes("data-course-week-goal")) {
                               {weekDayRange ? <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>{weekDayRange.replace(/^Days?/, (label) => label === "Day" ? t("courseBookUi.dayWord", { defaultValue: "Day" }) : t("courseBookUi.daysWord", { defaultValue: "Days" }))}</span> : null}
                             </div>
                             <p style={{ margin: "5px 0 0", color: "#334155", fontSize: 13, lineHeight: 1.55 }}>
-                              <strong>{t("courseBookUi.weekIntro", { defaultValue: "By the end of this week, you should be able to:" })}</strong> {weekOutcomeItems.map((item, index) => t("courseBookUi.outcomes." + normalizedSelectedCourseLevel + "." + weekNumber + "." + index, { defaultValue: item })).join(" • ")}.
+                              <strong>{t("courseBookUi.weekIntro", { defaultValue: "By the end of this week, you should be able to:" })}</strong> {weekOutcomeItems.map((item, index) => t("courseBookUi.outcomes." + (COURSE_BOOK_WEEK_PURPOSES[normalizedSelectedCourseLevel]?.[weekNumber] ? normalizedSelectedCourseLevel + "." + weekNumber : "fallback") + "." + index, { defaultValue: item })).join(" • ")}.
                             </p>
                           </section>
                         ) : null}`;
