@@ -1,6 +1,7 @@
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import CourseTab from "../components/CourseTab";
+import i18n from "../i18n";
 
 const mockNavigate = jest.fn();
 const mockSetDoc = jest.fn();
@@ -100,4 +101,30 @@ test("searching A2.2 does not create a new enrollment level or duplicate lessons
     target: { value: "" },
   });
   expect(screen.getAllByRole("article")).toHaveLength(totalCards);
+});
+
+
+test("switching the interface to Deutsch translates the A2 overview without changing lesson links", async () => {
+  render(<CourseTab defaultLevel="A2" />);
+  const englishLink = screen.getAllByRole("link", { name: "Open Lesson" })[0].getAttribute("href");
+  try {
+    await act(() => i18n.changeLanguage("de"));
+
+    expect(screen.getByRole("heading", { name: "Kursbuch" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nächste Aufgabe bearbeiten" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "← Zurück zum Campus" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Alle Lektionen" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A2.1 – Selbstständiger kommunizieren" })).toBeInTheDocument();
+    expect(screen.getByText("Lernziel für Woche 1")).toBeInTheDocument();
+    expect(screen.getByText(/ausführlicher über vertraute Situationen sprechen/)).toBeInTheDocument();
+    expect(screen.getAllByText("Von der Lehrkraft bewertete Aufgabe").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Lektion öffnen" })[0]).toHaveAttribute("href", englishLink);
+
+    fireEvent.change(screen.getByPlaceholderText(/Nach Tag, Thema/), { target: { value: "Tag 15" } });
+    expect(screen.getAllByRole("link", { name: "Lektion öffnen" })[0]).toHaveAttribute("href", expect.stringContaining("/A2/15"));
+  } finally {
+    await act(() => i18n.changeLanguage("en"));
+  }
+
+  expect(screen.getByRole("heading", { name: "Course Book" })).toBeInTheDocument();
 });

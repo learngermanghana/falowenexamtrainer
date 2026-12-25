@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import { styles } from "../styles";
 import { isCourseTestingOwner } from "../utils/ownerCourseTesting";
@@ -6,6 +7,7 @@ import ClassMemberCard from "./ClassMemberCard";
 const SAMPLE_BIOGRAPHY = "Hallo! Ich heiße Ama. Ich komme aus Ghana und wohne in Accra.\nIch lerne Deutsch und höre gern Musik.";
 
 function BiographyPreview({ user, studentProfile }) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState(null);
   const isOpen = draft !== null;
   const savedBio = String(studentProfile?.biography || "").trim();
@@ -19,7 +21,7 @@ function BiographyPreview({ user, studentProfile }) {
   };
   return <div>
     <button type="button" aria-expanded={isOpen} onClick={() => setDraft(isOpen ? null : savedBio || SAMPLE_BIOGRAPHY)}>
-      {isOpen ? "Close biography preview" : "Preview A1 biography"}
+      {isOpen ? t("courseBookUi.testing.bioClose", { defaultValue: "Close biography preview" }) : t("courseBookUi.testing.bioOpen", { defaultValue: "Preview A1 biography" })}
     </button>
     {isOpen && <section aria-label="A1 biography in Class Members" style={{ display: "grid", gap: 8, marginTop: 8 }}>
       <p style={{ ...styles.helperText, margin: 0 }}>

@@ -309,8 +309,8 @@ source = source.slice(0, start) + grouping + source.slice(end);
 const marker = "                  {lessons.map((entry) => {";
 const intro = `                  {section?.introTitle && section?.intro ? (
                     <div className="course-book-section-intro" data-course-section-intro={section.key}>
-                      <h4>{section.introTitle}</h4>
-                      <p>{section.intro}</p>
+                      <h4>{t("courseBookUi.sections." + section.key + ".introTitle", { defaultValue: section.introTitle })}</h4>
+                      <p>{t("courseBookUi.sections." + section.key + ".intro", { defaultValue: section.intro })}</p>
                     </div>
                   ) : null}
 `;
@@ -346,7 +346,7 @@ if (!source.includes("data-course-week-goal")) {
   source = source.replace(lessonMapMarker, lessonMapReplacement);
 
   const articleMarkerWithKey = "                      <article className=\"course-book-lesson-card\" key={`day-${entry.day}-occurrence-${entry.occurrence || 1}`} style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>";
-  const articleMarkerWithoutKey = "                      <article className=\"course-book-lesson-card\" style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>";
+  const articleMarkerWithoutKey = "                      <article className=\"course-book-lesson-card\" data-course-book-day={getCourseBookDisplayDay(entry)} style={{ ...courseBookStyles.lessonCard, ...(isCurrent ? courseBookStyles.lessonCardCurrent : {}) }}>";
   const articleMarker = source.includes(articleMarkerWithKey)
     ? articleMarkerWithKey
     : source.includes(articleMarkerWithoutKey)
@@ -360,11 +360,11 @@ if (!source.includes("data-course-week-goal")) {
                             style={{ margin: "0 0 12px", border: "1px solid #dbeafe", borderRadius: 12, background: "#f8fbff", padding: "10px 12px" }}
                           >
                             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "baseline" }}>
-                              <strong style={{ color: "#1d4ed8", fontSize: 14 }}>Week {weekNumber} outcome</strong>
-                              {weekDayRange ? <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>{weekDayRange}</span> : null}
+                              <strong style={{ color: "#1d4ed8", fontSize: 14 }}>{t("courseBookUi.weekOutcome", { defaultValue: "Week {{week}} outcome", week: weekNumber })}</strong>
+                              {weekDayRange ? <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>{weekDayRange.replace(/^Days?/, (label) => label === "Day" ? t("courseBookUi.dayWord", { defaultValue: "Day" }) : t("courseBookUi.daysWord", { defaultValue: "Days" }))}</span> : null}
                             </div>
                             <p style={{ margin: "5px 0 0", color: "#334155", fontSize: 13, lineHeight: 1.55 }}>
-                              <strong>By the end of this week, you should be able to:</strong> {weekOutcomeItems.join(" • ")}.
+                              <strong>{t("courseBookUi.weekIntro", { defaultValue: "By the end of this week, you should be able to:" })}</strong> {weekOutcomeItems.map((item, index) => t("courseBookUi.outcomes." + normalizedSelectedCourseLevel + "." + weekNumber + "." + index, { defaultValue: item })).join(" • ")}.
                             </p>
                           </section>
                         ) : null}`;

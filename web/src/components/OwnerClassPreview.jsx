@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import { collection, db, getDocs } from "../firebase";
 import { isCourseTestingOwner } from "../utils/ownerCourseTesting";
@@ -5,6 +6,7 @@ import { ownerTestingClassOptions } from "../utils/ownerTestingClassOptions";
 import FullClassCalendarPage from "./FullClassCalendarPage";
 
 function ClassPreview({ program, level }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [directory, setDirectory] = useState({ status: "idle", classes: [] });
   const [selectedId, setSelectedId] = useState("");
@@ -29,7 +31,7 @@ function ClassPreview({ program, level }) {
   }
 
   return <div>
-    <button type="button" aria-expanded={open} onClick={toggle}>{open ? "Close class preview" : "Preview a class timetable"}</button>
+    <button type="button" aria-expanded={open} onClick={toggle}>{open ? t("courseBookUi.testing.classClose", { defaultValue: "Close class preview" }) : t("courseBookUi.testing.classOpen", { defaultValue: "Preview a class timetable" })}</button>
     {open && <div>
       <p>Preview another class’s dates and lesson plan without changing your enrollment or joining the class.</p>
       {directory.status === "loading" && <p role="status">Loading classes…</p>}

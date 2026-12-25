@@ -249,7 +249,7 @@ const courseBookStyles = replaceOnce(
 
 if (!courseTab.includes('data-compact-course-hero="true"')) {
   const heroStart = `          <section className="course-book-hero" style={courseBookStyles.hero}>`;
-  const heroEnd = `          <div style={{ display: "flex", justifyContent: "flex-end" }}>`;
+  const heroEnd = `          <div data-course-book-subscribe="true" style={{ display: "flex", justifyContent: "flex-end" }}>`;
   const start = courseTab.indexOf(heroStart);
   const end = courseTab.indexOf(heroEnd, start);
   if (start === -1 || end === -1) throw new Error("Course Book hero block not found.");
@@ -257,22 +257,22 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
   const compactCourseHero = `          <section className="course-book-hero course-book-hero--compact" data-compact-course-hero="true" style={courseBookStyles.hero}>
             <div data-a1-coursebook-hero-header="true" style={courseBookStyles.heroHeader}>
               <div className="course-book-hero-copy">
-                <p style={courseBookStyles.heroEyebrow}>{selectedCourseLevel || "Course"} course</p>
-                <h2 style={courseBookStyles.heroTitle}>Course Book</h2>
+                <p style={courseBookStyles.heroEyebrow}>{t("courseBookUi.course", { defaultValue: "{{level}} course", level: selectedCourseLevel || "" }).trim()}</p>
+                <h2 style={courseBookStyles.heroTitle}>{t("courseBookUi.title", { defaultValue: "Course Book" })}</h2>
                 <p style={courseBookStyles.heroText}>
                   {nextLesson ? (
-                    <>Next: <strong>{getCourseBookDayLabel(nextLesson, dayTaskCounts)} · {nextLessonTitle}</strong></>
+                    <>{t("courseBookUi.next", { defaultValue: "Next:" })} <strong>{getCourseBookDayLabel(nextLesson, dayTaskCounts, t)} · {nextLessonTitle}</strong></>
                   ) : (
-                    "All required course work is complete."
+                    t("courseBookUi.complete", { defaultValue: "All required course work is complete." })
                   )}
-                  {loadingLessonProgress || (isC2CourseBook && loadingC2Progress) ? " Syncing progress…" : ""}
+                  {loadingLessonProgress || (isC2CourseBook && loadingC2Progress) ? " " + t("courseBookUi.sync", { defaultValue: "Syncing progress…" }) : ""}
                 </p>
                 {lessonProgressError ? <p style={{ margin: "4px 0 0", color: "#b91c1c", fontSize: 12 }}>{lessonProgressError}</p> : null}
               </div>
 
               <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={courseBookStyles.heroActions}>
                 <label className="course-book-level-picker" style={{ display: "grid", gap: 3 }}>
-                  <span style={{ color: "#475569", fontSize: 11, fontWeight: 800 }}>Level</span>
+                  <span style={{ color: "#475569", fontSize: 11, fontWeight: 800 }}>{t("courseBookUi.level", { defaultValue: "Level" })}</span>
                   <select style={courseBookStyles.heroSelect} value={selectedCourseLevel} onChange={(e) => setSelectedCourseLevel(e.target.value)}>
                     {levels.map((level) => (
                       <option key={level} value={level}>{level}</option>
@@ -295,7 +295,7 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
                     style={{ ...styles.secondaryButton, minHeight: 44, background: "#ffffff", fontWeight: 800 }}
                     onClick={() => setCourseSubmitOpen(true)}
                   >
-                    Submit work
+                    {t("courseBookUi.submit", { defaultValue: "Submit work" })}
                   </button>
                 ) : null}
               </div>
@@ -303,7 +303,7 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
 
             <div className="course-book-quick-stats" style={courseBookStyles.statGrid}>
               <div style={courseBookStyles.statCard}>
-                <p style={courseBookStyles.statLabel}>Completed</p>
+                <p style={courseBookStyles.statLabel}>{t("courseBookUi.completed", { defaultValue: "Completed" })}</p>
                 <p style={courseBookStyles.statValue}>{completedCount}/{isC2CourseBook ? courseLessons.length : (courseCompletion?.total || courseLessons.length)}</p>
               </div>
               {isC2CourseBook ? (
@@ -328,20 +328,20 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
               ) : (
                 <>
                   <div style={courseBookStyles.statCard}>
-                    <p style={courseBookStyles.statLabel}>Next lesson</p>
+                    <p style={courseBookStyles.statLabel}>{t("courseBookUi.nextLesson", { defaultValue: "Next lesson" })}</p>
                     <p style={{ ...courseBookStyles.statValue, fontSize: 14, overflowWrap: "anywhere" }}>
-                      {nextLesson ? getCourseBookDayLabel(nextLesson, dayTaskCounts) : "Course complete"}
+                      {nextLesson ? getCourseBookDayLabel(nextLesson, dayTaskCounts, t) : t("courseBookUi.finished", { defaultValue: "Course complete" })}
                     </p>
                     {nextLessonTitle ? <p style={{ ...styles.helperText, margin: "2px 0 0", fontSize: 11 }}>{nextLessonTitle}</p> : null}
                   </div>
                   <div style={courseBookStyles.statCard}>
-                    <p style={courseBookStyles.statLabel}>Mastery</p>
+                    <p style={courseBookStyles.statLabel}>{t("courseBookUi.mastery", { defaultValue: "Mastery" })}</p>
                     <p style={courseBookStyles.statValue}>
-                      {courseCompletion.masteryAvailable ? String(courseCompletion.masteryPercent ?? 0) + "% passed" : "Self-learning"}
+                      {courseCompletion.masteryAvailable ? t("courseBookUi.passRate", { defaultValue: "{{percent}}% passed", percent: courseCompletion.masteryPercent ?? 0 }) : t("courseBookUi.self", { defaultValue: "Self-learning" })}
                     </p>
                     {courseCompletion.masteryAvailable && latestResultScore !== null ? (
                       <p style={{ ...styles.helperText, margin: "2px 0 0", fontSize: 11 }}>
-                        Latest: {Math.round(latestResultScore)}/100{latestResultTitle ? " · " + latestResultTitle : ""}
+                        {t("courseBookUi.latest", { defaultValue: "Latest: {{score}}/100", score: Math.round(latestResultScore) })}{latestResultTitle ? " · " + latestResultTitle : ""}
                       </p>
                     ) : null}
                   </div>
@@ -353,7 +353,7 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
               <div style={courseBookStyles.progressShell}>
                 <div style={{ ...courseBookStyles.progressFill, width: \`${"${progressPercent}"}%\` }} />
               </div>
-              <p style={{ margin: 0, color: "#475569", fontSize: 12, fontWeight: 700 }}>{progressPercent}% complete</p>
+              <p style={{ margin: 0, color: "#475569", fontSize: 12, fontWeight: 700 }}>{t("courseBookUi.progress", { defaultValue: "{{percent}}% complete", percent: progressPercent })}</p>
             </div>
           </section>
 

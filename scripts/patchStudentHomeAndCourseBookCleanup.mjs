@@ -20,7 +20,7 @@ if (!courseTab.includes("Continue next assignment")) {
   }
   courseTab = courseTab.replace(
     continueMarker,
-    `                  Continue next assignment\n                </button>`,
+    `                  {t("courseBookUi.continue", { defaultValue: "Continue next assignment" })}\n                </button>`,
   );
 }
 

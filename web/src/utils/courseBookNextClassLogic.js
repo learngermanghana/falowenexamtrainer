@@ -22,6 +22,8 @@ export const resolveLevel = (studentProfile = {}) => {
 
 export const findCourseBookStatGrid = (root = typeof document !== "undefined" ? document : null) => {
   if (!root?.querySelectorAll) return null;
+  const structuredGrid = root.querySelector(".course-book-quick-stats, .course-book-stat-grid");
+  if (structuredGrid) return structuredGrid;
   const heading = Array.from(root.querySelectorAll("h2")).find(
     (element) => normalizeText(element.textContent) === "course book"
   );
