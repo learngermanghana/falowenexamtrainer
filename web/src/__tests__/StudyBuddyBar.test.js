@@ -40,6 +40,20 @@ describe("StudyBuddyBar", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("docks an expanded panel on either side and resets without remounting", async () => {
+    render(<StudyBuddyBar studentProfile={{}} />);
+    await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
+    await userEvent.click(screen.getByRole("button", { name: /show details/i }));
+    const panel = document.body.querySelector(".study-buddy-bar");
+    for (const [name, dock] of [["Dock left", "left"], ["Dock right", "right"], ["Reset position", "center"]]) {
+      const control = screen.getByRole("button", { name, hidden: true });
+      await userEvent.click(control);
+      expect(panel).toHaveAttribute("data-study-buddy-dock", dock);
+      expect(control).toHaveAttribute("aria-pressed", "true");
+    }
+    expect(document.body.querySelector(".study-buddy-bar")).toBe(panel);
+  });
+
   it("shows mobile close button only when expanded", async () => {
     render(<StudyBuddyBar studentProfile={{}} />);
 

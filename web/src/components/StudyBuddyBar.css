@@ -800,3 +800,53 @@
     width: 100%;
   }
 }
+
+.study-buddy-dock-controls {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .study-buddy-bar:not(.is-collapsed) .study-buddy-header {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    flex-wrap: wrap;
+  }
+
+  .study-buddy-bar:not(.is-collapsed) .study-buddy-header:active {
+    cursor: grabbing;
+  }
+
+  .study-buddy-dock-controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  .study-buddy-bar[data-study-buddy-dock="left"],
+  .study-buddy-bar[data-study-buddy-dock="right"] {
+    width: min(460px, calc(100vw - 40px));
+    transform: none;
+  }
+
+  .study-buddy-bar[data-study-buddy-dock="left"] {
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+  }
+
+  .study-buddy-bar[data-study-buddy-dock="right"] {
+    left: auto;
+    right: max(16px, env(safe-area-inset-right));
+  }
+
+  .study-buddy-bar[data-study-buddy-dock="left"] .study-buddy-inner,
+  .study-buddy-bar[data-study-buddy-dock="right"] .study-buddy-inner {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 42px);
+    overflow: auto;
+  }
+
+  .study-buddy-bar[data-study-buddy-dock="left"] .study-buddy-details,
+  .study-buddy-bar[data-study-buddy-dock="right"] .study-buddy-details {
+    max-height: min(56dvh, 560px);
+  }
+}
