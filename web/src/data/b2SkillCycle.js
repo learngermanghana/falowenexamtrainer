@@ -1,3 +1,4 @@
+import { lessonTabs } from "./advancedLessonTabs.js";
 // B2 rotating skill cycle aligned with the C2 course structure.
 const B2_SKILL_ORDER = Object.freeze(["lesen", "hoeren", "speak", "write"]);
 
@@ -21,14 +22,8 @@ export const getB2SkillLabel = (day) => {
 
 export const getB2DayTabs = (day) => {
   const focus = getB2SkillFocus(day);
-  const skill = focus ? B2_SKILL_LABELS[focus] : null;
-  return [
-    { key: "music", label: "Music", description: "Optional" },
-    { key: "learn", label: "Grammar", description: "Learn" },
-    ...(focus && skill ? [{ key: focus, ...skill }] : []),
-    { key: "review", label: "Review", description: "Wiederholen" },
-    { key: "references", label: "Ref", description: "Notes" },
-  ];
+  return lessonTabs.map(tab => tab.key === "learn" && ["lesen", "hoeren"].includes(focus)
+    ? { ...tab, description: B2_SKILL_LABELS[focus].label } : tab);
 };
 
 export const B2_SKILL_DAYS = Object.freeze(

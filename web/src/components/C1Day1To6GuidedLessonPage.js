@@ -136,7 +136,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         <div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
       </header>
 
-      <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} />
+      <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} progress={progress} />
 
       {active === "learn" ? <>
         
@@ -165,7 +165,8 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         />
       </> : null}
 
-      {active === "speak" ? <Section title="Speaking builder">
+      {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={lesson.day} /></details>}
+    {active === "speak" ? <Section title="Speaking builder">
         <C1AcademicExamPractice day={lesson.day} tab="speak" />
         <SpeakingBuilder lesson={lesson} />
         <EmbeddedSpeechPracticePanel />
@@ -180,13 +181,13 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={fieldLabel}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} />I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
-          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+          </>) : <GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
         </WritingCheatSheetTabs>
       </Section> : null}
 
       {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${lesson.day}`} /> : null}
 
-      {active === "finish" ? <Section title={`Summary C1 Day ${lesson.day}`}><C1FinishSummary day={lesson.day} />
+      {active === "write" ? <Section title="Complete this lesson">
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 10 }}>
           <ProgressCard label="Learn" complete={progress.learnDone} detail="All multiple-choice knowledge questions answered correctly" />
           <ProgressCard label="Speak" complete={progress.speakDone} detail="Speaking practice completed" />

@@ -62,30 +62,34 @@ describe("self-learning lesson Falowen Radio integration", () => {
     renderRegisteredLesson("C1", day, radio);
     expect(screen.queryByRole("heading", { name: /Falowen Radio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "AI video" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Learn · Input" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
   test("B2 lesson without Radio opens the new rotating lesson UI directly", () => {
     renderRegisteredLesson("B2", 28);
 
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Grammar · Learn" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Write · Schreiben" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Review · Wiederholen" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Write" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
   });
 
   test("C1 lesson without Radio opens the lesson UI directly", () => {
     renderRegisteredLesson("C1", 28);
 
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Learn · Input" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
 
   test("C1 Day 8 keeps the saved Schreiben video on the Write page", () => {
     renderRegisteredLesson("C1", 8);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Write · Practice" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Write" }));
 
     expect(screen.getByText("Watch before writing · Essay Ideas")).toBeInTheDocument();
     expect(screen.getByTitle("C1 Day 8 · Wohnen und Stadtentwicklung · Writing explanation")).toHaveAttribute(
@@ -114,4 +118,22 @@ describe("self-learning lesson Falowen Radio integration", () => {
     expect(lesson.capabilities.fourPartWorkbook).toBe(true);
     expect(typeof getSelfLearningLessonComponent("B1", 1)).toBe("function");
   });
+});
+
+test.each(["B2", "C1"])("%s keeps new drafts separate and lets the learner restore work", level => {
+  const confirm = jest.spyOn(window, "confirm").mockReturnValue(true);
+  try {
+    renderRegisteredLesson(level, 28);
+    fireEvent.click(screen.getByRole("tab", { name: "Write" }));
+    const editor = screen.getByLabelText(/^Your (formal letter|opinion essay|text|combined text)$/i);
+    fireEvent.change(editor, { target: { value: "Mein Entwurf" } });
+    fireEvent.click(screen.getByRole("button", { name: "Start new draft" }));
+    expect(editor).toHaveValue("");
+    fireEvent.click(screen.getByText(/Previous drafts on this device/));
+    fireEvent.click(screen.getByRole("button", { name: "Restore draft" }));
+    expect(editor).toHaveValue("Mein Entwurf");
+  } finally {
+    confirm.mockRestore();
+    localStorage.clear();
+  }
 });

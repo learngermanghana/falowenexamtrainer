@@ -254,7 +254,13 @@ export const usesSingleWritingAndAnalysisBox = (config = {}) => {
     || isAdvancedWritingLevel(config.level);
 };
 
-export default function GuidedWritingWorkspace({
+export default function GuidedWritingWorkspace(props) {
+  const { user } = useAuth();
+  return <WritingEditor key={JSON.stringify([user?.uid, props.storageKey, props.cloudField])} {...props} />;
+}
+
+function WritingEditor({
+  lessonDayNumber,
   config,
   storageKey,
   cloudField,
@@ -269,9 +275,22 @@ export default function GuidedWritingWorkspace({
   const studentCode =
     studentProfile?.studentCode || studentProfile?.studentcode || userId;
   const hasCloudOwner = Boolean(userId);
+  const deviceKey = ["B2", "C1"].includes(config.level)
+    ? JSON.stringify(["course-writing", userId, storageKey]) : storageKey;
+  const archiveKey = JSON.stringify(["previous-drafts", userId, config.level, storageKey]);
+  const [archive, setArchive] = useState(() => {
+    const saved = readLocalSnapshot(archiveKey);
+    return Array.isArray(saved) ? saved : [];
+  });
+  const [historyError, setHistoryError] = useState("");
   const initialSnapshot = useMemo(
-    () => readLocalSnapshot(storageKey),
-    [storageKey],
+    () => {
+      const snapshot = readLocalSnapshot(deviceKey);
+      if (deviceKey === storageKey || Object.keys(snapshot).length) return snapshot;
+      const legacy = readLocalSnapshot(storageKey);
+      return userId && legacy.userId === userId ? legacy : {};
+    },
+    [deviceKey, storageKey, userId],
   );
   const [state, setState] = useState(() =>
     migrateGuidedWritingState(initialSnapshot),
@@ -346,7 +365,7 @@ export default function GuidedWritingWorkspace({
   const totalMissingWords = questions.reduce((sum, question) => sum + Math.max(question.minimumWords - question.words, 0), 0);
   const nextQuestion = questions.find((question) => !question.complete);
   const motivationMessage = getMotivationMessage({ completeCount, totalQuestions: questions.length, totalMissingWords });
-  const lessonDay = inferDay(config, storageKey);
+  const lessonDay = Number(lessonDayNumber) || inferDay(config, storageKey);
   const latestSavedReference = useMemo(() => {
     if (!referenceRequest({ user: { uid: userId }, level: config.level, day: lessonDay, program: studentProfile?.program })) return null;
     return latestMarkedReferenceEntries(writingHistory.filter(attempt =>
@@ -357,6 +376,7 @@ export default function GuidedWritingWorkspace({
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
   const update = (updater) => {
+    sync.current.edited = true;
     sync.current.dirty = true;
     setState((old) => ({
       ...(typeof updater === "function"
@@ -365,6 +385,31 @@ export default function GuidedWritingWorkspace({
       editedBy: "campus",
       updatedAt: new Date().toISOString(),
     }));
+  };
+
+  const replaceDraft = (next) => {
+    if (!compactAdvanced) {
+      update(next);
+      return;
+    }
+    if (sync.current.conflict || analysisStatus === "loading") return;
+    if (finalEssay.trim() || Object.values(state.answers).some(Boolean) || state.planningNotes) {
+      if (!window.confirm("Keep the current draft on this device and switch drafts?")) return;
+      const saved = [{ ...state, finalEssay, archivedAt: Date.now() }, ...archive];
+      try {
+        localStorage.setItem(archiveKey, JSON.stringify(saved));
+        setArchive(saved);
+      } catch {
+        setHistoryError("Could not back up your draft. Your current text is unchanged.");
+        return;
+      }
+    }
+    setReferenceResult(null);
+    setAnalysisStatus("idle");
+    setAnalysisError("");
+    reachedMilestonesRef.current.clear();
+    update(() => ({ ...emptyState(), ...next, archivedAt: null }));
+    window.setTimeout(() => combinedDraftRef.current?.focus(), 0);
   };
 
   const insertTemplate = (template = templateText) => {
@@ -390,13 +435,13 @@ export default function GuidedWritingWorkspace({
   };
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify({
+    localStorage.setItem(deviceKey, JSON.stringify({
       ...state, finalEssay,
       cloudPending: sync.current.dirty || Boolean(sync.current.saving) || sync.current.conflict || Boolean(sync.current.unsynced),
       cloudBase: sync.current.base,
       cloudConflict: sync.current.conflict,
     }));
-  }, [finalEssay, saveStatus, state, storageKey]);
+  }, [deviceKey, finalEssay, saveStatus, state]);
 
   useEffect(() => {
     onStatusChange?.({
@@ -438,15 +483,24 @@ export default function GuidedWritingWorkspace({
     sync.current = state;
     setCloudLoaded(false);
     setSaveStatus("loading");
-    loadWritingAttempts({ userId, studentCode, mode: "course", level: config.level, workbookId: storageKey, pageSize: 25 })
+    loadWritingAttempts({ userId, studentCode, mode: "course", level: config.level, workbookId: config.workbookId || storageKey, pageSize: 50, allPages: compactAdvanced })
       .then((attempts) => {
         if (active) setWritingHistory((local) => dedupeAttempts([...attempts, ...local]));
+      }).catch(() => {
+        if (active) setHistoryError("Saved attempts could not be loaded. Reopen Write to retry.");
       });
     const unsubscribe = watchCourseWritingDraft({ userId, studentCode, field: cloudField }, (draft) => {
+      if (!active) return;
       const version = courseWritingDraftVersion(draft);
       if ((state.saving && version === state.saving) || (state.ready && version === state.base)) return;
       const resumePending = !state.ready && state.dirty && !initialSnapshot.cloudConflict && state.base === version;
-      if (resumePending) {
+      const alreadySaved = !state.ready && initialSnapshot.cloudPending && !state.edited && !initialSnapshot.cloudConflict && draft &&
+        initialSnapshot.updatedAt === draft.updatedAt && initialSnapshot.finalEssay === draft.finalEssay;
+      if (alreadySaved) {
+        state.dirty = false;
+        setState(migrateGuidedWritingState(draft));
+        setSaveStatus("saved");
+      } else if (resumePending) {
         setSaveStatus("pending");
       } else if (draft && (state.dirty || state.saving || (!state.ready &&
           Date.parse(initialSnapshot.updatedAt || "") > Date.parse(draft.updatedAt || "") &&
@@ -474,7 +528,7 @@ export default function GuidedWritingWorkspace({
       active = false;
       unsubscribe?.();
     };
-  }, [cloudField, config.level, hasCloudOwner, initialSnapshot, storageKey, studentCode, userId]);
+  }, [cloudField, compactAdvanced, config.level, config.workbookId, hasCloudOwner, initialSnapshot, storageKey, studentCode, userId]);
 
   useEffect(() => {
     const snapshot = sync.current;
@@ -504,6 +558,7 @@ export default function GuidedWritingWorkspace({
           snapshot.conflict = true;
           setSaveStatus("conflict");
         } else if (!snapshot.conflict) {
+          snapshot.unsynced = true;
           setSaveStatus("error");
         }
       } catch {
@@ -518,6 +573,13 @@ export default function GuidedWritingWorkspace({
     }, 800);
     return () => window.clearTimeout(timer);
   }, [cloudField, cloudLoaded, finalEssay, hasCloudOwner, saveStatus, state, studentCode, userId]);
+
+  const keepDeviceDraft = () => {
+    if (!window.confirm("Use this device’s current draft instead of the conflicting cloud draft?")) return;
+    Object.assign(sync.current, { conflict: false, dirty: true });
+    update({});
+    setSaveStatus("pending");
+  };
 
   const reloadCloudDraft = () => {
     if (!window.confirm("Replace this device's unsaved text with the cloud version? Copy your text first if you want to merge it.")) return;
@@ -587,12 +649,13 @@ export default function GuidedWritingWorkspace({
         pendingSave.catch(() => {}); // UI retry and history sync recover a failed write.
         setReferenceResult({ uid: userId, entry: referenceEntry, draft, key: historyRecord.id, pendingSave });
       }
-      await saveWritingAttempt({
+      const savedAttempt = await saveWritingAttempt({
         userId,
         studentCode,
         mode: "course",
         attempt: historyRecord,
       });
+      if (savedAttempt === false) setHistoryError("Feedback is visible here but was not saved to My Feedback. Check your connection and try again.");
       setAnalysisStatus("success");
     } catch (error) {
       setAnalysisError(
@@ -867,6 +930,17 @@ export default function GuidedWritingWorkspace({
           </div>
         ) : null}
 
+        {compactAdvanced && <div>
+          <button type="button" style={styles.secondaryButton} disabled={saveStatus === "conflict" || analysisStatus === "loading"}
+            onClick={() => replaceDraft({ combinedDraftMode: singleBoxMode ? "manual" : "auto" })}>Start new draft</button>
+          {archive.length > 0 && <details>
+            <summary>Previous drafts on this device ({archive.length})</summary>
+            {archive.map(item => <div key={item.archivedAt}>
+              <p>{new Date(item.archivedAt).toLocaleString()} · {item.finalEssay?.slice(0, 90)}</p>
+              <button type="button" onClick={() => replaceDraft(item)}>Restore draft</button>
+            </div>)}
+          </details>}
+        </div>}
         <textarea
           ref={combinedDraftRef}
           aria-label={singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}
@@ -876,6 +950,7 @@ export default function GuidedWritingWorkspace({
             update((old) => ({
               ...old,
               finalEssay: event.target.value,
+              feedbackStale: Boolean(old.analysisFeedback),
               combinedDraftMode: "manual",
             }))
           }
@@ -888,7 +963,16 @@ export default function GuidedWritingWorkspace({
             lineHeight: 1.7,
           }}
         />
-        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
+        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <div role="status">
+          {saveLabel}
+          {saveStatus === "conflict" && <>
+            <details><summary>Compare cloud draft</summary>
+              <p style={{whiteSpace:"pre-wrap"}}>{remoteDraft?.finalEssay || "Empty draft"}</p>
+            </details>
+            <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>
+            <button type="button" onClick={keepDeviceDraft}>Keep this device’s draft</button>
+          </>}
+        </div>}
         {placeholderWarning ? (
           <div style={{ border: "1px solid #fecaca", borderRadius: 12, padding: 10, background: "#fff7f7", color: "#991b1b", fontWeight: 800 }}>
             Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text. They don’t count toward your word total.
@@ -936,6 +1020,7 @@ export default function GuidedWritingWorkspace({
             {analysisError}
           </div>
         ) : null}
+        {historyError && <p role="alert">{historyError}</p>}
         <WritingHistorySection
           title="Saved Texts"
           entries={[...writingHistory].sort((a, b) => newestMarkedAttemptFirst(b, a))}
@@ -950,8 +1035,7 @@ export default function GuidedWritingWorkspace({
               />
             ) : null : undefined}
           onOpen={(entry) =>
-            update((old) => ({
-              ...old,
+            replaceDraft({
               finalEssay: entry.originalLetter || entry.originalText || "",
               combinedDraftMode: "manual",
               analysisFeedback: normalizeSavedFeedback(
@@ -959,7 +1043,7 @@ export default function GuidedWritingWorkspace({
               ),
               analysisUpdatedAt:
                 entry.submissionDate || entry.updatedAt || "",
-            }))
+            })
           }
         />
         {state.analysisFeedback ? (

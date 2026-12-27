@@ -1,3 +1,4 @@
+import { lessonTabs } from "../data/advancedLessonTabs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import c1Day15BildungUndLebenslangesLernen from "../data/selfLearningLessons/c1/day15BildungUndLebenslangesLernen";
@@ -39,19 +40,16 @@ describe("C1 Day 15 canonical lesson journey", () => {
     );
   });
 
-  test("uses the shared C1 Learn, Speak, Write, Finish and Ref structure", () => {
+  test("uses the shared C1 Learn, Speak, Write and My Feedback structure", () => {
     expect(guidedPageSource).toContain(
       'import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents"',
     );
     expect(guidedPageSource).toContain(
-      '<AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} />',
+      '<AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />',
     );
-    expect(sharedWorkbookSource).toContain("export const B2_C1_WORKBOOK_TABS = [");
-    expect(sharedWorkbookSource).toContain('{ key: "learn", label: "Learn", description: "Input" }');
-    expect(sharedWorkbookSource).toContain('{ key: "speak", label: "Speak", description: "Practice" }');
-    expect(sharedWorkbookSource).toContain('{ key: "write", label: "Write", description: "Practice" }');
-    expect(sharedWorkbookSource).toContain('{ key: "finish", label: "Finish", description: "Complete" }');
-    expect(sharedWorkbookSource).toContain('{ key: "references", label: "Ref", description: "Notes" }');
+    expect(sharedWorkbookSource).toContain('export const B2_C1_WORKBOOK_TABS = lessonTabs');
+    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+    expect(sharedWorkbookSource).toContain('aria-label="Lesson resources"');
     expect(guidedPageSource).toContain("<EmbeddedSpeechPracticePanel />");
 
     expect(legacyWorkbookSource).not.toContain("RouteSpeakingMindMap");
@@ -60,7 +58,7 @@ describe("C1 Day 15 canonical lesson journey", () => {
     );
   });
 
-  test("embeds the approved AI video in Learn and keeps C1 speaking content", () => {
+  test("keeps the catalogued AI video and renders current academic and speaking content", () => {
     expect(c1Day15BildungUndLebenslangesLernen.videoResource).toEqual(
       expect.objectContaining({
         key: "c1-day15-bildung-lebenslanges-lernen-ai-video",
@@ -82,9 +80,8 @@ describe("C1 Day 15 canonical lesson journey", () => {
       "wirkung",
     ]);
 
-    expect(guidedPageSource).toContain(
-      "lesson.videoResource || canonicalLesson?.resources?.aiVideo",
-    );
+    expect(guidedPageSource).toContain('<C1AcademicExamPractice day={day} tab="learn" />');
+    expect(guidedPageSource).toContain('active === "write" ? <Section title="Complete this lesson">');
     expect(guidedPageSource).toContain('active === "learn"');
   });
 });
