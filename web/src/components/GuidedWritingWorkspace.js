@@ -318,7 +318,7 @@ function WritingEditor({
 
   const copyLegacyDraft = async () => {
     if (!canRecoverLegacy || !window.confirm(
-      "This older draft has no saved account information. Only continue if you wrote it on this device. Copy your older draft without changing the current draft?",
+      "This older draft has no saved account information. Only continue on a personal browser and device you do not share, and only if you wrote this draft. Copy it without changing your current draft?",
     )) return;
     const legacy = readLocalSnapshot(storageKey);
     if (Object.hasOwn(legacy, "userId") ||
