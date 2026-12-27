@@ -167,7 +167,7 @@ test('B1 Day 3 lyrics API returns bilingual reference with recording-specific es
  assert.deepEqual(result.body.englishTranslation.lines.map(line=>line.de),lyricLines(result.body.lyrics));
 });
 
-test('C1 Day 6 selects the published health song and returns its exact untimed reference lyrics', async () => {
+test('C1 Day 6 selects the published health song and returns its exact timed reference lyrics', async () => {
  const key='music/c1/day-06/Gesundheit zählt auch morgen.mp3';
  const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
  const {tracks}=require('../web/public/music/catalog.json');
@@ -185,10 +185,11 @@ test('C1 Day 6 selects the published health song and returns its exact untimed r
  assert.equal(lyricLines(response.body.lyrics).length,21);
  assert.match(response.body.lyrics,/\(Genau da\.\)/);
  assert.match(response.body.lyrics,/Bedingungen verwandeln\.$/);
- assert.deepEqual(response.body.cues,[]);
+ assert.equal(response.body.timingStatus,'estimated');
+ assert.deepEqual(response.body.cues.map(c=>c.text),lyricLines(response.body.lyrics));
 });
 
-test('C1 Day 7 resolves Reis mit Maß and its exact untimed lyric reference', async () => {
+test('C1 Day 7 resolves Reis mit Maß and its exact timed lyric reference', async () => {
  const key='music/c1/day-07/Reis mit Maß.mp3';
  const {musicTrackFromKey,musicKeyFromAutoId}=require('../server/musicDiscovery.cjs');
  const track=require('../web/public/music/catalog.json').tracks.find(t=>t.level==='C1' && t.day===7);
@@ -202,7 +203,8 @@ test('C1 Day 7 resolves Reis mit Maß and its exact untimed lyric reference', as
  assert.equal(response.code,200);
  assert.equal(response.body.objectKey,key);
  assert.equal(response.body.referenceOnly,true);
- assert.deepEqual(response.body.cues,[]);
+ assert.equal(response.body.timingStatus,'estimated');
+ assert.deepEqual(response.body.cues.map(c=>c.text),lyricLines(response.body.lyrics));
  const lines=lyricLines(response.body.lyrics);
  assert.equal(lines.length,18);
  assert.deepEqual(lines.slice(4,8),lines.slice(12,16));
@@ -225,9 +227,45 @@ test('B2 original Day 2 plays the recycling song and serves its recording-specif
  assert.equal(response.code,200);
  assert.equal(response.body.objectKey,key);
  assert.equal(response.body.referenceOnly,true);
- assert.deepEqual(response.body.cues,[]);
+ assert.equal(response.body.timingStatus,'estimated');
+ assert.deepEqual(response.body.cues.map(c=>c.text),lyricLines(response.body.lyrics));
  const sections=response.body.lyrics.split(/\n\n(?=\[)/).map(lyricLines);
  assert.deepEqual(sections.map(lines=>lines.length),[8,4,6,12,6,4,6,2]);
  assert.deepEqual(sections[2],sections[4]);
  assert.deepEqual(sections[2],sections[6]);
+});
+
+test('eight workbook replacements have recording-specific estimates and preserve every saved line', async () => {
+ const packs=require('../web/public/music/workbook-timing-estimates.json').recordings;
+ const drafts=require('../web/public/music/studio-drafts.json').tracks;
+ const {musicTrackFromKey}=require('../server/musicDiscovery.cjs');
+ const handle=createLyricsHandler({env:{}});
+ assert.equal(new Set(packs.map(p=>p.objectKey)).size,8);
+ for(const pack of packs){
+  const {objectKey}=pack;
+  const draft=drafts.find(row=>row.recordingObjectKey===objectKey);
+  const response=res();
+  await handle({method:'GET',query:{track:musicTrackFromKey(objectKey).id}},response);
+  const result=response.body;
+  assert.equal(response.code,200,objectKey);
+  assert.equal(result.objectKey,objectKey);
+  assert.equal(result.referenceOnly,true);
+  assert.equal(result.timingStatus,'estimated');
+  assert.equal(result.recordingSha256,pack.recordingSha256);
+  assert.equal(result.referenceSheet?.lyrics || result.lyrics,draft.lyrics);
+  const cues=validateCues(result.cues,result.lyrics);
+  assert.ok(cues.length>0);
+  const lines=lyricLines(draft.lyrics);
+  assert.equal(cues.length+(pack.untimedLines?.length||0),lines.length);
+  cues.forEach((cue,i)=>{
+   const row=result.referenceSheet?.indices[i] ?? i;
+   assert.equal(cue.text,lines[row]);
+   assert.equal(activeLyricIndex(cues,(cue.start+cue.end)/2),i);
+   assert.ok(cue.end<=pack.duration);
+   if (pack.assignmentKey==='A1-4') {
+    assert.equal(result.referenceSheet.englishTranslation.lines[row].de,lines[row]);
+    assert.equal(result.englishTranslation.lines[i].de,cue.text);
+   }
+  });
+ }
 });

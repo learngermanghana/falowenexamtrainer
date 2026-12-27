@@ -52,7 +52,7 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
   const [stories, setStories] = useState(null);
   const [translations, setTranslations] = useState({recordings:[]});
   const [activeLine, setActiveLine] = useState(-1);
-  const calendarLyricsRef = useRef(null);
+  const lyricsRef = useRef(null);
   const [showEnglish, setShowEnglish] = useState(courseLevel === "A1");
   useEffect(() => { setShowEnglish(courseLevel === "A1"); }, [courseLevel]);
 
@@ -135,7 +135,7 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
           if (data?.objectKey !== chosen.objectKey ||
               typeof data.lyrics !== "string" || !data.lyrics.trim()) continue;
           setRecordingLyrics({ id: chosen.id, objectKey: chosen.objectKey,
-            lyrics: data.lyrics.trim(), cues: data.cues,
+            lyrics: data.lyrics.trim(), cues: data.cues, referenceSheet: data.referenceSheet,
             timingStatus: data.timingStatus, transcriptionStatus: data.transcriptionStatus,
             referenceOnly: data.referenceOnly, recordingSha256: data.recordingSha256,
             englishTranslation: data.englishTranslation, practiceQuestions: data.practiceQuestions });
@@ -164,15 +164,29 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
     translations, chosen.objectKey, approvedLyrics) || matchingEnglishTranslation(
     {recordings:[{...recordingLyrics?.englishTranslation,objectKey:recordingLyrics?.objectKey}]},chosen.objectKey,approvedLyrics) : null;
 
-  useEffect(() => {
-    const box = calendarLyricsRef.current;
+  const sheet = chosen && recordingLyrics?.objectKey === chosen.objectKey &&
+    recordingLyrics?.referenceSheet?.objectKey === chosen.objectKey ? recordingLyrics.referenceSheet : null;
+  const sheetLyrics = sheet?.lyrics || approvedLyrics;
+  const sheetEnglish = sheet ? sheet.englishTranslation : englishPack;
+  const sheetIndex = sheet ? sheet.indices[activeLine] : activeLine;
+
+  // Section headings and blank lines do not consume a recording cue.
+  const rows = useMemo(() => {
+    let index = 0;
+    return sheetLyrics.replace(/\\n/g, "\n").split(/\r?\n/).map(line => line.trim())
+      .filter(Boolean).map(de => ({ de, index: /^\[.*\]$/.test(de) ? -1 : index++ }));
+  }, [sheetLyrics]);
+
+  const followLine = () => {
+    const box = lyricsRef.current;
     const line = box?.querySelector('[aria-current="true"]');
     if (!line || !box.clientHeight) return;
     const top = line.getBoundingClientRect().top - box.getBoundingClientRect().top;
     if (top < 0 || top + line.offsetHeight > box.clientHeight) {
       box.scrollTop += top - box.clientHeight / 3;
     }
-  }, [activeLine]);
+  };
+  useEffect(() => { followLine(); }, [activeLine, showEnglish]);
 
   if (!valid) return null;
 
@@ -231,17 +245,17 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
           <WorkbookMusicPlayer song={chosen} level={courseLevel} day={lessonDay} lyrics={approvedLyrics} recording={recordingLyrics}
             artwork={'/music/covers/photos/' + (/^[a-z-]+$/.test(artwork?.byObjectKey?.[chosen.objectKey] || '') ? artwork.byObjectKey[chosen.objectKey] : 'music') + '.jpg'}
             story={stories?.byObjectKey?.[chosen.objectKey] || stories?.byTrackId?.[chosen.id]}
-            english={englishPack} showEnglish={showEnglish} onActiveLine={isSwahili ? setActiveLine : undefined} />
+            english={englishPack} showEnglish={showEnglish} onActiveLine={setActiveLine} />
           <a href={listenLinkFor(chosen)} target="_blank" rel="noopener noreferrer"
             style={{ color: "#166534", fontWeight: 700, fontSize: 13 }}>
             Open this song on Falowen Music ↗
           </a>
           {approvedLyrics ? (
-            <details key={chosen.id} data-music-lyrics="true" open={isCalendarSong || undefined}>
-              {recordingLyrics?.referenceOnly ? <p>Lyric draft supplied for this song; the words have not yet been checked against the recording.</p> : null}
+            <details key={chosen.id} data-music-lyrics="true" onToggle={followLine} open={isCalendarSong || undefined}>
               <summary style={{ cursor: "pointer", fontWeight: 800, color: "#164e36" }}>
                 {isSwahili ? "Swahili lyrics · Soma pamoja" : "German lyrics · Mitlesen"}
               </summary>
+              {recordingLyrics?.referenceOnly ? <p>Lyric draft supplied for this song; the words have not yet been checked against the recording.</p> : null}
               <div style={{ marginTop: 12, display: "grid", gap: 8 }}>
                 <label style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "#245745",
                   fontSize: 14, fontWeight: 750, opacity: englishPack ? 1 : .6 }}>
@@ -253,20 +267,16 @@ export default function WorkbookDayMusic({ level, day, title = "", workbookId = 
                 {!englishPack ? <p data-english-unavailable="true" style={{ margin: 0, fontSize: 12, color: "#62766b" }}>
                   English translation is not available for this recording yet.
                 </p> : null}
-                <div ref={isCalendarSong ? calendarLyricsRef : undefined}
+                <div ref={lyricsRef}
                   style={{ display: "grid", gap: 5, padding: "4px 0",
-                    ...(isCalendarSong ? { maxHeight: "50vh", overflowY: "auto" } : {}) }}>
-                  {String(approvedLyrics).replace(/\\n/g, "\n").split(/\r?\n/).map((line, rawIndex) => {
-                    const de = line.trim();
-                    if (!de) return null;
-                    if (/^\[.*\]$/.test(de)) return (
+                    maxHeight: "50vh", overflowY: "auto" }}>
+                  {rows.map(({ de, index }, rawIndex) => {
+                    if (index < 0) return (
                       <h4 key={rawIndex} style={{ margin: "13px 0 5px", color: "#45675a", fontSize: 13,
                         textTransform: "uppercase", letterSpacing: ".07em" }}>{de.slice(1,-1)}</h4>
                     );
-                    const sourceLines = String(approvedLyrics).replace(/\\n/g, "\n")
-                      .split(/\r?\n/).slice(0,rawIndex).filter(item => item.trim() && !/^\[.*\]$/.test(item.trim()));
-                    const translation = englishPack?.lines?.[sourceLines.length]?.en;
-                    const current = isSwahili && sourceLines.length === activeLine;
+                    const translation = sheetEnglish?.lines?.[index]?.en;
+                    const current = index === sheetIndex && recordingLyrics?.objectKey === chosen.objectKey;
                     return <div key={rawIndex} data-lyric-pair="true" aria-current={current ? "true" : undefined} style={{
                         padding: "8px 10px", borderBottom: "1px solid #e2efe5",
                         borderRadius: 7, background: current ? "#daf1bb" : rawIndex % 2 ? "#fbfdfb" : "transparent",

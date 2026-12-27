@@ -1,0 +1,1512 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "objectKey": "music/a1/day-08/Von Land zu Land.mp3",
+      "assignmentKey": "A1-4",
+      "draftTitle": "Von Land zu Land",
+      "recordingSha256": "a96a778032d79483f222b3ab6e59f32a57ed3708d7598dc8669db60e232c4acd",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 229.92,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.979,
+      "weakestLineCoverage": 0.588,
+      "untimedLines": [
+        {
+          "index": 7,
+          "text": "(Von Land zu Land …)"
+        },
+        {
+          "index": 9,
+          "text": "(So schön, so schön …)"
+        }
+      ],
+      "cues": [
+        {
+          "text": "Oh na na …",
+          "start": 9.5,
+          "end": 12.78
+        },
+        {
+          "text": "(Von Land zu Land …)",
+          "start": 13.26,
+          "end": 16.46
+        },
+        {
+          "text": "Mein Koffer steht bereit,",
+          "start": 36.62,
+          "end": 39.74
+        },
+        {
+          "text": "es ist wieder Zeit.",
+          "start": 40.52,
+          "end": 44.44
+        },
+        {
+          "text": "Ich fliege nach Frankreich,",
+          "start": 45.88,
+          "end": 49.46
+        },
+        {
+          "text": "dort spricht man Französisch.",
+          "start": 49.46,
+          "end": 54.16
+        },
+        {
+          "text": "Von Land zu Land,",
+          "start": 55.58,
+          "end": 58.2
+        },
+        {
+          "text": "die Welt ist so schön.",
+          "start": 58.2,
+          "end": 64.88
+        },
+        {
+          "text": "Neue Menschen, neue Sprachen,",
+          "start": 64.88,
+          "end": 67.9
+        },
+        {
+          "text": "es gibt so viel zu sehen.",
+          "start": 68.46,
+          "end": 70.72
+        },
+        {
+          "text": "Mit dem Zug nach Spanien,",
+          "start": 70.72,
+          "end": 77.06
+        },
+        {
+          "text": "dort spricht man Spanisch.",
+          "start": 77.06,
+          "end": 81.38
+        },
+        {
+          "text": "Ein paar Tage in Portugal,",
+          "start": 82.64,
+          "end": 85.84
+        },
+        {
+          "text": "dort spricht man Portugiesisch.",
+          "start": 85.84,
+          "end": 91.18
+        },
+        {
+          "text": "Weiter geht's nach Italien,",
+          "start": 91.18,
+          "end": 95.36
+        },
+        {
+          "text": "dort spricht man Italienisch.",
+          "start": 96.3,
+          "end": 100.18
+        },
+        {
+          "text": "Dann fahre ich nach Deutschland,",
+          "start": 101.6,
+          "end": 105.04
+        },
+        {
+          "text": "dort spricht man Deutsch.",
+          "start": 105.22,
+          "end": 109.18
+        },
+        {
+          "text": "Von Land zu Land,",
+          "start": 111.24,
+          "end": 113.92
+        },
+        {
+          "text": "(Oh na na …)",
+          "start": 114.33,
+          "end": 116.05
+        },
+        {
+          "text": "die Welt ist so schön.",
+          "start": 116.55,
+          "end": 117.42
+        },
+        {
+          "text": "(So schön …)",
+          "start": 117.42,
+          "end": 120.54
+        },
+        {
+          "text": "Neue Menschen, neue Sprachen,",
+          "start": 120.54,
+          "end": 123.32
+        },
+        {
+          "text": "es gibt so viel zu sehen.",
+          "start": 123.32,
+          "end": 127.76
+        },
+        {
+          "text": "In Kenia scheint die Sonne,",
+          "start": 148.44,
+          "end": 152.16
+        },
+        {
+          "text": "dort spricht man Swahili.",
+          "start": 152.26,
+          "end": 155.74
+        },
+        {
+          "text": "Dann fliege ich nach Ägypten,",
+          "start": 157.28,
+          "end": 160.94
+        },
+        {
+          "text": "dort spricht man Arabisch.",
+          "start": 160.94,
+          "end": 165.34
+        },
+        {
+          "text": "In China trinke ich Tee,",
+          "start": 166.52,
+          "end": 170.94
+        },
+        {
+          "text": "dort spricht man Chinesisch.",
+          "start": 170.94,
+          "end": 174.94
+        },
+        {
+          "text": "Meine Reise geht nach Japan,",
+          "start": 175.82,
+          "end": 179.06
+        },
+        {
+          "text": "dort spricht man Japanisch.",
+          "start": 179.18,
+          "end": 183.76
+        },
+        {
+          "text": "Mein Koffer ist jetzt voll,",
+          "start": 185.2,
+          "end": 188.06
+        },
+        {
+          "text": "mit Bildern aus der Welt.",
+          "start": 188.06,
+          "end": 192.82
+        },
+        {
+          "text": "Ich fliege wieder nach Hause,",
+          "start": 192.82,
+          "end": 197.26
+        },
+        {
+          "text": "die Reise war so schön.",
+          "start": 197.26,
+          "end": 201.74
+        },
+        {
+          "text": "(Oh, so schön …)",
+          "start": 201.74,
+          "end": 206.96
+        },
+        {
+          "text": "(Von Land zu Land …)",
+          "start": 209.04,
+          "end": 211.08
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b1/day-09/heute-hab-ich-zeit-organ-mix.mp3",
+      "assignmentKey": "B1-3.9",
+      "draftTitle": "Heute hab ich Zeit (Organ Mix)",
+      "recordingSha256": "00deea08548ac77d3ce24812b43e59745758cc69fc364f0865ff5ca4b9082f55",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 171.6,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.986,
+      "weakestLineCoverage": 0.839,
+      "cues": [
+        {
+          "text": "Die Suppe stand schon auf dem Herd.",
+          "start": 18.48,
+          "end": 23.9
+        },
+        {
+          "text": "Im Flur vibrierte mein Telefon.",
+          "start": 23.9,
+          "end": 26.98
+        },
+        {
+          "text": "Mein Sohn baute eine Stadt aus Pappe.",
+          "start": 26.98,
+          "end": 31.7
+        },
+        {
+          "text": "Ich sagte: Gleich. Er kannte das schon.",
+          "start": 31.7,
+          "end": 35.88
+        },
+        {
+          "text": "Die Arbeit wartet bis morgen früh.",
+          "start": 35.96,
+          "end": 39.12
+        },
+        {
+          "text": "Heute bleibt der Laptop zu.",
+          "start": 39.12,
+          "end": 44.06
+        },
+        {
+          "text": "Der Pappbus fährt durch unser Zimmer.",
+          "start": 44.78,
+          "end": 48.38
+        },
+        {
+          "text": "Heute hab ich Zeit für dich.",
+          "start": 48.38,
+          "end": 54.52
+        },
+        {
+          "text": "Als ich endlich zu ihm kam,",
+          "start": 65.72,
+          "end": 69.12
+        },
+        {
+          "text": "lag er schlafend auf dem Boden.",
+          "start": 69.12,
+          "end": 73.54
+        },
+        {
+          "text": "Der kleine Bus stand neben ihm.",
+          "start": 74.58,
+          "end": 78.08
+        },
+        {
+          "text": "Ich hatte ihm so viel versprochen.",
+          "start": 78.08,
+          "end": 82.58
+        },
+        {
+          "text": "Am nächsten Morgen sagte ich im Team:",
+          "start": 83.4,
+          "end": 87.42
+        },
+        {
+          "text": "Was dringend ist, klären wir bis sechs.",
+          "start": 87.42,
+          "end": 92.07
+        },
+        {
+          "text": "Alles andere kann bis morgen warten.",
+          "start": 92.72,
+          "end": 96.92
+        },
+        {
+          "text": "Seitdem mache ich abends Schluss.",
+          "start": 96.92,
+          "end": 101.0
+        },
+        {
+          "text": "Am Freitag vibrierte mein Handy.",
+          "start": 101.0,
+          "end": 104.96
+        },
+        {
+          "text": "Ich ließ es einfach liegen.",
+          "start": 104.96,
+          "end": 109.14
+        },
+        {
+          "text": "Mein Sohn schob mir den Pappbus hin.",
+          "start": 110.82,
+          "end": 114.1
+        },
+        {
+          "text": "Wir fuhren los, noch vor dem Essen.",
+          "start": 114.1,
+          "end": 119.28
+        },
+        {
+          "text": "Die Arbeit wartet bis morgen früh.",
+          "start": 120.0,
+          "end": 123.58
+        },
+        {
+          "text": "Heute bleibt der Laptop zu.",
+          "start": 123.58,
+          "end": 127.64
+        },
+        {
+          "text": "Der Pappbus fährt durch unser Zimmer.",
+          "start": 127.64,
+          "end": 133.12
+        },
+        {
+          "text": "Heute hab ich Zeit für dich.",
+          "start": 133.12,
+          "end": 141.6
+        },
+        {
+          "text": "Noch eine Runde durch die Stadt. (uh, yoo)",
+          "start": 147.54,
+          "end": 150.56
+        },
+        {
+          "text": "Heute hab ich Zeit für dich.",
+          "start": 150.56,
+          "end": 160.1
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b2/day-01/Weniger ist mehr.mp3",
+      "assignmentKey": "B2-1.1",
+      "draftTitle": "Weniger ist mehr",
+      "recordingSha256": "8266df0f5703e00b077127e96372443479430cfb6c7f9cc5495d98ce463b9949",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 169.36,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.994,
+      "weakestLineCoverage": 0.792,
+      "untimedLines": [
+        {
+          "index": 0,
+          "text": "Oh, weniger ist mehr"
+        },
+        {
+          "index": 1,
+          "text": "Unsere Erde braucht uns sehr"
+        }
+      ],
+      "cues": [
+        {
+          "text": "Wir können etwas ändern,",
+          "start": 13.5,
+          "end": 17.22
+        },
+        {
+          "text": "indem wir Müll vermeiden.",
+          "start": 17.22,
+          "end": 20.38
+        },
+        {
+          "text": "Wir können Ressourcen schonen,",
+          "start": 21.16,
+          "end": 24.26
+        },
+        {
+          "text": "um unsere Welt zu schützen.",
+          "start": 24.48,
+          "end": 27.0
+        },
+        {
+          "text": "Ich nehme meine Tasche mit,",
+          "start": 27.92,
+          "end": 30.94
+        },
+        {
+          "text": "verzichte gern auf Plastik.",
+          "start": 31.12,
+          "end": 34.0
+        },
+        {
+          "text": "Ich benutze Mehrwegflaschen,",
+          "start": 34.46,
+          "end": 37.38
+        },
+        {
+          "text": "statt neue Flaschen zu kaufen.",
+          "start": 37.94,
+          "end": 40.36
+        },
+        {
+          "text": "Dadurch, dass wir Dinge reparieren,",
+          "start": 41.1,
+          "end": 44.88
+        },
+        {
+          "text": "müssen wir weniger produzieren.",
+          "start": 44.94,
+          "end": 47.98
+        },
+        {
+          "text": "Wir können etwas ändern,",
+          "start": 47.98,
+          "end": 50.7
+        },
+        {
+          "text": "indem wir Müll vermeiden.",
+          "start": 51.58,
+          "end": 53.68
+        },
+        {
+          "text": "Wir können Ressourcen schonen,",
+          "start": 53.68,
+          "end": 57.86
+        },
+        {
+          "text": "um unsere Welt zu schützen.",
+          "start": 57.86,
+          "end": 60.42
+        },
+        {
+          "text": "Wir übernehmen Verantwortung,",
+          "start": 60.68,
+          "end": 63.82
+        },
+        {
+          "text": "damit die Erde sauber bleibt.",
+          "start": 64.62,
+          "end": 67.24
+        },
+        {
+          "text": "Wir leisten einen kleinen Beitrag,",
+          "start": 67.58,
+          "end": 70.86
+        },
+        {
+          "text": "der uns die Zukunft schöner macht.",
+          "start": 70.9,
+          "end": 73.64
+        },
+        {
+          "text": "Wir planen unseren Einkauf,",
+          "start": 74.68,
+          "end": 77.5
+        },
+        {
+          "text": "sodass weniger übrig bleibt.",
+          "start": 77.86,
+          "end": 80.26
+        },
+        {
+          "text": "Wir verwenden Dinge wieder,",
+          "start": 80.26,
+          "end": 83.96
+        },
+        {
+          "text": "wodurch weniger Müll entsteht.",
+          "start": 83.96,
+          "end": 86.9
+        },
+        {
+          "text": "Wir treffen bewusste Entscheidungen,",
+          "start": 86.9,
+          "end": 90.52
+        },
+        {
+          "text": "ergreifen nachhaltige Maßnahmen.",
+          "start": 91.2,
+          "end": 93.84
+        },
+        {
+          "text": "Nicht alles muss neu sein,",
+          "start": 94.21,
+          "end": 96.46
+        },
+        {
+          "text": "auch alte Dinge können wertvoll sein.",
+          "start": 96.46,
+          "end": 100.5
+        },
+        {
+          "text": "Wie? Indem wir Müll vermeiden.",
+          "start": 101.46,
+          "end": 105.12
+        },
+        {
+          "text": "Wozu? Um die Umwelt zu schützen.",
+          "start": 105.12,
+          "end": 108.18
+        },
+        {
+          "text": "Mit welcher Folge? Weniger Abfall.",
+          "start": 108.18,
+          "end": 111.64
+        },
+        {
+          "text": "Gemeinsam können wir etwas bewirken.",
+          "start": 111.64,
+          "end": 115.1
+        },
+        {
+          "text": "Wir können etwas ändern,",
+          "start": 115.2,
+          "end": 116.94
+        },
+        {
+          "text": "indem wir Müll vermeiden.",
+          "start": 117.18,
+          "end": 119.76
+        },
+        {
+          "text": "Wir können Ressourcen schonen,",
+          "start": 119.76,
+          "end": 123.84
+        },
+        {
+          "text": "um unsere Welt zu schützen.",
+          "start": 124.12,
+          "end": 126.6
+        },
+        {
+          "text": "Wir übernehmen Verantwortung,",
+          "start": 127.18,
+          "end": 129.84
+        },
+        {
+          "text": "damit die Erde sauber bleibt.",
+          "start": 130.18,
+          "end": 132.88
+        },
+        {
+          "text": "Wir leisten einen kleinen Beitrag,",
+          "start": 132.88,
+          "end": 136.48
+        },
+        {
+          "text": "für eine bessere Zukunft.",
+          "start": 136.48,
+          "end": 140.62
+        },
+        {
+          "text": "Oh, weniger ist mehr.",
+          "start": 140.62,
+          "end": 143.4
+        },
+        {
+          "text": "Eine neue Zukunft schaffen wir.",
+          "start": 153.44,
+          "end": 155.84
+        }
+      ]
+    },
+    {
+      "objectKey": "music/b2/day-02/Kreislauf des Lebens — Marimba & New Lead.mp3",
+      "assignmentKey": "B2-1.2",
+      "draftTitle": "Kreislauf des Lebens",
+      "recordingSha256": "d6b60a83d29470b5ac25e8e5a248ee1b687fa1191c207f4646b5570b55f1963b",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 179.04,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.948,
+      "weakestLineCoverage": 0.667,
+      "cues": [
+        {
+          "text": "Vor dem Frühstück räum’ ich den Tisch ab,",
+          "start": 8.74,
+          "end": 11.6
+        },
+        {
+          "text": "leere Gläser, Papier und den Rest.",
+          "start": 11.6,
+          "end": 13.82
+        },
+        {
+          "text": "Auf der Packung steht, wohin sie gehört,",
+          "start": 13.82,
+          "end": 16.88
+        },
+        {
+          "text": "das hilft mir beim Sortieren am besten.",
+          "start": 16.96,
+          "end": 18.9
+        },
+        {
+          "text": "Die Zeitung kommt trocken ins Altpapier,",
+          "start": 18.9,
+          "end": 21.96
+        },
+        {
+          "text": "die Schale vom Apfel in den Bioeimer.",
+          "start": 21.96,
+          "end": 24.3
+        },
+        {
+          "text": "Ein Joghurtbecher, sauber und leer,",
+          "start": 24.42,
+          "end": 26.96
+        },
+        {
+          "text": "kommt in die Wertstofftonne neben der Tür.",
+          "start": 26.96,
+          "end": 29.64
+        },
+        {
+          "text": "Ich schau genau hin, statt schnell zu raten,",
+          "start": 29.64,
+          "end": 32.58
+        },
+        {
+          "text": "denn richtige Wege sparen Ressourcen.",
+          "start": 32.58,
+          "end": 35.04
+        },
+        {
+          "text": "Was noch brauchbar ist, gebe ich weiter,",
+          "start": 35.04,
+          "end": 37.5
+        },
+        {
+          "text": "so bleibt es länger im Umlauf.",
+          "start": 37.5,
+          "end": 40.24
+        },
+        {
+          "text": "Trennen, sammeln, weitergeben,",
+          "start": 40.52,
+          "end": 43.04
+        },
+        {
+          "text": "Wertstoffe bleiben im Kreislauf des Lebens.",
+          "start": 43.04,
+          "end": 45.72
+        },
+        {
+          "text": "Papier zu Papier, Glas nach Farben,",
+          "start": 45.72,
+          "end": 48.22
+        },
+        {
+          "text": "Bio wird Erde, kann Neues tragen.",
+          "start": 48.22,
+          "end": 50.74
+        },
+        {
+          "text": "Trennen, sammeln, gut bedacht,",
+          "start": 50.74,
+          "end": 54.1
+        },
+        {
+          "text": "so wird aus Abfall wieder Kraft.",
+          "start": 54.72,
+          "end": 58.92
+        },
+        {
+          "text": "Die Flasche aus Glas bring’ ich zum Container,",
+          "start": 70.32,
+          "end": 73.42
+        },
+        {
+          "text": "weiß, braun und grün, getrennt voneinander.",
+          "start": 73.42,
+          "end": 75.94
+        },
+        {
+          "text": "Batterien gehören nicht in den Rest,",
+          "start": 76.38,
+          "end": 78.42
+        },
+        {
+          "text": "ich bring’ sie zurück, das ist sicher und fair.",
+          "start": 78.42,
+          "end": 80.66
+        },
+        {
+          "text": "Und wenn ein Gerät nicht mehr richtig läuft,",
+          "start": 80.66,
+          "end": 83.64
+        },
+        {
+          "text": "prüf’ ich erst, ob Reparieren sich lohnt.",
+          "start": 83.64,
+          "end": 86.04
+        },
+        {
+          "text": "Ein kleines Ersatzteil, ein fachkundiger Blick,",
+          "start": 86.04,
+          "end": 88.36
+        },
+        {
+          "text": "und manches kommt zurück in den Alltag zurück.",
+          "start": 88.36,
+          "end": 90.9
+        },
+        {
+          "text": "Nicht alles lässt sich endlos verwenden,",
+          "start": 90.9,
+          "end": 93.58
+        },
+        {
+          "text": "doch weniger wegwerfen kann jeder verändern. [unsicher]",
+          "start": 93.58,
+          "end": 96.1
+        },
+        {
+          "text": "Bei meinem Kauf plan’ ich Mengen genauer, [unsicher]",
+          "start": 96.1,
+          "end": 98.66
+        },
+        {
+          "text": "dann bleibt am Ende weniger übrig.",
+          "start": 98.66,
+          "end": 101.64
+        },
+        {
+          "text": "Trennen, sammeln, weitergeben,",
+          "start": 102.04,
+          "end": 104.32
+        },
+        {
+          "text": "Wertstoffe bleiben im Kreislauf des Lebens.",
+          "start": 104.32,
+          "end": 107.02
+        },
+        {
+          "text": "Papier zu Papier, Glas nach Farben,",
+          "start": 107.02,
+          "end": 109.52
+        },
+        {
+          "text": "Bio wird Erde, kann Neues tragen.",
+          "start": 109.52,
+          "end": 112.24
+        },
+        {
+          "text": "Trennen, sammeln, gut bedacht,",
+          "start": 112.24,
+          "end": 114.9
+        },
+        {
+          "text": "so wird aus Abfall wieder Kraft.",
+          "start": 116.04,
+          "end": 120.38
+        },
+        {
+          "text": "Kaufen, nutzen, reparieren,",
+          "start": 122.18,
+          "end": 125.02
+        },
+        {
+          "text": "teilen, sammeln, neu sortieren.",
+          "start": 125.02,
+          "end": 127.36
+        },
+        {
+          "text": "Wenn wir im Alltag darauf achten,",
+          "start": 127.36,
+          "end": 130.14
+        },
+        {
+          "text": "können wir aus Resten Zukunft machen.",
+          "start": 130.14,
+          "end": 132.72
+        },
+        {
+          "text": "Trennen, sammeln, weitergeben,",
+          "start": 132.72,
+          "end": 134.98
+        },
+        {
+          "text": "Wertstoffe bleiben im Kreislauf des Lebens.",
+          "start": 134.98,
+          "end": 137.64
+        },
+        {
+          "text": "Papier zu Papier, Glas nach Farben,",
+          "start": 137.64,
+          "end": 140.14
+        },
+        {
+          "text": "Bio wird Erde, kann Neues tragen.",
+          "start": 140.14,
+          "end": 142.6
+        },
+        {
+          "text": "Trennen, sammeln, gut bedacht,",
+          "start": 142.6,
+          "end": 145.56
+        },
+        {
+          "text": "so wird aus Abfall wieder Kraft.",
+          "start": 146.04,
+          "end": 150.9
+        },
+        {
+          "text": "Ein kleiner Schritt, Tag für Tag,",
+          "start": 150.9,
+          "end": 156.56
+        },
+        {
+          "text": "weil jeder etwas ändern mag.",
+          "start": 157.12,
+          "end": 161.14
+        }
+      ]
+    },
+    {
+      "objectKey": "music/c1/day-06/Gesundheit zählt auch morgen.mp3",
+      "assignmentKey": "C1-2.1",
+      "draftTitle": "Gesundheit zählt auch morgen",
+      "recordingSha256": "925e1923d4d6df358fa4bb8ec86269a91df6308f22c5c8d8da68587a56cb8faa",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 69.28,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.986,
+      "weakestLineCoverage": 0.72,
+      "cues": [
+        {
+          "text": "Gesundheit ist mehr als ein Termin im Kalender,",
+          "start": 9.84,
+          "end": 12.1
+        },
+        {
+          "text": "mehr als ein Rezept und ein gut gemeinter Ratgeber.",
+          "start": 12.1,
+          "end": 14.98
+        },
+        {
+          "text": "Wer trägt die Last, wenn der Zugang ungleich ist?",
+          "start": 14.98,
+          "end": 17.14
+        },
+        {
+          "text": "Prävention beginnt dort, wo man Ursachen nicht vergisst.",
+          "start": 17.14,
+          "end": 20.0
+        },
+        {
+          "text": "Vorbeugen, bevor es brennt,",
+          "start": 20.0,
+          "end": 22.6
+        },
+        {
+          "text": "faire Chancen, die jede kennt.",
+          "start": 22.6,
+          "end": 25.2
+        },
+        {
+          "text": "Früh erkennen, gut versorgen,",
+          "start": 25.22,
+          "end": 27.72
+        },
+        {
+          "text": "Gesundheit zählt auch morgen.",
+          "start": 27.72,
+          "end": 30.24
+        },
+        {
+          "text": "Im Viertel fehlen Wege, Zeit und sichere Räume,",
+          "start": 30.24,
+          "end": 32.66
+        },
+        {
+          "text": "während Fachkräfte kämpfen gegen volle Wartezeilen.",
+          "start": 32.66,
+          "end": 35.34
+        },
+        {
+          "text": "Aufklärung braucht Vertrauen, Angebote Nähe,",
+          "start": 35.34,
+          "end": 37.94
+        },
+        {
+          "text": "und Politik muss handeln, damit ich nicht nur zusehe.",
+          "start": 37.94,
+          "end": 40.46
+        },
+        {
+          "text": "(Genau da.)",
+          "start": 40.46,
+          "end": 41.34
+        },
+        {
+          "text": "Nicht Schuld verteilen, sondern Hürden abbauen,",
+          "start": 41.48,
+          "end": 43.64
+        },
+        {
+          "text": "auf Daten, gute Schulen und Versorgung bauen.",
+          "start": 43.64,
+          "end": 46.12
+        },
+        {
+          "text": "Vorbeugen, bevor es brennt,",
+          "start": 46.12,
+          "end": 48.46
+        },
+        {
+          "text": "faire Chancen, die jede kennt.",
+          "start": 48.46,
+          "end": 50.98
+        },
+        {
+          "text": "Früh erkennen, gut versorgen,",
+          "start": 51.1,
+          "end": 53.54
+        },
+        {
+          "text": "Gesundheit zählt auch morgen.",
+          "start": 53.54,
+          "end": 56.16
+        },
+        {
+          "text": "Nicht erst behandeln,",
+          "start": 56.16,
+          "end": 59.18
+        },
+        {
+          "text": "Bedingungen verwandeln.",
+          "start": 59.24,
+          "end": 61.62
+        }
+      ]
+    },
+    {
+      "objectKey": "music/c1/day-07/Reis mit Maß.mp3",
+      "assignmentKey": "C1-2.2",
+      "draftTitle": "Reis mit Maß",
+      "recordingSha256": "ee3e4095c26c13f320cc64e3f080572ed9fd4fb629f873bdddb63ba9ed903400",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 125.4,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.976,
+      "weakestLineCoverage": 0.863,
+      "cues": [
+        {
+          "text": "Am Hafen zählt man Betten, nicht die Stimmen vor dem Haus,",
+          "start": 9.4,
+          "end": 13.78
+        },
+        {
+          "text": "wer hier lebt, weicht im Sommer aus und zieht sich langsam raus.",
+          "start": 13.78,
+          "end": 19.16
+        },
+        {
+          "text": "Die Gassen tragen Sprachen, doch der Alltag wird verdrängt,",
+          "start": 19.46,
+          "end": 24.48
+        },
+        {
+          "text": "wenn jede freie Wohnung nur noch kurzfristig vermietet hängt.",
+          "start": 24.64,
+          "end": 29.84
+        },
+        {
+          "text": "Reis mit Maß, nicht auf Kosten dieses Orts,",
+          "start": 30.84,
+          "end": 35.06
+        },
+        {
+          "text": "lass Raum für das Leben, nicht nur für den nächsten Fotostopp.",
+          "start": 35.06,
+          "end": 41.8
+        },
+        {
+          "text": "Bleib länger, kauf vor Ort, geh leise durch die Nacht—",
+          "start": 41.8,
+          "end": 45.54
+        },
+        {
+          "text": "so wird aus vielen Gästen eine tragfähige Nachfrage.",
+          "start": 45.54,
+          "end": 51.32
+        },
+        {
+          "text": "Ein Zug statt Kurzstreckenflug, ein Markt statt Kettenladen,",
+          "start": 51.32,
+          "end": 56.44
+        },
+        {
+          "text": "weniger Ziele, mehr Verständnis für die Wege, die wir haben.",
+          "start": 56.44,
+          "end": 61.72
+        },
+        {
+          "text": "Gemeinden brauchen Regeln, die den Wohnraum schützen,",
+          "start": 61.72,
+          "end": 67.1
+        },
+        {
+          "text": "und Einnahmen, die den Menschen hier vor Ort tatsächlich nützen.",
+          "start": 67.1,
+          "end": 73.04
+        },
+        {
+          "text": "Reis mit Maß, nicht auf Kosten dieses Orts,",
+          "start": 73.44,
+          "end": 77.76
+        },
+        {
+          "text": "lass Raum für das Leben, nicht nur für den nächsten Fotostopp.",
+          "start": 77.76,
+          "end": 84.44
+        },
+        {
+          "text": "Bleib länger, kauf vor Ort, geh leise durch die Nacht—",
+          "start": 84.44,
+          "end": 88.24
+        },
+        {
+          "text": "so wird aus vielen Gästen eine tragfähige Nachfrage.",
+          "start": 88.24,
+          "end": 94.28
+        },
+        {
+          "text": "Nicht weniger Welt—nur achtsamer unterwegs.",
+          "start": 94.56,
+          "end": 99.28
+        },
+        {
+          "text": "Ein Ort ist kein Kulissenbild; er bleibt ein Zuhause zugleich.",
+          "start": 99.58,
+          "end": 105.7
+        }
+      ]
+    },
+    {
+      "objectKey": "music/c1/day-08/Ein Platz, der bleibt.mp3",
+      "assignmentKey": "C1-2.3",
+      "draftTitle": "Ein Platz, der bleibt",
+      "recordingSha256": "d613cb613bdc2752f90e12f85c8f3f11d7f9026d43b4eb534ebef9959837e951",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 222.4,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.961,
+      "weakestLineCoverage": 0.593,
+      "cues": [
+        {
+          "text": "Du suchst ein Zimmer, nah am alten Markt,",
+          "start": 18.68,
+          "end": 24.26
+        },
+        {
+          "text": "wo morgens früh der Bäcker seine Läden aufmacht.",
+          "start": 24.26,
+          "end": 29.74
+        },
+        {
+          "text": "Die Miete steigt, die Wege werden weit,",
+          "start": 29.74,
+          "end": 34.22
+        },
+        {
+          "text": "wer bleibt im Viertel, wenn sich alles neu verteilt?",
+          "start": 34.22,
+          "end": 39.48
+        },
+        {
+          "text": "Ein leerer Hof wird endlich grün gestaltet,",
+          "start": 41.72,
+          "end": 45.4
+        },
+        {
+          "text": "ein Haus wird umgebaut, statt abgerissen und verwaltet.",
+          "start": 45.4,
+          "end": 50.64
+        },
+        {
+          "text": "Doch wer entscheidet, was hier wachsen darf?",
+          "start": 50.64,
+          "end": 53.88
+        },
+        {
+          "text": "Die Stadt braucht Stimmen, nicht nur einen fertigen Entwurf.",
+          "start": 53.88,
+          "end": 59.72
+        },
+        {
+          "text": "Wohnen heißt: ein Platz, der wirklich bleibt,",
+          "start": 63.14,
+          "end": 66.7
+        },
+        {
+          "text": "ein Schlüssel, der nicht morgen schon entgleitet.",
+          "start": 67.8,
+          "end": 71.94
+        },
+        {
+          "text": "Stadt für alle, offen, nah und fair—",
+          "start": 73.44,
+          "end": 76.1
+        },
+        {
+          "text": "mit Raum zum Leben, heute und noch mehr.",
+          "start": 78.58,
+          "end": 83.94
+        },
+        {
+          "text": "Mehr Busse, sichere Wege, Bäume an der Straße,",
+          "start": 85.42,
+          "end": 90.86
+        },
+        {
+          "text": "bezahlbare Wohnungen statt Rendite als Maßstab.",
+          "start": 90.88,
+          "end": 96.54
+        },
+        {
+          "text": "Neue Nachbarn bringen Sprachen, Pläne, Zeit;",
+          "start": 96.54,
+          "end": 100.06
+        },
+        {
+          "text": "Begegnung wächst, wenn niemand außen vor bleibt.",
+          "start": 101.24,
+          "end": 106.2
+        },
+        {
+          "text": "Nachverdichtung kann helfen, wenn sie Rücksicht nimmt:",
+          "start": 107.2,
+          "end": 111.72
+        },
+        {
+          "text": "auf Licht, auf Spielraum, auf den Baum, der dort schon steht.",
+          "start": 111.72,
+          "end": 116.14
+        },
+        {
+          "text": "Und Teilhabe beginnt, bevor der Bauzaun kommt—",
+          "start": 117.56,
+          "end": 121.48
+        },
+        {
+          "text": "wer mitreden kann, sieht eher, was gemeinsam lohnt.",
+          "start": 122.48,
+          "end": 128.08
+        },
+        {
+          "text": "Wohnen heißt: ein Platz, der wirklich bleibt,",
+          "start": 128.26,
+          "end": 131.6
+        },
+        {
+          "text": "ein Schlüssel, der nicht morgen schon entgleitet.",
+          "start": 133.18,
+          "end": 137.1
+        },
+        {
+          "text": "Stadt für alle, offen, nah und fair—",
+          "start": 138.58,
+          "end": 142.1
+        },
+        {
+          "text": "mit Raum zum Leben, heute und noch mehr.",
+          "start": 142.1,
+          "end": 149.32
+        },
+        {
+          "text": "Nicht Stillstand und nicht Wachstum um jeden Preis,",
+          "start": 150.66,
+          "end": 154.46
+        },
+        {
+          "text": "sondern ein guter Ausgleich, der für viele reicht.",
+          "start": 154.46,
+          "end": 160.26
+        },
+        {
+          "text": "Ein Viertel wird gerecht, wenn jede Stimme zählt,",
+          "start": 160.9,
+          "end": 165.94
+        },
+        {
+          "text": "und Zukunft nicht nur denen mit viel Geld gehört.",
+          "start": 166.8,
+          "end": 171.3
+        },
+        {
+          "text": "Wohnen heißt: ein Platz, der wirklich bleibt,",
+          "start": 171.94,
+          "end": 175.14
+        },
+        {
+          "text": "ein Schlüssel, der nicht morgen schon entgleitet.",
+          "start": 175.14,
+          "end": 180.92
+        },
+        {
+          "text": "Stadt für alle, offen, nah und fair—",
+          "start": 182.38,
+          "end": 186.1
+        },
+        {
+          "text": "mit Raum zum Leben, heute und noch mehr.",
+          "start": 186.1,
+          "end": 193.02
+        },
+        {
+          "text": "Ein Platz für alle, ein Zuhause im Viertel,",
+          "start": 199.1,
+          "end": 207.52
+        },
+        {
+          "text": "Stadtentwicklung—gemeinsam und nachhaltig.",
+          "start": 209.3,
+          "end": 215.36
+        }
+      ]
+    },
+    {
+      "objectKey": "music/c1/day-09/Recht auf Reparatur.mp3",
+      "assignmentKey": "C1-2.4",
+      "draftTitle": "Recht auf Reparatur",
+      "recordingSha256": "08421712231a562822c545ff7c6b60fc6c5ff2750b881bfa44e801f342242a4e",
+      "referenceOnly": true,
+      "timingStatus": "estimated",
+      "duration": 196.8,
+      "alignment": "Whisper German word timestamps, normalized character match",
+      "matchCoverage": 0.964,
+      "weakestLineCoverage": 0.816,
+      "cues": [
+        {
+          "text": "Ein Kauf, ein Versprechen, ein Datum im Kleingedruckten,",
+          "start": 11.38,
+          "end": 14.78
+        },
+        {
+          "text": "zu Hause zählt, was bleibt, wenn die glänzenden Worte verstummen.",
+          "start": 14.78,
+          "end": 18.78
+        },
+        {
+          "text": "Der Wasserkocher klickt, doch die Taste bleibt unten,",
+          "start": 21.42,
+          "end": 24.38
+        },
+        {
+          "text": "vier Jahre auf dem Karton, kaum sind drei davon verschwunden.",
+          "start": 24.38,
+          "end": 27.94
+        },
+        {
+          "text": "Die Naht an der Jacke geht genau am Ärmel auf,",
+          "start": 27.94,
+          "end": 31.14
+        },
+        {
+          "text": "auf dem Zettel steht: „Reparatur?“ — die Nummer führt ins Aus.",
+          "start": 31.14,
+          "end": 34.46
+        },
+        {
+          "text": "Ein Akku hält noch kurz, dann sucht das Handy nach dem Kabel,",
+          "start": 34.46,
+          "end": 37.84
+        },
+        {
+          "text": "das Ersatzteil gibt’s nur im Set, der Preis macht’s unbezahlbar.",
+          "start": 37.84,
+          "end": 41.12
+        },
+        {
+          "text": "Ich brauch kein neues Modell, ich brauch ein Teil, das wieder läuft,",
+          "start": 41.12,
+          "end": 44.26
+        },
+        {
+          "text": "und eine Antwort, die nicht sagt, dass sich das Ganze nicht mehr lohnt.",
+          "start": 44.26,
+          "end": 47.76
+        },
+        {
+          "text": "Die Werbung nennt es Fortschritt, nennt den Wechsel elegant,",
+          "start": 47.76,
+          "end": 50.58
+        },
+        {
+          "text": "doch wer entscheidet über Haltbarkeit — Hersteller oder Hand?",
+          "start": 50.58,
+          "end": 53.94
+        },
+        {
+          "text": "Ich heb die Rechnung auf, mach ein Foto von dem Fehler,",
+          "start": 53.94,
+          "end": 57.24
+        },
+        {
+          "text": "schreib dem Kundendienst, bleib sachlich, werd beim dritten Anruf zäher.",
+          "start": 57.24,
+          "end": 60.62
+        },
+        {
+          "text": "Was gekauft ist, soll auch bleiben,",
+          "start": 60.62,
+          "end": 62.58
+        },
+        {
+          "text": "was kaputtgeht, muss sich zeigen.",
+          "start": 62.66,
+          "end": 66.0
+        },
+        {
+          "text": "Recht auf Reparatur, nicht nur ein Satz im Kleingedruckten,",
+          "start": 66.78,
+          "end": 70.36
+        },
+        {
+          "text": "klare Fristen, klare Kosten, keine Tricks in kurzen Lücken.",
+          "start": 70.36,
+          "end": 73.66
+        },
+        {
+          "text": "Was gekauft ist, soll auch taugen,",
+          "start": 73.66,
+          "end": 75.7
+        },
+        {
+          "text": "wir sind mehr als bloße Augen.",
+          "start": 75.78,
+          "end": 79.02
+        },
+        {
+          "text": "Verbraucherschutz heißt: prüfen, fragen, dranbleiben,",
+          "start": 80.3,
+          "end": 83.62
+        },
+        {
+          "text": "und dem schnellen Wegwerfplan die Stirn zeigen.",
+          "start": 83.62,
+          "end": 86.72
+        },
+        {
+          "text": "Beim Vertrag steht „jederzeit“, darunter zwölf Monate Bindung,",
+          "start": 86.72,
+          "end": 89.94
+        },
+        {
+          "text": "die Probezeit war leicht, danach kam eine andere Stimmung.",
+          "start": 89.94,
+          "end": 93.1
+        },
+        {
+          "text": "Ein Abo läuft noch weiter, obwohl ich längst gekündigt hab,",
+          "start": 93.1,
+          "end": 96.36
+        },
+        {
+          "text": "die Bestätigung liegt im Postfach, doch die Abbuchung kommt knapp.",
+          "start": 96.36,
+          "end": 99.66
+        },
+        {
+          "text": "Ich les die kleinen Zeilen, mach mir Screenshots von den Seiten,",
+          "start": 99.66,
+          "end": 102.98
+        },
+        {
+          "text": "frag nach der Rechtsgrundlage, lass mich nicht mit Floskeln abspeisen.",
+          "start": 102.98,
+          "end": 106.12
+        },
+        {
+          "text": "Die Batterie ist verklebt, das Gehäuse fest verschlossen,",
+          "start": 106.12,
+          "end": 109.56
+        },
+        {
+          "text": "wer es selber öffnen will, hat schnell die Garantie verloren.",
+          "start": 109.56,
+          "end": 112.8
+        },
+        {
+          "text": "Doch Pflege, Zugang, Ersatzteile wären keine Zauberei,",
+          "start": 112.8,
+          "end": 116.14
+        },
+        {
+          "text": "ein Schraubenzieher, Baupläne, ein fairer Preis dabei.",
+          "start": 116.14,
+          "end": 119.22
+        },
+        {
+          "text": "Ich will nicht alles neu, nur weil ein Bauteil nicht mehr kann,",
+          "start": 119.22,
+          "end": 122.62
+        },
+        {
+          "text": "und ich will wissen, wer dafür Verantwortung tragen kann.",
+          "start": 122.62,
+          "end": 125.92
+        },
+        {
+          "text": "Was gekauft ist, soll auch bleiben,",
+          "start": 125.92,
+          "end": 127.96
+        },
+        {
+          "text": "was kaputtgeht, muss sich zeigen.",
+          "start": 128.96,
+          "end": 131.5
+        },
+        {
+          "text": "Recht auf Reparatur, nicht nur ein Satz im Kleingedruckten,",
+          "start": 132.12,
+          "end": 135.9
+        },
+        {
+          "text": "klare Fristen, klare Kosten, keine Tricks in kurzen Lücken.",
+          "start": 135.9,
+          "end": 139.14
+        },
+        {
+          "text": "Was gekauft ist, soll auch taugen,",
+          "start": 139.14,
+          "end": 141.26
+        },
+        {
+          "text": "wir sind mehr als bloße Augen.",
+          "start": 141.26,
+          "end": 144.56
+        },
+        {
+          "text": "Verbraucherschutz heißt: prüfen, fragen, dranbleiben,",
+          "start": 145.64,
+          "end": 149.44
+        },
+        {
+          "text": "und dem schnellen Wegwerfplan die Stirn zeigen.",
+          "start": 149.68,
+          "end": 152.34
+        },
+        {
+          "text": "Der Wasserkocher klickt, die Taste hält, das Wasser steigt,",
+          "start": 152.34,
+          "end": 155.72
+        },
+        {
+          "text": "ein kleines Teil ersetzt, nicht gleich ein ganzes Gerät.",
+          "start": 155.72,
+          "end": 159.3
+        },
+        {
+          "text": "Die Rechnung bleibt im Ordner, die Zusage auf dem Schirm,",
+          "start": 159.3,
+          "end": 162.4
+        },
+        {
+          "text": "und wenn sie wieder ausweichen, frag ich weiter, bleib bestimmt.",
+          "start": 162.4,
+          "end": 165.94
+        },
+        {
+          "text": "Was gekauft ist, soll auch bleiben,",
+          "start": 165.94,
+          "end": 168.02
+        },
+        {
+          "text": "was kaputtgeht, muss sich zeigen.",
+          "start": 169.04,
+          "end": 171.52
+        },
+        {
+          "text": "Nicht alles neu, nur weil es jemand so geplant hat,",
+          "start": 172.22,
+          "end": 175.9
+        },
+        {
+          "text": "Verbraucherschutz heißt: wissen, was man in der Hand hat.",
+          "start": 177.58,
+          "end": 180.56
+        }
+      ]
+    }
+  ]
+}
