@@ -422,7 +422,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
   const grammarVideoEmbed = toYoutubeEmbedUrl(grammarVideo?.url);
   const listeningAvailable = hasB2ListeningSource(getB2ListeningPractice(day));
   const allowedViews = useMemo(() => new Set([
-    ...getB2DayTabs(day).map(tab => tab.key), "music", "references", skillFocus,
+    ...getB2DayTabs(day).map(tab => tab.key), "music", skillFocus,
     ...(getTopicGame("B2", day) ? ["game"] : []),
   ]), [day, skillFocus]);
   const requestedView = useMemo(() => {

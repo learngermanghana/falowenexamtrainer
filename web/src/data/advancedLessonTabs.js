@@ -2,7 +2,8 @@ export const lessonTabs = [
   { key: "learn", label: "Learn" },
   { key: "speak", label: "Speak" },
   { key: "write", label: "Write" },
-  { key: "revision", label: "My Feedback" },
+  { key: "revision", label: "My Notes" },
+  { key: "references", label: "Resources" },
 ];
 
 export function lessonView(view, level) {

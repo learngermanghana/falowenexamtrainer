@@ -433,13 +433,13 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
   const baseTabs = normalizedLevel === "C2" ? getC2DayTabs(day)
     : normalizedLevel === "B2" ? getB2DayTabs(day) : lessonTabs;
   const resources = [
+    { key: "references", label: "Reference notes" },
     { key: "music", label: "Music" },
     ...(gamePath ? [{ key: "game", label: "Story Adventure" }] : []),
-    { key: "references", label: "Reference notes" },
   ];
-  const rotatingTabs = shared ? [...baseTabs, ...resources] : baseTabs.map(tab =>
+  const rotatingTabs = shared ? [...baseTabs, ...resources.slice(1)] : baseTabs.map(tab =>
     gamePath && tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab);
-  const resource = resources.find(tab => tab.key === activeTab);
+  const resource = shared ? resources.find(tab => tab.key === activeTab) : null;
 
   const requestedView = useMemo(
     () => normalizeAdvancedSectionView(new URLSearchParams(location.search || "").get("view") || ""),
@@ -480,19 +480,22 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
         </>}
       </small>}
       <WorkbookTabNav
-        activeTab={shared && ["lesen", "hoeren"].includes(activeTab) ? "learn" : activeTab}
+        activeTab={resource ? "references" : shared && ["lesen", "hoeren"].includes(activeTab) ? "learn" : activeTab}
         onChange={selectAdvancedTab}
         tabs={shared ? baseTabs : rotatingTabs}
         compact={normalizedLevel === "B2" || normalizedLevel === "C1"}
         ariaLabel={`${normalizedLevel} Day ${day} self-learning sections`}
         renderLegacyGrammarPanel={false}
       />
-      {shared && <select aria-label="Lesson resources" value={resource?.key || ""}
-        style={{ padding: 8, marginTop: 6, maxWidth: "100%", borderRadius: 8 }}
-        onChange={event => selectAdvancedTab(event.target.value)}>
-        <option value="" disabled>Resources</option>
-        {resources.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
-      </select>}
+      {resource && (
+        <div className="workbook-support-tabs" role="group" aria-label="Lesson resources">
+          {resources.map(({ key, label }) => (
+            <button key={key} type="button" aria-pressed={key === activeTab} onClick={() => selectAdvancedTab(key)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
     {shared && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: normalizedLevel }} embedded />}
     {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} onBackToStudy={() => selectAdvancedTab("learn")} />}

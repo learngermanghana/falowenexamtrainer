@@ -681,7 +681,7 @@ function WritingEditor({
         mode: "course",
         attempt: historyRecord,
       });
-      if (savedAttempt === false) setHistoryError("Feedback is visible here but was not saved to My Feedback. Check your connection and try again.");
+      if (savedAttempt === false) setHistoryError("Feedback is visible here but was not saved to My Notes. Check your connection and try again.");
       setAnalysisStatus("success");
     } catch (error) {
       setAnalysisError(

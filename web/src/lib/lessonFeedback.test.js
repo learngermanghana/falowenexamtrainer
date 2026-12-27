@@ -2,7 +2,7 @@ import { groupFeedback, improved } from "./lessonFeedback";
 import { lessonView, lessonTabs } from "../data/advancedLessonTabs";
 
 test("four primary tabs and legacy routes", () => {
-  expect(lessonTabs.map(item => item.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+  expect(lessonTabs.map(item => item.label)).toEqual(["Learn", "Speak", "Write", "My Notes", "Resources"]);
   expect(lessonView("finish", "C1")).toBe("write");
   expect(lessonView("review", "B2")).toBe("learn");
   expect(lessonView("review", "C1")).toBe("revision");

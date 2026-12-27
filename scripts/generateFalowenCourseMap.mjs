@@ -234,7 +234,7 @@ const buildB2 = (entry) => {
   const alignment = B2_LESSON_CONTENT_ALIGNMENT[day] || {};
   const chapter = alignment.chapter || entry.chapter || null;
   const baseRoute = `/campus/course/lesson/B2/${day}${chapter ? `?chapter=${encodeURIComponent(chapter)}` : ""}`;
-  const tabs = [...getB2DayTabs(day), { key: "music", label: "Music" }, { key: "references", label: "Reference notes" }];
+  const tabs = [...getB2DayTabs(day), { key: "music", label: "Music" }];
   const skillFocus = getB2SkillFocus(day);
   if (["lesen", "hoeren"].includes(skillFocus)) {
     tabs.push({ key: skillFocus, label: skillFocus === "lesen" ? "Lesen" : "Hören", description: "Inside Learn" });
@@ -265,7 +265,7 @@ const buildB2 = (entry) => {
     availableSections: tabs,
     radio: { required: false, key: null, title: null },
     submission: { required: false, assignmentId: null, mode: "self-learning" },
-    lessonPattern: "B2 self-learning: Learn + one rotating skill. Reading and listening are in Learn. My Feedback contains marked writing.",
+    lessonPattern: "B2 self-learning: Learn + one rotating skill. Reading and listening are in Learn. My Notes contains marked writing; Resources groups reference notes, music and available story adventures.",
     skillFocus,
     media: {
       lessonVideoAvailable: false,
@@ -295,9 +295,9 @@ const buildC1 = (entry) => {
     { key: "learn", label: "Learn", description: "Input" },
     { key: "speak", label: "Speak", description: "Practice" },
     { key: "write", label: "Write", description: "Practice" },
-    { key: "revision", label: "My Feedback", description: "Marked writing" },
+    { key: "revision", label: "My Notes", description: "Marked writing and personal notes" },
     { key: "music", label: "Music", description: "Optional" },
-    { key: "references", label: "Ref", description: "Notes" },
+    { key: "references", label: "Resources", description: "Reference notes, music and available story adventures" },
   ];
 
   return {
@@ -325,7 +325,7 @@ const buildC1 = (entry) => {
     ],
     radio,
     submission: { required: false, assignmentId: null, mode: "self-learning" },
-    lessonPattern: "C1 self-learning: Learn → Speak → Write (completion) → My Feedback",
+    lessonPattern: "C1 self-learning: Learn → Speak → Write (completion) → My Notes. Resources groups reference notes, music and available story adventures.",
     skillFocus: null,
     media: {
       lessonVideoAvailable: Boolean(String(entry.video || "").trim()),
