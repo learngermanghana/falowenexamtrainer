@@ -22,7 +22,7 @@ jobs:
         env:
           HF_HUB_DISABLE_XET: '1'
         run: |
-          pip -q install faster-whisper==1.1.1 mutagen
+          pip -q install faster-whisper==1.1.1 mutagen av==14.2.0
           PYTHONPATH=scripts python -u <<'PY'
           import align_falowen_music as a, json, re
           from faster_whisper import WhisperModel
