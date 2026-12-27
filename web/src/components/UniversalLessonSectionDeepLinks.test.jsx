@@ -141,10 +141,10 @@ describe("universal lesson section deep links", () => {
         <StatefulAdvancedNav level={level} day={day} />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("tab", { name: "Game · Optional" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Lesson resources" }), { target: { value: "game" } });
     expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("game");
     expect(await screen.findByRole("heading", { name: "Scham am Fluss" })).toBeVisible();
-    expect(screen.getByRole("tab", { name: "Game · Optional" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("combobox", { name: "Lesson resources" })).toHaveValue("game");
   });
 
   test("opens C1 Write from view=write and keeps clicked tabs in the URL", async () => {
@@ -155,9 +155,9 @@ describe("universal lesson section deep links", () => {
     );
 
     await waitFor(() => expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("write"));
-    expect(screen.getByRole("tab", { name: "Write · Practice" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Write" })).toHaveAttribute("aria-selected", "true");
 
-    fireEvent.click(screen.getByRole("tab", { name: "Speak · Practice" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Speak" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("speak");

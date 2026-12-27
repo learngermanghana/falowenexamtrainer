@@ -1,3 +1,4 @@
+import { lessonTabs } from "../data/advancedLessonTabs";
 import fs from "fs";
 import path from "path";
 
@@ -29,15 +30,12 @@ describe("C1 Engagement und Ehrenamt standout workbook", () => {
     expect(standardSource).toContain("? C1Day1To6GuidedLessonPage");
   });
 
-  test("opens the shared Learn Speak Write Finish Ref navigation directly", () => {
+  test("opens the shared Learn Speak Write My Feedback navigation directly", () => {
     expect(standoutSource).not.toContain("<RadioFirstWorkbookGate");
     expect(standoutSource).toContain("<AdvancedSelfLearningTabNav");
-    expect(navSource).toContain('export const B2_C1_WORKBOOK_TABS = [');
-    expect(navSource).toContain('{ key: "learn", label: "Learn", description: "Input" }');
-    expect(navSource).toContain('{ key: "speak", label: "Speak", description: "Practice" }');
-    expect(navSource).toContain('{ key: "write", label: "Write", description: "Practice" }');
-    expect(navSource).toContain('{ key: "finish", label: "Finish", description: "Complete" }');
-    expect(navSource).toContain('{ key: "references", label: "Ref", description: "Notes" }');
+    expect(navSource).toContain('export const B2_C1_WORKBOOK_TABS = lessonTabs');
+    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+    expect(navSource).toContain('aria-label="Lesson resources"');
   });
 
   test("keeps the stable Goethe free speaking chat inside the Speak tab", () => {

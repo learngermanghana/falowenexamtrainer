@@ -62,30 +62,34 @@ describe("self-learning lesson Falowen Radio integration", () => {
     renderRegisteredLesson("C1", day, radio);
     expect(screen.queryByRole("heading", { name: /Falowen Radio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "AI video" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Learn · Input" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
   test("B2 lesson without Radio opens the new rotating lesson UI directly", () => {
     renderRegisteredLesson("B2", 28);
 
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Grammar · Learn" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Write · Schreiben" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Review · Wiederholen" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Write" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
   });
 
   test("C1 lesson without Radio opens the lesson UI directly", () => {
     renderRegisteredLesson("C1", 28);
 
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Learn · Input" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
 
   test("C1 Day 8 keeps the saved Schreiben video on the Write page", () => {
     renderRegisteredLesson("C1", 8);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Write · Practice" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Write" }));
 
     expect(screen.getByText("Watch before writing · Essay Ideas")).toBeInTheDocument();
     expect(screen.getByTitle("C1 Day 8 · Wohnen und Stadtentwicklung · Writing explanation")).toHaveAttribute(

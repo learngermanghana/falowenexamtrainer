@@ -236,6 +236,9 @@ const buildB2 = (entry) => {
   const baseRoute = `/campus/course/lesson/B2/${day}${chapter ? `?chapter=${encodeURIComponent(chapter)}` : ""}`;
   const tabs = [...getB2DayTabs(day), { key: "music", label: "Music" }, { key: "references", label: "Reference notes" }];
   const skillFocus = getB2SkillFocus(day);
+  if (["lesen", "hoeren"].includes(skillFocus)) {
+    tabs.push({ key: skillFocus, label: skillFocus === "lesen" ? "Lesen" : "Hören", description: "Inside Learn" });
+  }
   const reading = B2_READING_PRACTICE[day] || null;
   const listening = B2_LISTENING_PRACTICE[day] || null;
   const listeningTranscript = Array.isArray(listening?.transcript) ? listening.transcript.join(" ") : String(listening?.transcript || "");
