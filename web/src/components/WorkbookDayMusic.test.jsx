@@ -214,3 +214,26 @@ describe("A2/B1 optional Music tab", () => {
     expect(normalizeWorkbookSong(day18, "A2", 18)).not.toBeNull();
   });
 });
+
+test("German workbook lyrics follow the exact cue across headings, gaps and seeks", async () => {
+  const original = global.fetch;
+  try {
+    const text = "Noch einmal";
+    setFetch({sidecars: { [day18.id]: {
+      objectKey: day18.objectKey, lyrics: "[Vers]\nNoch einmal\n\n[Refrain]\nNoch einmal",
+      cues: [{text, start:1, end:2}, {text, start:4, end:5}],
+    } }});
+    const {container} = render(<WorkbookDayMusic level="A2" day={18} />);
+    fireEvent.click(await screen.findByText("German lyrics · Mitlesen"));
+    const audio = container.querySelector("audio");
+    const rows = container.querySelectorAll("[data-lyric-pair]");
+    expect(rows).toHaveLength(2);
+    fireEvent.timeUpdate(audio, { target: {currentTime: 4.2} });
+    expect(rows[1].getAttribute("aria-current")).toBe("true");
+    fireEvent.seeked(audio, { target: {currentTime: 1.1} });
+    expect(rows[0].getAttribute("aria-current")).toBe("true");
+    expect(rows[1].hasAttribute("aria-current")).toBe(false);
+    fireEvent.timeUpdate(audio, { target: {currentTime: 2.5} });
+    expect(container.querySelector("[data-lyric-pair][aria-current]")).toBeNull();
+  } finally { global.fetch = original; }
+});

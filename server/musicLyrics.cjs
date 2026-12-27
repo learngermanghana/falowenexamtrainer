@@ -20,6 +20,7 @@ const englishRegistry = require('../web/public/music/english-translations.json')
 const englishTranslations = {...englishRegistry,recordings:[...(englishRegistry.recordings || []),pulliTiming.translation],transcripts:[...(englishRegistry.transcripts || []),
   day4NumberTiming.englishTranslation],drafts:[...(englishRegistry.drafts || []),b1InterviewTiming.englishTranslation,screenBreakTiming.englishTranslation,detourTiming.englishTranslation]};
 const day12MusicPractice = require('./data/swahili-a1-day-12-music-practice.json');
+const workbookTimings = require('../web/public/music/workbook-timing-estimates.json');
 const studioDrafts = require('../web/public/music/studio-drafts.json');
 const day3SuccessTiming = require('../web/public/music/b1-day-03-success-timing.json');
 function validateLyrics(data, objectKey) {
@@ -108,6 +109,31 @@ function withEnglishTranslation(pack, translations=englishTranslations) {
   if (story) pack = {...pack, story: {sw:story.storyDe, en:story.storyEn, focusSw:story.focusDe, focusEn:story.focusEn}};
   return match ? {...pack,englishTranslation:{source:match.source||'recording',lines:match.lines}} : pack;
 }
+// Keep unlocated backing vocals and intros on the reference sheet only.
+// Every line, including the skipped ones, must still match the current draft.
+function workbookEstimate(draft, objectKey) {
+  if (!draft || draft.recordingObjectKey !== objectKey) return null;
+  const pack = workbookTimings.recordings.find(row => row.objectKey === objectKey);
+  if (!pack || pack.assignmentKey !== draft.assignmentKey || pack.draftTitle !== draft.title) return null;
+  const lines = draft.lyrics.split(/\r?\n/).map(line => line.trim()).filter(line => line && !/^\[.*\]$/.test(line));
+  const omitted = new Set();
+  for (const { index, text } of pack.untimedLines || []) {
+    if (lines[index] !== text) return null;
+    omitted.add(index);
+  }
+  const indices = lines.map((_, index) => index).filter(i => !omitted.has(i));
+  const lyrics = omitted.size ? indices.map(i => lines[i]).join('\n') : draft.lyrics;
+  const checked = validateEstimate({ ...pack, lyrics }, objectKey, null, { tracks: [{ ...draft, lyrics }] });
+  if (!checked || !omitted.size) return checked;
+  const original = withEnglishTranslation({ objectKey, lyrics: draft.lyrics, referenceOnly: true });
+  const translation = original.englishTranslation;
+  return {
+    ...checked,
+    referenceSheet: { ...original, indices },
+    ...(translation && { englishTranslation: { ...translation, lines: indices.map(i => translation.lines[i]) } }),
+  };
+}
+
 async function readBounded(response) {
   if (Number(response.headers.get('content-length')) > 100000) throw Error('Lyrics file too large');
   const reader=response.body.getReader(); const chunks=[]; let size=0;
@@ -143,7 +169,8 @@ function createLyricsHandler({env=process.env,fetchImpl=fetch,timings=builtInTim
     const checkedDraft = draft && validateLyrics({objectKey, lyrics:draft.lyrics, ...(timedDraft ? {cues:timedReference.cues} : {})}, objectKey) ||
       (draft && validateLyrics({objectKey,lyrics:draft.lyrics},objectKey));
     const draftFallback = checkedDraft ? {...checkedDraft, referenceOnly:true, draftTitle:draft.title, assignmentKey:draft.assignmentKey, ...(timedDraft && checkedDraft.cues.length ? {timingStatus:'estimated',recordingSha256:timedReference.recordingSha256} : {})} : null;
-    const estimate=validateEstimate(estimates.recordings?.find(pack=>pack.objectKey===objectKey),objectKey,approved);
+    const estimate=validateEstimate(estimates.recordings?.find(pack=>pack.objectKey===objectKey),objectKey,approved)
+      || (!approved && workbookEstimate(draft, objectKey));
     // A fresh word-aligned estimate can replace a coarse estimate for the same
     // fingerprint. Reviewed bundled timing and owner R2 sidecars still win.
     const refinedEstimate = estimate && approved?.timingStatus === 'estimated'

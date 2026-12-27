@@ -422,3 +422,23 @@ Falowen Music and the optional workbook Music tab select
 teacher's supplied text and the MP3's embedded lyrics. They are an untimed
 reference until the sung words and timings are reviewed. The Admin presenter
 uses the same optional song without changing the workbook Hören or grading.
+
+## Workbook recording audit, 27 December 2026
+
+The public catalogue and discovery audit found 96 active workbook recordings.
+Eight lacked usable cues. B1 Day 9 uses the original Falowen Organ Mix project
+text and C1 Day 8 uses the uploaded MP3's embedded lyrics. A1 Day 8, B2 Days
+1 and 2 and C1 Days 6, 7 and 9 retain the existing studio references.
+
+`workbook-timing-estimates.json` contains offline Whisper German word timing
+estimates for these eight uploads. Coverage measures matching normalized
+characters in chronological order to accommodate German compound words.
+Each cue uses the first and last matched word in that line. Recording keys,
+SHA-256 fingerprints, durations and the existing overlap and text checks
+apply. These are estimates pending listening review. A1 Day 8 has two
+unresolved backing lines and B2 Day 1 has two unresolved intro lines.
+The complete workbook sheet keeps those lines for reading. The synchronized
+version skips them, mapping the remaining cues to their original row numbers.
+A change to either matched or skipped words invalidates the estimate.
+German and Kiswahili lyric sheets now follow the same active line as the video.
+No audio files, classroom listening or grading rules changed.

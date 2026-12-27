@@ -104,7 +104,7 @@ def download_public_music(track, dest):
     track_id = track["id"]
     if not re.fullmatch(r"[A-Za-z0-9_-]{3,240}", track_id):
         raise ValueError("Unsafe public music track ID")
-    if not re.fullmatch(r"music/(a1|a2|b1|b2|c1)/day-(0[1-9]|1[0-9]|2[0-8])/.+\.mp3",
+    if not re.fullmatch(r"music/(a1|a2|b1)/day-(0[1-9]|1[0-9]|2[0-8])/.+\.mp3",
                         track.get("objectKey",""),flags=re.I):
         raise ValueError("Not an approved public music-folder MP3")
     url = API + "/api/music?track=" + track_id
