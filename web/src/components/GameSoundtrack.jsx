@@ -70,7 +70,12 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       borrowed = false;
     }
     let fallback = false;
-    let pending = false;
+    let pending = null;
+    let playbackTimeout;
+    function cancelPlaybackAttempt() {
+      clearTimeout(playbackTimeout);
+      pending = null;
+    }
 
     function duck() {
       const quiet = media.size || window.speechSynthesis?.speaking || Date.now() < quietUntil;
@@ -79,8 +84,9 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       if (gain) gain.gain.setTargetAtTime(volume, context.currentTime, .06);
     }
     function releaseAudio() {
+      cancelPlaybackAttempt();
       if (!audio) return;
-      audio.onerror = audio.onplaying = null;
+      audio.onerror = null;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -96,6 +102,7 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
     function sync() {
       if (signal.aborted) return;
       if (blocked.current || away || document.hidden) {
+        cancelPlaybackAttempt();
         audio?.pause();
         if (borrowed) duck();
         else context?.suspend().catch(() => {});
@@ -103,11 +110,19 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       }
       if (audio && audio.paused && !pending) {
         duck();
-        pending = true;
-        audio.play().catch(error => {
-          if (focusedStory && error.name === "NotAllowedError") useInstrumental();
-          else if (!["NotAllowedError", "AbortError"].includes(error.name)) useInstrumental();
-        }).finally(() => { pending = false; });
+        const attempt = {};
+        pending = attempt;
+        // A muted, paused or hidden player isn't waiting for the stream.
+        if (focusedStory) playbackTimeout = setTimeout(() => {
+          if (pending === attempt && !blocked.current && !away && !document.hidden) useInstrumental();
+        }, 8000);
+        audio.play().then(() => {
+          if (pending === attempt) cancelPlaybackAttempt();
+        }, error => {
+          if (pending !== attempt) return;
+          cancelPlaybackAttempt();
+          if (error.name !== "AbortError" && (focusedStory || error.name !== "NotAllowedError")) useInstrumental();
+        });
       }
       if (!fallback) return;
       const Context = window.AudioContext || window.webkitAudioContext;
@@ -152,11 +167,6 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
         // Some mobile players ignore volume changes. Never start at full volume.
         if (audio.volume > .13) return useInstrumental();
         audio.onerror = useInstrumental;
-        if (focusedStory) {
-          // A successful catalogue response does not guarantee the stream starts.
-          timeout = setTimeout(useInstrumental, 8000);
-          audio.onplaying = () => clearTimeout(timeout);
-        }
         audio.src = song.audioUrl;
         sync();
       } catch { useInstrumental(); }
