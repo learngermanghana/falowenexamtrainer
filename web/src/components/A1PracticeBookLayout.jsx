@@ -1,3 +1,4 @@
+import { prepareStoryAudio } from "../services/feedbackAudio";
 import React, { useEffect, useState } from "react";
 import WorkbookDayMusic, { normalizeWorkbookSong } from "./WorkbookDayMusic";
 import { getYouTubeVideoId } from "./A1WorkbookMediaPanel";
@@ -160,7 +161,7 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
           {practiceGame && (
             <button type="button" style={tabStyle(tab === "game")}
               aria-current={tab === "game" ? "page" : undefined}
-              onClick={() => changeTab("game")}>Game</button>
+              onClick={() => { if (!sharedA2) prepareStoryAudio(); changeTab("game"); }}>Game</button>
           )}
         </nav>
 

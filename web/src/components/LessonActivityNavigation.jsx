@@ -3,7 +3,7 @@ import CurriculumGame from "./CurriculumGame";
 import { ReadingStudentContext } from "../services/savedReadingPhrases";
 import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
-import { getMuted, playSound, setMuted, subscribeToMute } from "../services/feedbackAudio";
+import { getMuted, playSound, prepareStoryAudio, setMuted, subscribeToMute } from "../services/feedbackAudio";
 import "./LessonActivityNavigation.css";
 
 export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
@@ -72,6 +72,7 @@ export function LessonActivityNavigation({
         activeKey={workbookOpen ? "workbook" : activeKey}
         isLocked={(key) => key === "workbook" ? !unlocked : isLocked(key)}
         onSelect={(key) => {
+          if (key === "game" && activeKey !== key) prepareStoryAudio();
           if (key !== "workbook") onSelect(key);
           else if (!workbookOpen && unlocked) onSelect(unlocked.key);
         }}

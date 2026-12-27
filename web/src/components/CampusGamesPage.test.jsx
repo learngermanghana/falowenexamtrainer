@@ -1,5 +1,6 @@
+import GameSoundtrack from "./GameSoundtrack";
 import React from "react";
-import {render,screen,fireEvent,within} from "@testing-library/react";
+import {render,screen,fireEvent,within,waitFor} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import CampusGamesPage,{getChapterCards} from "./CampusGamesPage";
 import {LessonGamePanel} from "./LessonActivityNavigation";
@@ -334,4 +335,86 @@ test("A2 deep link restores the focused scene without a legacy practice button",
  expect(await screen.findByRole("button",{name:story.scenes[1].choices[story.scenes[1].answer].text})).toBeVisible();
  expect(screen.getByRole("progressbar",{name:"Spielfortschritt"})).toHaveAttribute("aria-valuenow","1");
  expect(screen.queryByRole("link",{name:"Vertiefung spielen"})).not.toBeInTheDocument();
+});
+
+test("A1 Day 7 revisits family without advancing the prices story or using its retries", async () => {
+ const mountGame = () => render(<MemoryRouter><ReadingStudentContext.Provider value="one">
+   <LessonGamePanel assignmentKey="A1-3"/>
+ </ReadingStudentContext.Provider></MemoryRouter>);
+ const view = mountGame();
+ const review = await screen.findByRole("button",{name:/Quick revision/});
+ fireEvent.click(review);
+ click("Das ist mein Bruder.");
+ click("Noch einmal versuchen");
+ click("Das ist meine Mutter.");
+ click("Weiter");
+ click("Zurück zur Geschichte");
+ expect(screen.getByRole("button",{name:"Wie viel kostet das?"})).toBeVisible();
+ view.unmount();
+ mountGame();
+ fireEvent.click(await screen.findByRole("button",{name:/Quick revision/}));
+ expect(screen.getByRole("button",{name:"Mein Bruder spielt Fußball."})).toBeVisible();
+ expect(JSON.parse(localStorage.getItem("falowen:city:v1:one:focused-a1:v1:A1-3"))).toMatchObject({index:0,errors:0});
+});
+
+test("the workbook requests the day song automatically, respects mute and stops on exit", async () => {
+ const originalFetch = global.fetch;
+ const originalAudio = global.Audio;
+ const audioUrl = "https://www.falowen.app/api/music?track=day7";
+ const audio = {paused:true,play:jest.fn(async()=>{audio.paused=false;}),pause:jest.fn(()=>{audio.paused=true;}),
+   removeAttribute:jest.fn(),load:jest.fn()};
+ global.Audio = jest.fn(()=>audio);
+ global.fetch = jest.fn(async()=>({ok:true,json:async()=>({tracks:[
+   {id:"day7",day:7,level:"A1",audioUrl,approved:true}
+ ]})}));
+ const view = render(<MemoryRouter><ReadingStudentContext.Provider value="one">
+   <LessonGamePanel assignmentKey="A1-3"/>
+ </ReadingStudentContext.Provider></MemoryRouter>);
+ try {
+   await screen.findByRole("button",{name:"Game sound"});
+   await waitFor(()=>expect(audio.play).toHaveBeenCalled());
+   expect(audio.src).toBe(audioUrl);
+   expect(audio.loop).toBe(true);
+   click("Game sound");
+   expect(audio.paused).toBe(true);
+   click("Game sound");
+   expect(audio.paused).toBe(false);
+   view.unmount();
+   expect(audio.paused).toBe(true);
+   expect(audio.removeAttribute).toHaveBeenCalledWith("src");
+ } finally {
+   view.unmount();
+   global.Audio = originalAudio;
+   global.fetch = originalFetch;
+ }
+});
+
+test("waiting muted or pausing during startup keeps the matching A1 song", async () => {
+ const originalFetch=global.fetch, originalAudio=global.Audio;
+ const audioUrl="https://www.falowen.app/api/music?track=day4";
+ const audio={paused:true,play:jest.fn(()=>new Promise(()=>{})),pause:jest.fn(),removeAttribute:jest.fn(),load:jest.fn()};
+ global.Audio=jest.fn(()=>audio);
+ global.fetch=jest.fn(async()=>({ok:true,json:async()=>({tracks:[{id:"day4",level:"A1",day:4,approved:true,audioUrl}]})}));
+ jest.useFakeTimers();
+ const soundtrack=muted=><GameSoundtrack focusedStory level="A1" day={4} muted={muted}/>;
+ const view=render(soundtrack(true));
+ try {
+   await waitFor(()=>expect(audio.src).toBe(audioUrl));
+   jest.advanceTimersByTime(9000);
+   expect(audio.play).not.toHaveBeenCalled();
+   view.rerender(soundtrack(false));
+   expect(audio.play).toHaveBeenCalledTimes(1);
+   view.rerender(soundtrack(true));
+   jest.advanceTimersByTime(9000);
+   expect(audio.removeAttribute).not.toHaveBeenCalled();
+   view.rerender(soundtrack(false));
+   expect(audio.play).toHaveBeenCalledTimes(2);
+   jest.advanceTimersByTime(8100);
+   expect(audio.removeAttribute).toHaveBeenCalledWith("src");
+ } finally {
+   view.unmount();
+   global.fetch=originalFetch;
+   global.Audio=originalAudio;
+   jest.useRealTimers();
+ }
 });

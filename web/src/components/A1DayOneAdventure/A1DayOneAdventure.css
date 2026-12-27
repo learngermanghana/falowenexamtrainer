@@ -110,3 +110,20 @@
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
+
+.a1-day-one .header-inner { flex-wrap: wrap; padding-block: 6px; }
+.a1-day-one .a1-sound { margin-inline-start: auto; }
+.a1-day-one .a1-round-link {
+  color: var(--gold-light);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .a1-day-one .header-inner .eyebrow { flex-basis: 100%; }
+  .a1-day-one .header-inner .a1-sound { margin-inline-start: 0; }
+}

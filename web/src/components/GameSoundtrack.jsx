@@ -1,3 +1,4 @@
+import { activeStoryContext } from "../services/feedbackAudio";
 import React, { useEffect, useRef } from "react";
 
 // Eight bars at 100 bpm. Render once per game, then let Web Audio loop it.
@@ -41,7 +42,7 @@ function matchSong(tracks, level, day, sw, slides) {
   });
 }
 
-export default function GameSoundtrack({ paused, muted, level, day, language, slides = false }) {
+export default function GameSoundtrack({ paused, muted, level, day, language, slides = false, focusedStory = false }) {
   const anchor = useRef(null);
   const syncPlayback = useRef(null);
   const blocked = useRef(false);
@@ -58,17 +59,32 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
     const media = new Set();
     let away = false;
     let quietUntil = 0;
-    let audio, context, gain, timeout;
+    let audio, context, gain, timeout, source;
+    let borrowed = false;
+    function releaseLoop() {
+      try { source?.stop(); } catch {}
+      source?.disconnect();
+      gain?.disconnect();
+      if (!borrowed) context?.close().catch(() => {});
+      context = gain = source = null;
+      borrowed = false;
+    }
     let fallback = false;
-    let pending = false;
+    let pending = null;
+    let playbackTimeout;
+    function cancelPlaybackAttempt() {
+      clearTimeout(playbackTimeout);
+      pending = null;
+    }
 
     function duck() {
       const quiet = media.size || window.speechSynthesis?.speaking || Date.now() < quietUntil;
-      const volume = quiet ? .015 : .12;
+      const volume = blocked.current || away || document.hidden ? 0 : quiet ? .015 : .12;
       if (audio) audio.volume = volume;
       if (gain) gain.gain.setTargetAtTime(volume, context.currentTime, .06);
     }
     function releaseAudio() {
+      cancelPlaybackAttempt();
       if (!audio) return;
       audio.onerror = null;
       audio.pause();
@@ -86,24 +102,38 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
     function sync() {
       if (signal.aborted) return;
       if (blocked.current || away || document.hidden) {
+        cancelPlaybackAttempt();
         audio?.pause();
-        context?.suspend().catch(() => {});
+        if (borrowed) duck();
+        else context?.suspend().catch(() => {});
         return;
       }
       if (audio && audio.paused && !pending) {
         duck();
-        pending = true;
-        audio.play().catch(error => {
-          if (!["NotAllowedError", "AbortError"].includes(error.name)) useInstrumental();
-        }).finally(() => { pending = false; });
+        const attempt = {};
+        pending = attempt;
+        // A muted, paused or hidden player isn't waiting for the stream.
+        if (focusedStory) playbackTimeout = setTimeout(() => {
+          if (pending === attempt && !blocked.current && !away && !document.hidden) useInstrumental();
+        }, 8000);
+        audio.play().then(() => {
+          if (pending === attempt) cancelPlaybackAttempt();
+        }, error => {
+          if (pending !== attempt) return;
+          cancelPlaybackAttempt();
+          if (error.name !== "AbortError" && (focusedStory || error.name !== "NotAllowedError")) useInstrumental();
+        });
       }
       if (!fallback) return;
       const Context = window.AudioContext || window.webkitAudioContext;
       if (!Context) return;
       try {
+        if (context?.state === "closed") releaseLoop();
         if (!context) {
-          context = new Context();
-          const source = context.createBufferSource();
+          context = focusedStory && activeStoryContext();
+          borrowed = Boolean(context);
+          if (!context) context = new Context();
+          source = context.createBufferSource();
           source.buffer = score(context);
           source.loop = true;
           gain = context.createGain();
@@ -115,8 +145,7 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
         }
         if (context.state !== "running") context.resume().catch(() => {});
       } catch {
-        context?.close().catch(() => {});
-        context = gain = null;
+        releaseLoop();
       }
     }
     async function load() {
@@ -164,8 +193,8 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       syncPlayback.current = null;
       events.forEach(([target, name, fn]) => target.removeEventListener(name, fn, true));
       releaseAudio();
-      context?.close().catch(() => {});
+      releaseLoop();
     };
-  }, [level, day, language, slides]);
+  }, [level, day, language, slides, focusedStory]);
   return <span ref={anchor} hidden />;
 }
