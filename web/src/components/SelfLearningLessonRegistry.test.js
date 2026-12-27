@@ -119,3 +119,21 @@ describe("self-learning lesson Falowen Radio integration", () => {
     expect(typeof getSelfLearningLessonComponent("B1", 1)).toBe("function");
   });
 });
+
+test.each(["B2", "C1"])("%s keeps new drafts separate and lets the learner restore work", level => {
+  const confirm = jest.spyOn(window, "confirm").mockReturnValue(true);
+  try {
+    renderRegisteredLesson(level, 28);
+    fireEvent.click(screen.getByRole("tab", { name: "Write" }));
+    const editor = screen.getByLabelText(/^Your (formal letter|opinion essay|text|combined text)$/i);
+    fireEvent.change(editor, { target: { value: "Mein Entwurf" } });
+    fireEvent.click(screen.getByRole("button", { name: "Start new draft" }));
+    expect(editor).toHaveValue("");
+    fireEvent.click(screen.getByText(/Previous drafts on this device/));
+    fireEvent.click(screen.getByRole("button", { name: "Restore draft" }));
+    expect(editor).toHaveValue("Mein Entwurf");
+  } finally {
+    confirm.mockRestore();
+    localStorage.clear();
+  }
+});

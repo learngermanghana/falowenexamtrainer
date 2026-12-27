@@ -275,7 +275,7 @@ function WritingEditor({
   const studentCode =
     studentProfile?.studentCode || studentProfile?.studentcode || userId;
   const hasCloudOwner = Boolean(userId);
-  const deviceKey = userId && ["B2", "C1"].includes(config.level)
+  const deviceKey = ["B2", "C1"].includes(config.level)
     ? JSON.stringify(["course-writing", userId, storageKey]) : storageKey;
   const archiveKey = JSON.stringify(["previous-drafts", userId, config.level, storageKey]);
   const [archive, setArchive] = useState(() => {
@@ -288,7 +288,7 @@ function WritingEditor({
       const snapshot = readLocalSnapshot(deviceKey);
       if (deviceKey === storageKey || Object.keys(snapshot).length) return snapshot;
       const legacy = readLocalSnapshot(storageKey);
-      return legacy.userId === userId ? legacy : {};
+      return userId && legacy.userId === userId ? legacy : {};
     },
     [deviceKey, storageKey, userId],
   );
@@ -376,6 +376,7 @@ function WritingEditor({
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
   const update = (updater) => {
+    sync.current.edited = true;
     sync.current.dirty = true;
     setState((old) => ({
       ...(typeof updater === "function"
@@ -493,7 +494,7 @@ function WritingEditor({
       const version = courseWritingDraftVersion(draft);
       if ((state.saving && version === state.saving) || (state.ready && version === state.base)) return;
       const resumePending = !state.ready && state.dirty && !initialSnapshot.cloudConflict && state.base === version;
-      const alreadySaved = !state.ready && state.dirty && !initialSnapshot.cloudConflict && draft &&
+      const alreadySaved = !state.ready && initialSnapshot.cloudPending && !state.edited && !initialSnapshot.cloudConflict && draft &&
         initialSnapshot.updatedAt === draft.updatedAt && initialSnapshot.finalEssay === draft.finalEssay;
       if (alreadySaved) {
         state.dirty = false;
@@ -557,6 +558,7 @@ function WritingEditor({
           snapshot.conflict = true;
           setSaveStatus("conflict");
         } else if (!snapshot.conflict) {
+          snapshot.unsynced = true;
           setSaveStatus("error");
         }
       } catch {
@@ -571,6 +573,13 @@ function WritingEditor({
     }, 800);
     return () => window.clearTimeout(timer);
   }, [cloudField, cloudLoaded, finalEssay, hasCloudOwner, saveStatus, state, studentCode, userId]);
+
+  const keepDeviceDraft = () => {
+    if (!window.confirm("Use this device’s current draft instead of the conflicting cloud draft?")) return;
+    Object.assign(sync.current, { conflict: false, dirty: true });
+    update({});
+    setSaveStatus("pending");
+  };
 
   const reloadCloudDraft = () => {
     if (!window.confirm("Replace this device's unsaved text with the cloud version? Copy your text first if you want to merge it.")) return;
@@ -954,7 +963,16 @@ function WritingEditor({
             lineHeight: 1.7,
           }}
         />
-        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <small role="status">{saveLabel}{saveStatus === "conflict" && <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>}</small>}
+        {compactAdvanced && ["error", "conflict", "saving"].includes(saveStatus) && <div role="status">
+          {saveLabel}
+          {saveStatus === "conflict" && <>
+            <details><summary>Compare cloud draft</summary>
+              <p style={{whiteSpace:"pre-wrap"}}>{remoteDraft?.finalEssay || "Empty draft"}</p>
+            </details>
+            <button type="button" onClick={reloadCloudDraft}>Load cloud draft</button>
+            <button type="button" onClick={keepDeviceDraft}>Keep this device’s draft</button>
+          </>}
+        </div>}
         {placeholderWarning ? (
           <div style={{ border: "1px solid #fecaca", borderRadius: 12, padding: 10, background: "#fff7f7", color: "#991b1b", fontWeight: 800 }}>
             Replace all bracket placeholders like [Anlass], [Punkt 1] or [Ihr Name] before you analyse your text. They don’t count toward your word total.

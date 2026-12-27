@@ -38,7 +38,7 @@ describe("A2/B1 optional Music tab", () => {
     expect(A2_B1_WORKBOOK_TABS.find(tab => tab.key === "references")).toEqual({
       key: "references", label: "Music", description: "Optional",
     });
-    expect(B2_C1_WORKBOOK_TABS.find(tab => tab.key === "references").label).toBe("Ref");
+    expect(B2_C1_WORKBOOK_TABS.map(tab => tab.key)).toEqual(["learn", "speak", "write", "revision"]);
     expect(normalizeA2B1SectionView("ref")).toBe("references");
     expect(normalizeA2B1SectionView("music")).toBe("references");
     expect(getA2B1LessonProfile("A2", 18).requiredSubmissionParts.every(p => p.sectionKey !== "references")).toBe(true);
