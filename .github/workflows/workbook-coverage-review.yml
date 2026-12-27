@@ -1,0 +1,63 @@
+name: Workbook lyric review
+on:
+  pull_request:
+    paths: ['.github/workflows/workbook-coverage-review.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.head_ref == 'codex/workbook-lyric-coverage' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check workbook metadata
+        run: |
+          node <<'NODE'
+          (async()=>{
+          const base='https://www.falowen.app/api/';
+          const tracks=['catalog','swahili-catalog'].flatMap(f=>require('./web/public/music/'+f+'.json').tracks);
+          const live=await fetch(base+'music-library');
+          console.log('library status',live.status);
+          const all=[...tracks,...(await live.json()).tracks];
+          const retired=new Set(all.filter(t=>t.retired).map(t=>t.objectKey));
+          const seen=new Set();
+          for(const t of all){
+            if(!t.coursebook||retired.has(t.objectKey)||seen.has(t.objectKey))continue;
+            seen.add(t.objectKey);
+            const r=await fetch(base+'music-lyrics?key='+encodeURIComponent(t.objectKey));
+            const p=await r.json().catch(()=>({}));
+            if(!p.cues?.length||p.objectKey!==t.objectKey)console.log('gap',t.objectKey,r.status,p.lyrics?.length||0);
+          }
+          console.log('total',seen.size)
+          })()
+          NODE
+      - name: Estimate cues for seven Falowen uploads
+        if: always()
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          pip -q install faster-whisper
+          PYTHONPATH=scripts python -u <<'PY'
+          import align_falowen_music as a, json, re
+          from faster_whisper import WhisperModel
+          model=WhisperModel('small',device='cpu',compute_type='int8')
+          for t in a.read_json(a.MUSIC/'catalog.json')['tracks']:
+              if not t.get('approved') or t.get('retired') or (t['level'],t['day']) not in [('B1',9),('A1',8),('C1',6),('C1',7),('C1',9),('B2',1),('B2',2)]:continue
+              print('checking',t['id'])
+              try:
+                  sha,_=a.download_public_music(t,'/tmp/track.mp3')
+                  seg,info=model.transcribe('/tmp/track.mp3',language='de',word_timestamps=True,condition_on_previous_text=False)
+                  words=[[w.word.strip(),round(w.start,3),round(w.end,3)] for s in seg for w in s.words if w.end>w.start and w.word.strip()]
+                  report=json.dumps([t['id'],sha,info.duration,words],ensure_ascii=False)
+                  open('/tmp/'+t['id']+'.json','w').write(report)
+                  print('count',len(words))
+              except Exception as e: print('unavailable',type(e).__name__)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timing-review
+          path: /tmp/r2-*.json
+          retention-days: 1
