@@ -146,16 +146,6 @@
     gap: 12px;
     margin-block: 12px;
   }
-  .lesson-activity-navigation--compact[data-workbook-tab-navigation] .lesson-activity-primary {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-  }
-  .lesson-activity-navigation--compact[data-workbook-tab-navigation] .lesson-activity-primary > button {
-    min-height: 44px;
-    font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
-    white-space: nowrap;
-  }
   .a2-b1-open-assignment {
     display: block;
     width: 100%;
@@ -177,4 +167,49 @@
 
 @media print {
   [data-mobile-workbook-resources], .a2-b1-open-assignment { display: none !important; }
+}
+
+/* The available width is the lesson card, often much narrower than the phone. */
+@media (max-width: 640px) {
+  .lesson-activity-navigation {
+    container: lesson-tabs / inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson-activity-navigation .lesson-activity-row {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+  }
+
+  .lesson-activity-navigation .lesson-activity-row > button {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    flex: 1 1 7rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  .lesson-activity-navigation .lesson-activity-primary > button {
+    flex: 1 0 auto;
+    font-size: .8125rem;
+    padding-inline: 6px;
+  }
+
+  .lesson-activity-navigation--compact .lesson-activity-row:not(.lesson-activity-primary) > button {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 4px;
+    flex-basis: 7rem;
+  }
+
+  @container lesson-tabs (max-width: 21rem) {
+    .lesson-activity-navigation .lesson-activity-primary > button {
+      flex: 1 1 calc(50% - 3px);
+    }
+  }
 }

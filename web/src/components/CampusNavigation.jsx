@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./CampusNavigation.css";
 
@@ -16,6 +16,24 @@ const navigationItems = [
 ];
 
 export default function CampusNavigation({ allowedSections, mobile = false }) {
+  const navRef = useRef(null);
+  // Study Buddy renders in a body portal. Include wrapped labels and iOS safe area.
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!mobile || !nav) return undefined;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--campus-nav-height", nav.offsetHeight + "px");
+    measure();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(nav, { box: "border-box" });
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--campus-nav-height");
+    };
+  }, [mobile]);
+
   const location = useLocation();
   const navigate = useNavigate();
   const items = navigationItems.filter(({ section }) => section ? allowedSections[section] : allowedSections.home !== false);
@@ -27,6 +45,7 @@ export default function CampusNavigation({ allowedSections, mobile = false }) {
 
   return (
     <nav
+      ref={navRef}
       className={mobile ? "campus-mobile-bottom-nav" + (items.length > 5 ? " campus-mobile-bottom-nav--two-rows" : "") : "campus-primary-nav"}
       aria-label={mobile ? "Mobile campus navigation" : "Campus navigation"}
       style={mobile ? { gridTemplateColumns: `repeat(${Math.min(items.length, 5)}, minmax(0, 1fr))` } : undefined}
