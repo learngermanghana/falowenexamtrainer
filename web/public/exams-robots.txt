@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
+Disallow: /cdn-cgi/l/email-protection
 
 Sitemap: https://exams.falowen.app/sitemap.xml
