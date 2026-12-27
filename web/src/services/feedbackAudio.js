@@ -86,6 +86,17 @@ function getContext() {
   return context;
 }
 
+// Use the workbook tap before React lazy-loads the player. The soundtrack
+// may borrow this context but must never suspend or close the feedback bus.
+export function prepareStoryAudio() {
+  if (muted || globalThis.document?.hidden) return;
+  try {
+    const current = getContext();
+    if (current) resume(current, true);
+  } catch {}
+}
+export const activeStoryContext = () => context?.state === "running" ? context : null;
+
 function schedule(cue, name) {
   const now = Date.now();
   if (active?.until > context.currentTime &&

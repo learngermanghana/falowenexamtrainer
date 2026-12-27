@@ -1,3 +1,4 @@
+import {revisionFor} from "../components/A1DayOneAdventure/revision";
 import {getLessonsByLevel} from "./lessonCatalog";
 import {A1_GAME_MISSIONS,advanceChapter,chapterProgress,replayChapter,restoreChapterProgress,isCorrect,shuffledCards} from "./a1ChapterGames";
 
@@ -43,4 +44,15 @@ test("reject malformed progress, unknown IDs and invalid word or collection answ
  expect(isCorrect(collect,[collect.answer[0],collect.answer[0]])).toBe(false);
  expect(shuffledCards(["A","M","A"],17).map(x=>x.index).sort()).toEqual([0,1,2]);
  expect(shuffledCards(["A","M","A"],17)).toEqual(shuffledCards(["A","M","A"],17));
+});
+
+test("A1 revision only draws earlier days and covers both Day 16 chapters",()=>{
+ for(const {day,id} of A1_GAME_MISSIONS) {
+  const round=revisionFor(id);
+  expect(round).toHaveLength(day===1?0:day===2?3:5);
+  expect(round.slice(0,3).every(q=>q.sourceDay===day-1)).toBe(true);
+  expect(round.slice(3).every(q=>q.sourceDay<day-1)).toBe(true);
+  expect(new Set(round.map(q=>q.sourceId+":"+q.sourceIndex)).size).toBe(round.length);
+  if(day===17) expect(new Set(round.slice(0,3).map(q=>q.sourceId))).toEqual(new Set(["A1-9","A1-10"]));
+ }
 });

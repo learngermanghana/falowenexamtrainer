@@ -16,6 +16,15 @@
 
 ### A1 Story Adventures
 
+In the focused player, optional Quick revision reuses three scenes from the
+previous teaching day and, from Day 3, two older scenes. Day 17 draws from
+both Day 16 chapters. The learner-specific `:a1-review:v1:` save is independent
+of story rewards and workbook marks. The Game tap prepares the audio context.
+The player requests the approved day song, respects the saved sound preference
+and uses the existing instrumental loop if playback is unavailable. A borrowed
+feedback context stays open when the player releases its own loop.
+
+
 The learner Games library and Day 1 workbook Game tab both use **Lukas' erster
 Schultag** for the existing `A1-0.1` chapter. Learners greet Frau Hoffmann,
 introduce themselves, and ask a classmate's name. Correct choices move Lukas,

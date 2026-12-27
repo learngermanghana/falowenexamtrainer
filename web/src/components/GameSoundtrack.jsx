@@ -1,3 +1,4 @@
+import { activeStoryContext } from "../services/feedbackAudio";
 import React, { useEffect, useRef } from "react";
 
 // Eight bars at 100 bpm. Render once per game, then let Web Audio loop it.
@@ -41,7 +42,7 @@ function matchSong(tracks, level, day, sw, slides) {
   });
 }
 
-export default function GameSoundtrack({ paused, muted, level, day, language, slides = false }) {
+export default function GameSoundtrack({ paused, muted, level, day, language, slides = false, focusedStory = false }) {
   const anchor = useRef(null);
   const syncPlayback = useRef(null);
   const blocked = useRef(false);
@@ -58,19 +59,28 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
     const media = new Set();
     let away = false;
     let quietUntil = 0;
-    let audio, context, gain, timeout;
+    let audio, context, gain, timeout, source;
+    let borrowed = false;
+    function releaseLoop() {
+      try { source?.stop(); } catch {}
+      source?.disconnect();
+      gain?.disconnect();
+      if (!borrowed) context?.close().catch(() => {});
+      context = gain = source = null;
+      borrowed = false;
+    }
     let fallback = false;
     let pending = false;
 
     function duck() {
       const quiet = media.size || window.speechSynthesis?.speaking || Date.now() < quietUntil;
-      const volume = quiet ? .015 : .12;
+      const volume = blocked.current || away || document.hidden ? 0 : quiet ? .015 : .12;
       if (audio) audio.volume = volume;
       if (gain) gain.gain.setTargetAtTime(volume, context.currentTime, .06);
     }
     function releaseAudio() {
       if (!audio) return;
-      audio.onerror = null;
+      audio.onerror = audio.onplaying = null;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -87,23 +97,28 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       if (signal.aborted) return;
       if (blocked.current || away || document.hidden) {
         audio?.pause();
-        context?.suspend().catch(() => {});
+        if (borrowed) duck();
+        else context?.suspend().catch(() => {});
         return;
       }
       if (audio && audio.paused && !pending) {
         duck();
         pending = true;
         audio.play().catch(error => {
-          if (!["NotAllowedError", "AbortError"].includes(error.name)) useInstrumental();
+          if (focusedStory && error.name === "NotAllowedError") useInstrumental();
+          else if (!["NotAllowedError", "AbortError"].includes(error.name)) useInstrumental();
         }).finally(() => { pending = false; });
       }
       if (!fallback) return;
       const Context = window.AudioContext || window.webkitAudioContext;
       if (!Context) return;
       try {
+        if (context?.state === "closed") releaseLoop();
         if (!context) {
-          context = new Context();
-          const source = context.createBufferSource();
+          context = focusedStory && activeStoryContext();
+          borrowed = Boolean(context);
+          if (!context) context = new Context();
+          source = context.createBufferSource();
           source.buffer = score(context);
           source.loop = true;
           gain = context.createGain();
@@ -115,8 +130,7 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
         }
         if (context.state !== "running") context.resume().catch(() => {});
       } catch {
-        context?.close().catch(() => {});
-        context = gain = null;
+        releaseLoop();
       }
     }
     async function load() {
@@ -138,6 +152,11 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
         // Some mobile players ignore volume changes. Never start at full volume.
         if (audio.volume > .13) return useInstrumental();
         audio.onerror = useInstrumental;
+        if (focusedStory) {
+          // A successful catalogue response does not guarantee the stream starts.
+          timeout = setTimeout(useInstrumental, 8000);
+          audio.onplaying = () => clearTimeout(timeout);
+        }
         audio.src = song.audioUrl;
         sync();
       } catch { useInstrumental(); }
@@ -164,8 +183,8 @@ export default function GameSoundtrack({ paused, muted, level, day, language, sl
       syncPlayback.current = null;
       events.forEach(([target, name, fn]) => target.removeEventListener(name, fn, true));
       releaseAudio();
-      context?.close().catch(() => {});
+      releaseLoop();
     };
-  }, [level, day, language, slides]);
+  }, [level, day, language, slides, focusedStory]);
   return <span ref={anchor} hidden />;
 }
