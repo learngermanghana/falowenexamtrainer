@@ -347,7 +347,6 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
           
                 {resolvedActiveTab === "sprechen" && <section style={card} data-b1-compact-speaking={compactSpeaking ? "true" : undefined}>
                   <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
-                  <PresentationPreparation level="B1" day={config.day} />
                   {compactSpeaking && <SpeakingMindMap compactClassPractice config={{
                     level: "B1", day: config.day, lessonId: `b1-class-presentation-${config.day}`, title: config.title,
                     centralQuestion: presentationCard.prompt,
@@ -355,6 +354,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                     speakingRoute: presentationCard.branches.map(point => point.id),
                     extraHelp: { modelAnswer: presentationCard.modelAnswer },
                   }} />}
+                  <PresentationPreparation level="B1" day={config.day} />
                 </section>}
                 {renderSections && !(compactSpeaking && resolvedActiveTab === "sprechen") && (resolvedActiveTab !== "hoeren" || listening.mode === "reading-fallback") ? (
                   React.createElement(renderSections, { activeTab: resolvedActiveTab, displayedActiveTab: resolvedActiveTab, listening, lessonProfile })
