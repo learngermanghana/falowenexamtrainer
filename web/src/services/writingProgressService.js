@@ -170,6 +170,9 @@ export const saveWritingAttempt = async ({
       },
       { merge: true },
     );
+    if (mode === "course" && typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("falowen:writing-marked", { detail: { userId, level: attempt.level } }));
+    }
     return true;
   } catch (error) {
     console.error("Failed to save writing attempt", error);
@@ -199,6 +202,7 @@ export const loadWritingAttempts = async ({
     const attemptsQuery = query(
       collection(db, COLLECTION_NAME, ownerId, "attempts"),
       where("userId", "==", userId),
+      ...(workbookId && allPages ? [where("workbookId", "==", workbookId)] : []),
       limit(requestedSize),
     );
     const snapshot = await getDocs(attemptsQuery);

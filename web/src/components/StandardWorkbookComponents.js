@@ -1,4 +1,5 @@
 import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
+import { lessonTabs, lessonView } from "../data/advancedLessonTabs";
 import LessonRevisionPanel from "./LessonRevisionPanel";
 import "./AdvancedWorkbookLayout.css";
 import "./WorkbookMobileLayout.css";
@@ -37,20 +38,16 @@ export const A2_B1_WORKBOOK_TABS_WITH_GRAMMAR = [
   ...A2_B1_WORKBOOK_TABS.slice(1),
 ];
 
-export const B2_C1_WORKBOOK_TABS = [
+export const B2_C1_WORKBOOK_TABS = lessonTabs;
+
+export const C2_WORKBOOK_TABS = [
   { key: "music", label: "Music", description: "Optional" },
-  { key: "learn", label: "Learn", description: "Input" },
+  { key: "learn", label: "Grammar", description: "Learn" },
   { key: "speak", label: "Speak", description: "Practice" },
   { key: "write", label: "Write", description: "Practice" },
-  { key: "finish", label: "Finish", description: "Complete" },
+  { key: "review", label: "Review", description: "Wiederholen" },
   { key: "references", label: "Ref", description: "Notes" },
 ];
-
-export const C2_WORKBOOK_TABS = B2_C1_WORKBOOK_TABS.map((tab) => {
-  if (tab.key === "learn") return { ...tab, label: "Grammar", description: "Learn" };
-  if (tab.key === "finish") return { ...tab, key: "review", label: "Review", description: "Wiederholen" };
-  return tab;
-});
 
 export const STANDARD_WORKBOOK_TABS = A2_B1_WORKBOOK_TABS;
 
@@ -426,31 +423,36 @@ export const WorkbookTabNav = ({
   );
 };
 
-export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) => {
+export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, progress, skillDone, skillLabel }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const normalizedLevel = String(level || "").toUpperCase();
 
   const gamePath = getTopicGamePath(normalizedLevel, day);
-  const baseTabs = normalizedLevel === "C2"
-    ? getC2DayTabs(day)
-    : normalizedLevel === "B2"
-      ? getB2DayTabs(day)
-      : B2_C1_WORKBOOK_TABS;
-  const lessonTabs = normalizedLevel === "C1" ? baseTabs.flatMap(tab => tab.key === "finish" ? [{ key: "revision", label: "Revision", description: "Key points" }, tab] : [tab]) : baseTabs;
-  const rotatingTabs = gamePath ? lessonTabs.map(tab => tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab) : lessonTabs;
-  const rotatingKeys = useMemo(() => new Set(rotatingTabs.map((tab) => tab.key)), [rotatingTabs]);
+  const shared = normalizedLevel === "B2" || normalizedLevel === "C1";
+  const baseTabs = normalizedLevel === "C2" ? getC2DayTabs(day)
+    : normalizedLevel === "B2" ? getB2DayTabs(day) : lessonTabs;
+  const resources = [
+    { key: "music", label: "Music" },
+    ...(gamePath ? [{ key: "game", label: "Story Adventure" }] : []),
+    { key: "references", label: "Reference notes" },
+  ];
+  const rotatingTabs = shared ? [...baseTabs, ...resources] : baseTabs.map(tab =>
+    gamePath && tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab);
+  const resource = resources.find(tab => tab.key === activeTab);
+
   const requestedView = useMemo(
     () => normalizeAdvancedSectionView(new URLSearchParams(location.search || "").get("view") || ""),
     [location.search],
   );
 
+  const target = lessonView(requestedView, normalizedLevel);
+  const validTarget = rotatingTabs.some(tab => tab.key === target);
   useEffect(() => {
     if (normalizedLevel !== "C1" || !requestedView || requestedView === "radio" || requestedView === "workbook") return;
-    const target = requestedView === "references" && gamePath ? "game" : requestedView;
-    if (!rotatingKeys.has(target)) return;
+    if (!validTarget) return;
     if (target !== activeTab) onChange?.(target);
-  }, [activeTab, normalizedLevel, onChange, requestedView, rotatingKeys, gamePath]);
+  }, [activeTab, normalizedLevel, onChange, requestedView, validTarget, target]);
 
   const selectAdvancedTab = (key) => {
     onChange?.(key);
@@ -470,16 +472,29 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange }) 
       data-advanced-self-learning-navigation
       data-sticky-navigation="false"
     >
+      {shared && progress && <small role="status">
+        {progress.completed || progress.completedAt ? "Lesson complete ✓" : <>
+          Learn {progress.learnDone || progress.quizDone ? "✓" : "·"}{" "}
+          {skillLabel ? <>{skillLabel} {skillDone ? "✓" : "in progress"}</>
+            : <>Speak {progress.speakDone ? "✓" : "·"} Write {progress.aiWritingDone ? "✓" : ""}</>}
+        </>}
+      </small>}
       <WorkbookTabNav
-        activeTab={activeTab}
+        activeTab={shared && ["lesen", "hoeren"].includes(activeTab) ? "learn" : activeTab}
         onChange={selectAdvancedTab}
-        tabs={rotatingTabs}
+        tabs={shared ? baseTabs : rotatingTabs}
         compact={normalizedLevel === "B2" || normalizedLevel === "C1"}
         ariaLabel={`${normalizedLevel} Day ${day} self-learning sections`}
         renderLegacyGrammarPanel={false}
       />
+      {shared && <select aria-label="Lesson resources" value={resource?.key || ""}
+        style={{ padding: 8, marginTop: 6, maxWidth: "100%", borderRadius: 8 }}
+        onChange={event => selectAdvancedTab(event.target.value)}>
+        <option value="" disabled>Resources</option>
+        {resources.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
+      </select>}
     </div>
-    {normalizedLevel === "C1" && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: "C1" }} embedded />}
+    {shared && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: normalizedLevel }} embedded />}
     {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} onBackToStudy={() => selectAdvancedTab("learn")} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
     {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}

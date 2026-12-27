@@ -218,3 +218,24 @@
     padding-inline: 8px;
   }
 }
+
+.lesson-feedback article {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  background: white;
+  color: #18344b;
+}
+.lesson-feedback article > * { margin: 0; min-width: 0; }
+.lesson-feedback summary { cursor: pointer; padding: 8px 0; }
+.lesson-feedback select, .lesson-feedback textarea { font: inherit; padding: 8px; max-width: 100%; }
+@media (max-width: 500px) {
+  [data-advanced-self-learning-navigation] .advanced-workbook-tabs [role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

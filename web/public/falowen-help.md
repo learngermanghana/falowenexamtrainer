@@ -109,7 +109,9 @@ A2 and B1 standard lessons have **Overview**, **Music**, **Workbook**, and **Gam
 
 B2 and C1 are self-learning tracks with AI support. Published teacher-marked lessons can still show a locked teacher-submission panel. Planned assignments should not be presented as available before they are published.
 
-**B2 Course Book completion:** Complete the 20 core chapters, each with Grammar/Learn and its assigned rotating skill (Lesen, Hören, Sprechen or Schreiben). Review is for revision and does not add a required assignment. If an assigned listening recording is not yet available, the existing workbook completion rule permits completing Grammar/Learn without that unavailable recording. The seven supporting lessons (original Days 2, 4, 7, 9, 10, 14 and 21) and existing Day 28 exam practice are optional. Original lesson numbers and links are retained; the required source days are 1, 3, 5, 6, 8, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26 and 27. Signed-in progress uses the existing B2 cloud workbook records. New intensive exam-training sessions are not yet published. C1 retains its existing 28-chapter completion structure.
+**B2 Course Book completion:** Complete the 20 core chapters, each with Grammar/Learn and its assigned rotating skill (Lesen, Hören, Sprechen or Schreiben). Assigned reading and listening are under Learn. Extra practice is optional. If an assigned listening recording is not yet available, the existing workbook completion rule permits completing Grammar/Learn without that unavailable recording. The seven supporting lessons (original Days 2, 4, 7, 9, 10, 14 and 21) and existing Day 28 exam practice are optional. Original lesson numbers and links are retained; the required source days are 1, 3, 5, 6, 8, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26 and 27. Signed-in progress uses the existing B2 cloud workbook records. New intensive exam-training sessions are not yet published. C1 retains its existing 28-chapter completion structure.
+
+**B2 and C1 My Feedback:** Open a lesson and choose My Feedback for marked writing from all days at that level. Each assignment shows the latest marked draft first. Previous drafts contains earlier attempts. Improved compares the latest two percentage scores. Needs revision shows drafts with corrections or areas to improve. Practise again opens Write. Start new draft keeps a copy of the current work on this device. Feedback notes are also local to this device. Music, available story adventures and reference notes are in Resources.
 
 **C1 Reference Bank:** In a Day 1–28 C1 writing lesson, mark your draft and choose **Save to Reference Bank** when revision material is available. Open **Course Book → Reference Bank** to search by day or topic, recall arguments before revealing them, practise with a new exam topic or export a revision PDF. Your arguments and AI suggestions are labelled separately.
 
@@ -148,7 +150,7 @@ Important examples:
 - If a lesson requires **Falowen Radio**, a deep link to Grammar, Hören, Schreiben, Submit or another workbook section shows Radio first and then returns the learner to the originally requested section.
 - **A2 Day 14** currently has no Hören section.
 - **B1 Day 21** currently has no Hören section.
-- **C1** supports direct `?view=learn`, `?view=speak`, `?view=write`, `?view=finish` and `?view=references` links. A Radio gate preserves the requested C1 section.
+- **C1** supports direct `?view=learn`, `?view=speak`, `?view=write`, `?view=revision` and `?view=references` links. Finish links open Write, where completion and any submission controls live. A Radio gate preserves the requested C1 section.
 - **B2 and C2** use rotating daily focus skills and support direct `?view=` links for the tabs listed in the course map.
 - An existing Hören section does not guarantee that audio has already been added. Check `media.audioAvailable` and `media.transcriptAvailable`.
 

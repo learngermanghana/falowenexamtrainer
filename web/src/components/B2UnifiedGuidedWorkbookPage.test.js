@@ -60,12 +60,12 @@ describe("B2 unified C2-style course structure", () => {
     expect(getB2SkillFocus(28)).toBe("write");
   });
 
-  test("replaces Finish with Review and shows only today's main skill", () => {
-    expect(getB2DayTabs(1).map((tab) => tab.key)).toEqual(["music", "learn", "lesen", "review", "references"]);
-    expect(getB2DayTabs(2).map((tab) => tab.key)).toEqual(["music", "learn", "hoeren", "review", "references"]);
-    expect(getB2DayTabs(3).map((tab) => tab.key)).toEqual(["music", "learn", "speak", "review", "references"]);
-    expect(getB2DayTabs(4).map((tab) => tab.key)).toEqual(["music", "learn", "write", "review", "references"]);
-    expect(getB2DayTabs(4).map((tab) => tab.key)).not.toContain("finish");
+  test("keeps the same four tabs across all skill days", () => {
+    for (let day = 1; day <= 28; day++) {
+      expect(getB2DayTabs(day).map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+    }
+    expect(getB2DayTabs(1)[0].description).toBe("Lesen");
+    expect(getB2DayTabs(2)[0].description).toBe("Hören");
   });
 
   test("connects completed B2 Hören days to their real R2 audio while unfinished days stay pending", () => {
@@ -295,14 +295,14 @@ describe("B2 unified C2-style course structure", () => {
     expect(page).toContain('data-b2-grammar-video-status="missing"');
     expect(page).toContain("Grammar video not added yet");
     expect(page).toContain("Falowen zeigt bewusst kein altes oder themenfremdes Video.");
-    expect(page).toContain("Review · B2 Day");
+    expect(page).toContain("Key points · B2 Day");
     expect(page).toContain("Day complete ✓");
     expect(page).toContain("Das Wichtigste heute");
     expect(page).toContain("Kernantwort · 3 Punkte");
     expect(page).toContain('data-b2-review-key-points="true"');
     expect(page).toContain("getB2ReviewKeyPoints(day)");
     expect(page).toContain("Next up");
-    expect(page).toContain("Review is revision only");
+    expect(page).toContain("Other practice is optional.");
     expect(page).toContain("completedAt: new Date().toISOString()");
   });
 });

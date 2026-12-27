@@ -125,7 +125,7 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
         <div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
       </header>
 
-      <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} />
+      <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} progress={progress} />
 
       {active === "learn" ? <>
         
@@ -149,7 +149,8 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
         )}
       </> : null}
 
-      {active === "speak" ? <Section title="Speaking builder">
+      {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={lesson.day} /></details>}
+    {active === "speak" ? <Section title="Speaking builder">
         <NoteBox tone="amber"><strong>Sprechfrage:</strong> {String(lesson.speakingTopic || "").replace(/^Sprechen:\s*/, "")}</NoteBox>
         <div style={{ border: "1px solid #c7d2fe", borderRadius: 14, padding: 14, background: "#eef2ff" }}>
           <h3 style={{ margin: "0 0 8px" }}>Punkte für deine Antwort</h3>
@@ -167,14 +168,14 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
           {fullEssay ? (<>
             <EmbeddedWritingPracticePanel lesson={lesson} />
             <label style={{ fontWeight: 800 }}><input type="checkbox" checked={Boolean(progress.aiWritingDone)} onChange={(event) => setProgress((old) => ({ ...old, aiWritingDone: event.target.checked }))} /> I used AI Analyse / Mark My Letter, reviewed the highlighted errors and improved my text.</label>
-          </>) : <GuidedWritingWorkspace config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
+          </>) : <GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={setWriting} />}
         </WritingCheatSheetTabs>
       </Section> : null}
 
       {active === "references" ? <WorkbookReferenceAnswers level={lesson.level} lesson={lesson} workbookId={`${lesson.level}-day-${lesson.day}`} /> : null}
 
-      {active === "finish" ? <Section title={`Summary C1 Day ${lesson.day}`}>
-        <C1FinishSummary day={lesson.day} />
+      {active === "write" ? <Section title="Complete this lesson">
+        
         <p><strong>Learn:</strong> {progress.learnDone ? "Complete" : "Not complete"}</p>
         <p><strong>Speak:</strong> {progress.speakDone ? "Complete" : "Not complete"}</p>
         <p><strong>Write:</strong> {effectiveWritingComplete ? "Complete" : "Not complete"} · {fullEssay ? "AI analysis reviewed" : `${writing.wordCount} words`}</p>

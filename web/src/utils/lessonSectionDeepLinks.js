@@ -34,6 +34,7 @@ const A2_B1_ALIASES = Object.freeze({
 });
 
 const ADVANCED_ALIASES = Object.freeze({
+  feedback: "revision",
   ...COMMON_ALIASES,
   game: "game",
   music: "music",

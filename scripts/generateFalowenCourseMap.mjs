@@ -234,7 +234,7 @@ const buildB2 = (entry) => {
   const alignment = B2_LESSON_CONTENT_ALIGNMENT[day] || {};
   const chapter = alignment.chapter || entry.chapter || null;
   const baseRoute = `/campus/course/lesson/B2/${day}${chapter ? `?chapter=${encodeURIComponent(chapter)}` : ""}`;
-  const tabs = getB2DayTabs(day);
+  const tabs = [...getB2DayTabs(day), { key: "music", label: "Music" }, { key: "references", label: "Reference notes" }];
   const skillFocus = getB2SkillFocus(day);
   const reading = B2_READING_PRACTICE[day] || null;
   const listening = B2_LISTENING_PRACTICE[day] || null;
@@ -262,7 +262,7 @@ const buildB2 = (entry) => {
     availableSections: tabs,
     radio: { required: false, key: null, title: null },
     submission: { required: false, assignmentId: null, mode: "self-learning" },
-    lessonPattern: "rotating B2 self-learning: Grammar/Learn + one focus skill + Review + Ref",
+    lessonPattern: "B2 self-learning: Learn + one rotating skill. Reading and listening are in Learn. My Feedback contains marked writing.",
     skillFocus,
     media: {
       lessonVideoAvailable: false,
@@ -292,7 +292,8 @@ const buildC1 = (entry) => {
     { key: "learn", label: "Learn", description: "Input" },
     { key: "speak", label: "Speak", description: "Practice" },
     { key: "write", label: "Write", description: "Practice" },
-    { key: "finish", label: "Finish", description: "Complete" },
+    { key: "revision", label: "My Feedback", description: "Marked writing" },
+    { key: "music", label: "Music", description: "Optional" },
     { key: "references", label: "Ref", description: "Notes" },
   ];
 
@@ -321,7 +322,7 @@ const buildC1 = (entry) => {
     ],
     radio,
     submission: { required: false, assignmentId: null, mode: "self-learning" },
-    lessonPattern: "C1 self-learning: Learn → Speak → Write → Finish → Ref",
+    lessonPattern: "C1 self-learning: Learn → Speak → Write (completion) → My Feedback",
     skillFocus: null,
     media: {
       lessonVideoAvailable: Boolean(String(entry.video || "").trim()),
