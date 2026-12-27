@@ -30,11 +30,11 @@ describe("C1 Engagement und Ehrenamt standout workbook", () => {
     expect(standardSource).toContain("? C1Day1To6GuidedLessonPage");
   });
 
-  test("opens the shared Learn Speak Write My Feedback navigation directly", () => {
+  test("opens the shared Learn Speak Write My Notes navigation directly", () => {
     expect(standoutSource).not.toContain("<RadioFirstWorkbookGate");
     expect(standoutSource).toContain("<AdvancedSelfLearningTabNav");
     expect(navSource).toContain('export const B2_C1_WORKBOOK_TABS = lessonTabs');
-    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Notes", "Resources"]);
     expect(navSource).toContain('aria-label="Lesson resources"');
   });
 

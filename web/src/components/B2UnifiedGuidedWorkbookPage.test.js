@@ -62,7 +62,7 @@ describe("B2 unified C2-style course structure", () => {
 
   test("keeps the same four tabs across all skill days", () => {
     for (let day = 1; day <= 28; day++) {
-      expect(getB2DayTabs(day).map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+      expect(getB2DayTabs(day).map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Notes", "Resources"]);
     }
     expect(getB2DayTabs(1)[0].description).toBe("Lesen");
     expect(getB2DayTabs(2)[0].description).toBe("Hören");

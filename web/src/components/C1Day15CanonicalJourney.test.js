@@ -40,7 +40,7 @@ describe("C1 Day 15 canonical lesson journey", () => {
     );
   });
 
-  test("uses the shared C1 Learn, Speak, Write and My Feedback structure", () => {
+  test("uses the shared C1 Learn, Speak, Write and My Notes structure", () => {
     expect(guidedPageSource).toContain(
       'import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents"',
     );
@@ -48,7 +48,7 @@ describe("C1 Day 15 canonical lesson journey", () => {
       '<AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />',
     );
     expect(sharedWorkbookSource).toContain('export const B2_C1_WORKBOOK_TABS = lessonTabs');
-    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Feedback"]);
+    expect(lessonTabs.map(tab => tab.label)).toEqual(["Learn", "Speak", "Write", "My Notes", "Resources"]);
     expect(sharedWorkbookSource).toContain('aria-label="Lesson resources"');
     expect(guidedPageSource).toContain("<EmbeddedSpeechPracticePanel />");
 

@@ -60,8 +60,8 @@ export default function LessonFeedback({ user, level }) {
     return true;
   });
   return <section className="lesson-feedback">
-    <h2>My Feedback</h2>
-    <p>Marked {level} writing across all lessons, newest first.</p>
+    <h2>My Notes</h2>
+    <p>Your marked {level} writing, feedback and personal notes across all lessons.</p>
     {groups === null && <p role="status">Loading marked drafts…</p>}
     {groups === false && <p role="alert">Could not load feedback. <button type="button" onClick={() => setRetry(n => n + 1)}>Retry</button></p>}
     {groups && <>

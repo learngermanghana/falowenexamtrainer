@@ -64,7 +64,7 @@ describe("self-learning lesson Falowen Radio integration", () => {
     expect(screen.queryByRole("heading", { name: /Falowen Radio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "AI video" })).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Notes" })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
@@ -74,7 +74,7 @@ describe("self-learning lesson Falowen Radio integration", () => {
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Write" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Notes" })).toBeInTheDocument();
   });
 
   test("C1 lesson without Radio opens the lesson UI directly", () => {
@@ -82,7 +82,7 @@ describe("self-learning lesson Falowen Radio integration", () => {
 
     expect(screen.queryByRole("heading", { name: "🎙️ Falowen Radio" })).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Learn" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "My Feedback" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "My Notes" })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /Finish/i })).not.toBeInTheDocument();
   });
 
