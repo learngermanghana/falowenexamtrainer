@@ -5,6 +5,7 @@ import { getA2Days12To16SpeakingConfig } from "./A2Days12To16ThinkingSupport";
 import { getA2Days17To21SpeakingConfig } from "./A2Days17To21ThinkingSupport";
 import { getA2Days22To28SpeakingConfig } from "./A2Days22To28ThinkingSupport";
 import "./SpeakingMindMap.css";
+import ClassSpeakingLesson from "./ClassSpeakingLesson";
 
 const emptyConfig = {
   level: "A2",
@@ -145,9 +146,13 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
     );
   }
 
+  if (compact) {
+    return <ClassSpeakingLesson key={`${level}:${safeConfig.day}:${safeConfig.lessonId}`} config={safeConfig} />;
+  }
+
   return (
     <section aria-label={`${safeConfig.title} interactive brain map`} className="speaking-mind-map" data-speaking-mind-map data-level={safeConfig.level} data-focus-mode={focusModeEnabled ? "true" : "false"} data-help-open={helpOpen ? "true" : "false"}>
-      <header className="speaking-mind-map__header"><div>{!compact && <span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span>}<h3>{compact ? "Interactive speaking tree" : "Präsentationsübung"}</h3><p>{compact ? `Select a point for help. Prepare all ${isA2 ? "four" : safeConfig.branches.length} points in your own words.` : "Select a branch to explore useful words and example sentences."}</p></div></header>
+      <header className="speaking-mind-map__header"><div><span className="speaking-mind-map__eyebrow">{safeConfig.level} · Sprechvorbereitung</span><h3>Präsentationsübung</h3><p>Select a branch to explore useful words and example sentences.</p></div></header>
       {<><div className="speaking-mind-map__viewport">
         <div className="speaking-mind-map__canvas" data-testid="mind-map-canvas" data-mobile-layout="vertical-connected">
           <svg className="speaking-mind-map__connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -161,30 +166,14 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
               return (
                 <button key={branch.id} type="button" onClick={() => setSelectedBranchId(branch.id)} className={`speaking-mind-map__branch${selected ? " is-active" : ""}`} style={{ ...styles.secondaryButton, left: `${position.x}%`, top: `${position.y}%` }} aria-pressed={selected} aria-controls="speaking-mind-map-details">
                   <span className="speaking-mind-map__branch-number">{index + 1}</span>
-                  <span className="speaking-mind-map__branch-copy"><strong>{branch.label}</strong>{!compact && branch.keywords.length ? <small>{branch.keywords.slice(0, 2).join(" · ")}</small> : null}</span>
+                  <span className="speaking-mind-map__branch-copy"><strong>{branch.label}</strong>{branch.keywords.length ? <small>{branch.keywords.slice(0, 2).join(" · ")}</small> : null}</span>
                 </button>
               );
             })}
           </div>
         </div>
       </div>
-      {compact ? <article id="speaking-mind-map-details" aria-label="Key points and sample answer" className="speaking-mind-map__details">
-        <h3 style={{ margin: 0 }}>Key points &amp; sample answer</h3>
-        <div className="speaking-mind-map__help-grid">
-          {safeConfig.branches.map((branch) => {
-            const active = selectedBranch.id === branch.id;
-            return <div key={branch.id} aria-current={active ? "true" : undefined} style={{ padding: 12, border: active ? "2px solid #2563eb" : "1px solid #cbd5e1", borderRadius: 10, minWidth: 0 }}>
-              <h4 style={{ margin: "0 0 6px" }}>{branch.label}</h4>
-              <HelpList items={branch.practicePhrases || branch.keywords} />
-              {active && branch.sentenceStarter && <p style={{ margin: "8px 0 0" }}><strong>Sentence starter:</strong> {branch.sentenceStarter}</p>}
-            </div>;
-          })}
-        </div>
-        <details className="speaking-mind-map__model" key={safeConfig.lessonId || safeConfig.day}>
-          <summary>Show sample answer</summary>
-          <p style={{ whiteSpace: "pre-line" }}>{safeConfig.extraHelp?.modelAnswer || safeConfig.branches.map((branch) => branch.modelSentence).filter(Boolean).join(" ")}</p>
-        </details>
-      </article> : <><article id="speaking-mind-map-details" aria-label="Selected branch details" className="speaking-mind-map__details">
+      <article id="speaking-mind-map-details" aria-label="Selected branch details" className="speaking-mind-map__details">
         <div className="speaking-mind-map__details-heading"><span className="speaking-mind-map__details-number">{safeConfig.branches.findIndex((branch) => branch.id === selectedBranch.id) + 1}</span><div><span className="speaking-mind-map__eyebrow">Useful phrases</span><h4>{selectedBranch.label}</h4></div></div>
         <div className="speaking-mind-map__details-grid"><div><strong>Guiding question</strong><p>{selectedBranch.guidingQuestion}</p></div><div className="speaking-mind-map__starter"><strong>Sentence starter</strong><p>{selectedBranch.sentenceStarter}</p></div></div>
         <details className="speaking-mind-map__model"><summary>Show model sentence</summary><p>{selectedBranch.modelSentence}</p></details>
@@ -192,7 +181,7 @@ const SpeakingMindMap = ({ config, compactClassPractice = false }) => {
       </article>
       <div className="speaking-mind-map__route"><strong>Route:</strong><span className="speaking-mind-map__route-copy">{safeConfig.speakingRoute.map((id) => safeConfig.branches.find((branch) => branch.id === id)?.label).filter(Boolean).join(" → ")}</span><div className="speaking-mind-map__route-buttons"><button type="button" style={styles.secondaryButton} onClick={() => selectRouteOffset(-1)} disabled={selectedRouteIndex === 0}>Previous</button><span>{selectedRouteIndex + 1}/{safeConfig.speakingRoute.length}</span><button type="button" style={styles.secondaryButton} onClick={() => selectRouteOffset(1)} disabled={selectedRouteIndex >= safeConfig.speakingRoute.length - 1}>Next</button></div></div>
       {focusModeEnabled ? <div className="speaking-mind-map__help-toggle"><button type="button" className="speaking-mind-map__help-button" style={styles.secondaryButton} onClick={() => setHelpOpen((current) => !current)} aria-expanded={helpOpen}>{helpOpen ? "Collapse speaking help" : "Expand speaking help"}</button><span>{isA2 ? "Speaking help is open by default so you do not miss it." : "Phrase bank · vocabulary · model answer · detailed instructions"}</span></div> : null}
-      {focusModeEnabled && helpOpen ? <ExtraHelpPanel help={safeConfig.extraHelp} selectedBranch={selectedBranch} /> : null}</>}</>}
+      {focusModeEnabled && helpOpen ? <ExtraHelpPanel help={safeConfig.extraHelp} selectedBranch={selectedBranch} /> : null}</>}
     </section>
   );
 };

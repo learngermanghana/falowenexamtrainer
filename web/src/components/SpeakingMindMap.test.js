@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { classSpeakingMeanings } from "../data/classSpeakingMeanings";
 import SpeakingMindMap from "./SpeakingMindMap";
 import { B1_CLASS_PRESENTATION_CARDS } from "../data/b1ClassPresentationCards";
 import {
@@ -147,24 +148,6 @@ test("registry validation rejects incomplete configuration", () => {
   ).toBe(false);
 });
 
-test.each([1, 15, 16, 28])("compact classroom speaking Day %i has exactly four useful points and one sample", async (day) => {
-  const config = getA2SpeakingMindMap(day);
-  render(<SpeakingMindMap config={config} compactClassPractice />);
-  expect(screen.getAllByText(config.centralQuestion)).toHaveLength(1);
-  expect(screen.getAllByTestId("mind-map-connection")).toHaveLength(4);
-  const help = screen.getByRole("article", { name: "Key points and sample answer" });
-  expect(within(help).getAllByRole("listitem")).toHaveLength(12);
-  expect(screen.getAllByText("Show sample answer")).toHaveLength(1);
-  expect(help.querySelector("details")).not.toHaveAttribute("open");
-  expect(within(help).getByText(config.extraHelp.modelAnswer)).toBeInTheDocument();
-  expect(screen.queryByText("Collapse speaking help")).not.toBeInTheDocument();
-  expect(screen.queryByText("Show model sentence")).not.toBeInTheDocument();
-  const next = screen.getByRole("button", {name: new RegExp(config.branches[1].label, "i")});
-  await userEvent.click(next);
-  expect(next).toHaveAttribute("aria-pressed", "true");
-  expect(within(help).getByText(config.branches[1].sentenceStarter, {exact: false})).toBeInTheDocument();
-});
-
 test("all 28 canonical A2 maps provide four sets of three useful speaking phrases", () => {
   a2SpeakingMindMaps.forEach(config => {
     expect(config.branches).toHaveLength(4);
@@ -189,20 +172,47 @@ test("regular B1 presentation cards retain their outline and one complete model 
   });
 });
 
-test("B1 compact speaking tree uses the six existing Day 14 presentation points", async () => {
-  const card = B1_CLASS_PRESENTATION_CARDS[14];
-  const config = {level: "B1", day: 14, title: "Digitales Lernen", centralQuestion: card.prompt,
-    branches: card.branches.map(b => ({...b, keywords:[b.label], sentenceStarter:b.starter})),
-    extraHelp: {modelAnswer: card.modelAnswer}};
-  render(<SpeakingMindMap config={config} compactClassPractice />);
-  expect(screen.getAllByTestId("mind-map-connection")).toHaveLength(6);
-  expect(screen.getAllByText(card.prompt)).toHaveLength(1);
-  const help = screen.getByRole("article", {name:"Key points and sample answer"});
-  expect(within(help).getAllByRole("listitem")).toHaveLength(18);
-  expect(help.querySelector("details")).not.toHaveAttribute("open");
-  expect(screen.getAllByText("Show sample answer")).toHaveLength(1);
-  expect(screen.queryByText("Expand speaking help")).not.toBeInTheDocument();
-  const button = screen.getByRole("button", {name:/Vorteile/});
-  await userEvent.click(button);
-  expect(button).toHaveAttribute("aria-pressed","true");
+const b1Configs = Object.values(B1_CLASS_PRESENTATION_CARDS).map(card => ({
+  level: "B1", day: card.day, centralQuestion: card.prompt,
+  branches: card.branches, extraHelp: { modelAnswer: card.modelAnswer },
+}));
+
+test("every classroom point has a translation and example", () => {
+  expect(a2SpeakingMindMaps).toHaveLength(28);
+  [...a2SpeakingMindMaps, ...b1Configs].forEach(config => {
+    config.branches.forEach(point => {
+      expect(classSpeakingMeanings[point.label]).toBeTruthy();
+      expect(point.modelSentence).toBeTruthy();
+    });
+  });
 });
+
+test.each([getA2SpeakingMindMap(5), b1Configs.find(card => card.day === 14)])(
+  "$level classroom speaking moves from examples to recall to independent practice",
+  async config => {
+    const { rerender } = render(<SpeakingMindMap config={config} compactClassPractice />);
+    const [first, second] = config.branches;
+    const list = screen.getByRole("list");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(config.branches.length);
+    expect(screen.getAllByText(config.centralQuestion)).toHaveLength(1);
+    expect(within(list).getByText(first.modelSentence)).toBeVisible();
+    expect(screen.getByText("Show sample answer").parentElement).not.toHaveAttribute("open");
+    expect(screen.getByText("Useful phrases").parentElement).toHaveTextContent(first.practicePhrases[0]);
+    const click = name => userEvent.click(screen.getByRole("button", { name }));
+    await click("Memorise");
+    expect(screen.queryByText(first.modelSentence)).toBeNull();
+    await click(first.label);
+    expect(screen.getByText(first.modelSentence)).toBeVisible();
+    await click(second.label);
+    expect(screen.queryByText(first.modelSentence)).toBeNull();
+    expect(screen.getByText(second.modelSentence)).toBeVisible();
+    await click("Practise");
+    expect(screen.queryByRole("list")).toBeNull();
+    expect(screen.getByText(config.centralQuestion)).toBeVisible();
+    expect(screen.getByText("With a partner or group")).toBeVisible();
+    await click("Memorise");
+    expect(screen.queryByText(second.modelSentence)).toBeNull();
+    rerender(<SpeakingMindMap config={getA2SpeakingMindMap(1)} compactClassPractice />);
+    expect(screen.getByRole("button", { name: "Learn" })).toHaveAttribute("aria-pressed", "true");
+  }
+);

@@ -33,11 +33,12 @@ describe("B1StandardWorkbookPage active-tab runtime safety", () => {
 });
 
 
-test("presentation preparation precedes the single native compact B1 speaking tree", () => {
+test("the single native compact B1 speaking tree precedes presentation preparation", () => {
   const source = require("fs").readFileSync(require("path").resolve(__dirname, "B1StandardWorkbookPage.js"), "utf8");
   const preparation = source.indexOf('<PresentationPreparation level="B1" day={config.day} />');
-  expect(preparation).toBeGreaterThan(-1);
-  expect(preparation).toBeLessThan(source.indexOf("<SpeakingMindMap compactClassPractice"));
+  const speakingActivity = source.indexOf("<SpeakingMindMap compactClassPractice");
+  expect(speakingActivity).toBeGreaterThan(-1);
+  expect(preparation).toBeGreaterThan(speakingActivity);
   expect(source).toContain('renderSections && !(compactSpeaking && resolvedActiveTab === "sprechen")');
   expect(source).toContain('resolvedActiveTab === "sprechen" && !compactSpeaking');
   expect(source).not.toContain("SpeakingPracticeTimerCard");

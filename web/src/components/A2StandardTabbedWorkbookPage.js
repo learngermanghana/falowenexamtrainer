@@ -284,8 +284,8 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
 
           {displayedActiveTab === "sprechen" && <div style={card}>
             <h2 style={sectionTitle}>Teil 1 · Sprechen (Class Practice)</h2>
-            <PresentationPreparation level="A2" day={day} />
             <SpeakingMindMap config={getA2SpeakingMindMap(day)} compactClassPractice />
+            <PresentationPreparation level="A2" day={day} />
           </div>}
 
           {writingRequired && displayedActiveTab === "schreiben" && <div style={card}>
