@@ -194,7 +194,8 @@ export const migrateGuidedWritingState = (saved = {}) => {
 
 const readLocalSnapshot = (storageKey) => {
   try {
-    return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const snapshot = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    return snapshot && typeof snapshot === "object" ? snapshot : {};
   } catch {
     return {};
   }
