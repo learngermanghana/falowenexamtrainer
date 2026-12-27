@@ -194,7 +194,8 @@ export const migrateGuidedWritingState = (saved = {}) => {
 
 const readLocalSnapshot = (storageKey) => {
   try {
-    return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const snapshot = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    return snapshot && typeof snapshot === "object" ? snapshot : {};
   } catch {
     return {};
   }
@@ -308,6 +309,31 @@ function WritingEditor({
   const [analysisError, setAnalysisError] = useState("");
   const [referenceResult, setReferenceResult] = useState(null);
   const [copyMessage, setCopyMessage] = useState("");
+  const [recoveryMessage, setRecoveryMessage] = useState("");
+  const canRecoverLegacy = useMemo(() => {
+    if (!userId || deviceKey === storageKey) return false;
+    const legacy = readLocalSnapshot(storageKey);
+    return !Object.hasOwn(legacy, "userId") &&
+      typeof legacy.finalEssay === "string" && Boolean(legacy.finalEssay.trim());
+  }, [deviceKey, storageKey, userId]);
+
+  const copyLegacyDraft = async () => {
+    if (!canRecoverLegacy || !window.confirm(
+      "This older draft has no saved account information. Only continue on a personal browser and device you do not share, and only if you wrote this draft. Copy it without changing your current draft?",
+    )) return;
+    const legacy = readLocalSnapshot(storageKey);
+    if (Object.hasOwn(legacy, "userId") ||
+        typeof legacy.finalEssay !== "string" || !legacy.finalEssay.trim()) {
+      setRecoveryMessage("No older draft is available to copy.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(legacy.finalEssay);
+      setRecoveryMessage("Older draft copied. Your current draft was not changed.");
+    } catch {
+      setRecoveryMessage("Could not copy the older draft. Allow clipboard access and try again.");
+    }
+  };
 
   const compactAdvanced = ["B2", "C1"].includes(String(config.level || "").toUpperCase());
   const explicitType = compactAdvanced ? String(config.writingTaskType || config.taskType || "").toLowerCase() : "";
@@ -699,6 +725,12 @@ function WritingEditor({
         background: "linear-gradient(180deg,#fff,#f8fafc)",
       }}
     >
+      {canRecoverLegacy && (
+        <div>
+          <button type="button" onClick={copyLegacyDraft}>Recover an older draft from this device</button>
+          {recoveryMessage && <p role="status">{recoveryMessage}</p>}
+        </div>
+      )}
       {!compactAdvanced && <header style={{ display: "grid", gap: 6 }}>
         <span
           style={{

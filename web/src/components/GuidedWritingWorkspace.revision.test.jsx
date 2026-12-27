@@ -80,3 +80,54 @@ test("C1 Day 7 excludes bracketed template instructions from its writing word co
   expect(screen.queryByText(/Replace all bracket placeholders/)).not.toBeInTheDocument();
   expect(analyse).toBeEnabled();
 });
+
+test("an older unowned draft is only copied after confirmation, without replacing the current draft", async () => {
+  const storageKey = "legacy-recovery-c1";
+  const legacyText = "Dies ist mein älterer Entwurf.";
+  const currentText = "Dies ist mein aktueller Entwurf.";
+  const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  const writeText = jest.fn().mockResolvedValue(undefined);
+  const confirm = jest.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  const accountKey = JSON.stringify(["course-writing", "learner", storageKey]);
+  const legacy = JSON.stringify({ finalEssay: legacyText, combinedDraftMode: "manual" });
+  localStorage.setItem(storageKey, legacy);
+  localStorage.setItem(accountKey, JSON.stringify({ finalEssay: currentText, combinedDraftMode: "manual" }));
+  loadWritingAttempts.mockResolvedValue([]);
+  try {
+    render(<MemoryRouter><GuidedWritingWorkspace config={{ level: "C1", day: 7 }} storageKey={storageKey} /></MemoryRouter>);
+    const draft = screen.getByRole("textbox", { name: /your (opinion essay|formal letter|text|combined text)/i });
+    expect(draft).toHaveValue(currentText);
+    expect(screen.queryByDisplayValue(legacyText)).not.toBeInTheDocument();
+    const recover = screen.getByRole("button", { name: /recover an older draft/i });
+    fireEvent.click(recover);
+    expect(writeText).not.toHaveBeenCalled();
+    fireEvent.click(recover);
+    expect(await screen.findByText("Older draft copied. Your current draft was not changed.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText).toHaveBeenCalledWith(legacyText);
+    expect(draft).toHaveValue(currentText);
+    expect(localStorage.getItem(storageKey)).toBe(legacy);
+  } finally {
+    confirm.mockRestore();
+    if (originalClipboard) Object.defineProperty(navigator, "clipboard", originalClipboard);
+    else delete navigator.clipboard;
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(accountKey);
+  }
+});
+
+test("an earlier draft tagged to another account is not offered for recovery", async () => {
+  const storageKey = "legacy-other-owner-b2";
+  localStorage.setItem(storageKey, JSON.stringify({ userId: "other-learner", finalEssay: "Nicht mein Entwurf." }));
+  loadWritingAttempts.mockResolvedValue([]);
+  try {
+    render(<MemoryRouter><GuidedWritingWorkspace config={{ level: "B2", day: 3 }} storageKey={storageKey} /></MemoryRouter>);
+    await screen.findByRole("textbox", { name: /your (opinion essay|formal letter|text|combined text)/i });
+    expect(screen.queryByRole("button", { name: /recover an older draft/i })).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue("Nicht mein Entwurf.")).not.toBeInTheDocument();
+  } finally {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(JSON.stringify(["course-writing", "learner", storageKey]));
+  }
+});

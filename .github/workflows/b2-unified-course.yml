@@ -19,6 +19,7 @@ on:
       - "web/src/data/b2WritingTasks.test.js"
       - "web/src/components/WritingTaskPrompt.js"
       - "web/src/components/GuidedWritingWorkspace.js"
+      - "web/src/components/GuidedWritingWorkspace.revision.test.jsx"
       - "web/src/data/b2LessonContentAlignment.js"
       - "web/src/data/b2LessonContentAlignment.test.js"
       - "web/src/data/b2GrammarLessons.js"
@@ -87,7 +88,7 @@ jobs:
           src/data/writingVideoResources.b2Day4.test.js
       - name: Verify Schreiben draft synchronization
         working-directory: web
-        run: npx jest --runInBand --runTestsByPath src/utils/c2CloudDraftSync.test.js src/services/writingProgressService.test.js
+        run: npx jest --runInBand --runTestsByPath src/utils/c2CloudDraftSync.test.js src/services/writingProgressService.test.js src/components/GuidedWritingWorkspace.revision.test.jsx
       - name: Build web app
         working-directory: web
         run: npm run build
