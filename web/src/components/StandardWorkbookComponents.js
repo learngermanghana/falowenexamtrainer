@@ -497,7 +497,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
     {shared && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: normalizedLevel }} embedded />}
     {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} onBackToStudy={() => selectAdvancedTab("learn")} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
-    {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
+    {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && activeTab !== "speak" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}
     </>
   );
 };

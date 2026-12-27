@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -150,15 +151,18 @@ export default function CompactC1LessonPage({ lesson, canonicalLesson = null }) 
       </> : null}
 
       {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={lesson.day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder">
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
         <NoteBox tone="amber"><strong>Sprechfrage:</strong> {String(lesson.speakingTopic || "").replace(/^Sprechen:\s*/, "")}</NoteBox>
         <div style={{ border: "1px solid #c7d2fe", borderRadius: 14, padding: 14, background: "#eef2ff" }}>
           <h3 style={{ margin: "0 0 8px" }}>Punkte für deine Antwort</h3>
           <p style={{ margin: "0 0 8px", color: "#475569" }}>Wähle passende Punkte aus und gib Gründe und Beispiele.</p>
           <ul style={listStyle}>{branches.map((branch) => <li key={branch.id || branch.title}><strong>{branch.title}:</strong> {(branch.keywords || []).join(", ")}</li>)}</ul>
         </div>
+      </>}>
         <EmbeddedSpeechPracticePanel />
-        <label style={{ fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} /> I completed a speaking practice.</label>
+      </SpeakingLesson>
+      <label style={{ fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} /> I completed a speaking practice.</label>
       </Section> : null}
 
       {active === "write" ? <Section title="Guided writing builder">

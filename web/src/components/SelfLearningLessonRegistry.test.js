@@ -1,5 +1,6 @@
+import { getSpeakingLesson } from "../data/advancedSpeakingLessons";
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { getSelfLearningLessonComponent, shouldSkipSelfLearningRadio } from "./SelfLearningLessonRegistry";
 import { normalizeLesson } from "../data/lessonModel";
 
@@ -136,4 +137,53 @@ test.each(["B2", "C1"])("%s keeps new drafts separate and lets the learner resto
     confirm.mockRestore();
     localStorage.clear();
   }
+});
+
+test.each(["B2", "C1"])("%s speaking supports recall, a timed attempt and manual completion", level => {
+  jest.useFakeTimers();
+  try {
+    const { container } = renderRegisteredLesson(level, 28);
+    fireEvent.click(screen.getByRole("tab", { name: "Speak" }));
+    const points = () => container.querySelectorAll(".speak-points > li");
+    expect(points()).toHaveLength(4);
+    const model = points()[0].querySelector("p").textContent;
+    fireEvent.click(screen.getByText(/Build an argument/));
+    expect(container.querySelectorAll(".speak-lesson dd")).toHaveLength(level === "C1" ? 4 : 3);
+    fireEvent.click(screen.getByRole("button", { name: "Memorise" }));
+    expect(container).not.toHaveTextContent(model);
+    fireEvent.click(points()[0].querySelector("button"));
+    expect(points()[0]).toHaveTextContent(model);
+    fireEvent.click(screen.getByRole("button", { name: "Practise" }));
+    expect(container).not.toHaveTextContent(model);
+    fireEvent.click(screen.getByRole("button", { name: "Start timer" }));
+    act(() => jest.advanceTimersByTime(10000));
+    expect(screen.getByRole("timer")).toHaveTextContent("02:50");
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+    act(() => jest.advanceTimersByTime(10000));
+    expect(screen.getByRole("timer")).toHaveTextContent("02:50");
+    fireEvent.click(screen.getByRole("button", { name: "Resume" }));
+    act(() => jest.advanceTimersByTime(170000));
+    expect(screen.getByRole("timer")).toHaveTextContent("00:00");
+    expect(screen.getByRole("button", { name: "Practise with AI" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("checkbox", {name: /speaking practice|Sprechaufgabe/i})).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("timer")).toHaveTextContent("03:00");
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test.each(["B2", "C1"])("%s has a distinct worked speaking argument on every source day", level => {
+  const questions = new Set();
+  for (let day = 1; day <= 28; day++) {
+    const { question, points, argument } = getSpeakingLesson(level, day);
+    expect(question).toMatch(/\?$/);
+    questions.add(question);
+    expect(points).toHaveLength(4);
+    expect(new Set(points.map(([cue]) => cue)).size).toBe(4);
+    expect(points.every(row => row.length === 3 && row.every(Boolean))).toBe(true);
+    expect(argument[0]).toBe(points[0][2]);
+    expect(argument).toHaveLength(level === "B2" ? 3 : 4);
+  }
+  expect(questions.size).toBe(28);
 });

@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
@@ -61,7 +62,13 @@ export default function C1Day21To25SelfTutoringPage({ lesson, canonicalLesson = 
     {active === "learn" ? <><C1TopicIntroduction day={day} title={effectiveLesson.title} /><C1AcademicExamPractice day={day} tab="learn" /><GrammarNotes day={day} checked={progress.learnDone} onCheckedChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /><C1GrammarQuickCheck day={day} completed={progress.quizDone} onCompleteChange={(quizDone) => setProgress((old) => ({ ...old, quizDone }))} /></> : null}
 
     {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder"><C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={effectiveLesson} branchesOverride={branches} /><EmbeddedSpeechPracticePanel /><label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
+        <C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={effectiveLesson} branchesOverride={branches} />
+      </>}>
+        <EmbeddedSpeechPracticePanel />
+      </SpeakingLesson>
+      <label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
 
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={effectiveLesson} />{workbookUrl ? <a href={workbookUrl} style={{ ...styles.linkButton, width: "fit-content" }}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(effectiveLesson)} storageKey={getStandardLessonStorageKey(effectiveLesson, "writing")} cloudField={getStandardWritingCloudField(effectiveLesson)} /></WritingCheatSheetTabs></Section> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={effectiveLesson} workbookId={`C1-day-${day}`} /> : null}

@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -497,7 +498,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     </header>
 
     <AdvancedSelfLearningTabNav level="B2" day={day} activeTab={active} onChange={changeView} progress={progress} skillDone={skillDone} skillLabel={skillLabel?.label} />
-    {active !== "game" && active !== "revision" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
+    {active !== "game" && active !== "revision" && active !== "speak" && <StudyPartner key={day} level="B2" section={active} lesson={{ kind: "practice", day, chapter: alignment.chapter, title: alignment.title, grammarFocus: alignment.grammar_topic, skillFocus: { lesen: "Lesen", hoeren: "Hören", speak: "Sprechen", write: "Schreiben" }[skillFocus] }} />}
 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
@@ -538,7 +539,13 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
 
     {(active === "lesen" || (active === "learn" && skillFocus === "lesen")) ? <ReadingPractice day={day} progress={progress} setProgress={setProgress} /> : null}
     {(active === "hoeren" || (active === "learn" && skillFocus === "hoeren")) ? <ListeningPractice day={day} progress={progress} setProgress={setProgress} /> : null}
-    {active === "speak" ? <Section title="Sprechen"><B2SpeakingSupportGuide lesson={lesson} /><EmbeddedSpeechPracticePanel /><LiveSpeakInlinePractice level="B2" topic={alignment.lessonTopic || alignment.title} source="b2-workbook" /><label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700 }}><input type="checkbox" checked={Boolean(progress.speakDone)} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />Ich habe die Sprechaufgabe abgeschlossen.</label></Section> : null}
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="B2" day={lesson.day} extra={<>
+        <B2SpeakingSupportGuide lesson={lesson} />
+      </>}>
+        <EmbeddedSpeechPracticePanel /><LiveSpeakInlinePractice level="B2" topic={alignment.lessonTopic || alignment.title} source="b2-workbook" />
+      </SpeakingLesson>
+      <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700 }}><input type="checkbox" checked={Boolean(progress.speakDone)} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />Ich habe die Sprechaufgabe abgeschlossen.</label></Section> : null}
     {active === "write" ? <Section title="Schreiben"><WritingCheatSheetTabs level="B2" day={day}><WritingTaskPrompt lesson={writingLesson} /><GuidedWritingWorkspace config={writingConfig} lessonDayNumber={lesson.day} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={({ complete, cloudEdited }) => !cloudEdited && setProgress((old) => old.writeDone === Boolean(complete) ? old : ({ ...old, writeDone: Boolean(complete) }))} /></WritingCheatSheetTabs></Section> : null}
     {active === "learn" ? <details><summary>Key points</summary><Review day={day} alignment={alignment} lesson={lesson} skillLabel={skillLabel} ready={ready} progress={progress} /><CoreTeaching day={day} review /></details> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="B2" lesson={lesson} workbookId={`B2-day-${day}`} /> : null}

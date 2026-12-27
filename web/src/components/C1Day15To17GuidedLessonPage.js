@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
@@ -53,7 +54,13 @@ export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = 
     </> : null}
 
     {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder"><C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches.length ? branches : null} /><EmbeddedSpeechPracticePanel /><label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
+        <C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches.length ? branches : null} />
+      </>}>
+        <EmbeddedSpeechPracticePanel />
+      </SpeakingLesson>
+      <label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
 
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={styles.linkButton}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${day}`} /> : null}
