@@ -95,3 +95,18 @@
   }
 
 }
+
+@media (max-width: 640px) {
+  .campus-mobile-bottom-nav__item > span {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  /* The launcher may also have a user-saved inline position. */
+  body:has(.campus-mobile-bottom-nav) .study-buddy-reopen:not([style*="top:"]),
+  body:has(.campus-mobile-bottom-nav) .study-buddy-bar.is-collapsed {
+    bottom: calc(var(--campus-nav-height, 116px) + 10px) !important;
+  }
+}

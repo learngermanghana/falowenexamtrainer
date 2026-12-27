@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const webkitSpecs = /(?:sound|reference-bank|c1-story-adventure|a1-day-one-story|a1-focused-stories|a2-focused-stories|b1-focused-stories)\.spec\.js/;
+const webkitSpecs = /(?:workbook-navigation|sound|reference-bank|c1-story-adventure|a1-day-one-story|a1-focused-stories|a2-focused-stories|b1-focused-stories)\.spec\.js/;
 
 export default defineConfig({
   testDir: ".",

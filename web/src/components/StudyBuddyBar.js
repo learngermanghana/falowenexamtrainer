@@ -645,7 +645,8 @@ const StudyBuddyBar = ({ studentProfile }) => {
     const width = launcher?.offsetWidth || 120;
     const height = launcher?.offsetHeight || 44;
     const maxLeft = Math.max(STUDY_BUDDY_LAUNCHER_EDGE_GAP, window.innerWidth - width - STUDY_BUDDY_LAUNCHER_EDGE_GAP);
-    const maxTop = Math.max(STUDY_BUDDY_LAUNCHER_EDGE_GAP, window.innerHeight - height - STUDY_BUDDY_LAUNCHER_EDGE_GAP);
+    const navHeight = document.querySelector(".campus-mobile-bottom-nav")?.offsetHeight || 0;
+    const maxTop = Math.max(STUDY_BUDDY_LAUNCHER_EDGE_GAP, window.innerHeight - navHeight - height - STUDY_BUDDY_LAUNCHER_EDGE_GAP);
     return {
       left: Math.min(Math.max(STUDY_BUDDY_LAUNCHER_EDGE_GAP, left), maxLeft),
       top: Math.min(Math.max(STUDY_BUDDY_LAUNCHER_EDGE_GAP, top), maxTop),
@@ -661,17 +662,25 @@ const StudyBuddyBar = ({ studentProfile }) => {
     }
 
     const keepLauncherOnScreen = () => {
-      setLauncherPosition((current) =>
-        current ? clampLauncherPosition(current.left, current.top) : current
-      );
+      setLauncherPosition(current => {
+        if (!current) return current;
+        const next = clampLauncherPosition(current.left, current.top);
+        return next.left === current.left && next.top === current.top ? current : next;
+      });
     };
+    const nav = document.querySelector(".campus-mobile-bottom-nav");
+    const observer = nav && typeof ResizeObserver === "function"
+      ? new ResizeObserver(keepLauncherOnScreen) : null;
+    observer?.observe(nav);
+    keepLauncherOnScreen();
     window.addEventListener("resize", keepLauncherOnScreen);
     window.addEventListener("orientationchange", keepLauncherOnScreen);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("resize", keepLauncherOnScreen);
       window.removeEventListener("orientationchange", keepLauncherOnScreen);
     };
-  }, [clampLauncherPosition, launcherPosition]);
+  }, [clampLauncherPosition, launcherPosition, location.pathname]);
 
   const handleLauncherPointerDown = useCallback((event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
