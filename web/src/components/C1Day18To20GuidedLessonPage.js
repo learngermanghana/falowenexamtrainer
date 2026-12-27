@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
 import AppBackButton from "./navigation/AppBackButton";
@@ -45,7 +46,13 @@ export default function C1Day18To20GuidedLessonPage({ lesson, canonicalLesson = 
     {active === "learn" ? <><C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicExamPractice day={day} tab="learn" /><C1Day18To20GrammarNotes day={day} checked={progress.learnDone} onCheckedChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /><C1GrammarQuickCheck day={day} completed={progress.learnDone} onCompleteChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /></> : null}
 
     {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder"><C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches} /><EmbeddedSpeechPracticePanel /><label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
+        <C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} branchesOverride={branches} />
+      </>}>
+        <EmbeddedSpeechPracticePanel />
+      </SpeakingLesson>
+      <label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
 
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}>{day === 18 ? <><NoteBox><strong>Schreibaufgabe:</strong> {day18Writing.question}</NoteBox><ul>{day18Writing.points.map((point) => <li key={point}>{point}</li>)}</ul></> : <WritingTaskPrompt lesson={lesson} />}{workbookUrl ? <a href={workbookUrl} style={styles.linkButton}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
 

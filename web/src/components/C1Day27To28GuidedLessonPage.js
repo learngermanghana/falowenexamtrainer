@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import C1SpeakGrammarGuide from "./C1SpeakGrammarGuide";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
@@ -48,7 +49,13 @@ export default function C1Day27To28GuidedLessonPage({ lesson, canonicalLesson = 
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
     {active === "learn" ? <><C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicExamPractice day={day} tab="learn" /><C1TopicCollocationPractice day={day} /><C1Day27To28GrammarNotes day={day} checked={progress.learnDone} onCheckedChange={(checked) => setProgress((old) => ({ ...old, learnDone: checked }))} /></> : null}
     {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder"><C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} /><EmbeddedSpeechPracticePanel /><label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
+        <C1AcademicExamPractice day={day} tab="speak" /><C1SpeakGrammarGuide lesson={lesson} />
+      </>}>
+        <EmbeddedSpeechPracticePanel />
+      </SpeakingLesson>
+      <label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={{ ...styles.linkButton, width: "fit-content" }}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
     {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${day}`} /> : null}
     {active === "write" ? <Section title="Complete this lesson">{day === 28 && <C1PreparationLink />}{progress.completed ? <NoteBox tone="green"><strong>Completed.</strong> This lesson is saved as complete on this device.</NoteBox> : null}<button type="button" style={{ ...styles.primaryButton, width: "fit-content" }} onClick={finish}>I have completed</button></Section> : null}

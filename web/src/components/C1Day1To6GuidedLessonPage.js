@@ -1,3 +1,4 @@
+import SpeakingLesson from "./SpeakingLesson";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
@@ -166,11 +167,14 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
       </> : null}
 
       {active === "learn" && <details><summary>Key points</summary><C1FinishSummary day={lesson.day} /></details>}
-    {active === "speak" ? <Section title="Speaking builder">
+    {active === "speak" ? <Section title="Sprechen">
+      <SpeakingLesson key={lesson.day} level="C1" day={lesson.day} extra={<>
         <C1AcademicExamPractice day={lesson.day} tab="speak" />
         <SpeakingBuilder lesson={lesson} />
+      </>}>
         <EmbeddedSpeechPracticePanel />
-        <label style={fieldLabel}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label>
+      </SpeakingLesson>
+      <label style={fieldLabel}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label>
       </Section> : null}
 
       {active === "write" ? <Section title="Guided writing builder">

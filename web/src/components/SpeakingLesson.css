@@ -1,0 +1,37 @@
+.speak-lesson {
+  color: #172e48;
+  line-height: 1.55;
+  max-width: 52rem;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.speak-lesson > h3 { font-size: clamp(1.1rem, 3vw, 1.35rem); margin: 0 0 1rem; }
+.speak-modes { display: flex; background: #edf3f6; border-radius: 12px; padding: 4px; }
+.speak-modes button, .speak-timer button, .speak-points button, .speak-chat-toggle {
+  min-height: 44px;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 650;
+  color: #163551;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+}
+.speak-modes button { flex: 1 1 0; min-width: 0; padding: 3px; font-size: clamp(.78rem, 3.4vw, .95rem); }
+.speak-modes button[aria-pressed=true], .speak-chat-toggle { background: #075f50; color: #fff; }
+.speak-points { padding-inline-start: 1.6rem; }
+.speak-points > li { padding: .6rem .25rem; border-bottom: 1px solid #dbe5eb; }
+.speak-points li::marker, .speak-lesson dt { color: #086654; font-weight: 700; }
+.speak-points span { display: block; font-size: .91rem; color: #506479; }
+.speak-points p { margin: .25rem 0 0; }
+.speak-points button { text-align: left; padding: 0; text-decoration: underline dotted; text-underline-offset: .25em; }
+.speak-lesson > details > summary { padding: .7rem 0; font-weight: 650; cursor: pointer; }
+.speak-lesson > details > dl { background: #edf8f4; padding: 1rem; border-radius: 12px; }
+.speak-lesson dd { margin: 0 0 .65rem; }
+.speak-timer { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-block: 1rem; }
+.speak-timer strong { font-variant-numeric: tabular-nums; font-size: 1.5rem; }
+.speak-timer button { background: #edf3f6; padding-inline: .8rem; }
+.speak-chat-toggle { padding: .5rem 1rem; }
