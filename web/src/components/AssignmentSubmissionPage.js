@@ -2708,10 +2708,17 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
       resubmissionDiff.newWordsCount >= MIN_RESUBMISSION_NEW_WORDS;
 
     if (selectedPreview?.submissionText && resubmissionDiff.mode === "objective") {
-      if (!isFamilyResubmission && resubmissionDiff.changedAnswers < MIN_OBJECTIVE_CHANGED_ANSWERS && !hasStrongTextEdits) {
+      // Day 10 v2 has ten equally weighted objective answers. One changed answer
+      // can move a 50% submission to the 60% pass mark; don't require three.
+      const isDay10ObjectiveRetry =
+        normalizeAssignmentIdentity(selectedCanonicalAssignmentKey || selectedAssignmentId) === "a1-6" &&
+        resubmissionDiff.overlappingQuestions === 10 &&
+        /(?:^|\n)A1-6-WORKBOOK-V2(?:\r?\n|$)/.test(correctedText);
+      const minimumChanges = isDay10ObjectiveRetry ? 1 : MIN_OBJECTIVE_CHANGED_ANSWERS;
+      if (!isFamilyResubmission && resubmissionDiff.changedAnswers < minimumChanges && (isDay10ObjectiveRetry || !hasStrongTextEdits)) {
         setResubmissionStatus({
           loading: false,
-          error: `For short answer lists (for example: 1.a 2.b 3.c), change at least ${MIN_OBJECTIVE_CHANGED_ANSWERS} answers from your previous attempt before resubmitting, or expand your corrections with fuller text.`,
+          error: `For short answer lists (for example: 1.a 2.b 3.c), change at least ${minimumChanges} ${minimumChanges === 1 ? "answer" : "answers"} from your previous attempt before resubmitting, or expand your corrections with fuller text.`,
           success: "",
         });
         return;
