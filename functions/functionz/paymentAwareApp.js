@@ -6,7 +6,7 @@ const legacyApp = require("./app");
 const { appendStudentToStudentsSheetSafely } = require("./studentsSheet");
 const { calculateSharedPaystackFee } = require("./paystackFeePolicy");
 const {registerSelfStudyExtensionRoutes,isSelfStudyPayment,settleSelfStudyExtension}=require("./selfStudyExtension");
-const {registerLevelBillingRoutes,isLevelPayment,processLevelEnrollmentWebhook}=require("./levelBilling");
+const {legacyBalanceLevel,startLevelCheckout,registerLevelBillingRoutes,isLevelPayment,processLevelEnrollmentWebhook}=require("./levelBilling");
 const { registerPublicFxRoutes } = require("./publicFxRates");
 const { registerSignupDuplicateReviewRoutes } = require("./signupDuplicateReview");
 const { registerCourseDiscountRoutes, recordDiscountPayment } = require("./courseDiscounts");
@@ -362,6 +362,21 @@ app.post("/paystack/initialize", async (req, res) => {
     if (tuitionAmount < PAYSTACK_MIN_INSTALLMENT_GHS && !isFinalPayment) {
       return res.status(400).json({
         error: `Minimum payment is GH₵${PAYSTACK_MIN_INSTALLMENT_GHS} (or pay the remaining balance).`,
+      });
+    }
+
+    // A remaining installment on an imported level must use the same payment
+    // intent and settlement path as the level-specific billing page.
+    if (paidSoFar > 0 && !queuedUpgradeLevel) {
+      let id;
+      try {
+        id = await legacyBalanceLevel(match, authedUser);
+      } catch {
+        return res.status(409).json({ error: "Unable to verify your level. Refresh Account > Billing before paying." });
+      }
+      if (id) return startLevelCheckout({
+        admin, identity: authedUser, expectedStudentId: match.ref.id,
+        id, expectedBalance: balanceDue, amountRequested: tuitionAmount, res,
       });
     }
 

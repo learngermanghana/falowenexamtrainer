@@ -47,6 +47,61 @@ async function ownProfile(db,identity){
   if(student.uid!==identity.uid||student.accountType==="exam_only"||["deleted","archived","withdrawn","suspended","blocked"].includes(String(student.status||"").toLowerCase()))return null;
   return record;
 }
+// The older tuition card posts only a student code. Derive the exact enrollment
+// from the authenticated profile and never accept a client-selected substitute.
+async function legacyBalanceLevel(match, identity) {
+  const student=match.snap.data();
+  // Pre-enrollment accounts can have a verified balance without a level.
+  if (!String(student.level || "").trim()) return null;
+  const program=String(student.program || student.language || "german").trim().toLowerCase().replace(/^kiswahili$/, "swahili");
+  const id=program+"-"+String(student.level || "").trim().toUpperCase();
+  if (!LEVEL_ID.test(id)) throw new Error("Check your course in Account > Billing before paying.");
+  const row=await match.ref.collection("levelEnrollments").doc(id).get();
+  if (!row.exists) return null;
+  if (!identity?.uid || student.uid!==identity.uid || !validRow(row.data(),id)) {
+    throw new Error("Could not verify your level. Open Account > Billing.");
+  }
+  return id;
+}
+
+async function startLevelCheckout({admin,identity,id,amountRequested,res,expectedStudentId,expectedBalance,fetchImpl=fetch}) {
+  try {
+    const db=admin.firestore(),owner=await ownProfile(db,identity);
+    if(!owner || (expectedStudentId && owner.id!==expectedStudentId))return res.status(403).json({error:"Could not verify your student account."});
+    const secret=process.env.PAYSTACK_SECRET;if(!secret)return res.status(503).json({error:"Online payment is temporarily unavailable."});
+    const ref=owner.ref.collection("levelEnrollments").doc(id);
+    const reference="FAL-LEVEL-"+crypto.randomBytes(16).toString("hex");
+    const paymentRef=db.collection("payments").doc(reference);
+    const payment=await db.runTransaction(async tx=>{
+      const [profile,snapshot]=await Promise.all([tx.get(owner.ref),tx.get(ref)]);
+      if(!profile.exists||profile.data().uid!==identity.uid||!snapshot.exists||!validRow(snapshot.data(),id))throw new Error("Enrollment not found.");
+      const student=profile.data(),row=snapshot.data();
+      if (expectedStudentId && (student.upgradeToLevel || ledgerBalance(row)!==moneyCents(expectedBalance))) {
+        throw new Error("Your level balance changed. Refresh Account > Billing.");
+      }
+      const amount=checkoutCredit(row,amountRequested,student);
+      const email=String(student.email||identity.email||"").trim();if(!email.includes("@"))throw new Error("Your account needs a valid email address.");
+      const fee=calculateSharedPaystackFee(amount);
+      const record={reference,studentId:owner.id,enrollmentId:id,purpose:PURPOSE,provider:"Paystack",currency:"GHS",email,tuitionCredit:amount,checkoutAmount:fee.checkoutAmount,status:"pending",createdBy:identity.uid};
+      tx.create(paymentRef,{...record,createdAt:admin.firestore.FieldValue.serverTimestamp()});
+      return record;
+    });
+    const metadata={productType:PRODUCT,purpose:PURPOSE,studentId:payment.studentId,enrollmentId:id,tuitionCredit:payment.tuitionCredit};
+    const response=await fetchImpl("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({email:payment.email,amount:moneyCents(payment.checkoutAmount),currency:"GHS",reference,callback_url:"https://www.falowen.app/campus/account?tab=billing&payment=return",metadata})});
+    const data=await response.json().catch(()=>({}));
+    let url;try{url=new URL(data?.data?.authorization_url);}catch{}
+    if(!response.ok||data.status!==true||data?.data?.reference!==reference||url?.protocol!=="https:"||url?.hostname!=="checkout.paystack.com")return res.status(502).json({error:"Could not open secure checkout. Please try again."});
+    await paymentRef.update({authorizationUrl:url.toString()});
+    if (expectedStudentId) {
+      return res.json({ok:true,authorization_url:url.toString(),reference,
+        ...calculateSharedPaystackFee(payment.tuitionCredit)});
+    }
+    return res.json({ok:true,authorizationUrl:url.toString(),reference});
+  } catch(error) {
+    return res.status(409).json({error:String(error?.message||"Unable to start payment.").slice(0,200)});
+  }
+}
+
 function registerLevelBillingRoutes(app,{admin,getAuthedUser,getTrustedCourseCompletion,fetchImpl=fetch}){
   app.post("/billing/prepare-level-upgrade",async(req,res)=>{
     res.set("Cache-Control","private, no-store");
@@ -84,30 +139,7 @@ function registerLevelBillingRoutes(app,{admin,getAuthedUser,getTrustedCourseCom
       const identity=await getAuthedUser(req);if(!identity)return res.status(401).json({error:"Sign in again before paying."});
       const id=String(req.body?.enrollmentId||"");
       if(!LEVEL_ID.test(id))return res.status(400).json({error:"Select a valid level."});
-      const db=admin.firestore(),owner=await ownProfile(db,identity);
-      if(!owner)return res.status(403).json({error:"Could not verify your student account."});
-      const secret=process.env.PAYSTACK_SECRET;if(!secret)return res.status(503).json({error:"Online payment is temporarily unavailable."});
-      const ref=owner.ref.collection("levelEnrollments").doc(id);
-      const reference="FAL-LEVEL-"+crypto.randomBytes(16).toString("hex");
-      const paymentRef=db.collection("payments").doc(reference);
-      const payment=await db.runTransaction(async tx=>{
-        const [profile,snapshot]=await Promise.all([tx.get(owner.ref),tx.get(ref)]);
-        if(!profile.exists||profile.data().uid!==identity.uid||!snapshot.exists||!validRow(snapshot.data(),id))throw new Error("Enrollment not found.");
-        const student=profile.data(),row=snapshot.data();
-        const amount=checkoutCredit(row,req.body?.amount,student);
-        const email=String(student.email||identity.email||"").trim();if(!email.includes("@"))throw new Error("Your account needs a valid email address.");
-        const fee=calculateSharedPaystackFee(amount);
-        const record={reference,studentId:owner.id,enrollmentId:id,purpose:PURPOSE,provider:"Paystack",currency:"GHS",email,tuitionCredit:amount,checkoutAmount:fee.checkoutAmount,status:"pending",createdBy:identity.uid};
-        tx.create(paymentRef,{...record,createdAt:admin.firestore.FieldValue.serverTimestamp()});
-        return record;
-      });
-      const metadata={productType:PRODUCT,purpose:PURPOSE,studentId:payment.studentId,enrollmentId:id,tuitionCredit:payment.tuitionCredit};
-      const response=await fetchImpl("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({email:payment.email,amount:moneyCents(payment.checkoutAmount),currency:"GHS",reference,callback_url:"https://www.falowen.app/campus/account?tab=billing&payment=return",metadata})});
-      const data=await response.json().catch(()=>({}));
-      let url;try{url=new URL(data?.data?.authorization_url);}catch{}
-      if(!response.ok||data.status!==true||data?.data?.reference!==reference||url?.protocol!=="https:"||url?.hostname!=="checkout.paystack.com")return res.status(502).json({error:"Could not open secure checkout. Please try again."});
-      await paymentRef.update({authorizationUrl:url.toString()});
-      return res.json({ok:true,authorizationUrl:url.toString(),reference});
+      return startLevelCheckout({admin,identity,id,amountRequested:req.body?.amount,res,fetchImpl});
     }catch(error){return res.status(409).json({error:String(error?.message||"Unable to start payment.").slice(0,200)});}
   });
   app.get("/billing/level-history/:enrollmentId",async(req,res)=>{
@@ -174,4 +206,4 @@ async function processLevelEnrollmentWebhook({admin,data}){
     return {status:200,body:{status:"paid",reference}};
   });
 }
-module.exports={ledgerBalance,checkoutCredit,isLevelPayment,registerLevelBillingRoutes,processLevelEnrollmentWebhook};
+module.exports={legacyBalanceLevel,startLevelCheckout,ledgerBalance,checkoutCredit,isLevelPayment,registerLevelBillingRoutes,processLevelEnrollmentWebhook};
