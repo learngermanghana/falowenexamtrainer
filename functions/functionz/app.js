@@ -825,7 +825,7 @@ app.use(
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
 const { verifiedC1CourseAudioPreview } = require("./chatgptOwnerCourseTesting");
 const { activeSelfStudyExtension } = require("./selfStudyExtensionPolicy");
-const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
+const { enrollmentDecision, enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
   if (!req.headers.authorization || (!limitedPracticePath.test(req.path) && req.path !== "/mock/practice/review")) return next();
@@ -844,14 +844,14 @@ async function enforceTrialPractice(req, res, next) {
       if (req.path === "/speaking/analyze" || req.path === "/speaking/interaction-score") { req.levelEnrollmentPractice = { profile, rows }; }
       else if (practiceBlocked(req, profile, rows)) {
         let standalone = [];
-        if (rows.some(row=>row.program==="german"&&activeSelfStudyExtension(row)) &&
+        if ((profile.courseEnrollmentPreserved===true || rows.some(row=>row.program==="german"&&(activeSelfStudyExtension(row)||row.lowerStudyPasses))) &&
             /^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(req.path)) {
           const active = await require("./mockCommerce").activeSubscriptionsFor(db,identity.uid);
           standalone = active.filter(grant=>grant.scope!=="trial"&&grant.expiresAtMs>Date.now()&&
             (grant.level===profile.level||profile.courseEnrollmentPreserved===true)).map(grant=>grant.level);
         }
         if(!standalone.length||practiceBlocked(req,profile,rows,Date.now(),standalone)) {
-          return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
+          return res.status(403).json({error:"Check My courses for your access and payment options for this level."});
         }
       }
     }
@@ -985,8 +985,9 @@ app.get("/course-media/studio/lesson", async (req, res) => {
     const matched = await findAuthedStudentProfile(db, authedUser);
     let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
     if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
-      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
-      if(activeSelfStudyExtension(row)) accessError="";
+      const rows=await enrollmentRows(matched.snap.ref);
+      const row=rows.find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)||enrollmentDecision(rows,"german").passes.some(p=>p.level===lesson.level)) accessError="";
     }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available.", code: accessError });
     res.set("Cache-Control", "private, no-store");
@@ -1012,8 +1013,9 @@ app.post("/course-media/studio/score", async (req, res) => {
     const matched = await findAuthedStudentProfile(db, authedUser);
     let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
     if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
-      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
-      if(activeSelfStudyExtension(row)) accessError="";
+      const rows=await enrollmentRows(matched.snap.ref);
+      const row=rows.find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)||enrollmentDecision(rows,"german").passes.some(p=>p.level===lesson.level)) accessError="";
     }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available." });
     if (String(req.body?.revision || "") !== lesson.revision) return res.status(409).json({ error: "This listening practice has been updated. Refresh the page." });

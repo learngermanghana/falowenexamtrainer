@@ -67,6 +67,7 @@ function practiceBlocked(req,profile,rows,now=Date.now(),standaloneExamLevels=[]
  const examRoute=/^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(String(req.path||""));
  return practiceLevel(req,profile).some(level=>{
   if(limited&&!digital.granted.includes(level))return !(examRoute&&standaloneExamLevels.includes(level));
+  if(examRoute&&standaloneExamLevels.includes(level)&&digital.offer?.levels.includes(level))return false;
   return digital.blocked.includes(level);
  });
 }

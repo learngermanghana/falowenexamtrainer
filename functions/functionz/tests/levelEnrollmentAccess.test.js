@@ -11,7 +11,10 @@ test("independent paid A1 remains available until its own date after A2 deadline
 
 const oldPaid={"program":"german","level":"A1","status":"active","tuitionFee":3000,"paid":3000,"balanceDue":0,"contractStart":"2026-07-01","contractEnd":"2026-10-01","sheetVersion":2};
 const higherActive={"program":"german","level":"A2","status":"active","tuitionFee":3000,"paid":2000,"balanceDue":1000,"contractStart":"2026-11-02","contractEnd":"2027-05-24","paymentDeadline":"2026-12-02","sheetVersion":3};
-test("expired paid earlier level remains available for revision with a valid higher enrollment",()=>{for(const status of ["active","completed","expired"]){const d=enrollmentDecision([{...oldPaid,status},higherActive],"german",date("2026-11-25"));assert.deepEqual(d.blocked,[]);assert.ok(d.granted.includes("A1"));assert.ok(d.granted.includes("A2"));}assert.ok(enrollmentDecision([higherActive],"german",date("2026-11-25")).granted.includes("A1"));});
+test("expired paid earlier level remains available for revision with a valid higher enrollment",()=>{for(const status of ["active","completed","expired"]){const d=enrollmentDecision([{...oldPaid,status},higherActive],"german",date("2026-11-25"));assert.deepEqual(d.blocked,[]);assert.ok(d.granted.includes("A1"));assert.ok(d.granted.includes("A2"));}const missing=enrollmentDecision([higherActive],"german",date("2026-11-25"));
+  assert.deepEqual(missing.granted,["A2"]);
+  assert.deepEqual(missing.blocked,["A1"]);
+  assert.deepEqual(missing.offer.levels,["A1"]);});
 test("overdue upgrade does not renew expired lower access; valid lower access remains",()=>{const d=enrollmentDecision([oldPaid,higherActive],"german",date("2026-12-03"));assert.deepEqual(d.blocked,["A1","A2"]);const lower={...oldPaid,contractEnd:"2027-01-01"};const fallback=enrollmentDecision([lower,higherActive],"german",date("2026-12-03"));assert.deepEqual(fallback.blocked,["A2"]);assert.deepEqual(fallback.granted,["A1"]);const cleared=enrollmentDecision([oldPaid,{...higherActive,paid:3000,balanceDue:0}],"german",date("2026-12-03"));assert.ok(cleared.granted.includes("A1"));assert.ok(cleared.granted.includes("A2"));});
 test("cancelled, overdue or prematurely suspended earlier levels are not restored",()=>{for(const row of [{...oldPaid,status:"cancelled"},{...oldPaid,paid:2000,balanceDue:1000,paymentDeadline:"2026-08-01"},{...oldPaid,status:"expired",contractEnd:"2027-01-01"}]){const d=enrollmentDecision([row,higherActive],"german",date("2026-11-25"));assert.ok(d.blocked.includes("A1"));assert.ok(!d.granted.includes("A1"));}assert.ok(enrollmentDecision([oldPaid],"german",date("2026-11-25")).blocked.includes("A1"));});
 
@@ -36,7 +39,10 @@ test("C1 and C2 course audio honor verified current enrollments and explicit blo
     contractStart: "2026-11-01", contractEnd: "2027-02-01",
     tuitionFee: 100, paid: 100, balanceDue: 0,
   };
-  assert.equal(await access("C1", [c2]), "");
+  assert.equal(await access("C1", [c2]), "level_enrollment_blocked");
+  assert.equal(await access("C1", [c2, {...c2, level:"C1"}]), "");
+  const pass={reference:"FAL-LOWER-"+"a".repeat(32),startsAtMs:date("2026-11-20"),expiresAtMs:date("2027-02-02")};
+  assert.equal(await access("C1", [{...c2,lowerStudyPasses:{C1:pass}}]), "");
   assert.equal(await access("C2", [c2]), "");
   assert.equal(await access("C2", [{ ...c2, level: "C1" }]), "contract_ended");
   assert.equal(await access("C1", [c2, { ...c2, level: "C1", status: "cancelled" }]), "level_enrollment_blocked");

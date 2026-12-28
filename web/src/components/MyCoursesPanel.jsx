@@ -120,7 +120,7 @@ export default function MyCoursesPanel() {
       {endedPaid.map(row => <div key={row.id || row.program + row.level}>
         <strong>{row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</strong>
         <p>Contract ended · {row.contractEnd}</p>
-        {studentProfile?.revisionLevels?.includes(row.level) && row.program===studentProfile.program
+        {studentProfile?.revisionLevels?.includes(row.level) && row.program===(studentProfile.program||"german")
           ? <p>Revision included with your current course.</p> : <SelfStudyOffer row={row} user={user} />}
       </div>)}
       <p><Link to="/campus/results">View results</Link>{" · "}<Link to="/campus/account?tab=documents">View documents</Link></p>

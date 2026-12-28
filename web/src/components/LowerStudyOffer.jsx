@@ -56,7 +56,7 @@ export function LowerStudyOffer({profile,initial,onClose}) {
     </label>
     <p><strong>{levels.join(", ")}</strong> · Course Book and Exams Room practice. No live classes or tutor marking.</p>
     <p>Access until {format(Date.parse(offer.contractEnd))}, with at least 30 days from payment. Your {offer.anchor} contract stays unchanged.</p>
-    <p>One payment. No automatic renewal.</p>
+    <p>One payment. No automatic renewal. If you already paid for a listed level, contact Falowen before paying again.</p>
     {error&&<p role="alert">{error}</p>}
     <div style={{display:"grid",gap:10}}>
       <button type="button" disabled={busy} onClick={pay} style={styles.primaryButton}>
@@ -96,7 +96,9 @@ export function LowerStudyAccount({profile}) {
   const reference=new URLSearchParams(useLocation().search).get("lowerRef");
   const [open,setOpen]=useState(false);
   const passes=profile?.lowerStudyPasses||[];
-  const pending=(profile?.levelBillingEnrollments||[]).map(r=>r.lowerStudyReference).filter(r=>r&&!passes.some(p=>p.reference===r));
+  const pending=(profile?.levelBillingEnrollments||[])
+    .filter(row=>row.program==="german"&&!Object.values(row.lowerStudyPasses||{}).some(p=>p?.reference===row.lowerStudyReference))
+    .map(row=>row.lowerStudyReference);
   const refs=[...new Set([reference,...pending].filter(r=>/^FAL-LOWER-[a-f0-9]{32}$/.test(r||"")))];
   const offer=canOfferLowerStudy(profile);
   if(!user||(!offer&&!passes.length&&!refs.length))return null;

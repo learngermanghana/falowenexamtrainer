@@ -862,6 +862,9 @@ const AppShell = ({
   const { i18n, t } = useTranslation();
   const resolvedInterfaceLanguage = i18n.resolvedLanguage || i18n.language;
   const { courseOptions, selectCourse } = useAuth();
+  const { accessibleLevels: examLevels } = useExam();
+  const accessibleExamRoute = location.pathname.startsWith("/exams/") &&
+    examLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile));
   const isSwahiliCampus = getCampusProgram(studentProfile) === "swahili";
   const testingProgram = getCampusProgram(studentProfile);
   const [testingSelection,setTestingSelection] = useState(null);
@@ -1065,7 +1068,7 @@ const AppShell = ({
               : "Your contract ended. Your account, results and progress are still here. Music, Books and Games are available while the Course Book is locked."}</p>
             <Link to={retainedRecovery ? billingLink : RETAINED_COURSES_URL}>{retainedRecovery ? recoverAction : "Renew or extend"}</Link>
           </section>
-        </> : !isStaff && (studentProfile?.levelEnrollmentCheckPending||studentProfile?.levelEnrollmentCheckError) && /^\/(?:campus\/course|exams)(?:\/|$)/.test(location.pathname) ? <p>{studentProfile?.levelEnrollmentCheckError?"Unable to verify enrollment. Refresh or contact support.":"Checking your enrollment access…"}</p> : !retainedCourse && !isStaff && !testingCoursePath && studentProfile?.blockedEnrollmentLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <div role="alert"><h2>Course access</h2>{studentProfile.lowerStudyOffer?.levels.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <Link to="/campus/account?tab=courses">Review lower-level self-study options</Link> : <><p>Check your enrolment and payment status for this level.</p><Link to="/campus/account">View account</Link></>} · <Link to="/campus/course">Back to courses</Link></div> : <Routes>
+        </> : !isStaff && (studentProfile?.levelEnrollmentCheckPending||studentProfile?.levelEnrollmentCheckError) && /^\/(?:campus\/course|exams)(?:\/|$)/.test(location.pathname) ? <p>{studentProfile?.levelEnrollmentCheckError?"Unable to verify enrollment. Refresh or contact support.":"Checking your enrollment access…"}</p> : !retainedCourse && !isStaff && !testingCoursePath && !accessibleExamRoute && studentProfile?.blockedEnrollmentLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <div role="alert"><h2>Course access</h2>{studentProfile.lowerStudyOffer?.levels.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <Link to="/campus/account?tab=courses">Review lower-level self-study options</Link> : <><p>Check your enrolment and payment status for this level.</p><Link to="/campus/account">View account</Link></>} · <Link to="/campus/course">Back to courses</Link></div> : <Routes>
           <Route
             path="/onboarding"
             element={

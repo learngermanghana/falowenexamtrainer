@@ -36,10 +36,12 @@ test("late purchase survives contract end only for its individual level",async()
   assert.equal(practiceBlocked(req("A2"),{},[sponsor],paid+4*day),false);
   assert.equal(practiceBlocked(req("B1"),{},[sponsor],paid+4*day),true);
   assert.deepEqual(enrollmentDecision([sponsor],"german",expiresAtMs,{selfStudy:true}).granted,[]);
-  const access=level=>enrolledCourseMediaAccess({level,authedUser:{uid:"s"},profileMatch:{data:{uid:"s"},snap:{id:"s"}},
-    existingEnrollment:{profileId:"s",rows:[sponsor]},activeStatuses:new Set(),now:paid,legacyBlockReason:"denied"});
+  const access=(level,at=paid)=>enrolledCourseMediaAccess({level,authedUser:{uid:"s"},profileMatch:{data:{uid:"s"},snap:{id:"s"}},
+    existingEnrollment:{profileId:"s",rows:[sponsor]},activeStatuses:new Set(),now:at,legacyBlockReason:"denied"});
   assert.equal(await access("A1"),"level_enrollment_blocked");
   assert.equal(await access("A2"),"");
+  assert.equal(await access("A2",paid+4*day),"");
+  assert.equal(await access("A2",expiresAtMs),"denied");
 });
 test("checkout, retry and settlement use the stored amount and never change tuition",async()=>{
   const course=row("B2",{contractStart:"2020-01-01",contractEnd:"2099-01-31"});
@@ -99,4 +101,12 @@ test("selector and API agree across German levels and payment states",async()=>{
       }
     }
   }
+});
+
+test("a standalone exam purchase never unlocks the course",()=>{
+  const exam={path:"/exam-room/practice",body:{level:"A2"}};
+  assert.equal(practiceBlocked(exam,{},[active],now),true);
+  assert.equal(practiceBlocked(exam,{},[active],now,["A2"]),false);
+  assert.equal(practiceBlocked({...exam,path:"/writing"},{},[active],now,["A2"]),true);
+  assert.equal(practiceBlocked(exam,{},[active,row("A2",{status:"cancelled"})],now,["A2"]),true);
 });
