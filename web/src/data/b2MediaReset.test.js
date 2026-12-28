@@ -81,7 +81,15 @@ describe("B2 media reset after the topic redesign", () => {
       expect.objectContaining({ chapter: "2.1", url: "https://youtu.be/3Qlyf12t6fE" }),
     ]);
     expect(getAdditionalLessonVideoResources("C1", 5)).toEqual([]);
-    expect(getAdditionalLessonVideoResources("C1", 7)).toEqual([]);
+  });
+
+  test("uses the narrated grammar videos for B2 Day 5 and C1 Day 7", () => {
+    expect(getAdditionalLessonVideoResources("B2", 5)).toEqual([
+      expect.objectContaining({ chapter: "1.5", url: "https://youtu.be/tZ3UejdWv6I" }),
+    ]);
+    expect(getAdditionalLessonVideoResources("C1", 7)).toEqual([
+      expect.objectContaining({ chapter: "2.2", url: "https://youtu.be/LmtxOd0T_OQ" }),
+    ]);
   });
 
   test("keeps the B2 Day 0 onboarding video and the approved Day 28 AI video", () => {
