@@ -20,6 +20,12 @@ jest.mock("../context/AuthContext", () => {
   return { useAuth: () => value };
 });
 
+jest.mock("../services/courseSubmissionAccess", () => ({
+  ensureCourseSubmissionAccess: jest.fn().mockResolvedValue({}),
+  isAiSubmissionConsentRequired: jest.fn(() => false),
+  requireAiSubmissionPermission: jest.fn().mockResolvedValue({}),
+}));
+
 jest.mock("../context/ToastContext", () => ({
   useToast: () => ({ showToast: jest.fn() }),
 }));
