@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { LowerStudyAccount } from "./LowerStudyOffer";
 import { getBackendUrl } from "../services/backendUrl";
 import { getTrialLifecycleState } from "../lib/trialAccess";
 import { toDateMs } from "../lib/dateUtils";
@@ -112,13 +113,15 @@ export default function MyCoursesPanel() {
       <p>{row.label} · End date: {formatEnd(row.expiry)}</p>
       {courseOptions.includes(row.program) && <button type="button" style={styles.secondaryButton} onClick={()=>openCourse(row.program)}>Open course</button>}
     </article>)}
+    <LowerStudyAccount profile={studentProfile} />
     {endedPaid.length > 0 && <section aria-label="Ended paid courses" style={{border:"1px solid #dbe4ee",borderRadius:12,padding:14}}>
       <h3>Ended paid courses</h3>
       <p>Choose self-study at your existing level or find a live class. These are separate purchases.</p>
       {endedPaid.map(row => <div key={row.id || row.program + row.level}>
         <strong>{row.program === "swahili" ? "Kiswahili" : "German"} {row.level}</strong>
         <p>Contract ended · {row.contractEnd}</p>
-        <SelfStudyOffer row={row} user={user} />
+        {studentProfile?.revisionLevels?.includes(row.level) && row.program===(studentProfile.program||"german")
+          ? <p>Revision included with your current course.</p> : <SelfStudyOffer row={row} user={user} />}
       </div>)}
       <p><Link to="/campus/results">View results</Link>{" · "}<Link to="/campus/account?tab=documents">View documents</Link></p>
     </section>}

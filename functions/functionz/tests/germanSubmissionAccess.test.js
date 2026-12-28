@@ -32,3 +32,22 @@ test("duplicate UID, partner restriction and account deletion fail closed",async
  expect(await verifyGermanSubmissionAccess(makeDb(1,{accountDeletionRequests:{status:"pending"}}),auth,{uid},now)).toBeNull();
  expect(await verifyGermanSubmissionAccess(makeDb(1),auth,{uid},now)).toMatchObject({mode:"trial",profileId:"record"});
 });
+
+test("lower practice and revision cannot issue tutor submission grants",async()=>{
+ const uid="student";
+ const pass={reference:"FAL-LOWER-"+"a".repeat(32),startsAtMs:now-day,expiresAtMs:now+29*day};
+ const main={program:"german",level:"B2",status:"active",paymentStatus:"paid",paid:3000,tuitionFee:3000,
+   balanceDue:0,contractStart:"2026-07-01",contractEnd:"2026-11-26"};
+ const rows=[{...main,lowerStudyPasses:{A1:pass}}, {...main,level:"B1",contractEnd:"2026-09-01"}];
+ const ref={collection:()=>({get:async()=>({docs:rows.map(row=>({data:()=>row}))})})};
+ const record={id:"record",ref,data:()=>({...main,uid})};
+ const db={collection:()=>({
+   where:()=>({limit:()=>({get:async()=>({size:1,docs:[record]})})}),
+   doc:()=>({get:async()=>({exists:false,data:()=>undefined})})
+ })};
+ const verify=at=>verifyGermanSubmissionAccess(db,{getUser:async()=>({})},{uid},at);
+ expect((await verify(now)).levels).toEqual(["B2"]);
+ expect(await verify(now+4*day)).toBeNull();
+ rows.push({...main,level:"A2"});
+ expect((await verify(now)).levels).toEqual(["A2","B2"]);
+});

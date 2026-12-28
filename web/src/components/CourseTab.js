@@ -727,7 +727,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
   const usesSharedA2B1Design = normalizedSelectedCourseLevel === "A2" || normalizedSelectedCourseLevel === "B1";
   const isCourseConclusionLevel = ["A1", "A2", "B1", "B2", "C1", "C2"].includes(normalizedSelectedCourseLevel);
   const isSelfLearningLevel = SELF_LEARNING_ONLY_LEVELS.has(normalizedSelectedCourseLevel);
-  const canShowCourseSubmit = !isA1CourseBook && !isSelfLearningLevel;
+  const revisionOnly = studentProfile?.revisionLevels?.includes(selectedCourseLevel) || studentProfile?.lowerStudyPasses?.some(p=>p.level===selectedCourseLevel);
+  const canShowCourseSubmit = !isA1CourseBook && !isSelfLearningLevel && !revisionOnly;
   const isDerivedLevel = resolvedDerivedLevels.has(selectedCourseLevel);
   const courseLessons = decoratedSchedule.filter((entry) => !entry.isMilestone);
   const isB2CourseBook = normalizedSelectedCourseLevel === "B2";
@@ -1018,7 +1019,8 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 {lessonProgressError ? <p style={{ margin: "6px 0 0", color: "#fee2e2", fontSize: 13 }}>{lessonProgressError}</p> : null}
               </div>
               <div data-a1-coursebook-hero-actions="true" style={courseBookStyles.heroActions}>
-                <CourseBookLevelSelector levels={levels} value={selectedCourseLevel} onChange={setSelectedCourseLevel} />
+                <CourseBookLevelSelector levels={levels} value={selectedCourseLevel} onChange={setSelectedCourseLevel}
+                  profile={trialLevel || testingLevel || isFrenchProgram ? null : studentProfile} />
                 <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>
                   Continue learning
                 </button>
@@ -1297,10 +1299,10 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                                 {isB2CourseBook && section?.key === "b2-exam-preparation" ? <span style={courseBookStyles.chip}>Optional exam practice</span> : null}
                                 {entry.chapter ? <span style={courseBookStyles.chip}>{t("courseBookUi.chapter", { defaultValue: "Chapter {{chapter}}", chapter: entry.chapter })}</span> : null}
                                 {shouldShowGrammarChip(entry) ? <span style={courseBookStyles.chip}>{entry.grammar_topic}</span> : null}
-                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked ? <span style={courseBookStyles.chip}>{t("courseBookUi.tutorMarked", { defaultValue: "Tutor Marked Assignment" })}</span> : <span style={courseBookStyles.chip}>{t("courseBookUi.self", { defaultValue: "Self-learning" })}</span>}
+                                {(isA1FinalMock || entry.sessionType === "app_assessment") ? <span style={courseBookStyles.chip}>App Assessment · No live class</span> : entry.isTutorMarked && !revisionOnly ? <span style={courseBookStyles.chip}>{t("courseBookUi.tutorMarked", { defaultValue: "Tutor Marked Assignment" })}</span> : <span style={courseBookStyles.chip}>{t("courseBookUi.self", { defaultValue: "Self-learning" })}</span>}
                                 {!isFrenchProgram && (isA1CourseBook || usesSharedA2B1Design) ? (
                                   <span style={{ ...courseBookStyles.chip, ...(entry.isTutorMarked && entry.sessionType !== "app_assessment" ? { background: "#fffbeb", borderColor: "#fcd34d", color: "#92400e" } : {}) }}>
-                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked ? t("courseBookUi.submitInBook", { defaultValue: "Submit in the workbook" }) : t("courseBookUi.practice", { defaultValue: "Self-practice · No submission" })}
+                                    {(isA1FinalMock || entry.sessionType === "app_assessment") ? "Complete in Falowen · No workbook submission" : entry.isTutorMarked && !revisionOnly ? t("courseBookUi.submitInBook", { defaultValue: "Submit in the workbook" }) : t("courseBookUi.practice", { defaultValue: "Self-practice · No submission" })}
                                   </span>
                                 ) : null}
                                 {isA1FinalMock ? <span style={{ ...courseBookStyles.chip, background: "#ecfdf5", borderColor: "#a7f3d0", color: "#065f46" }}>Required for A1 certificate</span> : null}

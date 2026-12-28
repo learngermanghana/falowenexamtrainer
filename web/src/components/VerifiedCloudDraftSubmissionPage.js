@@ -4,6 +4,7 @@ import { recoverA1TimeSubmission, describeA1TimeSubmissionFailure } from "../ser
 import { readA1WorkbookDraft } from "../utils/a1WorkbookDraft";
 import { buildA1RecordingSubmission } from "../utils/a1RecordingSubmission";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { practiceOnly } from "../utils/lowerStudyAccess";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { collection, db, doc, getDoc, getDocs, query, where, serverTimestamp, setDoc, writeBatch } from "../firebase";
@@ -980,6 +981,7 @@ const VerifiedCloudDraftSubmissionPage = ({
       : "",
   };
 
+  if (practiceOnly(studentProfile,level)) return <p>Self-study only. Tutor marking requires a course enrolment at this level.</p>;
   if (locked) {
     if (compact) {
       return (

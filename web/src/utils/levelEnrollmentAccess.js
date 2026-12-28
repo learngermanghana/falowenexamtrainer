@@ -25,13 +25,30 @@ function enrollmentDecision(rows,program,now=Date.now()){
   if(!["active","completed"].includes(r.status))continue;
   if(validDate(r.contractStart)&&validDate(r.contractEnd)&&r.contractStart<=today&&r.contractEnd>=today&&reconciled(r)&&(r.balanceDue===0||(r.status==="active"&&validDate(r.paymentDeadline)&&r.paymentDeadline>=today)))granted.push(r.level);
  }
- // Earlier course material is included with a valid higher-level contract.
- // This is an access entitlement, not a renewal or a change to the old ledger.
+ // Only a verified German contract can sponsor an optional lower-level purchase.
  const highest=Math.max(-1,...granted.filter(l=>!blocked.includes(l)).map(l=>levels.indexOf(l)));
- const inherited=levels.slice(0,Math.max(0,highest)).filter(l=>!managed.includes(l)||reviewableExpired.includes(l)||granted.includes(l));
- const revisionLevels=inherited.filter(l=>!granted.includes(l));
- const effectiveBlocked=blocked.filter(l=>!revisionLevels.includes(l));
- return {blocked:[...new Set(effectiveBlocked)],granted:[...new Set([...granted,...revisionLevels])].filter(l=>!effectiveBlocked.includes(l)),managed:[...new Set(managed)],versions};
+ const lower=levels.slice(0,Math.max(0,highest));
+ const anchor=(rows||[]).find(r=>r?.program===language&&r.level===levels[highest]);
+ const paidAnchor=language==="german"&&anchor?.paid>0&&anchor.accessType!=="complimentary";
+ const revisionLevels=lower.filter(l=>reviewableExpired.includes(l)||(!paidAnchor&&!managed.includes(l)));
+ const passes=[];
+ if(language==="german") for(const row of rows||[]){
+   if(row?.program!==language||!["active","completed","expired"].includes(row.status)||
+      !reconciled(row)||!(row.paid>0)||row.accessType==="complimentary"||
+      (row.balanceDue>0&&(!validDate(row.paymentDeadline)||row.paymentDeadline<today)))continue;
+   for(const [level,pass] of Object.entries(row.lowerStudyPasses||{})){
+     if(!levels.includes(level)||levels.indexOf(level)>=levels.indexOf(row.level)||managed.includes(level))continue;
+     if(/^FAL-LOWER-[a-f0-9]{32}$/.test(pass?.reference)&&Number.isSafeInteger(pass.startsAtMs)&&
+        Number.isSafeInteger(pass.expiresAtMs)&&pass.startsAtMs<=now&&now<pass.expiresAtMs)
+       passes.push({level,...pass});
+   }
+ }
+ const available=paidAnchor?lower.filter(l=>!managed.includes(l)&&!passes.some(p=>p.level===l)):[];
+ if(paidAnchor)for(const l of lower)if(!granted.includes(l)&&!revisionLevels.includes(l))blocked.push(l);
+ const offer=available.length?{levels:available,anchor:anchor.level,contractEnd:anchor.contractEnd}:null;
+ const digitalPasses=passes.map(p=>p.level);
+ const effectiveBlocked=blocked.filter(l=>!revisionLevels.includes(l)&&!digitalPasses.includes(l));
+ return {offer,passes,revisionLevels,blocked:[...new Set(effectiveBlocked)],granted:[...new Set([...granted,...revisionLevels,...digitalPasses])].filter(l=>!effectiveBlocked.includes(l)),managed:[...new Set(managed)],versions};
 }
 function blockedEnrollmentLevels(rows,program,now){return enrollmentDecision(rows,program,now).blocked;}
 export {enrollmentDecision,blockedEnrollmentLevels};

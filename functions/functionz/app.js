@@ -825,7 +825,7 @@ app.use(
 const { trialRestriction, allowsTrialRequest } = require("./trialPractice");
 const { verifiedC1CourseAudioPreview } = require("./chatgptOwnerCourseTesting");
 const { activeSelfStudyExtension } = require("./selfStudyExtensionPolicy");
-const { enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
+const { isExamPracticePath, practiceMediaBlock, enrollmentDecision, enrollmentRows, ownsEnrollmentProfile, practiceBlocked, blockedEnrollmentLevels, enrolledCourseMediaAccess } = require("./levelEnrollmentAccess");
 const limitedPracticePath = /^\/(?:[abc][12]-mock|course-media|writing|speaking|exam-room)(?:[-/]|$)/i;
 async function enforceTrialPractice(req, res, next) {
   if (!req.headers.authorization || (!limitedPracticePath.test(req.path) && req.path !== "/mock/practice/review")) return next();
@@ -838,21 +838,25 @@ async function enforceTrialPractice(req, res, next) {
     const profile = match?.data || {};
     if (ownsEnrollmentProfile(match, identity) && !profile.isTutor && !["admin","tutor","staff"].includes(String(profile.role||"").toLowerCase()) && profile.accountType !== "exam_only") {
       const rows = await enrollmentRows(match.snap.ref);
+      if(rows.some(row=>row.lowerStudyPasses)) {
+        req.lowerPracticeLevels=enrollmentDecision(rows,"german").passes.map(pass=>pass.level);
+      }
       if (/^\/course-media\/c[12]\/audio-url$/.test(req.path)) {
         req.courseMediaEnrollment = { profileId: match.snap.id, rows };
       }
       if (req.path === "/speaking/analyze" || req.path === "/speaking/interaction-score") { req.levelEnrollmentPractice = { profile, rows }; }
       else if (practiceBlocked(req, profile, rows)) {
         let standalone = [];
-        if (rows.some(row=>row.program==="german"&&activeSelfStudyExtension(row)) &&
-            /^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(req.path)) {
+        if ((profile.courseEnrollmentPreserved===true || rows.some(row=>row.program==="german"&&(activeSelfStudyExtension(row)||row.lowerStudyPasses))) &&
+            isExamPracticePath(req.path)) {
           const active = await require("./mockCommerce").activeSubscriptionsFor(db,identity.uid);
           standalone = active.filter(grant=>grant.scope!=="trial"&&grant.expiresAtMs>Date.now()&&
             (grant.level===profile.level||profile.courseEnrollmentPreserved===true)).map(grant=>grant.level);
         }
         if(!standalone.length||practiceBlocked(req,profile,rows,Date.now(),standalone)) {
-          return res.status(403).json({error:"Payment overdue or contract ended for this level. Contact Falowen or visit your account."});
+          return res.status(403).json({error:"Check My courses for your access and payment options for this level."});
         }
+        req.standaloneExamLevels=standalone;
       }
     }
     const courseMedia = /^\/course-media\/(?:studio|[abc][12]\/audio-url)/i.test(req.path);
@@ -914,7 +918,7 @@ const studioMediaAccess = (level, authedUser, student) => {
     B1: getB1MediaAccessBlockReason,
     B2: getB2MediaAccessBlockReason,
   };
-  return guards[level]?.({ authedUser, student }) || "invalid_level";
+  return guards[level]?.({ authedUser, student }) ?? "invalid_level";
 };
 
 app.get("/course-media/studio/assignments", async (req, res) => {
@@ -985,8 +989,9 @@ app.get("/course-media/studio/lesson", async (req, res) => {
     const matched = await findAuthedStudentProfile(db, authedUser);
     let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
     if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
-      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
-      if(activeSelfStudyExtension(row)) accessError="";
+      const rows=await enrollmentRows(matched.snap.ref);
+      const row=rows.find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)||enrollmentDecision(rows,"german").passes.some(p=>p.level===lesson.level)) accessError="";
     }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available.", code: accessError });
     res.set("Cache-Control", "private, no-store");
@@ -1012,8 +1017,9 @@ app.post("/course-media/studio/score", async (req, res) => {
     const matched = await findAuthedStudentProfile(db, authedUser);
     let accessError = studioMediaAccess(lesson.level, authedUser, matched?.data || null);
     if (accessError === "contract_ended" && ownsEnrollmentProfile(matched,authedUser)) {
-      const row=(await enrollmentRows(matched.snap.ref)).find(r=>r.program==="german"&&r.level===lesson.level);
-      if(activeSelfStudyExtension(row)) accessError="";
+      const rows=await enrollmentRows(matched.snap.ref);
+      const row=rows.find(r=>r.program==="german"&&r.level===lesson.level);
+      if(activeSelfStudyExtension(row)||enrollmentDecision(rows,"german").passes.some(p=>p.level===lesson.level)) accessError="";
     }
     if (accessError) return res.status(403).json({ error: "Course audio access is not available." });
     if (String(req.body?.revision || "") !== lesson.revision) return res.status(409).json({ error: "This listening practice has been updated. Refresh the page." });
@@ -1052,7 +1058,7 @@ app.get("/course-media/a1/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getA1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "A1", getA1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.a1.access_denied", {
         reason: accessBlockReason,
@@ -1102,7 +1108,7 @@ app.get("/course-media/a1/exam-hoeren-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getA1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "A1", getA1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.a1_exam_hoeren.access_denied", {
         reason: accessBlockReason,
@@ -1222,7 +1228,7 @@ app.get("/course-media/a1/mock-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getA1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "A1", getA1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.a1_mock.access_denied", {
         reason: accessBlockReason,
@@ -1273,7 +1279,7 @@ app.post(["/a1-mock/hoeren-practice/score", "/a2-mock/hoeren-practice/score"], a
     const profile = await findAuthedStudentProfile(db, authedUser);
     const isA1 = req.path.startsWith("/a1-mock/");
     const checkAccess = isA1 ? getA1MediaAccessBlockReason : getA2MediaAccessBlockReason;
-    const blocked = checkAccess({ authedUser, student: profile?.data || null });
+    const blocked = practiceMediaBlock(req, authedUser, isA1?"A1":"A2", checkAccess({ authedUser, student: profile?.data || null }));
     if (blocked) return res.status(403).json({ error: "Hören access is not available for this account.", code: blocked });
     let result;
     try { result = (isA1 ? gradeA1HoerenOnly : gradeA2HoerenOnly)({ mockId: req.body?.mockId, answers: req.body?.answers }); }
@@ -1304,7 +1310,7 @@ app.get("/course-media/a2/mock-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getA2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "A2", getA2MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.a2_mock.access_denied", {
         reason: accessBlockReason,
@@ -1403,7 +1409,7 @@ app.get("/course-media/a2/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getA2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "A2", getA2MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.a2.access_denied", {
         reason: accessBlockReason,
@@ -1452,7 +1458,7 @@ app.get("/course-media/b1/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getB1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "B1", getB1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.b1.access_denied", {
         reason: accessBlockReason,
@@ -1502,7 +1508,7 @@ app.get("/course-media/b1/mock-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getB1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "B1", getB1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.b1_mock.access_denied", {
         reason: accessBlockReason,
@@ -1580,7 +1586,7 @@ async function requireB1Mock2PracticeAccess(req, res) {
     return null;
   }
   const student = (await findAuthedStudentProfile(db, authedUser))?.data || null;
-  const block = getB1MediaAccessBlockReason({ authedUser, student });
+  const block = practiceMediaBlock(req, authedUser, "B1", getB1MediaAccessBlockReason({ authedUser, student }));
   if (block) {
     res.status(403).json({ error: "B1 mock practice is unavailable for this account.", code: block });
     return null;
@@ -1880,7 +1886,7 @@ app.get("/course-media/c1/exam-hoeren-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getC1MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "C1", getC1MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.c1_exam_hoeren.access_denied", {
         reason: accessBlockReason,
@@ -1932,7 +1938,7 @@ app.get("/course-media/b2/audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getB2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "B2", getB2MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.b2.access_denied", {
         reason: accessBlockReason,
@@ -1982,7 +1988,7 @@ app.get("/course-media/b2/mock-audio-url", async (req, res) => {
 
     const profileMatch = await findAuthedStudentProfile(db, authedUser);
     const student = profileMatch?.data || null;
-    const accessBlockReason = getB2MediaAccessBlockReason({ authedUser, student });
+    const accessBlockReason = practiceMediaBlock(req, authedUser, "B2", getB2MediaAccessBlockReason({ authedUser, student }));
     if (accessBlockReason) {
       log.warn("course_media.b2_mock.access_denied", {
         reason: accessBlockReason,
@@ -6687,7 +6693,7 @@ app.post("/mock/practice/review", async (req,res) => {
     const db = getFirestoreSafe();
     if (!db) return res.status(503).json({error:"Student access service is unavailable."});
     const student = (await findAuthedStudentProfile(db,authedUser))?.data || null;
-    const block = check({authedUser,student});
+    const block = practiceMediaBlock(req, authedUser, level.toUpperCase(), check({authedUser,student}));
     if (block) return res.status(403).json({error:"Practice access is unavailable for this account.",code:block});
     let rows;
     try { rows = require("./mockPracticeReview").scoreMockPractice(mockId,req.body?.section,req.body?.answers); }

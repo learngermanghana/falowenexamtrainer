@@ -149,6 +149,10 @@ function registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser,fetchImpl=fet
     if(["failed","abandoned"].includes(data.status))await db.runTransaction(async tx=>{const snap=await tx.get(orderRef);if(["pending","initializing"].includes(snap.data()?.status))tx.update(orderRef,{status:data.status});});
     return res.json({ok:true,status:data.status});
   }catch(e){return sendError(res,e);}});
+  return require("./lowerStudy").registerLowerStudy(app,{
+    admin,getAuthedUser,fetchImpl,owner,eligibleProfile,accountMayPurchase,
+    requireLiveSecret,verifyProvider,authorizedCheckout,fail
+  });
 }
 
 module.exports={isSelfStudyPayment,registerSelfStudyExtensionRoutes,settleSelfStudyExtension,eligibleProfile};

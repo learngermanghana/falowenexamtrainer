@@ -14,6 +14,7 @@ import AutomaticMarkingStatus from "./AutomaticMarkingStatus";
 import A1FamilyRecording from "./A1FamilyRecording";
 import { getFamilyRecording, parseFamilyResubmission, replaceFamilyTranscript, validFamilyRecording } from "../utils/familyResubmission";
 import { useToast } from "../context/ToastContext";
+import { practiceOnly } from "../utils/lowerStudyAccess";
 import { useAuth } from "../context/AuthContext";
 import { courseTrial } from "./TrialPractice";
 import { ensureCourseSubmissionAccess, isAiSubmissionConsentRequired, requireAiSubmissionPermission } from "../services/courseSubmissionAccess";
@@ -648,8 +649,8 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   );
   const requestedSubmitLevel = normalizeCourseLevel(workbookSubmissionContext.level);
   const accessibleSubmitLevels = useMemo(
-    () => trialLevel ? [trialLevel] : getAccessibleLevels(preferredLevel, Object.keys(courseSchedules)),
-    [preferredLevel, trialLevel]
+    () => trialLevel ? [trialLevel] : getAccessibleLevels(preferredLevel, Object.keys(courseSchedules)).filter(level=>!practiceOnly(studentProfile,level)),
+    [preferredLevel, trialLevel, studentProfile]
   );
   const [selectedSubmitLevel, setSelectedSubmitLevel] = useState(() => preferredLevel);
   const [hasManualSubmitLevelSelection, setHasManualSubmitLevelSelection] = useState(false);
@@ -1192,10 +1193,11 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
   );
 
   const canSubmitSelected = useCallback(() => {
+    if (practiceOnly(studentProfile,selectedAssignmentLevel || selectedSubmitLevel)) return false;
     if (studentProfile?.accountType === "exam_only") return false;
     const currentTrial = courseTrial(studentProfile);
     return !currentTrial || (currentTrial.active && currentTrial.endsAtMs > Date.now() && selectedAssignmentDay === 1 && selectedAssignmentLevel === studentProfile.level);
-  }, [studentProfile, selectedAssignmentDay, selectedAssignmentLevel]);
+  }, [studentProfile, selectedAssignmentDay, selectedAssignmentLevel, selectedSubmitLevel]);
   const persistSubmission = useCallback(
     async ({ statusLabel = "submitted" } = {}) => {
       if (!canSubmitSelected()) throw new Error("Only Day 1 submissions are available during an active Full Course trial. Exam-only accounts cannot submit course assignments.");

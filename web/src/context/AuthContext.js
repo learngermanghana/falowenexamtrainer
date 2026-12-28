@@ -1291,7 +1291,8 @@ export const AuthProvider = ({ children }) => {
   useEffect(()=>{
     if(!levelEnrollmentState?.rows?.length)return undefined;
     const now=Date.now(),midnight=new Date(new Date(now).toISOString().slice(0,10)+"T00:00:00Z").getTime()+86400000;
-    const next=Math.min(midnight,...levelEnrollmentState.rows.map(row=>activeSelfStudyExtension(row,now)?.expiresAtMs||Infinity));
+    const passEnds=levelEnrollmentState.rows.flatMap(row=>Object.values(row.lowerStudyPasses||{}).map(p=>p?.expiresAtMs).filter(end=>Number.isSafeInteger(end)&&end>now));
+    const next=Math.min(midnight,...passEnds,...levelEnrollmentState.rows.map(row=>activeSelfStudyExtension(row,now)?.expiresAtMs||Infinity));
     const timer=setTimeout(()=>setLevelAccessClock(Date.now()),Math.max(1,next-now));
     return ()=>clearTimeout(timer);
   },[levelAccessClock,levelEnrollmentState]);
@@ -1334,16 +1335,16 @@ export const AuthProvider = ({ children }) => {
     const current=managed?rows.filter(r=>r.program===language&&decision.granted.includes(r.level)&&!normallyBlocked.includes(r.level)&&["active","completed"].includes(r.status)&&r.contractStart<=today&&r.contractEnd>=today).sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level))[0]:null;
     const extensions=rows.filter(r=>r.program===language&&activeSelfStudyExtension(r,now))
       .sort((a,b)=>levels.indexOf(b.level)-levels.indexOf(a.level));
-    const digitalLevels=extensions.map(r=>r.level);
-    const blocked=(extensions.length&&!current&&!decision.granted.length?levels:normallyBlocked).filter(l=>!digitalLevels.includes(l));
-    const extension=!current?extensions[0]:null;
+    const digitalLevels=[...new Set([...extensions.map(r=>r.level),...decision.passes.map(p=>p.level)])];
+    const blocked=(digitalLevels.length&&!current?levels:normallyBlocked).filter(l=>!digitalLevels.includes(l));
+    const extension=!current&&digitalLevels.length?{level:digitalLevels.slice().sort((a,b)=>levels.indexOf(b)-levels.indexOf(a))[0]}:null;
     const digitalProjection=extension?{
       level:extension.level,levelId:extension.level,className:"",classname:"",class:"",group:"",groupName:"",cohortName:"",
       classId:"",classRecordId:"",assignedClassId:"",cohortId:"",groupId:"",
       hasSelfStudyOnly:true,selfStudyLevels:digitalLevels
     }:{};
     const projection=current?{level:current.level,className:current.className||"",contractStart:current.contractStart,contractEnd:current.contractEnd,tuitionFee:current.tuitionFee,paid:current.paid,balanceDue:current.balanceDue,balance:current.balanceDue,paymentStatus:current.balanceDue===0?"paid":"partial",accessType:current.balanceDue===0?"paid":"partial",trialStatus:"converted",trialRetentionStatus:"converted"}:{};
-    return {...profile,...projection,...digitalProjection,blockedEnrollmentLevels:blocked,grantedEnrollmentLevels:[...new Set([...decision.granted,...digitalLevels])],managedEnrollmentLevels:decision.managed,levelBillingEnrollments:rows,levelEnrollmentCheckPending:!!enrollmentOwner&&!state,levelEnrollmentCheckError:!!state?.error};
+    return {...profile,...projection,...digitalProjection,lowerStudyOffer:decision.offer,lowerStudyPasses:decision.passes,revisionLevels:decision.revisionLevels,blockedEnrollmentLevels:blocked,grantedEnrollmentLevels:[...new Set([...decision.granted,...digitalLevels])],managedEnrollmentLevels:decision.managed,levelBillingEnrollments:rows,levelEnrollmentCheckPending:!!enrollmentOwner&&!state,levelEnrollmentCheckError:!!state?.error};
   },[studentProfile,preferred,levelEnrollmentState,enrollmentUid,enrollmentProfileId,enrollmentOwner,levelAccessClock,retainedPrograms]);
   const selectCourse = useCallback(program => {
     if (!courseOptions.includes(program) || !user?.uid) return;

@@ -263,7 +263,7 @@ const findStudentByCodeOrEmail = async ({ studentCode = "", email = "", uid = ""
 app.use(async (req, res, next) => {
   const path = req.path.toLowerCase().replace(/\/$/, "");
   if (req.method === "POST" && /FalowenIOS\//.test(req.headers["user-agent"] || "") &&
-      (["/paystack/initialize","/mock/checkout","/books/checkout","/professional/checkout","/billing/level-checkout","/billing/self-study-extension/checkout","/billing/self-study-extension/verify"].includes(path) ||
+      (["/paystack/initialize","/mock/checkout","/books/checkout","/professional/checkout","/billing/level-checkout","/billing/lower-study/checkout","/billing/self-study-extension/checkout","/billing/self-study-extension/verify"].includes(path) ||
        (path === "/account/course-type" && req.body?.beginCheckout === true))) {
     return res.status(403).json({code:"IOS_ACCESS_ONLY",error:"Purchases are unavailable in this iPhone app."});
   }
@@ -294,7 +294,7 @@ registerLiveSpeakRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail })
 registerStaffSpeakingReviewRoutes(app, { admin, getAuthedUser, findStudentByCodeOrEmail });
 
 registerLevelBillingRoutes(app,{admin,getAuthedUser,getTrustedCourseCompletion});
-registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser});
+const settleLowerStudy = registerSelfStudyExtensionRoutes(app,{admin,getAuthedUser});
 
 app.post("/paystack/initialize", async (req, res) => {
   try {
@@ -536,6 +536,10 @@ app.post("/paystack/webhook", async (req, res) => {
     const { event, data = {} } = payload;
     if (event !== "charge.success") return res.json({ status: "ignored", event });
 
+    if (String(data.reference || "").startsWith("FAL-LOWER-") || data.metadata?.purpose==="lower_level_study") {
+      const outcome = await settleLowerStudy(data);
+      return res.status(outcome.status==="rejected"?400:200).json(outcome);
+    }
     if (isSelfStudyPayment(data)) {
       const result=await settleSelfStudyExtension({admin,data});
       return res.status(result.status).json(result.body);

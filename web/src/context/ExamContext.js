@@ -159,8 +159,9 @@ export const ExamProvider = ({ children, entitledLevels, allowExamTesting = fals
     const purchased = includePaidExams
       ? paidExamGrants.filter(grant => grant.expiresAtMs > accessTime).map(grant => grant.level)
       : [];
-    return [...new Set([...getExamPracticeLevels(profileExamLevel), ...purchased,...(studentProfile?.grantedEnrollmentLevels||[])])].filter(level=>!studentProfile?.blockedEnrollmentLevels?.includes(level));
-  }, [testingLevel, entitledLevels, profileExamLevel, includePaidExams, paidExamGrants, accessTime, studentProfile?.blockedEnrollmentLevels,studentProfile?.grantedEnrollmentLevels]);
+    return [...new Set([...getExamPracticeLevels(profileExamLevel), ...purchased,...(studentProfile?.grantedEnrollmentLevels||[])])].filter(level=>!studentProfile?.blockedEnrollmentLevels?.includes(level) ||
+      (purchased.includes(level)&&studentProfile?.lowerStudyOffer?.levels.includes(level)));
+  }, [testingLevel, entitledLevels, profileExamLevel, includePaidExams, paidExamGrants, accessTime, studentProfile?.lowerStudyOffer, studentProfile?.blockedEnrollmentLevels,studentProfile?.grantedEnrollmentLevels]);
   const [normalLevel, setLevelState] = useState(() =>
     entitledLevels?.[0] || resolveExamPracticeLevel(profileExamLevel, loadPreferredLevel(user?.uid)));
   const level = testingLevel || normalLevel;
