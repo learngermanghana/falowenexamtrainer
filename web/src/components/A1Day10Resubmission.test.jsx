@@ -97,7 +97,8 @@ const renderPage = (initialEntries = ["/"]) =>
   );
 
 
-const original = "TEIL 1\nA1-6-WORKBOOK-V2\n1. Falsch\n2. Falsch\n3. Richtig\n4. Richtig\n5. Richtig\n\nTEIL 2\n1. A\n2. A\n3. A\n4. B\n5. C";
+// A prefix before TEIL 1 forces the historical one-box parser path even after production preparation.
+const original = "A1-6-WORKBOOK-V2\nTEIL 1\n1. Falsch\n2. Falsch\n3. Richtig\n4. Richtig\n5. Richtig\n\nTEIL 2\n1. A\n2. A\n3. A\n4. B\n5. C";
 const corrected = original.replace("1. Falsch\n2. Falsch", "1. Richtig\n2. Richtig");
 let rows;
 const entry = (id, data) => ({ id, data: () => data });
