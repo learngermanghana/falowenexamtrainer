@@ -1043,7 +1043,7 @@ const AppShell = ({
         {!isOnboarding ? <AutoWorkbookStartGuide /> : null}
         {!isOnboarding ? <BookPdfDownloadInjector /> : null}
         <AssessmentRulesNotice restricted={mockAssessment} />
-        {!retainedCourse && !isStaff && studentProfile?.blockedEnrollmentLevels?.length > 0 && (!getA2B1WorkbookExperienceContext(location.pathname, location.search) || studentProfile.blockedEnrollmentLevels.includes(routeEnrollmentLevel(location.pathname, location.search, studentProfile))) && <div role="status" style={{padding:12,marginBottom:12,border:"1px solid #f59e0b",borderRadius:8}}>Access paused for {studentProfile.blockedEnrollmentLevels.join(", ")}. Clear the outstanding balance or contact Falowen to confirm your contract. <Link to="/campus/account">View account</Link>.</div>}
+        {!retainedCourse && !isStaff && studentProfile?.blockedEnrollmentLevels?.some(l=>!studentProfile.lowerStudyOffer?.levels.includes(l)) && (!getA2B1WorkbookExperienceContext(location.pathname, location.search) || studentProfile.blockedEnrollmentLevels.includes(routeEnrollmentLevel(location.pathname, location.search, studentProfile))) && <div role="status" style={{padding:12,marginBottom:12,border:"1px solid #f59e0b",borderRadius:8}}>Access paused for {studentProfile.blockedEnrollmentLevels.filter(l=>!studentProfile.lowerStudyOffer?.levels.includes(l)).join(", ")}. Clear the outstanding balance or contact Falowen to confirm your contract. <Link to="/campus/account">View account</Link>.</div>}
         {retainedExamsLocked ? <>
           <CampusNavigation allowedSections={allowedSections} />
           <section style={styles.card} aria-labelledby="retained-exams-title">
@@ -1065,7 +1065,7 @@ const AppShell = ({
               : "Your contract ended. Your account, results and progress are still here. Music, Books and Games are available while the Course Book is locked."}</p>
             <Link to={retainedRecovery ? billingLink : RETAINED_COURSES_URL}>{retainedRecovery ? recoverAction : "Renew or extend"}</Link>
           </section>
-        </> : !isStaff && (studentProfile?.levelEnrollmentCheckPending||studentProfile?.levelEnrollmentCheckError) && /^\/(?:campus\/course|exams)(?:\/|$)/.test(location.pathname) ? <p>{studentProfile?.levelEnrollmentCheckError?"Unable to verify enrollment. Refresh or contact support.":"Checking your enrollment access…"}</p> : !retainedCourse && !isStaff && !testingCoursePath && studentProfile?.blockedEnrollmentLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <div role="alert"><h2>Course access paused</h2><p>This level has an overdue payment or ended contract. Your other levels and records are not deleted.</p><Link to="/campus/account">View account</Link> · <Link to="/campus/course">Back to courses</Link></div> : <Routes>
+        </> : !isStaff && (studentProfile?.levelEnrollmentCheckPending||studentProfile?.levelEnrollmentCheckError) && /^\/(?:campus\/course|exams)(?:\/|$)/.test(location.pathname) ? <p>{studentProfile?.levelEnrollmentCheckError?"Unable to verify enrollment. Refresh or contact support.":"Checking your enrollment access…"}</p> : !retainedCourse && !isStaff && !testingCoursePath && studentProfile?.blockedEnrollmentLevels?.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <div role="alert"><h2>Course access</h2>{studentProfile.lowerStudyOffer?.levels.includes(routeEnrollmentLevel(location.pathname,location.search,studentProfile)) ? <Link to="/campus/account?tab=courses">Review lower-level self-study options</Link> : <><p>Check your enrolment and payment status for this level.</p><Link to="/campus/account">View account</Link></>} · <Link to="/campus/course">Back to courses</Link></div> : <Routes>
           <Route
             path="/onboarding"
             element={
@@ -1979,7 +1979,7 @@ const ExamArea = ({ onBack }) => {
             {!osd && !isSwahili && examSection === "overview" && user?.uid && <PersonalExamCountdown key={user.uid + ":" + level} uid={user.uid} level={level} compact />}
           </div>
           <small style={{ ...styles.helperText, margin: 0 }}>
-            {testingLevel ? "Developer preview · A1–C2" : "Practise at your current level or any lower level."}
+            {testingLevel ? "Developer preview · A1–C2" : "Choose a level available on your account."}
           </small>
         </div>
 

@@ -28,6 +28,10 @@
 | Public tuition currency estimates | `functions/functionz/publicFxRates.js`, `web/src/lib/falowenFxRate.js`, public class brochures, signup and learner billing components | Display-only EUR/USD; GHS remains authoritative. See tuition currency contract below and public FX and dual-currency pricing regression tests. |
 | Admin marking, attendance, AI Music Studio | **falowenadmin** repo | Admin `AGENTS.md`, Admin `docs/ai/` and owner-scoped tests |
 
+## Lower-level German self-study
+
+The frontend and server levelEnrollmentAccess modules derive optional practice levels from the verified German ledger. Preserve legacy-only profiles and historical paid revision. Lower-study orders in selfStudyExtensionOrders use a distinct FAL-LOWER- reference, authenticated return verification, and the existing signed webhook. Store time-bounded grants on the sponsoring level only. Do not create a tuition credit, change class or renew the main contract. The server prices one missing level at GH₵350 and all available missing levels at GH₵700 when two or more remain. Expiry is the later of 30 days after payment and midnight after the original contract end in Ghana. Recheck eligibility before settling. Changed orders require manual review. Test with `node --test functions/functionz/lowerStudy.test.cjs`.
+
 ## Tuition currency display and payment contract
 
 For a remaining instalment, `/paystack/initialize` checks the current language and level on the authenticated profile. When the corresponding level enrolment exists, `functions/functionz/levelBilling.js` creates the same `FAL-LEVEL-` payment intent used by level checkout. The older tuition card keeps its `authorization_url` response. The enrolment ledger must agree with the account balance. Payment recovery and settlement use the stored reference and tuition credit, excluding the processing fee. Initial payments, queued upgrades and accounts without a matching level retain their existing paths. Run `node --test functions/functionz/legacyBalanceCheckout.test.cjs` to check this flow.
