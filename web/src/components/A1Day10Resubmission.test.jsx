@@ -98,7 +98,7 @@ const renderPage = (initialEntries = ["/"]) =>
 
 
 const original = "TEIL 1\nA1-6-WORKBOOK-V2\n1. Falsch\n2. Falsch\n3. Richtig\n4. Richtig\n5. Richtig\n\nTEIL 2\n1. A\n2. A\n3. A\n4. B\n5. C";
-const corrected = "TEIL 1\nA1-6-WORKBOOK-V2\n1. Richtig\n2. Richtig\n3. Falsch\n4. Falsch\n5. Richtig\n\nTEIL 2\n1. C\n2. B\n3. B\n4. B\n5. C";
+const corrected = original.replace("1. Falsch\n2. Falsch", "1. Richtig\n2. Richtig");
 let rows;
 const entry = (id, data) => ({ id, data: () => data });
 const failed = () => entry("first", {
@@ -138,6 +138,12 @@ test("A1 Day 10 draft is not a submission; a corrected 50% attempt can be sent",
   fireEvent.change(screen.getByRole("textbox", { name: /What did you improve/ }), {
     target: { value: "I checked the statements and corrected both parts after reviewing the feedback." },
   });
+  fireEvent.change(editor, { target: { value: original } });
+  fireEvent.click(submit);
+  expect(await screen.findByText(/change at least 1 answer from your previous attempt/)).toBeInTheDocument();
+  expect(httpsCallable).not.toHaveBeenCalledWith(expect.anything(), "submitAssignmentResubmission");
+  fireEvent.change(editor, { target: { value: corrected } });
+
   const draftButtons = screen.getAllByRole("button", { name: /^Save draft$/i });
   const draftButton = draftButtons.find(button => button.parentElement.contains(submit));
   expect(draftButton).toBeDefined();
