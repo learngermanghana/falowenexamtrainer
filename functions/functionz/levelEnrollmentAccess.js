@@ -59,12 +59,23 @@ function blockedEnrollmentLevels(rows,program,now){return enrollmentDecision(row
 async function enrollmentRows(ref,transaction=null){if(!ref)return [];const query=ref.collection("levelEnrollments");const snap=await (transaction?transaction.get(query):query.get());return snap.docs.map(d=>d.data());}
 function ownsEnrollmentProfile(match,identity){const profile=match?.data||match?.snap?.data();return !!profile&&!!identity?.uid&&(profile.uid===identity.uid||(!profile.uid&&match.snap?.id===identity.uid));}
 function practiceLevel(req,profile){const path=String(req.path||"");const direct=path.match(/(?:^|[\/-])([abc][12])(?=[\/-]|$)/i)?.[1];const body=req.body||{},query=req.query||{};const explicit=[body.assignmentKey,body.assignmentId,query.assignmentKey,query.assignmentId,body.mockId,query.mockId,body.level,query.level].map(v=>String(v||"").match(/^([abc][12])(?=[\s-]|$)/i)?.[1]).filter(Boolean);return [...new Set([direct,...explicit].filter(Boolean).map(v=>v.toUpperCase()).concat(!direct&&!explicit.length?[String(profile.level||"").toUpperCase()]:[]))];}
+function isExamPracticePath(path){
+ return /^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(path) ||
+   /^\/course-media\/[abc][12]\/(?:mock|exam-hoeren)-audio-url\/?$/i.test(path) ||
+   /^\/mock\/practice\/review\/?$/i.test(path);
+}
+function practiceMediaBlock(req,user,level,reason){
+ if(reason!=="contract_ended"||!user?.uid||req.verifiedPracticeUser?.uid!==user.uid)return reason;
+ if(req.lowerPracticeLevels?.includes(level))return "";
+ if(isExamPracticePath(req.path)&&req.standaloneExamLevels?.includes(level))return "";
+ return reason;
+}
 function practiceBlocked(req,profile,rows,now=Date.now(),standaloneExamLevels=[]){
  if(req.method==="GET"&&req.path==="/exam-room/results")return false;
  const standard=enrollmentDecision(rows,"german",now);
  const digital=enrollmentDecision(rows,"german",now,{selfStudy:true});
  const limited=!standard.granted.length&&digital.selfStudyEndsAtMs!==null;
- const examRoute=/^\/(?:[abc][12]-mock|exam-room)(?:[-/]|$)/i.test(String(req.path||""));
+ const examRoute=isExamPracticePath(req.path);
  return practiceLevel(req,profile).some(level=>{
   if(limited&&!digital.granted.includes(level))return !(examRoute&&standaloneExamLevels.includes(level));
   if(examRoute&&standaloneExamLevels.includes(level)&&digital.offer?.levels.includes(level))return false;
@@ -88,4 +99,4 @@ async function enrolledCourseMediaAccess({ authedUser, profileMatch, existingEnr
   if (access.granted.includes(level)) return "";
   return legacyBlockReason;
 }
-module.exports={enrollmentDecision,blockedEnrollmentLevels,enrollmentRows,ownsEnrollmentProfile,practiceBlocked,enrolledCourseMediaAccess};
+module.exports={isExamPracticePath,practiceMediaBlock,enrollmentDecision,blockedEnrollmentLevels,enrollmentRows,ownsEnrollmentProfile,practiceBlocked,enrolledCourseMediaAccess};

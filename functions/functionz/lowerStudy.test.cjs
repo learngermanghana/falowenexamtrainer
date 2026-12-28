@@ -110,3 +110,32 @@ test("a standalone exam purchase never unlocks the course",()=>{
   assert.equal(practiceBlocked({...exam,path:"/writing"},{},[active],now,["A2"]),true);
   assert.equal(practiceBlocked(exam,{},[active,row("A2",{status:"cancelled"})],now,["A2"]),true);
 });
+
+test("expired B2 with A1 self-study and a separate B1 exam keeps independent entitlements",async()=>{
+  const fs=require("node:fs"),vm=require("node:vm");
+  const source=fs.readFileSync(require.resolve("./app.js"),"utf8");
+  const access=require("./levelEnrollmentAccess");
+  const user={uid:"student"},profile={...user,level:"B2",courseEnrollmentPreserved:true};
+  const timestamp=Date.now();
+  const sponsor=row("B2",{status:"expired",contractEnd:"2024-01-01",contractStart:"2023-01-01",
+    lowerStudyPasses:{A1:{reference:"FAL-LOWER-"+"a".repeat(32),startsAtMs:timestamp-day,expiresAtMs:timestamp+day}}});
+  const grant={level:"B1",scope:"level",expiresAtMs:timestamp+day};
+  const guard=vm.runInNewContext(source.slice(source.indexOf("const limitedPracticePath"),source.indexOf("app.use(enforceTrialPractice);"))+"\nenforceTrialPractice",{
+    ...access,getAuthedUser:async()=>user,getFirestoreSafe:()=>({}),findAuthedStudentProfile:async()=>({data:profile,snap:{ref:{}}}),
+    enrollmentRows:async()=>[sponsor],activeSelfStudyExtension:()=>false,trialRestriction:async()=>null,
+    require:name=>{assert.equal(name,"./mockCommerce");return {activeSubscriptionsFor:async()=>[grant]};}
+  });
+  async function check(path,level){
+    const req={headers:{authorization:"fixture"},path,body:{level}};
+    return guard(req,{status:code=>({json:()=>code})},()=>access.practiceMediaBlock(req,user,level,"contract_ended")||200);
+  }
+  assert.equal(await check("/course-media/a1/audio-url","A1"),200);
+  assert.equal(await check("/b1-mock-02/hoeren/questions","B1"),200);
+  assert.equal(await check("/course-media/b1/mock-audio-url","B1"),200);
+  assert.equal(await check("/mock/practice/review","B1"),200);
+  assert.equal(await check("/course-media/b1/audio-url","B1"),403);
+  assert.equal(await check("/writing","B1"),403);
+  assert.equal(await check("/course-media/b2/audio-url","B2"),403);
+  grant.expiresAtMs=timestamp-1;
+  assert.equal(await check("/b1-mock-02/hoeren/questions","B1"),403);
+});
