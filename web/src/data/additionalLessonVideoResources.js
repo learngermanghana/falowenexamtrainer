@@ -263,6 +263,15 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         url: "https://youtu.be/FXuvriL5dOM",
       },
     ],
+    5: [
+      {
+        key: "b2-day5-nachhaltige-mobilitaet-ai-video",
+        chapter: "1.5",
+        title: "B2 Day 5 · Nachhaltige Mobilität und öffentlicher Verkehr · AI video",
+        description: "Grammatik: Vergleiche mit während und wohingegen, je … desto und Vorschläge mit Konjunktiv II.",
+        url: "https://youtu.be/tZ3UejdWv6I",
+      },
+    ],
     28: [
       {
         key: "b2-day28-chapter-6-3-ai-video",
@@ -282,6 +291,15 @@ const ADDITIONAL_LESSON_VIDEO_RESOURCES = {
         title: "C1 Day 6 · Gesundheitspolitik und Prävention · AI video",
         description: "Grammatik: Passiversatzformen und Ursache–Folge.",
         url: "https://youtu.be/3Qlyf12t6fE",
+      },
+    ],
+    7: [
+      {
+        key: "c1-day7-reisen-nachhaltigkeit-ai-video",
+        chapter: "2.2",
+        title: "C1 Day 7 · Reisen und Nachhaltigkeit · AI video",
+        description: "Grammatik: Reiseformen nach konkreten Kriterien vergleichen und mit zwar … allerdings differenziert abwägen.",
+        url: "https://youtu.be/LmtxOd0T_OQ",
       },
     ],
     8: [

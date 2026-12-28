@@ -50,7 +50,10 @@ const SpeakingBuilder = ({ lesson }) => <C1SpeakGrammarGuide lesson={lesson} />;
 export default function C1Day8To10GuidedLessonPage({ lesson, canonicalLesson = null }) {
   const { showToast } = useToast();
   const day = Number(lesson.day);
-  const grammarVideo = day === 8 ? getAdditionalLessonVideoResources("C1", day).find(({ chapter }) => chapter === "2.3") : null;
+  const grammarVideoChapter = day === 7 ? "2.2" : day === 8 ? "2.3" : null;
+  const grammarVideo = grammarVideoChapter
+    ? getAdditionalLessonVideoResources("C1", day).find(({ chapter }) => chapter === grammarVideoChapter)
+    : null;
   const [active, setActive] = useState("learn");
   const storageKey = getStandardLessonStorageKey(lesson, "progress");
   const [progress, setProgress] = useState(() => { try { return { learnDone: false, speakDone: false, completed: false, ...JSON.parse(localStorage.getItem(storageKey) || "{}") }; } catch { return { learnDone: false, speakDone: false, completed: false }; } });
@@ -65,7 +68,7 @@ export default function C1Day8To10GuidedLessonPage({ lesson, canonicalLesson = n
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
     {active === "learn" ? <>{grammarVideo ? (
       <Section title="AI grammar video">
-        <div style={{ position: "relative", width: "100%", maxWidth: 340, aspectRatio: "9 / 16" }}>
+        <div style={{ position: "relative", width: "100%", maxWidth: day === 7 ? 720 : 340, aspectRatio: day === 7 ? "16 / 9" : "9 / 16" }}>
           <iframe title={grammarVideo.title} src={grammarVideo.url.replace("https://youtu.be/", "https://www.youtube-nocookie.com/embed/")}
             loading="lazy" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
         </div>
