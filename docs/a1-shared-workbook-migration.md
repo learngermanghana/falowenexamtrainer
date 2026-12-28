@@ -48,3 +48,7 @@ The existing A1 Overview card and paragraph layout are unchanged. Its English gu
 ## A1 Day 19 speaking assignment
 
 Chapter 5.9 opens the shared tutor workbook with Overview, Grammar, Assignment and Review & Submit. The Assignment tab contains the three speaking recordings. A single 15-minute attempt starts on learner confirmation. The shared timer sends the saved recordings and transcripts to tutor review on expiry, including partial work. If the lesson is closed at expiry, the browser resumes submission when the learner reopens it and reconnects.
+
+## A1 corrections after marking
+
+In Review & Submit, a locked A1 assignment shows the review decision before the collapsed previous submission. After a failing mark with attempts remaining, type in Corrected work or use **Edit a copy of my last submission** when the editor is empty. The family recording task retains its own retry flow. For Day 20 (A1-12.3), include both emails under Teil 1 and Teil 2, explain the changes, then select **Submit resubmission**. First-attempt workbook drafts must never populate the retry form. Passing marks, pending reviews, cooldowns and attempt limits still apply.

@@ -2885,6 +2885,41 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
     }
   };
 
+  const lockedA1 = isSelectedLocked && selectedAssignmentLevel === "A1";
+  const day20Letters = normalizeAssignmentIdentity(selectedCanonicalAssignmentKey || selectedAssignmentId) === "a1-12.3";
+  const submittedPreview = selectedPreview ? (
+    <div style={{ marginTop: 6, borderTop: "1px solid #e5e7eb", paddingTop: 12, display: "grid", gap: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+        <div>
+          <div style={{ fontWeight: 800 }}>Submitted preview</div>
+          <div style={styles.helperText}>
+            {selectedPreview.assignmentTitle} · Saved {formatDate(selectedPreview.createdAt)}
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button
+            type="button"
+            style={{ ...styles.secondaryButton, padding: "10px 12px" }}
+            onClick={handleCopyPreview}
+          >
+            Copy submission text
+          </button>
+          {copyStatus ? (
+            <span style={{ ...styles.badge, background: "#ecfeff", borderColor: "#a5f3fc", color: "#0ea5e9" }}>
+              {copyStatus}
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      <textarea
+        readOnly
+        value={selectedPreview.submissionText}
+        style={{ ...styles.textArea, minHeight: 160, background: "#f9fafb" }}
+      />
+    </div>
+  ) : null;
+
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <section style={{ ...styles.card, display: "grid", gap: 8 }}>
@@ -3015,7 +3050,9 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
                     {(isGerman ? "Eingereicht am" : "Submitted on")} {formatDate(selectedLockInfo?.lockedAt || selectedPreview?.createdAt)}
                   </span>
                   <span style={styles.helperText}>
-                    {selectedAssignmentFailed
+                    {lockedA1 && selectedAssignmentFailed
+                      ? resubmissionLimitReached ? "All attempts used." : "You can edit and resubmit below."
+                      : selectedAssignmentFailed
                       ? "This assignment is locked. Resubmission is available for THIS assignment only."
                       : "This assignment is locked. Resubmission depends on tutor review and score."}
                   </span>
@@ -3051,6 +3088,7 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
             </details>
           </div>
 
+          {!lockedA1 && <>
           <div>
             <div
               style={{
@@ -3211,41 +3249,10 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
               </span>
             ) : null}
           </div>
+          </>}
         </form>
 
-        {/* ✅ UX: Read-only preview + copy */}
-        {selectedPreview ? (
-          <div style={{ marginTop: 6, borderTop: "1px solid #e5e7eb", paddingTop: 12, display: "grid", gap: 8 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-              <div>
-                <div style={{ fontWeight: 800 }}>Submitted preview</div>
-                <div style={styles.helperText}>
-                  {selectedPreview.assignmentTitle} · Saved {formatDate(selectedPreview.createdAt)}
-                </div>
-              </div>
-              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                <button
-                  type="button"
-                  style={{ ...styles.secondaryButton, padding: "10px 12px" }}
-                  onClick={handleCopyPreview}
-                >
-                  Copy submission text
-                </button>
-                {copyStatus ? (
-                  <span style={{ ...styles.badge, background: "#ecfeff", borderColor: "#a5f3fc", color: "#0ea5e9" }}>
-                    {copyStatus}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-
-            <textarea
-              readOnly
-              value={selectedPreview.submissionText}
-              style={{ ...styles.textArea, minHeight: 160, background: "#f9fafb" }}
-            />
-          </div>
-        ) : null}
+        {!lockedA1 && submittedPreview}
       </div>
 
       {/* ✅ Resubmission (PER ASSIGNMENT) */}
@@ -3261,11 +3268,28 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           </span>
         </div>
 
-        {canShowResubmissionForm ? (
+        {lockedA1 && resubmissionLimitReached && canShowResubmissionForm ? (
+          <InfoBox tone="warning">All attempts have been used. Check Results for your tutor’s feedback.</InfoBox>
+        ) : canShowResubmissionForm ? (
           <>
             <p style={{ ...styles.helperText, margin: 0, lineHeight: 1.6 }}>
-              Review your tutor feedback, correct the work, then submit the improved version below.
+              {day20Letters
+                ? "Write both emails in Corrected work below. Use Teil 1 for Julia and Teil 2 for the language school. Explain your changes and press Submit resubmission."
+                : "Review your tutor feedback, correct the work, then submit the improved version below."}
             </p>
+            {lockedA1 && !isFamilyResubmission && selectedPreview?.submissionText && !resubmissionText && (
+              <button
+                type="button"
+                style={styles.secondaryButton}
+                disabled={resubmissionStatus.loading}
+                onClick={() => {
+                  setResubmissionText(selectedPreview.submissionText);
+                  resubmissionTextRef.current?.focus();
+                }}
+              >
+                Edit a copy of my last submission
+              </button>
+            )}
             {isFamilyResubmission && !resubmissionLimitReached && familyAttemptId ? (
               <section key={familyAttemptId} aria-label="Teil 2 family speaking resubmission" style={{display:"grid",gap:8,border:"1px solid #bfdbfe",borderRadius:12,padding:12}}>
                 <strong>Teil 2 · Record your family answer again</strong>
@@ -3383,6 +3407,13 @@ const AssignmentSubmissionPage = ({ submissionContext = null } = {}) => {
           </div>
         )}
       </div>
+
+      {lockedA1 && submittedPreview && (
+        <details style={{ ...styles.card }}>
+          <summary style={{ cursor: "pointer" }}>Previous submission (read only)</summary>
+          {submittedPreview}
+        </details>
+      )}
 
       <details style={{ ...styles.card }}>
         <summary style={{ cursor: "pointer", fontWeight: 800, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
