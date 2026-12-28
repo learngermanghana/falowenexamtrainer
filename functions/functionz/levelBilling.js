@@ -51,6 +51,8 @@ async function ownProfile(db,identity){
 // from the authenticated profile and never accept a client-selected substitute.
 async function legacyBalanceLevel(match, identity) {
   const student=match.snap.data();
+  // Pre-enrollment accounts can have a verified balance without a level.
+  if (!String(student.level || "").trim()) return null;
   const program=String(student.program || student.language || "german").trim().toLowerCase().replace(/^kiswahili$/, "swahili");
   const id=program+"-"+String(student.level || "").trim().toUpperCase();
   if (!LEVEL_ID.test(id)) throw new Error("Check your course in Account > Billing before paying.");

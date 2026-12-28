@@ -30,6 +30,10 @@ test("resolve only the matching owned level, preserve legacy accounts",async()=>
   const {match,identity,records,ledger}=fixture();
   assert.equal(await legacyBalanceLevel(match,identity),"german-A1");
   await assert.rejects(legacyBalanceLevel(match,{uid:"different"}));
+  const profile = match.snap.data();
+  delete profile.level;
+  assert.equal(await legacyBalanceLevel(match,identity),null);
+  profile.level="A1";
   records.delete(ledger);
   assert.equal(await legacyBalanceLevel(match,identity),null);
 });
