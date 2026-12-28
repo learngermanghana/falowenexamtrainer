@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import C1FinishSummary from "./C1FinishSummary";
@@ -13,7 +14,6 @@ import { EmbeddedSpeechPracticePanel, EmbeddedWritingPracticePanel } from "./sel
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
-import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import c1Day2LearningSpeakingGuide from "../data/selfLearningLessons/c1/day2LearningSpeakingGuide";
 import { useToast } from "../context/ToastContext";
@@ -134,7 +134,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
           <span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>Day {lesson.day}</span>
           <span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>Chapter {lesson.chapter}</span>
         </div>
-        <div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
+        <div><div className="rn-title"><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><NotesButton level="C1" day={lesson.day} view={active} title={lesson.title} /></div><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
       </header>
 
       <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} progress={progress} />
@@ -189,7 +189,6 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
         </WritingCheatSheetTabs>
       </Section> : null}
 
-      {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${lesson.day}`} /> : null}
 
       {active === "write" ? <Section title="Complete this lesson">
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 10 }}>

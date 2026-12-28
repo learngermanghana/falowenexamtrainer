@@ -1,3 +1,4 @@
+import { SaveCorrection } from "./RevisionNotes";
 import { db, doc, getDoc } from "../firebase";
 import { isAuthoritativeScore } from "../utils/mergeAutomaticResults";
 import React, { useEffect, useMemo, useState } from "react";
@@ -472,6 +473,11 @@ const FeedbackDetailCard = ({ item }) => {
   const hasStructuredFeedback = hasStructuredResultFeedback(item);
   const correctionPoints = hasStructuredFeedback ? getCorrectionPoints(item) : [];
   const resubmitTarget = buildResultResubmitTarget(item);
+  const noteLevel=String(item.level||"").toUpperCase();
+  const key=resolveAssignmentCanonicalKey({level:noteLevel,assignmentId:item.assignmentKey||item.assignmentId,assignmentTitle:item.assignment});
+  const lesson=key && CURRICULUM_ENTRIES.find(entry=>entry.level===noteLevel &&
+    [entry.canonicalAssignmentId,entry.assignmentId,entry.assignment_id,entry.id].some(id=>String(id||"").toUpperCase()===key));
+  const savePoint=source=>lesson ? <SaveCorrection level={noteLevel} day={Number(lesson.day)} title={lesson.title} source={source}/> : null;
   const passed = item.numericScore >= PASS_MARK;
   const objectiveTotal = Number(item.objectiveTotal || 0);
   const objectiveCorrect = Number(item.objectiveCorrect || 0);
@@ -531,7 +537,7 @@ const FeedbackDetailCard = ({ item }) => {
           <h4 style={{ ...styles.resultHeading, marginTop: 0 }}>Correction points</h4>
           <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6 }}>
             {correctionPoints.map((point, index) => (
-              <li key={`${point}-${index}`}>{point}</li>
+              <li key={`${point}-${index}`}>{point}{savePoint(point)}</li>
             ))}
           </ul>
         </div>
@@ -637,7 +643,7 @@ const FeedbackDetailCard = ({ item }) => {
       ) : null}
 
       {distinctFeedback ? (
-        <TextBlock title={t("resultHistory.feedbackTitle")} text={distinctFeedback} />
+        <><TextBlock title={t("resultHistory.feedbackTitle")} text={distinctFeedback} />{savePoint(distinctFeedback)}</>
       ) : null}
     </div>
   );

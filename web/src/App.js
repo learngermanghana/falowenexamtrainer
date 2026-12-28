@@ -24,6 +24,7 @@ import { useTranslation } from "react-i18next";
 import { ExamProvider, useExam } from "./context/ExamContext";
 import { useAccessLock, examLockInfo } from "./components/AccessLockDialog";
 import { TrialExam } from "./context/TrialCatalogContext";
+import { NotesOwner, NotesButton } from "./components/RevisionNotes";
 import CourseTab from "./components/CourseTab";
 import NextLevelPreviewPage from "./components/NextLevelPreviewPage";
 import CourseLessonPage from "./components/CourseLessonPage";
@@ -1042,6 +1043,7 @@ const AppShell = ({
       ) : null}
 
       <main className="layout-main" style={{ minWidth: 0 }}>
+        <NotesOwner.Provider value={isSwahiliCampus ? null : user?.uid}>
         <A2B1MobileWorkbookLayout>
         {!isOnboarding ? <AutoWorkbookStartGuide /> : null}
         {!isOnboarding ? <BookPdfDownloadInjector /> : null}
@@ -1061,6 +1063,7 @@ const AppShell = ({
           <CampusNavigation allowedSections={allowedSections} />
           <section style={styles.card} aria-labelledby="retained-course-title">
             <h1 id="retained-course-title">Course Book locked</h1>
+            <NotesButton archive level={studentProfile?.level || "A1"} />
             <p>{retainedRecovery?.phase === "open"
               ? "Your course is paused while tuition is outstanding. You can pay your remaining balance through " + retainedRecovery.lastDay + " (Ghana time)."
               : retainedRecovery?.phase === "ended"
@@ -1620,6 +1623,7 @@ const AppShell = ({
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>}
         </A2B1MobileWorkbookLayout>
+        </NotesOwner.Provider>
       </main>
       {!isOnboarding && location.pathname.startsWith("/campus") && (
         <CampusNavigation allowedSections={allowedSections} mobile />

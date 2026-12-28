@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -61,6 +62,7 @@ export default function LessonFeedback({ user, level }) {
   });
   return <section className="lesson-feedback">
     <h2>My Notes</h2>
+    <NotesButton level={level} />
     <p>Your marked {level} writing, feedback and personal notes across all lessons.</p>
     {groups === null && <p role="status">Loading marked drafts…</p>}
     {groups === false && <p role="alert">Could not load feedback. <button type="button" onClick={() => setRetry(n => n + 1)}>Retry</button></p>}
@@ -71,7 +73,7 @@ export default function LessonFeedback({ user, level }) {
       {!visible.length && <p>{groups.length ? "No matching assignments." : "Mark a draft in Write to see your feedback here."}</p>}
       {visible.map(({key, day, attempts}) => {
         const [latest, ...older] = attempts;
-        return <article key={key}>
+        return <article key={key} data-feedback-day={day}>
           <h3>Day {day} · {latest.taskTitle || "Writing"}</h3>
           <strong>Latest marked draft · Attempt {attempts.length}</strong>
           <Attempt item={latest} />

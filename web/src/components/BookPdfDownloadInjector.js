@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
@@ -364,7 +365,7 @@ const A2B1WorkbookExperience = ({ context, onNavigate }) => {
           {chapter ? <span style={badgeStyle}>Chapter {chapter}</span> : null}
         </div>
         <div style={{ display: "grid", gap: 4 }}>
-          <h1 style={{ margin: 0, color: "#0f172a", fontSize: "clamp(1.4rem, 3vw, 1.85rem)" }}>{title}</h1>
+          <div className="rn-title"><h1 style={{ margin: 0, color: "#0f172a", fontSize: "clamp(1.4rem, 3vw, 1.85rem)" }}>{title}</h1><NotesButton level={level} day={day} title={title} /></div>
         </div>
       </div>
 
