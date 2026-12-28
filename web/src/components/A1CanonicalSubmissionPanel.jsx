@@ -209,7 +209,8 @@ export default function A1CanonicalSubmissionPanel({ assignment, submitTitle, su
     let timer = null;
 
     const seed = () => {
-      if (workbookSeedUserEditedRef.current) return;
+      // The locked view owns its own correction draft. Never seed it with first-attempt answers.
+      if (workbookSeedUserEditedRef.current || submitRootRef.current?.querySelector('[data-compact-locked-submission="true"]')) return;
       const textarea = submitRootRef.current?.querySelector("textarea");
       if (textarea) {
         const current = String(textarea.value || "").trim();
