@@ -73,7 +73,9 @@ async function verifyGermanSubmissionAccess(db,auth,identity,now=Date.now()) {
   const extensionOnly=decision.selfStudyEndsAtMs!==null&&!enrollmentDecision(rows,"german",now).granted.length;
   const placement=germanPlacement(profile);
   if(!placement||profile.accountType==="exam_only"||["archived","inactive","deleted","withdrawn","suspended","blocked"].includes(text(profile.status))||text(placement.accessType)==="invitation_pending"|| (text(placement.accessType)==="pending"&&!decision.granted.length))return null;
-  const levels=LEVELS.filter(level=>!decision.blocked.includes(level)&&(decision.granted.includes(level)||(!extensionOnly&&(access?.levels||[]).includes(level))));
+  // Practice grants must not turn into tutor submission privileges, even via legacy fallback.
+  const practiceOnly=new Set([...decision.revisionLevels,...decision.passes.map(p=>p.level)]);
+  const levels=LEVELS.filter(level=>!practiceOnly.has(level)&&!decision.blocked.includes(level)&&(decision.granted.includes(level)||(!extensionOnly&&(access?.levels||[]).includes(level))));
   if(!levels.length)return null;
   // Never turn a trial grant into unrestricted access to another level.
   const full=access?.mode==="full"||decision.granted.length>0;
