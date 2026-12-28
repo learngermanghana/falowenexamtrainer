@@ -156,7 +156,7 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
     {error && <p role="alert">Notes unavailable. <button onClick={retry}>Retry</button></p>}
     {draft ? <form onSubmit={e=>{
       e.preventDefault();
-      if(!busy && draft.text.trim())write(original,{...draft,text:draft.text.trim(),id:draft.id||crypto.randomUUID(),known:false});
+      if(!busy && draft.text.trim())write(original,{...draft,text:draft.text.trim(),id:draft.id||window.crypto.randomUUID?.() || Array.from(window.crypto.getRandomValues(new Uint32Array(4))).join("-"),known:false});
     }}>
       <h3>{original?"Edit note":"Save to My Notes"}</h3>
       {draft.source?<strong>{draft.section}</strong>:<label>Section<select value={draft.section} onChange={e=>patch({section:e.target.value})}>{sections.map(s=><option key={s}>{s}</option>)}</select></label>}
@@ -182,7 +182,7 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
       {!notes&&!error&&<p role="status">Loading notes…</p>}
       {notes && <>
         <div className="rn-row rn-actions">
-          {!day&&<label>Day <select value={newDay} onChange={e=>setNewDay(Number(e.target.value))}>{Array.from({length:level==="A1"?22:level==="B2"?20:28},(_,i)=><option key={i}>{i+1}</option>)}</select></label>}
+          {!day&&<label>Day <select value={newDay} onChange={e=>setNewDay(Number(e.target.value))}>{Array.from({length:level==="A1"?22:28},(_,i)=><option key={i}>{i+1}</option>)}</select></label>}
           <button className="rn-main" onClick={()=>edit(blank(level,newDay,title))}>+ Add note</button>
           {items.length>0&&<button onClick={()=>{reveal(false);setCards([...items].sort((a,b)=>Number(a.known)-Number(b.known)));}}>Start revision</button>}
         </div>

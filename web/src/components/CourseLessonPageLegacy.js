@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import B1GoethePractice from "./B1GoethePractice";
 import React, { useMemo } from "react";
 import AppBackButton from "./navigation/AppBackButton";
@@ -522,7 +523,7 @@ const CourseLessonPage = ({ routeState = null, routeLevel = "", routeDay = null 
             {scoreText ? <span style={styles.badge}>{scoreText}</span> : null}
           </div>
           <div style={{ display: "grid", gap: 5 }}>
-            <h1
+            <div className="rn-title"><h1
               style={{
                 margin: 0,
                 color: palette.ink,
@@ -531,7 +532,7 @@ const CourseLessonPage = ({ routeState = null, routeLevel = "", routeDay = null 
               }}
             >
               {entry.topic || `Day ${entry.day ?? day}`}
-            </h1>
+            </h1><NotesButton level={level} day={entry.day ?? day} title={entry.topic} /></div>
             {entry.grammar_topic ? (
               <p style={{ ...styles.helperText, margin: 0, lineHeight: 1.4 }}>
                 Grammar topic: {entry.grammar_topic}

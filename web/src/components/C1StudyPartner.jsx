@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import React from "react";
 import StudyPartner from "./A1StudyPartner";
 import { courseSchedules } from "../data/courseSchedule";
@@ -23,5 +24,5 @@ export default function C1StudyPartner({ day, section = "" }) {
   return lesson ? <StudyPartner key={lesson.day} level="C1" lesson={lesson} section={section} /> : null;
 }
 export function C1StudyMaterialLayout({day, children}) {
-  return <div style={{display:"grid",gap:12}}><C1StudyPartner day={day} section="Grammar notes" />{children}</div>;
+  return <div style={{display:"grid",gap:12}}><NotesButton level="C1" day={day} title={getC1StudyPartnerLesson(day)?.title} view="grammar" /><C1StudyPartner day={day} section="Grammar notes" />{children}</div>;
 }

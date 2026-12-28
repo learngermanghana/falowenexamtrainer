@@ -42,11 +42,11 @@ export function noteSection(node, view) {
   if (node.closest("[data-writing-feedback-card],.lesson-feedback")) return null;
   if (node.closest("[data-note-vocabulary]")) return "Vocabulary";
   const panel = node.closest("[data-workbook-panel]")?.dataset.workbookPanel;
-  const key = panel || view;
+  const key = node.closest("[data-workbook-section]")?.dataset.workbookSection || panel || view;
   if (node.closest("[data-a2-b1-legacy-grammar-panel]") || ["grammar","learn"].includes(key)) return "Grammar";
   if (["speak","sprechen","teil-1"].includes(key)) return "Speaking";
   if (["write","schreiben"].includes(key)) return "Writing";
   if (key === "dictionary") return "Vocabulary";
-  if (key === "assignment") return "Personal";
+  if (["assignment","workbook","teil-2","teil-3","teil-4"].includes(key)) return "Personal";
   return null;
 }

@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import { prepareStoryAudio } from "../services/feedbackAudio";
 import React, { useEffect, useState } from "react";
 import WorkbookDayMusic, { normalizeWorkbookSong } from "./WorkbookDayMusic";
@@ -109,9 +110,9 @@ export default function A1PracticeBookLayout({ day, chapter, title, overview = "
         <div style={{ color: "#475569", fontSize: 12, fontWeight: 800 }}>
           A1 · Day {day}{chapter ? " · Kapitel " + chapter : ""} · PRACTICE BOOK
         </div>
-        <h1 style={{ margin: 0, fontSize: "clamp(1.3rem, 2.5vw, 1.9rem)", color: "#0f172a" }}>
+        <div className="rn-title"><h1 style={{ margin: 0, fontSize: "clamp(1.3rem, 2.5vw, 1.9rem)", color: "#0f172a" }}>
           {title}
-        </h1>
+        </h1><NotesButton level="A1" day={day} title={title} view={tab} /></div>
         {/* Canonical teacher and AI players already appear above this practice
             book. Do not repeat their links or players inside the workbook. */}
         {tab !== "game" && (!routeParams.get("level") || routeParams.get("level").toUpperCase() === "A1") && (

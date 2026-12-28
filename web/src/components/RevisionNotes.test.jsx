@@ -1,0 +1,46 @@
+import React from "react";
+import {fireEvent, render, screen, waitFor} from "@testing-library/react";
+import {NotesButton, NotesOwner} from "./RevisionNotes";
+import {saveNote, watchNotes} from "./revisionNoteStore";
+
+jest.mock("./revisionNoteStore",()=>({saveNote:jest.fn(),watchNotes:jest.fn()}));
+
+beforeEach(()=>{
+  jest.clearAllMocks();
+  if (!window.crypto.randomUUID) window.crypto.randomUUID=()=>"test-note";
+  watchNotes.mockImplementation((uid,level,day,receive)=>{receive([]);return ()=>{};});
+  saveNote.mockResolvedValue(undefined);
+  HTMLDialogElement.prototype.showModal=function(){this.setAttribute("open","");};
+  HTMLDialogElement.prototype.close=function(){this.removeAttribute("open");};
+});
+
+test.each(["A1","A2","B1","B2","C1"])("%s saves editable passage under its day without reading answers",async level=>{
+  render(<NotesOwner.Provider value="student"><main className="layout-main">
+    <NotesButton level={level} day={2} title="Familie" view="grammar"/>
+    <p>Meine Mutter heißt Anna.</p>
+    <p hidden>Hidden answer</p><label><p>Student response</p></label>
+  </main></NotesOwner.Provider>);
+  const button=await screen.findByRole("button",{name:/Save to My Notes/});
+  expect(document.querySelectorAll(".rn-mark")).toHaveLength(1);
+  fireEvent.click(button);
+  const area=screen.getByLabelText("Note");
+  expect(area.value).toBe("Meine Mutter heißt Anna.");
+  fireEvent.change(area,{target:{value:"Mein Beispiel"}});
+  fireEvent.click(screen.getByRole("button",{name:"Save note"}));
+  await waitFor(()=>expect(saveNote).toHaveBeenCalledWith("student",null,expect.objectContaining({
+    level,day:2,source:"Meine Mutter heißt Anna.",text:"Mein Beispiel",section:"Grammar"
+  })));
+});
+
+test("B2 archive includes source days through 28 and stays lazy",async()=>{
+  render(<NotesOwner.Provider value="student"><NotesButton level="B2" archive/></NotesOwner.Provider>);
+  expect(watchNotes).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText("My Notes"));
+  expect(await screen.findByRole("option",{name:"28"})).toBeTruthy();
+});
+
+test("a lesson never shows notes outside the learner context",()=>{
+  render(<NotesButton level="A2" day={2}/>);
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(watchNotes).not.toHaveBeenCalled();
+});

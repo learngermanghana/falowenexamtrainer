@@ -5,6 +5,7 @@ import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./LessonActivityNavigation.css";
 import CourseBookOffer from "./A1CourseBookOffer";
+import { A1_GRAMMAR_ROUTE_ENTRIES } from "../data/a1GrammarRoutes";
 import { courseSchedules } from "../data/courseSchedule";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import { normalizeA2B1SectionView } from "../utils/lessonSectionDeepLinks";
@@ -407,11 +408,18 @@ export default function BookPdfDownloadInjector() {
   const isSpeakingMock = (a2B1Context?.level === "A2" && Number(a2B1Context.day) === 22)
     || (a2B1Context?.level === "B1" && Number(a2B1Context.day) === 23);
   // These are graded speaking exams, not print workbooks with chapter videos.
-  if ((!isBookRoute && !a2B1Context) || isSpeakingMock) return null;
+  const params = new URLSearchParams(location.search);
+  const path = normalizePathname(location.pathname);
+  const grammarDay = A1_GRAMMAR_ROUTE_ENTRIES.find(entry=>entry.route===path)?.day ||
+    (path==="/campus/course/a1-12-2-dative-articles-mit-bei-zu" ? 18 : 0);
+  const standaloneGrammar = grammarDay && !params.has("workbookTab") && params.get("view")!=="workbook" &&
+    (location.state?.view || location.state?.resourceView)!=="workbook";
+  if ((!isBookRoute && !a2B1Context && !standaloneGrammar) || isSpeakingMock) return null;
 
   return (
     <>
       <style>{`@media print { .book-pdf-download-action { display: none !important; } }`}</style>
+      {!!standaloneGrammar && <NotesButton level="A1" day={grammarDay} title={title} view="grammar" />}
       {a2B1Context ? (
         <A2B1WorkbookExperience context={a2B1Context} onNavigate={navigate} />
       ) : null}
