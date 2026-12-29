@@ -2,11 +2,15 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
 import { styles } from "../styles";
 import B1InlineWritingAnalyser from "./B1InlineWritingAnalyser";
+import LowerWritingSupportTabs, { LowerWritingIdeas } from "./LowerWritingSupportTabs";
+import { a2WritingIdeas } from "../data/a2WritingIdeas";
+import { b1WritingIdeas, b1NativeWritingIdeaPoints } from "../data/b1WritingIdeas";
+import { b1CleanupWritingIdeas } from "../data/b1CleanupWritingIdeas";
 import { getA2WritingFormat } from "../data/a2WritingSchedule";
 import { getA2GoetheWritingTask } from "../data/a2GoetheWritingTasks";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { suggestWritingStyle } from "../data/consistentWritingPatterns";
-import { GUIDED_WRITING_TEMPLATES, getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
+import { getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 
 const textareaStyle = {
   width: "100%",
@@ -59,22 +63,16 @@ function getTemplateText(level, style, prompt) {
   return getGuidedWritingTemplate(level, style, greeting);
 }
 
-function WritingTemplateControl({ level, prompt, onInsert }) {
-  const [selected, setSelected] = useState(() => suggestWritingStyle(prompt, level));
+function WritingTemplateControl({ level, prompt, taskFormat, onInsert }) {
+  const [selected, setSelected] = useState(() => taskFormat || suggestWritingStyle(prompt, level));
   return (
     <div data-a2-b1-template-insert-controls="true" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-      <select aria-label="Writing template" value={selected} onChange={(event) => setSelected(event.target.value)}>
+      <select aria-label="Writing template" style={{ minHeight: 44, maxWidth: "100%" }} value={selected} onChange={(event) => setSelected(event.target.value)}>
         {templateFormats[level].map((format) => <option key={format} value={format}>{templateLabels[format]}</option>)}
       </select>
-      <button type="button" style={styles.secondaryButton} onClick={() => onInsert(getTemplateText(level, selected, prompt))}>
+      <button type="button" style={{ ...styles.primaryButton, minHeight: 44 }} onClick={() => onInsert(getTemplateText(level, selected, prompt))}>
         Insert template
       </button>
-      <details key={selected} style={{ flexBasis: "100%" }}>
-        <summary style={{ cursor: "pointer" }}>See a German example</summary>
-        <div style={{ whiteSpace: "pre-line", lineHeight: 1.6 }}>
-          {GUIDED_WRITING_TEMPLATES[level][selected].map(({ example }) => example).join("\n\n")}
-        </div>
-      </details>
     </div>
   );
 }
@@ -372,11 +370,7 @@ const B1WritingSupport = ({ day }) => {
     ["b1-connectors", "b1-message-phrases"].includes(section.id),
   );
   return (
-    <details data-b1-writing-cheat-sheet="always-visible" style={{ border: "1px solid #dbeafe", borderRadius: 12, background: "#f8fafc", padding: 10 }}>
-      <summary style={{ cursor: "pointer", color: "#1e3a8a", fontWeight: 700 }}>
-        <strong>B1 Writing Cheat Sheet</strong> · phrases and examples (optional)
-      </summary>
-      <div style={{ display: "grid", gap: 12, marginTop: 10 }}>
+    <section data-b1-writing-cheat-sheet="always-visible" aria-label="B1 Writing Cheat Sheet" style={{ border: "1px solid #dbeafe", borderRadius: 12, background: "#f8fafc", padding: 10, display: "grid", gap: 12 }}>
       <div style={{ border: "1px solid #bfdbfe", borderRadius: 14, padding: 12, background: "#eff6ff", display: "grid", gap: 10 }}>
         <div>
           <strong style={{ color: "#1e3a8a" }}>Connectors and phrases</strong>
@@ -399,12 +393,48 @@ const B1WritingSupport = ({ day }) => {
           ))}
         </div>
       </div>
-      </div>
-    </details>
+    </section>
   );
 };
 
-export default function B1WritingWorkspace({ writingContext = {} }) {
+const A2WritingSupport = ({ format }) => {
+  const examples = format === "sms" ? [
+    ["Nachricht beginnen", "Hallo …,"],
+    ["Direkt fragen oder Bescheid sagen", "Kannst du …? / Ich komme später, weil …"],
+    ["Kurz abschließen", "Bis später!"],
+  ] : format === "formal" ? [
+    ["Höfliche Anrede", "Sehr geehrte Damen und Herren,"],
+    ["Das Anliegen nennen", "Ich schreibe Ihnen, weil …"],
+    ["Höflich um etwas bitten", "Könnten Sie bitte …?"],
+    ["Gruß", "Mit freundlichen Grüßen"],
+  ] : [
+    ["Freundliche Anrede", "Hallo …, / Liebe …, / Lieber …,"],
+    ["Grund nennen", "Ich schreibe dir, weil …"],
+    ["Nachfragen", "Wie geht es dir? / Kannst du mir …?"],
+    ["Gruß", "Liebe Grüße"],
+  ];
+
+  return <section aria-label="A2 Writing Cheat Sheet" lang="de" style={{ ...cardStyle, gap: 8 }}>
+    {examples.map(([label, example]) => (
+      <div key={label}><strong>{label}</strong><p style={{ margin: "2px 0 0" }}>{example}</p></div>
+    ))}
+  </section>;
+};
+
+export const getLowerWritingIdeas = (level, day, task, visiblePoints, presentedPrompt) => {
+  if (level === "B1" && presentedPrompt?.points?.length) {
+    const groups = b1CleanupWritingIdeas[Number(day)];
+    return groups?.length === presentedPrompt.points.length ? { headings: presentedPrompt.points, groups } : null;
+  }
+  const groups = (level === "A2" ? a2WritingIdeas : b1WritingIdeas)[Number(day)];
+  const canonical = level === "A2" ? task?.points : task?.taskPoints;
+  const preferred = level === "B1" ? b1NativeWritingIdeaPoints[Number(day)] : undefined;
+  const points = (visiblePoints?.length ? visiblePoints : (preferred || canonical))?.filter(Boolean) || [];
+  const headings = points.length === groups?.length ? points : (preferred || points);
+  return groups?.length && headings.length === groups.length ? { headings, groups } : null;
+};
+
+export default function B1WritingWorkspace({ writingContext = {}, presentedPrompt, taskContent, supportEnabled = true }) {
   const starterTaskRef = useRef("");
   const starterText = useMemo(
     () => normalizeWritingStarterText(writingContext.draftPlaceholder || ""),
@@ -416,16 +446,15 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
       [writingContext.level || writingContext.courseLevel, writingContext.day].filter(Boolean).join("-") ||
       "course-writing",
   );
-  const [pointsDraft, setPointsDraft] = useState("");
   const [germanDraft, setGermanDraft] = useState(() => starterText);
   const level = String(writingContext.level || writingContext.courseLevel || "B1").toUpperCase() === "A2" ? "A2" : "B1";
-  const supportItems = resolveWritingSupportItems(writingContext, level);
   const task = level === "A2" ? getA2GoetheWritingTask(writingContext.day) : getB1WritingTask(writingContext.day);
   const format = level === "A2" ? getA2WritingFormat(writingContext.day) : null;
   const isSms = format === "sms";
   const min = isSms ? 20 : 30;
   const count = germanDraft.replace(/\[[^\]]*\]/g, " ").split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
   const prompt = [
+    presentedPrompt?.title,
     writingContext.taskTitle,
     writingContext.question,
     writingContext.instructions,
@@ -446,52 +475,23 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
   useEffect(() => {
     if (starterTaskRef.current === taskIdentity) return;
     starterTaskRef.current = taskIdentity;
-    setPointsDraft("");
     setGermanDraft(starterText);
   }, [starterText, taskIdentity]);
 
-  const planningPlaceholder = useMemo(() => {
-    if (!supportItems.length) return "Write your short ideas in English or German here...";
-    return supportItems.map((item, index) => `${index + 1}. ${item} → ...`).join("\n");
-  }, [supportItems]);
+  const ideas = getLowerWritingIdeas(level, writingContext.day, task, writingContext.taskPoints, presentedPrompt);
+  const guidance = level === "B1" ? <B1WritingSupport day={writingContext.day} /> : <A2WritingSupport format={format} />;
 
   return (
-    <div data-a2-b1-writing-workspace="standard" style={{ display: "grid", gap: 14 }}>
-      <details aria-label={`${level} writing planning points`} style={{ ...cardStyle, padding: 10, background: "#f8fafc" }}>
-        <summary style={{ fontWeight: 700, cursor: "pointer", color: "#1e3a8a" }}>Planning notes (optional)</summary>
-        <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
-        <div>
-          <h3 style={{ margin: 0 }}>Stichpunkte / ideas</h3>
-          <p style={{ margin: 0, color: "#475569", lineHeight: 1.6 }}>
-            Write short ideas before you start the German text. English is okay in this planning box.
-          </p>
-        </div>
-
-        {supportItems.length && !format ? (
-          <div>
-            <strong>Points you must cover</strong>
-            <ul style={{ margin: "8px 0 0", paddingLeft: 22, lineHeight: 1.7 }}>
-              {supportItems.map((item, index) => (
-                <li key={`${item}-${index}`}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-
-        <textarea
-          aria-label={`${level} planning points`}
-          value={pointsDraft}
-          onChange={(event) => setPointsDraft(event.target.value)}
-          placeholder={planningPlaceholder}
-          style={{ ...textareaStyle, minHeight: 140 }}
-        />
-      </div>
-      </details>
-
+    <div data-a2-b1-writing-workspace="standard" style={{ display: "grid", gap: 12 }}>
+      <LowerWritingSupportTabs
+        key={taskIdentity}
+        enabled={supportEnabled}
+        cheatSheet={guidance}
+        ideas={ideas ? <LowerWritingIdeas {...ideas} /> : null}
+      >
+      {taskContent}
       <section style={cardStyle} aria-label={`${level} German writing`}>
         <h3 style={{ margin: 0 }}>Write your German text</h3>
-
-        {level === "B1" && <B1WritingSupport day={writingContext.day} />}
 
         {format ? (
           <div style={{ display: "grid", gap: 8 }}>
@@ -499,12 +499,11 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
             <span>{isSms ? "Write one short message. A full email greeting and sign-off are optional." : format === "formal" ? "Start politely and close with Mit freundlichen Grüßen." : "Address your friend by name and finish with a friendly greeting."}</span>
             <output aria-live="polite">{count} / {min}–{min + 10} Wörter · {count < min ? "Noch " + (min - count) + " Wörter" : count > min + 10 ? "Bitte kürzen" : "Länge passt"}</output>
           </div>
-        ) : <>
-        <WritingTemplateControl key={`${level}:${taskIdentity}:${prompt}`} level={level} prompt={prompt} onInsert={insertTemplate} />
-
-        <p style={{ margin: 0, color: "#475569" }}>Replace each English prompt in brackets with German. Answer every point in the task before you analyse your text.</p>
-
-        </>}
+        ) : null}
+        {!isSms && (supportEnabled || !format) ? (
+          <WritingTemplateControl key={`${level}:${taskIdentity}:${prompt}`} level={level}
+            taskFormat={format} prompt={prompt} onInsert={insertTemplate} />
+        ) : null}
         <textarea
           aria-label={`${level} German writing draft`}
           value={germanDraft}
@@ -519,6 +518,7 @@ export default function B1WritingWorkspace({ writingContext = {} }) {
           taskTitle={format && task ? [task.title, task.situation, ...task.points].join(" ") : writingContext.taskTitle || `${level} writing task`}
         />
       </section>
+      </LowerWritingSupportTabs>
     </div>
   );
 }

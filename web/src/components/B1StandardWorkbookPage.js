@@ -6,6 +6,7 @@ import SharedTimedAssignment from "./SharedTimedAssignment";
 import StudyPartner from "./A1StudyPartner";
 import AssignmentSubmissionPage from "./AssignmentSubmissionPage";
 import CourseInlinePracticePanel from "./CourseInlinePracticePanel";
+import { getB1WritingCleanupPrompt } from "./B1EarlyWritingPageCleanup";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { A2B1WorkbookGuidance, WorkbookSubmissionReminder } from "./A2B1WorkbookGuidance";
 import {
@@ -279,6 +280,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
   const presentationCard = B1_CLASS_PRESENTATION_CARDS[config.day];
   const compactSpeaking = Boolean(presentationCard);
   const { writing, reading } = resolveB1CanonicalAssignmentSections(config);
+  const legacyWritingPrompt = getB1WritingCleanupPrompt(location.pathname, location.search);
   const lessonProfile = getA2B1LessonProfile("B1", config.day);
   const resolvedAssignmentKey = lessonProfile?.assignmentKey || config.assignmentKey;
   const part4Profile = lessonProfile?.sections?.part4;
@@ -429,15 +431,19 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                 {writingRequired && resolvedActiveTab === "schreiben" && (
                   <section style={card}>
                     <h2 style={sectionTitle}>Teil 2 · Schreiben (Assignment)</h2>
+                    <CourseInlinePracticePanel
+                      type="writing"
+                      writingSupportEnabled={attemptState !== "active"}
+                      writingTaskContent={<>
                     <WorkbookTaskCard
                       eyebrow="Your assignment · Writing"
-                      title={writing.title || "Writing task will be added here."}
+                      title={legacyWritingPrompt?.title || writing.title || "Writing task will be added here."}
                       submissionNote={writing.submissionNote || "Write approximately 80–100 words and submit the finished text through the Submit tab."}
                     >
-                      <p style={{ margin: 0 }}>
+                      {!legacyWritingPrompt && <p style={{ margin: 0 }}>
                         {writing.instructions || "State your opinion clearly, give reasons and include a relevant example."}
-                      </p>
-                      <BulletList items={writing.taskPoints} ordered />
+                      </p>}
+                      <BulletList items={legacyWritingPrompt?.points || writing.taskPoints} ordered />
                     </WorkbookTaskCard>
           
                     <SectionImage image={writing.image} alt={writing.imageAlt} />
@@ -459,9 +465,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                     )}
           
                     <WritingVideoCard resource={config.writingVideo} />
-          
-                    <CourseInlinePracticePanel
-                      type="writing"
+                      </>}
                       title={writing.title || "Teil 2 writing task"}
                       writingContext={{
                         level: "B1",
@@ -472,6 +476,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
                         writingTaskId: writing.writingTaskId || `${writing.workbookId || config.workbookId || `B1-day-${config.day}`}-teil-2-writing`,
                         taskTitle: writing.title,
                         taskPoints: writing.taskPoints,
+                        presentedPrompt: legacyWritingPrompt,
                         supportStructure: writing.supportStructure,
                         template: writing.template,
                         vocabulary: writing.vocabulary,

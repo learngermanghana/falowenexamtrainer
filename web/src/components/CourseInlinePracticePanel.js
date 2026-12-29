@@ -1,4 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { styles } from "../styles";
 import { getA2SpeakingMindMap } from "../data/speakingMindMaps/a2";
 import SpeakingMindMap from "./SpeakingMindMap";
@@ -6,7 +7,7 @@ import GoetheFreeChatPage from "./GoetheFreeChatPage";
 import WritingPage from "./WritingPage";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import B1WritingWorkspace from "./B1WritingWorkspace";
-import B1EarlyWritingPageCleanup from "./B1EarlyWritingPageCleanup";
+import B1EarlyWritingPageCleanup, { getB1WritingCleanupPrompt } from "./B1EarlyWritingPageCleanup";
 
 const currentPath = () => {
   if (typeof window === "undefined") return "";
@@ -91,9 +92,12 @@ const CourseInlinePracticePanel = ({
   description,
   defaultOpen = true,
   writingContext = {},
+  writingTaskContent,
+  writingSupportEnabled = true,
   speakingContext = {},
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const location = useLocation();
   const config = practiceConfig[type] || practiceConfig.speaking;
   const panelId = `course-inline-practice-${type || "speaking"}`;
   const speakingMindMap = useMemo(() => (type === "speaking" ? routeSpeakingMindMap() : null), [type]);
@@ -176,13 +180,15 @@ const CourseInlinePracticePanel = ({
       ? `Topic locked: ${resolvedSpeakingContext.topic}. The chat can ask follow-up questions, but it should stay on this lesson topic.`
       : description || config.defaultDescription;
 
-  // A2/B1 workbooks already render their task and tabs around this component.
-  // Return the shared workspace directly so the writing area contains exactly
-  // its planning box and German-text box, without a third practice-panel card.
+  // Keep the shared A2/B1 editor mounted inside the Write support tabs. The
+  // assignment stays in its original workbook; this is not an exam room.
   if (isA2B1Writing) {
+    const presentedPrompt = writingLevel === "B1"
+      ? (resolvedWritingContext.presentedPrompt ?? getB1WritingCleanupPrompt(location.pathname, location.search))
+      : null;
     return (
       <Fragment>
-        <B1WritingWorkspace writingContext={resolvedWritingContext} />
+        <B1WritingWorkspace writingContext={resolvedWritingContext} presentedPrompt={presentedPrompt} taskContent={writingTaskContent} supportEnabled={writingSupportEnabled} />
         <B1EarlyWritingPageCleanup />
       </Fragment>
     );
