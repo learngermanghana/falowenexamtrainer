@@ -58,8 +58,8 @@ function useBookmarks(anchor,day,level,title,view,notes,open) {
 export function SaveWritingAttempt({attempt, level, day}) {
   const uid = useContext(NotesOwner);
   const [visible, show] = useState(false);
-  const source = attempt.originalLetter || attempt.originalText;
-  if (!uid || uid !== attempt.userId || Number(attempt.day) !== day ||
+  const source = attempt?.originalLetter || attempt?.originalText;
+  if (!uid || !attempt || uid !== attempt.userId || Number(attempt.day) !== day ||
       (attempt.level || attempt.courseLevel || level) !== level ||
       !validDay(level, day) || typeof source !== "string" || !source.trim()) return null;
   const title = attempt.taskTitle || "Schreiben";
@@ -202,7 +202,7 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
     }}>
       <h3>{original?"Edit note":"Save to My Notes"}</h3>
       {draft.source?<strong>{draft.section}</strong>:<label>Section<select value={draft.section} onChange={e=>patch({section:e.target.value})}>{sections.map(s=><option key={s}>{s}</option>)}</select></label>}
-      <label>Note<textarea required maxLength={Math.max(3000, draft.source?.length || 0)} rows={5} value={draft.text} onChange={e=>patch({text:e.target.value})}/></label>
+      <label>Note<textarea required maxLength={3000 + (draft.section === "Writing" ? draft.source?.length || 0 : 0)} rows={5} value={draft.text} onChange={e=>patch({text:e.target.value})}/></label>
       <label>My explanation or example<textarea maxLength={1000} rows={3} value={draft.extra} onChange={e=>patch({extra:e.target.value})}/></label>
       {draft.source&&draft.text!==draft.source&&<details><summary>Original passage</summary>{draft.source}</details>}
       <div className="rn-row">
