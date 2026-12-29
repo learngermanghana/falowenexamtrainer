@@ -99,6 +99,11 @@
 .lesson-activity-navigation--compact { position: static; padding: 4px; border-color: #e2e8f0; background: #fff; box-shadow: none; }
 .lesson-activity-navigation--compact .lesson-activity-row > button { min-height: 40px; padding-block: 5px; font-weight: 650; border-color: transparent; }
 .lesson-activity-navigation--compact .lesson-activity-row > button[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; }
+/* A2/B1 workbook shells can be taller than this short tab. Pack the auto grid
+   rows at the top instead of stretching the space between navigation and content. */
+:where(:has(> .a2-b1-overview), :has(> [data-a2-standard-legacy-nav-root] > .a2-b1-overview)) {
+  align-content: start;
+}
 .a2-b1-overview { display: grid; min-width: 0; gap: 16px; }
 .a2-b1-overview .lesson-activity-panel { border-color: #e2e8f0; gap: 12px; padding: clamp(12px, 2.5vw, 24px); }
 .a2-b1-overview button:focus-visible, .a2-b1-course-back:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

@@ -8,6 +8,11 @@ import "../src/components/AdvancedWorkbookLayout.css";
 import "../src/components/WorkbookMobileLayout.css";
 import CampusNavigation from "../src/components/CampusNavigation";
 import { LessonActivityNavigation } from "../src/components/LessonActivityNavigation";
+import { WorkbookTabNav } from "../src/components/StandardWorkbookComponents";
+import { A2B1MobileWorkbookLayout } from "../src/components/A2B1MobileWorkbookLayout";
+import BookPdfDownloadInjector from "../src/components/BookPdfDownloadInjector";
+import { styles } from "../src/styles";
+import { AuthProvider } from "../src/context/AuthContext";
 import { NotesOwner } from "../src/components/RevisionNotes";
 
 const tabs = labels => labels.map(label => ({ label, key: label.toLowerCase() }));
@@ -36,7 +41,28 @@ function advanced(level) {
         labels.map(label => h("button", {key: label, role: "tab"}, h("span", null, label))))));
 }
 
-createRoot(document.getElementById("root")).render(
+const overview = new URLSearchParams(window.location.search).get("overview");
+const overviewRoutes = {
+  A2: "/campus/course/lesson/A2/1?view=overview&radio=done",
+  B1: "/campus/course/lesson/B1/1?view=overview&radio=done",
+};
+
+// Use the real navigation, overview, progress, and resource components inside the
+// same viewport-height grid used by the A2 and B1 production workbook shells.
+function OverviewFixture({ level }) {
+  const [view, setView] = React.useState("overview");
+  return h(MemoryRouter, { initialEntries: [overviewRoutes[level]] },
+    h(A2B1MobileWorkbookLayout, null,
+      h("main", { className: "layout-main" },
+        h(BookPdfDownloadInjector),
+        h("div", { style: { ...styles.container, display: "grid", gap: 16 } },
+          h("div", { "data-a2-b1-redundant-header": true }, "Redundant workbook heading"),
+          h(WorkbookTabNav, { activeTab: view, onChange: setView, ariaLabel: `${level} Day 1 workbook sections` })))));
+}
+
+createRoot(document.getElementById("root")).render(overviewRoutes[overview]
+  ? h(AuthProvider, null, h(OverviewFixture, { level: overview }))
+  :
   h(MemoryRouter, {initialEntries: ["/campus/course"]},
     h("div", {className: "app-shell"},
       h("main", {style: {width: "calc(100vw - 80px)", margin: "auto"}},
