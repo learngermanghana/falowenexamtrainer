@@ -1,4 +1,3 @@
-import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import { getAdditionalLessonVideoResources } from "../data/additionalLessonVideoResources";
 import C1FinishSummary from "./C1FinishSummary";
@@ -134,7 +133,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
           <span style={{ ...styles.badge, background: "rgba(255,255,255,.16)", color: "#fff" }}>Day {lesson.day}</span>
           <span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>Chapter {lesson.chapter}</span>
         </div>
-        <div><div className="rn-title"><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><NotesButton level="C1" day={lesson.day} view={active} title={lesson.title} /></div><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
+        <div><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.6rem)" }}>{lesson.title}</h1><p style={{ margin: "10px 0 0", color: "#e2e8f0" }}>{lesson.topic}</p></div>
       </header>
 
       <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} progress={progress} />

@@ -1,6 +1,7 @@
 import { useA2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import { lessonTabs, lessonView } from "../data/advancedLessonTabs";
-import LessonRevisionPanel from "./LessonRevisionPanel";
+import { MarkedWritingHistory } from "./LessonRevisionPanel";
+import { AdvancedWorkbookNotebook } from "./AdvancedWorkbookNotebook";
 import "./AdvancedWorkbookLayout.css";
 import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
@@ -252,7 +253,7 @@ export const WorkbookTabNav = ({
     return tab;
   });
   const activeTabDefinition = effectiveTabs.find((tab) => tab.key === activeTab);
-  const sectionPdf = activeTab !== "submit" && activeTab !== "game" && !legacyGrammarContext;
+  const sectionPdf = !["submit", "game", "revision"].includes(activeTab) && !legacyGrammarContext;
   const canOpenPart = (key) => effectiveKeys.has(key) && !isTabLocked(key);
 
   const navRef = useRef(null);
@@ -501,7 +502,8 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
         </div>
       )}
     </div>
-    {shared && activeTab === "revision" && <LessonRevisionPanel lesson={{ level: normalizedLevel }} embedded />}
+    {shared && <AdvancedWorkbookNotebook level={normalizedLevel} day={day} view={activeTab} />}
+    {shared && activeTab === "write" && <MarkedWritingHistory level={normalizedLevel} />}
     {activeTab === "game" && gamePath && <LessonGamePanel key={`${normalizedLevel}:${day}`} level={normalizedLevel} day={day} onBackToStudy={() => selectAdvancedTab("learn")} />}
     {activeTab === "music" && <WorkbookDayMusic level={normalizedLevel} day={day} hideLegacyNotes />}
     {normalizedLevel === "C1" && activeTab !== "game" && activeTab !== "revision" && activeTab !== "speak" && <C1StudyPartner day={day} section={rotatingTabs.find(tab => tab.key === activeTab)?.label || "Learn"} />}

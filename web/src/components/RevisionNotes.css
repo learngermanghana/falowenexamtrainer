@@ -30,3 +30,18 @@ button.rn-mark[data-saved=true]:before {clip-path:polygon(0 0,100% 0,100% 100%,5
   .rn-sheet article {break-inside:avoid}
   .rn-sheet::backdrop {background:transparent}
 }
+
+.rn-sheet.rn-inline {
+  width: 100%;
+  max-height: none;
+  padding: 0 16px 16px;
+  border: 1px solid #d6e1ee;
+  border-radius: 12px;
+}
+.rn-inline .rn-top {position:static}
+.marked-writing-history {padding:12px 16px;border:1px solid #d6e1ee;border-radius:12px;background:white;color:#17355b}
+.marked-writing-history > summary {cursor:pointer;font-weight:700}
+@media print {
+  body:has(.rn-inline[data-notes-printing]) :not(.rn-inline,.rn-inline *,:has(.rn-inline)) {display:none!important}
+  .rn-inline[data-notes-printing] {border:0;padding:0}
+}

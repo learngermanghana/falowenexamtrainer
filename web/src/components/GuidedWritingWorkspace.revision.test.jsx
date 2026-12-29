@@ -35,7 +35,7 @@ test("C1 Day 5 puts the newest saved draft first and syncs its marked revision w
   saveReferenceEntry.mockResolvedValue("updated");
 
   render(<MemoryRouter><GuidedWritingWorkspace config={{ level: "C1", day: 5, title: "Berufliche Entwicklung" }} storageKey="rev-day-5" /></MemoryRouter>);
-  const action = await screen.findByRole("button", { name: "Sync this attempt to Revision" });
+  const action = await screen.findByRole("button", { name: "Sync this attempt to Reference Bank" });
   expect(saveReferenceEntry).not.toHaveBeenCalled();
   const cards = screen.getAllByRole("article");
   expect(within(cards[1]).getByText(latest.originalText)).toBeVisible();
@@ -43,7 +43,7 @@ test("C1 Day 5 puts the newest saved draft first and syncs its marked revision w
   expect(cards[2]).not.toContainElement(action);
 
   fireEvent.click(action);
-  expect(await screen.findByRole("link", { name: "Open lesson Revision" })).toHaveAttribute("href", "/campus/course/lesson/C1/5?view=revision");
+  expect(await screen.findByRole("link", { name: "Open Reference Bank" })).toHaveAttribute("href", "/campus/course?referenceBank=1");
   expect(saveReferenceEntry).toHaveBeenCalledWith(
     { uid: "learner" },
     expect.objectContaining({ day: 5, sourceAttemptId: "latest", recovered: true }),

@@ -681,7 +681,7 @@ function WritingEditor({
         mode: "course",
         attempt: historyRecord,
       });
-      if (savedAttempt === false) setHistoryError("Feedback is visible here but was not saved to My Notes. Check your connection and try again.");
+      if (savedAttempt === false) setHistoryError("Feedback is visible here but was not saved to writing history. Check your connection and try again.");
       setAnalysisStatus("success");
     } catch (error) {
       setAnalysisError(
@@ -1063,7 +1063,6 @@ function WritingEditor({
                 result={{ uid: userId, entry: latestSavedReference, key: latestSavedReference.sourceAttemptId }}
                 day={lessonDay}
                 explicitSync
-                revisionPath={`/campus/course/lesson/C1/${lessonDay}?view=revision`}
               />
             ) : null : undefined}
           onOpen={(entry) =>
