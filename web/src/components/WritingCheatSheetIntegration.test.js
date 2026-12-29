@@ -14,7 +14,7 @@ test("both C1 page implementations use the shared writing cheat sheet component"
   expect(compactSource).not.toContain("C1_DAY3_WRITING_CHEAT_SHEET");
 });
 
-test("the mapped B2 Day 1 and C1 Days 8 to 9 pages use the shared writing video dictionary", () => {
+test("the B2 Day 1 and C1 Days 8 to 9 writing workbooks use the shared support tabs", () => {
   const b2Source = readComponent("B2Day1To4GuidedLessonPage.js");
   const c1Source = readComponent("C1Day8To10GuidedLessonPage.js");
 

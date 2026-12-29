@@ -2,17 +2,8 @@ import React from "react";
 import B1StandardWorkbookPage from "./B1StandardWorkbookPage";
 import { getB1WritingTask } from "../data/b1WritingTasks";
 import { getB1ReadingTask } from "../data/b1ReadingTasks";
-import {
-  getWritingVideoResource,
-  getYouTubeEmbedUrl,
-} from "../data/writingVideoResources";
 
 export const B1_DAY21_HAS_TEIL4 = false;
-
-const day21WritingVideoResource = getWritingVideoResource("B1", 21);
-const day21WritingVideo = day21WritingVideoResource
-  ? { ...day21WritingVideoResource, embedUrl: getYouTubeEmbedUrl(day21WritingVideoResource.url) }
-  : null;
 
 const config = {
   day: 21,
@@ -59,7 +50,6 @@ const config = {
   },
   writing: getB1WritingTask(21),
   reading: getB1ReadingTask(21),
-  writingVideo: day21WritingVideo,
   submitListening: false,
   submitTitle: "Submit Teil 2 and Teil 3.",
   submitNote: "Teil 1 is group practice. There is no Teil 4 in this workbook.",

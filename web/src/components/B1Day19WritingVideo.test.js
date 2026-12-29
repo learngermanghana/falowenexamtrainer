@@ -7,16 +7,14 @@ const source = fs.readFileSync(
 );
 
 describe("B1 Day 19 Teil 2 Schreiben video", () => {
-  test("embeds only the requested writing support video inside the Schreiben section", () => {
-    expect(source).toContain('const WritingSupportVideo = () => (');
-    expect(source).toContain('src="https://www.youtube-nocookie.com/embed/clZoeBjLesQ"');
-    expect(source).toContain('href="https://youtu.be/clZoeBjLesQ"');
-
+  test("keeps the writing assignment but removes its dedicated video and link", () => {
     const schreibenStart = source.indexOf('activeTab === "schreiben"');
     const lesenStart = source.indexOf('activeTab === "lesen"');
     const schreibenSection = source.slice(schreibenStart, lesenStart);
 
-    expect(schreibenSection).toContain("<WritingSupportVideo />");
-    expect(source.match(/<WritingSupportVideo \/>/g)).toHaveLength(1);
+    expect(schreibenSection).toContain("Your assignment · Writing");
+    expect(schreibenSection).toContain('<CourseInlinePracticePanel type="writing" />');
+    expect(source).not.toContain("clZoeBjLesQ");
+    expect(schreibenSection).not.toContain("WritingSupportVideo");
   });
 });

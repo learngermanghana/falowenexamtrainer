@@ -1,5 +1,7 @@
 const normalizeLevel = (level = "") => String(level || "").trim().toUpperCase();
 
+// Keep the original source references; the active writing UI must use
+// getPublishedWritingVideoResource rather than this historical catalogue.
 const WRITING_VIDEO_RESOURCES = {
   B1: {
     1: {
@@ -11,6 +13,7 @@ const WRITING_VIDEO_RESOURCES = {
     },
     2: {
       key: "b1-day2-freunde-fuers-leben-writing-video",
+      verifiedNonAi: true,
       title: "B1 Day 2 · Freunde fürs Leben · Schreiben explanation",
       description:
         "Watch this Schreiben video inside Teil 2 before drafting the email about a lifelong friend. It is a writing-support resource, not an AI video or Falowen Radio.",
@@ -120,6 +123,16 @@ export const getWritingVideoResource = (level, day) => {
   const normalizedDay = Number(day);
 
   return WRITING_VIDEO_RESOURCES[normalizedLevel]?.[normalizedDay] || null;
+};
+
+const WRITING_LEVELS_WITHOUT_AI_VIDEOS = new Set(["B1", "B2", "C1"]);
+
+export const getPublishedWritingVideoResource = (level, day) => {
+  const resource = getWritingVideoResource(level, day);
+  // Keep confirmed non-AI Schreiben support. Unlabelled videos from the
+  // retired writing-explanation collection are not published on Write.
+  return WRITING_LEVELS_WITHOUT_AI_VIDEOS.has(normalizeLevel(level))
+    && resource?.verifiedNonAi !== true ? null : resource;
 };
 
 export const getYouTubeEmbedUrl = (url = "") => {

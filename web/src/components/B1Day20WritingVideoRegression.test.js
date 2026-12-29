@@ -13,27 +13,19 @@ const buildWritingRoot = () => {
 };
 
 describe("B1 Day 20 Teil 2 Schreiben video", () => {
-  test("injects only the requested video into the Schreiben section", () => {
+  test("removes a legacy injected card without affecting the writing workspace", () => {
     const root = buildWritingRoot();
-    const result = __TESTING__.ensureWritingVideoCard(root, 20);
+    const writingSection = root.querySelector("section");
+    const staleCard = document.createElement("section");
+    staleCard.setAttribute(__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE, "true");
+    writingSection.appendChild(staleCard);
 
-    expect(result).toEqual(
-      expect.objectContaining({
-        mounted: true,
-        reason: "inserted",
-        key: "b1-day20-beruf-qualifikationen-writing-video",
-      }),
-    );
-
-    const card = root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`);
-    const writingWorkspace = root.querySelector('[data-course-inline-practice="writing"]');
-
-    expect(card).not.toBeNull();
-    expect(card.nextElementSibling).toBe(writingWorkspace);
-    expect(card).toHaveTextContent("B1 Day 20 · Ausbildung und Qualifikationen · Schreiben explanation");
-    expect(card.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/og1iVBKnIb0",
-    );
+    expect(__TESTING__.ensureWritingVideoCard(root, 20)).toEqual({
+      mounted: false,
+      reason: "unmapped",
+      day: 20,
+    });
+    expect(root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`)).toBeNull();
+    expect(root.querySelector('[data-course-inline-practice="writing"]')).toHaveTextContent("Writing workspace");
   });
 });

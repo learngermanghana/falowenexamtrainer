@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { courseDebug } from "../lib/courseDebug";
 import {
-  getWritingVideoResource,
+  getPublishedWritingVideoResource,
   getYouTubeEmbedUrl,
 } from "../data/writingVideoResources";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
@@ -162,7 +162,7 @@ const createWritingVideoCard = ({ resource, embedUrl, day }) => {
 
 const ensureWritingVideoCard = (root, day) => {
   const existing = root.querySelector(`[${WRITING_VIDEO_CARD_ATTRIBUTE}]`);
-  const resource = getWritingVideoResource("B1", day);
+  const resource = getPublishedWritingVideoResource("B1", day);
 
   if (!resource) {
     existing?.remove();

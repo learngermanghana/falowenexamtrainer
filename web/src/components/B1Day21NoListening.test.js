@@ -23,11 +23,9 @@ describe("B1 Day 21 workbook parts", () => {
     expect(sharedShell).toContain('listening.status === "unavailable"');
   });
 
-  test("renders the Day 21 writing video through the shared React shell", () => {
-    expect(source).toContain('getWritingVideoResource("B1", 21)');
-    expect(source).toContain("writingVideo: day21WritingVideo");
-    expect(sharedShell).toContain('data-writing-video-support="true"');
-    expect(sharedShell).toContain("<WritingVideoCard resource={config.writingVideo} />");
+  test("does not bind the retired Day 21 writing video to the shared React shell", () => {
+    expect(source).not.toContain("getWritingVideoResource");
+    expect(source).not.toContain("writingVideo:");
   });
 
   test("submission instructions request only Teil 2 and Teil 3", () => {

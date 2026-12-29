@@ -18,8 +18,10 @@ const requiredMarkers = {
     'url: "https://youtu.be/F67RRmGNK1c"',
   ],
   "web/src/components/WritingCheatSheetTabs.js": [
-    'writingVideo.badge || "Watch before writing · Essay Ideas"',
-    'writingVideo.heading || "Get ideas for this exact essay"',
+    "getPublishedWritingVideoResource(level, day)",
+  ],
+  "web/src/components/B1WorkbookWritingCheatSheetInjector.js": [
+    'getPublishedWritingVideoResource("B1", day)',
   ],
   "web/src/data/lessonVideoDictionary.js": [
     'https://youtu.be/m8FnTId0xpI',
@@ -52,6 +54,8 @@ const requiredMarkers = {
 };
 
 const forbiddenMarkers = {
+  "web/src/components/B1Day19VorstellungsgespraechWorkbookPage.js": ["clZoeBjLesQ"],
+  "web/src/components/B1Day21LebensformenHeuteWorkbookPage.js": ["writingVideo:"],
   "web/src/data/a2ListeningTasks.js": [
     "https://youtu.be/Ml50uHYxBx8",
   ],
