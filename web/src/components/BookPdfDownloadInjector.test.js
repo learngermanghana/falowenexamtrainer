@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { A2B1MobileWorkbookLayout } from "./A2B1MobileWorkbookLayout";
 import { MemoryRouter } from "react-router-dom";
 import { WorkbookTabNav } from "./StandardWorkbookComponents";
+import { NotesOwner } from "./RevisionNotes";
 import BookPdfDownloadInjector, {
   getA2B1WorkbookExperienceContext,
   getA2B1WorkbookNavigationDestination,
@@ -13,6 +14,7 @@ import BookPdfDownloadInjector, {
 } from "./BookPdfDownloadInjector";
 
 jest.mock("./WorkbookSubmissionCaptureRuntime", () => () => null);
+jest.mock("./revisionNoteStore", () => ({ watchNotes: jest.fn(() => () => {}) }));
 
 describe("BookPdfDownloadInjector helpers", () => {
   it("treats the dedicated A1 Day 15 workbook as printable", () => {
@@ -204,7 +206,7 @@ it.each([
     <WorkbookTabNav activeTab="overview" onChange={() => {}} ariaLabel={`${level} Day ${day} workbook sections`} />
   </MemoryRouter>);
   const overview = screen.getByRole("region", { name: "Lesson overview" });
-  expect(overview).toHaveTextContent("four tabs: Overview, Music, Assignment, and Game");
+  expect(overview).toHaveTextContent("Use the lesson tabs: Overview, Music, Assignment, and Game");
   expect(overview).toHaveTextContent("Music and Game are optional.");
   expect(overview).toHaveTextContent("Part 1 is group speaking practice.");
   expect(overview).toHaveTextContent(`Your main assignment is ${parts}`);
@@ -315,4 +317,19 @@ it("shows the new B1 Day 4 grammar video beside the updated teacher lecture", ()
   const group = screen.getByRole("region", { name: "Learning resources" });
   expect(within(group).getByRole("link", { name: /Watch grammar explanation/ })).toHaveAttribute("href", "https://youtu.be/i_p0a0Smp6k");
   expect(within(group).getByRole("link", { name: /Watch lesson/ })).toHaveAttribute("href", "https://youtu.be/_fCMtHApTaM");
+});
+
+it.each(["A2", "B1"])("puts one My Notes action in the %s workbook navigation, not the header", (level) => {
+  render(
+    <MemoryRouter initialEntries={[`/campus/course/lesson/${level}/1?view=workbook`]}>
+      <NotesOwner.Provider value="test-learner">
+        <BookPdfDownloadInjector />
+        <WorkbookTabNav activeTab="overview" onChange={jest.fn()} ariaLabel={`${level} Day 1 workbook`} />
+      </NotesOwner.Provider>
+    </MemoryRouter>,
+  );
+  const nav = screen.getByRole("navigation", { name: `${level} Day 1 workbook` });
+  expect(within(nav).getByRole("button", { name: /^My Notes/ })).toBeVisible();
+  expect(screen.getAllByRole("button", { name: /^My Notes/ })).toHaveLength(1);
+  expect(within(nav).queryByRole("button", { name: "Feedback sounds" })).not.toBeInTheDocument();
 });

@@ -514,6 +514,7 @@ export default function A1UnifiedTutorWorkbookNavigation() {
       `}</style>
       <LessonActivityNavigation
         label="A1 lesson activities"
+        notes={{ level: "A1", day: match.day, title: match.resource.title || match.resource.topic, view: activeView }}
         primary={[
           ...(hasSections ? [{ key: "overview", label: "Overview" }] : []),
           { key: "music", label: "Music" },

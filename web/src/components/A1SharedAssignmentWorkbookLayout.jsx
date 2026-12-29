@@ -248,6 +248,7 @@ export const A1SharedWorkbookTabBar = ({ assignment, sections, activeTab, onSele
       {groupActivities ? (
         <LessonActivityNavigation
           label="A1 lesson activities"
+          notes={{ level: "A1", day: assignment.day, title: assignment.title, view: activeTab }}
           primary={tabs.filter(({ key }) => ["overview", "music", "grammar"].includes(key))}
           workbook={tabs.filter(({ key }) => !["overview", "music", "grammar"].includes(key))}
           activeKey={activeTab}

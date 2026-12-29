@@ -213,3 +213,61 @@
     }
   }
 }
+
+/* German A1/A2/B1 workbooks: keep each row content-sized even in tall lesson grids. */
+.lesson-activity-navigation.lesson-activity-navigation--with-notes {
+  align-self: start;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  box-sizing: border-box;
+  padding: 5px;
+  gap: 5px;
+}
+
+.lesson-activity-navigation--with-notes .lesson-activity-row {
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 5px;
+  overflow: visible;
+}
+
+.lesson-activity-navigation--with-notes .lesson-activity-primary > button,
+.lesson-activity-navigation--with-notes.lesson-activity-navigation--compact .lesson-activity-primary > button {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: min(4.5rem, 100%);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 5px 10px;
+  font: 700 .8125rem/1.2 system-ui, sans-serif;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lesson-activity-navigation--with-notes .lesson-activity-row:not(.lesson-activity-primary) > button {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 5px 8px;
+  gap: 2px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lesson-activity-navigation--with-notes .lesson-activity-primary > .rn-trigger {
+  margin-inline-start: auto;
+  border-color: #b8cbe5;
+  background: #eff6ff;
+}
+
+@media (max-width: 640px) {
+  .lesson-activity-navigation--with-notes .lesson-activity-primary > button,
+  .lesson-activity-navigation--with-notes.lesson-activity-navigation--compact .lesson-activity-primary > button {
+    min-width: min(3.75rem, 100%);
+    padding-inline: 7px;
+  }
+}

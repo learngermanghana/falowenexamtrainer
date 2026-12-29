@@ -25,3 +25,29 @@ test("phone lesson tabs fit their cards and Study Buddy clears both campus rows"
     expect(failures, "width " + width).toEqual([]);
   }
 });
+
+test("German A1–B1 workbook controls stay compact on tablets and open the correct notebook", async ({ page, context }) => {
+  // The notebook preview must not access Firebase or any external data.
+  await context.route("**/*", route => new URL(route.request().url()).hostname === "127.0.0.1"
+    ? route.continue() : route.abort());
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/browser-tests/workbook-navigation.html");
+  for (const level of ["A1", "A2", "B1"]) {
+    const nav = page.getByRole("navigation", { name: level, exact: true });
+    const primary = nav.getByRole("group", { name: level, exact: true });
+    const notes = primary.getByRole("button", { name: /^My Notes/ });
+    const selected = primary.locator('button[aria-pressed="true"]');
+    const oldTab = await selected.textContent();
+    await expect(nav.getByRole("button", { name: "Feedback sounds" })).toHaveCount(0);
+    const heights = await primary.getByRole("button").evaluateAll(buttons =>
+      buttons.map(button => button.getBoundingClientRect().height));
+    expect(heights.every(height => height >= 44 && height <= 54), heights.join(", ")).toBe(true);
+    await notes.click();
+    const sheet = page.getByRole("dialog", { name: "My Notes" });
+    await expect(sheet.getByRole("heading", { name: `${level} · Day 1` })).toBeVisible();
+    await sheet.getByRole("button", { name: "Close" }).click();
+    await expect(selected).toHaveText(oldTab);
+  }
+  await expect(page.getByRole("navigation", { name: "Kiswahili", exact: true })
+    .getByRole("button", { name: "Feedback sounds" })).toBeVisible();
+});
