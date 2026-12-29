@@ -48,7 +48,7 @@ export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = 
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
 
     {active === "learn" ? <>
-      
+
       <C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicExamPractice day={day} tab="learn" />
       {day <= 16 ? <C1KnowledgeChoicePractice lesson={lesson} completed={progress.quizDone} onCompleteChange={(quizDone) => setProgress((old) => ({ ...old, quizDone, learnDone: quizDone || old.learnDone }))} /> : <><C1Day15To17GrammarNotes day={day} checked={progress.learnDone} onCheckedChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /><C1GrammarQuickCheck day={day} completed={progress.learnDone} onCompleteChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /></>}
     </> : null}
@@ -62,7 +62,7 @@ export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = 
       </SpeakingLesson>
       <label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
 
-    {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={styles.linkButton}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
+    {active === "write" ? <Section title="Guided writing builder"><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={styles.linkButton}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
     {active === "write" ? <Section title="Complete this lesson">{day === 15 && !progress.quizDone ? <NoteBox>Complete the new multiple-choice Learn questions. A legacy grammar checkbox is not counted as quiz completion.</NoteBox> : null}{quizCompleted ? <NoteBox><strong>Learn complete.</strong> The current Learn check is complete.</NoteBox> : null}<p>Practise the speaking task once more in Prüfungsmodus without the idea bank.</p>{progress.completed ? <NoteBox>Completed and saved on this device.</NoteBox> : null}<button style={styles.primaryButton} onClick={complete}>I have completed</button></Section> : null}
   </div>;
 }
