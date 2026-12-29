@@ -1,10 +1,13 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { NotesOwner } from "./RevisionNotes";
 import { getA1Assignment } from "../data/a1AssignmentRegistry";
 import { fetchA1AudioPlaybackUrl } from "../services/a1AudioService";
 import A1Day17InstructionsDirectionsKapitel11WorkbookPage from "./A1Day17InstructionsDirectionsKapitel11WorkbookPage";
 import { validateA1CanonicalSubmissionCompleteness } from "./A1CanonicalSubmissionPanel";
+
+jest.mock("./revisionNoteStore", () => ({ watchNotes: jest.fn(() => () => {}) }));
 
 jest.mock("../context/AuthContext", () => ({
   useAuth: () => ({ idToken: "test-token" }),
@@ -36,7 +39,7 @@ describe("A1 Day 17 native standard workbook", () => {
   test("uses the three-part Sprechen, Hören and Lesen contract", () => {
     const { container } = render(
       <MemoryRouter initialEntries={[`${route}?radio=done`]}>
-        <A1Day17InstructionsDirectionsKapitel11WorkbookPage />
+        <NotesOwner.Provider value="test-learner"><A1Day17InstructionsDirectionsKapitel11WorkbookPage /></NotesOwner.Provider>
       </MemoryRouter>,
     );
 
@@ -56,6 +59,9 @@ describe("A1 Day 17 native standard workbook", () => {
 
     const navigation = screen.getByRole("navigation", { name: "A1 lesson activities" });
     expect(navigation).toBeVisible();
+    expect(within(navigation).getByRole("button", { name: /^My Notes/ })).toBeVisible();
+    expect(screen.getAllByRole("button", { name: /^My Notes/ })).toHaveLength(1);
+    expect(within(navigation).queryByRole("button", { name: "Feedback sounds" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Workbook" }));
     expect(screen.getByRole("button", { name: /^Teil 1/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /^Teil 2/i })).toBeVisible();

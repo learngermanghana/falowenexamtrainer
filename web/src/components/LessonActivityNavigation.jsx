@@ -4,9 +4,10 @@ import { ReadingStudentContext } from "../services/savedReadingPhrases";
 import { getTopicGame } from "../data/topicGames";
 import { missionById } from "../data/a1ChapterGames";
 import { getMuted, playSound, prepareStoryAudio, setMuted, subscribeToMute } from "../services/feedbackAudio";
+import { NotesButton } from "./RevisionNotes";
 import "./LessonActivityNavigation.css";
 
-export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false }) {
+export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primary = false, detailed = false, accessory }) {
   const rowRef = useRef(null);
   useEffect(() => {
     const row = rowRef.current;
@@ -41,13 +42,14 @@ export function ActivityRow({ label, tabs, activeKey, onSelect, isLocked, primar
           </button>
         );
       })}
+      {accessory}
     </div>
   );
 }
 
 export function LessonActivityNavigation({
   label, primary, workbook, activeKey, onSelect, isLocked = () => false,
-  workbookNavigation = false, navigationRef, compact = false, showGame = true,
+  workbookNavigation = false, navigationRef, compact = false, showGame = true, notes,
 }) {
   const muted = useSyncExternalStore(subscribeToMute, getMuted, () => false);
   const unlocked = workbook.find(({ key }) => !isLocked(key));
@@ -61,13 +63,15 @@ export function LessonActivityNavigation({
   return (
     <nav
       ref={navigationRef}
-      className={compact ? "lesson-activity-navigation lesson-activity-navigation--compact" : "lesson-activity-navigation"}
+      className={["lesson-activity-navigation", compact && "lesson-activity-navigation--compact", notes && "lesson-activity-navigation--with-notes"].filter(Boolean).join(" ")}
+      data-feedback-silent={notes ? "" : undefined}
       aria-label={label}
       data-workbook-tab-navigation={workbookNavigation ? "" : undefined}
     >
       <ActivityRow
         label={label}
         primary
+        accessory={notes && <NotesButton {...notes} />}
         tabs={primaryTabs}
         activeKey={workbookOpen ? "workbook" : activeKey}
         isLocked={(key) => key === "workbook" ? !unlocked : isLocked(key)}
@@ -80,7 +84,7 @@ export function LessonActivityNavigation({
       {workbookOpen && (
         <ActivityRow label={compact ? "Assignment sections" : "Workbook sections"} detailed={compact} tabs={workbook} activeKey={activeKey} onSelect={onSelect} isLocked={isLocked} />
       )}
-      {activeKey !== "game" && (
+      {!notes && activeKey !== "game" && (
         <button
           type="button"
           className="lesson-feedback-toggle"

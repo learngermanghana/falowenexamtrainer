@@ -1,4 +1,3 @@
-import { NotesButton } from "./RevisionNotes";
 import React, { Children, isValidElement } from "react";
 import { useNavigate } from "react-router-dom";
 import AppBackButton from "./navigation/AppBackButton";
@@ -251,7 +250,7 @@ const A1TutorMarkedWorkbookShell = ({
         </div>
 
         <div style={{ display: "grid", gap: 6 }}>
-          <div className="rn-title"><h1 style={{ ...styles.title, margin: 0 }}>{title || assignment.title}</h1><NotesButton level="A1" day={assignment.day} title={title || assignment.title} /></div>
+          <h1 style={{ ...styles.title, margin: 0 }}>{title || assignment.title}</h1>
           {title && title !== assignment.title ? (
             <p style={{ margin: 0, color: "#334155", fontWeight: 800 }}>{assignment.title}</p>
           ) : null}

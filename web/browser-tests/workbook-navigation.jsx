@@ -8,6 +8,7 @@ import "../src/components/AdvancedWorkbookLayout.css";
 import "../src/components/WorkbookMobileLayout.css";
 import CampusNavigation from "../src/components/CampusNavigation";
 import { LessonActivityNavigation } from "../src/components/LessonActivityNavigation";
+import { NotesOwner } from "../src/components/RevisionNotes";
 
 const tabs = labels => labels.map(label => ({ label, key: label.toLowerCase() }));
 const allowed = Object.fromEntries("course exams music games results attendance vocab books account home".split(" ").map(key => [key, true]));
@@ -18,11 +19,12 @@ const h = React.createElement;
 function lesson(level) {
   const primary = level === "A1" ? ["Overview", "Music", "Grammar"] :
     level === "Kiswahili" ? ["Music", "Grammar"] : ["Overview", "Music"];
-  return h(LessonActivityNavigation, {
+  return h("div", { key: level, style: level === "A2" ? { display: "grid", gridTemplateRows: "150px" } : undefined }, h(LessonActivityNavigation, {
     key: level, label: level, compact: level !== "A1", workbookNavigation: level !== "Kiswahili",
     primary: tabs(primary), workbook: sections, activeKey: level === "A2" ? "game" : "grammar",
+    notes: level !== "Kiswahili" ? { level, day: 1 } : undefined,
     onSelect: () => {},
-  });
+  }));
 }
 
 function advanced(level) {
@@ -38,6 +40,6 @@ createRoot(document.getElementById("root")).render(
   h(MemoryRouter, {initialEntries: ["/campus/course"]},
     h("div", {className: "app-shell"},
       h("main", {style: {width: "calc(100vw - 80px)", margin: "auto"}},
-        ["A1", "A2", "B1", "Kiswahili"].map(lesson),
+        h(NotesOwner.Provider, { value: "browser-test-learner" }, ["A1", "A2", "B1", "Kiswahili"].map(lesson)),
         ["B2", "C1", "C2"].map(advanced)),
       h(CampusNavigation, {mobile: true, allowedSections: allowed}))));
