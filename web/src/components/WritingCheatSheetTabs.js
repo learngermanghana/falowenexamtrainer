@@ -5,6 +5,8 @@ import {
   getYouTubeEmbedUrl,
 } from "../data/writingVideoResources";
 import { styles } from "../styles";
+import { getWritingIdeas } from "../data/writingIdeas";
+import WritingTaskPrompt from "./WritingTaskPrompt";
 import {
   A2LetterTemplateCheatSheet,
   A2WritingPlanner,
@@ -94,10 +96,12 @@ export const WritingVideoSupportCard = ({ writingVideo, writingVideoEmbed }) => 
   );
 };
 
-export default function WritingCheatSheetTabs({ level, day, children }) {
+export default function WritingCheatSheetTabs({ level, day, writingIdeaPoints, children }) {
   const baseId = useId();
   const taskTabId = `${baseId}-writing-task-tab`;
   const cheatSheetTabId = `${baseId}-writing-cheat-sheet-tab`;
+  const ideasTabId = `${baseId}-writing-ideas-tab`;
+  const ideasPanelId = `${baseId}-writing-ideas-panel`;
   const taskPanelId = `${baseId}-writing-task-panel`;
   const cheatSheetPanelId = `${baseId}-writing-cheat-sheet-panel`;
   const [writeView, setWriteView] = useState("task");
@@ -111,6 +115,22 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
   const hasCheatSheet = writingCheatSheet.length > 0 || isA2;
   const taskChildren = React.Children.toArray(children);
   const [questionContent, ...writingWorkspaceContent] = taskChildren;
+  const visibleTaskPoints = writingIdeaPoints ?? (questionContent?.type === WritingTaskPrompt
+    ? questionContent.props.lesson?.writingPromptBullets
+    : null);
+  const ideas = getWritingIdeas(normalizedLevel, day, visibleTaskPoints);
+  const hasIdeas = ideas.length > 0;
+  const handleTabKeys = event => {
+    if (!hasIdeas || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]'));
+    const current = tabs.indexOf(event.target);
+    if (current < 0) return;
+    const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 :
+      (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    event.preventDefault();
+    tabs[target].focus();
+    tabs[target].click();
+  };
   const compactAdvanced = ["B2", "C1"].includes(normalizedLevel);
   const resourceLinks = compactAdvanced ? writingWorkspaceContent.filter(child => React.isValidElement(child) && child.props?.href) : [];
   const editorContent = compactAdvanced ? writingWorkspaceContent.filter(child => !resourceLinks.includes(child)) : writingWorkspaceContent;
@@ -134,7 +154,7 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
     </>
   );
 
-  if (!hasCheatSheet) {
+  if (!hasCheatSheet && !hasIdeas) {
     return <div style={{ display: "grid", gap: 14 }}>{taskContent}</div>;
   }
 
@@ -143,6 +163,7 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
       <div
         role="tablist"
         aria-label="Writing support"
+        onKeyDown={handleTabKeys}
         style={{
           display: "flex",
           gap: 8,
@@ -158,6 +179,7 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
           type="button"
           role="tab"
           aria-selected={writeView === "task"}
+          tabIndex={hasIdeas ? (writeView === "task" ? 0 : -1) : undefined}
           aria-controls={taskPanelId}
           onClick={() => setWriteView("task")}
           style={{
@@ -167,11 +189,12 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
         >
           {isA2 ? "Write + Mark My Letter" : "Schreiben Task"}
         </button>
-        <button
+        {hasCheatSheet ? <button
           id={cheatSheetTabId}
           type="button"
           role="tab"
           aria-selected={writeView === "cheatSheet"}
+          tabIndex={hasIdeas ? (writeView === "cheatSheet" ? 0 : -1) : undefined}
           aria-controls={cheatSheetPanelId}
           onClick={() => setWriteView("cheatSheet")}
           style={{
@@ -180,7 +203,24 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
           }}
         >
           {isA2 ? "Formal + Informal Cheat Sheet" : "Cheat Sheet"}
-        </button>
+        </button> : null}
+        {hasIdeas ? (
+          <button
+            id={ideasTabId}
+            type="button"
+            role="tab"
+            aria-selected={writeView === "ideas"}
+            tabIndex={writeView === "ideas" ? 0 : -1}
+            aria-controls={ideasPanelId}
+            onClick={() => setWriteView("ideas")}
+            style={{
+              ...(writeView === "ideas" ? styles.primaryButton : styles.secondaryButton),
+              borderRadius: 999,
+            }}
+          >
+            Ideas
+          </button>
+        ) : null}
       </div>
 
       <div
@@ -193,7 +233,34 @@ export default function WritingCheatSheetTabs({ level, day, children }) {
         {taskContent}
       </div>
 
-      {writeView === "cheatSheet" ? (
+      {hasIdeas ? (
+        <div
+          id={ideasPanelId}
+          role="tabpanel"
+          aria-labelledby={ideasTabId}
+          hidden={writeView !== "ideas"}
+          lang="de"
+          style={{
+            display: writeView === "ideas" ? "grid" : "none",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 290px), 1fr))",
+            gap: 10,
+          }}
+        >
+          <p style={{ gridColumn: "1 / -1", margin: 0 }}>
+            Wähle zu jedem Punkt eine Idee und führe sie in eigenen Worten aus.
+          </p>
+          {ideas.map(({ heading, options }, i) => (
+            <section key={heading} style={{ border: "1px solid #e2e8f0", borderRadius: 12, padding: 12 }}>
+              <h3 style={{ margin: "0 0 6px", fontSize: ".95rem" }}>{i + 1}. {heading}</h3>
+              <ul style={{ margin: 0, paddingInlineStart: 20, lineHeight: 1.5 }}>
+                {options.map(option => <li key={option}>{option}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ) : null}
+
+      {writeView === "cheatSheet" && hasCheatSheet ? (
         <div
           id={cheatSheetPanelId}
           role="tabpanel"
