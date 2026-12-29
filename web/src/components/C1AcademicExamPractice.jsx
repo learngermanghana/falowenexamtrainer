@@ -95,6 +95,6 @@ export default function C1AcademicExamPractice({ day, tab, showGlosses = true })
   const lesson = getC1Phase2Lesson(day);
   // The Write tab already has a task tied to its draft and feedback.
   if (!lesson || lesson.skill === "Schreiben") return null;
-  const target = lesson.skill === "Sprechen" ? "speak" : "learn";
-  return target === tab ? <ExamExercise key={day} lesson={lesson} showGlosses={showGlosses} /> : null;
+  // Exam training belongs on Learn. Speak has its own daily question.
+  return tab === "learn" ? <ExamExercise key={day} lesson={lesson} showGlosses={showGlosses} /> : null;
 }

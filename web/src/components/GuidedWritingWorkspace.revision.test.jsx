@@ -3,7 +3,8 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import { loadWritingAttempts } from "../services/writingProgressService";
-import { saveReferenceEntry } from "../services/referenceBank";
+import { NotesOwner } from "./RevisionNotes";
+import { saveNote, watchNotes } from "./revisionNoteStore";
 import { markLetterWithAI } from "../services/coachService";
 
 jest.mock("../context/AuthContext", () => {
@@ -12,7 +13,7 @@ jest.mock("../context/AuthContext", () => {
 });
 jest.mock("../context/ToastContext", () => ({ useToast: () => ({ showToast: jest.fn() }) }));
 jest.mock("../services/coachService", () => ({ markLetterWithAI: jest.fn() }));
-jest.mock("../services/referenceBank", () => ({ saveReferenceEntry: jest.fn() }));
+jest.mock("./revisionNoteStore", () => ({ saveNote: jest.fn(), watchNotes: jest.fn() }));
 jest.mock("../services/writingProgressService", () => ({
   loadWritingAttempts: jest.fn(),
   watchCourseWritingDraft: jest.fn(() => () => {}),
@@ -21,35 +22,30 @@ jest.mock("../services/writingProgressService", () => ({
   saveWritingAttempt: jest.fn(),
 }));
 
-test("C1 Day 5 puts the newest saved draft first and syncs its marked revision without new marking", async () => {
-  const base = { level: "C1", day: 5, userId: "learner", taskTitle: "Berufliche Entwicklung" };
-  const latest = {
-    ...base, id: "latest", createdAt: "2026-12-13T17:20:00Z", score: 18,
-    originalText: "Weiterbildung ist wichtig, weil sich berufliche Anforderungen ständig ändern.",
-  };
+test.each(["B2", "C1"])("%s saves complete attempts to the original day without remarking", async level => {
+  const base = { level, day: 7, userId: "learner", taskTitle: "Reisen" };
+  const originalText = "Einleitung\n\n" + "Reisen ".repeat(450) + "\n\nSchluss.";
   loadWritingAttempts.mockResolvedValue([
-    { ...base, id: "old", createdAt: "2026-12-06T17:20:00Z", score: 23, originalText: "Im Homeoffice kann ich auch mit anderen Menschen zusammenarbeiten." },
-    latest,
-    { ...latest, id: "unmarked", score: null, createdAt: "2026-12-13T17:30:00Z" },
+    { ...base, id: "old", createdAt: "2026-12-06T17:20:00Z", score: 23, originalLetter: "Älterer Text" },
+    { ...base, id: "latest", createdAt: "2026-12-13T17:20:00Z", score: 18, originalText },
   ]);
-  saveReferenceEntry.mockResolvedValue("updated");
-
-  render(<MemoryRouter><GuidedWritingWorkspace config={{ level: "C1", day: 5, title: "Berufliche Entwicklung" }} storageKey="rev-day-5" /></MemoryRouter>);
-  const action = await screen.findByRole("button", { name: "Sync this attempt to Reference Bank" });
-  expect(saveReferenceEntry).not.toHaveBeenCalled();
-  const cards = screen.getAllByRole("article");
-  expect(within(cards[1]).getByText(latest.originalText)).toBeVisible();
-  expect(cards[1]).toContainElement(action);
-  expect(cards[2]).not.toContainElement(action);
-
-  fireEvent.click(action);
-  expect(await screen.findByRole("link", { name: "Open Reference Bank" })).toHaveAttribute("href", "/campus/course?referenceBank=1");
-  expect(saveReferenceEntry).toHaveBeenCalledWith(
-    { uid: "learner" },
-    expect.objectContaining({ day: 5, sourceAttemptId: "latest", recovered: true }),
-    { replaceUnsourcedLegacy: true },
-  );
-  expect(saveReferenceEntry.mock.calls[0][1].materials.original[0].claim).toBe(latest.originalText);
+  watchNotes.mockImplementation((uid, course, day, receive) => { receive([]); return () => {}; });
+  HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
+  HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); };
+  render(<MemoryRouter><NotesOwner.Provider value="learner">
+    <GuidedWritingWorkspace config={base} lessonDayNumber={7} storageKey={level + "-rev-day-7"} />
+  </NotesOwner.Provider></MemoryRouter>);
+  const cards = await screen.findAllByRole("article");
+  expect(within(cards[1]).getByText("Älterer Text")).toBeVisible();
+  expect(screen.queryByText(/Reference Bank/)).toBeNull();
+  expect(screen.getAllByText("Save full attempt to My Notes")).toHaveLength(2);
+  fireEvent.click(within(cards[0]).getByText("Save full attempt to My Notes"));
+  expect(await screen.findByLabelText("Note")).toHaveValue(originalText);
+  fireEvent.click(screen.getByText("Save note"));
+  await screen.findByText("Saved to Day 7");
+  expect(saveNote).toHaveBeenCalledWith("learner", null, expect.objectContaining({
+    level, day: 7, section: "Writing", source: originalText, text: originalText,
+  }));
   expect(markLetterWithAI).not.toHaveBeenCalled();
 });
 
