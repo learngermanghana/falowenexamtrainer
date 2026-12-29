@@ -224,6 +224,9 @@ export const getEarlyB1WorkbookDay = (pathname = "", search = "") => {
   return day >= 1 && day <= 28 ? day : null;
 };
 
+export const getB1WritingCleanupPrompt = (pathname, search) =>
+  TASK_CONFIG[getEarlyB1WorkbookDay(pathname, search)] || null;
+
 export const findTeil2WritingSection = (root = document) =>
   Array.from(root.querySelectorAll("section")).find((section) => {
     const heading = normalizeText(section.querySelector(":scope > h2")?.textContent).toLowerCase();
@@ -328,8 +331,8 @@ const ensureCleanupStyle = () => {
   style = document.createElement("style");
   style.id = CLEANUP_STYLE_ID;
   style.textContent = `
-    [data-b1-day4-writing-cheat-sheet="true"],
-    [data-b1-day5-writing-cheat-sheet="true"] {
+    [data-b1-day4-writing-cheat-sheet="true"]:not([data-b1-writing-cheat-sheet="always-visible"] *),
+    [data-b1-day5-writing-cheat-sheet="true"]:not([data-b1-writing-cheat-sheet="always-visible"] *) {
       display: none !important;
     }
   `;

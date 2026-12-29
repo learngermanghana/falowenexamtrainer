@@ -113,6 +113,8 @@ B2 and C1 are self-learning tracks with AI support. Published teacher-marked les
 
 **A2 and B1 Sprechen** — In Learn, read each German point and adapt the example. Open Useful phrases for sentence starters. In Memorise, tap a cue for a hint. In Practise, answer on your own or with a partner, then check your points in Memorise. Open Prepare your presentation to save your own notes. B1 Day 23 remains a speaking mock.
 
+**A2 and B1 writing support** — In **Assignment → Schreiben**, use **Cheat Sheet** for useful phrases and **Ideas** for short suggestions for each task point. Choose a format and use **Insert template** above the writing box. A2 offers formal and informal letter templates, and B1 adds an opinion essay template. A2 SMS tasks show short-message guidance instead. Switching tabs keeps your writing.
+
 **B2 and C1 Speak** — Learn four German keywords with English meanings and model sentences. Expand Build an argument for a worked example. In Memorise, tap a keyword to reveal a hint. In Practise, use the optional three-minute timer or open Practise with AI. The timer does not complete the activity. Use the speaking checkbox after practising.
 
 **My Notes for German A1–C1** — In German A1–C1 workbooks, select **My Notes** in the lesson navigation to add a note for that day. On standalone grammar pages, use My Notes by the lesson title when available. Bookmark a passage or correction to save an editable copy and add your own example. Your saved copy stays the same when you resubmit work. In Course Book, open My Notes to search by level, day or section, edit notes, start revision or print the filtered notes as a PDF. Notes sync to your account. Saved notes remain available when a course ends. A note does not unlock a restricted lesson.

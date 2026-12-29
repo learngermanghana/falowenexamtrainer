@@ -28,7 +28,7 @@ describe("B1WritingWorkspace", () => {
       />,
     );
 
-    expect(screen.getByText("B1 Writing Cheat Sheet")).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Cheat Sheet" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Insert template" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Writing template" })).toHaveValue("formal");
     expect(screen.getByRole("option", { name: "Opinion essay" })).toBeInTheDocument();
@@ -45,7 +45,7 @@ describe("B1WritingWorkspace", () => {
       />,
     );
 
-    fireEvent.click(screen.getByText("B1 Writing Cheat Sheet"));
+    fireEvent.click(screen.getByRole("tab", { name: "Cheat Sheet" }));
     const day4CheatSheet = screen.getByTestId("b1-day4-writing-cheat-sheet");
     expect(day4CheatSheet).toBeVisible();
     expect(within(day4CheatSheet).getByText("Day 4 · Wohnung suchen")).toBeVisible();
@@ -66,7 +66,7 @@ describe("B1WritingWorkspace", () => {
       />,
     );
 
-    fireEvent.click(screen.getByText("B1 Writing Cheat Sheet"));
+    fireEvent.click(screen.getByRole("tab", { name: "Cheat Sheet" }));
     const day5CheatSheet = screen.getByTestId("b1-day5-writing-cheat-sheet");
     expect(day5CheatSheet).toBeVisible();
     expect(within(day5CheatSheet).getByText("Day 5 · Der Besichtigungstermin")).toBeVisible();
@@ -136,44 +136,54 @@ describe("B1WritingWorkspace", () => {
     expect(draft).toContain("Zusammenfassend lässt sich sagen");
   });
 
-  test.each([[14, "Formelle E-Mail · Sie"], [16, "Informelle E-Mail · du"]])(
-    "A2 Day %i shows only the assigned email register", (day, label) => {
+  test.each([[14, "Formelle E-Mail · Sie", "formal"], [16, "Informelle E-Mail · du", "informal"]])(
+    "A2 Day %i defaults to the assigned email register and omits opinion templates", (day, label, register) => {
       render(<B1WritingWorkspace writingContext={{ level: "A2", day }} />);
       expect(screen.getByText(label)).toBeVisible();
       expect(screen.getByText(/30–40 Wörter/)).toBeVisible();
-      expect(screen.queryByRole("combobox", { name: "Writing template" })).not.toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Writing template" })).toHaveValue(register);
+      expect(screen.queryByRole("option", { name: "Opinion essay" })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Insert template" }));
+      expect(screen.getByLabelText("A2 German writing draft").value).toMatch(register === "formal" ? /^Sehr geehrt/ : /^Hallo/);
     },
   );
 
-  test("keeps the planning box and shared writing analyser connected to the draft", () => {
+  test("removes Planning notes, preserves the editor across tabs and analyses the same draft", () => {
     render(
       <B1WritingWorkspace
         writingContext={{
           level: "B1",
-          day: 1,
-          taskTitle: "Schreiben Sie einen Meinungsbeitrag.",
-          taskPoints: [
-            "Nennen Sie Ihre Meinung.",
-            "Nennen Sie einen Vorteil.",
-            "Nennen Sie einen Nachteil.",
-          ],
+          day: 25,
+          taskTitle: "Formelle E-Mail: Reklamation",
         }}
-      />,
+        taskContent={<h2>Existing writing prompt</h2>}
+      />
     );
 
-    fireEvent.click(screen.getByText("Planning notes (optional)"));
-    const planning = screen.getByLabelText("B1 planning points");
+    expect(screen.queryByText("Planning notes (optional)")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
     const germanDraft = screen.getByLabelText("B1 German writing draft");
     const analyser = screen.getByTestId("analyse-text");
-
-    expect(planning).toBeVisible();
-    expect(germanDraft).toBeVisible();
-    expect(analyser).toBeVisible();
-    expect(planning.compareDocumentPosition(germanDraft) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(germanDraft.compareDocumentPosition(analyser) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.change(germanDraft, { target: { value: "Das ist mein Text." } });
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Schreiben Task" }), { key: "End" });
+    const ideas = screen.getByRole("tabpanel", { name: "Ideas" });
+    expect(within(ideas).getAllByRole("listitem")).toHaveLength(9);
+    expect(within(ideas).getByText("Die Kaffeemaschine lässt sich nicht einschalten.")).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Existing writing prompt" })).not.toBeInTheDocument();
+    expect(germanDraft).not.toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "Cheat Sheet" }));
+    expect(screen.getByRole("region", { name: "B1 Writing Cheat Sheet" })).toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "Schreiben Task" }));
+    expect(screen.getByRole("heading", { name: "Existing writing prompt" })).toBeVisible();
+    expect(germanDraft).toHaveValue("Das ist mein Text.");
     expect(screen.getByTestId("analyse-text")).toHaveAttribute("data-text", "Das ist mein Text.");
-    expect(screen.getAllByRole("textbox")).toHaveLength(2);
-    expect(screen.getByText(/English is okay in this planning box/i)).toBeVisible();
+  });
+
+  test("does not add writing support in an active timed attempt", () => {
+    render(<B1WritingWorkspace writingContext={{ level: "A2", day: 1 }} supportEnabled={false} />);
+    expect(screen.queryByRole("tab", { name: "Ideas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Insert template" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("A2 German writing draft")).toBeVisible();
   });
 });
