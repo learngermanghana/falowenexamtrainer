@@ -93,6 +93,8 @@ function ExamExercise({ lesson, showGlosses }) {
 }
 export default function C1AcademicExamPractice({ day, tab, showGlosses = true }) {
   const lesson = getC1Phase2Lesson(day);
-  const target = lesson?.skill === "Sprechen" ? "speak" : lesson?.skill === "Schreiben" ? "write" : "learn";
-  return lesson && target === tab ? <ExamExercise key={day} lesson={lesson} showGlosses={showGlosses} /> : null;
+  // The Write tab already has a task tied to its draft and feedback.
+  if (!lesson || lesson.skill === "Schreiben") return null;
+  const target = lesson.skill === "Sprechen" ? "speak" : "learn";
+  return target === tab ? <ExamExercise key={day} lesson={lesson} showGlosses={showGlosses} /> : null;
 }

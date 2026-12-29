@@ -140,7 +140,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
       <AdvancedSelfLearningTabNav level="C1" day={lesson.day} activeTab={active} onChange={setActive} progress={progress} />
 
       {active === "learn" ? <>
-        
+
         <C1TopicIntroduction day={Number(lesson.day)} title={lesson.title} />
         <C1AcademicGrammarPractice day={lesson.day} />
         {grammarVideo && (
@@ -178,7 +178,7 @@ export default function C1Day1To6GuidedLessonPage({ lesson, canonicalLesson = nu
       </Section> : null}
 
       {active === "write" ? <Section title="Guided writing builder">
-        <C1AcademicExamPractice day={lesson.day} tab="write" />
+
         <WritingCheatSheetTabs level="C1" day={lesson.day}>
           <WritingTaskPrompt lesson={lesson} />
           <ResourceButton href={workbookUrl}>Open lesson workbook</ResourceButton>
