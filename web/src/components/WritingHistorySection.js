@@ -40,7 +40,7 @@ export default function WritingHistorySection({ title = "Writing History", entri
 
   return (
     <section data-writing-history style={{ ...styles.helperCard, display: "grid", gap: 12 }}>
-      <div>
+      <div data-note-bookmark-managed={renderAttemptAction ? "" : undefined}>
         <h3 style={{ margin: "0 0 4px" }}>{title}</h3>
         <p style={{ margin: 0, color: "#64748b" }}>Previous attempts are saved to your Falowen account. Open one to edit and resubmit it as a new attempt.</p>
       </div>
@@ -54,7 +54,7 @@ export default function WritingHistorySection({ title = "Writing History", entri
               <strong>Attempt {entries.length - index}: {entry.taskTitle || entry.writingTaskId || "Writing task"}</strong>
               <span>{entry.score ?? "—"}/{entry.maxScore ?? "—"} · {entry.submissionDate ? new Date(entry.submissionDate).toLocaleString() : "saved"}</span>
             </div>
-            <p style={{ margin: 0, whiteSpace: "pre-wrap", color: "#334155" }}>{String(entry.originalLetter || entry.originalText || "").slice(0, 360)}</p>
+            <p data-note-bookmark-managed={renderAttemptAction ? "" : undefined} style={{ margin: 0, whiteSpace: "pre-wrap", color: "#334155" }}>{String(entry.originalLetter || entry.originalText || "").slice(0, 360)}{(entry.originalLetter || entry.originalText || "").length > 360 && "…"}</p>
             <button type="button" style={{ ...styles.secondaryButton, width: "fit-content" }} onClick={() => onOpen?.(entry)}>Open this attempt</button>
             {renderAttemptAction?.(entry)}
             <div>

@@ -1,7 +1,6 @@
 import { C1_FORMAL_EMAIL_TEMPLATE, C1_FORMAL_LETTER_OPTIONS } from "../data/c1FormalEmailTemplate";
-import SaveReferenceBankButton from "./SaveReferenceBankButton";
-import { latestMarkedReferenceEntries, newestMarkedAttemptFirst, referenceRequest, referenceFromMarkedAttempt } from "../lib/referenceBank";
-import { saveReferenceEntry } from "../services/referenceBank";
+import { SaveWritingAttempt } from "./RevisionNotes";
+import { newestMarkedAttemptFirst } from "../lib/referenceBank";
 import { getGuidedWritingTemplate } from "../data/guidedWritingTemplates";
 import { C1_APPROVED_OPINION_ESSAY_TEMPLATE } from "../data/c1ApprovedOpinionEssayTemplate";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -307,7 +306,6 @@ function WritingEditor({
   const sync = useRef({ base: null, dirty: false, saving: null, conflict: false });
   const [analysisStatus, setAnalysisStatus] = useState("idle");
   const [analysisError, setAnalysisError] = useState("");
-  const [referenceResult, setReferenceResult] = useState(null);
   const [copyMessage, setCopyMessage] = useState("");
   const [recoveryMessage, setRecoveryMessage] = useState("");
   const canRecoverLegacy = useMemo(() => {
@@ -392,12 +390,6 @@ function WritingEditor({
   const nextQuestion = questions.find((question) => !question.complete);
   const motivationMessage = getMotivationMessage({ completeCount, totalQuestions: questions.length, totalMissingWords });
   const lessonDay = Number(lessonDayNumber) || inferDay(config, storageKey);
-  const latestSavedReference = useMemo(() => {
-    if (!referenceRequest({ user: { uid: userId }, level: config.level, day: lessonDay, program: studentProfile?.program })) return null;
-    return latestMarkedReferenceEntries(writingHistory.filter(attempt =>
-      attempt.userId === userId && Number(attempt.day) === lessonDay,
-    ))[0] || null;
-  }, [config.level, lessonDay, studentProfile?.program, userId, writingHistory]);
   const promptText = getMainWritingPrompt(config);
   const readyForAnalysis = Boolean(finalEssay.trim()) && !placeholderWarning && !starterEllipsisWarning;
 
@@ -430,7 +422,6 @@ function WritingEditor({
         return;
       }
     }
-    setReferenceResult(null);
     setAnalysisStatus("idle");
     setAnalysisError("");
     reachedMilestonesRef.current.clear();
@@ -620,7 +611,6 @@ function WritingEditor({
 
     setAnalysisStatus("loading");
     setAnalysisError("");
-    setReferenceResult(null);
     try {
       const data = await markLetterWithAI({
         text: draft,
@@ -631,9 +621,6 @@ function WritingEditor({
         program: studentProfile?.program,
         submissionContext: "course-guided-writing-analysis",
         promptType: formalMode ? "formal-letter" : "argument",
-        referenceBank: referenceRequest({
-          user, level: config.level, day: lessonDay, program: studentProfile?.program, writingPrompt: promptText,
-        }),
       });
       const normalized = normalizeWritingFeedback(
         data?.structuredFeedback ?? data,
@@ -669,12 +656,6 @@ function WritingEditor({
         analysisUpdatedAt: new Date().toISOString(),
       }));
       setWritingHistory((old) => dedupeAttempts([historyRecord, ...old]));
-      const referenceEntry = referenceRequest({ user, level: config.level, day: lessonDay, program: studentProfile?.program }) ? referenceFromMarkedAttempt(historyRecord) : null;
-      if (userId && referenceEntry) {
-        const pendingSave = saveReferenceEntry(user, referenceEntry);
-        pendingSave.catch(() => {}); // UI retry and history sync recover a failed write.
-        setReferenceResult({ uid: userId, entry: referenceEntry, draft, key: historyRecord.id, pendingSave });
-      }
       const savedAttempt = await saveWritingAttempt({
         userId,
         studentCode,
@@ -1057,14 +1038,9 @@ function WritingEditor({
           title="Saved Texts"
           entries={[...writingHistory].sort((a, b) => newestMarkedAttemptFirst(b, a))}
           level={config.level}
-          renderAttemptAction={latestSavedReference ? (attempt) =>
-            String(attempt.id) === latestSavedReference.sourceAttemptId ? (
-              <SaveReferenceBankButton
-                result={{ uid: userId, entry: latestSavedReference, key: latestSavedReference.sourceAttemptId }}
-                day={lessonDay}
-                explicitSync
-              />
-            ) : null : undefined}
+          renderAttemptAction={compactAdvanced ? attempt => (
+            <SaveWritingAttempt attempt={attempt} level={config.level} day={lessonDay} />
+          ) : undefined}
           onOpen={(entry) =>
             replaceDraft({
               finalEssay: entry.originalLetter || entry.originalText || "",
@@ -1087,8 +1063,6 @@ function WritingEditor({
               draft={finalEssay}
               structuredFeedback={state.analysisFeedback}
             />
-            {referenceResult?.draft === finalEssay.trim() && !state.feedbackStale &&
-              <SaveReferenceBankButton result={referenceResult} day={lessonDay} />}
           </div>
         ) : null}
       </section>

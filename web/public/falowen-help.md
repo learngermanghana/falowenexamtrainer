@@ -123,7 +123,9 @@ B2 and C1 are self-learning tracks with AI support. Published teacher-marked les
 
 **B2 and C1 marked work** — Under **Write**, open **Marked writing history** to review feedback and previous attempts across the level. AI marking preserves the attempt in writing history but does not create a note. Bookmark a correction to save an editable copy in **My Notes**. Open **My Notes** in the lesson navigation to review your saved notes for that day. Resources contains Music and available story games.
 
-**C1 Reference Bank:** In a Day 1–28 C1 writing lesson, mark your draft and choose **Save to Reference Bank** when revision material is available. Open **Course Book → Reference Bank** to search by day or topic, recall arguments before revealing them, practise with a new exam topic or export a revision PDF. Your arguments and AI suggestions are labelled separately.
+**B2 and C1 saved texts** — Under **Write → Saved Texts**, choose **Save full attempt to My Notes**. Review the full text, edit it if needed and select **Save note**. The original stays in writing history.
+
+**B2 and C1 speaking** — Practise one daily question on **Speak**. Separate speaking exercises, including C1 Teil 2 exam training on selected days, appear under **Learn**.
 
 For B2/C1 self-learning students, **Exam File and Date is available in the Exams Room**. Standard class **Attendance and Class Members** remain hidden. Their Campus destinations include Course Book, Music, Vocab, Results and Account.
 

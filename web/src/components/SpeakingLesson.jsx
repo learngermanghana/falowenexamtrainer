@@ -71,7 +71,6 @@ export default function SpeakingLesson({ level, day, extra, children }) {
       <details><summary>Redemittel · useful phrases</summary>
         <ul lang="de">{phrases[level].map(line => <li key={line}>{line}</li>)}</ul>
       </details>
-      <details><summary>More lesson practice</summary>{extra}</details>
     </>}
     {practising && <>
       <SpeakingTimer />
