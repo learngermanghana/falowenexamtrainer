@@ -44,3 +44,16 @@ test("a lesson never shows notes outside the learner context",()=>{
   expect(screen.queryByRole("button")).toBeNull();
   expect(watchNotes).not.toHaveBeenCalled();
 });
+
+test("C1 Learn bookmarks each topic card line separately",async()=>{
+  render(<NotesOwner.Provider value="student"><main className="layout-main">
+    <NotesButton level="C1" day={8} title="Smart Cities" view="learn"/>
+    <section data-c1-topic-intro="8">
+      <div><strong>Leitfrage</strong><span data-note-point="">Was hilft?</span></div>
+      <div><span data-note-point=""><strong>Wortschatz:</strong> die Stadtentwicklung</span></div>
+    </section>
+  </main></NotesOwner.Provider>);
+  expect(await screen.findAllByRole("button",{name:/Save to My Notes/})).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button",{name:/Save to My Notes.*Was hilft/}));
+  expect(screen.getByLabelText("Note").value).toBe("Was hilft?");
+});

@@ -182,27 +182,27 @@ export default function C1TopicIntroduction({ day, title }) {
 
       <div style={infoBox}>
         <strong>Konkretes Beispiel</strong>
-        <span>{topic.example}</span>
+        <span data-note-point="">{topic.example}</span>
       </div>
 
       <div style={{ ...infoBox, background: "#fffbeb", borderColor: "#fde68a" }}>
         <strong>Zielkonflikt / Perspektiven</strong>
-        <span>{topic.tension}</span>
+        <span data-note-point="">{topic.tension}</span>
       </div>
 
       <div style={{ ...infoBox, background: "#eff6ff" }}>
         <strong>Leitfrage</strong>
-        <span>{topic.question}</span>
+        <span data-note-point="">{topic.question}</span>
       </div>
 
       {academic && (
         <div style={infoBox} data-c1-academic-day={academic.day}>
           <strong>Sprachlicher Fokus · {academic.topic}</strong>
-          <span><strong>Prüfungstraining:</strong> {academic.skill} · Teil {academic.part}</span>
-          <span>{academic.task}</span>
-          <span><strong>Sprachlicher Transfer:</strong> {academic.grammar} – {academic.structure}</span>
-          <span>{academic.example}</span>
-          <span><strong>Wortschatz:</strong> {academic.vocabulary.join(" · ")}</span>
+          <span data-note-point=""><strong>Prüfungstraining:</strong> {academic.skill} · Teil {academic.part}</span>
+          <span data-note-point="">{academic.task}</span>
+          <span data-note-point=""><strong>Sprachlicher Transfer:</strong> {academic.grammar} – {academic.structure}</span>
+          <span data-note-point="">{academic.example}</span>
+          <span data-note-point=""><strong>Wortschatz:</strong> {academic.vocabulary.join(" · ")}</span>
         </div>
       )}
     </section>
