@@ -47,9 +47,9 @@ function SaveReferenceBankAction({ entry, user, pendingSave, explicitSync, revis
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
       {state.saved
-        ? <Link to={revisionPath || "/campus/course?referenceBank=1"}>{explicitSync ? "Open lesson Revision" : "Open Reference Bank"}</Link>
+        ? <Link to={revisionPath || "/campus/course?referenceBank=1"}>Open Reference Bank</Link>
         : <button type="button" style={styles.secondaryButton} onClick={save} disabled={state.busy}>
-            {state.busy ? "Saving…" : explicitSync ? "Sync this attempt to Revision" : "Save to Reference Bank"}
+            {state.busy ? "Saving…" : explicitSync ? "Sync this attempt to Reference Bank" : "Save to Reference Bank"}
           </button>}
       <span role="status">{state.message}</span>
     </div>

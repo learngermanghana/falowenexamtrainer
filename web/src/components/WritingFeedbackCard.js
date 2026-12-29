@@ -179,6 +179,7 @@ const WritingFeedbackCard = ({
   corrections = null,
   simplifiedFeedback = null,
   structuredFeedback = null,
+  bookmarkContext,
 }) => {
   const [copyState, setCopyState] = useState("");
   const normalizedLevel = String(level || "A1").toUpperCase();
@@ -350,7 +351,7 @@ const WritingFeedbackCard = ({
         {mainIssues.length ? <p><strong>Main issue:</strong> {mainIssues[0]}</p> : null}
       </section>
 
-      <WritingMistakeList corrections={simple.corrections} level={normalizedLevel}/>
+      <WritingMistakeList corrections={simple.corrections} level={normalizedLevel} bookmarkContext={bookmarkContext} />
 
       {taskPoints.length ? <section style={styles.card} aria-label="Task points">
         <h3 style={{margin:0}}>Task points</h3>

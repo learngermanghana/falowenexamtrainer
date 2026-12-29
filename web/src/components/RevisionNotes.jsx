@@ -19,7 +19,7 @@ function useBookmarks(anchor,day,level,title,view,notes,open) {
       const found = new Set();
       const selector = "[data-note-correction],p,li,[data-note-point]";
       for (const node of root.querySelectorAll(selector)) {
-        if (node.closest("nav,header,dialog,button,a,label,summary,aside,[hidden],[aria-hidden=true],[role=alert],[role=status],[contenteditable],.book-pdf-download-action,.lesson-activity-navigation,.lesson-activity-panel,[data-a1-modern-workbook-header]")) continue;
+        if (node.closest("nav,header,dialog,button,a,label,summary,aside,[hidden],[aria-hidden=true],[role=alert],[role=status],[contenteditable],[data-revision-notebook],[data-note-bookmark-managed],.book-pdf-download-action,.lesson-activity-navigation,.lesson-activity-panel,[data-a1-modern-workbook-header]")) continue;
         if (node.querySelector("p,ul,ol,textarea,input,select,iframe,button:not(.rn-mark)") && !node.matches("[data-note-correction]")) continue;
         const section = noteSection(node,active);
         if (!section) continue;
@@ -64,13 +64,20 @@ export function SaveCorrection({level,day,title="",source}) {
     {visible&&<Notebook key={[uid,level,day,source].join(":")} {...{uid,level,day,title}} correction={item} dismiss={()=>show(false)}/>}</>;
 }
 
+export function AdvancedLessonNotes({level,day,title="",view}) {
+  const uid=useContext(NotesOwner);
+  const valid=validDay(level,Number(day));
+  if (!uid || !valid) return view === "revision" ? <p>Sign in to view your saved notes.</p> : null;
+  return <Notebook key={[uid,level,day].join(":")} {...{uid,level,title,view}} day={Number(day)} inline/>;
+}
+
 export function NotesButton({level,day,title="",view,archive=false}) {
   const uid=useContext(NotesOwner);
   if (!uid || !noteLevels.includes(level) || (day!=null && !validDay(level,Number(day)))) return null;
   return <Notebook key={[uid,level,day].join(":")} {...{uid,level,title,view,archive}} day={Number(day)||0}/>;
 }
 
-function Notebook({uid,level,day,title,view,archive,correction,dismiss}) {
+function Notebook({uid,level,day,title,view,archive,correction,dismiss,inline=false}) {
   const anchor=useRef(null);
   const [notes,setNotes]=useState(null);
   const [error,setError]=useState(false);
@@ -78,7 +85,7 @@ function Notebook({uid,level,day,title,view,archive,correction,dismiss}) {
   const [panel,open]=useState(null);
   const [selected,setSelected]=useState(level);
   const reading=!!day || panel!==null;
-  const queryDay=view==="revision"?0:day;
+  const queryDay=!inline && view==="revision" ? 0 : day;
   useEffect(()=>{
     if (!reading) return;
     let live=true,unsubscribe;
@@ -99,18 +106,19 @@ function Notebook({uid,level,day,title,view,archive,correction,dismiss}) {
   },[correction,notes]);
   const scopeDay=panel?.day||day;
   const count=notes?.filter(n=>n.day===day).length;
+  const sheetProps={ uid,title,error,archive,level:selected, changeLevel:l=>{setNotes(null);setSelected(l);}, retry:()=>setRetry(r=>r+1) };
   return <>
-    {correction ? (!panel && <span role="status">{error?"Could not load notes.":"Loading…" } <button type="button" onClick={dismiss}>Cancel</button></span>) : <button type="button" ref={anchor} className="rn-trigger" aria-haspopup="dialog" onClick={()=>open("list")}>
+    {inline ? <span ref={anchor} hidden /> : correction ? (!panel && <span role="status">{error?"Could not load notes.":"Loading…" } <button type="button" onClick={dismiss}>Cancel</button></span>) : <button type="button" ref={anchor} className="rn-trigger" aria-haspopup="dialog" onClick={()=>open("list")}>
       <span aria-hidden="true">✎</span> My Notes{day && notes?" ("+count+")":""}
     </button>}
-    {panel && createPortal(<Sheet key={selected} {...{uid,title,panel,error,archive}} day={scopeDay}
+    {inline && view === "revision" && <Sheet {...sheetProps} day={day} notes={notes} panel="list" inline />}
+    {panel && createPortal(<Sheet key={selected} {...sheetProps} panel={panel} day={scopeDay}
       notes={scopeDay && notes ? notes.filter(n=>n.day===scopeDay) : notes}
-      open={dismiss||open}
-      level={selected} changeLevel={l=>{setNotes(null);setSelected(l);}} retry={()=>setRetry(r=>r+1)}/>,document.body)}
+      open={dismiss||open}/>,document.body)}
   </>;
 }
 
-function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,retry}) {
+function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,retry,inline=false}) {
   const ref=useRef(null);
   const [draft,setDraft]=useState(typeof panel==="object"?panel:null);
   const [original,setOriginal]=useState(panel.id?panel:null);
@@ -124,10 +132,11 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
   const [newDay,setNewDay]=useState(day||1);
   const [filterDay,setFilterDay]=useState("");
   useEffect(()=>{
+    if(inline) return;
     const node=ref.current;
     node.showModal();
     return ()=>node.close();
-  },[]);
+  },[inline]);
   const edit=item=>{
     setRemove(false);setMessage("");setDraft(item);setOriginal(item?.id?item:null);
     if(ref.current)ref.current.scrollTop=0;
@@ -149,9 +158,22 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
   const days=[...new Set(items.map(n=>n.day))];
   const card=cards[0];
   const close=()=>{if(!busy) open(null);};
-  return <dialog ref={ref} aria-label="My Notes" className="rn-sheet" onCancel={e=>{e.preventDefault();close();}}>
-    <div className="rn-row rn-top"><h2>{level} · {draft?"Day "+draft.day:day?"Day "+day:"All days"}</h2>
-      <button type="button" disabled={busy} onClick={close}>Close</button></div>
+  const Container=inline?"section":"dialog";
+  const print=()=>{
+    const node=ref.current;
+    node.querySelectorAll(":scope > details").forEach(el=>{el.open=true;});
+    if (inline) {
+      node.dataset.notesPrinting="";
+      window.addEventListener("afterprint",()=>delete node.dataset.notesPrinting,{once:true});
+    }
+    window.print();
+  };
+  return <Container ref={ref} aria-label="My Notes" data-revision-notebook
+    className={inline?"rn-sheet rn-inline":"rn-sheet"}
+    onCancel={inline?undefined:e=>{e.preventDefault();close();}}>
+    <div className="rn-row rn-top"><h2>{inline?"My Notes · ":""}{level} · {draft?"Day "+draft.day:day?"Day "+day:"All days"}</h2>
+      {!inline && <button type="button" disabled={busy} onClick={close}>Close</button>}</div>
+    {inline && <p>Keep the lesson passages and writing corrections you choose to bookmark. Marking a draft does not add a note.</p>}
     {message && <p role="status">{message}</p>}
     {error && <p role="alert">Notes unavailable. <button onClick={retry}>Retry</button></p>}
     {draft ? <form onSubmit={e=>{
@@ -204,8 +226,8 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
             {n.source&&<details><summary>Original passage</summary>{n.source}</details>}
           </article>)}
         </details>)}
-        {!!items.length&&<button className="rn-print" onClick={()=>{ref.current.querySelectorAll(":scope > details").forEach(el=>{el.open=true;});window.print();}}>Print / Save PDF</button>}
+        {!!items.length&&<button className="rn-print" onClick={print}>Print / Save PDF</button>}
       </>}
     </>}
-  </dialog>;
+  </Container>;
 }

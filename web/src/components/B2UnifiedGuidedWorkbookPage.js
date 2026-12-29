@@ -1,4 +1,3 @@
-import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -491,7 +490,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
         <span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>{coreSection?.number ? `Core chapter ${coreSection.number}${coreSection.coreDay !== day ? " · Optional" : ""}` : "Optional exam practice"}</span>
         <span style={{ ...styles.badge, background: "rgba(250,204,21,.18)", color: "#fef3c7" }}>Main skill: {skillLabel?.label}</span>
       </div>
-      <div className="rn-title"><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.1rem)" }}>{alignment.title}</h1><NotesButton level="B2" day={day} view={active} title={alignment.title} /></div>
+      <h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.1rem)" }}>{alignment.title}</h1>
       <p style={{ margin: 0, color: "#dbeafe", lineHeight: 1.7 }}>{alignment.lessonTopic}</p>
       <div style={{ border: "1px solid rgba(255,255,255,.2)", borderRadius: 14, padding: 13, background: "rgba(255,255,255,.08)" }}><strong>Today’s B2 control:</strong> {alignment.grammar_topic}</div>
       <div style={{ color: "#dbeafe", fontWeight: 700 }}>Today: Grammar/Learn + {skillLabel?.label}. Other practice is optional.</div>

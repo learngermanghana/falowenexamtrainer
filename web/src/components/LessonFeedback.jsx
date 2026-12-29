@@ -1,4 +1,3 @@
-import { NotesButton } from "./RevisionNotes";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -6,30 +5,24 @@ import { loadWritingAttempts } from "../services/writingProgressService";
 import { groupFeedback, improved, markedLabel } from "../lib/lessonFeedback";
 import WritingFeedbackCard from "./WritingFeedbackCard";
 
-function Attempt({ item }) {
+function Attempt({ item, level, day }) {
   const text = item.originalLetter || item.originalText;
   return <>
     <p>{markedLabel(item)} {item.score != null && <strong> · {item.score}{item.maxScore ? "/" + item.maxScore : ""}</strong>}</p>
     {text && <details><summary>Your text</summary><p lang="de" style={{whiteSpace:"pre-wrap"}}>{text}</p></details>}
     <details><summary>View feedback</summary>
-      <WritingFeedbackCard feedback={item.feedback || item.summary} level={item.level || item.courseLevel}
+      <WritingFeedbackCard feedback={item.feedback || item.summary} level={level} bookmarkContext={{ day, title: item.taskTitle || "" }}
         draft={text} rubric={item.rubricScores} corrections={item.corrections} structuredFeedback={item.structuredFeedback} />
     </details>
   </>;
 }
 
-function Notes({ storageKey }) {
-  const [note, setNote] = useState(() => {
-    try { return localStorage.getItem(storageKey) || ""; } catch { return ""; }
-  });
-  const [error, setError] = useState(false);
-  return <label>My notes (this device)
-    <textarea value={note} style={{display:"block",width:"100%",boxSizing:"border-box"}} onChange={event => {
-      setNote(event.target.value);
-      try { localStorage.setItem(storageKey, event.target.value); setError(false); } catch { setError(true); }
-    }} />
-    {error && <span role="alert">Notes could not be saved.</span>}
-  </label>;
+function PreviousDeviceNote({ storageKey }) {
+  let note = "";
+  try { note = localStorage.getItem(storageKey) || ""; } catch {}
+  return note.trim() ? <details><summary>Earlier note on this device</summary>
+    <p style={{whiteSpace:"pre-wrap"}}>{note}</p>
+  </details> : null;
 }
 
 export default function LessonFeedback({ user, level }) {
@@ -61,26 +54,24 @@ export default function LessonFeedback({ user, level }) {
     return true;
   });
   return <section className="lesson-feedback">
-    <h2>My Notes</h2>
-    <NotesButton level={level} />
-    <p>Your marked {level} writing, feedback and personal notes across all lessons.</p>
+    <p>Review past {level} writing drafts. Bookmark a correction to keep it in My Notes.</p>
     {groups === null && <p role="status">Loading marked drafts…</p>}
     {groups === false && <p role="alert">Could not load feedback. <button type="button" onClick={() => setRetry(n => n + 1)}>Retry</button></p>}
     {groups && <>
       <label>Show <select value={filter} onChange={event => setFilter(event.target.value)}>
         <option>All assignments</option><option>Needs revision</option><option>Improved</option>
       </select></label>
-      {!visible.length && <p>{groups.length ? "No matching assignments." : "Mark a draft in Write to see your feedback here."}</p>}
+      {!visible.length && <p>{groups.length ? "No matching assignments." : "Mark a draft to see your feedback here."}</p>}
       {visible.map(({key, day, attempts}) => {
         const [latest, ...older] = attempts;
         return <article key={key} data-feedback-day={day}>
           <h3>Day {day} · {latest.taskTitle || "Writing"}</h3>
           <strong>Latest marked draft · Attempt {attempts.length}</strong>
-          <Attempt item={latest} />
+          <Attempt item={latest} {...{level,day}} />
           {older.length > 0 && <details><summary>Previous drafts ({older.length})</summary>
-            {older.map((item, index) => <details key={item.id || index}><summary>Attempt {older.length - index} · {markedLabel(item)}</summary><Attempt item={item} /></details>)}
+            {older.map((item, index) => <details key={item.id || index}><summary>Attempt {older.length - index} · {markedLabel(item)}</summary><Attempt item={item} {...{level,day}} /></details>)}
           </details>}
-          <Notes storageKey={JSON.stringify(["lesson-feedback", uid, level, key])} />
+          <PreviousDeviceNote storageKey={JSON.stringify(["lesson-feedback", uid, level, key])} />
           <Link to={`/campus/course/lesson/${level}/${day}?view=write`}>Practise again</Link>
         </article>;
       })}

@@ -1,4 +1,3 @@
-import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
@@ -44,7 +43,7 @@ export default function C1Day15To17GuidedLessonPage({ lesson, canonicalLesson = 
 
   return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
-    <header style={{ ...card, background: "#0f172a", color: "white" }}><span style={styles.badge}>C1 · Day {day}</span><div className="rn-title"><h1 style={{ margin: 0 }}>{lesson.title}</h1><NotesButton level="C1" day={day} view={active} title={lesson.title} /></div><p style={{ margin: 0 }}>{lesson.topic}</p></header>
+    <header style={{ ...card, background: "#0f172a", color: "white" }}><span style={styles.badge}>C1 · Day {day}</span><h1 style={{ margin: 0 }}>{lesson.title}</h1><p style={{ margin: 0 }}>{lesson.topic}</p></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
 
     {active === "learn" ? <>
