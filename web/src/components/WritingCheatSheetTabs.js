@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useState } from "react";
 import { getWritingCheatSheet } from "../data/writingCheatSheets";
 import {
-  getWritingVideoResource,
+  getPublishedWritingVideoResource,
   getYouTubeEmbedUrl,
 } from "../data/writingVideoResources";
 import { styles } from "../styles";
@@ -109,7 +109,7 @@ export default function WritingCheatSheetTabs({ level, day, writingIdeaPoints, c
   const isA2 = normalizedLevel === "A2";
   const writingCheatSheet = getWritingCheatSheet(level, day)
     .filter(({ layout }) => !isA2 || layout !== "template");
-  const writingVideo = getWritingVideoResource(level, day);
+  const writingVideo = getPublishedWritingVideoResource(level, day);
   const writingVideoEmbed = getYouTubeEmbedUrl(writingVideo?.url);
   const hasWritingVideo = Boolean(writingVideo?.url);
   const hasCheatSheet = writingCheatSheet.length > 0 || isA2;

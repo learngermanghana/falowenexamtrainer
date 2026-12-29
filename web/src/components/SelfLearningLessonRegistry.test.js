@@ -87,16 +87,20 @@ describe("self-learning lesson Falowen Radio integration", () => {
   });
 
 
-  test("C1 Day 8 keeps the saved Schreiben video on the Write page", () => {
+  test("C1 Day 8 keeps the grammar video in Learn but not the generated video in Write", () => {
     renderRegisteredLesson("C1", 8);
+    expect(screen.getByTitle("C1 Day 8 · Wohnen und Stadtentwicklung · AI video")).toHaveAttribute(
+      "src",
+      "https://www.youtube-nocookie.com/embed/o9GFN2Ko4FM",
+    );
 
     fireEvent.click(screen.getByRole("tab", { name: "Write" }));
 
-    expect(screen.getByText("Watch before writing · Essay Ideas")).toBeInTheDocument();
-    expect(screen.getByTitle("C1 Day 8 · Wohnen und Stadtentwicklung · Writing explanation")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/VdczhJS9ClY",
-    );
+    expect(screen.queryByText("Watch before writing · Essay Ideas")).not.toBeInTheDocument();
+    expect(screen.queryByTitle("C1 Day 8 · Wohnen und Stadtentwicklung · Writing explanation")).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Schreiben Task" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Ideas" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Cheat Sheet" })).toBeVisible();
   });
 
   test("A1 remains outside the B2/C1 self-learning registry and without generic Radio capability", () => {

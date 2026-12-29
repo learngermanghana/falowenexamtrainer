@@ -1,9 +1,22 @@
 import {
+  getPublishedWritingVideoResource,
   getWritingVideoResource,
   getYouTubeEmbedUrl,
 } from "./writingVideoResources";
 
 describe("writing video resources", () => {
+  test("B1–C1 Write only publishes source-confirmed non-AI writing support", () => {
+    const published = ["B1", "B2", "C1"].flatMap(level =>
+      Array.from({ length: 28 }, (_, i) => [level, i + 1])
+        .filter(([, day]) => Boolean(getPublishedWritingVideoResource(level, day))),
+    );
+    expect(published).toEqual([["B1", 2]]);
+    expect(getPublishedWritingVideoResource(" b1 ", "2")).toEqual(expect.objectContaining({
+      verifiedNonAi: true,
+      url: "https://youtu.be/94IXPx5dTNY",
+    }));
+  });
+
   test.each([
     ["B1", 1, "https://youtu.be/nG1PUrvrS_s"],
     ["B1", 2, "https://youtu.be/94IXPx5dTNY"],

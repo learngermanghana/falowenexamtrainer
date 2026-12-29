@@ -88,7 +88,7 @@ describe("B1 workbook writing cheat sheet injector", () => {
     `;
 
     expect(__TESTING__.findWritingSection(root)).toBeNull();
-    expect(__TESTING__.ensureWritingVideoCard(root, 4)).toEqual(expect.objectContaining({
+    expect(__TESTING__.ensureWritingVideoCard(root, 2)).toEqual(expect.objectContaining({
       mounted: false,
       reason: "writing-section-not-mounted",
     }));
@@ -128,32 +128,19 @@ describe("B1 workbook writing cheat sheet injector", () => {
     expect(root.querySelector(`[${__TESTING__.WRITING_CHEAT_SHEET_ATTRIBUTE}]`)).toBeNull();
   });
 
-  test("injects the mapped B1 Day 1 writing video before the writing workspace", () => {
-    const root = buildWritingRoot();
-
-    expect(__TESTING__.findWritingSection(root)).not.toBeNull();
-    const result = __TESTING__.ensureWritingVideoCard(root, 1);
-
-    expect(result).toEqual(expect.objectContaining({
-      mounted: true,
-      reason: "inserted",
-      key: "b1-day1-traumwelt-writing-video",
-    }));
-
-    const card = root.querySelector(
-      `[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`
-    );
-    const writingTabs = root.querySelector("[data-writing-tabs]");
-
-    expect(card).not.toBeNull();
-    expect(card.nextElementSibling).toBe(writingTabs);
-    expect(card).toHaveTextContent("Writing Video · Essay Ideas");
-    expect(card).toHaveTextContent("B1 Day 1 · Traumwelt · Writing explanation");
-    expect(card.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/nG1PUrvrS_s"
-    );
-  });
+  test.each([1, 3, 4, 5, 6, 7, 8, 20, 21])(
+    "does not inject a retired B1 Day %i writing video",
+    (day) => {
+      const root = buildWritingRoot();
+      expect(__TESTING__.findWritingSection(root)).not.toBeNull();
+      expect(__TESTING__.ensureWritingVideoCard(root, day)).toEqual({
+        mounted: false,
+        reason: "unmapped",
+        day,
+      });
+      expect(root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`)).toBeNull();
+    },
+  );
 
   test("injects the B1 Day 2 clip only as Teil 2 Schreiben support", () => {
     const root = buildWritingRoot();
@@ -182,95 +169,20 @@ describe("B1 workbook writing cheat sheet injector", () => {
     );
   });
 
-  test("injects the requested B1 Day 3 Schreiben video", () => {
-    const root = buildWritingRoot();
-    const result = __TESTING__.ensureWritingVideoCard(root, 3);
-
-    expect(result).toEqual(expect.objectContaining({
-      mounted: true,
-      reason: "inserted",
-      key: "b1-day3-erfolgsgeschichten-writing-video",
-    }));
-
-    const card = root.querySelector(
-      `[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`
-    );
-    expect(card).toHaveTextContent("B1 Day 3 · Erfolgsgeschichten · Schreiben explanation");
-    expect(card.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/8uAMihJTzvo"
-    );
-  });
-
-  test("injects the requested B1 Day 4 Wohnung suchen Schreiben video", () => {
-    const root = buildWritingRoot();
-    const result = __TESTING__.ensureWritingVideoCard(root, 4);
-
-    expect(result).toEqual(expect.objectContaining({
-      mounted: true,
-      reason: "inserted",
-      key: "b1-day4-wohnung-suchen-writing-video",
-    }));
-
-    const card = root.querySelector(
-      `[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`
-    );
-    expect(card).toHaveTextContent("B1 Day 4 · Wohnung suchen · Schreiben explanation");
-    expect(card.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/mHQiEdVVRSQ"
-    );
-  });
-
-  test("injects the requested B1 Day 5 Besichtigungstermin Schreiben video", () => {
-    const root = buildWritingRoot();
-    const result = __TESTING__.ensureWritingVideoCard(root, 5);
-
-    expect(result).toEqual(expect.objectContaining({
-      mounted: true,
-      reason: "inserted",
-      key: "b1-day5-besichtigungstermin-writing-video",
-    }));
-
-    const card = root.querySelector(
-      `[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`
-    );
-    expect(card).toHaveTextContent("B1 Day 5 · Der Besichtigungstermin · Schreiben explanation");
-    expect(card.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/n1whPCP2KzA"
-    );
-  });
-
-  test("keeps the requested B1 Day 7 mapping as a legacy fallback", () => {
-    const root = buildWritingRoot();
-    const result = __TESTING__.ensureWritingVideoCard(root, 7);
-
-    expect(result).toEqual(expect.objectContaining({
-      mounted: true,
-      reason: "inserted",
-      key: "b1-day7-fast-food-hausmannskost-writing-video",
-    }));
-    expect(root.querySelector("iframe")).toHaveAttribute(
-      "src",
-      "https://www.youtube.com/embed/oGOn3zKpNjo"
-    );
-  });
-
   test("does not duplicate a video owned by the restored React B1 writing workspace", () => {
     const root = buildWritingRoot();
     const writingSection = __TESTING__.findWritingSection(root);
     const reactOwnedCard = document.createElement("section");
     reactOwnedCard.setAttribute("data-writing-video-support", "true");
-    reactOwnedCard.textContent = "React-owned B1 Day 7 writing video";
+    reactOwnedCard.textContent = "React-owned B1 Day 2 writing video";
     writingSection.appendChild(reactOwnedCard);
 
-    const result = __TESTING__.ensureWritingVideoCard(root, 7);
+    const result = __TESTING__.ensureWritingVideoCard(root, 2);
 
     expect(result).toEqual(expect.objectContaining({
       mounted: true,
       reason: "react-owned",
-      key: "b1-day7-fast-food-hausmannskost-writing-video",
+      key: "b1-day2-freunde-fuers-leben-writing-video",
     }));
     expect(
       root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`)
@@ -280,7 +192,7 @@ describe("B1 workbook writing cheat sheet injector", () => {
 
   test("removes a legacy injected card after the React writing workspace takes ownership", () => {
     const root = buildWritingRoot();
-    __TESTING__.ensureWritingVideoCard(root, 7);
+    __TESTING__.ensureWritingVideoCard(root, 2);
     expect(root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`)).not.toBeNull();
 
     const writingSection = __TESTING__.findWritingSection(root);
@@ -288,7 +200,7 @@ describe("B1 workbook writing cheat sheet injector", () => {
     reactOwnedCard.setAttribute("data-writing-video-support", "true");
     writingSection.appendChild(reactOwnedCard);
 
-    const result = __TESTING__.ensureWritingVideoCard(root, 7);
+    const result = __TESTING__.ensureWritingVideoCard(root, 2);
     expect(result.reason).toBe("react-owned");
     expect(root.querySelector(`[${__TESTING__.WRITING_VIDEO_CARD_ATTRIBUTE}]`)).toBeNull();
   });
