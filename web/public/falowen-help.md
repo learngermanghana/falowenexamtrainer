@@ -117,6 +117,8 @@ B2 and C1 are self-learning tracks with AI support. Published teacher-marked les
 
 **My Notes for German A1–C1** — In German A1–C1 workbooks, select **My Notes** in the lesson navigation to add a note for that day. On standalone grammar pages, use My Notes by the lesson title when available. Bookmark a passage or correction to save an editable copy and add your own example. Your saved copy stays the same when you resubmit work. In Course Book, open My Notes to search by level, day or section, edit notes, start revision or print the filtered notes as a PDF. Notes sync to your account. Saved notes remain available when a course ends. A note does not unlock a restricted lesson.
 
+**B2 and C1 writing ideas** — Under **Write**, open **Ideas** for short suggestions grouped by your current task points. Pick an idea and explain it in your own words. **Cheat Sheet** remains separate for language support. Switching tabs keeps your draft.
+
 **B2 and C1 marked work** — Under **Write**, open **Marked writing history** to review feedback and previous attempts across the level. AI marking preserves the attempt in writing history but does not create a note. Bookmark a correction to save an editable copy in **My Notes**. Open **My Notes** in the lesson navigation to review your saved notes for that day. Resources contains Music and available story games.
 
 **C1 Reference Bank:** In a Day 1–28 C1 writing lesson, mark your draft and choose **Save to Reference Bank** when revision material is available. Open **Course Book → Reference Bank** to search by day or topic, recall arguments before revealing them, practise with a new exam topic or export a revision PDF. Your arguments and AI suggestions are labelled separately.
