@@ -146,8 +146,8 @@ describe("universal lesson section deep links", () => {
     ]);
     expect(screen.queryByRole("group", { name: "Lesson resources" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Resources" }));
-    expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("references");
-    expect(screen.getByRole("button", { name: "Reference notes" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("music");
+    expect(screen.queryByRole("button", { name: "Reference notes" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Music" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Story Adventure" }));
     expect(screen.getByTestId("active-advanced-tab")).toHaveTextContent("game");

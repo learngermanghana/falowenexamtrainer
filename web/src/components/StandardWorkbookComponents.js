@@ -301,6 +301,7 @@ export const WorkbookTabNav = ({
     <>
       {legacyGrammarContext ? (
         <>
+          <span hidden data-note-view={activeTab} />
           <LessonActivityNavigation
             label={ariaLabel}
             compact
@@ -433,11 +434,10 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
   const baseTabs = normalizedLevel === "C2" ? getC2DayTabs(day)
     : normalizedLevel === "B2" ? getB2DayTabs(day) : lessonTabs;
   const resources = [
-    { key: "references", label: "Reference notes" },
     { key: "music", label: "Music" },
     ...(gamePath ? [{ key: "game", label: "Story Adventure" }] : []),
   ];
-  const rotatingTabs = shared ? [...baseTabs, ...resources.slice(1)] : baseTabs.map(tab =>
+  const rotatingTabs = shared ? [...baseTabs, ...resources] : baseTabs.map(tab =>
     gamePath && tab.key === "references" ? { key: "game", label: "Game", description: "Optional" } : tab);
   const resource = shared ? resources.find(tab => tab.key === activeTab) : null;
 
@@ -446,7 +446,10 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
     [location.search],
   );
 
-  const target = lessonView(requestedView, normalizedLevel);
+  useEffect(() => {
+    if (shared && activeTab === "references") onChange?.("music");
+  }, [shared, activeTab, onChange]);
+  const target = shared && requestedView === "references" ? "music" : lessonView(requestedView, normalizedLevel);
   const validTarget = rotatingTabs.some(tab => tab.key === target);
   useEffect(() => {
     if (normalizedLevel !== "C1" || !requestedView || requestedView === "radio" || requestedView === "workbook") return;
@@ -455,6 +458,7 @@ export const AdvancedSelfLearningTabNav = ({ level, day, activeTab, onChange, pr
   }, [activeTab, normalizedLevel, onChange, requestedView, validTarget, target]);
 
   const selectAdvancedTab = (key) => {
+    if (shared && key === "references") key = "music";
     onChange?.(key);
     if (normalizedLevel !== "C1") return;
     const search = replaceLessonView(location.search, key);

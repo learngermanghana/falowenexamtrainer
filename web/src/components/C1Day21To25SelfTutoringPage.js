@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
@@ -12,7 +13,6 @@ import { EmbeddedSpeechPracticePanel } from "./selfLearning/EmbeddedPracticePane
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
-import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { useToast } from "../context/ToastContext";
 import { getC1Day21To25SpeakingScaffold } from "../data/c1Day21To25SpeakingScaffolds";
@@ -56,7 +56,7 @@ export default function C1Day21To25SelfTutoringPage({ lesson, canonicalLesson = 
 
   return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
-    <header style={{ ...card, background: "linear-gradient(135deg,#0f172a,#1e3a8a)", color: "#fff" }}><span style={{ ...styles.badge, width: "fit-content" }}>C1 · Day {day}</span><h1 style={{ margin: 0 }}>{effectiveLesson.title}</h1><p style={{ margin: 0, color: "#e2e8f0" }}>{effectiveLesson.topic}</p></header>
+    <header style={{ ...card, background: "linear-gradient(135deg,#0f172a,#1e3a8a)", color: "#fff" }}><span style={{ ...styles.badge, width: "fit-content" }}>C1 · Day {day}</span><div className="rn-title"><h1 style={{ margin: 0 }}>{effectiveLesson.title}</h1><NotesButton level="C1" day={day} view={active} title={effectiveLesson.title} /></div><p style={{ margin: 0, color: "#e2e8f0" }}>{effectiveLesson.topic}</p></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
 
     {active === "learn" ? <><C1TopicIntroduction day={day} title={effectiveLesson.title} /><C1AcademicExamPractice day={day} tab="learn" /><GrammarNotes day={day} checked={progress.learnDone} onCheckedChange={(learnDone) => setProgress((old) => ({ ...old, learnDone }))} /><C1GrammarQuickCheck day={day} completed={progress.quizDone} onCompleteChange={(quizDone) => setProgress((old) => ({ ...old, quizDone }))} /></> : null}
@@ -71,7 +71,6 @@ export default function C1Day21To25SelfTutoringPage({ lesson, canonicalLesson = 
       <label style={{ display: "flex", gap: 9, alignItems: "center", fontWeight: 800 }}><input type="checkbox" checked={progress.speakDone} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />I completed a speaking practice.</label></Section> : null}
 
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={effectiveLesson} />{workbookUrl ? <a href={workbookUrl} style={{ ...styles.linkButton, width: "fit-content" }}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(effectiveLesson)} storageKey={getStandardLessonStorageKey(effectiveLesson, "writing")} cloudField={getStandardWritingCloudField(effectiveLesson)} /></WritingCheatSheetTabs></Section> : null}
-    {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={effectiveLesson} workbookId={`C1-day-${day}`} /> : null}
     {active === "write" ? <Section title="Complete this lesson">{progress.quizDone ? <NoteBox tone="green"><strong>Learn complete.</strong> The clickable grammar check was completed correctly.</NoteBox> : <NoteBox tone="amber">Complete the clickable grammar check before considering Learn finished.</NoteBox>}<p style={{ margin: 0, lineHeight: 1.7 }}>For exam readiness, repeat Speak once in Prüfungsmodus without the idea bank and complete the 220–280-word writing task independently.</p>{progress.completed ? <NoteBox tone="green">Completed and saved on this device.</NoteBox> : null}<button type="button" style={{ ...styles.primaryButton, width: "fit-content" }} onClick={finish}>I have completed</button></Section> : null}
   </div>;
 }

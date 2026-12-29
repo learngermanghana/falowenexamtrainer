@@ -8,7 +8,7 @@ export default function WritingMistakeList({corrections=[],level="A1"}) {
   category:String(item?.category||"").trim(),
  })).filter(item=>item?.wrong&&item?.correct&&item?.wrong!==item?.correct);
  const limit=["B1","B2","C1","C2"].includes(String(level).toUpperCase())?5:3;
- const card=(item,index)=><article key={index} style={{...box,background:"#fff"}}>
+ const card=(item,index)=><article data-note-correction={`You wrote: ${item.wrong}\nCorrect: ${item.correct}\n${item.reason}`.trim()} key={index} style={{...box,background:"#fff"}}>
   <h4 style={{margin:"0 0 10px"}}>{index+1}. {item?.category||"Language correction"}</h4>
   <div style={{...box,background:"#fee2e2",color:"#7f1d1d"}}><strong>You wrote:</strong> <span lang="de">{item?.wrong}</span></div>
   <div style={{...box,background:"#dcfce7",color:"#14532d",marginTop:8}}><strong>Correct:</strong> <span lang="de">{item?.correct}</span></div>

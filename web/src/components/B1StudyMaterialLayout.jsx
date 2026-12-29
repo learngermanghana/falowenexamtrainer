@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import React from "react";
 import StudyPartner from "./A1StudyPartner";
 import { courseSchedules } from "../data/courseSchedule";
@@ -21,6 +22,7 @@ export default function B1StudyMaterialLayout({ day, children }) {
   return (
     <>
       <div style={{ maxWidth: 1050, margin: "12px auto", padding: "0 16px" }}>
+        <NotesButton level="B1" day={day} title={lesson.title} view="grammar" />
         <StudyPartner key={day} level="B1" lesson={lesson} section="Self-learning grammar notes" />
       </div>
       {children}

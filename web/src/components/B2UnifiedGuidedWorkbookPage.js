@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -16,7 +17,6 @@ import { EmbeddedSpeechPracticePanel } from "./selfLearning/EmbeddedPracticePane
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
-import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { getB2LessonContentAlignment } from "../data/b2LessonContentAlignment";
 import { applyB2WritingTaskToLesson, getB2WritingTask } from "../data/b2WritingTasks";
@@ -491,7 +491,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
         <span style={{ ...styles.badge, background: "rgba(37,99,235,.9)", color: "#fff" }}>{coreSection?.number ? `Core chapter ${coreSection.number}${coreSection.coreDay !== day ? " · Optional" : ""}` : "Optional exam practice"}</span>
         <span style={{ ...styles.badge, background: "rgba(250,204,21,.18)", color: "#fef3c7" }}>Main skill: {skillLabel?.label}</span>
       </div>
-      <h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.1rem)" }}>{alignment.title}</h1>
+      <div className="rn-title"><h1 style={{ margin: 0, fontSize: "clamp(2rem,5vw,3.1rem)" }}>{alignment.title}</h1><NotesButton level="B2" day={day} view={active} title={alignment.title} /></div>
       <p style={{ margin: 0, color: "#dbeafe", lineHeight: 1.7 }}>{alignment.lessonTopic}</p>
       <div style={{ border: "1px solid rgba(255,255,255,.2)", borderRadius: 14, padding: 13, background: "rgba(255,255,255,.08)" }}><strong>Today’s B2 control:</strong> {alignment.grammar_topic}</div>
       <div style={{ color: "#dbeafe", fontWeight: 700 }}>Today: Grammar/Learn + {skillLabel?.label}. Other practice is optional.</div>
@@ -503,7 +503,7 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
     {active === "learn" ? <>
       <B2TopicIntroduction day={day} />
       <CoreTeaching day={day} />
-      <ChapterVocabulary day={day} />
+      <div data-note-vocabulary><ChapterVocabulary day={day} /></div>
       <Section title="Grammar / Learn">
         <GrammarLessonContent day={day} />
         <ChapterTransformations day={day} />
@@ -548,7 +548,6 @@ export default function B2UnifiedGuidedWorkbookPage({ lesson, canonicalLesson = 
       <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontWeight: 700 }}><input type="checkbox" checked={Boolean(progress.speakDone)} onChange={(event) => setProgress((old) => ({ ...old, speakDone: event.target.checked }))} />Ich habe die Sprechaufgabe abgeschlossen.</label></Section> : null}
     {active === "write" ? <Section title="Schreiben"><WritingCheatSheetTabs level="B2" day={day}><WritingTaskPrompt lesson={writingLesson} /><GuidedWritingWorkspace config={writingConfig} lessonDayNumber={lesson.day} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} onStatusChange={({ complete, cloudEdited }) => !cloudEdited && setProgress((old) => old.writeDone === Boolean(complete) ? old : ({ ...old, writeDone: Boolean(complete) }))} /></WritingCheatSheetTabs></Section> : null}
     {active === "learn" ? <details><summary>Key points</summary><Review day={day} alignment={alignment} lesson={lesson} skillLabel={skillLabel} ready={ready} progress={progress} /><CoreTeaching day={day} review /></details> : null}
-    {active === "references" ? <WorkbookReferenceAnswers level="B2" lesson={lesson} workbookId={`B2-day-${day}`} /> : null}
 
     <nav aria-label="B2 workbook navigation" style={{ ...card, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

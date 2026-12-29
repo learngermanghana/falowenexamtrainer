@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -1019,6 +1020,7 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 {lessonProgressError ? <p style={{ margin: "6px 0 0", color: "#fee2e2", fontSize: 13 }}>{lessonProgressError}</p> : null}
               </div>
               <div data-a1-coursebook-hero-actions="true" style={courseBookStyles.heroActions}>
+                {!isFrenchProgram && !testingLevel && <NotesButton level={selectedCourseLevel} archive />}
                 <CourseBookLevelSelector levels={levels} value={selectedCourseLevel} onChange={setSelectedCourseLevel}
                   profile={trialLevel || testingLevel || isFrenchProgram ? null : studentProfile} />
                 <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>

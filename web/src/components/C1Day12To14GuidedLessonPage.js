@@ -1,3 +1,4 @@
+import { NotesButton } from "./RevisionNotes";
 import SpeakingLesson from "./SpeakingLesson";
 import C1FinishSummary from "./C1FinishSummary";
 import React, { useEffect, useState } from "react";
@@ -10,7 +11,6 @@ import { EmbeddedSpeechPracticePanel } from "./selfLearning/EmbeddedPracticePane
 import GuidedWritingWorkspace from "./GuidedWritingWorkspace";
 import WritingCheatSheetTabs from "./WritingCheatSheetTabs";
 import WritingTaskPrompt from "./WritingTaskPrompt";
-import WorkbookReferenceAnswers from "./WorkbookReferenceAnswers";
 import { AdvancedSelfLearningTabNav } from "./StandardWorkbookComponents";
 import { useToast } from "../context/ToastContext";
 import { getStandardLessonStorageKey, getStandardWritingCloudField, getStandardWritingConfig } from "../data/standardLessonJourney";
@@ -40,7 +40,7 @@ export default function C1Day12To14GuidedLessonPage({ lesson, canonicalLesson = 
 
   return <div className="advanced-workbook" style={{ ...styles.container, display: "grid", gap: 18 }}>
     <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
-    <header style={{ ...card, background: "#0f172a", color: "white" }}><span style={styles.badge}>C1 · Day {day}</span><h1 style={{ margin: 0 }}>{lesson.title}</h1><p style={{ margin: 0 }}>{lesson.topic}</p></header>
+    <header style={{ ...card, background: "#0f172a", color: "white" }}><span style={styles.badge}>C1 · Day {day}</span><div className="rn-title"><h1 style={{ margin: 0 }}>{lesson.title}</h1><NotesButton level="C1" day={day} view={active} title={lesson.title} /></div><p style={{ margin: 0 }}>{lesson.topic}</p></header>
     <AdvancedSelfLearningTabNav level="C1" day={day} activeTab={active} onChange={setActive} progress={progress} />
 
     {active === "learn" ? <><C1TopicIntroduction day={day} title={lesson.title} /><C1AcademicGrammarPractice day={day} /><C1AcademicExamPractice day={day} tab="learn" /><C1KnowledgeChoicePractice lesson={lesson} completed={progress.quizDone} onCompleteChange={(quizDone) => setProgress((old) => ({ ...old, quizDone, learnDone: quizDone || old.learnDone }))} /></> : null}
@@ -53,7 +53,6 @@ export default function C1Day12To14GuidedLessonPage({ lesson, canonicalLesson = 
       </SpeakingLesson>
       <label><input type="checkbox" checked={progress.speakDone} onChange={(e) => setProgress((old) => ({ ...old, speakDone: e.target.checked }))} /> I completed a speaking practice.</label></Section> : null}
     {active === "write" ? <Section title="Guided writing builder"><C1AcademicExamPractice day={day} tab="write" /><WritingCheatSheetTabs level="C1" day={day}><WritingTaskPrompt lesson={lesson} />{workbookUrl ? <a href={workbookUrl} style={styles.linkButton}>Open lesson workbook</a> : null}<GuidedWritingWorkspace lessonDayNumber={lesson.day} config={getStandardWritingConfig(lesson)} storageKey={getStandardLessonStorageKey(lesson, "writing")} cloudField={getStandardWritingCloudField(lesson)} /></WritingCheatSheetTabs></Section> : null}
-    {active === "references" ? <WorkbookReferenceAnswers level="C1" lesson={lesson} workbookId={`C1-day-${day}`} /> : null}
     {active === "write" ? <Section title="Complete this lesson">{progress.quizDone ? <NoteBox><strong>Learn complete.</strong> All multiple-choice knowledge questions were answered correctly.</NoteBox> : <NoteBox>Complete the new knowledge questions in Learn. An older grammar-note checkbox does not count as quiz completion.</NoteBox>}{progress.completed ? <NoteBox>Completed and saved on this device.</NoteBox> : null}<button style={styles.primaryButton} onClick={finish}>I have completed</button></Section> : null}
   </div>;
 }
