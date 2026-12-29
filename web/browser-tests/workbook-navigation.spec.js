@@ -51,3 +51,40 @@ test("German A1–B1 workbook controls stay compact on tablets and open the corr
   await expect(page.getByRole("navigation", { name: "Kiswahili", exact: true })
     .getByRole("button", { name: "Feedback sounds" })).toBeVisible();
 });
+
+for (const level of ["A2", "B1"]) {
+  test(`${level} Overview stays directly below navigation on phone, iPad and desktop`, async ({ page, context }) => {
+    await context.route("**/*", route => new URL(route.request().url()).hostname === "127.0.0.1"
+      ? route.continue() : route.abort());
+
+    await page.goto(`/browser-tests/workbook-navigation.html?overview=${level}`);
+    const nav = page.getByRole("navigation", { name: `${level} Day 1 workbook sections` });
+    const overview = page.getByRole("region", { name: "Lesson overview" });
+    for (const [width, height] of [[390, 844], [820, 1180], [1180, 820], [1440, 980]]) {
+      await page.setViewportSize({ width, height });
+      await expect(nav.getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "true");
+      await expect(overview.getByRole("heading", { name: width <= 600 ? "What to do today" : "How to use this lesson" })).toBeVisible();
+
+      const labelsReady = page.getByText(/0 of \d+ required parts ready/);
+      await expect(labelsReady).toBeVisible();
+      const navRect = await nav.boundingBox();
+      const overviewRect = await overview.boundingBox();
+      const progressRect = await labelsReady.boundingBox();
+      const navBottom = navRect.y + navRect.height;
+      if (width <= 600) {
+        expect(overviewRect.y - navBottom, `parent gap at ${width}px`).toBeLessThanOrEqual(24);
+      } else {
+        expect(progressRect.y - navBottom, `nav to progress at ${width}px`).toBeLessThanOrEqual(24);
+        expect(overviewRect.y - progressRect.y - progressRect.height, `progress to card at ${width}px`).toBeLessThanOrEqual(24);
+      }
+      expect(overviewRect.y).toBeGreaterThanOrEqual(navBottom);
+      expect(overviewRect.x + overviewRect.width).toBeLessThanOrEqual(width + 1);
+    }
+
+    // The layout fix only packs Overview. Switching through Assignment still works.
+    await nav.getByRole("button", { name: "Assignment" }).click();
+    await expect(nav.getByRole("group", { name: "Assignment sections" })).toBeVisible();
+    await nav.getByRole("button", { name: "Overview" }).click();
+    await expect(page.getByRole("region", { name: "Lesson overview" })).toBeVisible();
+  });
+}
