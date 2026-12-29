@@ -7,6 +7,7 @@ import "./WorkbookMobileLayout.css";
 import C1StudyPartner from "./C1StudyPartner";
 import WorkbookDayMusic from "./WorkbookDayMusic";
 import { LessonActivityNavigation, LessonGamePanel } from "./LessonActivityNavigation";
+import { courseSchedules } from "../data/courseSchedule";
 import { getA2B1LessonProfile } from "../data/a2B1LessonProfile";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -179,7 +180,8 @@ function WorkbookOverviewInstructions({ primaryTabs, workbookTabs, requiredParts
   return (
     <section className="lesson-activity-panel" aria-label="Lesson overview">
       <h2>{mobile ? "What to do today" : "How to use this lesson"}</h2>
-      {!mobile && <p>This lesson has {tabLabels.length === 4 ? "four" : "three"} tabs: <strong>{englishList.format(tabLabels)}</strong>. {tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>}
+      {!mobile && <p>Use the lesson tabs: <strong>{englishList.format(tabLabels)}</strong>. {tabLabels.includes("Music") ? "Music and Game are optional." : "The game is optional."}</p>}
+      <p>Use <strong>My Notes</strong> in the lesson navigation to save personal notes for this day.</p>
       <p>Open <strong>Assignment</strong> to {sections.length ? `find ${englishList.format(sections)}.` : "find your work."}</p>
       {availableParts.includes(1) && <p><strong>Part 1 is group speaking practice.</strong> Prepare your ideas before class, then do the activity together in class.</p>}
       {assignedParts.length > 0 && (
@@ -258,6 +260,7 @@ export const WorkbookTabNav = ({
 
   const navRef = useRef(null);
   const overviewLesson = legacyGrammarContext ? getA2B1LessonProfile(legacyGrammarContext.level, legacyGrammarContext.day) : null;
+  const lessonEntry = legacyGrammarContext && courseSchedules[legacyGrammarContext.level]?.find(({ day }) => Number(day) === legacyGrammarContext.day);
   const mobile = Boolean(mobileLayout?.phone && legacyGrammarContext);
   const requiredParts = new Set((overviewLesson?.requiredSubmissionParts || []).map(({ number }) => Number(number)));
   const workbookNavigationKey = activeTab !== "overview" && legacyGrammarContext
@@ -302,10 +305,10 @@ export const WorkbookTabNav = ({
     <>
       {legacyGrammarContext ? (
         <>
-          <span hidden data-note-view={activeTab} />
           <LessonActivityNavigation
             label={ariaLabel}
             compact
+            notes={{ ...legacyGrammarContext, title: lessonEntry?.topic || lessonEntry?.title, view: activeTab }}
             workbookNavigation
             navigationRef={navRef}
             primary={primaryTabs}
