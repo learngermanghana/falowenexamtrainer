@@ -78,7 +78,7 @@ jest.mock("../firebase", () => ({
 jest.mock("./AssignmentSubmissionPage", () => () => null);
 jest.mock("./WorkbookReadAloudInjector", () => () => null);
 jest.mock("./SpeakingPracticeTimerCard", () => () => null);
-jest.mock("./CourseInlinePracticePanel", () => () => null);
+jest.mock("./CourseInlinePracticePanel", () => ({ writingTaskContent }) => writingTaskContent ?? null);
 
 describe("A2 and B1 course books", () => {
   test("share the responsive phone course-book presentation", () => {
