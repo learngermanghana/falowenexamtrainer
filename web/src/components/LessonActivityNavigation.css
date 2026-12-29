@@ -265,9 +265,19 @@
 }
 
 @media (max-width: 640px) {
+  .lesson-activity-navigation--with-notes .lesson-activity-primary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .lesson-activity-navigation--with-notes .lesson-activity-primary > button,
   .lesson-activity-navigation--with-notes.lesson-activity-navigation--compact .lesson-activity-primary > button {
-    min-width: min(3.75rem, 100%);
-    padding-inline: 7px;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .lesson-activity-navigation--with-notes .lesson-activity-primary > .rn-trigger {
+    width: auto;
+    margin-inline-start: 0;
   }
 }
