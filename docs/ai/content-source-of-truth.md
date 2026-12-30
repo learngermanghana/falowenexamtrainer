@@ -335,6 +335,6 @@ existing HTML and behavior; there is no domain migration or new service.
 ### Deutsch Aktuell
 Include “Deutsch Aktuell” in the public YouTube title. The news page shows the newest matching title and video from the existing public video catalogue, with the first edition as a fallback. The general catalogue refreshes daily. Any exercise belongs in the recording. The news page has no separate sync, answer storage, scores or notebook import.
 
-German learner Home ends with a local weekday practice prompt and the Falowen News link. The prompt stores no answers. On phones, Campus groups secondary destinations under More, respecting section access. The Course Book keeps the level picker, assignment action and expandable progress.
+German learner Home ends with the Falowen News link. Keep all news exercises inside the video. On phones, Campus groups secondary destinations under More, respecting section access. The Course Book keeps the level picker, assignment action and expandable progress.
 
 Run node --test scripts/syncPublicYouTubeVideos.test.mjs web/scripts/deutsch-aktuell.test.mjs.
