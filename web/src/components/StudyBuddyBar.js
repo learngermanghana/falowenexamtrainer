@@ -748,6 +748,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
     return renderStudyBuddyOverlay(
       <button
         ref={launcherRef}
+        data-positioned={launcherPosition && !pinLauncherToSafeCorner ? "true" : undefined}
         className={`study-buddy-reopen${isHighContrast ? " is-high-contrast" : ""}`}
         type="button"
         style={
@@ -770,12 +771,17 @@ const StudyBuddyBar = ({ studentProfile }) => {
             return;
           }
           setIsDismissed(false);
+          if (window.matchMedia?.("(max-width: 640px)").matches) setIsCollapsed(false);
           trackStudyBuddyEvent("reopen");
         }}
         aria-label={t("studyBuddy.actions.reopenAria")}
         title={pinLauncherToSafeCorner ? "Tap to open Study Buddy." : "Drag to move Study Buddy. Tap to open."}
       >
-        {t("studyBuddy.actions.reopen")}
+        <svg className="study-buddy-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+          <path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z" />
+          <path d="M8 9h8M8 13h5" />
+        </svg>
+        <span className="study-buddy-label">{t("studyBuddy.actions.reopen")}</span>
       </button>
     );
   }
@@ -821,6 +827,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
               onClick={() => {
                 const nextCollapsed = !isCollapsed;
                 setIsCollapsed(nextCollapsed);
+                if (nextCollapsed && window.matchMedia?.("(max-width: 640px)").matches) setIsDismissed(true);
                 trackStudyBuddyEvent(nextCollapsed ? "collapse" : "expand");
               }}
               aria-expanded={!isCollapsed}
@@ -1054,6 +1061,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
             className="study-buddy-mobile-close"
             onClick={() => {
               setIsCollapsed(true);
+              setIsDismissed(true);
               trackStudyBuddyEvent("collapse", { source: "mobile_close" });
             }}
             aria-label={t("studyBuddy.actions.collapse")}

@@ -13,7 +13,6 @@ import SwahiliHomeProgress from "./SwahiliHomeProgress";
 import TrialCountdownBanner from "./TrialCountdownBanner";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { PrimaryActionBar, SectionHeader } from "./ui";
-import newsHeadline from "../data/newsHeadline.json";
 import "./GeneralHome.css";
 import { formatCurrency } from "../lib/formatters";
 import LegalFooter from "./LegalFooter";
@@ -73,13 +72,32 @@ const WelcomeHero = ({ studentProfile, className = "", classId = "", onViewClass
   );
 };
 
+const dailyPractice = [
+  ["Music", "Listen to a German song. Repeat one line until you can sing it from memory."],
+  ["Vocabulary", "Name five things around you in German. Use two in a sentence."],
+  ["Grammar", "Say three things you do every day. Start each sentence again with Heute."],
+  ["Listening", "Play a short dialogue from your workbook. Repeat one sentence with the same rhythm."],
+  ["Speaking", "Describe your day in German for one minute. Repeat without looking at your notes."],
+  ["Revision", "Open My Notes. Cover three answers, recall them, then check your work."],
+  ["Word game", "Start with Haus. Find a German word beginning with its last letter. Keep going for five words."],
+];
+
+function DailyPractice() {
+  const [topic, prompt] = dailyPractice[new Date().getDay()];
+  return (
+    <details className="fh-practice">
+      <summary>5-minute challenge · {topic}</summary>
+      <p>{prompt}</p>
+    </details>
+  );
+}
+
 const HomeNews = () => {
-  const age = Date.now() - Date.parse(newsHeadline.published);
   return (
     <a className="fh-news" href="/deutsch-aktuell">
       <div className="fh-news__media" aria-hidden="true">
         <img loading="lazy" referrerPolicy="no-referrer" alt=""
-          src={`https://i.ytimg.com/vi/${newsHeadline.id}/hqdefault.jpg`}
+          src="https://i.ytimg.com/vi/jEBb8HkKrEg/hqdefault.jpg"
           onError={event => { event.currentTarget.hidden = true; }} />
         <span className="fh-news__play" />
       </div>
@@ -87,11 +105,8 @@ const HomeNews = () => {
         <div className="fh-news__brand">
           <span className="fh-news__logo" aria-hidden="true">F<span>.</span></span>
           Falowen News
-          {age >= 0 && age < 7 * 86400000 && <span className="fh-news__new">Neu</span>}
         </div>
-        <div className="fh-news__series">Deutsch Aktuell · A2–B1</div>
-        <h3>{newsHeadline.title}</h3>
-        <span className="fh-news__action">Hören &amp; üben <span aria-hidden="true">→</span></span>
+        <h3>Deutsch Aktuell</h3>
       </div>
     </a>
   );
@@ -172,7 +187,10 @@ const QuickMainAccess = ({ t, openCampus, openExamsRoom, openClassMembers, isSwa
       )}
     </div>
     {!isSwahili && (
-      <HomeNews />
+      <>
+        <DailyPractice />
+        <HomeNews />
+      </>
     )}
   </section>
 );

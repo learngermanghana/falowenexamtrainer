@@ -2,129 +2,24 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Falowen Deutsch Aktuell | Nachrichten zum Deutschlernen (A2–B1)</title>
-  <meta name="description" content="Trainiere dein Hörverstehen mit aktuellen Nachrichten aus Deutschland in einfachem Deutsch. Kurze Videos mit Untertiteln, Wortschatz und Hörfragen für A2–B1.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Falowen News · Deutsch Aktuell</title>
+  <meta name="description" content="Nachrichten in einfachem Deutsch von Falowen.">
   <link rel="canonical" href="https://www.falowen.app/deutsch-aktuell">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Falowen Deutsch Aktuell | Nachrichten zum Deutschlernen">
-  <meta property="og:description" content="Nachrichten aus der deutschsprachigen Welt in einfachem Deutsch. Hörtraining für A2–B1.">
-  <meta property="og:url" content="https://www.falowen.app/deutsch-aktuell">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/deutsch-aktuell/news.css">
-  <script src="/deutsch-aktuell/editions.js" defer></script>
   <script src="/deutsch-aktuell/player.js" defer></script>
-  <script src="/deutsch-aktuell/lesson.js" defer></script>
 </head>
 <body>
-  <header class="masthead wrap">
-    <a class="brand" href="/" aria-label="Falowen Startseite">Falowen<span>.</span></a>
-    <nav aria-label="Seitennavigation"><a href="/videos/">Videolektionen</a><a href="/classes/">Kurse</a></nav>
-  </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="headline">
-      <p class="eyebrow"><span class="dot"></span> DAS FALOWEN-NACHRICHTENMAGAZIN</p>
-      <h1 id="headline">Deutsch<br><em>Aktuell.</em></h1>
-      <div class="intro">
-        <p class="badge">A2–B1 · HÖRVERSTEHEN</p>
-        <p>Was passiert in der deutschsprachigen Welt? Hör kurze Nachrichten aus Deutschland, Österreich, der Schweiz und weiteren deutschsprachigen Regionen. Lerne neue Wörter und teste am Ende, was du verstanden hast.</p>
-      </div>
-    </section>
-    <div id="editions" hidden><label for="episode">Ausgabe wählen </label><select id="episode"></select></div>
-    <section class="edition" aria-labelledby="edition-title">
-      <div class="section-head">
-        <div><p class="eyebrow">AUSGABE 01 · <time datetime="2026-12-30">30. DEZEMBER 2026</time> · 3:11</p>
-        <h2 id="edition-title">Mindestlohn, Jobsuche und Silvester</h2></div>
-        <a class="text-link" href="https://www.youtube.com/playlist?list=PLCHPcXwsj8rk">Alle Ausgaben auf YouTube ↗</a>
-      </div>
-      <div class="screen" id="playlist-player">
-        <p class="screen-brand">FALOWEN <span> / </span> DEUTSCH AKTUELL</p>
-        <div class="screen-action">
-          <a id="load-player" class="play" data-video="jEBb8HkKrEg" href="https://www.youtube.com/watch?v=jEBb8HkKrEg"><span aria-hidden="true">▶</span> Ausgabe ansehen</a>
-          <p>YouTube wird erst beim Klick geladen.</p>
-        </div>
-      </div>
-      <div class="links"><a href="#test">Zum Hörtest ↓</a><a href="https://www.youtube.com/watch?v=jEBb8HkKrEg">Video auf YouTube ↗</a></div>
-      <details class="archive">
-        <summary>Alle Ausgaben hier abspielen</summary>
-        <div class="screen" id="archive-player">
-          <div class="screen-action"><a class="play" id="archive-link" href="https://www.youtube.com/playlist?list=PLCHPcXwsj8rk">▶ Playlist abspielen</a></div>
-        </div>
-      </details>
-    </section>
-    <section class="lesson" aria-label="Übungen zur Ausgabe 01">
-      <p class="eyebrow">HÖREN &amp; VERSTEHEN</p>
-      <p>Hör zuerst ohne Untertitel. Pausiere bei 2:40 vor der Auflösung und mach den Hörtest.</p>
-      <details id="test">
-        <summary>Hörtest · 3 Fragen</summary>
-        <form id="quiz">
-          <fieldset data-key="b">
-            <legend>Wie hoch ist der neue Mindestlohn pro Stunde?</legend>
-            <label><input type="radio" name="wage" required value="a"> 13,90 Euro</label>
-            <label><input type="radio" name="wage" value="b"> 14,60 Euro</label>
-            <p hidden>Ab Januar sind es 14,60 Euro brutto pro Stunde. Hör noch einmal ab 0:23.</p>
-          </fieldset>
-          <fieldset data-key="a">
-            <legend>Was kann man bei der Online-Jobsuche speichern?</legend>
-            <label><input type="radio" name="job" required value="a"> Eine Suche und Bewerbungsunterlagen</label>
-            <label><input type="radio" name="job" value="b"> Nur die Telefonnummer der Agentur</label>
-            <p hidden>Beides lässt sich speichern – die Suche und die Unterlagen. Hör noch einmal ab 1:14.</p>
-          </fieldset>
-          <fieldset data-key="b">
-            <legend>Wo gelten die genannten Feuerwerksverbote?</legend>
-            <label><input type="radio" name="place" required value="a"> In ganz Deutschland</label>
-            <label><input type="radio" name="place" value="b"> In bestimmten Bereichen Berlins</label>
-            <p hidden>Die Meldung betrifft bestimmte Zonen in Berlin. Hör noch einmal ab 1:28.</p>
-          </fieldset>
-          <p role="status" id="score" tabindex="-1"></p>
-          <button type="submit">Antworten prüfen</button>
-          <button type="reset" hidden>Noch einmal üben</button>
-        </form>
-        <small>Fortschritt nur in diesem Browser</small><p id="progress"></p>
-        <noscript>Zum Auswerten bitte JavaScript aktivieren oder die Auflösung ab 2:40 anhören.</noscript>
-      </details>
-      <details><summary>Transkript · Mitlesen</summary>
-        <article>
-          
-          <p>Guten Morgen und willkommen bei Falowen Deutsch Aktuell. Heute schauen wir auf drei Themen aus Deutschland: den neuen Mindestlohn, die digitale Jobsuche und die Regeln für Feuerwerk in Berlin. Am Ende testen wir mit drei Fragen, was Sie verstanden haben.</p>
-          <p>Unsere erste Meldung betrifft viele Menschen, die in Deutschland arbeiten. Ab dem ersten Januar zweitausendsiebenundzwanzig steigt der gesetzliche Mindestlohn von dreizehn Euro neunzig auf vierzehn Euro sechzig pro Stunde. Das sind siebzig Cent mehr. Wichtig ist das Wort brutto. Brutto bedeutet: Das Geld ist noch nicht um Steuern oder andere Abzüge reduziert.</p>
-          <p>Auch beim Minijob gibt es eine Änderung. Die monatliche Verdienstgrenze steigt von sechshundertdrei auf sechshundertdreiunddreißig Euro. Hören Sie auf den Unterschied: Der Mindestlohn gilt pro Stunde. Die Grenze für den Minijob gilt pro Monat. Wenn Sie eine Stellenanzeige lesen, prüfen Sie deshalb immer, ob dort vom Stundenlohn oder vom Monatslohn die Rede ist.</p>
-          <p>Jetzt zur Jobsuche. Bei der Bundesagentur für Arbeit können Sie online nach Stellen suchen. Zum Beispiel können Sie einen Beruf und einen Ort eingeben: Verkäuferin in Köln oder Pflegehelfer in Berlin. Sie können eine Suche speichern und sich über neue passende Stellen informieren lassen. Auch Bewerbungsunterlagen lassen sich dort speichern. Das Angebot gibt es bereits. Es ist keine neue Regel ab Januar.</p>
-          <p>Zum Schluss nach Berlin. Dort gibt es zum Jahreswechsel in bestimmten Bereichen Verbotszonen für Feuerwerk. Das bedeutet nicht, dass in ganz Berlin oder in ganz Deutschland dieselben Verbote gelten. Wer an Silvester unterwegs ist, sollte die aktuellen Hinweise der Stadt oder der Polizei für den genauen Ort prüfen. Das Bild hier zeigt ein früheres Silvester in Berlin.</p>
-          <p>Unser Wort des Tages ist der Mindestlohn. Das ist die Untergrenze für den Lohn, die das Gesetz festlegt. Ein Beispielsatz: Ab Januar steigt der Mindestlohn. Achten Sie auf das Verb: steigen. Wir sagen: Der Mindestlohn steigt. Wenn Sie zwei Zahlen nennen, können Sie sagen: Er steigt von dreizehn Euro neunzig auf vierzehn Euro sechzig.</p>
-          <p>Jetzt der Hörtest. Frage eins: Wie hoch ist der neue Mindestlohn pro Stunde? Dreizehn Euro neunzig oder vierzehn Euro sechzig? Frage zwei: Was kann man bei der Online Jobsuche speichern? Denken Sie an eine Funktion, die in der zweiten Meldung genannt wurde. Frage drei: Gilt das Feuerwerksverbot in ganz Deutschland, oder geht es in der Meldung um bestimmte Bereiche in Berlin?</p>
-          <p>Hier sind die Antworten. Erstens: vierzehn Euro sechzig brutto pro Stunde. Zweitens: Man kann zum Beispiel eine Suche oder seine Bewerbungsunterlagen speichern. Drittens: Die Meldung betrifft bestimmte Bereiche in Berlin.</p>
-          <p>Hören Sie sich die Meldungen noch einmal an und fassen Sie eine davon in zwei eigenen Sätzen zusammen. Bis zum nächsten Mal bei Falowen Deutsch Aktuell.</p>
-        </article>
-      </details>
-      <details><summary>Wortschatz · 5 Wörter</summary>
-        <p>Wähle Wörter für My Notes aus. Öffne dann My Notes im gewünschten Kurstag und wähle „Import news words“ im selben Browser.</p>
-        <div id="words">
-          <label><input type="checkbox"><span><strong>der Mindestlohn</strong> – minimum wage<br>Der Mindestlohn steigt im Januar.</span></label>
-          <label><input type="checkbox"><span><strong>brutto</strong> – before deductions<br>Wie viel verdienst du brutto?</span></label>
-          <label><input type="checkbox"><span><strong>die Verdienstgrenze</strong> – earnings limit<br>Die Verdienstgrenze gilt pro Monat.</span></label>
-          <label><input type="checkbox"><span><strong>die Bewerbungsunterlagen</strong> – application documents<br>Ich schicke meine Bewerbungsunterlagen morgen ab.</span></label>
-          <label><input type="checkbox"><span><strong>die Verbotszone</strong> – restricted area<br>Dieser Platz ist eine Verbotszone für Feuerwerk.</span></label>
-        </div>
-        <button id="prepare" type="button" disabled>Für My Notes vormerken</button>
-        <p role="status" id="notice"></p>
-      </details>
-      <details><summary>Sprechen &amp; Schreiben · A1–C1</summary>
-        <label for="level">Dein Übungsniveau</label>
-        <select id="level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
-        <p id="prompt" aria-live="polite">Wo möchtest du arbeiten und warum? Beginne mit „Ich möchte in … arbeiten, weil …“</p>
-        <p>Sprich zuerst frei. Schreibe dann deine Antwort auf und verwende ein Wort aus der Sendung.</p>
-      </details>
-      <details id="sources"><summary>Quellen zur Sendung</summary>
-        <ul>
-          <li><a href="https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/mindestlohn-steigt-zum-ersten-januar-2027.html">Bundesministerium für Arbeit und Soziales · Mindestlohn</a></li>
-          <li><a href="https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/bewerbungstraining/job-finden">Bundesagentur für Arbeit · Jobsuche</a></li>
-          <li><a href="https://www.berlin.de/polizei/aufgaben/praevention/artikel.1375537.php">Polizei Berlin · Silvester</a></li>
-        </ul>
-      </details>
-      <p><a class="text-link" href="/signup?source=deutsch-aktuell">7 Tage kostenlos Deutsch lernen →</a></p>
-    </section>
+  <main>
+    <a class="brand" href="/">Falowen<span>.</span> News</a>
+    <h1 id="edition-title">Mindestlohn, Jobsuche und Silvester</h1>
+    <div id="player">
+      <a id="load-player" href="https://www.youtube.com/watch?v=jEBb8HkKrEg" aria-label="Video abspielen">
+        <img src="https://i.ytimg.com/vi/jEBb8HkKrEg/hqdefault.jpg" alt="">
+        <span aria-hidden="true">▶</span>
+      </a>
+    </div>
   </main>
-  <footer class="wrap"><a class="brand" href="/">Falowen<span>.</span></a><p>Ein Lernangebot der Learn Language Education Academy.</p></footer>
 </body>
 </html>

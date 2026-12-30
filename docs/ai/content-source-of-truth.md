@@ -333,10 +333,8 @@ startup recovery. Sign-in, signup, Campus and subdomain routes keep their
 existing HTML and behavior; there is no domain migration or new service.
 
 ### Deutsch Aktuell
-The daily public YouTube workflow (05:17 UTC or manual dispatch) uses the same verified channel feed as the video catalogue. Include “Deutsch Aktuell” in the title or #FalowenNews in the public description. Put the original German script on a new line starting with “Transkript:” and finish with a new line starting with “Quellen:” or “Links:” before further metadata. The description is public. Use complete sentences with distinct German nouns. No API keys or caption downloads. Only recent entries in the feed can be discovered or refreshed.
+Include “Deutsch Aktuell” in the public YouTube title. The news page shows the newest matching title and video from the existing public video catalogue, with the first edition as a fallback. The general catalogue refreshes daily. Any exercise belongs in the recording. The news page has no separate sync, answer storage, scores or notebook import.
 
-The build writes web/public/deutsch-aktuell/episodes.json. The news page defaults to the newest synced edition and retains older ones via ?episode=VIDEO_ID. The launch edition jEBb8HkKrEg is hand-authored. Later editions use three listening gaps if at least three suitable sentences are found, up to five context words and speaking prompts. Missing scripts keep the video available without a quiz. Add IDs to web/video-library-exclusions.json to remove synced entries outside the feed. The workflow commits changed files to main using the existing video publishing process. Check the deployed revision separately.
+German learner Home ends with a local weekday practice prompt and the Falowen News link. The prompt stores no answers. On phones, Campus groups secondary destinations under More, respecting section access. The Course Book keeps the level picker, assignment action and expandable progress.
 
-Run node --test scripts/syncPublicYouTubeVideos.test.mjs web/scripts/deutsch-aktuell.test.mjs. Self-practice scores and UTC streaks are browser-local per episode. Only public vocabulary examples are staged for My Notes. The learner chooses a day and saves the editable draft through the existing notebook.
-
-The German learner dashboard features one Falowen News card below the learning spaces. The daily sync writes only the featured ID, title and publication date to web/src/data/newsHeadline.json. The card opens the lesson and marks editions less than seven days old as Neu. Learning Companion stays in the workbook.
+Run node --test scripts/syncPublicYouTubeVideos.test.mjs web/scripts/deutsch-aktuell.test.mjs.

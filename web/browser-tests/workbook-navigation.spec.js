@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("phone lesson tabs fit their cards and Study Buddy clears both campus rows", async ({ page }) => {
+test("phone lesson tabs fit their cards and Study Buddy clears the single campus row", async ({ page }) => {
   await page.goto("/browser-tests/workbook-navigation.html");
   await expect(page.locator(".lesson-activity-primary")).toHaveCount(4);
   for (const width of [320, 360, 375, 390, 430]) {
@@ -13,7 +13,18 @@ test("phone lesson tabs fit their cards and Study Buddy clears both campus rows"
     await expect(launcher).toBeVisible();
     const box = await launcher.boundingBox();
     expect(box.height, "launcher height at " + width).toBe(44);
-    expect(box.width).toBeLessThan(width / 2);
+    expect(box.width).toBe(44);
+    const nav = page.locator(".campus-mobile-bottom-nav");
+    const buttons = nav.getByRole("button");
+    await expect(buttons).toHaveCount(5);
+    expect(await buttons.evaluateAll(nodes => new Set(nodes.map(node => node.offsetTop)).size)).toBe(1);
+    await nav.getByRole("button", { name: "More" }).click();
+    const sheet = page.getByRole("dialog", { name: "More campus options" });
+    for (const name of ["Exams Room", "Attendance", "Vocab", "Books", "Account", "Falowen Home"]) {
+      await expect(sheet.getByRole("button", { name })).toBeVisible();
+    }
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
     expect(box.x + box.width).toBeLessThanOrEqual(width);
     const failures = await page.evaluate(() => {
       const errors = [];

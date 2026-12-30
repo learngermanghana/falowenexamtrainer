@@ -352,6 +352,7 @@
   cursor: pointer;
 }
 
+.study-buddy-icon { display: none; }
 .study-buddy-reopen {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
@@ -377,20 +378,28 @@
      fixed insets. Bound only the closed launcher, never the chat panel. */
   body > button.study-buddy-reopen {
     box-sizing: border-box !important;
-    width: fit-content !important;
+    width: 44px !important;
     min-width: 44px !important;
     max-width: calc(100vw - 32px) !important;
     height: 44px !important;
     min-height: 44px !important;
     max-height: 44px !important;
-    padding: 0 14px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center;
+    border-radius: 50% !important;
+    font-size: 0 !important;
     margin: 0 !important;
     line-height: 1.2;
     white-space: nowrap;
   }
 
-  /* A dragged launcher already has its own inline top and left. */
-  body > button.study-buddy-reopen:not([style*="top:"]) {
+  body > button.study-buddy-reopen .study-buddy-label,
+  body > button.study-buddy-reopen::after { display: none; }
+  body > button.study-buddy-reopen .study-buddy-icon { display: block; pointer-events: none; }
+
+  /* Browsers may serialize a dragged launcher’s four inline offsets as inset. */
+  body > button.study-buddy-reopen:not([data-positioned]):not([style*="top:"]):not([style*="inset:"]) {
     top: auto !important;
     left: auto !important;
   }
