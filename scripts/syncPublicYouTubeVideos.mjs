@@ -6,7 +6,7 @@
  * Optional: YOUTUBE_CHANNEL_ID=UC... or VIDEO_FEED_FIXTURE=/path/feed.xml (tests).
  * A failed fetch leaves the published catalogue untouched.
  */
-import { syncNews } from './newsEpisodes.mjs';
+import { syncNews, headline } from './newsEpisodes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -214,6 +214,11 @@ export async function sync({ feedXml, channelHtml, channelId, fetchImpl = fetch,
   const videos = [...merged.values()].sort((a, b) => b.published.localeCompare(a.published) || a.id.localeCompare(b.id));
   const data = { channelId: id, channelUrl, videos };
   let changed = syncNews(parseFeed(source, id, true), excluded, outputRoot);
+  if (outputRoot === publicRoot) {
+    const editions = JSON.parse(fs.readFileSync(path.join(publicRoot, 'deutsch-aktuell', 'episodes.json'), 'utf8'));
+    const headlinePath = path.join(repoRoot, 'web', 'src', 'data', 'newsHeadline.json');
+    if (saveIfChanged(headlinePath, JSON.stringify(headline(editions), null, 2) + '\n')) changed++;
+  }
   if (saveIfChanged(path.join(dir, 'catalog.json'), JSON.stringify(data, null, 2) + '\n')) changed++;
   if (saveIfChanged(path.join(dir, 'index.html'), libraryPage(videos))) changed++;
   if (saveIfChanged(path.join(outputRoot, 'sitemap-videos.xml'), videoSitemap(videos))) changed++;

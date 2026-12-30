@@ -19,6 +19,13 @@ export function exercises(script) {
   return [...words].map(([word,line])=>({word,line}));
 }
 
+export function headline(entries) {
+  const {id,title,published} = entries[0] || {
+    id: first, title: 'Mindestlohn, Jobsuche und Silvester', published: '2026-12-30',
+  };
+  return {id,title,published};
+}
+
 export function syncNews(entries, excluded, root) {
   const dir = path.join(root,'deutsch-aktuell');
   const file = path.join(dir,'episodes.json');

@@ -14,6 +14,7 @@ import SwahiliHomeProgress from "./SwahiliHomeProgress";
 import TrialCountdownBanner from "./TrialCountdownBanner";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { PrimaryActionBar, SectionHeader } from "./ui";
+import newsHeadline from "../data/newsHeadline.json";
 import "./GeneralHome.css";
 import { formatCurrency } from "../lib/formatters";
 import LegalFooter from "./LegalFooter";
@@ -75,6 +76,30 @@ const WelcomeHero = ({ studentProfile, className = "", classId = "", onViewClass
         </section>
       )}
     </div>
+  );
+};
+
+const HomeNews = () => {
+  const age = Date.now() - Date.parse(newsHeadline.published);
+  return (
+    <a className="fh-news" href="/deutsch-aktuell">
+      <div className="fh-news__media" aria-hidden="true">
+        <img loading="lazy" referrerPolicy="no-referrer" alt=""
+          src={`https://i.ytimg.com/vi/${newsHeadline.id}/hqdefault.jpg`}
+          onError={event => { event.currentTarget.hidden = true; }} />
+        <span className="fh-news__play" />
+      </div>
+      <div className="fh-news__body">
+        <div className="fh-news__brand">
+          <span className="fh-news__logo" aria-hidden="true">F<span>.</span></span>
+          Falowen News
+          {age >= 0 && age < 7 * 86400000 && <span className="fh-news__new">Neu</span>}
+        </div>
+        <div className="fh-news__series">Deutsch Aktuell · A2–B1</div>
+        <h3>{newsHeadline.title}</h3>
+        <span className="fh-news__action">Hören &amp; üben <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   );
 };
 
@@ -153,17 +178,7 @@ const QuickMainAccess = ({ t, openCampus, openExamsRoom, openClassMembers, isSwa
       )}
     </div>
     {!isSwahili && (
-      <section className="falowen-home-companion">
-        <div>
-          <span className="falowen-home-companion__eyebrow">{t("homeAccess.studyWithAi")}</span>
-          <h3>Falowen Learning Companion</h3>
-          <p>{t("homeAccess.companionDescription")}</p>
-        </div>
-        <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ae7660094648191b3f39f11008ade2a"
-           target="_blank" rel="noopener noreferrer">
-          {t("homeAccess.connectChatgpt")} <span aria-hidden="true">→</span>
-        </a>
-      </section>
+      <HomeNews />
     )}
   </section>
 );
@@ -328,7 +343,7 @@ const GeneralHome = ({
 
   // The same Falowen cards and actions serve both programmes. Do not mount
   // German exam preparation, German score metrics, German music, or the German
-  // ChatGPT companion for a Kiswahili student.
+  // news lesson for a Kiswahili student.
   if (isSwahiliCampus) {
     return (
       <div className="falowen-home-dashboard falowen-home-dashboard--swahili">
@@ -394,11 +409,6 @@ const GeneralHome = ({
       ) : null}
 
       <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={openExamsRoom} />
-      <a href="/deutsch-aktuell" style={{ ...styles.card, display: "grid", gap: 6, color: "inherit", textDecoration: "none" }}>
-        <strong>Falowen News · Deutsch Aktuell</strong>
-        <span>Neueste Ausgabe · A2–B1</span>
-        <span style={{ textDecoration: "underline" }}>Hören &amp; üben →</span>
-      </a>
       {examOnly && <section style={styles.card}><h3>Exam preparation access</h3><p>Explore Campus Day 1 and browse your exam room. Subscribe when you are ready to unlock more practice.</p><button style={styles.secondaryButton} onClick={() => navigate("/mock/payment")}>Payment options</button></section>}
 
       {!examOnly && <div className="falowen-home-section-break falowen-home-section-break--metrics">

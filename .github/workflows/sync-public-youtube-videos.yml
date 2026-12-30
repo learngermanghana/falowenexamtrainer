@@ -47,7 +47,7 @@ jobs:
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
-          git add web/public/deutsch-aktuell/episodes.json web/public/videos web/public/sitemap-videos.xml
+          git add web/src/data/newsHeadline.json web/public/deutsch-aktuell/episodes.json web/public/videos web/public/sitemap-videos.xml
           if git diff --cached --quiet; then
             echo "No video changes. No commit or Vercel deployment needed."
             exit 0

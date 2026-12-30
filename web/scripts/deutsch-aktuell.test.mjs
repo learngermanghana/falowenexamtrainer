@@ -80,3 +80,17 @@ test('edition 01 scores attempts independently and transfers only selected vocab
   assert.ok(read('../src/components/RevisionNotes.jsx').includes('falowen:news:selection'));
   assert.ok(read('../src/components/GeneralHome.js').includes('href="/deutsch-aktuell"'));
 });
+
+test('German Home shows one news card, with only the current episode metadata', async () => {
+  const { headline } = await import('../../scripts/newsEpisodes.mjs');
+  const home = read('../src/components/GeneralHome.js');
+  assert.match(home, /!isSwahili && \(\s*<HomeNews \/>/);
+  assert.equal(home.match(/<HomeNews \/>/g)?.length, 1);
+  assert.doesNotMatch(home, /falowen-home-companion|chatgpt\.com\/plugins/);
+  assert.match(home, /newsHeadline\.id/);
+  assert.match(home, /newsHeadline\.title/);
+  const editions = JSON.parse(read('../public/deutsch-aktuell/episodes.json'));
+  assert.deepEqual(JSON.parse(read('../src/data/newsHeadline.json')),headline(editions));
+  const next = {id:'abcde123456',title:'Neue Ausgabe',published:'2027-01-01'};
+  assert.deepEqual(headline([{...next,transcript:'Not bundled'},headline([])]), next);
+});
