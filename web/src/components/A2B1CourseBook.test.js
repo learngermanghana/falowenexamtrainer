@@ -86,7 +86,10 @@ describe("A2 and B1 course books", () => {
     const responsiveCss = fs.readFileSync(path.join(process.cwd(), "src/components/CourseTabResponsive.css"), "utf8");
 
     expect(courseTabSource).toContain('normalizedSelectedCourseLevel === "A2" || normalizedSelectedCourseLevel === "B1"');
-    expect(courseTabSource).toContain('className="course-book-mobile-actions"');
+    expect(courseTabSource).not.toContain('className="course-book-mobile-actions"');
+    expect(courseTabSource).not.toContain('className="course-book-submit-secondary"');
+    expect(courseTabSource).not.toContain('className="course-book-floating-submit"');
+    expect(courseTabSource).toContain("nextLesson && openLesson(nextLesson)");
     expect(courseTabSource).toContain('className="course-book-submit-sheet"');
     expect(courseTabSource).toContain('className="course-book-week"');
     expect(courseTabSource).toContain("data-timed-phase-intro");

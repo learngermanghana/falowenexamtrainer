@@ -84,8 +84,8 @@ const compactParticipationCard = `        <StatCard
 // Avoid duplicating the current compact injection if a local patch chain is run twice.
 source = source.replace(compactParticipationCard, "");
 replaceOnce(
-  '        <StatCard\n          label={t("homeMetrics.nextRecommendation.label")}',
-  `${compactParticipationCard}        <StatCard\n          label={t("homeMetrics.nextRecommendation.label")}`,
+  '        <StatCard\n          label={t("homeMetrics.missed.label")}',
+  `${compactParticipationCard}        <StatCard\n          label={t("homeMetrics.missed.label")}`,
   "compact Home participation card",
 );
 

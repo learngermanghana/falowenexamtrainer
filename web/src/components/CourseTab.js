@@ -1053,11 +1053,6 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>
                   Continue learning
                 </button>
-                {canShowCourseSubmit ? (
-                  <button type="button" style={{ ...styles.secondaryButton, background: "rgba(255,255,255,0.95)", fontWeight: 800 }} onClick={() => setCourseSubmitOpen(true)}>
-                    Submit work
-                  </button>
-                ) : null}
               </div>
             </div>
 
@@ -1140,20 +1135,6 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
           <div data-course-book-subscribe="true" style={{ display: "flex", justifyContent: "flex-end" }}>
             <YouTubeSubscribeButton label={t("courseBookUi.youtube", { defaultValue: "Subscribe on YouTube" })} />
           </div>
-
-          {canShowCourseSubmit ? (
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={courseSubmitOpen}
-              onClick={() => setCourseSubmitOpen(true)}
-              className="course-book-floating-submit"
-              style={courseBookStyles.floatingSubmitButton}
-            >
-              <span style={{ fontSize: 18 }} aria-hidden="true">✍️</span>
-              <span>Submit</span>
-            </button>
-          ) : null}
 
           {canShowCourseSubmit && courseSubmitOpen ? (
             <div role="dialog" aria-modal="true" aria-label={t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })} style={courseBookStyles.submitOverlay}>
@@ -1471,16 +1452,6 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             />
           ) : null}
 
-          {usesSharedA2B1Design ? (
-            <nav className="course-book-mobile-actions" aria-label="Course Book actions">
-              <button type="button" disabled={!nextLesson} onClick={() => nextLesson && openLesson(nextLesson)}>
-                Continue
-              </button>
-              <button type="button" onClick={() => setCourseSubmitOpen(true)}>
-                Submit
-              </button>
-            </nav>
-          ) : null}
         </>
       ) : null}
     </div>
