@@ -9,6 +9,12 @@ test("phone lesson tabs fit their cards and Study Buddy clears both campus rows"
       const nav = document.querySelector(".campus-mobile-bottom-nav");
       return nav.getBoundingClientRect().top - document.querySelector(".study-buddy-reopen").getBoundingClientRect().bottom;
     })).toBeGreaterThanOrEqual(8);
+    const launcher = page.locator(".study-buddy-reopen");
+    await expect(launcher).toBeVisible();
+    const box = await launcher.boundingBox();
+    expect(box.height, "launcher height at " + width).toBe(44);
+    expect(box.width).toBeLessThan(width / 2);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
     const failures = await page.evaluate(() => {
       const errors = [];
       for (const row of document.querySelectorAll('.lesson-activity-row, [role="tablist"], .campus-mobile-bottom-nav')) {
@@ -88,3 +94,22 @@ for (const level of ["A2", "B1"]) {
     await expect(page.getByRole("region", { name: "Lesson overview" })).toBeVisible();
   });
 }
+
+test("Study Buddy stays compact under page button rules and retains a dragged position", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/browser-tests/workbook-navigation.html");
+  const launcher = page.locator(".study-buddy-reopen");
+  const nav = page.locator(".campus-mobile-bottom-nav");
+  await expect(nav).toBeVisible();
+  await page.addStyleTag({ content: "body > button { height: 40vh; min-height: 30vh; width: 100%; top: 35vh; }" });
+  const initial = await launcher.boundingBox();
+  const bottomNav = await nav.boundingBox();
+  expect(initial.height).toBe(44);
+  expect(initial.width).toBeLessThan(180);
+  expect(bottomNav.y - initial.y - initial.height).toBeGreaterThanOrEqual(8);
+  expect(bottomNav.y - initial.y - initial.height).toBeLessThanOrEqual(12);
+  await launcher.evaluate(button => Object.assign(button.style, {
+    top: "120px", left: "20px", right: "auto", bottom: "auto",
+  }));
+  expect(await launcher.boundingBox()).toMatchObject({ x: 20, y: 120, height: 44 });
+});
