@@ -15,7 +15,9 @@ describe("canonical course completion wiring", () => {
     expect(generalHome).not.toContain("Course access and navigation");
     expect(generalHome).not.toContain("CompactCourseGuide");
     expect(generalHome).toContain("<QuickMainAccess");
-    expect(generalHome).toContain("<HomeMetrics");
+    expect(generalHome).not.toContain("<HomeMetrics");
+    expect(read("CourseTab.js")).toContain("<CourseProgressSnapshot");
+    expect(read("CourseTab.js")).toContain("<CourseMetrics");
     expect(generalHome).toContain("<ClassCalendarCard");
   });
 

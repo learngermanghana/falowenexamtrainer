@@ -41,10 +41,6 @@
 }
 
 @media (max-width: 640px) {
-  .app-shell:has(.campus-mobile-bottom-nav--two-rows) {
-    --campus-extra-nav-height: 52px;
-  }
-
   .campus-primary-nav {
     display: none;
   }
@@ -107,6 +103,33 @@
   /* The launcher may also have a user-saved inline position. */
   body:has(.campus-mobile-bottom-nav) .study-buddy-reopen:not([style*="top:"]),
   body:has(.campus-mobile-bottom-nav) .study-buddy-bar.is-collapsed {
-    bottom: calc(var(--campus-nav-height, 116px) + 10px) !important;
+    bottom: calc(var(--campus-nav-height, 64px) + 10px) !important;
   }
 }
+
+.campus-more {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  color-scheme: light dark;
+  background: Canvas;
+  color: CanvasText;
+  overscroll-behavior: contain;
+}
+.campus-more::backdrop { background: rgb(15 23 42 / 55%); }
+.campus-more > div { padding: 8px 16px max(16px, env(safe-area-inset-bottom)); }
+.campus-more header { display: flex; justify-content: space-between; align-items: center; }
+.campus-more header button { width: auto; min-height: 44px; border: none; background: transparent; color: inherit; }
+.campus-more__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.campus-more__items button {
+  min-height: 64px;
+  font-size: 14px;
+  color: inherit;
+  border: 1px solid #94a3b866;
+}
+.campus-more__items button.is-active { background: #1d4ed8; color: white; }

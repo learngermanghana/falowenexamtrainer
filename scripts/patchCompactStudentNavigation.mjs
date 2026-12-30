@@ -256,9 +256,19 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
 
   const compactCourseHero = `          <section className="course-book-hero course-book-hero--compact" data-compact-course-hero="true" style={courseBookStyles.hero}>
             <div data-a1-coursebook-hero-header="true" style={courseBookStyles.heroHeader}>
-              <div className="course-book-hero-copy">
+              <div className="course-book-hero-copy" style={{ flex: "1 1 320px", minWidth: 0 }}>
                 <p style={courseBookStyles.heroEyebrow}>{t("courseBookUi.course", { defaultValue: "{{level}} course", level: selectedCourseLevel || "" }).trim()}</p>
-                <h2 style={courseBookStyles.heroTitle}>{t("courseBookUi.title", { defaultValue: "Course Book" })}</h2>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                  <h2 style={courseBookStyles.heroTitle}>{t("courseBookUi.title", { defaultValue: "Course Book" })}</h2>
+                  <label className="course-book-level-picker" style={{ display: "grid", gap: 3 }}>
+                    <span style={{ color: "#475569", fontSize: 11, fontWeight: 800 }}>{t("courseBookUi.level", { defaultValue: "Level" })}</span>
+                    <select style={courseBookStyles.heroSelect} value={selectedCourseLevel} onChange={(e) => setSelectedCourseLevel(e.target.value)}>
+                      {levels.map((level) => (
+                        <option key={level} value={level}>{level}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
                 <p style={courseBookStyles.heroText}>
                   {nextLesson ? (
                     <>{t("courseBookUi.next", { defaultValue: "Next:" })} <strong>{getCourseBookDayLabel(nextLesson, dayTaskCounts, t)} · {nextLessonTitle}</strong></>
@@ -271,14 +281,6 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
               </div>
 
               <div data-a1-coursebook-hero-actions="true" className="course-book-hero-actions" style={courseBookStyles.heroActions}>
-                <label className="course-book-level-picker" style={{ display: "grid", gap: 3 }}>
-                  <span style={{ color: "#475569", fontSize: 11, fontWeight: 800 }}>{t("courseBookUi.level", { defaultValue: "Level" })}</span>
-                  <select style={courseBookStyles.heroSelect} value={selectedCourseLevel} onChange={(e) => setSelectedCourseLevel(e.target.value)}>
-                    {levels.map((level) => (
-                      <option key={level} value={level}>{level}</option>
-                    ))}
-                  </select>
-                </label>
                 <button
                   type="button"
                   className="course-book-continue-button"
@@ -604,7 +606,7 @@ ${appCssMarker}
   .course-book-hero--compact .course-book-hero-actions {
     width: 100%;
     display: grid !important;
-    grid-template-columns: minmax(82px, 0.7fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr);
     justify-content: stretch !important;
   }
 
@@ -640,19 +642,6 @@ if (!studyBuddyCss.includes(studyBuddyCssMarker)) {
 
 ${studyBuddyCssMarker}
 @media (max-width: 640px) {
-  .study-buddy-reopen {
-    left: 12px;
-    right: auto;
-    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
-    min-height: 44px;
-    padding: 8px 12px;
-  }
-
-  .study-buddy-reopen::after {
-    content: "Study Buddy";
-    font-size: 12px;
-  }
-
   .study-buddy-bar {
     bottom: calc(74px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom));
   }

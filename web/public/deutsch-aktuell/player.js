@@ -1,35 +1,35 @@
 (() => {
-  function bind(link, player) {
-    if (!link || !player) return;
+  const link = document.getElementById('load-player');
+  const player = document.getElementById('player');
+  const title = document.getElementById('edition-title');
+  let started = false;
 
-    link.addEventListener('click', (event) => {
-      // Preserve ordinary link behavior when opening YouTube in a new tab.
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      const list = new URL(link.href).searchParams.get('list');
-      const video = link.dataset?.video;
-      if (!video && (!list || !/^PL[A-Za-z0-9_-]+$/.test(list))) return;
-      if (video && !/^[a-zA-Z0-9_-]{11}$/.test(video)) return;
-      event.preventDefault();
-      const frame = document.createElement('iframe');
-      const embed = new URL('https://www.youtube-nocookie.com/embed/videoseries');
-      if (video) embed.pathname = '/embed/' + video;
-      else {
-        embed.searchParams.set('listType', 'playlist');
-        embed.searchParams.set('list', list);
-      }
-      embed.searchParams.set('autoplay', '1');
-      frame.src = embed.href;
-      frame.title = 'Falowen Deutsch Aktuell – YouTube-Playlist';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.replaceChildren(frame);
-      frame.focus();
-    });
-  }
-  const activate = () => bind(document.getElementById('load-player'), document.getElementById('playlist-player'));
-  if (globalThis.newsReady) globalThis.newsReady.then(activate);
-  else activate();
-  const archive = document.getElementById('archive-link');
-  if (archive?.href) bind(archive, document.getElementById('archive-player'));
+  // Reuse the public video library. Never replace a video after playback starts.
+  fetch('/videos/catalog.json')
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      const latest = data?.videos?.find(video =>
+        /^[A-Za-z0-9_-]{11}$/.test(video.id) && /\bDeutsch Aktuell\b/i.test(video.title));
+      if (!latest || started) return;
+      link.href = 'https://www.youtube.com/watch?v=' + latest.id;
+      link.querySelector('img').src = 'https://i.ytimg.com/vi/' + latest.id + '/hqdefault.jpg';
+      title.textContent = latest.title;
+    })
+    .catch(() => {}); // The original video remains playable without the catalogue.
+
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const id = new URL(link.href).searchParams.get('v');
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    event.preventDefault();
+    started = true;
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    frame.title = title.textContent;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(frame);
+    frame.focus();
+  });
 })();

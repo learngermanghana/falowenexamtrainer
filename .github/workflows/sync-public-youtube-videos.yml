@@ -9,8 +9,6 @@ on:
     paths:
       - 'scripts/syncPublicYouTubeVideos.mjs'
       - 'scripts/syncPublicYouTubeVideos.test.mjs'
-      - 'scripts/newsEpisodes.mjs'
-      - 'web/public/deutsch-aktuell/**'
       - 'web/video-library-exclusions.json'
       - '.github/workflows/sync-public-youtube-videos.yml'
 
@@ -35,7 +33,7 @@ jobs:
           node-version: '22'
 
       - name: Verify static video generation
-        run: node --test scripts/syncPublicYouTubeVideos.test.mjs web/scripts/deutsch-aktuell.test.mjs
+        run: node --test scripts/syncPublicYouTubeVideos.test.mjs
 
       - name: Sync public videos (no YouTube API key or serverless calls)
         if: github.event_name != 'pull_request'
@@ -47,7 +45,7 @@ jobs:
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
-          git add web/src/data/newsHeadline.json web/public/deutsch-aktuell/episodes.json web/public/videos web/public/sitemap-videos.xml
+          git add web/public/videos web/public/sitemap-videos.xml
           if git diff --cached --quiet; then
             echo "No video changes. No commit or Vercel deployment needed."
             exit 0

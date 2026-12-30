@@ -41,7 +41,7 @@ Campus routes require a Falowen account and may redirect a learner who has not y
 
 For a signed-in learner, use the **current visible navigation labels** when giving directions.
 
-- **Campus navigation:** The desktop and mobile menu lists Course Book, Music, Games, Results, Attendance, Vocab, Books, Account and Falowen Home in that order, subject to account access.
+- **Campus navigation:** On phones use Course Book, Music, Games, Results and More. Open More for Exams Room, Attendance, Vocab, Books, Account and Falowen Home. On desktop these appear directly. Options depend on account access.
 - **Class Members:** Open it from Falowen Home, beside Campus and Exams Room, when class access is available.
 - **Course Book:** tap or click **Course Book** to open https://www.falowen.app/campus/course.
 - In the assigned German A1–B1 Course Book, expand **Progress snapshot** below the summary to review attendance, missed tasks, failed work, weekly activity and class participation.
@@ -532,4 +532,4 @@ Use https://www.falowen.app/teach to apply to join the teaching network. On the 
 
 ## Falowen News · Deutsch Aktuell
 
-Open https://www.falowen.app/deutsch-aktuell for A2–B1 listening, a transcript, a practice quiz and speaking prompts. The score and practice streak belong to this browser and do not affect grades. Select vocabulary, choose “Für My Notes vormerken”, then open your course day’s My Notes in the same browser. Choose “Import news words”, review the draft and select “Save note”. The latest selection replaces the previous selection on that browser.
+Open https://www.falowen.app/deutsch-aktuell to watch Falowen News on YouTube.
