@@ -335,6 +335,17 @@ export const LessonResourcesHub = ({ lesson, hideVideoUrls = [], falowenRadio = 
           />
         ) : null}
 
+        {["A2", "B1"].includes(normalizeLevel(lesson?.level)) ? (
+          <LessonResourceCard
+            number={nextNumber()}
+            icon="🗞️"
+            title="Falowen Deutsch Aktuell"
+            description="Practise listening to short news stories in simple German, with captions and a quiz."
+            actionLabel="Open Deutsch Aktuell"
+            url="/deutsch-aktuell"
+          />
+        ) : null}
+
         {lessonResources.map((resource, index) => {
           const chapterLabel = resource.chapter
             ? `Kapitel ${resource.chapter}`

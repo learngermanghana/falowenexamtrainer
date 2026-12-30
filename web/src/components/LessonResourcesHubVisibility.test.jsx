@@ -45,6 +45,15 @@ describe("LessonResourcesHub visibility", () => {
     expect(source).not.toContain("falowenRadio={");
   });
 
+  test("offers the public Deutsch Aktuell page in A2 and B1 resources only", () => {
+    const { rerender } = render(<LessonResourcesHub lesson={lesson} />);
+    expect(screen.getByRole("link", { name: /open deutsch aktuell/i })).toHaveAttribute("href", "/deutsch-aktuell");
+    rerender(<LessonResourcesHub lesson={{ ...lesson, level: "B1" }} />);
+    expect(screen.getByRole("link", { name: /open deutsch aktuell/i })).toBeInTheDocument();
+    rerender(<LessonResourcesHub lesson={{ ...lesson, level: "A1" }} />);
+    expect(screen.queryByRole("link", { name: /open deutsch aktuell/i })).not.toBeInTheDocument();
+  });
+
   test("keeps grammar books visible outside A1-B1", () => {
     render(<LessonResourcesHub lesson={{ ...lesson, level: "C1" }} />);
 
