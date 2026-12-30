@@ -36,7 +36,7 @@ if (!services.includes("<CourseBookPriorityLayoutService />")) {
   throw new Error("Course Book layout-only priority service is missing.");
 }
 const hasPinnedClassCalendar = (home.match(/initialClassId=\{preferredClassId\}/g) || []).length === 2;
-const hasScheduleAccess = home.includes("onViewClassSchedule={openFullClassSchedule}") && home.includes("<WelcomeHero") && home.includes("<HomeMetrics") && !home.includes("<HomepageHighlights");
+const hasScheduleAccess = home.includes("onViewClassSchedule={openFullClassSchedule}") && home.includes("<WelcomeHero") && home.includes("<QuickMainAccess") && !home.includes("<HomepageHighlights");
 if (!hasScheduleAccess && !hasPinnedClassCalendar && !home.includes("<HomepageHighlights") && !home.includes("<HomeNextClassCard className={preferredClass}")) {
   throw new Error("Homepage next-class card is missing.");
 }

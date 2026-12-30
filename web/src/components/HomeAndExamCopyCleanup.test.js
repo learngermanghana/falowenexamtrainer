@@ -17,7 +17,7 @@ describe("homepage and Exams Room student-facing cleanup", () => {
   const writingSource = readSource("components/WritingPage.js");
   const footerSource = readSource("components/LegalFooter.js");
 
-  test("normal homepage ends after Home Metrics and the footer", () => {
+  test("normal homepage keeps class access and a compact footer", () => {
     expect(swahiliStart).toBeGreaterThan(0);
     expect(germanStart).toBeGreaterThan(swahiliStart);
     expect(homeSource).not.toContain("<HomepageHighlights");
@@ -57,7 +57,7 @@ describe("homepage and Exams Room student-facing cleanup", () => {
     expect(homeSource).toContain("<QuickMainAccess");
     expect(homeSource).not.toContain("<FirstLessonGuide");
     expect(homeSource).not.toContain("<HomepageHighlights");
-    expect(homeSource).toContain("<HomeMetrics");
+    expect(homeSource).not.toContain("<HomeMetrics");
     expect(homeSource).toContain("<ClassCalendarCard");
     expect(homeSource).toContain("onOpenAccount={openAccount}");
     expect(homeSource).toContain("onViewClassSchedule={openFullClassSchedule}");

@@ -17,11 +17,11 @@ const dashboardSource = source.slice(source.lastIndexOf("  return ("));
 const hasCleanHome = !dashboardSource.includes("<HomepageHighlights") &&
   !dashboardSource.includes("<ClassCalendarCard") &&
   dashboardSource.includes("<QuickMainAccess") &&
-  dashboardSource.indexOf("<HomeMetrics") > dashboardSource.indexOf("<QuickMainAccess") &&
-  dashboardSource.indexOf("<LegalFooter") > dashboardSource.indexOf("<HomeMetrics") &&
+  !dashboardSource.includes("<HomeMetrics") &&
+  dashboardSource.indexOf("<LegalFooter") > dashboardSource.indexOf("<QuickMainAccess") &&
   source.includes("onViewClassSchedule={openFullClassSchedule}");
 if (hasCleanHome) {
-  console.log("Falowen Home retains schedule access and ends at Home Metrics without Highlights.");
+  console.log("Falowen Home retains schedule access and keeps progress in Course Book.");
 } else if (hasHomepageHighlights) {
   const dashboard = source.slice(source.lastIndexOf("  return ("));
   const highlightsIndex = dashboard.indexOf("<HomepageHighlights");
