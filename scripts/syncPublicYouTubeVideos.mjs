@@ -6,6 +6,7 @@
  * Optional: YOUTUBE_CHANNEL_ID=UC... or VIDEO_FEED_FIXTURE=/path/feed.xml (tests).
  * A failed fetch leaves the published catalogue untouched.
  */
+import { syncNews, headline } from './newsEpisodes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +52,7 @@ export function channelIdFromHtml(markup) {
   return match ? match[1] : '';
 }
 
-export function parseFeed(feed, channelId = '') {
+export function parseFeed(feed, channelId = '', full = false) {
   // YouTube's Atom feed header can omit the UC prefix; entry IDs usually include it.
   const normalizeChannelId = value => /^[A-Za-z0-9_-]{22}$/.test(value) ? 'UC' + value : value;
   const header = String(feed).split(/<entry\b/i, 1)[0];
@@ -65,7 +66,7 @@ export function parseFeed(feed, channelId = '') {
     const id = tag(xml, 'yt:videoId');
     const title = tag(xml, 'title').replace(/\s+/g, ' ').trim().slice(0, 180);
     const published = tag(xml, 'published');
-    const description = tag(xml, 'media:description').replace(/\s+/g, ' ').trim().slice(0, 280);
+    const description = full ? tag(xml, 'media:description') : tag(xml, 'media:description').replace(/\s+/g, ' ').trim().slice(0, 280);
     return { id, title, published, description };
   }).filter(v => validId.test(v.id) && v.title && Number.isFinite(Date.parse(v.published)));
 }
@@ -212,7 +213,12 @@ export async function sync({ feedXml, channelHtml, channelId, fetchImpl = fetch,
   }
   const videos = [...merged.values()].sort((a, b) => b.published.localeCompare(a.published) || a.id.localeCompare(b.id));
   const data = { channelId: id, channelUrl, videos };
-  let changed = 0;
+  let changed = syncNews(parseFeed(source, id, true), excluded, outputRoot);
+  if (outputRoot === publicRoot) {
+    const editions = JSON.parse(fs.readFileSync(path.join(publicRoot, 'deutsch-aktuell', 'episodes.json'), 'utf8'));
+    const headlinePath = path.join(repoRoot, 'web', 'src', 'data', 'newsHeadline.json');
+    if (saveIfChanged(headlinePath, JSON.stringify(headline(editions), null, 2) + '\n')) changed++;
+  }
   if (saveIfChanged(path.join(dir, 'catalog.json'), JSON.stringify(data, null, 2) + '\n')) changed++;
   if (saveIfChanged(path.join(dir, 'index.html'), libraryPage(videos))) changed++;
   if (saveIfChanged(path.join(outputRoot, 'sitemap-videos.xml'), videoSitemap(videos))) changed++;

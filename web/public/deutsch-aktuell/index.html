@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://www.falowen.app/deutsch-aktuell">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/deutsch-aktuell/news.css">
+  <script src="/deutsch-aktuell/editions.js" defer></script>
   <script src="/deutsch-aktuell/player.js" defer></script>
   <script src="/deutsch-aktuell/lesson.js" defer></script>
 </head>
@@ -29,6 +30,7 @@
         <p>Was passiert in der deutschsprachigen Welt? Hör kurze Nachrichten aus Deutschland, Österreich, der Schweiz und weiteren deutschsprachigen Regionen. Lerne neue Wörter und teste am Ende, was du verstanden hast.</p>
       </div>
     </section>
+    <div id="editions" hidden><label for="episode">Ausgabe wählen </label><select id="episode"></select></div>
     <section class="edition" aria-labelledby="edition-title">
       <div class="section-head">
         <div><p class="eyebrow">AUSGABE 01 · <time datetime="2026-12-30">30. DEZEMBER 2026</time> · 3:11</p>
@@ -113,7 +115,7 @@
         <p id="prompt" aria-live="polite">Wo möchtest du arbeiten und warum? Beginne mit „Ich möchte in … arbeiten, weil …“</p>
         <p>Sprich zuerst frei. Schreibe dann deine Antwort auf und verwende ein Wort aus der Sendung.</p>
       </details>
-      <details><summary>Quellen zur Sendung</summary>
+      <details id="sources"><summary>Quellen zur Sendung</summary>
         <ul>
           <li><a href="https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/mindestlohn-steigt-zum-ersten-januar-2027.html">Bundesministerium für Arbeit und Soziales · Mindestlohn</a></li>
           <li><a href="https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/bewerbungstraining/job-finden">Bundesagentur für Arbeit · Jobsuche</a></li>
