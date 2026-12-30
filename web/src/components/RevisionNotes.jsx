@@ -150,6 +150,21 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
   const [revealed,reveal]=useState(false);
   const [remove,setRemove]=useState(false);
   const [newDay,setNewDay]=useState(day||1);
+  const [newsWords, setNewsWords] = useState("");
+  useEffect(() => {
+    const refresh = () => {
+      try {
+        setNewsWords((window.localStorage.getItem("falowen:news:selection") || "").slice(0, 3000));
+      } catch { setNewsWords(""); }
+    };
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
   const [filterDay,setFilterDay]=useState("");
   useEffect(()=>{
     if(inline) return;
@@ -226,6 +241,9 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
         <div className="rn-row rn-actions">
           {!day&&<label>Day <select value={newDay} onChange={e=>setNewDay(Number(e.target.value))}>{Array.from({length:level==="A1"?22:28},(_,i)=><option key={i}>{i+1}</option>)}</select></label>}
           <button className="rn-main" onClick={()=>edit(blank(level,newDay,title))}>+ Add note</button>
+          {newsWords && <button type="button" onClick={() => edit({
+            ...blank(level, day || newDay, title), text: newsWords,
+          })}>Import news words</button>}
           {items.length>0&&<button onClick={()=>{reveal(false);setCards([...items].sort((a,b)=>Number(a.known)-Number(b.known)));}}>Start revision</button>}
         </div>
         {!!notes.length&&<div className="rn-row rn-actions">

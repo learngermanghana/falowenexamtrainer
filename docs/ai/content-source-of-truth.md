@@ -331,3 +331,6 @@ the built Falowen app shell, generated in postbuild with readable course
 copy and a link to Learn German Ghana. It reuses the same app bundle and
 startup recovery. Sign-in, signup, Campus and subdomain routes keep their
 existing HTML and behavior; there is no domain migration or new service.
+
+### Deutsch Aktuell
+The public news lesson lives in `web/public/deutsch-aktuell/`. When adding an edition, update the featured video ID and link, date, transcript, sources, vocabulary, prompts, quiz and video-specific progress key together with the GeneralHome teaser. Keep the YouTube playlist as the full archive. Run `node --test web/scripts/deutsch-aktuell.test.mjs`. This is ungraded self-practice. The browser stores a best score and consecutive UTC practice days per edition. The latest vocabulary selection is browser-local and contains public examples only. My Notes imports it as an editable personal draft under the selected day. Saving uses the existing authenticated notebook.
