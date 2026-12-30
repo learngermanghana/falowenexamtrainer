@@ -283,6 +283,10 @@ These pages publish the exact day-by-day lesson title, chapter and grammar topic
 - German A1–C2 course pages: https://www.falowen.app/learn-german-a1 through https://www.falowen.app/learn-german-c2
 - Goethe preparation pages: https://www.falowen.app/goethe-a1-preparation through https://www.falowen.app/goethe-c2-preparation
 
+### Falowen Deutsch Aktuell
+
+Open **[Falowen Deutsch Aktuell](https://www.falowen.app/deutsch-aktuell)** for A2–B1 listening practice with short news videos in simple German from Germany, Austria, Switzerland and other German-speaking regions. The page is public and does not require a Falowen account. Choose **Playlist abspielen** to load the YouTube player, or **Playlist auf YouTube** to open it directly. The link is also in A2 and B1 **Lesson resources** and the [public video library](https://www.falowen.app/videos/).
+
 ### Public Goethe-style Exam Practice
 
 Visitors can try free public German exam practice without signing in at https://www.falowen.app/exam-practice. Current public samples include A1 Lesen (https://www.falowen.app/exam-practice/a1) and A2 Lesen (https://www.falowen.app/exam-practice/a2). For A1–C2 preparation information, use the level-specific Goethe-style preparation pages linked above. These are independent practice resources, not official Goethe-Institut exams or certificates. Enrolled learners use the separate Exams Room for full student mocks and saved progress.

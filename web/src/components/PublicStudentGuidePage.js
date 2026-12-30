@@ -135,6 +135,7 @@ const PublicStudentGuidePage = () => {
       <section id="student-support" style={cardStyle}>
         <h2 style={{ margin: 0 }}>Learning support and your next step</h2>
         <p>Ask your teacher outside class, or use Study Buddy AI 24 hours a day. For a timetable change or pause within your six-month contract, contact our team. Students abroad can attend online.</p>
+        <p>For A2–B1 listening practice, watch news from the German-speaking world in <RouteLink href="/deutsch-aktuell">Falowen Deutsch Aktuell</RouteLink>. No Falowen sign-in is required. A2 and B1 learners can also find it in <strong>Lesson resources</strong>.</p>
         <p>Use <RouteLink href="/exams/overview">Exams Room (login required)</RouteLink> for timed Goethe-style sample tests, AI examiner practice and feedback. Visitors can <RouteLink href="/exam-practice">explore public exam practice</RouteLink> before signing in.</p>
       </section>
       <section style={cardStyle}>

@@ -120,6 +120,18 @@
       ]
     },
     {
+      "id": "deutsch-aktuell",
+      "label": "Falowen Deutsch Aktuell",
+      "route": "/deutsch-aktuell",
+      "purpose": "Practise A2–B1 German listening with a public YouTube playlist of news from German-speaking regions; also linked in A2 and B1 Lesson resources",
+      "requiresLogin": false,
+      "aliases": [
+        "German news",
+        "Nachrichten zum Deutschlernen",
+        "news listening practice"
+      ]
+    },
+    {
       "id": "music",
       "label": "Music",
       "route": "/campus/music",

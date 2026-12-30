@@ -47,3 +47,14 @@ test('only activation loads the matching YouTube playlist; modifier clicks keep 
   assert.equal(new URL(frame.src).searchParams.get('list'), new URL(playlist).searchParams.get('list'));
   assert.ok(frame.title);
 });
+
+test('the public Help page and discovery sources document the same no-login route', () => {
+  const nav = JSON.parse(read('../public/falowen-navigation.json'));
+  const entry = nav.navigation.find(({ id }) => id === 'deutsch-aktuell');
+  assert.equal(entry.route, '/deutsch-aktuell');
+  assert.equal(entry.requiresLogin, false);
+  for (const file of ['falowen-help.md', 'llms.txt']) {
+    assert.ok(read('../public/' + file).includes('https://www.falowen.app/deutsch-aktuell'), file);
+  }
+  assert.ok(read('../public/help.html').includes('href="/deutsch-aktuell"'));
+});
