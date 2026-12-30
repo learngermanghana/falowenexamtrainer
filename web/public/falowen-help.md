@@ -528,3 +528,7 @@ Visit [Partnerships](https://www.falowen.app/partnerships) to apply as a referra
 ## Teaching opportunities
 
 Use https://www.falowen.app/teach to apply to join the teaching network. On the public homepage, find Teach with Falowen below the team profiles or in the footer. No learner account or document upload is required. Complete the text form, provide a reference or demonstration video link, and consent to review. A successful submission displays an acknowledgement. The academy contacts suitable applicants when opportunities arise; submitting does not guarantee employment.
+
+## Falowen News · Deutsch Aktuell
+
+Open https://www.falowen.app/deutsch-aktuell for A2–B1 listening, a transcript, a practice quiz and speaking prompts. The score and practice streak belong to this browser and do not affect grades. Select vocabulary, choose “Für My Notes vormerken”, then open your course day’s My Notes in the same browser. Choose “Import news words”, review the draft and select “Save note”. The latest selection replaces the previous selection on that browser.

@@ -47,3 +47,34 @@ test('only activation loads the matching YouTube playlist; modifier clicks keep 
   assert.equal(new URL(frame.src).searchParams.get('list'), new URL(playlist).searchParams.get('list'));
   assert.ok(frame.title);
 });
+
+test('edition 01 scores attempts independently and transfers only selected vocabulary', () => {
+  const stored = new Map();
+  const nodes = {};
+  const node = key => nodes[key] ||= { dataset: {}, focus() {} };
+  const groups = [...html.matchAll(/<fieldset data-key="(.)">/g)].map(([,key],i) => ({
+    dataset:{key}, querySelector: sel => node(sel+i),
+  }));
+  assert.equal(groups.length,3);
+  node('quiz').querySelectorAll = () => groups;
+  node('quiz').querySelector = node;
+  node('words').querySelectorAll = () => [{nextElementSibling:{innerText:'der Mindestlohn'}}];
+  runInNewContext(read('../public/deutsch-aktuell/lesson.js'), {
+    document:{getElementById:node, querySelector:node}, location:{hash:''},
+    localStorage:{getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)},
+  });
+  for (const [answers,score] of [['aaa',1],['bab',3],['aba',0]]) {
+    groups.forEach((group,i)=>{node(':checked'+i).value=answers[i];});
+    node('quiz').onsubmit({preventDefault(){}});
+    assert.equal(node('score').textContent,score+' von 3 richtig');
+    assert.ok(groups.every(group=>group.disabled));
+    node('quiz').onreset();
+    assert.ok(groups.every(group=>!group.disabled));
+  }
+  assert.match(node('progress').textContent,/3\/3 · Übungsserie: 1 Tag$/);
+  node('words').onchange();
+  node('prepare').onclick();
+  assert.equal(stored.get('falowen:news:selection'),'Deutsch Aktuell · 30.12.2026\n\nder Mindestlohn');
+  assert.ok(read('../src/components/RevisionNotes.jsx').includes('falowen:news:selection'));
+  assert.ok(read('../src/components/GeneralHome.js').includes('href="/deutsch-aktuell"'));
+});

@@ -32,3 +32,22 @@ h2{font-size:clamp(2rem,5vw,3.65rem)}
 footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);flex-wrap:wrap}
 footer p{margin:0;font-size:.85rem}
 @media(max-width:42rem){.hero,.practice ol{grid-template-columns:1fr}.masthead{align-items:start}.section-head .text-link{font-size:.9rem}}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin-top:.8rem;font-weight:650}
+.lesson{max-width:48rem;margin:0 auto 3rem;overflow-wrap:anywhere}
+.lesson details{border-top:1px solid var(--line);padding-bottom:.4rem;scroll-margin-top:1rem}
+.lesson summary{cursor:pointer;font:700 clamp(1.2rem,4vw,1.55rem) Georgia,serif;padding:1rem 0}
+.lesson summary::marker,.lesson strong,#score{color:var(--accent)}
+.lesson article{line-height:1.85;max-width:65ch}
+.lesson fieldset{border:0;padding:0;margin:0 0 1.4rem;min-width:0}
+.lesson legend,#score{font-weight:750}
+.lesson label{display:flex;gap:.65rem;align-items:baseline;padding:.6rem;cursor:pointer}
+.lesson label:has(input:checked){background:#f6e4d6;border-radius:.5rem}
+.lesson input{accent-color:var(--accent);flex:none}
+.lesson fieldset p{border-left:3px solid var(--accent);padding-left:1rem}
+.lesson button,.lesson select{font:inherit;padding:.6rem 1rem;border:1px solid var(--plum);border-radius:1.5rem;cursor:pointer}
+.lesson button{color:var(--paper);background:var(--plum);font-weight:700;margin:.6rem 0}
+.lesson button:disabled{opacity:.55;cursor:default}
+.lesson select{background:transparent;color:var(--ink)}
+.lesson :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:30rem){.screen-brand{font-size:.6rem;top:.65rem}.screen-action{padding:2.3rem .5rem .5rem}.screen-action p{font-size:.72rem}}
+.archive summary{cursor:pointer;padding-block:1rem;font-weight:650}

@@ -394,6 +394,11 @@ const GeneralHome = ({
       ) : null}
 
       <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={openExamsRoom} />
+      <a href="/deutsch-aktuell" style={{ ...styles.card, display: "grid", gap: 6, color: "inherit", textDecoration: "none" }}>
+        <strong>Falowen News · Deutsch Aktuell</strong>
+        <span>Mindestlohn, Jobsuche und Silvester · A2–B1</span>
+        <span style={{ textDecoration: "underline" }}>Hören &amp; üben →</span>
+      </a>
       {examOnly && <section style={styles.card}><h3>Exam preparation access</h3><p>Explore Campus Day 1 and browse your exam room. Subscribe when you are ready to unlock more practice.</p><button style={styles.secondaryButton} onClick={() => navigate("/mock/payment")}>Payment options</button></section>}
 
       {!examOnly && <div className="falowen-home-section-break falowen-home-section-break--metrics">

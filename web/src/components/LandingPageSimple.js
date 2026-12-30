@@ -360,6 +360,7 @@ export default function LandingPageSimple({ onSignUp, onLogin }) {
 
         <footer className="falowen-home-footer">
           <div className="falowen-home-footer-links">
+            <a href="/deutsch-aktuell">Falowen News · Deutsch Aktuell</a>
             {FOOTER_LINKS.map((item) => <a href={item.href} key={item.href}>{item.labelKey === "teach" ? teach : copy[item.labelKey]}</a>)}
             <a href="https://www.learngermanghana.com/">Learn German Ghana</a>
           </div>
