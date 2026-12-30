@@ -52,11 +52,16 @@ export function channelIdFromHtml(markup) {
 }
 
 export function parseFeed(feed, channelId = '') {
-  const feedChannelId = tag(feed, 'yt:channelId');
-  if (channelId && feedChannelId && feedChannelId !== channelId) throw new Error('YouTube feed channel ID mismatch');
+  // YouTube's Atom feed header can omit the UC prefix; entry IDs usually include it.
+  const normalizeChannelId = value => /^[A-Za-z0-9_-]{22}$/.test(value) ? 'UC' + value : value;
+  const header = String(feed).split(/<entry\b/i, 1)[0];
+  const feedChannelId = normalizeChannelId(tag(header, 'yt:channelId'));
+  if (channelId && feedChannelId !== channelId) throw new Error('YouTube feed channel ID mismatch');
   const entries = String(feed).match(/<entry\b[^>]*>[\s\S]*?<\/entry>/gi) || [];
   if (!entries.length) throw new Error('YouTube feed has no video entries; refusing to overwrite the catalogue');
   return entries.map(xml => {
+    const entryChannelId = normalizeChannelId(tag(xml, 'yt:channelId'));
+    if (channelId && entryChannelId && entryChannelId !== channelId) throw new Error('YouTube feed entry channel ID mismatch');
     const id = tag(xml, 'yt:videoId');
     const title = tag(xml, 'title').replace(/\s+/g, ' ').trim().slice(0, 180);
     const published = tag(xml, 'published');
