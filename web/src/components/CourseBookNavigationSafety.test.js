@@ -15,12 +15,14 @@ describe("Course Book navigation safety", () => {
     expect(indicator).not.toContain("const [canonicalSummary, setCanonicalSummary]");
   });
 
-  test("restores Course Book labels and adds an explicit Back to Campus action", () => {
-    const compactNavigationRunner = source("../../../scripts/runCompactStudentNavigationPatch.mjs");
+  test("keeps Falowen Home in navigation without duplicating it in the Course Book header", () => {
+    const runner = source("../../../scripts/runCompactStudentNavigationPatch.mjs");
+    const navigation = source("./CampusNavigation.jsx");
 
-    expect(compactNavigationRunner).toContain('label: "Course Book"');
-    expect(compactNavigationRunner).toContain('className="course-book-back-to-campus"');
-    expect(compactNavigationRunner).toContain("← Back to Campus");
-    expect(compactNavigationRunner).toContain('onClick={() => navigate("/")}');
+    expect(runner).toContain('label: "Course Book"');
+    expect(runner).not.toContain('className="course-book-back-to-campus"');
+    expect(navigation).toContain('label: "Falowen Home", icon: "⌂", route: "/"');
+    expect(navigation).toContain("allowedSections.home !== false");
+    expect(navigation).toContain("navigate(routeFor(item))");
   });
 });
