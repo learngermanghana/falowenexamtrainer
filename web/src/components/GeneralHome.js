@@ -72,26 +72,6 @@ const WelcomeHero = ({ studentProfile, className = "", classId = "", onViewClass
   );
 };
 
-const dailyPractice = [
-  ["Music", "Listen to a German song. Repeat one line until you can sing it from memory."],
-  ["Vocabulary", "Name five things around you in German. Use two in a sentence."],
-  ["Grammar", "Say three things you do every day. Start each sentence again with Heute."],
-  ["Listening", "Play a short dialogue from your workbook. Repeat one sentence with the same rhythm."],
-  ["Speaking", "Describe your day in German for one minute. Repeat without looking at your notes."],
-  ["Revision", "Open My Notes. Cover three answers, recall them, then check your work."],
-  ["Word game", "Start with Haus. Find a German word beginning with its last letter. Keep going for five words."],
-];
-
-function DailyPractice() {
-  const [topic, prompt] = dailyPractice[new Date().getDay()];
-  return (
-    <details className="fh-practice">
-      <summary>5-minute challenge · {topic}</summary>
-      <p>{prompt}</p>
-    </details>
-  );
-}
-
 const HomeNews = () => {
   return (
     <a className="fh-news" href="/deutsch-aktuell">
@@ -187,10 +167,7 @@ const QuickMainAccess = ({ t, openCampus, openExamsRoom, openClassMembers, isSwa
       )}
     </div>
     {!isSwahili && (
-      <>
-        <DailyPractice />
-        <HomeNews />
-      </>
+      <HomeNews />
     )}
   </section>
 );

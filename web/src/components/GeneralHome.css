@@ -656,7 +656,3 @@
 @media (min-width: 901px) {
   .falowen-home-spaces__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.fh-practice { margin-top: 10px; border-block: 1px solid #94a3b855; }
-.fh-practice summary { padding: 12px 4px; cursor: pointer; font-size: 14px; font-weight: 750; line-height: 20px; }
-.fh-practice p { margin: 0 4px 12px; line-height: 1.5; }
