@@ -101,7 +101,7 @@
   }
 
   /* The launcher may also have a user-saved inline position. */
-  body:has(.campus-mobile-bottom-nav) .study-buddy-reopen:not([style*="top:"]),
+  body:has(.campus-mobile-bottom-nav) .study-buddy-reopen:not([data-positioned]):not([style*="top:"]):not([style*="inset:"]),
   body:has(.campus-mobile-bottom-nav) .study-buddy-bar.is-collapsed {
     bottom: calc(var(--campus-nav-height, 64px) + 10px) !important;
   }

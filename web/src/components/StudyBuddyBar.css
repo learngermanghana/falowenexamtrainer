@@ -398,8 +398,8 @@
   body > button.study-buddy-reopen::after { display: none; }
   body > button.study-buddy-reopen .study-buddy-icon { display: block; pointer-events: none; }
 
-  /* A dragged launcher already has its own inline top and left. */
-  body > button.study-buddy-reopen:not([style*="top:"]) {
+  /* Browsers may serialize a dragged launcher’s four inline offsets as inset. */
+  body > button.study-buddy-reopen:not([data-positioned]):not([style*="top:"]):not([style*="inset:"]) {
     top: auto !important;
     left: auto !important;
   }

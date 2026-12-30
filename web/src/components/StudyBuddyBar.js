@@ -748,6 +748,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
     return renderStudyBuddyOverlay(
       <button
         ref={launcherRef}
+        data-positioned={launcherPosition && !pinLauncherToSafeCorner ? "true" : undefined}
         className={`study-buddy-reopen${isHighContrast ? " is-high-contrast" : ""}`}
         type="button"
         style={
