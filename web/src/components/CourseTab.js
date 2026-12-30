@@ -1,3 +1,5 @@
+import { getHomeClassIdentity } from "../utils/homeClassSchedule";
+import { detectLevelKey } from "../lib/day0Workbook";
 import { NotesButton } from "./RevisionNotes";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -571,6 +573,31 @@ const readPracticeProgress = (key) => {
   }
 };
 
+const CourseMetrics = React.lazy(() => import("./HomeMetrics"));
+
+function CourseProgressSnapshot({ profile, level }) {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const { className } = getHomeClassIdentity(profile);
+  // The score service is scoped to the assigned enrolment, not a preview level.
+  const assigned = detectLevelKey({ className }) || detectLevelKey(profile);
+  if (assigned !== level || !["A1", "A2", "B1"].includes(level)) return null;
+  return (
+    <details style={{ minWidth: 0, overflowWrap: "anywhere" }}
+      onToggle={event => setExpanded(event.currentTarget.open)}>
+      <summary style={{ cursor: "pointer", padding: "12px 14px", fontWeight: 700,
+        border: "1px solid #94a3b8", borderRadius: 12, lineHeight: "20px" }}>
+        {t("homeMetrics.section.eyebrow")} · {level}
+      </summary>
+      {expanded && (
+        <React.Suspense fallback={<p role="status">{t("homeMetrics.section.refreshing")}</p>}>
+          <CourseMetrics studentProfile={{ ...profile, className, level, classLevel: level }} embedded />
+        </React.Suspense>
+      )}
+    </details>
+  );
+}
+
 const ReferenceBank = React.lazy(() => import("./ReferenceBank"));
 
 const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" }) => {
@@ -1026,11 +1053,6 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
                 <button type="button" style={{ ...styles.primaryButton, background: "#dcfce7", color: "#14532d" }} disabled={!nextLesson || (!trialLevel && loadingCompletion)} onClick={() => nextLesson && openLesson(nextLesson)}>
                   Continue learning
                 </button>
-                {canShowCourseSubmit ? (
-                  <button type="button" style={{ ...styles.secondaryButton, background: "rgba(255,255,255,0.95)", fontWeight: 800 }} onClick={() => setCourseSubmitOpen(true)}>
-                    Submit work
-                  </button>
-                ) : null}
               </div>
             </div>
 
@@ -1104,23 +1126,15 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             />
           </section>
 
+          {user?.uid && studentProfile && !testingLevel && !isFrenchProgram &&
+            studentProfile.accountType !== "exam_only" && (
+              <CourseProgressSnapshot key={user.uid + ":" + normalizedSelectedCourseLevel}
+                profile={studentProfile} level={normalizedSelectedCourseLevel} />
+            )}
+
           <div data-course-book-subscribe="true" style={{ display: "flex", justifyContent: "flex-end" }}>
             <YouTubeSubscribeButton label={t("courseBookUi.youtube", { defaultValue: "Subscribe on YouTube" })} />
           </div>
-
-          {canShowCourseSubmit ? (
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={courseSubmitOpen}
-              onClick={() => setCourseSubmitOpen(true)}
-              className="course-book-floating-submit"
-              style={courseBookStyles.floatingSubmitButton}
-            >
-              <span style={{ fontSize: 18 }} aria-hidden="true">✍️</span>
-              <span>Submit</span>
-            </button>
-          ) : null}
 
           {canShowCourseSubmit && courseSubmitOpen ? (
             <div role="dialog" aria-modal="true" aria-label={t("courseBookUi.submitDialog", { defaultValue: "{{level}} assignment submit", level: selectedCourseLevel })} style={courseBookStyles.submitOverlay}>
@@ -1438,16 +1452,6 @@ const CourseTab = ({ defaultLevel, defaultClassName, program, testingLevel = "" 
             />
           ) : null}
 
-          {usesSharedA2B1Design ? (
-            <nav className="course-book-mobile-actions" aria-label="Course Book actions">
-              <button type="button" disabled={!nextLesson} onClick={() => nextLesson && openLesson(nextLesson)}>
-                Continue
-              </button>
-              <button type="button" onClick={() => setCourseSubmitOpen(true)}>
-                Submit
-              </button>
-            </nav>
-          ) : null}
         </>
       ) : null}
     </div>

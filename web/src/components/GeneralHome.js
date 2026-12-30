@@ -9,7 +9,6 @@ import ClassCalendarCard from "./ClassCalendarCard";
 import OnboardingChecklist from "./OnboardingChecklist";
 import OnboardingStudyBuddyStart from "./OnboardingStudyBuddyStart";
 import { buildFullClassScheduleUrl, getHomeClassIdentity } from "../utils/homeClassSchedule";
-import HomeMetrics from "./HomeMetrics";
 import SwahiliHomeProgress from "./SwahiliHomeProgress";
 import TrialCountdownBanner from "./TrialCountdownBanner";
 import { triggerInteractionFeedback } from "../services/interactionFeedback";
@@ -20,11 +19,6 @@ import { formatCurrency } from "../lib/formatters";
 import LegalFooter from "./LegalFooter";
 import { detectLevelKey } from "../lib/day0Workbook";
 import { getCampusProgram } from "../utils/campusProgram";
-
-const classLevelFromName = (className = "") => {
-  const match = String(className || "").toUpperCase().match(/\b(A1|A2|B1|B2|C1|C2)\b/);
-  return match?.[1] || "";
-};
 
 const WelcomeHero = ({ studentProfile, className = "", classId = "", onViewClassSchedule, onJoinZoom, onOpenAccount, isSwahili = false, examOnly = false }) => {
   const { t } = useTranslation();
@@ -212,14 +206,6 @@ const GeneralHome = ({
   const firstLessonPath = isSwahiliCampus ? "/campus/course/swahili/day-1" : levelKey ? `/campus/course/lesson/${levelKey}/1` : "/campus/course";
   const examOnly = studentProfile?.accountType === "exam_only";
   const onboardingCompleted = browseOnly || examOnly || Boolean(studentProfile?.onboardingCompleted);
-  const assignedClassLevel = classLevelFromName(preferredClass);
-  const metricsStudentProfile = useMemo(
-    () => assignedClassLevel
-      ? { ...studentProfile, level: assignedClassLevel, classLevel: assignedClassLevel }
-      : studentProfile,
-    [assignedClassLevel, studentProfile]
-  );
-
   const openCampus = useCallback(() => {
     playOpenFeedback();
     navigate("/campus/course");
@@ -410,10 +396,6 @@ const GeneralHome = ({
 
       <QuickMainAccess t={t} openCampus={openCampus} openClassMembers={classMembersAction} openExamsRoom={openExamsRoom} />
       {examOnly && <section style={styles.card}><h3>Exam preparation access</h3><p>Explore Campus Day 1 and browse your exam room. Subscribe when you are ready to unlock more practice.</p><button style={styles.secondaryButton} onClick={() => navigate("/mock/payment")}>Payment options</button></section>}
-
-      {!examOnly && <div className="falowen-home-section-break falowen-home-section-break--metrics">
-        <HomeMetrics studentProfile={metricsStudentProfile} />
-      </div>}
 
       <LegalFooter />
     </div>

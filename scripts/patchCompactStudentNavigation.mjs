@@ -249,7 +249,7 @@ const courseBookStyles = replaceOnce(
 
 if (!courseTab.includes('data-compact-course-hero="true"')) {
   const heroStart = `          <section className="course-book-hero" style={courseBookStyles.hero}>`;
-  const heroEnd = `          <div data-course-book-subscribe="true" style={{ display: "flex", justifyContent: "flex-end" }}>`;
+  const heroEnd = `          </section>`;
   const start = courseTab.indexOf(heroStart);
   const end = courseTab.indexOf(heroEnd, start);
   if (start === -1 || end === -1) throw new Error("Course Book hero block not found.");
@@ -288,16 +288,6 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
                 >
                   Continue learning
                 </button>
-                {canShowCourseSubmit ? (
-                  <button
-                    type="button"
-                    className="course-book-submit-secondary"
-                    style={{ ...styles.secondaryButton, minHeight: 44, background: "#ffffff", fontWeight: 800 }}
-                    onClick={() => setCourseSubmitOpen(true)}
-                  >
-                    {t("courseBookUi.submit", { defaultValue: "Submit work" })}
-                  </button>
-                ) : null}
               </div>
             </div>
 
@@ -358,7 +348,7 @@ if (!courseTab.includes('data-compact-course-hero="true"')) {
           </section>
 
 `;
-  courseTab = `${courseTab.slice(0, start)}${compactCourseHero}${courseTab.slice(end)}`;
+  courseTab = `${courseTab.slice(0, start)}${compactCourseHero}${courseTab.slice(end + heroEnd.length)}`;
 }
 
 const appCssMarker = "/* Compact student navigation chrome */";
@@ -557,8 +547,7 @@ ${appCssMarker}
   line-height: 1.35;
 }
 
-.course-book-hero--compact .course-book-continue-button,
-.course-book-hero--compact .course-book-submit-secondary {
+.course-book-hero--compact .course-book-continue-button {
   min-height: 44px;
 }
 
@@ -624,14 +613,9 @@ ${appCssMarker}
   }
 
   .course-book-hero--compact .course-book-level-picker select,
-  .course-book-hero--compact .course-book-continue-button,
-  .course-book-hero--compact .course-book-submit-secondary {
+  .course-book-hero--compact .course-book-continue-button {
     width: 100%;
     min-width: 0;
-  }
-
-  .course-book-hero--compact .course-book-submit-secondary {
-    grid-column: 1 / -1;
   }
 
   .course-book-hero--compact .course-book-quick-stats {
@@ -646,12 +630,6 @@ ${appCssMarker}
     overflow-wrap: anywhere;
   }
 
-  .course-book-floating-submit {
-    right: 12px !important;
-    bottom: calc(76px + var(--campus-extra-nav-height, 0px) + env(safe-area-inset-bottom)) !important;
-    min-height: 44px !important;
-    padding: 0 14px !important;
-  }
 }
 `;
 }

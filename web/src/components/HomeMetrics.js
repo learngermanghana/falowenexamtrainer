@@ -129,7 +129,7 @@ const buildDictionaryGoal = (entry = {}, level = "") => {
   return scheduleEntries.find((scheduleEntry) => scheduleEntry?.goal)?.goal || entry?.goal || "";
 };
 
-const HomeMetrics = ({ studentProfile }) => {
+const HomeMetrics = ({ studentProfile, embedded = false }) => {
   const { t } = useTranslation();
   const { idToken, user } = useAuth();
   const navigate = useNavigate();
@@ -155,6 +155,7 @@ const HomeMetrics = ({ studentProfile }) => {
   const lastRefreshAtRef = useRef(0);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
@@ -299,7 +300,7 @@ const HomeMetrics = ({ studentProfile }) => {
   }, [completionStorageKey]);
 
   useEffect(() => {
-    if (!isCourseCompleter || hasPromptedCompletion) return;
+    if (embedded || !isCourseCompleter || hasPromptedCompletion) return;
     try {
       localStorage.setItem(completionStorageKey, "true");
     } catch {
@@ -307,7 +308,7 @@ const HomeMetrics = ({ studentProfile }) => {
     }
     setHasPromptedCompletion(true);
     navigate("/exams/study?force=1", { state: { forceDownload: true, source: "course-complete" } });
-  }, [completionStorageKey, hasPromptedCompletion, isCourseCompleter, navigate]);
+  }, [embedded, completionStorageKey, hasPromptedCompletion, isCourseCompleter, navigate]);
 
   const recommendedNext = useMemo(() => {
     if (blocked) {
@@ -395,7 +396,7 @@ const HomeMetrics = ({ studentProfile }) => {
   const missedHelperText = useMemo(() => t("homeMetrics.missed.helper", { defaultValue: "Earlier tutor assignments or self-study lessons you skipped in the visible Course Book order." }), [t]);
 
   return (
-    <section style={{ ...styles.card, display: "grid", gap: 12 }}>
+    <section style={{ ...styles.card, display: "grid", gap: 12, gridTemplateColumns: "minmax(0, 1fr)", overflowWrap: "anywhere" }}>
       {!shouldShowHomeMetrics ? (
         <p style={{ ...styles.helperText, margin: 0 }}>
           Home metrics are currently available for A1, A2, and B1. B2 and C1 students should start with Day 0 above.
@@ -426,7 +427,14 @@ const HomeMetrics = ({ studentProfile }) => {
           </p>
         </div>
       ) : null}
-      <SectionHeader
+      {embedded ? (
+        <PrimaryActionBar align="flex-end" wrap>
+          {refreshError && <PillBadge tone="warning">{refreshError}</PillBadge>}
+          <button type="button" onClick={refreshMetrics} disabled={loading} style={styles.secondaryButton}>
+            {t(loading ? "homeMetrics.section.refreshing" : "homeMetrics.section.refreshCta")}
+          </button>
+        </PrimaryActionBar>
+      ) : <SectionHeader
         eyebrow={t("homeMetrics.section.eyebrow")}
         title={t("homeMetrics.section.title")}
         actions={
@@ -446,9 +454,9 @@ const HomeMetrics = ({ studentProfile }) => {
             </button>
           </PrimaryActionBar>
         }
-      />
+      />}
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 12 }}>
         <StatCard
           label={t("homeMetrics.attendance.label")}
           value={
@@ -463,12 +471,12 @@ const HomeMetrics = ({ studentProfile }) => {
           helper={t("homeMetrics.attendance.hours", { count: attendance.hours })}
           tone="info"
         />
-        <StatCard
+        {(!embedded || blocked) && <StatCard
           label={t("homeMetrics.nextRecommendation.label")}
           value={recommendedNext}
           helper={nextRecommendationHelper}
           tone="warning"
-        />
+        />}
         <StatCard
           label={t("homeMetrics.missed.label")}
           value={formatCountedList(jumpedAssignments)}

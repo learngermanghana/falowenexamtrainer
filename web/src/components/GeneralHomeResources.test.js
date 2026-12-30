@@ -11,7 +11,7 @@ describe("Falowen signed-in homepage", () => {
     expect(home).toContain("<ClassCalendarCard"); // First-time onboarding only.
   });
 
-  test("ends the student dashboard at Home Metrics then footer", () => {
+  test("keeps progress behind the Course Book disclosure and off Home", () => {
     const home = read("./GeneralHome.js");
     const dashboard = home.slice(home.lastIndexOf("  return ("));
     const access = dashboard.indexOf("<QuickMainAccess");
@@ -20,8 +20,14 @@ describe("Falowen signed-in homepage", () => {
     const footer = dashboard.indexOf("<LegalFooter");
     expect(access).toBeGreaterThan(0);
     expect(highlights).toBe(-1);
-    expect(metrics).toBeGreaterThan(access);
-    expect(footer).toBeGreaterThan(metrics);
+    expect(metrics).toBe(-1);
+    const course = read("./CourseTab.js");
+    expect(course).toContain("<CourseProgressSnapshot");
+    expect(course).toContain('t("homeMetrics.section.eyebrow")');
+    expect(course).toContain("assigned !== level");
+    expect(course).toContain("{expanded && (");
+    expect(course).toContain("!testingLevel && !isFrenchProgram");
+    expect(footer).toBeGreaterThan(access);
     expect(dashboard).not.toContain("homepageCompact");
     expect(dashboard).not.toContain("<HomepageBooksCarousel");
     expect(dashboard).not.toContain("falowen-home-discover");
