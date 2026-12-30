@@ -26,6 +26,18 @@ test('parses the public feed and rejects a different channel', () => {
   assert.throws(() => parseFeed(feed, 'UC' + 'b'.repeat(22)), /mismatch/);
 });
 
+test('accepts a prefixless feed header with full entry channel IDs', () => {
+  const realShape = feed
+    .replace('<yt:channelId>' + id + '</yt:channelId>', '<yt:channelId>' + id.slice(2) + '</yt:channelId>')
+    .replaceAll('<entry>', '<entry><yt:channelId>' + id + '</yt:channelId>');
+  assert.equal(parseFeed(realShape, id).length, 2);
+  assert.throws(() => parseFeed(realShape, 'UC' + 'b'.repeat(22)), /channel ID mismatch/);
+  assert.throws(() => parseFeed(realShape.replace('<entry><yt:channelId>' + id,
+    '<entry><yt:channelId>UC' + 'b'.repeat(22)), id), /entry channel ID mismatch/);
+  const headerless = realShape.replace('<yt:channelId>' + id.slice(2) + '</yt:channelId>', '');
+  assert.throws(() => parseFeed(headerless, id), /channel ID mismatch/);
+});
+
 test('generates safe indexable static watch pages, video sitemap and makes no-op updates idempotent', async (t) => {
   const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'falowen-videos-'));
   t.after(() => fs.rmSync(outputRoot, { recursive: true, force: true }));
