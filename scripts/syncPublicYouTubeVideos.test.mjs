@@ -114,3 +114,20 @@ test('unpublishes a cached lesson renamed as paid or unrelated while keeping old
   assert.equal(fs.existsSync(watchPath), false);
   assert.doesNotMatch(fs.readFileSync(path.join(outputRoot, 'sitemap-videos.xml'), 'utf8'), /AbCdEfGhI12/);
 });
+
+test('news uses full scripts, retains older editions and isolates missing transcripts', async t => {
+  const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(),'falowen-news-'));
+  t.after(()=>fs.rmSync(outputRoot,{recursive:true,force:true}));
+  const read = () => JSON.parse(fs.readFileSync(path.join(outputRoot,'deutsch-aktuell','episodes.json'),'utf8'));
+  const script = 'Viele Menschen suchen nach Arbeit. Der Mindestlohn steigt im Januar. Wir lesen heute eine Stellenanzeige. Die Agentur hilft bei der Jobsuche. Viele Familien reisen nach Berlin.';
+  const xml = feed.replace('German A1: Time &amp; Dates','Deutsch Aktuell 02')
+    .replace('Learn to say','x'.repeat(320)+'\nTranskript: '+script+'\nQuellen: ');
+  await sync({feedXml:xml,channelId:id,outputRoot});
+  assert.equal(read().length,1);
+  assert.equal(read()[0].transcript,script);
+  assert.equal(read()[0].words.length,5);
+  const next = feed.replaceAll('AbCdEfGhI12','bbbbbCCCC12').replace('German A1: Time &amp; Dates','Deutsch Aktuell 03').replace('2026-10-23','2026-10-24');
+  await sync({feedXml:next,channelId:id,outputRoot});
+  assert.deepEqual(read().map(e=>e.words.length),[0,5]);
+  assert.equal((await sync({feedXml:next,channelId:id,outputRoot})).changed,0);
+});

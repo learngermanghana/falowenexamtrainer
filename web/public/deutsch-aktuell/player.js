@@ -27,7 +27,9 @@
       frame.focus();
     });
   }
-  bind(document.getElementById('load-player'), document.getElementById('playlist-player'));
+  const activate = () => bind(document.getElementById('load-player'), document.getElementById('playlist-player'));
+  if (globalThis.newsReady) globalThis.newsReady.then(activate);
+  else activate();
   const archive = document.getElementById('archive-link');
   if (archive?.href) bind(archive, document.getElementById('archive-player'));
 })();

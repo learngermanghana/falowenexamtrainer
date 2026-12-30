@@ -1,7 +1,8 @@
-(() => {
+(async () => {
+  if (globalThis.newsReady) await globalThis.newsReady;
   const byId = id => document.getElementById(id);
   const quiz = byId('quiz');
-  const progressKey = 'falowen:news:jEBb8HkKrEg';
+  const progressKey = 'falowen:news:' + byId('load-player').dataset.video;
   const day = Math.floor(Date.now() / 86400000);
   function progress(score) {
     try {
@@ -57,13 +58,13 @@
   byId('prepare').onclick = () => {
     const lines = selected().map(input => input.nextElementSibling.innerText);
     try {
-      localStorage.setItem('falowen:news:selection', ['Deutsch Aktuell · 30.12.2026', ...lines].join('\n\n'));
+      localStorage.setItem('falowen:news:selection', ['Deutsch Aktuell · ' + byId('edition-title').textContent, ...lines].join('\n\n'));
       byId('notice').textContent = 'Auswahl in diesem Browser vorgemerkt. Zum Speichern in My Notes importieren.';
     } catch {
       byId('notice').textContent = 'Speichern nicht möglich. Kopiere die Wörter direkt in My Notes.';
     }
   };
-  const prompts = {
+  const prompts = globalThis.newsPrompts || {
     A1: 'Was ist dein Beruf? Wo wohnst du? „Ich bin … Ich wohne in …“',
     A2: byId('prompt').textContent,
     B1: 'Fasse die Meldung zur Jobsuche in zwei Sätzen zusammen. Wie suchst du selbst nach Arbeit?',

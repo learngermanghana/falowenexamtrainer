@@ -56,6 +56,8 @@ test('edition 01 scores attempts independently and transfers only selected vocab
     dataset:{key}, querySelector: sel => node(sel+i),
   }));
   assert.equal(groups.length,3);
+  node('edition-title').textContent = '30.12.2026';
+  node('load-player').dataset.video = 'jEBb8HkKrEg';
   node('quiz').querySelectorAll = () => groups;
   node('quiz').querySelector = node;
   node('words').querySelectorAll = () => [{nextElementSibling:{innerText:'der Mindestlohn'}}];
