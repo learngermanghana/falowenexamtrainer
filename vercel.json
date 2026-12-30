@@ -330,6 +330,10 @@
   ],
   "routes": [
     {
+      "src": "/deutsch-aktuell/?",
+      "dest": "/deutsch-aktuell/index.html"
+    },
+    {
       "src": "/learn-german-with-games(?:\\.html)?/?",
       "status": 308,
       "headers": {
