@@ -217,19 +217,26 @@
   gap: 8px;
 }
 
-.study-buddy-qa-input {
+.study-buddy-bar .study-buddy-qa-form input.study-buddy-qa-input {
   flex: 1;
   min-width: 0;
   border: 1px solid rgba(148, 163, 184, 0.42);
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.7);
-  color: #f8fafc;
+  /* Keep lesson form styles and Safari text fill from hiding the draft. */
+  background: #0b1220 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor !important;
+  caret-color: #fff !important;
+  color-scheme: dark;
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
-.study-buddy-qa-input::placeholder {
-  color: #94a3b8;
+.study-buddy-bar input.study-buddy-qa-input::placeholder {
+  color: #b6c5da;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
 }
 
 .study-buddy-qa-input:focus {
@@ -767,7 +774,6 @@
 
   .study-buddy-qa-input {
     padding: 7px 9px;
-    font-size: 12px;
   }
 
   .study-buddy-qa-button {
