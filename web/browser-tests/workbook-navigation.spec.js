@@ -124,3 +124,26 @@ test("Study Buddy stays compact under page button rules and retains a dragged po
   }));
   expect(await launcher.boundingBox()).toMatchObject({ x: 20, y: 120, height: 44 });
 });
+
+test("Study Buddy keeps typed text and caret visible over lesson input styles", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/browser-tests/workbook-navigation.html");
+  await page.addStyleTag({ content: 'input[type="text"] { color: #111 !important; -webkit-text-fill-color: #111 !important; }' });
+  await page.evaluate(() => {
+    const bar = document.createElement("section");
+    bar.className = "study-buddy-bar is-collapsed";
+    bar.innerHTML = '<div class="study-buddy-inner"><form class="study-buddy-qa-form"><input type="text" class="study-buddy-qa-input"></form></div>';
+    document.body.append(bar);
+  });
+  const bar = page.locator(".study-buddy-bar").last();
+  const field = bar.locator("input");
+  for (const expanded of [false, true]) {
+    if (expanded) await bar.evaluate(el => el.className = "study-buddy-bar is-high-contrast");
+    await field.fill("Warum ist Werbung wichtig?");
+    await expect(field).toHaveValue("Warum ist Werbung wichtig?");
+    for (const property of ["color", "-webkit-text-fill-color", "caret-color"]) {
+      await expect(field).toHaveCSS(property, "rgb(255, 255, 255)");
+    }
+    await expect(field).toHaveCSS("background-color", "rgb(11, 18, 32)");
+  }
+});
