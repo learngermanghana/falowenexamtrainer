@@ -61,7 +61,7 @@ test("German A1–B1 workbook controls stay compact on tablets and open the corr
     expect(heights.every(height => height >= 44 && height <= 54), heights.join(", ")).toBe(true);
     await notes.click();
     const sheet = page.getByRole("dialog", { name: "My Notes" });
-    await expect(sheet.getByRole("heading", { name: `${level} · Day 1` })).toBeVisible();
+    await expect(sheet.getByRole("heading", { name: `${level} · All days` })).toBeVisible();
     await sheet.getByRole("button", { name: "Close" }).click();
     await expect(selected).toHaveText(oldTab);
   }
