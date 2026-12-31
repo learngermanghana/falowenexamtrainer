@@ -105,7 +105,7 @@ function Notebook({uid,level,day,title,view,archive,correction,dismiss,inline=fa
   const [panel,open]=useState(null);
   const [selected,setSelected]=useState(level);
   const reading=!!day || panel!==null;
-  const queryDay=!inline && view==="revision" ? 0 : day;
+  const queryDay=panel==="list" || view==="revision" ? 0 : day;
   useEffect(()=>{
     if (!reading) return;
     let live=true,unsubscribe;
@@ -133,7 +133,7 @@ function Notebook({uid,level,day,title,view,archive,correction,dismiss,inline=fa
     </button>}
     {inline && view === "revision" && <Sheet {...sheetProps} day={day} notes={notes} panel="list" inline />}
     {panel && createPortal(<Sheet key={selected} {...sheetProps} panel={panel} day={scopeDay}
-      notes={scopeDay && notes ? notes.filter(n=>n.day===scopeDay) : notes}
+      notes={panel!=="list" && scopeDay && notes ? notes.filter(n=>n.day===scopeDay) : notes}
       open={dismiss||open}/>,document.body)}
   </>;
 }
@@ -150,7 +150,7 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
   const [revealed,reveal]=useState(false);
   const [remove,setRemove]=useState(false);
   const [newDay,setNewDay]=useState(day||1);
-  const [filterDay,setFilterDay]=useState("");
+  const [filterDay,setFilterDay]=useState(typeof panel==="object" ? String(day) : "");
   useEffect(()=>{
     if(inline) return;
     const node=ref.current;
@@ -191,7 +191,7 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
   return <Container ref={ref} aria-label="My Notes" data-revision-notebook
     className={inline?"rn-sheet rn-inline":"rn-sheet"}
     onCancel={inline?undefined:e=>{e.preventDefault();close();}}>
-    <div className="rn-row rn-top"><h2>{inline?"My Notes · ":""}{level} · {draft?"Day "+draft.day:day?"Day "+day:"All days"}</h2>
+    <div className="rn-row rn-top"><h2>{inline?"My Notes · ":""}{level} · {draft?"Day "+draft.day:filterDay?"Day "+filterDay:"All days"}</h2>
       {!inline && <button type="button" disabled={busy} onClick={close}>Close</button>}</div>
     {inline && <p>Keep the lesson passages and writing corrections you choose to bookmark. Marking a draft does not add a note.</p>}
     {message && <p role="status">{message}</p>}
@@ -224,16 +224,22 @@ function Sheet({uid,notes,level,day,title,panel,open,error,archive,changeLevel,r
       {!notes&&!error&&<p role="status">Loading notes…</p>}
       {notes && <>
         <div className="rn-row rn-actions">
-          {!day&&<label>Day <select value={newDay} onChange={e=>setNewDay(Number(e.target.value))}>{Array.from({length:level==="A1"?22:28},(_,i)=><option key={i}>{i+1}</option>)}</select></label>}
-          <button className="rn-main" onClick={()=>edit(blank(level,newDay,title))}>+ Add note</button>
+          <select aria-label="Filter day" value={filterDay} onChange={e=>{
+            setFilterDay(e.target.value);
+            setNewDay(Number(e.target.value)||day||1);
+          }}>
+            {typeof panel!=="object" && <option value="">All saved notes ({notes.length})</option>}
+            {!!day && <option value={day}>This page · Day {day}</option>}
+            {[...new Set(notes.map(n=>n.day))].filter(d=>d!==day).sort((a,b)=>a-b)
+              .map(d=><option value={d} key={d}>Day {d}</option>)}
+          </select>
+          {!day&&!filterDay&&<label>Day <select value={newDay} onChange={e=>setNewDay(Number(e.target.value))}>{Array.from({length:level==="A1"?22:28},(_,i)=><option key={i}>{i+1}</option>)}</select></label>}
+          <button className="rn-main" onClick={()=>edit(blank(level,newDay,newDay===day?title:""))}>+ Add note</button>
           {items.length>0&&<button onClick={()=>{reveal(false);setCards([...items].sort((a,b)=>Number(a.known)-Number(b.known)));}}>Start revision</button>}
         </div>
         {!!notes.length&&<div className="rn-row rn-actions">
           <input type="search" aria-label="Search notes" placeholder="Search notes" value={query} onChange={e=>setQuery(e.target.value)}/>
-          {!day&&<select aria-label="Filter day" value={filterDay} onChange={e=>setFilterDay(e.target.value)}>
-            <option value="">All days</option>
-            {[...new Set(notes.map(n=>n.day))].sort((a,b)=>a-b).map(d=><option value={d} key={d}>Day {d}</option>)}
-          </select>}
+}
           <select aria-label="Filter section" value={section} onChange={e=>setSection(e.target.value)}><option value="">All sections</option>{sections.map(s=><option key={s}>{s}</option>)}</select>
         </div>}
         {!items.length&&<p>{notes.length?"No matching notes.":"Bookmark a lesson passage or add your own note."}</p>}

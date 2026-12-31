@@ -1,6 +1,6 @@
 import React from "react";
 import {fireEvent, render, screen, waitFor} from "@testing-library/react";
-import {NotesButton, NotesOwner} from "./RevisionNotes";
+import {AdvancedLessonNotes, NotesButton, NotesOwner} from "./RevisionNotes";
 import {saveNote, watchNotes} from "./revisionNoteStore";
 
 jest.mock("./revisionNoteStore",()=>({saveNote:jest.fn(),watchNotes:jest.fn()}));
@@ -56,4 +56,26 @@ test("C1 Learn bookmarks each topic card line separately",async()=>{
   expect(await screen.findAllByRole("button",{name:/Save to My Notes/})).toHaveLength(2);
   fireEvent.click(screen.getByRole("button",{name:/Save to My Notes.*Was hilft/}));
   expect(screen.getByLabelText("Note").value).toBe("Was hilft?");
+});
+
+test.each(["A1","A2","B1","B2","C1"])("%s lists all saved days and can filter to this page",async level=>{
+  const advanced=["B2","C1"].includes(level);
+  const Entry=advanced?AdvancedLessonNotes:NotesButton;
+  watchNotes.mockImplementation((uid,l,day,receive)=>{
+    receive([1,2].filter(d=>!day||day===d).map(d=>({
+      id:String(d),level:l,day:d,text:"Example "+d,section:"Grammar"
+    })));
+    return ()=>{};
+  });
+  render(<NotesOwner.Provider value="student">
+    <Entry level={level} day={2} view={advanced?"revision":"grammar"}/>
+  </NotesOwner.Provider>);
+  if(!advanced) fireEvent.click(screen.getByRole("button",{name:/My Notes/}));
+  expect(await screen.findByText("Example 1")).toBeTruthy();
+  const filter=screen.getByLabelText("Filter day");
+  fireEvent.change(filter,{target:{value:"2"}});
+  expect(screen.queryByText("Example 1")).toBeNull();
+  expect(screen.getByText("Example 2")).toBeTruthy();
+  fireEvent.change(filter,{target:{value:""}});
+  expect(screen.getByText("Example 1")).toBeTruthy();
 });
