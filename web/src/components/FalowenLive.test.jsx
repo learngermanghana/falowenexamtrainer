@@ -53,3 +53,29 @@ test("writing preview is local, editable and discarded during a timed attempt", 
   await waitFor(() => expect(end).toHaveBeenCalled());
   expect(screen.queryByText("Start live practice")).toBeNull();
 });
+
+test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
+  "shows the verified %s lesson on a phone course route",
+  async (level) => {
+    requestLive.mockResolvedValue({
+      mock: false,
+      seconds: 120,
+      title: "Current lesson",
+    });
+    render(
+      <FalowenLive
+        token="fixture"
+        location={{
+          pathname: "/campus/course/lesson/" + level + "/1",
+          search: "?view=learn",
+        }}
+      />,
+    );
+    expect(await screen.findByText("Current lesson")).toBeInTheDocument();
+    expect(requestLive.mock.calls.at(-1).at(-1)).toMatchObject({
+      level,
+      day: 1,
+    });
+    expect(screen.queryByText(/SMS to Mia/)).toBeNull();
+  },
+);

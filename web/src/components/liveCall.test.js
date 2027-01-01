@@ -1,5 +1,5 @@
 /** @jest-environment node */
-import { liveCall } from "./liveCall";
+import { liveCall, liveEndpoint } from "./liveCall";
 
 function setup({ fail = false } = {}) {
   const audio = { enabled: true, stop: jest.fn() };
@@ -28,7 +28,9 @@ function setup({ fail = false } = {}) {
   };
   const actions = [];
   Object.assign(global, {
-    window: new EventTarget(),
+    window: Object.assign(new EventTarget(), {
+      location: { origin: "http://localhost:5173" },
+    }),
     Audio: class {
       pause() {}
     },
@@ -104,4 +106,14 @@ test("only submitted text goes to the live data channel", async () => {
   expect(JSON.parse(fetch.mock.calls[0][1].body).section).toBe("grammar");
   call.end();
   expect(call.ask("after")).toBe(false);
+});
+
+test("mobile signalling targets only the configured Firebase project", () => {
+  expect(liveEndpoint("https://www.falowen.app", "example-project")).toBe(
+    "https://europe-west1-example-project.cloudfunctions.net/falowenLive",
+  );
+  expect(() =>
+    liveEndpoint("https://untrusted.invalid", "example-project"),
+  ).toThrow();
+  expect(() => liveEndpoint("https://falowen.app", "")).toThrow();
 });

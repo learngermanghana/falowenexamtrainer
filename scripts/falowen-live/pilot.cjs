@@ -1,39 +1,10 @@
 const { DatabaseSync } = require("node:sqlite");
 const { createHash } = require("node:crypto");
-const { getLessonsByLevel } = require("../../functions/data/lessonCatalog");
 const {
-  assignmentAllowed,
-} = require("../../functions/functionz/germanSubmissionAccess");
-const lesson = getLessonsByLevel("A2").find(
-  (row) => row.day === 21 && row.assignmentId === "A2-8.21",
-);
-
-function deny(status) {
-  throw Object.assign(new Error("Live unavailable"), { status });
-}
-function limits(env) {
-  function bounded(key, max) {
-    const n = Number(env["LIVE_" + key] ?? max);
-    if (!Number.isInteger(n) || n < 1 || n > max) throw Error("Invalid " + key);
-    return n;
-  }
-  const users = new Set(
-    (env.LIVE_UIDS || "")
-      .split(",")
-      .map((x) => x.trim())
-      .filter(Boolean),
-  );
-  const seats = bounded("SEATS", 25);
-  if (users.size > seats) throw Error("Too many pilot learners");
-  return {
-    users,
-    seats,
-    calls: bounded("CALLS", 4),
-    seconds: bounded("SECONDS", 120),
-    budget: bounded("MINUTES", 200) * 60,
-  };
-}
-
+  deny,
+  limits,
+  lessonFor,
+} = require("../../functions/functionz/live/access.cjs");
 // One local pilot database. Keep only quota counters and transient shutdown handles.
 function pilot({ path, config, verify, access, provider, now = Date.now }) {
   const db = new DatabaseSync(path);
@@ -116,7 +87,8 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
       .all(+all, now());
     return Promise.allSettled(rows.map(stop));
   }
-  async function request(token, { action, nonce, sdp, section }) {
+  async function request(token, body) {
+    const { action, nonce, sdp, section } = body;
     if (!token) deny(401);
     const identity = await verify(token).catch(() => null);
     if (!identity?.uid) deny(401);
@@ -146,18 +118,14 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
       );
       return {};
     }
-    if (
-      !config.users.has(identity.uid) ||
-      !lesson ||
-      !assignmentAllowed(
-        await access(identity),
-        lesson.level,
-        lesson.assignmentId,
-      )
-    )
-      deny(403);
+    if (!config.users.has(identity.uid)) deny(403);
+    const lesson = lessonFor(body, await access(identity));
     if (action === "check")
-      return { mock: provider.mock, seconds: config.seconds };
+      return {
+        mock: provider.mock,
+        seconds: config.seconds,
+        title: lesson.title,
+      };
     if (action !== "start" || typeof sdp !== "string" || !sdp.startsWith("v=0"))
       deny(400);
     // Reject a stale page if the server switched between mock and real mode.
@@ -168,7 +136,7 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
     )
       deny(400);
     const deadline = reserve(learner, nonce);
-    const response = await provider.start(sdp, section);
+    const response = await provider.start(sdp, section, lesson);
     const changed = db
       .prepare("UPDATE quota SET session=? WHERE active=?")
       .run(response.id, nonce).changes;

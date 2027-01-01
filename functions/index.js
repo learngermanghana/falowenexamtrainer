@@ -1148,3 +1148,16 @@ exports.submitAssignmentResubmission = onCall(
   }
 );
 
+
+// Signalling only. Browser audio and typed questions go directly to OpenAI.
+exports.falowenLive = onRequest({
+  region: "europe-west1",
+  secrets: ["OPENAI_API_KEY"],
+  cors: ["https://www.falowen.app", "https://falowen.app"],
+}, (req, res) => require("./functionz/live/handlers.cjs").practice(getAdmin(), req, res));
+
+exports.falowenLiveGuard = require("firebase-functions/v2/tasks").onTaskDispatched({
+  region: "europe-west1",
+  secrets: ["OPENAI_API_KEY"],
+  retryConfig: { maxAttempts: 10, minBackoffSeconds: 1, maxBackoffSeconds: 15 },
+}, (request) => require("./functionz/live/handlers.cjs").guard(getAdmin(), request.data));

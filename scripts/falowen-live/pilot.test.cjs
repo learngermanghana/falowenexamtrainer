@@ -1,9 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { pilot, limits } = require("./pilot.cjs");
-const { providerFor } = require("./provider.cjs");
+const { providerFor } = require("../../functions/functionz/live/provider.cjs");
 const start = () => ({
   action: "start",
+  level: "A2",
+  day: 21,
   nonce: crypto.randomUUID(),
   sdp: "v=0 test",
 });
@@ -143,7 +145,10 @@ test("provider checks project before SDP, limits data channel and disables stora
       }),
     };
   });
-  const result = await p.start("offer", "schreiben");
+  const lesson = require("../../functions/functionz/live/lessons.json").find(
+    (x) => x.assignmentId === "A2-8.21",
+  );
+  const result = await p.start("offer", "schreiben", lesson);
   await p.end(result.id);
   assert.equal(result.answer, "answer");
   assert.match(calls[0][0], /models\/gpt-live-1.2$/);
@@ -151,7 +156,7 @@ test("provider checks project before SDP, limits data channel and disables stora
   assert.deepEqual(transport, { type: "webrtc", sdp: "offer" });
   assert.equal(session.store, false);
   assert.match(session.instructions, /SMS an Mia/);
-  await p.start("offer", "secret unrelated page data");
+  await p.start("offer", "secret unrelated page data", lesson);
   assert.doesNotMatch(calls[3][1].body, /secret unrelated/);
   assert.deepEqual(session.client.data_channel.allowed_client_events, [
     "session.close",

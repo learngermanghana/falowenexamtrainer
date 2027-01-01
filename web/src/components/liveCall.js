@@ -1,14 +1,44 @@
-export async function requestLive(token, action, nonce, sdp, section) {
-  const r = await fetch("http://127.0.0.1:4179/practice", {
-    method: "POST",
-    headers: {
-      Authorization: "Bearer " + token,
-      "Content-Type": "application/json",
+export function liveEndpoint(origin, project) {
+  if (origin === "http://localhost:5173")
+    return "http://127.0.0.1:4179/practice";
+  if (
+    !["https://www.falowen.app", "https://falowen.app"].includes(origin) ||
+    !project ||
+    !/^[a-z][a-z0-9-]+$/.test(project)
+  )
+    throw Error("Live unavailable");
+  return "https://europe-west1-" + project + ".cloudfunctions.net/falowenLive";
+}
+export async function requestLive(
+  token,
+  action,
+  nonce,
+  sdp,
+  section,
+  lesson = {},
+) {
+  const origin = window.location.origin;
+  const r = await fetch(
+    liveEndpoint(origin, process.env.REACT_APP_FIREBASE_PROJECT_ID),
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        action,
+        nonce,
+        sdp,
+        section,
+        level: lesson.level,
+        day: lesson.day,
+        chapter: lesson.chapter,
+      }),
+      keepalive: action === "end",
+      signal: AbortSignal.timeout(12000),
     },
-    body: JSON.stringify({ action, nonce, sdp, section }),
-    keepalive: action === "end",
-    signal: AbortSignal.timeout(12000),
-  });
+  );
   if (!r.ok)
     throw Error(
       r.status === 429
@@ -20,9 +50,18 @@ export async function requestLive(token, action, nonce, sdp, section) {
   return r.json();
 }
 
-export function liveCall({ token, mock, update, mouth, section, finished }) {
+export function liveCall({
+  token,
+  mock,
+  update,
+  mouth,
+  section,
+  lesson,
+  finished,
+}) {
   const nonce = crypto.randomUUID();
-  const send = (action, sdp) => requestLive(token, action, nonce, sdp, section);
+  const send = (action, sdp) =>
+    requestLive(token, action, nonce, sdp, section, lesson);
   let closed = false,
     requested = false,
     ready = false;

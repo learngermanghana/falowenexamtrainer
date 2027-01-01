@@ -7,7 +7,7 @@ const {
   verifyGermanSubmissionAccess,
 } = require("../../functions/functionz/germanSubmissionAccess");
 const { pilot, limits } = require("./pilot.cjs");
-const { providerFor } = require("./provider.cjs");
+const { providerFor } = require("../../functions/functionz/live/provider.cjs");
 
 async function run(env) {
   if (env.LIVE_ENABLED !== "1") throw Error("Live disabled");

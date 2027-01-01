@@ -48,6 +48,12 @@ const topics = new Map([
 ]);
 
 function currentSection() {
+  if (
+    document.querySelector(
+      '[data-timed-assignment-state="active"],[data-timed-assignment-state="loading"]',
+    )
+  )
+    return "locked";
   return document.querySelector("[data-live-a2-day21]")?.dataset.liveA2Day21;
 }
 
@@ -60,24 +66,43 @@ export default function FalowenLive({ location, token }) {
     observer.observe(document.body, {
       subtree: true,
       childList: true,
-      attributeFilter: ["data-live-a2-day21"],
+      attributeFilter: ["data-live-a2-day21", "data-timed-assignment-state"],
     });
     sync();
     return () => observer.disconnect();
   }, []);
   if (
-    route?.level !== "A2" ||
-    route.day !== 21 ||
+    !route?.day ||
     tab === "locked" ||
-    window.location.origin !== "http://localhost:5173"
+    /mock|exam|submission/i.test(location.pathname)
   )
     return null;
   const section =
-    tab || { write: "schreiben", speak: "sprechen" }[route.view] || route.view;
-  return <Practice key={section} section={section} token={token} />;
+    tab ||
+    (/grammar/.test(location.pathname) ? "grammar" : null) ||
+    { write: "schreiben", speak: "sprechen" }[route.view] ||
+    route.view;
+  const chapter =
+    route.chapter ||
+    (route.level === "A1" && route.day === 16
+      ? location.pathname.includes("kapitel-10")
+        ? "10"
+        : "9"
+      : "");
+  const lesson = { level: route.level, day: route.day, chapter };
+  return (
+    <Practice
+      key={JSON.stringify([lesson, section])}
+      section={section}
+      lesson={lesson}
+      token={token}
+    />
+  );
 }
 
-function scriptedReply(text) {
+function scriptedReply(text, appointment) {
+  if (!appointment)
+    return "Scripted demo · Choose a sentence from the lesson and try saying it in your own words.";
   if (/meinen|akkusativ/i.test(text))
     return "Der Termin is masculine. As the direct object it takes the accusative: Ich verschiebe meinen Termin.";
   if (/wenn|falls|\bob\b/i.test(text))
@@ -87,12 +112,12 @@ function scriptedReply(text) {
   return "Scripted demo · Try asking about meinen Termin, wenn or ob.";
 }
 
-function Questions({ section, submit }) {
+function Questions({ section, submit, lesson }) {
   const [text, edit] = useState("");
   const [notice, notify] = useState("");
   function copyDraft() {
     const field = document.querySelector(
-      '[data-live-a2-day21="schreiben"] textarea[aria-label="A2 German writing draft"]',
+      `textarea[aria-label="${lesson.level} German writing draft"]`,
     );
     const excerpt =
       field &&
@@ -123,7 +148,7 @@ function Questions({ section, submit }) {
         rows={2}
         maxLength={300}
         value={text}
-        placeholder="Why meinen Termin? Or type a sentence…"
+        placeholder="Ask a grammar question or type a sentence…"
         onChange={(event) => {
           edit(event.target.value);
           notify("");
@@ -137,8 +162,8 @@ function Questions({ section, submit }) {
   );
 }
 
-function Practice({ token, section }) {
-  const topic = topics.get(section) || "Rescheduling appointments";
+function Practice({ token, section, lesson }) {
+  const appointment = lesson.level === "A2" && lesson.day === 21;
   const [pilot, setPilot] = useState(null);
   const [state, set] = useState(null);
   const [note, say] = useState("");
@@ -147,7 +172,7 @@ function Practice({ token, section }) {
     dialog = useRef();
   useEffect(() => {
     let current = true;
-    requestLive(token, "check")
+    requestLive(token, "check", undefined, undefined, section, lesson)
       .then((x) => {
         if (current) setPilot(x);
       })
@@ -162,6 +187,8 @@ function Practice({ token, section }) {
     if (open) dialog.current.showModal();
   }, [open]);
   if (!pilot) return null;
+  const topic =
+    (appointment && topics.get(section)) || pilot.title || "German practice";
   function start() {
     if (call.current) return;
     set({
@@ -169,6 +196,7 @@ function Practice({ token, section }) {
     });
     call.current = liveCall({
       token,
+      lesson,
       mock: pilot.mock,
       mouth,
       section,
@@ -204,7 +232,10 @@ function Practice({ token, section }) {
             aria-label="Falowen Live"
             onCancel={() => call.current?.end()}
           >
-            <div>FALOWEN LIVE · A2 · {state.seconds ?? "…"} s</div>
+            <div>
+              FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
+              {state.seconds ?? "…"} s
+            </div>
             <Mira mouth={mouth} />
             <strong>Mira · AI German tutor</strong>
             <p>{topic}</p>
@@ -215,18 +246,20 @@ function Practice({ token, section }) {
                 {pilot.mock ? (
                   <>
                     <p role="status">Mock · {state.line}</p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        set((old) => ({
-                          ...old,
-                          line: "Geht es am Freitag um vierzehn Uhr?",
-                          offered: true,
-                        }))
-                      }
-                    >
-                      Geht es am Freitag?
-                    </button>
+                    {appointment && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          set((old) => ({
+                            ...old,
+                            line: "Geht es am Freitag um vierzehn Uhr?",
+                            offered: true,
+                          }))
+                        }
+                      >
+                        Geht es am Freitag?
+                      </button>
+                    )}
                     {state.offered && (
                       <button
                         type="button"
@@ -257,11 +290,15 @@ function Practice({ token, section }) {
                   </>
                 )}
                 <Questions
+                  lesson={lesson}
                   section={section}
                   submit={(text) => {
                     if (!text) return false;
                     if (!pilot.mock) return call.current.ask(text);
-                    set((old) => ({ ...old, line: scriptedReply(text) }));
+                    set((old) => ({
+                      ...old,
+                      line: scriptedReply(text, appointment),
+                    }));
                     return true;
                   }}
                 />
