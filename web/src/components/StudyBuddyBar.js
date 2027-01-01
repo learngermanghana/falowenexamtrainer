@@ -1,3 +1,4 @@
+import { wantsFalowenLive } from "../services/falowenLivePilotLink";
 import FalowenLive from "./FalowenLive";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -874,7 +875,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
 
         <div id={contentId} className="study-buddy-details" hidden={isCollapsed}>
           <div className="study-buddy-qa study-buddy-qa-priority">
-            {process.env.REACT_APP_FALOWEN_LIVE === "1" && !isCollapsed && user?.uid && idToken && (
+            {wantsFalowenLive(location.search) && !isCollapsed && user?.uid && idToken && (
               <FalowenLive key={user.uid + location.pathname} location={location} token={idToken} />
             )}
             <div className="study-buddy-chat-heading">

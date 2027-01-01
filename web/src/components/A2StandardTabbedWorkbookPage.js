@@ -1,3 +1,4 @@
+import { wantsFalowenLive } from "../services/falowenLivePilotLink";
 import A2CurriculumPractice from "./A2CurriculumPractice";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -211,7 +212,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
       {({ isTabLocked, attemptState }) => {
         const displayedActiveTab = isTabLocked(visibleActiveTab) ? "grammar" : visibleActiveTab;
         return <div style={{ ...styles.container, display: "grid", gap: 16 }}
-          data-live-a2-day21={Number(day) === 21 && process.env.REACT_APP_FALOWEN_LIVE === "1"
+          data-live-a2-day21={Number(day) === 21 && wantsFalowenLive(location.search)
             ? (attemptState === "active" ? "locked" : displayedActiveTab) : undefined}>
           <div style={card} data-a2-b1-redundant-header>
             <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
