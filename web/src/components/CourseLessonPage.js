@@ -558,7 +558,7 @@ export default function CourseLessonPage() {
   }
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} data-buddy-lesson="">
       <CourseLessonPageLegacy />
     </div>
   );

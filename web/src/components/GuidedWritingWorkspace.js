@@ -956,6 +956,7 @@ function WritingEditor({
         </div>}
         <textarea
           ref={combinedDraftRef}
+          data-buddy-writing={config.level}
           aria-label={singleBoxMode ? `Your ${formalMode ? "formal letter" : opinionMode ? "opinion essay" : "text"}` : "Your combined text"}
           value={finalEssay}
           placeholder={compactAdvanced ? "Schreiben Sie hier Ihren Text …" : undefined}

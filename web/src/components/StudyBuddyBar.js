@@ -1,4 +1,7 @@
 import { wantsFalowenLive } from "../services/falowenLivePilotLink";
+import WorkbookSelection from "./WorkbookSelection";
+import { workbookContext, workbookEnabled } from "../services/workbookHelp";
+import { parseLessonRoute } from "../services/studyBuddyLessonContext";
 import FalowenLive from "./FalowenLive";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -78,6 +81,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
   const [isDismissed, setIsDismissed] = useState(true);
   const [mode, setMode] = useState("type");
   const panelRef = useRef(null);
+  const workbook = workbookEnabled() && user?.uid && idToken && parseLessonRoute(location);
   const showCall = Boolean(wantsFalowenLive(location.search) && user?.uid && idToken);
   const activeMode = mode === "call" && !showCall ? "type" : mode;
   useEffect(() => { setMode("type"); }, [location.pathname, user?.uid, isDismissed]);
@@ -186,6 +190,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
     async (question) => {
       const trimmed = question.trim();
       if (!trimmed) return;
+      const lessonContext = workbook ? workbookContext(location, trimmed) : undefined;
       const priorHistory = readStudyBuddyConversationHistory({ idToken, level: historyLevel });
       setConversationHistory([...priorHistory, { role: "user", content: trimmed }]);
       setQuestionInput("");
@@ -204,6 +209,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
         });
         const response = await requestStudyBuddyReply({
           message: trimmed,
+          lessonContext,
           level: historyLevel,
           idToken,
         });
@@ -223,7 +229,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
         setIsReplyLoading(false);
       }
     },
-    [className, historyLevel, idToken, resolvedLevel, studentCode, studentEmail, studentName, t, trackStudyBuddyEvent, user?.uid]
+    [location, workbook, className, historyLevel, idToken, resolvedLevel, studentCode, studentEmail, studentName, t, trackStudyBuddyEvent, user?.uid]
   );
 
   const startNewConversation = useCallback(() => {
@@ -335,6 +341,14 @@ const StudyBuddyBar = ({ studentProfile }) => {
 
   if (isDismissed) {
     return renderStudyBuddyOverlay(
+      <>
+      {workbook && <WorkbookSelection key={location.pathname + location.search + user.uid}
+        location={location} compose={prompt => {
+          setQuestionInput(old => old ? old + "\n" + prompt : prompt);
+          setMode("type");
+          setIsDismissed(false);
+          requestAnimationFrame(() => quickQuestionInputRef.current?.focus());
+        }} />}
       <button
         ref={launcherRef}
         data-positioned={launcherPosition && !pinLauncherToSafeCorner ? "true" : undefined}
@@ -371,6 +385,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
         </svg>
         <span className="study-buddy-label">{t("studyBuddy.actions.reopen")}</span>
       </button>
+      </>
     );
   }
 
@@ -392,6 +407,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
         >
           <div>
             <div className="study-buddy-title">{t("studyBuddy.title")}</div>
+            {workbook && <small>{workbook.level} · Day {workbook.day}</small>}
             <div className="study-buddy-subtitle">{t("studyBuddy.subtitle")}</div>
           </div>
           <div className="study-buddy-dock-controls" role="group" aria-label="Move Study Buddy">
