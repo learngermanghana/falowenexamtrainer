@@ -1,0 +1,81 @@
+name: Deploy Falowen Live Firebase functions (disabled)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: falowenexamtrainer-firebase-api
+  cancel-in-progress: false
+
+jobs:
+  deploy-voice-functions:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FIREBASE_PROJECT_ID: falowen-examiner-trainer
+      FIREBASE_REGION: europe-west1
+      CI: 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Verify voice lifecycle and install deploy dependencies
+        run: |
+          node --test scripts/falowen-live/*.test.cjs
+          npm ci --prefix functions --no-audit --no-fund
+          node -e 'const f = require("./functions/index.entry"); for (const name of ["falowenLive", "falowenLiveGuard"]) if (!f[name]) throw Error("Missing function: " + name);'
+
+      - name: Authenticate with existing Firebase deployment credentials
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_FALOWEN }}'
+
+      - uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: '${{ env.FIREBASE_PROJECT_ID }}'
+
+      - name: Deploy only the two voice functions with new calls disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          live_env="functions/.env.${FIREBASE_PROJECT_ID}"
+          if grep -hqsE '^[[:space:]]*(export[[:space:]]+)?LIVE_ENABLED[[:space:]]*=' functions/.env "$live_env"; then
+            echo "Existing LIVE_ENABLED configuration requires review."
+            exit 1
+          fi
+          printf '\nLIVE_ENABLED=0\n' >> "$live_env"
+          npx --yes firebase-tools@16.0.1 deploy --project "$FIREBASE_PROJECT_ID" \
+            --only functions:falowenexamtrainer:falowenLiveGuard,functions:falowenexamtrainer:falowenLive \
+            --non-interactive
+
+      - name: Verify disabled signalling, private shutdown endpoint, and queue
+        shell: bash
+        run: |
+          set -euo pipefail
+          region="$FIREBASE_REGION"
+          project="$FIREBASE_PROJECT_ID"
+          for fn in falowenLive falowenLiveGuard; do
+            [[ "$(gcloud functions describe "$fn" --gen2 --region "$region" --project "$project" --format='value(state)')" == ACTIVE ]]
+          done
+          [[ "$(gcloud functions describe falowenLive --gen2 --region "$region" --project "$project" --format='value(serviceConfig.environmentVariables.LIVE_ENABLED)')" == 0 ]]
+          [[ "$(gcloud tasks queues describe falowenLiveGuard --location "$region" --project "$project" --format='value(state)')" == RUNNING ]]
+          origin="https://${region}-${project}.cloudfunctions.net"
+          headers="$(mktemp)"
+          trap 'rm -f "$headers"' EXIT
+          status="$(curl --silent --show-error --max-time 25 -D "$headers" -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$origin/falowenLive")"
+          [[ "$status" == 404 ]] && grep -qi '^cache-control: private, no-store' "$headers"
+          status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$origin/falowenLiveGuard")"
+          [[ "$status" == 401 || "$status" == 403 ]]
+          echo "Voice is disabled; shutdown endpoint rejects anonymous requests and the queue is running." >> "$GITHUB_STEP_SUMMARY"
