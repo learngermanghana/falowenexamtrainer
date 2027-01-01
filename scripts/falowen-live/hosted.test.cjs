@@ -1,0 +1,175 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  service,
+  firestoreStore,
+} = require("../../functions/functionz/live/service.cjs");
+const {
+  limits,
+  lessonFor,
+} = require("../../functions/functionz/live/access.cjs");
+const { prompt } = require("../../functions/functionz/live/provider.cjs");
+const lessons = require("../../functions/functionz/live/lessons.json");
+const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+function start(level = "A1") {
+  return {
+    action: "start",
+    level,
+    day: 1,
+    section: "grammar",
+    nonce: crypto.randomUUID(),
+    sdp: "v=0\r\nm=audio 9 RTP/AVP 0\r\n",
+  };
+}
+function fixture(overrides = {}, env = {}) {
+  const docs = new Map(),
+    tasks = [],
+    closed = [],
+    calls = [];
+  let time = 1000,
+    lock = Promise.resolve();
+  const db = {
+    doc: (path) => ({
+      path,
+      collection: (name) => ({
+        doc: (id) => ({ path: path + "/" + name + "/" + id }),
+      }),
+    }),
+    runTransaction(work) {
+      const job = lock.then(async () => {
+        const writes = [];
+        const result = await work({
+          get: async (ref) => ({
+            data: () => structuredClone(docs.get(ref.path)),
+          }),
+          set: (ref, row) => writes.push([ref.path, row]),
+        });
+        for (const [path, row] of writes) docs.set(path, structuredClone(row));
+        return result;
+      });
+      lock = job.catch(() => {});
+      return job;
+    },
+  };
+  const opts = {
+    store: firestoreStore(db),
+    verify: async (uid) => ({ uid }),
+    access: async () => ({ mode: "full", levels }),
+    config: limits({ LIVE_UIDS: "one,two", ...env }),
+    now: () => time,
+    connect: async () => ({
+      start: async (...args) => {
+        calls.push(args);
+        return { id: "session" + calls.length, answer: "answer" };
+      },
+    }),
+    hangup: async (id) => closed.push(id),
+    schedule: async (data, when) => tasks.push({ data, when }),
+    ...overrides,
+  };
+  return {
+    instance: () => service(opts),
+    docs,
+    tasks,
+    closed,
+    calls,
+    advance: (ms) => {
+      time += ms;
+    },
+  };
+}
+test("six levels use canonical lessons and distinct language guidance", () => {
+  assert.deepEqual([...new Set(lessons.map((x) => x.level))], levels);
+  for (const entry of lessons) {
+    const lesson = lessonFor(entry, { mode: "full", levels: [entry.level] });
+    assert.equal(lesson.assignmentId, entry.assignmentId);
+    const text = prompt(lesson, "grammar");
+    assert.ok(text.includes(entry.level) && text.includes(entry.title));
+    if (entry.assignmentId !== "A2-8.21")
+      assert.doesNotMatch(text, /Zahnarztpraxis/);
+  }
+});
+test("invalid identity, allowlist, cross-level and exam requests never open a session", async () => {
+  const f = fixture({ access: async () => ({ mode: "full", levels: ["A1"] }) });
+  for (const [token, body, status] of [
+    ["", start(), 401],
+    ["outsider", start(), 403],
+    ["one", start("C2"), 403],
+    ["one", { ...start(), day: 23 }, 403],
+  ]) {
+    await assert.rejects(f.instance().request(token, body), { status });
+  }
+  assert.equal(f.calls.length, 0);
+  assert.equal(f.docs.size, 0);
+});
+test("concurrent workers share one slot across levels and count only once", async () => {
+  const f = fixture({}, { LIVE_CALLS: 1 });
+  const a = start(),
+    b = start("C2");
+  const attempts = await Promise.allSettled(
+    [a, b].map((body) => f.instance().request("one", body)),
+  );
+  assert.equal(attempts.filter((x) => x.status === "fulfilled").length, 1);
+  assert.equal(f.calls.length, 1);
+  assert.deepEqual(f.docs.get("falowenLivePilot/german"), {
+    seats: 1,
+    seconds: 120,
+  });
+  assert.doesNotMatch(JSON.stringify([...f.docs]), /RTP|answer|grammar/);
+  const chosen = attempts[0].status === "fulfilled" ? a : b;
+  await f.instance().request("one", { action: "end", nonce: chosen.nonce });
+  await assert.rejects(f.instance().request("one", chosen), { status: 409 });
+  await assert.rejects(f.instance().request("one", start("B2")), {
+    status: 429,
+  });
+});
+test("independent deadline and heartbeat expiry, including stale shutdown tasks", async () => {
+  const f = fixture();
+  const a = start();
+  await f.instance().request("one", a);
+  const [cutoff, lease] = f.tasks;
+  assert.equal(cutoff.when, 121000);
+  f.advance(10000);
+  await f.instance().request("one", { action: "beat", nonce: a.nonce });
+  f.advance(5000);
+  await f.instance().guard(lease.data);
+  assert.equal(f.tasks.at(-1).when, 26000);
+  assert.equal(f.closed.length, 0);
+  f.advance(10000);
+  await f.instance().guard(lease.data);
+  assert.deepEqual(f.closed, ["session1"]);
+  const next = start("B1");
+  await f.instance().request("one", next);
+  const deadline = f.tasks.at(-2);
+  for (let i = 0; i < 11; i++) {
+    f.advance(10000);
+    await f.instance().request("one", { action: "beat", nonce: next.nonce });
+  }
+  await f.instance().guard(cutoff.data);
+  assert.equal(f.closed.length, 1);
+  f.advance(10000);
+  await f.instance().guard(deadline.data);
+  assert.deepEqual(f.closed, ["session1", "session2"]);
+});
+test("no paid start before cutoff scheduling, no SDP if lease scheduling fails", async () => {
+  for (const failAt of [1, 2]) {
+    let n = 0;
+    const f = fixture({
+      schedule: async () => {
+        if (++n === failAt) throw Error("queue");
+      },
+    });
+    await assert.rejects(f.instance().request("one", start()), /queue/);
+    assert.equal(f.calls.length, failAt - 1);
+    assert.equal(f.closed.length, failAt - 1);
+  }
+});
+test("failed model discovery reserves nothing", async () => {
+  const f = fixture({
+    connect: async () => {
+      throw Error("no access");
+    },
+  });
+  await assert.rejects(f.instance().request("one", start()), /no access/);
+  assert.equal(f.docs.size, 0);
+});

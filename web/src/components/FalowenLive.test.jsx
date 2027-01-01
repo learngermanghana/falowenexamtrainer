@@ -1,0 +1,81 @@
+/** @jest-environment-options {"url":"http://localhost:5173/"} */
+import React from "react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import FalowenLive from "./FalowenLive";
+import { requestLive, liveCall } from "./liveCall";
+jest.mock("./liveCall", () => ({
+  requestLive: jest.fn(),
+  liveCall: jest.fn(),
+}));
+test("writing preview is local, editable and discarded during a timed attempt", async () => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  const ask = jest.fn(() => true),
+    end = jest.fn();
+  requestLive.mockResolvedValue({ mock: false, seconds: 120 });
+  liveCall.mockImplementation(({ update }) => ({
+    start: () => update({ connected: true }),
+    end,
+    ask,
+  }));
+  const { container } = render(
+    <>
+      <div data-live-a2-day21="schreiben">
+        <textarea
+          aria-label="A2 German writing draft"
+          defaultValue="Hallo Mia! Private"
+        />
+        <textarea aria-label="Notes" defaultValue="Not for Mira" />
+      </div>
+      <FalowenLive
+        location={{
+          pathname: "/campus/course/a2-day-21-ein-wochenende-planen-workbook",
+        }}
+        token="test"
+      />
+    </>,
+  );
+  fireEvent.click(await screen.findByText("Start live practice"));
+  expect(liveCall.mock.calls[0][0].section).toBe("schreiben");
+  const draft = screen.getByLabelText("A2 German writing draft");
+  draft.setSelectionRange(0, 10);
+  fireEvent.click(screen.getByText("Preview my draft"));
+  const input = screen.getByLabelText("Question for Mira");
+  expect(input.value).toBe("Hallo Mia!");
+  expect(ask).not.toHaveBeenCalled();
+  fireEvent.change(input, { target: { value: "Why du?" } });
+  fireEvent.click(screen.getByText("Ask Mira"));
+  expect(ask).toHaveBeenCalledWith("Why du?");
+  expect(draft.value).toBe("Hallo Mia! Private");
+  expect(input.value).toBe("");
+  container.firstChild.dataset.liveA2Day21 = "locked";
+  await waitFor(() => expect(end).toHaveBeenCalled());
+  expect(screen.queryByText("Start live practice")).toBeNull();
+});
+
+test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
+  "shows the verified %s lesson on a phone course route",
+  async (level) => {
+    requestLive.mockResolvedValue({
+      mock: false,
+      seconds: 120,
+      title: "Current lesson",
+    });
+    render(
+      <FalowenLive
+        token="fixture"
+        location={{
+          pathname: "/campus/course/lesson/" + level + "/1",
+          search: "?view=learn",
+        }}
+      />,
+    );
+    expect(await screen.findByText("Current lesson")).toBeInTheDocument();
+    expect(requestLive.mock.calls.at(-1).at(-1)).toMatchObject({
+      level,
+      day: 1,
+    });
+    expect(screen.queryByText(/SMS to Mia/)).toBeNull();
+  },
+);
