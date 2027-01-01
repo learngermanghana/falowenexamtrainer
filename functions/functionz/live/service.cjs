@@ -32,6 +32,7 @@ function service({
   async function stop(key, nonce) {
     const id = await store(key, false, (row) => {
       const active = row.active;
+      if (row.cleanup?.[nonce]) return row.cleanup[nonce];
       if (active?.nonce !== nonce) return;
       active.lease = 0;
       if (!active.id && active.deadline <= now()) delete row.active;
@@ -40,11 +41,16 @@ function service({
     if (!id) return;
     await hangup(id);
     await store(key, false, (row) => {
+      if (row.cleanup?.[nonce] === id) {
+        delete row.cleanup[nonce];
+        if (!Object.keys(row.cleanup).length) delete row.cleanup;
+      }
       if (row.active?.nonce === nonce) delete row.active;
     });
   }
   async function guard({ key, nonce }) {
     const next = await store(key, false, (row) => {
+      if (row.cleanup?.[nonce]) return 0;
       const a = row.active;
       if (a?.nonce !== nonce) return null;
       const due = Math.min(a.lease, a.deadline);
@@ -101,7 +107,7 @@ function service({
       deny(400);
     const provider = await connect();
     const deadline = await store(key, true, (row, total) => {
-      if (row.active || row.attempts.includes(nonce)) deny(409);
+      if (row.active || Object.keys(row.cleanup || {}).length || row.attempts.includes(nonce)) deny(409);
       if (
         (!row.attempts.length && total.seats >= config.seats) ||
         row.attempts.length >= config.calls ||
@@ -141,10 +147,26 @@ function service({
     } catch (error) {
       if (attached) await stop(key, nonce);
       else {
-        if (result?.id) await hangup(result.id);
-        await store(key, false, (row) => {
-          if (row.active?.nonce === nonce) delete row.active;
-        });
+        if (result?.id) {
+          // Cancellation or the deadline may have removed the original slot.
+          // Save the late handle independently so a guard can always retry it.
+          await store(key, false, (row) => {
+            row.cleanup ??= {};
+            row.cleanup[nonce] = result.id;
+            if (row.active?.nonce === nonce) row.active.lease = 0;
+          });
+          try {
+            await stop(key, nonce);
+          } catch (shutdownError) {
+            // The original cutoff may already have run before start resolved.
+            await schedule({ key, nonce }, now());
+            throw shutdownError;
+          }
+        } else {
+          await store(key, false, (row) => {
+            if (row.active?.nonce === nonce) delete row.active;
+          });
+        }
       }
       throw error;
     }
