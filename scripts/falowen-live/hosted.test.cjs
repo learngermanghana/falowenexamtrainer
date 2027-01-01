@@ -28,6 +28,7 @@ function fixture(overrides = {}, env = {}) {
     calls = [];
   let time = 1000,
     lock = Promise.resolve();
+  let offline = false;
   const db = {
     doc: (path) => ({
       path,
@@ -37,6 +38,7 @@ function fixture(overrides = {}, env = {}) {
     }),
     runTransaction(work) {
       const job = lock.then(async () => {
+        if (offline) throw Error("Firestore unavailable");
         const writes = [];
         const result = await work({
           get: async (ref) => ({
@@ -69,6 +71,7 @@ function fixture(overrides = {}, env = {}) {
   };
   return {
     instance: () => service(opts),
+    setOffline: (value) => { offline = value; },
     docs,
     tasks,
     closed,
@@ -207,3 +210,39 @@ test("a late cancelled call remains tracked until the guard confirms hangup", as
   await f.instance().guard(retry.data);
   assert.equal(hangups.length, 2);
 });
+
+
+for (const transientHangupFailure of [false, true]) {
+  test(`late call shuts down with Firestore offline (hangup retry: ${transientHangupFailure})`, async () => {
+    const hangups = [];
+    const f = fixture({
+      connect: async () => ({
+        start: async () => {
+          f.setOffline(true);
+          return { id: "offline-session", answer: "answer" };
+        },
+      }),
+      hangup: async (id) => {
+        hangups.push(id);
+        if (transientHangupFailure && hangups.length === 1) {
+          throw Error("temporary hangup failure");
+        }
+      },
+    });
+    await assert.rejects(f.instance().request("one", start()), /Firestore unavailable/);
+    assert.deepEqual(hangups, ["offline-session"]);
+    assert.equal(f.tasks.length, transientHangupFailure ? 2 : 1);
+    if (transientHangupFailure) {
+      const recovery = f.tasks.at(-1);
+      assert.equal(recovery.data.shutdownId, "offline-session");
+      assert.equal(recovery.when, 1000);
+      // The private queue can retry even while the database is down.
+      await f.instance().guard(recovery.data);
+      assert.deepEqual(hangups, ["offline-session", "offline-session"]);
+    }
+    f.setOffline(false);
+    f.advance(120000);
+    await f.instance().guard(f.tasks[0].data);
+    assert.ok([...f.docs.values()].every((row) => !row.active));
+  });
+}

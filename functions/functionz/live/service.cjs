@@ -48,7 +48,10 @@ function service({
       if (row.active?.nonce === nonce) delete row.active;
     });
   }
-  async function guard({ key, nonce }) {
+  async function guard({ key, nonce, shutdownId }) {
+    // Only the private task queue supplies a recovery handle. This path
+    // intentionally does not depend on Firestore being available.
+    if (shutdownId) return hangup(shutdownId);
     const next = await store(key, false, (row) => {
       if (row.cleanup?.[nonce]) return 0;
       const a = row.active;
@@ -150,11 +153,22 @@ function service({
         if (result?.id) {
           // Cancellation or the deadline may have removed the original slot.
           // Save the late handle independently so a guard can always retry it.
-          await store(key, false, (row) => {
-            row.cleanup ??= {};
-            row.cleanup[nonce] = result.id;
-            if (row.active?.nonce === nonce) row.active.lease = 0;
-          });
+          try {
+            await store(key, false, (row) => {
+              row.cleanup ??= {};
+              row.cleanup[nonce] = result.id;
+              if (row.active?.nonce === nonce) row.active.lease = 0;
+            });
+          } catch (storageError) {
+            try {
+              await hangup(result.id);
+            } catch {
+              // Preserve a retry independently when neither the database
+              // write nor the first provider shutdown could be confirmed.
+              await schedule({ key, nonce, shutdownId: result.id }, now());
+            }
+            throw storageError;
+          }
           try {
             await stop(key, nonce);
           } catch (shutdownError) {
