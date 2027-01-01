@@ -143,15 +143,19 @@ test("provider checks project before SDP, limits data channel and disables stora
       }),
     };
   });
-  const result = await p.start("offer");
+  const result = await p.start("offer", "schreiben");
   await p.end(result.id);
   assert.equal(result.answer, "answer");
   assert.match(calls[0][0], /models\/gpt-live-1.2$/);
   const { session, transport } = JSON.parse(calls[1][1].body);
   assert.deepEqual(transport, { type: "webrtc", sdp: "offer" });
   assert.equal(session.store, false);
+  assert.match(session.instructions, /SMS an Mia/);
+  await p.start("offer", "secret unrelated page data");
+  assert.doesNotMatch(calls[3][1].body, /secret unrelated/);
   assert.deepEqual(session.client.data_channel.allowed_client_events, [
     "session.close",
+    "session.commentary.append",
   ]);
   assert.match(calls[2][0], /live_test\/hangup$/);
 });
@@ -197,4 +201,13 @@ test("two database connections share a single active slot and restart preserves 
   await two.sweep(true);
   await assert.rejects(one.request("a", start()), { status: 429 });
   t.after(() => fs.rmSync(dir, { recursive: true }));
+});
+
+test("video offers are rejected before a reservation", async (t) => {
+  const f = fixture(t, { LIVE_CALLS: 1 });
+  await assert.rejects(
+    f.request("a", { ...start(), sdp: "v=0\r\nm=video 9" }),
+    { status: 400 },
+  );
+  await f.request("a", start());
 });

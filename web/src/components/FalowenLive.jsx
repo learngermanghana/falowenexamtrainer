@@ -39,23 +39,110 @@ function Mira({ mouth }) {
   );
 }
 
+const topics = new Map([
+  ["schreiben", "Writing · SMS to Mia"],
+  ["grammar", "Grammar · wenn, falls, ob"],
+  ["sprechen", "Speaking · reschedule an appointment"],
+  ["lesen", "Reading · appointments"],
+  ["hoeren", "Listening · appointments"],
+]);
+
+function currentSection() {
+  return document.querySelector("[data-live-a2-day21]")?.dataset.liveA2Day21;
+}
+
 export default function FalowenLive({ location, token }) {
   const route = parseLessonRoute(location);
+  const [tab, setTab] = useState(currentSection);
+  useEffect(() => {
+    const sync = () => setTab(currentSection());
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ["data-live-a2-day21"],
+    });
+    sync();
+    return () => observer.disconnect();
+  }, []);
   if (
     route?.level !== "A2" ||
     route.day !== 21 ||
+    tab === "locked" ||
     window.location.origin !== "http://localhost:5173"
   )
     return null;
-  return <Practice token={token} />;
+  const section =
+    tab || { write: "schreiben", speak: "sprechen" }[route.view] || route.view;
+  return <Practice key={section} section={section} token={token} />;
 }
 
-function Practice({ token }) {
+function scriptedReply(text) {
+  if (/meinen|akkusativ/i.test(text))
+    return "Der Termin is masculine. As the direct object it takes the accusative: Ich verschiebe meinen Termin.";
+  if (/wenn|falls|\bob\b/i.test(text))
+    return "Use wenn or falls for a condition. Use ob for an indirect yes/no question: Weißt du, ob Mia Zeit hat?";
+  if (/mia|treffen|sms/i.test(text))
+    return "Use du with Mia. Try a new time: Hast du am Freitag um zwei Zeit?";
+  return "Scripted demo · Try asking about meinen Termin, wenn or ob.";
+}
+
+function Questions({ section, submit }) {
+  const [text, edit] = useState("");
+  const [notice, notify] = useState("");
+  function copyDraft() {
+    const field = document.querySelector(
+      '[data-live-a2-day21="schreiben"] textarea[aria-label="A2 German writing draft"]',
+    );
+    const excerpt =
+      field &&
+      (field.value.slice(field.selectionStart, field.selectionEnd) ||
+        field.value);
+    if (!excerpt?.trim())
+      return notify("No draft found. Type your question here.");
+    edit(excerpt.slice(0, 300));
+    notify("Review this excerpt and remove personal details before sending.");
+  }
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (submit(text.trim())) {
+          edit("");
+          notify("Sent to Mira.");
+        }
+      }}
+    >
+      {section === "schreiben" && !text && (
+        <button type="button" onClick={copyDraft}>
+          Preview my draft
+        </button>
+      )}
+      <textarea
+        aria-label="Question for Mira"
+        rows={2}
+        maxLength={300}
+        value={text}
+        placeholder="Why meinen Termin? Or type a sentence…"
+        onChange={(event) => {
+          edit(event.target.value);
+          notify("");
+        }}
+      />
+      <small role="status">{notice}</small>
+      <button type="submit" disabled={!text.trim()}>
+        Ask Mira
+      </button>
+    </form>
+  );
+}
+
+function Practice({ token, section }) {
+  const topic = topics.get(section) || "Rescheduling appointments";
   const [pilot, setPilot] = useState(null);
   const [state, set] = useState(null);
   const [note, say] = useState("");
   const mouth = useRef(),
-    preview = useRef(),
     call = useRef(),
     dialog = useRef();
   useEffect(() => {
@@ -77,12 +164,14 @@ function Practice({ token }) {
   if (!pilot) return null;
   function start() {
     if (call.current) return;
-    set({ line: "Praxis Falowen, hier ist Mira. Guten Tag!" });
+    set({
+      line: "Hallo! Hast du eine Grammatikfrage oder möchtest du ein Gespräch üben?",
+    });
     call.current = liveCall({
       token,
       mock: pilot.mock,
       mouth,
-      preview,
+      section,
       update: (patch) => set((old) => old && { ...old, ...patch }),
       finished: (message) => {
         call.current = null;
@@ -94,11 +183,13 @@ function Practice({ token }) {
   }
   return (
     <section className="fl-invite">
-      <strong>Falowen Live · A2 · AI receptionist</strong>
+      <strong>Falowen Live · AI tutor</strong>
+      <div>{topic}</div>
+      <strong>Ask about grammar or practise speaking</strong>
       <div>
         {pilot.mock
           ? "Mock · scripted, no media"
-          : "Microphone to OpenAI · camera optional"}{" "}
+          : "Voice and text you send go to OpenAI"}{" "}
         · {pilot.seconds}s max
       </div>
       <button type="button" onClick={start}>
@@ -115,67 +206,65 @@ function Practice({ token }) {
           >
             <div>FALOWEN LIVE · A2 · {state.seconds ?? "…"} s</div>
             <Mira mouth={mouth} />
-            <strong>Mira · AI receptionist</strong>
-            <p>
-              Move your Tuesday 10 am dental appointment. Try “Ich möchte meinen
-              Termin verschieben.”
-            </p>
-            <video
-              ref={preview}
-              hidden={!state.sharing}
-              autoPlay
-              playsInline
-              muted
-            />
+            <strong>Mira · AI German tutor</strong>
+            <p>{topic}</p>
             {!state.connected ? (
               <p>Connecting…</p>
-            ) : pilot.mock ? (
-              <>
-                <p role="status">Mock · {state.line}</p>
-                {[
-                  "Geht es am Freitag?",
-                  "Können Sie das wiederholen?",
-                  "Ja, das passt.",
-                ].map((text, i) => (
-                  <button
-                    type="button"
-                    key={text}
-                    onClick={() =>
-                      set({
-                        ...state,
-                        line: [
-                          "Geht es am Freitag um vierzehn Uhr?",
-                          "Freitag, um zwei Uhr nachmittags. Passt das?",
-                          "Gut, dann bis Freitag um zwei. Auf Wiedersehen!",
-                        ][i],
-                      })
-                    }
-                  >
-                    {text}
-                  </button>
-                ))}
-              </>
             ) : (
               <>
-                <button
-                  type="button"
-                  aria-pressed={!!state.muted}
-                  onClick={() => call.current.mute(!state.muted)}
-                >
-                  {state.muted ? "Unmute" : "Mute microphone"}
-                </button>
-                <button
-                  type="button"
-                  disabled={state.busy}
-                  aria-pressed={!!state.sharing}
-                  onClick={() => call.current.toggleCamera()}
-                >
-                  {state.sharing ? "Stop sharing" : "Show my exercise"}
-                </button>
-                <small>
-                  Share only the exercise with OpenAI. Keep personal details out
-                  of view.
-                </small>
+                {pilot.mock ? (
+                  <>
+                    <p role="status">Mock · {state.line}</p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        set((old) => ({
+                          ...old,
+                          line: "Geht es am Freitag um vierzehn Uhr?",
+                          offered: true,
+                        }))
+                      }
+                    >
+                      Geht es am Freitag?
+                    </button>
+                    {state.offered && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          set((old) => ({
+                            ...old,
+                            line: "Gut, dann bis Freitag um zwei. Auf Wiedersehen!",
+                            offered: false,
+                          }))
+                        }
+                      >
+                        Ja, das passt.
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      Speak or type. Ask for an explanation in English anytime.
+                    </p>
+                    <button
+                      type="button"
+                      aria-pressed={!!state.muted}
+                      onClick={() => call.current.mute(!state.muted)}
+                    >
+                      {state.muted ? "Unmute" : "Mute microphone"}
+                    </button>
+                  </>
+                )}
+                <Questions
+                  section={section}
+                  submit={(text) => {
+                    if (!text) return false;
+                    if (!pilot.mock) return call.current.ask(text);
+                    set((old) => ({ ...old, line: scriptedReply(text) }));
+                    return true;
+                  }}
+                />
               </>
             )}
             <button

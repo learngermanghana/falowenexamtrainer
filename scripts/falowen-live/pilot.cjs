@@ -116,7 +116,7 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
       .all(+all, now());
     return Promise.allSettled(rows.map(stop));
   }
-  async function request(token, { action, nonce, sdp }) {
+  async function request(token, { action, nonce, sdp, section }) {
     if (!token) deny(401);
     const identity = await verify(token).catch(() => null);
     if (!identity?.uid) deny(401);
@@ -162,8 +162,13 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
       deny(400);
     // Reject a stale page if the server switched between mock and real mode.
     if (!provider.mock && !sdp.startsWith("v=0\r\n")) deny(400);
+    if (
+      /^m=video/im.test(sdp) ||
+      (section !== undefined && typeof section !== "string")
+    )
+      deny(400);
     const deadline = reserve(learner, nonce);
-    const response = await provider.start(sdp);
+    const response = await provider.start(sdp, section);
     const changed = db
       .prepare("UPDATE quota SET session=? WHERE active=?")
       .run(response.id, nonce).changes;

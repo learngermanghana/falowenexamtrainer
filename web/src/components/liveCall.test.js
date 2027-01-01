@@ -2,23 +2,21 @@
 import { liveCall } from "./liveCall";
 
 function setup({ fail = false } = {}) {
-  const audio = { enabled: true, stop: jest.fn() },
-    video = { stop: jest.fn() };
-  const gum = jest.fn(async ({ audio: useMic }) => ({
-    getTracks: () => [useMic ? audio : video],
+  const audio = { enabled: true, stop: jest.fn() };
+  const gum = jest.fn(async () => ({
+    getTracks: () => [audio],
     getAudioTracks: () => [audio],
-    getVideoTracks: () => [video],
   }));
   Object.defineProperty(navigator, "mediaDevices", {
     value: { getUserMedia: gum },
     configurable: true,
   });
   const channel = { readyState: "open", send: jest.fn() };
-  const sender = { replaceTrack: jest.fn() };
+
   const pc = {
     createDataChannel: () => channel,
     addTrack: jest.fn(),
-    addTransceiver: jest.fn(() => ({ sender })),
+    addTransceiver: jest.fn(),
     createOffer: () => ({ sdp: "v=0 test" }),
     setLocalDescription(d) {
       this.localDescription = d;
@@ -54,30 +52,26 @@ function setup({ fail = false } = {}) {
     token: "fixture",
     update: jest.fn(),
     finished,
-    preview: { current: {} },
+    section: "grammar",
   });
-  return { call, pc, actions, gum, audio, video, finished };
+  return { call, pc, actions, gum, audio, channel, finished };
 }
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
-test("camera is opt-in, mute toggles audio and disconnect releases both devices once", async () => {
-  const { call, pc, gum, audio, video, actions } = setup();
+test("audio only, mute toggles and disconnect releases microphone once", async () => {
+  const { call, pc, gum, audio, actions } = setup();
   await call.start();
   expect(gum.mock.calls).toEqual([[{ audio: true, video: false }]]);
-  expect(pc.addTransceiver).toHaveBeenCalledWith("video", {
-    direction: "sendonly",
-  });
+  expect(pc.addTransceiver).not.toHaveBeenCalled();
   call.mute(true);
   expect(audio.enabled).toBe(false);
   call.mute(false);
   expect(audio.enabled).toBe(true);
-  await call.toggleCamera();
-  expect(gum.mock.calls[1][0].video).toBeTruthy();
   pc.connectionState = "disconnected";
   pc.onconnectionstatechange();
   call.end();
   expect(audio.stop).toHaveBeenCalledTimes(1);
-  expect(video.stop).toHaveBeenCalledTimes(1);
+
   expect(actions).toEqual(["start", "end"]);
 });
 test("server deadline shuts down even with no further events", async () => {
@@ -93,11 +87,21 @@ test("rejected exchange releases mic", async () => {
   expect(audio.stop).toHaveBeenCalled();
   expect(pc.close).toHaveBeenCalled();
 });
-test("late camera permission after end immediately releases track", async () => {
-  const { call, video } = setup();
+test("only submitted text goes to the live data channel", async () => {
+  const { call, channel } = setup();
+  expect(call.ask("before")).toBe(false);
   await call.start();
-  const pending = call.toggleCamera();
+  expect(call.ask("  ")).toBe(false);
+  expect(call.ask("a".repeat(301))).toBe(false);
+  expect(channel.send).not.toHaveBeenCalled();
+  expect(call.ask(" Warum meinen Termin? ")).toBe(true);
+  expect(JSON.parse(channel.send.mock.calls[0][0])).toEqual({
+    type: "session.commentary.append",
+    delegation_id: null,
+    content: "Lerntext: Warum meinen Termin?",
+  });
+  expect(JSON.stringify(fetch.mock.calls)).not.toContain("Warum");
+  expect(JSON.parse(fetch.mock.calls[0][1].body).section).toBe("grammar");
   call.end();
-  await pending;
-  expect(video.stop).toHaveBeenCalledTimes(1);
+  expect(call.ask("after")).toBe(false);
 });

@@ -29,11 +29,10 @@
 .fl-call strong {
   font-size: 21px;
 }
-.fl-mira,
-.fl-call video:not([hidden]) {
+.fl-mira {
   display: block;
   margin: 12px auto;
-  width: min(170px, 22dvh);
+  width: min(138px, 16dvh);
   border-radius: 15px;
 }
 .fl-call button,
@@ -53,4 +52,22 @@
 .fl-call .fl-end {
   background: #ffd5cc;
   color: #772315;
+}
+
+.fl-call textarea {
+  box-sizing: border-box;
+  width: 100%;
+  background: white;
+  color: #102842;
+  padding: 10px;
+  font: 16px/1.4 system-ui;
+  border-radius: 10px;
+}
+.fl-call button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.fl-call .fl-end {
+  position: sticky;
+  bottom: 0;
 }

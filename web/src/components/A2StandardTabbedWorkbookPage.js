@@ -210,7 +210,9 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
     >
       {({ isTabLocked, attemptState }) => {
         const displayedActiveTab = isTabLocked(visibleActiveTab) ? "grammar" : visibleActiveTab;
-        return <div style={{ ...styles.container, display: "grid", gap: 16 }}>
+        return <div style={{ ...styles.container, display: "grid", gap: 16 }}
+          data-live-a2-day21={Number(day) === 21 && process.env.REACT_APP_FALOWEN_LIVE === "1"
+            ? (attemptState === "active" ? "locked" : displayedActiveTab) : undefined}>
           <div style={card} data-a2-b1-redundant-header>
             <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
             <h1 style={{ ...styles.title, marginBottom: 0 }}>A2 · Day {day} Workbook · {title}</h1>

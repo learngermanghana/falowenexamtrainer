@@ -1,11 +1,11 @@
-export async function requestLive(token, action, nonce, sdp) {
+export async function requestLive(token, action, nonce, sdp, section) {
   const r = await fetch("http://127.0.0.1:4179/practice", {
     method: "POST",
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ action, nonce, sdp }),
+    body: JSON.stringify({ action, nonce, sdp, section }),
     keepalive: action === "end",
     signal: AbortSignal.timeout(12000),
   });
@@ -20,23 +20,13 @@ export async function requestLive(token, action, nonce, sdp) {
   return r.json();
 }
 
-export function liveCall({ token, mock, update, mouth, preview, finished }) {
+export function liveCall({ token, mock, update, mouth, section, finished }) {
   const nonce = crypto.randomUUID();
-  const send = (action, sdp) => requestLive(token, action, nonce, sdp);
+  const send = (action, sdp) => requestLive(token, action, nonce, sdp, section);
   let closed = false,
     requested = false,
     ready = false;
-  let mic,
-    camera,
-    sender,
-    peer,
-    events,
-    audio,
-    context,
-    frame,
-    beat,
-    clock,
-    deadline;
+  let mic, peer, events, audio, context, frame, beat, clock, deadline;
   const stop = (stream) => stream?.getTracks().forEach((track) => track.stop());
   function end(message = "Call ended.") {
     if (closed) return;
@@ -47,12 +37,10 @@ export function liveCall({ token, mock, update, mouth, preview, finished }) {
     clearInterval(clock);
     cancelAnimationFrame(frame);
     stop(mic);
-    stop(camera);
     if (audio) {
       audio.pause();
       audio.srcObject = null;
     }
-    if (preview.current) preview.current.srcObject = null;
     context?.close().catch(() => {});
     if (requested) send("end").catch(() => {}); // server lease covers lost requests
     if (events?.readyState === "open" && ready) {
@@ -108,7 +96,6 @@ export function liveCall({ token, mock, update, mouth, preview, finished }) {
         const track = mic.getAudioTracks()[0];
         track.onended = fail;
         peer.addTrack(track, mic);
-        sender = peer.addTransceiver("video", { direction: "sendonly" }).sender;
         events = peer.createDataChannel("oai-events");
         events.onclose = events.onerror = fail;
         events.onmessage = (event) => {
@@ -159,34 +146,34 @@ export function liveCall({ token, mock, update, mouth, preview, finished }) {
       );
     }
   }
-  async function toggleCamera() {
-    if (closed || !ready) return;
-    update({ busy: true });
+  function ask(value) {
+    const text = value.trim();
+    if (
+      !ready ||
+      closed ||
+      events.readyState !== "open" ||
+      !text ||
+      text.length > 300
+    )
+      return false;
     try {
-      if (camera) {
-        stop(camera);
-        camera = null;
-      } else {
-        camera = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" },
-          audio: false,
-        });
-        if (closed) return stop(camera);
-        camera.getVideoTracks()[0].onended = fail;
-      }
-      await sender.replaceTrack(camera?.getVideoTracks()[0] ?? null);
-      if (!closed) {
-        preview.current.srcObject = camera;
-        update({ sharing: !!camera, busy: false });
-      }
+      events.send(
+        JSON.stringify({
+          type: "session.commentary.append",
+          delegation_id: null,
+          content: "Lerntext: " + text,
+        }),
+      );
+      return true;
     } catch {
       fail();
+      return false;
     }
   }
   return {
     start,
     end,
-    toggleCamera,
+    ask,
     mute(muted) {
       mic.getAudioTracks()[0].enabled = !muted;
       update({ muted });
