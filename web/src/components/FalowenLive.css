@@ -29,11 +29,13 @@
 .fl-call strong {
   font-size: 21px;
 }
-.fl-mira {
+.fl-portrait {
   display: block;
   margin: 12px auto;
   width: min(138px, 16dvh);
-  border-radius: 15px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 var(--voice-ring, 0px) #72e4c2;
 }
 .fl-call button,
 .fl-invite button {

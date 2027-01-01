@@ -55,7 +55,7 @@ export function liveCall({
   token,
   mock,
   update,
-  mouth,
+  portrait,
   section,
   lesson,
   finished,
@@ -104,7 +104,7 @@ export function liveCall({
       const rms = Math.sqrt(
         samples.reduce((sum, x) => sum + x * x, 0) / samples.length,
       );
-      mouth.current?.setAttribute("ry", String(1.5 + Math.min(8, rms * 85)));
+      portrait?.current?.style.setProperty("--voice-ring", Math.min(8, rms * 85) + "px");
       frame = requestAnimationFrame(draw);
     }
     draw();

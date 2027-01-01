@@ -19,12 +19,12 @@ describe("StudyBuddyBar", () => {
     localStorage.clear();
   });
 
-  it("keeps the typed draft across call and tools views without starting a call", async () => {
+  it("keeps the typed draft across Type and Call without starting a call", async () => {
     render(<StudyBuddyBar studentProfile={{}} />);
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
     const input=screen.getByRole("textbox",{name:"Message Study Buddy"});
     await userEvent.type(input,"Warum ob?");
-    for(const name of ["Call","More","Type"]){
+    for(const name of ["Call","Type"]){
       const control=screen.getByRole("button",{name});
       await userEvent.click(control);
       expect(control).toHaveAttribute("aria-pressed","true");
@@ -40,17 +40,15 @@ describe("StudyBuddyBar", () => {
     expect(document.body.querySelector(".study-buddy-bar")).not.toBeInTheDocument();
   });
 
-  it("updates aria-expanded when toggling collapse", async () => {
+  it("offers only Type and Call and closes back to the launcher", async () => {
     render(<StudyBuddyBar studentProfile={{}} />);
-
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-
-    const toggle = screen.getAllByRole("button", { name: /hide details/i })[0];
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await userEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const tools = screen.getByRole("group", { name: "Study Buddy tools" });
+    expect(Array.from(tools.querySelectorAll("button"), button => button.textContent)).toEqual(["Type", "Call"]);
+    expect(screen.queryByRole("button", { name: /contrast|details|more/i })).toBeNull();
+    expect(screen.queryByText(/weekly planner/i)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /hide bar/i }));
+    expect(screen.getByRole("button", { name: /reopen study buddy bar/i })).toBeInTheDocument();
   });
 
   it("docks an expanded panel on either side and resets without remounting", async () => {
@@ -65,35 +63,6 @@ describe("StudyBuddyBar", () => {
       expect(control).toHaveAttribute("aria-pressed", "true");
     }
     expect(document.body.querySelector(".study-buddy-bar")).toBe(panel);
-  });
-
-  it("shows mobile close button only when expanded", async () => {
-    render(<StudyBuddyBar studentProfile={{}} />);
-
-    expect(screen.queryByRole("button", { name: /^hide details$/i })).not.toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-
-
-    expect(screen.getAllByRole("button", { name: /^hide details$/i })).toHaveLength(2);
-  });
-
-  it("toggles the progress details disclosure", async () => {
-    render(<StudyBuddyBar studentProfile={{ latestScore: 72, attendanceRate: 85 }} />);
-
-    await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-
-
-    await userEvent.click(screen.getByRole("button",{name:"More"}));
-    const progressToggle = screen.getByRole("button", { name: /show progress details/i });
-    expect(progressToggle).toHaveAttribute("aria-expanded", "false");
-
-    await userEvent.click(progressToggle);
-
-    expect(screen.getByRole("button", { name: /hide progress details/i })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(/latest result/i)).toBeInTheDocument();
-    expect(screen.getByText(/attendance/i)).toBeInTheDocument();
-    expect(screen.getByText(/^weekly planner$/i)).toBeInTheDocument();
   });
 
   it("renders the Study Buddy launcher in document.body so learning-page layouts cannot clip it", () => {
