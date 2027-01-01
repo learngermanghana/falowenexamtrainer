@@ -276,10 +276,8 @@ function Practice({ token, section, lesson }) {
         canCall && (
           <>
             <p>
-              {pilot.mock
-                ? "Scripted demo · No microphone"
-                : "Your voice and text go to OpenAI."}{" "}
-              · Up to {available}s per call.
+              {pilot.mock && "Scripted demo · No microphone · "}
+              Up to {available}s per call.
             </p>
             {pack && (
               <p>

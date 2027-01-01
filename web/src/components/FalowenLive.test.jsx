@@ -74,6 +74,7 @@ test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
       />,
     );
     expect(await screen.findByText("Current lesson")).toBeInTheDocument();
+    expect(screen.getByText("Up to 120s per call.")).toBeInTheDocument();
     expect(requestLive.mock.calls.at(-1).at(-1)).toMatchObject({
       level,
       day: 1,
