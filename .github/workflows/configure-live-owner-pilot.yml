@@ -1,0 +1,124 @@
+name: Configure the private Falowen Live phone test
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Set up one owner-only call, or return to disabled.
+        required: true
+        default: disable
+        type: choice
+        options:
+          - disable
+          - enable
+
+permissions:
+  contents: read
+
+concurrency:
+  group: falowenexamtrainer-firebase-api
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PROJECT: falowen-examiner-trainer
+      REGION: europe-west1
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Test call controls without contacting the voice provider
+        run: |
+          node --test scripts/falowen-live/*.test.cjs
+          npm install --prefix functions --no-audit --no-fund
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_FALOWEN }}'
+      - uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: '${{ env.PROJECT }}'
+      - name: Configure only the existing signalling function
+        shell: bash
+        working-directory: functions
+        env:
+          OPERATION: ${{ inputs.operation }}
+          PILOT_OWNER_EMAIL: ${{ secrets.FALOWEN_LIVE_OWNER_EMAIL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export PILOT_ENV=".env.${PROJECT}"
+          [[ ! -e "$PILOT_ENV" && ! -e .env ]]
+          trap 'rm -f "$PILOT_ENV"' EXIT
+          check_state() {
+            gcloud functions describe "$1" --gen2 --region "$REGION" --project "$PROJECT" --format='value(state)'
+          }
+          [[ "$(check_state falowenLive)" == ACTIVE ]]
+          if [[ "$OPERATION" == enable ]]; then
+            [[ "$(check_state falowenLiveGuard)" == ACTIVE ]]
+            endpoint="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLiveGuard"
+            status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$endpoint")"
+            [[ "$status" == 401 || "$status" == 403 ]]
+            node <<'NODE'
+          const fs = require("node:fs");
+          const admin = require("firebase-admin");
+          const { verifyGermanSubmissionAccess } = require("./functionz/germanSubmissionAccess");
+          (async () => {
+            const email = (process.env.PILOT_OWNER_EMAIL || "").trim().toLowerCase();
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw Error("owner email missing");
+            admin.initializeApp({ projectId: process.env.PROJECT });
+            const auth = admin.auth();
+            const account = await auth.getUserByEmail(email);
+            if (account.disabled || account.email?.toLowerCase() !== email || !/^[A-Za-z0-9_-]{1,128}$/.test(account.uid)) throw Error("invalid owner");
+            const access = await verifyGermanSubmissionAccess(admin.firestore(), auth, account);
+            if (access?.mode !== "full") throw Error("confirmed full-course entitlement required");
+            fs.writeFileSync(process.env.PILOT_ENV, [
+              "LIVE_ENABLED=1",
+              "LIVE_UIDS=" + account.uid,
+              "LIVE_SEATS=1",
+              "LIVE_CALLS=1",
+              "LIVE_SECONDS=30",
+              "LIVE_MINUTES=1",
+              "",
+            ].join("\n"), { mode: 0o600 });
+            console.log("One active German learner matched the private pilot account.");
+          })().catch(() => {
+            console.error("Private pilot account or full German enrollment could not be verified.");
+            process.exitCode = 1;
+          });
+          NODE
+            echo "Voice is restricted to one verified account and one 30-second test." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$OPERATION" == disable ]]; then
+            printf 'LIVE_ENABLED=0\nLIVE_UIDS=\n' > "$PILOT_ENV"
+          else
+            exit 1
+          fi
+          cd ..
+          npx --yes firebase-tools@16.0.1 deploy --project "$PROJECT" \
+            --only functions:falowenexamtrainer:falowenLive --non-interactive
+      - name: Verify deployed access gate without opening a call
+        shell: bash
+        env:
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          set -euo pipefail
+          url="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLive"
+          status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
+          if [[ "$OPERATION" == enable ]]; then
+            [[ "$status" == 401 ]]
+            expected=1
+          else
+            [[ "$status" == 404 ]]
+            expected=0
+          fi
+          [[ "$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format='value(serviceConfig.environmentVariables.LIVE_ENABLED)')" == "$expected" ]]
+          echo "Anonymous requests cannot start a call. No call was made by this workflow." >> "$GITHUB_STEP_SUMMARY"
