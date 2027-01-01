@@ -80,7 +80,7 @@ test("server deadline shuts down even with no further events", async () => {
   const { call, audio, finished } = setup();
   await call.start();
   await jest.advanceTimersByTimeAsync(120000);
-  expect(finished).toHaveBeenCalledWith("Time is up.");
+  expect(finished).toHaveBeenCalledWith("Time is up.",expect.any(Promise));
   expect(audio.stop).toHaveBeenCalled();
 });
 test("rejected exchange releases mic", async () => {

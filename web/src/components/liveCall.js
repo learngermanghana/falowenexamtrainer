@@ -34,6 +34,7 @@ export async function requestLive(
         level: lesson.level,
         day: lesson.day,
         chapter: lesson.chapter,
+        useCredit: action === "start" && lesson.useCredit === true,
       }),
       keepalive: action === "end",
       signal: AbortSignal.timeout(12000),
@@ -81,7 +82,7 @@ export function liveCall({
       audio.srcObject = null;
     }
     context?.close().catch(() => {});
-    if (requested) send("end").catch(() => {}); // server lease covers lost requests
+    const shutdown = requested ? send("end").catch(() => {}) : Promise.resolve(); // server lease covers lost requests
     if (events?.readyState === "open" && ready) {
       try {
         events.send(JSON.stringify({ type: "session.close" }));
@@ -89,7 +90,7 @@ export function liveCall({
     }
     peer?.getReceivers?.().forEach((receiver) => receiver.track?.stop());
     peer?.close();
-    finished(message);
+    finished(message,shutdown);
   }
   const leave = () => end();
   const fail = () => end("Connection lost. Practice stopped.");

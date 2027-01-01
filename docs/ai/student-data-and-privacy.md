@@ -66,3 +66,13 @@ Run one trusted local host and one OS account per pilot. Private SQLite files in
 5. Refresh the lesson and confirm the 30-second microphone notice. Start once, allow the microphone, and say “Ich möchte meinen Termin verschieben.” Interrupt with “Geht es auch am Freitag?” Type “Why meinen Termin?” and press Ask Mira. End and verify the microphone indicator clears. Stop both processes. Never leave the real server running unattended.
 
 LIVE_UIDS is comma-separated. The maximum defaults for LIVE_SEATS, LIVE_CALLS per learner, LIVE_SECONDS per call and LIVE_MINUTES overall are 25, 4, 120 and 200. Lower values are supported. Limits are shared across levels within each environment. Do not run paid local and hosted pilots concurrently.
+
+### Study Buddy prepaid voice draft
+
+Type opens the existing chat and never debits voice credit. More contains shortcuts and progress. Call appears only under the existing Live visibility gate. Opening it checks access without starting a call. The phone panel tracks the visible viewport when the keyboard opens.
+
+LIVE_PREPAID defaults off. Keep it off until separate payment and deployment approval. When enabled for the hosted Live function it replaces pilot call counts and the pilot time pool with a prepaid wallet for allowlisted, entitled learners. The pilot and prepaid modes are mutually exclusive. One active call, the server duration limit and the shutdown guard remain in force. Do not sell hour packs under the short test configuration.
+
+The draft offers a one-time GH₵60 purchase for 3,600 seconds with no free minute, automatic renewal or monthly expiry. Credit is shared across German levels. A call reserves at most the configured duration. From the server answer until end or lease expiry, elapsed usage rounds up to seconds with a 15-second minimum bounded by the remaining balance. A failed server exchange returns the hold. Network delays and post-answer device failures may count. Review those cases before launch.
+
+Deploy and test both signed Paystack webhook routes in an isolated test project before enabling checkout. The Live function requires PAYSTACK_SECRET. A pending falowenLiveOrders document binds the server price, duration and hashed account to a unique reference. Only a signed matching GHS success credits the wallet atomically. The return URL grants nothing. Verify test-mode settlement, access after payment, interruption, charge disputes and refund handling before any live rollout. Reconciliation, disputes and refunds require manual review. Voice purchases must never change tuition or student records.

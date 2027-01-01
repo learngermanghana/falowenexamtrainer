@@ -3642,6 +3642,12 @@ app.post("/paystack/webhook", async (req, res) => {
       return res.json({ status: "ignored", event });
     }
 
+    const voice = require("./live/prepaid.cjs");
+    if (voice.isVoicePayment(data)) {
+      const outcome = await voice.settle(admin.firestore(), data);
+      return res.status(outcome.status === "rejected" ? 400 : 200).json(outcome);
+    }
+
     const reference = data?.reference ? String(data.reference) : "";
     if (!reference) return res.status(400).json({ error: "Missing Paystack reference" });
 

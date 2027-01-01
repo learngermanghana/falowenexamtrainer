@@ -43,7 +43,7 @@ test("the chat action closes the overlay and opens its destination", async () =>
     <Routes><Route path="/" element={<h1>Home</h1>} /><Route path="/campus/results" element={<h1>Results page</h1>} /></Routes>
   </MemoryRouter>);
   await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-  await userEvent.click(screen.getByRole("button", { name: /show details/i }));
+
   await userEvent.click(screen.getByRole("button", { name: "View Results" }));
   expect(screen.getByRole("heading", { name: "Results page" })).toBeInTheDocument();
   expect(document.body.querySelector(".study-buddy-bar")).not.toBeInTheDocument();

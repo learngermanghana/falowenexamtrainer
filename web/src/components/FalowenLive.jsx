@@ -76,7 +76,13 @@ export default function FalowenLive({ location, token }) {
     tab === "locked" ||
     /mock|exam|submission/i.test(location.pathname)
   )
-    return null;
+    return (
+      <p className="buddy-notice" role="status">
+        {tab === "locked"
+          ? "Calls are unavailable during timed work."
+          : "Open a German lesson or workbook to call Mira."}
+      </p>
+    );
   const section =
     tab ||
     (/grammar/.test(location.pathname) ? "grammar" : null) ||
@@ -164,65 +170,166 @@ function Questions({ section, submit, lesson }) {
 
 function Practice({ token, section, lesson }) {
   const appointment = lesson.level === "A2" && lesson.day === 21;
-  const [pilot, setPilot] = useState(null);
+  const [pilot, setPilot] = useState(undefined);
   const [state, set] = useState(null);
   const [note, say] = useState("");
+  const [revision, refresh] = useState(0);
+  const [buying, setBuying] = useState(false);
+  const mounted = useRef(false);
   const mouth = useRef(),
     call = useRef(),
     dialog = useRef();
   useEffect(() => {
     let current = true;
+    mounted.current = true;
     requestLive(token, "check", undefined, undefined, section, lesson)
       .then((x) => {
         if (current) setPilot(x);
       })
-      .catch(() => setPilot(null));
+      .catch(() => {
+        if (current) setPilot(null);
+      });
     return () => {
       current = false;
+      mounted.current = false;
       call.current?.end();
     };
-  }, [token]);
+  }, [token, revision]);
   const open = !!state;
   useEffect(() => {
     if (open) dialog.current.showModal();
   }, [open]);
-  if (!pilot) return null;
+  if (!pilot)
+    return (
+      <p role="status" className="buddy-notice">
+        {pilot === undefined
+          ? "Checking your call access…"
+          : "Voice practice is unavailable for this lesson or account. You can still type a question."}
+      </p>
+    );
   const topic =
     (appointment && topics.get(section)) || pilot.title || "German practice";
+  const { pack, balance, busy } = pilot;
+  const available = pack ? Math.min(balance, pilot.seconds) : pilot.seconds;
+  const canCall = !busy && available > 0 && pilot.callsLeft !== 0;
+  async function buy() {
+    if (buying || !pack) return;
+    setBuying(true);
+    try {
+      const result = await requestLive(
+        token,
+        "checkout",
+        undefined,
+        undefined,
+        section,
+        lesson,
+      );
+      const url = new URL(result.url);
+      if (url.origin !== "https://checkout.paystack.com") throw Error();
+      if (mounted.current) window.location.assign(url.href);
+    } catch {
+      say("Checkout unavailable. Your minutes haven’t changed.");
+      setBuying(false);
+    }
+  }
   function start() {
-    if (call.current) return;
+    if (call.current || !canCall || buying) return;
     set({
       line: "Hallo! Hast du eine Grammatikfrage oder möchtest du ein Gespräch üben?",
     });
     call.current = liveCall({
       token,
-      lesson,
+      lesson: { ...lesson, useCredit: Boolean(pack) },
       mock: pilot.mock,
       mouth,
       section,
       update: (patch) => set((old) => old && { ...old, ...patch }),
-      finished: (message) => {
+      finished: (message, shutdown) => {
         call.current = null;
         set(null);
         say(message);
+        if (mounted.current && !pilot.mock) {
+          setPilot(undefined);
+          Promise.resolve(shutdown).then(() => {
+            if (mounted.current) refresh((n) => n + 1);
+          });
+        }
       },
     });
     call.current.start();
   }
   return (
     <section className="fl-invite">
-      <strong>Falowen Live · AI tutor</strong>
-      <div>{topic}</div>
-      <strong>Ask about grammar or practise speaking</strong>
-      <div>
-        {pilot.mock
-          ? "Mock · scripted, no media"
-          : "Voice and text you send go to OpenAI"}{" "}
-        · {pilot.seconds}s max
+      <div className="buddy-tutor">
+        <Mira />
+        <div>
+          <strong>Mira · AI tutor</strong>
+          <div>
+            {lesson.level} · <span>{topic}</span>
+          </div>
+        </div>
       </div>
-      <button type="button" onClick={start}>
-        Start live practice
-      </button>
+      {pack && (
+        <div className="buddy-balance">
+          <span>Voice balance</span>
+          <strong>
+            {Math.floor(balance / 60)} min {balance % 60} sec
+          </strong>
+        </div>
+      )}
+      {busy ? (
+        <p>A call is already open. Check again after it ends.</p>
+      ) : pilot.callsLeft === 0 ? (
+        <p>Your pilot calls are used up. You can still type a question.</p>
+      ) : (
+        canCall && (
+          <>
+            <p>
+              {pilot.mock
+                ? "Scripted demo · No microphone"
+                : "Your voice and text go to OpenAI."}{" "}
+              · Up to {available}s per call.
+            </p>
+            {pack && (
+              <p>
+                Time is counted from connection setup, by the second. Minimum{" "}
+                {pack.minimum}s or your remaining balance if lower.
+              </p>
+            )}
+            <button type="button" disabled={buying} onClick={start}>
+              Start live practice
+            </button>
+          </>
+        )
+      )}
+      {pack && !busy && (
+        <>
+          <button
+            type="button"
+            className={canCall ? "buddy-secondary" : ""}
+            disabled={buying}
+            onClick={buy}
+          >
+            {buying
+              ? "Opening Paystack…"
+              : `Buy ${pack.seconds / 60} minutes · GH₵${pack.pesewas / 100}`}
+          </button>
+          <small>
+            One-time purchase. No automatic renewal. Type without using voice
+            minutes.
+          </small>
+        </>
+      )}
+      {(pack || busy) && (
+        <button
+          className="buddy-refresh"
+          type="button"
+          disabled={buying}
+          onClick={() => refresh((n) => n + 1)}
+        >
+          Refresh balance
+        </button>
+      )}
       <span role="status">{note}</span>
       {open &&
         createPortal(
