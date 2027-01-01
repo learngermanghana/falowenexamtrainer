@@ -34,7 +34,7 @@ jobs:
       - name: Verify voice lifecycle and install deploy dependencies
         run: |
           node --test scripts/falowen-live/*.test.cjs
-          npm ci --prefix functions --no-audit --no-fund
+          npm install --prefix functions --no-audit --no-fund
           node -e 'const f = require("./functions/index.entry"); for (const name of ["falowenLive", "falowenLiveGuard"]) if (!f[name]) throw Error("Missing function: " + name);'
 
       - name: Authenticate with existing Firebase deployment credentials
@@ -75,7 +75,8 @@ jobs:
           headers="$(mktemp)"
           trap 'rm -f "$headers"' EXIT
           status="$(curl --silent --show-error --max-time 25 -D "$headers" -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$origin/falowenLive")"
-          [[ "$status" == 404 ]] && grep -qi '^cache-control: private, no-store' "$headers"
+          [[ "$status" == 404 ]]
+          grep -qi '^cache-control: private, no-store' "$headers"
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$origin/falowenLiveGuard")"
           [[ "$status" == 401 || "$status" == 403 ]]
           echo "Voice is disabled; shutdown endpoint rejects anonymous requests and the queue is running." >> "$GITHUB_STEP_SUMMARY"
