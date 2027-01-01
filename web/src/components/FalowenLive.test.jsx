@@ -26,7 +26,7 @@ test("writing preview is local, editable and discarded during a timed attempt", 
           aria-label="A2 German writing draft"
           defaultValue="Hallo Mia! Private"
         />
-        <textarea aria-label="Notes" defaultValue="Not for Mira" />
+        <textarea aria-label="Notes" defaultValue="Not for Study Buddy" />
       </div>
       <FalowenLive
         location={{
@@ -37,15 +37,17 @@ test("writing preview is local, editable and discarded during a timed attempt", 
     </>,
   );
   fireEvent.click(await screen.findByText("Start live practice"));
+  expect(screen.getByText("Study Buddy · AI German tutor")).toBeTruthy();
+  expect(document.querySelector(".fl-call img").getAttribute("src")).toBe("/study-buddy-portrait.webp");
   expect(liveCall.mock.calls[0][0].section).toBe("schreiben");
   const draft = screen.getByLabelText("A2 German writing draft");
   draft.setSelectionRange(0, 10);
   fireEvent.click(screen.getByText("Preview my draft"));
-  const input = screen.getByLabelText("Question for Mira");
+  const input = screen.getByLabelText("Question for Study Buddy");
   expect(input.value).toBe("Hallo Mia!");
   expect(ask).not.toHaveBeenCalled();
   fireEvent.change(input, { target: { value: "Why du?" } });
-  fireEvent.click(screen.getByText("Ask Mira"));
+  fireEvent.click(screen.getByText("Ask Study Buddy"));
   expect(ask).toHaveBeenCalledWith("Why du?");
   expect(draft.value).toBe("Hallo Mia! Private");
   expect(input.value).toBe("");

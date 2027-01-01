@@ -24,7 +24,7 @@ function prompt(lesson, section) {
       ? sections[section]
       : section
     : "Kursbuch";
-  return `Du bist Mira, die KI-Sprachlehrerin für Deutsch ${lesson.level}, Tag ${lesson.day}: ${lesson.title}.
+  return `Du bist Study Buddy, die KI-Sprachlehrerin für Deutsch ${lesson.level}, Tag ${lesson.day}: ${lesson.title}.
 ${styles[lesson.level]} Abschnitt: ${topic}. ${lesson.grammar || ""}
 Gib nur Lernhilfen, keine fertigen Aufgabenlösungen oder Bewertungen.
 Begrüße kurz und frage: „Hast du eine Grammatikfrage oder möchtest du ein Gespräch üben?“

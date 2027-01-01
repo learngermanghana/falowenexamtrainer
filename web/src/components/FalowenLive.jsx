@@ -4,39 +4,8 @@ import { parseLessonRoute } from "../services/studyBuddyLessonContext";
 import { liveCall, requestLive } from "./liveCall";
 import "./FalowenLive.css";
 
-function Mira({ mouth }) {
-  return (
-    <svg viewBox="0 0 180 165" aria-hidden="true" className="fl-mira">
-      <circle cx="90" cy="83" r="80" fill="#c2f5dd" />
-      <path d="M30 155 Q40 116 90 116 T150 155" fill="#097964" />
-      <path d="M65 125 L90 150 115 125" fill="#ffce76" />
-      <g fill="#142844">
-        <circle cx="90" cy="66" r="55" />
-        <circle cx="61" cy="29" r="27" />
-      </g>
-      <rect x="48" y="35" width="84" height="96" rx="42" fill="#ad5a39" />
-      <path
-        d="M43 65 Q88 56 102 33 Q115 54 137 56 Q116 2 68 25Z"
-        fill="#142844"
-      />
-      <g fill="#211c2c">
-        <circle cx="72" cy="76" r="5" />
-        <circle cx="108" cy="76" r="5" />
-        <ellipse ref={mouth} cx="90" cy="103" rx="11" ry="2" />
-      </g>
-      <path
-        d="M38 77 C27 -10 153 -10 142 77 M143 78 Q150 112 112 110"
-        fill="none"
-        stroke="#faf6ee"
-        strokeWidth="5"
-      />
-      <g fill="#f6bb56">
-        <rect x="30" y="63" width="17" height="33" rx="8" />
-        <rect x="133" y="63" width="17" height="33" rx="8" />
-        <circle cx="112" cy="110" r="6" />
-      </g>
-    </svg>
-  );
+function TutorPortrait({ portrait }) {
+  return <img ref={portrait} className="fl-portrait" src="/study-buddy-portrait.webp" alt="" />;
 }
 
 const topics = new Map([
@@ -80,7 +49,7 @@ export default function FalowenLive({ location, token }) {
       <p className="buddy-notice" role="status">
         {tab === "locked"
           ? "Calls are unavailable during timed work."
-          : "Open a German lesson or workbook to call Mira."}
+          : "Open a German lesson or workbook to call Study Buddy."}
       </p>
     );
   const section =
@@ -140,7 +109,7 @@ function Questions({ section, submit, lesson }) {
         event.preventDefault();
         if (submit(text.trim())) {
           edit("");
-          notify("Sent to Mira.");
+          notify("Sent to Study Buddy.");
         }
       }}
     >
@@ -150,7 +119,7 @@ function Questions({ section, submit, lesson }) {
         </button>
       )}
       <textarea
-        aria-label="Question for Mira"
+        aria-label="Question for Study Buddy"
         rows={2}
         maxLength={300}
         value={text}
@@ -162,7 +131,7 @@ function Questions({ section, submit, lesson }) {
       />
       <small role="status">{notice}</small>
       <button type="submit" disabled={!text.trim()}>
-        Ask Mira
+        Ask Study Buddy
       </button>
     </form>
   );
@@ -176,7 +145,7 @@ function Practice({ token, section, lesson }) {
   const [revision, refresh] = useState(0);
   const [buying, setBuying] = useState(false);
   const mounted = useRef(false);
-  const mouth = useRef(),
+  const portrait = useRef(),
     call = useRef(),
     dialog = useRef();
   useEffect(() => {
@@ -241,7 +210,7 @@ function Practice({ token, section, lesson }) {
       token,
       lesson: { ...lesson, useCredit: Boolean(pack) },
       mock: pilot.mock,
-      mouth,
+      portrait,
       section,
       update: (patch) => set((old) => old && { ...old, ...patch }),
       finished: (message, shutdown) => {
@@ -261,9 +230,9 @@ function Practice({ token, section, lesson }) {
   return (
     <section className="fl-invite">
       <div className="buddy-tutor">
-        <Mira />
+        <TutorPortrait />
         <div>
-          <strong>Mira · AI tutor</strong>
+          <strong>Study Buddy · AI tutor</strong>
           <div>
             {lesson.level} · <span>{topic}</span>
           </div>
@@ -343,8 +312,8 @@ function Practice({ token, section, lesson }) {
               FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
               {state.seconds ?? "…"} s
             </div>
-            <Mira mouth={mouth} />
-            <strong>Mira · AI German tutor</strong>
+            <TutorPortrait portrait={portrait} />
+            <strong>Study Buddy · AI German tutor</strong>
             <p>{topic}</p>
             {!state.connected ? (
               <p>Connecting…</p>
