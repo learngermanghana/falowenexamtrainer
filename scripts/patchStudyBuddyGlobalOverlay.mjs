@@ -38,7 +38,10 @@ if (source.includes(dismissedStateOld)) {
 
 const dismissedOld = `  if (isDismissed) {\n    return (\n      <button\n        className={\`study-buddy-reopen`;
 const dismissedNew = `  if (isDismissed) {\n    return renderStudyBuddyOverlay(\n      <button\n        className={\`study-buddy-reopen`;
-if (!source.includes("return renderStudyBuddyOverlay(\n      <button")) {
+// The launcher may share its portal with the optional workbook selection menu.
+// Check the dismissed branch itself so the expanded portal cannot mask a missing launcher.
+const dismissedPortal = /if\s*\(isDismissed\)\s*\{\s*return\s+renderStudyBuddyOverlay\(\s*(?:<>[\s\S]*?)?<button\b[^>]*\bclassName=\s*(?:\{\s*`|")study-buddy-reopen\b/;
+if (!dismissedPortal.test(source)) {
   if (!source.includes(dismissedOld)) throw new Error("Study Buddy dismissed return anchor missing");
   source = source.replace(dismissedOld, dismissedNew);
 }
