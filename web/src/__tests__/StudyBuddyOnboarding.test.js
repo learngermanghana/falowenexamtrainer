@@ -19,7 +19,7 @@ describe("first-login Study Buddy onboarding", () => {
   test("opens the existing chat only on explicit onboarding request", () => {
     expect(buddy).toContain('params.get("studyBuddy") !== "open"');
     expect(buddy).toContain("setIsDismissed(false)");
-    expect(buddy).toContain("setIsCollapsed(false)");
+    expect(buddy).toContain('setMode("type")');
     expect(buddy).toContain("params.delete(\"studyBuddy\")");
   });
 });
