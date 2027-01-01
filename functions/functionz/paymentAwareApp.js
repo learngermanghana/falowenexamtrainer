@@ -536,6 +536,12 @@ app.post("/paystack/webhook", async (req, res) => {
     const { event, data = {} } = payload;
     if (event !== "charge.success") return res.json({ status: "ignored", event });
 
+    const voice = require("./live/prepaid.cjs");
+    if (voice.isVoicePayment(data)) {
+      const outcome = await voice.settle(admin.firestore(), data);
+      return res.status(outcome.status === "rejected" ? 400 : 200).json(outcome);
+    }
+
     if (String(data.reference || "").startsWith("FAL-LOWER-") || data.metadata?.purpose==="lower_level_study") {
       const outcome = await settleLowerStudy(data);
       return res.status(outcome.status==="rejected"?400:200).json(outcome);

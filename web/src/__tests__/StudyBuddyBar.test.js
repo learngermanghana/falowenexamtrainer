@@ -7,6 +7,7 @@ import StudyBuddyBar from "../components/StudyBuddyBar";
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
   useNavigate: () => jest.fn(),
+  useLocation: () => ({ pathname: "/campus/course/lesson/A2/21", search:"?live-pilot=1" }),
 }));
 
 jest.mock("../context/AuthContext", () => ({
@@ -16,6 +17,20 @@ jest.mock("../context/AuthContext", () => ({
 describe("StudyBuddyBar", () => {
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  it("keeps the typed draft across call and tools views without starting a call", async () => {
+    render(<StudyBuddyBar studentProfile={{}} />);
+    await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
+    const input=screen.getByRole("textbox",{name:"Message Study Buddy"});
+    await userEvent.type(input,"Warum ob?");
+    for(const name of ["Call","More","Type"]){
+      const control=screen.getByRole("button",{name});
+      await userEvent.click(control);
+      expect(control).toHaveAttribute("aria-pressed","true");
+      expect(screen.queryByRole("dialog")).toBeNull();
+    }
+    expect(input).toHaveValue("Warum ob?");
   });
 
   it("starts as the bottom-right launcher without rendering the Study Buddy bar", () => {
@@ -30,20 +45,18 @@ describe("StudyBuddyBar", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
 
-    const toggle = screen.getByRole("button", { name: /show details/i });
+    const toggle = screen.getAllByRole("button", { name: /hide details/i })[0];
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
-
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-
-    await userEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("docks an expanded panel on either side and resets without remounting", async () => {
     render(<StudyBuddyBar studentProfile={{}} />);
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-    await userEvent.click(screen.getByRole("button", { name: /show details/i }));
+
     const panel = document.body.querySelector(".study-buddy-bar");
     for (const [name, dock] of [["Dock left", "left"], ["Dock right", "right"], ["Reset position", "center"]]) {
       const control = screen.getByRole("button", { name, hidden: true });
@@ -60,7 +73,7 @@ describe("StudyBuddyBar", () => {
     expect(screen.queryByRole("button", { name: /^hide details$/i })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-    await userEvent.click(screen.getByRole("button", { name: /show details/i }));
+
 
     expect(screen.getAllByRole("button", { name: /^hide details$/i })).toHaveLength(2);
   });
@@ -69,8 +82,9 @@ describe("StudyBuddyBar", () => {
     render(<StudyBuddyBar studentProfile={{ latestScore: 72, attendanceRate: 85 }} />);
 
     await userEvent.click(screen.getByRole("button", { name: /reopen study buddy bar/i }));
-    await userEvent.click(screen.getByRole("button", { name: /show details/i }));
 
+
+    await userEvent.click(screen.getByRole("button",{name:"More"}));
     const progressToggle = screen.getByRole("button", { name: /show progress details/i });
     expect(progressToggle).toHaveAttribute("aria-expanded", "false");
 

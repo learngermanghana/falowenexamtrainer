@@ -9,6 +9,18 @@ function runtime(admin, config) {
     db = admin.firestore();
   return service({
     config,
+    prepaid: process.env.LIVE_PREPAID === "1",
+    checkout: async (key, uid, lesson) => {
+      const { email } = await auth.getUser(uid);
+      return require("./prepaid.cjs").checkout(
+        db,
+        key,
+        email,
+        process.env.PAYSTACK_SECRET,
+        fetch,
+        lesson,
+      );
+    },
     store: firestoreStore(db),
     verify: (token) => auth.verifyIdToken(token, true),
     access: (id) => verifyGermanSubmissionAccess(db, auth, id),
@@ -37,7 +49,7 @@ async function practice(admin, req, res) {
     );
   } catch (error) {
     return res.sendStatus(
-      [400, 401, 403, 409, 410, 429].includes(error.status)
+      [400, 401, 402, 403, 409, 410, 429].includes(error.status)
         ? error.status
         : 503,
     );

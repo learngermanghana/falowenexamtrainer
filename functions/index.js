@@ -1152,7 +1152,7 @@ exports.submitAssignmentResubmission = onCall(
 // Signalling only. Browser audio and typed questions go directly to OpenAI.
 exports.falowenLive = onRequest({
   region: "europe-west1",
-  secrets: ["OPENAI_API_KEY"],
+  secrets: ["OPENAI_API_KEY", "PAYSTACK_SECRET"],
   cors: ["https://www.falowen.app", "https://falowen.app"],
 }, (req, res) => require("./functionz/live/handlers.cjs").practice(getAdmin(), req, res));
 

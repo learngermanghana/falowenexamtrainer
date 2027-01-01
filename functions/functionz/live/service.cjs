@@ -1,3 +1,4 @@
+const { pack, release } = require("./prepaid.cjs");
 const { createHash } = require("node:crypto");
 const { deny, lessonFor } = require("./access.cjs");
 
@@ -24,6 +25,8 @@ function service({
   verify,
   access,
   config,
+  prepaid = false,
+  checkout,
   connect,
   hangup,
   schedule,
@@ -34,8 +37,9 @@ function service({
       const active = row.active;
       if (row.cleanup?.[nonce]) return row.cleanup[nonce];
       if (active?.nonce !== nonce) return;
+      active.endedAt ??= Math.min(now(), active.deadline, active.lease);
       active.lease = 0;
-      if (!active.id && active.deadline <= now()) delete row.active;
+      if (!active.id && active.deadline <= now()) release(row, now());
       return active.id;
     });
     if (!id) return;
@@ -45,7 +49,7 @@ function service({
         delete row.cleanup[nonce];
         if (!Object.keys(row.cleanup).length) delete row.cleanup;
       }
-      if (row.active?.nonce === nonce) delete row.active;
+      if (row.active?.nonce === nonce) release(row, now());
     });
   }
   async function guard({ key, nonce, shutdownId }) {
@@ -59,6 +63,7 @@ function service({
       const due = Math.min(a.lease, a.deadline);
       // Fence out late heartbeats before starting shutdown.
       if (due <= now()) {
+        a.endedAt ??= due;
         a.lease = 0;
         return 0;
       }
@@ -75,7 +80,7 @@ function service({
     const key = createHash("sha256").update(identity.uid).digest("hex");
     const { action, nonce, sdp, section } = body;
     if (
-      action !== "check" &&
+      !["check", "checkout"].includes(action) &&
       (typeof nonce !== "string" || !/^[a-f0-9-]{36}$/.test(nonce))
     )
       deny(400);
@@ -93,11 +98,27 @@ function service({
       });
       return {};
     }
-    if (!["check", "start"].includes(action)) deny(400);
+    if (!["check", "start", "checkout"].includes(action)) deny(400);
     const lesson = lessonFor(body, await access(identity));
-    if (action === "check") {
+    if (action === "checkout") {
+      if (!prepaid || !checkout) deny(403);
       await connect();
-      return { mock: false, title: lesson.title, seconds: config.seconds };
+      return checkout(key, identity.uid, lesson);
+    }
+    if (action === "check") {
+      const status = await store(key, false, (row) => ({
+        busy: Boolean(row.active || Object.keys(row.cleanup || {}).length),
+        ...(prepaid
+          ? { pack, balance: row.balance || 0 }
+          : { callsLeft: Math.max(0, config.calls - row.attempts.length) }),
+      }));
+      await connect();
+      return {
+        mock: false,
+        title: lesson.title,
+        seconds: config.seconds,
+        ...status,
+      };
     }
     if (
       typeof sdp !== "string" ||
@@ -108,9 +129,25 @@ function service({
       typeof section !== "string"
     )
       deny(400);
+    if (prepaid && body.useCredit !== true) deny(402);
     const provider = await connect();
-    const deadline = await store(key, true, (row, total) => {
-      if (row.active || Object.keys(row.cleanup || {}).length || row.attempts.includes(nonce)) deny(409);
+    const deadline = await store(key, !prepaid, (row, total) => {
+      if (
+        row.active ||
+        Object.keys(row.cleanup || {}).length ||
+        row.attempts.includes(nonce)
+      )
+        deny(409);
+      if (prepaid) {
+        if (!row.balance) deny(402);
+        if (row.paidAttempts?.includes(nonce)) deny(409);
+        const held = Math.min(config.seconds, row.balance);
+        row.balance -= held;
+        row.paidAttempts = [...(row.paidAttempts || []).slice(-255), nonce];
+        const deadline = now() + held * 1000;
+        row.active = { nonce, deadline, lease: now() + 15000, held };
+        return deadline;
+      }
       if (
         (!row.attempts.length && total.seats >= config.seats) ||
         row.attempts.length >= config.calls ||
@@ -144,6 +181,7 @@ function service({
         const a = row.active;
         if (a?.nonce !== nonce || Math.min(a.deadline, a.lease) <= now())
           deny(410);
+        if (a.held) a.startedAt = now();
         return a.deadline - now();
       });
       return { answer: result.answer, remaining };
@@ -178,7 +216,7 @@ function service({
           }
         } else {
           await store(key, false, (row) => {
-            if (row.active?.nonce === nonce) delete row.active;
+            if (row.active?.nonce === nonce) release(row, now());
           });
         }
       }

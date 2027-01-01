@@ -79,3 +79,23 @@ test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
     expect(screen.queryByText(/SMS to Mia/)).toBeNull();
   },
 );
+test("zero minutes shows the prepaid offer without opening the microphone or checkout", async () => {
+  requestLive.mockClear();
+  liveCall.mockClear();
+  requestLive.mockResolvedValue({
+    mock: false,
+    seconds: 120,
+    balance: 0,
+    pack: { pesewas: 6000, seconds: 3600, minimum: 15 },
+  });
+  render(
+    <FalowenLive
+      token="fixture"
+      location={{ pathname: "/campus/course/lesson/A1/1" }}
+    />,
+  );
+  expect(await screen.findByText(/Buy 60 minutes · GH₵60/)).toBeInTheDocument();
+  expect(screen.queryByText("Start live practice")).toBeNull();
+  expect(liveCall).not.toHaveBeenCalled();
+  expect(requestLive.mock.calls.map((c) => c[1])).toEqual(["check"]);
+});

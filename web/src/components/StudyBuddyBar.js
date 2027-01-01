@@ -20,6 +20,7 @@ import { triggerInteractionFeedback } from "../services/interactionFeedback";
 import { splitStudyBuddySafeLinks } from "../services/studyBuddyNavigation";
 import "./StudyBuddyBar.css";
 import "./StudyBuddyChat.css";
+import "./StudyBuddyModes.css";
 import StudyBuddyPracticeActions from "./StudyBuddyPracticeActions";
 import StudyBuddyNavigationActions from "./StudyBuddyNavigationActions";
 
@@ -101,6 +102,28 @@ const StudyBuddyBar = ({ studentProfile }) => {
   // Keep workbook content unobstructed until the student deliberately opens
   // Study Buddy from the fixed launcher in the bottom-right corner.
   const [isDismissed, setIsDismissed] = useState(true);
+  const [mode, setMode] = useState("type");
+  const panelRef = useRef(null);
+  const showCall = Boolean(wantsFalowenLive(location.search) && user?.uid && idToken);
+  const activeMode = mode === "call" && !showCall ? "type" : mode;
+  useEffect(() => { setMode("type"); }, [location.pathname, user?.uid, isDismissed]);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const panel = panelRef.current;
+    if (isCollapsed || isDismissed || !viewport || !panel) return;
+    const resize = () => {
+      panel.style.setProperty("--buddy-height", viewport.height + "px");
+      panel.style.setProperty("--buddy-offset", Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + "px");
+      panel.dataset.compact = String(viewport.height < 480);
+    };
+    resize();
+    viewport.addEventListener("resize", resize);
+    viewport.addEventListener("scroll", resize);
+    return () => {
+      viewport.removeEventListener("resize", resize);
+      viewport.removeEventListener("scroll", resize);
+    };
+  }, [isCollapsed, isDismissed]);
   // Explicit first-login request: open the existing Study Buddy chat once,
   // then clear the URL flag so future visits remain unobtrusive.
   useEffect(() => {
@@ -570,6 +593,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
   }, [historyLevel, idToken, trackStudyBuddyEvent]);
 
   const focusQuickQuestion = useCallback(() => {
+    setMode("type");
     setIsCollapsed(false);
     trackStudyBuddyEvent("shortcut_click", { shortcutKey: "ask", shortcutLabel: t("studyBuddy.qa.jumpButton", { defaultValue: "Ask AI" }) });
     triggerInteractionFeedback({ sound: "open" });
@@ -737,7 +761,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
 
   const movePanelDrag = (event) => {
     const drag = panelDragRef.current;
-    if (drag?.id !== event.pointerId) return;
+    if (!drag || drag.id !== event.pointerId) return;
     const delta = event.clientX - drag.x;
     if (Math.abs(delta) >= 24) setPanelDock(delta < 0 ? "left" : "right");
   };
@@ -773,7 +797,7 @@ const StudyBuddyBar = ({ studentProfile }) => {
             return;
           }
           setIsDismissed(false);
-          if (window.matchMedia?.("(max-width: 640px)").matches) setIsCollapsed(false);
+          setIsCollapsed(false);
           trackStudyBuddyEvent("reopen");
         }}
         aria-label={t("studyBuddy.actions.reopenAria")}
@@ -793,6 +817,8 @@ const StudyBuddyBar = ({ studentProfile }) => {
       className={`study-buddy-bar${isCollapsed ? " is-collapsed" : ""}${
         isHighContrast ? " is-high-contrast" : ""
       }`}
+      ref={panelRef}
+      data-mode={activeMode}
       data-study-buddy-dock={isCollapsed ? "center" : panelDock}
       aria-label={t("studyBuddy.ariaLabel")}
     >
@@ -865,6 +891,27 @@ const StudyBuddyBar = ({ studentProfile }) => {
           </div>
         </div>
 
+        {!isCollapsed && (
+          <div className="buddy-modes" role="group" aria-label="Study Buddy tools">
+            {[
+              ["type", "Type", "M4 4h16v12H9l-5 4z M8 8h8 M8 12h5"],
+              ...(showCall ? [["call", "Call", "M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6q0-3 2-3Z"]] : []),
+              ["more", "More", "M5 12h.1 M12 12h.1 M19 12h.1"],
+            ].map(([key, label, path]) => (
+              <button type="button" key={key} aria-pressed={activeMode === key}
+                onClick={() => {
+                  setMode(key);
+                  if (key === "type" && activeMode === "type") quickQuestionInputRef.current?.focus();
+                }}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                  stroke="currentColor" strokeWidth={key === "more" ? 4 : 1.9} strokeLinecap="round" strokeLinejoin="round">
+                  <path d={path} />
+                </svg>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="study-buddy-shortcuts" aria-label={t("studyBuddy.shortcuts.ariaLabel")}>
           {quickLinks.map((link) => (
             <button key={link.key} className={`study-buddy-shortcut study-buddy-shortcut--${link.key}`} type="button" onClick={link.action}>
@@ -874,10 +921,10 @@ const StudyBuddyBar = ({ studentProfile }) => {
         </div>
 
         <div id={contentId} className="study-buddy-details" hidden={isCollapsed}>
+          {activeMode === "call" && !isCollapsed && showCall && (
+            <FalowenLive key={user.uid + location.pathname} location={location} token={idToken} />
+          )}
           <div className="study-buddy-qa study-buddy-qa-priority">
-            {wantsFalowenLive(location.search) && !isCollapsed && user?.uid && idToken && (
-              <FalowenLive key={user.uid + location.pathname} location={location} token={idToken} />
-            )}
             <div className="study-buddy-chat-heading">
               <div>
                 <p className="study-buddy-qa-title">{t("studyBuddy.qa.title")}</p>
@@ -913,8 +960,8 @@ const StudyBuddyBar = ({ studentProfile }) => {
               </div>
             ) : (
               <div className="study-buddy-chat-empty">
-                <strong>Start a conversation</strong>
-                <span>Study Buddy will remember the recent messages so you can ask follow-up questions.</span>
+                <strong>What would you like to practise?</strong>
+                <span>Ask about your lesson or paste a sentence to check.</span>
               </div>
             )}
 
@@ -925,10 +972,17 @@ const StudyBuddyBar = ({ studentProfile }) => {
                 submitQuickQuestion(questionInput);
               }}
             >
-              <input
+              <textarea
                 ref={quickQuestionInputRef}
                 className="study-buddy-qa-input"
-                type="text"
+                rows={2}
+                aria-label="Message Study Buddy"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && window.matchMedia?.("(pointer:fine)").matches) {
+                    event.preventDefault();
+                    if (!isSendDisabled) submitQuickQuestion(questionInput);
+                  }
+                }}
                 value={questionInput}
                 placeholder={conversationHistory.length ? "Ask a follow-up question…" : t("studyBuddy.qa.placeholder")}
                 onChange={(event) => setQuestionInput(event.target.value)}

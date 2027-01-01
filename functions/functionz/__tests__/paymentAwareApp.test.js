@@ -145,6 +145,18 @@ describe("Paystack billing normalization", () => {
     delete process.env.PAYSTACK_SECRET;
   });
 
+  it("rejects unsigned or invalid voice payments without invoking tuition handling", async () => {
+    const body = { event: "charge.success", data: { reference: "FAL-VOICE-invalid", metadata: { productType: "falowen_voice" } } };
+    const app = loadApp();
+    const unsigned = await request(app, "/paystack/webhook", { body });
+    expect(unsigned.status).toBe(400);
+    const signed = await request(app, "/paystack/webhook", { body, headers: signedWebhookHeaders(body) });
+    expect(signed.status).toBe(400);
+    expect(signed.body.status).toBe("rejected");
+    expect(mockStudentSet).not.toHaveBeenCalled();
+    expect(mockEventSet).not.toHaveBeenCalled();
+  });
+
   it("records the first checkout start before opening Paystack for an owned profile", async () => {
     mockStudent({ uid: "uid-1", tuitionFee: 3000, paid: 0, balanceDue: 3000 });
     const result = await request(loadApp(), "/paystack/initialize", {

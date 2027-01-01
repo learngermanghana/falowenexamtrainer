@@ -31,6 +31,10 @@ function fixture(overrides = {}, env = {}) {
   let offline = false;
   const db = {
     doc: (path) => ({
+      create: async (row) => {
+        if (docs.has(path)) throw Error("duplicate");
+        docs.set(path, row);
+      },
       path,
       collection: (name) => ({
         doc: (id) => ({ path: path + "/" + name + "/" + id }),
@@ -71,7 +75,10 @@ function fixture(overrides = {}, env = {}) {
   };
   return {
     instance: () => service(opts),
-    setOffline: (value) => { offline = value; },
+    db,
+    setOffline: (value) => {
+      offline = value;
+    },
     docs,
     tasks,
     closed,
@@ -179,11 +186,20 @@ test("failed model discovery reserves nothing", async () => {
 
 test("a late cancelled call remains tracked until the guard confirms hangup", async () => {
   let started, resolveStart;
-  const pending = new Promise((resolve) => { resolveStart = resolve; });
-  const ready = new Promise((resolve) => { started = resolve; });
+  const pending = new Promise((resolve) => {
+    resolveStart = resolve;
+  });
+  const ready = new Promise((resolve) => {
+    started = resolve;
+  });
   const hangups = [];
   const f = fixture({
-    connect: async () => ({ start: async () => { started(); return pending; } }),
+    connect: async () => ({
+      start: async () => {
+        started();
+        return pending;
+      },
+    }),
     hangup: async (id) => {
       hangups.push(id);
       if (hangups.length === 1) throw Error("temporary hangup failure");
@@ -202,15 +218,20 @@ test("a late cancelled call remains tracked until the guard confirms hangup", as
   const retry = f.tasks.at(-1);
   assert.equal(retry.when, 121000);
   assert.deepEqual(retry.data, f.tasks[0].data);
-  assert.equal([...f.docs.values()].find((d) => d.cleanup)?.cleanup[a.nonce], "late-session");
+  assert.equal(
+    [...f.docs.values()].find((d) => d.cleanup)?.cleanup[a.nonce],
+    "late-session",
+  );
   await assert.rejects(f.instance().request("one", start()), { status: 409 });
   await f.instance().guard(retry.data);
   assert.deepEqual(hangups, ["late-session", "late-session"]);
-  assert.equal([...f.docs.values()].some((d) => d.cleanup), false);
+  assert.equal(
+    [...f.docs.values()].some((d) => d.cleanup),
+    false,
+  );
   await f.instance().guard(retry.data);
   assert.equal(hangups.length, 2);
 });
-
 
 for (const transientHangupFailure of [false, true]) {
   test(`late call shuts down with Firestore offline (hangup retry: ${transientHangupFailure})`, async () => {
@@ -229,7 +250,10 @@ for (const transientHangupFailure of [false, true]) {
         }
       },
     });
-    await assert.rejects(f.instance().request("one", start()), /Firestore unavailable/);
+    await assert.rejects(
+      f.instance().request("one", start()),
+      /Firestore unavailable/,
+    );
     assert.deepEqual(hangups, ["offline-session"]);
     assert.equal(f.tasks.length, transientHangupFailure ? 2 : 1);
     if (transientHangupFailure) {
@@ -246,3 +270,113 @@ for (const transientHangupFailure of [false, true]) {
     assert.ok([...f.docs.values()].every((row) => !row.active));
   });
 }
+
+const {
+  checkout,
+  settle,
+  pack,
+} = require("../../functions/functionz/live/prepaid.cjs");
+async function purchase(f) {
+  let event;
+  const key = require("node:crypto")
+    .createHash("sha256")
+    .update("one")
+    .digest("hex");
+  await checkout(
+    f.db,
+    key,
+    "student@example.invalid",
+    "test",
+    async (url, opts) => {
+      event = { ...JSON.parse(opts.body), status: "success" };
+      return {
+        ok: true,
+        json: async () => ({
+          status: true,
+          data: {
+            reference: event.reference,
+            authorization_url: "https://checkout.paystack.com/test",
+          },
+        }),
+      };
+    },
+  );
+  return event;
+}
+const check = () => ({ ...start(), action: "check" });
+test("prepaid checkout checks amount, currency, purpose, order and credits one wallet once", async () => {
+  const f = fixture({ prepaid: true });
+  const event = await purchase(f);
+  assert.equal(event.amount, 6000);
+  for (const patch of [
+    { amount: 5999 },
+    { status: "failed" },
+    { currency: "USD" },
+    { metadata: {} },
+    { reference: "FAL-VOICE-" + crypto.randomUUID() },
+  ]) {
+    assert.equal(
+      (await settle(f.db, { ...event, ...patch })).status,
+      "rejected",
+    );
+  }
+  const results = await Promise.all([settle(f.db, event), settle(f.db, event)]);
+  assert.deepEqual(
+    results.map((r) => r.status),
+    ["credited", "duplicate"],
+  );
+  assert.equal((await f.instance().request("one", check())).balance, 3600);
+  assert.equal((await f.instance().request("two", check())).balance, 0);
+  assert.ok([...f.docs.keys()].every((k) => k.startsWith("falowenLive")));
+});
+test("unfunded, unconfirmed and parallel calls are blocked, only used time debited", async () => {
+  const f = fixture({ prepaid: true });
+  const a = { ...start(), useCredit: true };
+  const api = f.instance();
+  await assert.rejects(api.request("one", a), { status: 402 });
+  await settle(f.db, await purchase(f));
+  await assert.rejects(api.request("one", start()), { status: 402 });
+  await api.request("one", a);
+  await assert.rejects(
+    f.instance().request("one", { ...start("B2"), useCredit: true }),
+    { status: 409 },
+  );
+  for (let i = 0; i < 3; i++) {
+    f.advance(10000);
+    await api.request("one", { action: "beat", nonce: a.nonce });
+  }
+  await api.request("one", { action: "end", nonce: a.nonce });
+  await api.request("one", { action: "end", nonce: a.nonce });
+  assert.equal((await api.request("one", check())).balance, 3570);
+  const b = { ...start("C2"), useCredit: true };
+  await api.request("one", b);
+  f.advance(1000);
+  await api.request("one", { action: "end", nonce: b.nonce });
+  assert.equal((await api.request("one", check())).balance, 3555);
+  assert.equal(f.calls.length, 2);
+});
+test("provider failure restores paid balance, pilot cannot initiate checkout", async () => {
+  const f = fixture({
+    prepaid: true,
+    connect: async () => ({
+      start: async () => {
+        throw Error("provider");
+      },
+    }),
+  });
+  await settle(f.db, await purchase(f));
+  await assert.rejects(
+    f.instance().request("one", { ...start(), useCredit: true }),
+    /provider/,
+  );
+  assert.equal(
+    (await f.instance().request("one", check())).balance,
+    pack.seconds,
+  );
+  await assert.rejects(
+    fixture()
+      .instance()
+      .request("one", { ...start(), action: "checkout" }),
+    { status: 403 },
+  );
+});
