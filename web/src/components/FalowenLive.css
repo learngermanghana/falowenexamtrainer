@@ -1,0 +1,56 @@
+.fl-invite,
+.fl-call {
+  background: #102842;
+  color: #fffaf2;
+  border: 0;
+  border-radius: 18px;
+  padding: 14px;
+  line-height: 1.45;
+  font:
+    normal 15px/1.45 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.fl-invite {
+  font-size: 13px;
+}
+.fl-call {
+  box-sizing: border-box;
+  width: min(380px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  text-align: center;
+  margin: auto;
+  padding: 20px;
+}
+.fl-call::backdrop {
+  background: #04121dc9;
+}
+.fl-call strong {
+  font-size: 21px;
+}
+.fl-mira,
+.fl-call video:not([hidden]) {
+  display: block;
+  margin: 12px auto;
+  width: min(170px, 22dvh);
+  border-radius: 15px;
+}
+.fl-call button,
+.fl-invite button {
+  cursor: pointer;
+  display: block;
+  border-radius: 12px;
+  border: 0;
+  background: #b4f3d7;
+  color: #112a42;
+  padding: 10px;
+  margin: 8px 0;
+  width: 100%;
+  min-height: 44px;
+  font: 600 15px system-ui;
+}
+.fl-call .fl-end {
+  background: #ffd5cc;
+  color: #772315;
+}
