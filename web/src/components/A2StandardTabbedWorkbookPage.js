@@ -142,7 +142,7 @@ const ProtectedA2ListeningAudio = ({ day, audioKey }) => {
 };
 
 const HeroImage = ({ type, alt }) => <img src={defaultImages[type] || defaultImages.sprechen} alt={alt} loading="lazy" style={{ width: "100%", borderRadius: 10, maxHeight: 260, objectFit: "cover" }} />;
-const QuestionList = ({ questions = [] }) => <div style={{ display: "grid", gap: 10 }}>{questions.map((question, index) => <div key={`${question.stem}-${index}`} style={questionCardStyle}><strong>{index + 1}. {question.stem}</strong>{(question.options || []).map((option) => <span key={option}>{option}</span>)}</div>)}</div>;
+const QuestionList = ({ questions = [] }) => <div style={{ display: "grid", gap: 10 }}>{questions.map((question, index) => <div key={`${question.stem}-${index}`} style={questionCardStyle}><strong data-buddy-number={index + 1} data-buddy-stem={question.stem}>{index + 1}. {question.stem}</strong>{(question.options || []).map((option) => <span key={option}>{option}</span>)}</div>)}</div>;
 
 const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workbookSong, schreibenTask, schreibenContent, schreibenPlaceholder = "Liebe/r ...\n\nich schreibe, weil ..." }) => {
   const location = useLocation();
@@ -212,6 +212,7 @@ const A2StandardTabbedWorkbookPage = ({ day, title, chapter, workbookId, workboo
       {({ isTabLocked, attemptState }) => {
         const displayedActiveTab = isTabLocked(visibleActiveTab) ? "grammar" : visibleActiveTab;
         return <div style={{ ...styles.container, display: "grid", gap: 16 }}
+          data-buddy-section={displayedActiveTab}
           data-live-a2-day21={Number(day) === 21 && wantsFalowenLive(location.search)
             ? (attemptState === "active" ? "locked" : displayedActiveTab) : undefined}>
           <div style={card} data-a2-b1-redundant-header>

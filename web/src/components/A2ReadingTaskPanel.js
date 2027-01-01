@@ -66,7 +66,7 @@ const A2ReadingTaskPanel = ({ day }) => {
       <ReadingQuestionGrid>
         {questions.map((question, index) => (
           <div key={`${day}-reading-${index}-${question.stem}`} style={questionCard}>
-            <strong>{index + 1}. {question.stem}</strong>
+            <strong data-buddy-number={index + 1} data-buddy-stem={question.stem}>{index + 1}. {question.stem}</strong>
             {(question.options || []).map((option) => <span key={option}>{option}</span>)}
           </div>
         ))}

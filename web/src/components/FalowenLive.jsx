@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { parseLessonRoute } from "../services/studyBuddyLessonContext";
+import { workbookEnabled, workbookSection, writingField, currentSentence, helpAllowed } from "../services/workbookHelp";
+import { isAssessmentRestricted, subscribeAssessmentRestrictions } from "../utils/assessmentRestrictions";
 import { liveCall, requestLive } from "./liveCall";
 import "./FalowenLive.css";
 
@@ -23,6 +25,10 @@ function currentSection() {
     )
   )
     return "locked";
+  if (workbookEnabled()) {
+    if (isAssessmentRestricted() || document.querySelector('[data-buddy-section="submit"],[data-workbook-panel="submit"]:not([hidden])')) return "locked";
+    if (workbookSection()) return workbookSection();
+  }
   return document.querySelector("[data-live-a2-day21]")?.dataset.liveA2Day21;
 }
 
@@ -35,14 +41,16 @@ export default function FalowenLive({ location, token }) {
     observer.observe(document.body, {
       subtree: true,
       childList: true,
-      attributeFilter: ["data-live-a2-day21", "data-timed-assignment-state"],
+      attributeFilter: ["hidden", "data-buddy-section", "data-live-a2-day21", "data-timed-assignment-state"],
     });
     sync();
-    return () => observer.disconnect();
+    const unsubscribe = subscribeAssessmentRestrictions(sync);
+    return () => { observer.disconnect(); unsubscribe(); };
   }, []);
   if (
     !route?.day ||
     tab === "locked" ||
+    (workbookEnabled() && !helpAllowed(location)) ||
     /mock|exam|submission/i.test(location.pathname)
   )
     return (
@@ -90,8 +98,14 @@ function scriptedReply(text, appointment) {
 function Questions({ section, submit, lesson }) {
   const [text, edit] = useState("");
   const [notice, notify] = useState("");
+  function previewSentence() {
+    const excerpt = currentSentence(writingField(lesson.level));
+    if (!excerpt) return notify("Write a sentence in the workbook first.");
+    edit(excerpt);
+    notify("Check the excerpt. Only Ask Study Buddy sends it.");
+  }
   function copyDraft() {
-    const field = document.querySelector(
+    const field = workbookEnabled() ? writingField(lesson.level) : document.querySelector(
       `textarea[aria-label="${lesson.level} German writing draft"]`,
     );
     const excerpt =
@@ -113,6 +127,9 @@ function Questions({ section, submit, lesson }) {
         }
       }}
     >
+      {workbookEnabled() && section === "schreiben" && !text && (
+        <button type="button" onClick={previewSentence}>Preview current sentence</button>
+      )}
       {section === "schreiben" && !text && (
         <button type="button" onClick={copyDraft}>
           Preview my draft
@@ -164,10 +181,15 @@ function Practice({ token, section, lesson }) {
       call.current?.end();
     };
   }, [token, revision]);
+  const [writing, setWriting] = useState(false);
   const open = !!state;
   useEffect(() => {
-    if (open) dialog.current.showModal();
-  }, [open]);
+    if (!open) { setWriting(false); return; }
+    const node = dialog.current;
+    if (writing) node.show();
+    else node.showModal();
+    return () => { if (node.open) node.close?.(); };
+  }, [open, writing]);
   if (!pilot)
     return (
       <p role="status" className="buddy-notice">
@@ -303,7 +325,7 @@ function Practice({ token, section, lesson }) {
       {open &&
         createPortal(
           <dialog
-            className="fl-call"
+            className={writing ? "fl-call fl-writing" : "fl-call"}
             ref={dialog}
             aria-label="Falowen Live"
             onCancel={() => call.current?.end()}
@@ -312,6 +334,14 @@ function Practice({ token, section, lesson }) {
               FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
               {state.seconds ?? "…"} s
             </div>
+            {workbookEnabled() && state.connected && section === "schreiben" && (
+              <button type="button" onClick={() => {
+                if (!writing) {
+                  setWriting(true);
+                  requestAnimationFrame(() => writingField(lesson.level)?.focus());
+                } else setWriting(false);
+              }}>{writing ? "Return to tutor" : "Write while talking"}</button>
+            )}
             <TutorPortrait portrait={portrait} />
             <strong>Study Buddy · AI German tutor</strong>
             <p>{topic}</p>

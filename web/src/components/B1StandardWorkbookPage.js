@@ -184,7 +184,7 @@ const QuestionList = ({ questions, startAt = 1, examGrid = false }) => {
     <Wrapper>
       {questions.map((question, index) => (
         <div key={`${question.stem}-${index}`} style={contentCard}>
-          <strong>{startAt + index}. {question.stem}</strong>
+          <strong data-buddy-number={startAt + index} data-buddy-stem={question.stem}>{startAt + index}. {question.stem}</strong>
           {question.options?.map((option) => <span key={option}>{option}</span>)}
         </div>
       ))}
@@ -310,7 +310,7 @@ export default function B1StandardWorkbookPage({ config, renderSections = null }
       {({ isTabLocked, attemptState }) => {
         const resolvedActiveTab = isTabLocked(activeTab) ? "grammar" : activeTab;
         return (
-              <div style={{ ...styles.container, display: "grid", gap: 16 }}>
+              <div data-buddy-section={resolvedActiveTab} style={{ ...styles.container, display: "grid", gap: 16 }}>
                 <div style={card} data-a2-b1-redundant-header>
                   <AppBackButton label="Back to Course Book" fallbackPath="/campus/course" />
                   <span style={{ ...styles.badge, width: "fit-content" }}>
