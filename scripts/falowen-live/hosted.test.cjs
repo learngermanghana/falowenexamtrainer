@@ -173,3 +173,37 @@ test("failed model discovery reserves nothing", async () => {
   await assert.rejects(f.instance().request("one", start()), /no access/);
   assert.equal(f.docs.size, 0);
 });
+
+test("a late cancelled call remains tracked until the guard confirms hangup", async () => {
+  let started, resolveStart;
+  const pending = new Promise((resolve) => { resolveStart = resolve; });
+  const ready = new Promise((resolve) => { started = resolve; });
+  const hangups = [];
+  const f = fixture({
+    connect: async () => ({ start: async () => { started(); return pending; } }),
+    hangup: async (id) => {
+      hangups.push(id);
+      if (hangups.length === 1) throw Error("temporary hangup failure");
+    },
+  });
+  const a = start();
+  const call = f.instance().request("one", a);
+  const failed = assert.rejects(call, /temporary hangup failure/);
+  await ready;
+  await f.instance().request("one", { action: "end", nonce: a.nonce });
+  f.advance(120000);
+  await f.instance().guard(f.tasks[0].data);
+  resolveStart({ id: "late-session", answer: "answer" });
+  await failed;
+  assert.deepEqual(hangups, ["late-session"]);
+  const retry = f.tasks.at(-1);
+  assert.equal(retry.when, 121000);
+  assert.deepEqual(retry.data, f.tasks[0].data);
+  assert.equal([...f.docs.values()].find((d) => d.cleanup)?.cleanup[a.nonce], "late-session");
+  await assert.rejects(f.instance().request("one", start()), { status: 409 });
+  await f.instance().guard(retry.data);
+  assert.deepEqual(hangups, ["late-session", "late-session"]);
+  assert.equal([...f.docs.values()].some((d) => d.cleanup), false);
+  await f.instance().guard(retry.data);
+  assert.equal(hangups.length, 2);
+});

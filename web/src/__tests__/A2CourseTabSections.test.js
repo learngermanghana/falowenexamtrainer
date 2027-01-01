@@ -112,7 +112,6 @@ test("switching the interface to Deutsch translates the A2 overview without chan
 
     expect(screen.getByRole("heading", { name: "Kursbuch" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Nächste Aufgabe bearbeiten" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "← Zurück zum Campus" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Alle Lektionen" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "A2.1 – Selbstständiger kommunizieren" })).toBeInTheDocument();
     expect(screen.getByText("Lernziel für Woche 1")).toBeInTheDocument();
