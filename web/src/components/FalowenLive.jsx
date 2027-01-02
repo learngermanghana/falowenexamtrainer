@@ -226,8 +226,9 @@ function Practice({ token, section, lesson }) {
   const busy = pilot.busy || conflict;
   const replacing = busy && Boolean(pilot.replace);
   const remainingBalance = pack ? balance + (pilot.reclaimable || 0) : 0;
+  const trial = Boolean(pack && pilot.trialSeconds > 0);
   const available = pack
-    ? Math.min(remainingBalance, pilot.seconds)
+    ? Math.min(trial ? pilot.trialSeconds : remainingBalance, pilot.seconds)
     : pilot.seconds;
   const canCall = !limitReached && (!busy || replacing) && available > 0 && pilot.callsLeft !== 0;
   async function buy() {
@@ -258,7 +259,7 @@ function Practice({ token, section, lesson }) {
     });
     call.current = liveCall({
       token,
-      lesson: { ...lesson, useCredit: Boolean(pack), replace: pilot.replace },
+      lesson: { ...lesson, useTrial: trial, useCredit: Boolean(pack) && !trial, replace: pilot.replace },
       mock: pilot.mock,
       portrait,
       section,
@@ -294,9 +295,12 @@ function Practice({ token, section, lesson }) {
           </div>
         </div>
       </div>
-      {pack && (
+      {trial && (
+        <p role="status">Free trial · {durationLabel(pilot.trialSeconds)} remaining. Your call stops when the free time ends.</p>
+      )}
+      {pack && (!trial || remainingBalance > 0) && (
         <div className="buddy-balance">
-          <span>Voice time remaining</span>
+          <span>{trial ? "Paid voice time remaining" : "Voice time remaining"}</span>
           <strong>
             {Math.floor(remainingBalance / 60)} min {remainingBalance % 60} sec
           </strong>
@@ -317,19 +321,22 @@ function Practice({ token, section, lesson }) {
                 ? "Starting a new call ends your previous call first. Your remaining time applies."
                 : <>Up to {durationLabel(available)} per call.</>}
             </p>
-            {pack && (
+            {pack && !trial && (
               <p>
                 Time is counted from connection setup, by the second. Minimum{" "}
                 {pack.minimum}s or your remaining balance if lower.
               </p>
             )}
             <button type="button" disabled={buying} onClick={start}>
-              {replacing || ended ? "Start new call" : "Start live practice"}
+              {trial ? (replacing || ended || pilot.trialSeconds < 60 ? "Resume free trial" : "Try 1 minute free") : replacing || ended ? "Start new call" : "Start live practice"}
             </button>
           </>
         )
       )}
-      {pack && !busy && (
+      {pack && !busy && pilot.trialSeconds === 0 && !remainingBalance && (
+        <p role="status">Your free minute is over. Buy voice minutes to keep calling, or keep typing for free.</p>
+      )}
+      {pack && !trial && !busy && (
         <>
           <button
             type="button"

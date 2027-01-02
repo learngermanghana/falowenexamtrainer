@@ -79,6 +79,18 @@ async function settle(db, data) {
   });
 }
 
+// Missing means unused. A stored zero must never renew the account trial.
+function trialLeft(row) {
+  return row.trialSeconds ?? 60;
+}
+
+function releasable(active, now) {
+  if (!active?.held) return 0;
+  if (active.startedAt == null) return active.held;
+  const elapsed = Math.ceil(((active.endedAt ?? now) - active.startedAt) / 1000);
+  return Math.max(0, active.held - Math.max(active.trial ? 1 : pack.minimum, elapsed));
+}
+
 function release(row, now) {
   const a = row.active;
   if (a?.ownerHold) {
@@ -86,18 +98,9 @@ function release(row, now) {
     row.ownerRefund = Math.max(0, a.ownerHold - Math.max(1, elapsed));
   }
   if (a?.held) {
-    const used =
-      a.startedAt == null
-        ? 0
-        : Math.min(
-            a.held,
-            Math.max(
-              pack.minimum,
-              Math.ceil(((a.endedAt ?? now) - a.startedAt) / 1000),
-            ),
-          );
-    row.balance += a.held - used;
+    const field = a.trial ? "trialSeconds" : "balance";
+    row[field] += releasable(a, now);
   }
   delete row.active;
 }
-module.exports = { pack, checkout, isVoicePayment, settle, release };
+module.exports = { pack, checkout, isVoicePayment, settle, release, trialLeft, releasable };

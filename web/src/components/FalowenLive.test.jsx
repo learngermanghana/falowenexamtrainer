@@ -156,3 +156,24 @@ test("shutdown clears automatically and restart requires a tap", async () => {
   expect(liveCall).toHaveBeenCalledTimes(2);
   await screen.findByText("Start new call");
 });
+
+test("a free start never authorizes payment and exhaustion offers checkout", async () => {
+  liveCall.mockClear();
+  requestLive.mockClear();
+  const access = { seconds: 600, balance: 0, busy: false,
+    pack: { pesewas: 6000, seconds: 3600, minimum: 15 } };
+  requestLive.mockResolvedValueOnce({ ...access, trialSeconds: 60 })
+    .mockResolvedValue({ ...access, trialSeconds: 0 });
+  liveCall.mockImplementation(({ finished }) => ({
+    start: () => finished("Time is up.", Promise.resolve()), end: jest.fn(),
+  }));
+  render(<FalowenLive token="test" location={{ pathname: "/campus/course/lesson/A2/21" }} />);
+  const button = await screen.findByText("Try 1 minute free");
+  expect(screen.queryByText(/Buy 60 minutes/)).toBeNull();
+  fireEvent.click(button);
+  expect(liveCall.mock.calls[0][0].lesson).toMatchObject({ useTrial: true, useCredit: false });
+  expect(await screen.findByText(/Your free minute is over/)).toBeInTheDocument();
+  expect(screen.getByText(/Buy 60 minutes · GH₵60/)).toBeInTheDocument();
+  expect(screen.queryByText("Try 1 minute free")).toBeNull();
+  expect(requestLive.mock.calls.map(c => c[1])).toEqual(["check", "check"]);
+});

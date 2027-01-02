@@ -540,3 +540,46 @@ test("student wallets ignore pilot caps and settle independently across restarts
   assert.equal((await api.request("second", check())).balance, 3585);
   assert.throws(() => limits({ ...env, LIVE_PREPAID: "0" }));
 });
+
+const studentTrial = { LIVE_AUDIENCE: "students", LIVE_PREPAID: "1", LIVE_UIDS: "" };
+const freeCall = (level) => ({ ...start(level), useTrial: true });
+
+test("one free minute across lessons and workers, then explicit payment only", async () => {
+  const f = fixture({ prepaid: true }, studentTrial);
+  const api = f.instance();
+  const status = () => f.instance().request("one", check());
+  assert.equal((await status()).trialSeconds, 60);
+  const first = freeCall();
+  assert.equal((await api.request("one", first)).remaining, 60000);
+  await assert.rejects(f.instance().request("one", freeCall()), { status: 409 });
+  f.advance(5000);
+  await api.request("one", { action: "end", nonce: first.nonce });
+  assert.equal((await status()).trialSeconds, 55);
+  const next = freeCall("B2");
+  assert.equal((await f.instance().request("one", next)).remaining, 55000);
+  for (let i = 0; i < 5; i++) {
+    f.advance(10000);
+    await api.request("one", { action: "beat", nonce: next.nonce });
+  }
+  f.advance(5000);
+  assert.equal((await status()).trialSeconds, 0);
+  assert.equal((await api.request("two", check())).trialSeconds, 60);
+  await assert.rejects(api.request("one", freeCall()), { status: 402 });
+  await assert.rejects(api.request("one", { ...start(), useCredit: true }), { status: 402 });
+  await settle(f.db, await purchase(f));
+  await assert.rejects(api.request("one", freeCall()), { status: 402 });
+  assert.equal((await status()).balance, 3600);
+  await api.request("one", { ...start(), useCredit: true });
+});
+
+test("a failed free setup restores the minute and leaves paid credit intact", async () => {
+  const f = fixture({ prepaid: true, connect: async () => ({ start: async () => { throw Error("offline"); } }) }, studentTrial);
+  await settle(f.db, await purchase(f));
+  const api = f.instance();
+  await assert.rejects(api.request("one", freeCall()), /offline/);
+  const status = await api.request("one", check());
+  assert.equal(status.trialSeconds, 60);
+  assert.equal(status.balance, 3600);
+  await assert.rejects(api.request("one", { ...freeCall(), useCredit: true }), { status: 403 });
+  await assert.rejects(fixture({ prepaid: true }).instance().request("one", freeCall()), { status: 403 });
+});
