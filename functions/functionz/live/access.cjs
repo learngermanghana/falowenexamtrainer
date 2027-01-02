@@ -18,12 +18,13 @@ function limits(env) {
   const ownerRound = env.LIVE_OWNER_ROUND === "owner-20270102";
   if (ownerRound && (users.size !== 1 || seats !== 1 || env.LIVE_PREPAID === "1"))
     throw Error("Owner round requires a single private pilot seat");
+  const extended = ownerRound || env.LIVE_PREPAID === "1";
   return {
     ownerRound,
     users,
     seats,
     calls: bounded("CALLS", 4),
-    seconds: bounded("SECONDS", 120),
+    seconds: bounded("SECONDS", extended ? 600 : 120),
     budget: bounded("MINUTES", 200) * 60,
   };
 }

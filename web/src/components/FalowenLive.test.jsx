@@ -74,7 +74,7 @@ test.each(["A1", "A2", "B1", "B2", "C1", "C2"])(
       />,
     );
     expect(await screen.findByText("Current lesson")).toBeInTheDocument();
-    expect(screen.getByText("Up to 120s per call.")).toBeInTheDocument();
+    expect(screen.getByText("Up to 2 min per call.")).toBeInTheDocument();
     expect(requestLive.mock.calls.at(-1).at(-1)).toMatchObject({
       level,
       day: 1,
@@ -120,4 +120,17 @@ test("a rejected start offers a status check, never an automatic new call", asyn
   expect(await screen.findByText(/pilot calls are used up/)).toBeInTheDocument();
   expect(screen.queryByText(/previous call/)).toBeNull();
   expect(liveCall).toHaveBeenCalledTimes(1);
+});
+
+test("a busy learner can start a replacement without first closing another tab", async () => {
+  liveCall.mockClear();
+  const start = jest.fn();
+  liveCall.mockImplementation(() => ({ start, end:jest.fn() }));
+  requestLive.mockResolvedValue({ busy:true, replace:"old-tag", seconds:480, callsLeft:3 });
+  render(<FalowenLive token="test" location={{pathname:"/campus/course/lesson/A2/21"}} />);
+  const button = await screen.findByText("Start new call");
+  expect(start).not.toHaveBeenCalled();
+  fireEvent.click(button);
+  expect(liveCall.mock.calls[0][0].lesson.replace).toBe("old-tag");
+  expect(start).toHaveBeenCalledTimes(1);
 });

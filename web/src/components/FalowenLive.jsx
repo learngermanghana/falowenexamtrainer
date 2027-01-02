@@ -154,6 +154,12 @@ function Questions({ section, submit, lesson }) {
   );
 }
 
+function durationLabel(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return [minutes && minutes + " min", rest && rest + " sec"].filter(Boolean).join(" ");
+}
+
 function Practice({ token, section, lesson }) {
   const appointment = lesson.level === "A2" && lesson.day === 21;
   const [pilot, setPilot] = useState(undefined);
@@ -207,8 +213,11 @@ function Practice({ token, section, lesson }) {
     (appointment && topics.get(section)) || pilot.title || "German practice";
   const { pack, balance } = pilot;
   const busy = pilot.busy || conflict;
-  const available = pack ? Math.min(balance, pilot.seconds) : pilot.seconds;
-  const canCall = !limitReached && !busy && available > 0 && pilot.callsLeft !== 0;
+  const replacing = busy && Boolean(pilot.replace);
+  const available = pack
+    ? Math.min(balance + (pilot.reclaimable || 0), pilot.seconds)
+    : pilot.seconds;
+  const canCall = !limitReached && (!busy || replacing) && available > 0 && pilot.callsLeft !== 0;
   async function buy() {
     if (buying || !pack) return;
     setBuying(true);
@@ -237,7 +246,7 @@ function Practice({ token, section, lesson }) {
     });
     call.current = liveCall({
       token,
-      lesson: { ...lesson, useCredit: Boolean(pack) },
+      lesson: { ...lesson, useCredit: Boolean(pack), replace: pilot.replace },
       mock: pilot.mock,
       portrait,
       section,
@@ -279,12 +288,9 @@ function Practice({ token, section, lesson }) {
           </strong>
         </div>
       )}
-      {busy ? (
-        <p role="status">
-          A previous call may still be open. End it in any other tab, then check
-          again. If you disconnected, wait {pilot.seconds} seconds first.
-        </p>
-      ) : limitReached ? (
+      {busy && !replacing ? (
+        <p role="status">The last call is still closing. Check its status before starting again.</p>
+      ) : limitReached || (!available && !pack) ? (
         <p role="status">The pilot limit has been reached. You can still type a question.</p>
       ) : pilot.callsLeft === 0 ? (
         <p>Your pilot calls are used up. You can still type a question.</p>
@@ -293,7 +299,9 @@ function Practice({ token, section, lesson }) {
           <>
             <p>
               {pilot.mock && "Scripted demo · No microphone · "}
-              Up to {available}s per call.
+              {replacing
+                ? "Starting a new call ends your previous call first. Your remaining time applies."
+                : <>Up to {durationLabel(available)} per call.</>}
             </p>
             {pack && (
               <p>
@@ -302,7 +310,7 @@ function Practice({ token, section, lesson }) {
               </p>
             )}
             <button type="button" disabled={buying} onClick={start}>
-              Start live practice
+              {replacing ? "Start new call" : "Start live practice"}
             </button>
           </>
         )
@@ -354,6 +362,7 @@ function Practice({ token, section, lesson }) {
               FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
               {state.seconds ?? "…"} s
             </div>
+            {state.endingSoon && <p role="status">One minute or less remaining.</p>}
             {workbookEnabled() && state.connected && section === "schreiben" && (
               <button type="button" onClick={() => {
                 if (!writing) {
@@ -371,7 +380,7 @@ function Practice({ token, section, lesson }) {
               </button>
             )}
             {!state.connected ? (
-              <p>Connecting…</p>
+              <p>{replacing ? "Ending the previous call and connecting…" : "Connecting…"}</p>
             ) : (
               <>
                 {pilot.mock ? (

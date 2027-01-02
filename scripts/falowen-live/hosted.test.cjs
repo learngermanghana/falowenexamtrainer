@@ -439,3 +439,82 @@ test("owner renewal preserves the old call and lock, and grants exactly four fre
   assert.equal(f.docs.get("falowenLivePilot/german").ownerSeconds20270102, 480);
   assert.throws(() => limits({LIVE_UIDS:"one,two",LIVE_OWNER_ROUND:"owner-20270102"}));
 });
+
+const extended = {
+  LIVE_SEATS: 1, LIVE_UIDS: "one", LIVE_OWNER_ROUND: "owner-20270102",
+  LIVE_CALLS: 4, LIVE_SECONDS: 600, LIVE_MINUTES: 8,
+};
+
+test("replacement closes the old session before the next start and returns unused owner time once", async () => {
+  const order = [];
+  const f = fixture({
+    connect: async () => ({ start: async () => {
+      order.push("start");
+      return { id: "session" + order.length, answer: "answer" };
+    }}),
+    hangup: async id => order.push("end " + id),
+  }, extended);
+  const api = f.instance(), first = start();
+  assert.equal((await api.request("one", first)).remaining, 480000);
+  f.advance(10000);
+  const { replace } = await api.request("one", check());
+  assert.ok(replace && replace !== first.nonce);
+  await assert.rejects(api.request("one", { ...first, replace }), { status:409 });
+  await assert.rejects(api.request("two", { ...start(), replace }), { status:403 });
+  assert.deepEqual(order, ["start"]);
+  const second = { ...start("B1"), replace };
+  assert.equal((await api.request("one", second)).remaining, 470000);
+  assert.deepEqual(order, ["start", "end session1", "start"]);
+  await assert.rejects(api.request("one", { ...start(), replace }), { status:409 });
+  await assert.rejects(api.request("one", { action:"beat", nonce:first.nonce }), { status:410 });
+  await api.request("one", { action:"end", nonce:first.nonce });
+  await api.guard(f.tasks[0].data);
+  assert.equal((await api.request("one", check())).busy, true);
+  f.advance(3500);
+  const end = { action:"end", nonce:second.nonce };
+  await api.request("one", end);
+  await api.request("one", end);
+  const status = await api.request("one", check());
+  assert.equal(status.callsLeft, 2);
+  assert.equal(status.seconds, 466);
+  assert.equal(f.docs.get("falowenLivePilot/german").seconds, 14);
+});
+
+test("unconfirmed hangup blocks a replacement, concurrent retries reserve only once", async () => {
+  let offline = true;
+  const f = fixture({hangup:async () => { if (offline) throw Error("offline"); }}, extended);
+  const api = f.instance();
+  await api.request("one", start());
+  const { replace } = await api.request("one", check());
+  const retry = () => api.request("one", { ...start(), replace });
+  await assert.rejects(retry(), {status:409});
+  assert.equal(f.calls.length, 1);
+  offline = false;
+  const requests = await Promise.allSettled([retry(), retry()]);
+  assert.equal(requests.filter(x=>x.status==="fulfilled").length, 1);
+  assert.equal(f.calls.length, 2);
+});
+
+test("extended owner lease expires at disconnect and paid calls cap at ten minutes", async () => {
+  const f = fixture({}, extended);
+  await f.instance().request("one", start());
+  f.advance(25000);
+  await f.instance().guard(f.tasks[1].data);
+  assert.equal((await f.instance().request("one",check())).seconds,465);
+  const paid = { LIVE_PREPAID:"1", LIVE_SECONDS:600 };
+  assert.throws(() => limits({...paid,LIVE_SECONDS:601}));
+  const wallet = fixture({prepaid:true},paid);
+  const api = wallet.instance();
+  await api.request("one",check());
+  const row = [...wallet.docs.values()].find(x=>x.attempts);
+  row.balance = 600;
+  const a = {...start(),useCredit:true};
+  assert.equal((await api.request("one",a)).remaining,600000);
+  wallet.advance(5000);
+  const status = await api.request("one",check());
+  assert.equal(status.reclaimable,585);
+  const b = {...start(),useCredit:true,replace:status.replace};
+  assert.equal((await api.request("one",b)).remaining,585000);
+  await api.request("one",{action:"end",nonce:b.nonce});
+  assert.equal((await api.request("one",check())).balance,570);
+});

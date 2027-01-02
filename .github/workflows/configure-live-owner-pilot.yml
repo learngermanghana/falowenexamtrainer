@@ -55,7 +55,7 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
         with:
           project_id: '${{ env.PROJECT }}'
-      - name: Configure only the existing signalling function
+      - name: Configure the existing signalling and shutdown functions
         shell: bash
         working-directory: functions
         env:
@@ -94,7 +94,7 @@ jobs:
               "LIVE_UIDS=" + account.uid,
               "LIVE_SEATS=1",
               "LIVE_CALLS=4",
-              "LIVE_SECONDS=120",
+              "LIVE_SECONDS=600",
               "LIVE_MINUTES=8",
               "LIVE_OWNER_ROUND=owner-20270102",
               "LIVE_PREPAID=0",
@@ -106,7 +106,7 @@ jobs:
             process.exitCode = 1;
           });
           NODE
-            echo "Voice is restricted to one verified account and four calls of up to 120 seconds for this round." >> "$GITHUB_STEP_SUMMARY"
+            echo "Voice is restricted to one verified account and up to four calls sharing eight minutes for this round." >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$OPERATION" == disable ]]; then
             printf 'LIVE_ENABLED=0\nLIVE_UIDS=\n' > "$PILOT_ENV"
           else
@@ -114,7 +114,7 @@ jobs:
           fi
           cd ..
           npx --yes firebase-tools@16.0.1 deploy --project "$PROJECT" \
-            --only functions:falowenexamtrainer:falowenLive --non-interactive
+            --only functions:falowenexamtrainer:falowenLiveGuard,functions:falowenexamtrainer:falowenLive --non-interactive
       - name: Verify deployed access gate without opening a call
         shell: bash
         env:
@@ -125,7 +125,7 @@ jobs:
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
           if [[ "$OPERATION" == enable ]]; then
             [[ "$status" == 401 ]]
-            for pair in LIVE_CALLS:4 LIVE_SEATS:1 LIVE_SECONDS:120 LIVE_MINUTES:8 LIVE_OWNER_ROUND:owner-20270102 LIVE_PREPAID:0; do
+            for pair in LIVE_CALLS:4 LIVE_SEATS:1 LIVE_SECONDS:600 LIVE_MINUTES:8 LIVE_OWNER_ROUND:owner-20270102 LIVE_PREPAID:0; do
               value="$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format="value(serviceConfig.environmentVariables.${pair%:*})")"
               [[ "$value" == "${pair#*:}" ]]
             done

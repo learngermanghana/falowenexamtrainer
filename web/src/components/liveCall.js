@@ -34,10 +34,11 @@ export async function requestLive(
         level: lesson.level,
         day: lesson.day,
         chapter: lesson.chapter,
+        replace: action === "start" ? lesson.replace : undefined,
         useCredit: action === "start" && lesson.useCredit === true,
       }),
       keepalive: action === "end",
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(action === "start" && lesson.replace ? 26000 : 12000),
     },
   );
   if (!r.ok)
@@ -175,10 +176,10 @@ export function liveCall({
         () => end("Time is up."),
         Math.max(0, until - performance.now()),
       );
-      const tick = () =>
-        update({
-          seconds: Math.max(0, Math.ceil((until - performance.now()) / 1000)),
-        });
+      const tick = () => {
+        const seconds = Math.max(0, Math.ceil((until - performance.now()) / 1000));
+        update({ seconds, endingSoon: result.remaining > 60000 && seconds <= 60 });
+      };
       tick();
       clock = setInterval(tick, 500);
       beat = setInterval(() => send("beat").catch(fail), 5000);

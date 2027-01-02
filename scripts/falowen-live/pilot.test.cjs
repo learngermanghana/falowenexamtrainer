@@ -216,3 +216,12 @@ test("video offers are rejected before a reservation", async (t) => {
   );
   await f.request("a", start());
 });
+
+test("a local replacement closes only the call shown in the last check", async (t) => {
+  const f = fixture(t);
+  await f.request("a", start());
+  const status = await f.request("a", { ...start(), action:"check" });
+  await f.request("a", { ...start(), replace:status.replace });
+  await assert.rejects(f.request("a", { ...start(), replace:status.replace }), {status:409});
+  assert.deepEqual(f.ended, ["session"]);
+});
