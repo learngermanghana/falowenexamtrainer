@@ -106,13 +106,31 @@ function service({
       return checkout(key, identity.uid, lesson);
     }
     if (action === "check") {
-      const status = await store(key, false, (row) => ({
-        busy: Boolean(row.active || Object.keys(row.cleanup || {}).length),
-        ...(prepaid
-          ? { pack, balance: row.balance || 0 }
-          : { callsLeft: Math.max(0, config.calls - row.attempts.length) }),
-      }));
-      await connect();
+      // A scheduled guard can be delayed. Recover only this learner's expired
+      // session, and never return a nonce or provider handle to the browser.
+      const readStatus = () => store(key, false, (row) => {
+        const active = row.active;
+        const pending = Object.keys(row.cleanup || {});
+        const due = active && Math.min(active.lease, active.deadline) <= now();
+        return {
+          retry: pending[0] || (due ? active.nonce : undefined),
+          busy: Boolean(active || pending.length),
+          ...(prepaid
+            ? { pack, balance: row.balance || 0 }
+            : { callsLeft: Math.max(0, config.calls - row.attempts.length) }),
+        };
+      });
+      let snapshot = await readStatus();
+      if (snapshot.retry) {
+        try {
+          await guard({ key, nonce: snapshot.retry });
+        } catch {
+          // Unconfirmed shutdown must keep the slot reserved.
+        }
+        snapshot = await readStatus();
+      }
+      const { retry, ...status } = snapshot;
+      if (!status.busy && status.callsLeft !== 0) await connect();
       return {
         mock: false,
         title: lesson.title,

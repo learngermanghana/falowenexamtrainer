@@ -380,3 +380,35 @@ test("provider failure restores paid balance, pilot cannot initiate checkout", a
     { status: 403 },
   );
 });
+
+test("checking a disconnected pilot recovers a missed guard without restoring spent calls", async () => {
+  const f = fixture({}, { LIVE_CALLS: 1, LIVE_SECONDS: 30 });
+  const api = f.instance();
+  await api.request("one", start());
+  f.advance(14000);
+  assert.equal((await api.request("one", check())).busy, true);
+  assert.deepEqual(f.closed, []);
+  f.advance(1500);
+  await api.request("two", check());
+  assert.deepEqual(f.closed, []);
+  const status = await api.request("one", check());
+  assert.equal(status.busy, false);
+  assert.equal(status.callsLeft, 0);
+  assert.equal("retry" in status, false);
+  await api.guard(f.tasks[0].data);
+  assert.deepEqual(f.closed, ["session1"]);
+  await assert.rejects(api.request("one", start()), { status: 429 });
+});
+
+test("a failed hangup stays busy and can be retried without opening another call", async () => {
+  let tries = 0;
+  const f = fixture({ hangup: async () => { if (++tries === 1) throw Error("offline"); } });
+  const api = f.instance();
+  await api.request("one", start());
+  f.advance(31000);
+  assert.equal((await api.request("one", check())).busy, true);
+  await assert.rejects(api.request("one", start()), { status: 409 });
+  assert.equal((await api.request("one", check())).busy, false);
+  assert.equal(f.calls.length, 1);
+  assert.equal(tries, 2);
+});

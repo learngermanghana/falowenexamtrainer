@@ -49,14 +49,14 @@ function setup({ fail = false } = {}) {
       };
     }),
   });
-  const finished = jest.fn();
+  const finished = jest.fn(), update = jest.fn();
   const call = liveCall({
     token: "fixture",
-    update: jest.fn(),
+    update,
     finished,
     section: "grammar",
   });
-  return { call, pc, actions, gum, audio, channel, finished };
+  return { call, pc, actions, gum, audio, channel, finished, update };
 }
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
@@ -116,4 +116,23 @@ test("mobile signalling targets only the configured Firebase project", () => {
     liveEndpoint("https://untrusted.invalid", "example-project"),
   ).toThrow();
   expect(() => liveEndpoint("https://falowen.app", "")).toThrow();
+});
+
+test("blocked mobile playback can resume on a tap within the same session", async () => {
+  const { call, pc, actions, update, audio } = setup();
+  const play = jest.fn().mockRejectedValueOnce({ name: "NotAllowedError" }).mockResolvedValue(undefined);
+  global.Audio.prototype.play = play;
+  global.AudioContext.prototype.createAnalyser = () => ({ getFloatTimeDomainData() {} });
+  global.AudioContext.prototype.createMediaStreamSource = () => ({ connect() {} });
+  global.requestAnimationFrame = jest.fn();
+  global.MediaStream = class {};
+  await call.start();
+  pc.ontrack({ track: {} });
+  await jest.advanceTimersByTimeAsync(1);
+  expect(update).toHaveBeenCalledWith({ playbackBlocked: true });
+  await call.playAudio();
+  expect(update).toHaveBeenCalledWith({ playbackBlocked: false });
+  expect(actions).toEqual(["start"]);
+  call.end();
+  expect(audio.stop).toHaveBeenCalledTimes(1);
 });

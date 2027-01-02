@@ -94,6 +94,17 @@ export function liveCall({
   }
   const leave = () => end();
   const fail = () => end("Connection lost. Practice stopped.");
+  async function playAudio() {
+    if (closed || !audio?.srcObject) return;
+    try {
+      await audio.play();
+      if (!closed) update({ playbackBlocked: false });
+    } catch (error) {
+      if (closed) return;
+      if (error.name === "NotAllowedError") update({ playbackBlocked: true });
+      else fail();
+    }
+  }
   function listen(stream) {
     if (closed) return stop(stream);
     const analyser = context.createAnalyser();
@@ -109,7 +120,7 @@ export function liveCall({
     }
     draw();
     audio.srcObject = stream;
-    audio.play().catch(fail);
+    playAudio();
   }
   async function start() {
     window.addEventListener("pagehide", leave);
@@ -212,6 +223,7 @@ export function liveCall({
   }
   return {
     start,
+    playAudio,
     end,
     ask,
     mute(muted) {
