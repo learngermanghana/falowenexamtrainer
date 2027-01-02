@@ -10,14 +10,30 @@ function firestoreStore(db) {
     db.runTransaction(async (tx) => {
       const ref = total.collection("usage").doc(key);
       const row = (await tx.get(ref)).data() || { attempts: [] };
-      const budget = reserving
+      // A single owner can reserve the remaining round, then give back the
+      // unused portion only after confirmed shutdown, including guard retries.
+      const hold = row.active?.ownerHold;
+      let budget = reserving
         ? (await tx.get(total)).data() || { seats: 0, seconds: 0 }
         : null;
       const result = change(row, budget);
+      if (hold && !row.active) {
+        budget ??= (await tx.get(total)).data();
+        const refund = row.ownerRefund;
+        if (!Number.isInteger(refund) || refund < 0 || refund > hold)
+          throw Error("Invalid owner settlement");
+        budget.ownerSeconds20270102 -= refund;
+        budget.seconds -= refund;
+        delete row.ownerRefund;
+      }
       tx.set(ref, row);
       if (budget) tx.set(total, budget);
       return result;
     });
+}
+
+function replacementTag(nonce) {
+  return createHash("sha256").update("replace:" + nonce).digest("hex");
 }
 
 function service({
@@ -114,15 +130,24 @@ function service({
     if (action === "check") {
       // A scheduled guard can be delayed. Recover only this learner's expired
       // session, and never return a nonce or provider handle to the browser.
-      const readStatus = () => store(key, false, (row) => {
+      const readStatus = () => store(key, config.ownerRound, (row, total) => {
         const active = row.active;
         const pending = Object.keys(row.cleanup || {});
         const due = active && Math.min(active.lease, active.deadline) <= now();
         return {
           retry: pending[0] || (due ? active.nonce : undefined),
           busy: Boolean(active || pending.length),
+          ...(active?.id && !pending.length
+            ? { replace: replacementTag(active.nonce) } : {}),
+          ...(config.ownerRound && !active ? {
+            seconds: Math.max(0, Math.min(config.seconds,
+              config.budget - (total.ownerSeconds20270102 || 0))),
+          } : {}),
           ...(prepaid
-            ? { pack, balance: row.balance || 0 }
+            ? { pack, balance: row.balance || 0,
+                reclaimable: active?.held && active.startedAt != null
+                  ? Math.max(0, active.held - Math.max(pack.minimum,
+                    Math.ceil(((active.endedAt ?? now()) - active.startedAt) / 1000))) : 0 }
             : { callsLeft: Math.max(0, config.calls - usedCalls(row)) }),
         };
       });
@@ -155,6 +180,27 @@ function service({
       deny(400);
     if (prepaid && body.useCredit !== true) deny(402);
     const provider = await connect();
+    // Compare with the exact call shown by check. A stale tab or replay must
+    // never hang up a newer session, even if two replacements race.
+    if (body.replace) {
+      const previous = await store(key, !prepaid, (row, total) => {
+        if (row.attempts.includes(nonce) || row.paidAttempts?.includes(nonce) ||
+            Object.keys(row.cleanup || {}).length) deny(409);
+        if (!row.active) return null;
+        if (!row.active.id || replacementTag(row.active.nonce) !== body.replace) deny(409);
+        if (!prepaid && (usedCalls(row) >= config.calls ||
+            (!config.ownerRound && total.seconds + config.seconds > config.budget))) deny(429);
+        if (prepaid && !row.balance && !(row.active.held > pack.minimum)) deny(402);
+        return row.active.nonce;
+      });
+      if (previous) {
+        try {
+          await stop(key, previous);
+        } catch {
+          deny(409);
+        }
+      }
+    }
     const deadline = await store(key, !prepaid, (row, total) => {
       if (
         row.active ||
@@ -173,21 +219,29 @@ function service({
         return deadline;
       }
       const usedSeconds = config.ownerRound ? (total.ownerSeconds20270102 ?? 0) : total.seconds;
+      const duration = config.ownerRound
+        ? Math.min(config.seconds, config.budget - usedSeconds)
+        : config.seconds;
       if (
+        duration <= 0 ||
         (!row.attempts.length && total.seats >= config.seats) ||
         usedCalls(row) >= config.calls ||
-        usedSeconds + config.seconds > config.budget
+        usedSeconds + duration > config.budget
       )
         deny(429);
       if (!row.attempts.length) total.seats++;
       if (config.ownerRound) {
         row.ownerCalls20270102 = usedCalls(row) + 1;
-        total.ownerSeconds20270102 = usedSeconds + config.seconds;
+        total.ownerSeconds20270102 = usedSeconds + duration;
       }
-      total.seconds += config.seconds;
+      total.seconds += duration;
       row.attempts.push(nonce);
-      const deadline = now() + config.seconds * 1000;
+      const deadline = now() + duration * 1000;
       row.active = { nonce, deadline, lease: now() + 15000 };
+      if (config.ownerRound && config.seconds > 120) {
+        row.active.ownerHold = duration;
+        row.active.reservedAt = now();
+      }
       return deadline;
     });
     let result,

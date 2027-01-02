@@ -81,6 +81,10 @@ async function settle(db, data) {
 
 function release(row, now) {
   const a = row.active;
+  if (a?.ownerHold) {
+    const elapsed = Math.ceil(((a.endedAt ?? now) - a.reservedAt) / 1000);
+    row.ownerRefund = Math.max(0, a.ownerHold - Math.max(1, elapsed));
+  }
   if (a?.held) {
     const used =
       a.startedAt == null

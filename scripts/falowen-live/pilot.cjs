@@ -15,6 +15,7 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
     CREATE TABLE IF NOT EXISTS attempts (nonce TEXT PRIMARY KEY);`);
   const get = (learner) =>
     db.prepare("SELECT * FROM quota WHERE learner=?").get(learner);
+  const tag = (nonce) => createHash("sha256").update("replace:" + nonce).digest("hex");
   function reserve(learner, nonce) {
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -120,12 +121,17 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
     }
     if (!config.users.has(identity.uid)) deny(403);
     const lesson = lessonFor(body, await access(identity));
-    if (action === "check")
+    if (action === "check") {
+      const row = get(learner);
       return {
+        busy: Boolean(row?.active),
+        ...(row?.session ? { replace: tag(row.active) } : {}),
+        callsLeft: Math.max(0, config.calls - (row?.calls || 0)),
         mock: provider.mock,
         seconds: config.seconds,
         title: lesson.title,
       };
+    }
     if (action !== "start" || typeof sdp !== "string" || !sdp.startsWith("v=0"))
       deny(400);
     // Reject a stale page if the server switched between mock and real mode.
@@ -135,6 +141,15 @@ function pilot({ path, config, verify, access, provider, now = Date.now }) {
       (section !== undefined && typeof section !== "string")
     )
       deny(400);
+    if (body.replace) {
+      const row = get(learner);
+      if (row?.active) {
+        if (!row.session || tag(row.active) !== body.replace ||
+            db.prepare("SELECT 1 FROM attempts WHERE nonce=?").get(nonce)) deny(409);
+        if (row.calls >= config.calls) deny(429);
+        await stop(row);
+      }
+    }
     const deadline = reserve(learner, nonce);
     const response = await provider.start(sdp, section, lesson);
     const changed = db

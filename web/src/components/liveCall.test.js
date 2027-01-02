@@ -1,7 +1,7 @@
 /** @jest-environment node */
 import { liveCall, liveEndpoint } from "./liveCall";
 
-function setup({ fail = false } = {}) {
+function setup({ fail = false, lesson } = {}) {
   const audio = { enabled: true, stop: jest.fn() };
   const gum = jest.fn(async () => ({
     getTracks: () => [audio],
@@ -52,6 +52,7 @@ function setup({ fail = false } = {}) {
   const finished = jest.fn(), update = jest.fn();
   const call = liveCall({
     token: "fixture",
+    lesson,
     update,
     finished,
     section: "grammar",
@@ -135,4 +136,18 @@ test("blocked mobile playback can resume on a tap within the same session", asyn
   expect(actions).toEqual(["start"]);
   call.end();
   expect(audio.stop).toHaveBeenCalledTimes(1);
+});
+
+test("replacement tag is sent only on start and the final minute is announced", async () => {
+  const { call, update } = setup({ lesson: { replace: "previous" } });
+  await call.start();
+  expect(JSON.parse(fetch.mock.calls[0][1].body).replace).toBe("previous");
+  await jest.advanceTimersByTimeAsync(59000);
+  expect(update).toHaveBeenLastCalledWith({ seconds: 61, endingSoon: false });
+  await jest.advanceTimersByTimeAsync(1000);
+  expect(update).toHaveBeenLastCalledWith({ seconds: 60, endingSoon: true });
+  call.end();
+  for (const [, opts] of fetch.mock.calls.slice(1)) {
+    expect(JSON.parse(opts.body).replace).toBeUndefined();
+  }
 });

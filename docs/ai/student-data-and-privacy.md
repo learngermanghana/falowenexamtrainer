@@ -69,7 +69,9 @@ Run one trusted local host and one OS account per pilot. Private SQLite files in
 
 ### Interrupted calls and phone playback
 
-If a previous call is open, end it in the original tab. After disconnecting, wait for the displayed call limit and select **Check call status**. This checks the signed-in learner’s own session without opening the microphone or starting another call. The server retries overdue shutdowns and keeps access blocked until cleanup succeeds. Checking status never resets the pilot allowance. The private owner round provides four 120-second calls with an eight-minute total. The original 30-second attempt remains in the historical count. Re-enabling this same round does not refill the allowance. Active sessions and pending shutdowns still block a second call.
+When another tab has an open call, choose **Start new call**. This asks for microphone access first. The server checks sign-in and lesson access, matches the previous call to the current learner, and confirms shutdown before it starts the replacement. The old tab will disconnect. Opening **Call** alone does not interrupt a healthy call. If shutdown is still pending, use **Check call status**. A stale tab cannot close a newer call.
+
+A replacement counts as a new call. The private owner round shares eight minutes across up to four attempts. Earlier attempts still count. Longer owner calls reserve the remaining time and return unused whole seconds after shutdown. Neither a status check nor a redeployment resets the allowance. The regular pilot keeps its two-minute cap. When separately enabled, prepaid calls can last up to ten minutes or the remaining balance, whichever is shorter. A warning appears in the final minute of longer calls.
 
 If the browser blocks playback after connecting, select **Tap to hear Study Buddy**. This retries playback in the same session. The timer continues while playback is blocked. Use **End call** if audio remains unavailable.
 
@@ -81,7 +83,7 @@ If the browser blocks playback after connecting, select **Tap to hear Study Budd
 4. Only after explicit spending approval, stop the mock server. In the server shell alone supply OPENAI_API_KEY through a private environment. Run `LIVE_ENABLED=1 LIVE_PROVIDER=openai LIVE_SEATS=1 LIVE_CALLS=1 LIVE_SECONDS=30 LIVE_MINUTES=1 node scripts/falowen-live/server.cjs`. Startup requires the project model lookup to return gpt-live-1.2. Discovery alone cannot prove session permission. On failure return to mock.
 5. Refresh the lesson, reopen Study Buddy, select **Call**, and confirm the 30-second call limit. Select **Start live practice** once, allow the microphone, and say “Ich möchte meinen Termin verschieben.” Interrupt with “Geht es auch am Freitag?” Enter “Why meinen Termin?” in **Question for Study Buddy** and press **Ask Study Buddy**. Select **End call** and verify the microphone indicator clears. Stop both processes. Never leave the real server running unattended.
 
-LIVE_UIDS is comma-separated. The maximum defaults for LIVE_SEATS, LIVE_CALLS per learner, LIVE_SECONDS per call and LIVE_MINUTES overall are 25, 4, 120 and 200. Lower values are supported. Limits are shared across levels within each environment. Do not run paid local and hosted pilots concurrently.
+LIVE_UIDS is comma-separated. The standard pilot limits for LIVE_SEATS, LIVE_CALLS per learner, LIVE_SECONDS per call and LIVE_MINUTES overall are 25, 4, 120 and 200. The private owner round and prepaid mode support LIVE_SECONDS up to 600. Lower values are supported. Limits are shared across levels within each environment. Do not run paid local and hosted pilots concurrently.
 
 ### Study Buddy prepaid voice draft
 
