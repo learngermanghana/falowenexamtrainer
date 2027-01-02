@@ -1,4 +1,4 @@
-const { pack, release } = require("./prepaid.cjs");
+const { pack, release, trialLeft, releasable } = require("./prepaid.cjs");
 const { createHash } = require("node:crypto");
 const { deny, lessonFor } = require("./access.cjs");
 
@@ -145,9 +145,10 @@ function service({
           } : {}),
           ...(prepaid
             ? { pack, balance: row.balance || 0,
-                reclaimable: active?.held && active.startedAt != null
-                  ? Math.max(0, active.held - Math.max(pack.minimum,
-                    Math.ceil(((active.endedAt ?? now()) - active.startedAt) / 1000))) : 0 }
+                ...(config.students ? {
+                  trialSeconds: trialLeft(row) + (active?.trial ? releasable(active, now()) : 0),
+                } : {}),
+                reclaimable: active?.trial ? 0 : releasable(active, now()) }
             : { callsLeft: Math.max(0, config.calls - usedCalls(row)) }),
         };
       });
@@ -178,7 +179,10 @@ function service({
       typeof section !== "string"
     )
       deny(400);
-    if (prepaid && body.useCredit !== true) deny(402);
+    // Never fall back from a stale free request to spending paid seconds.
+    const trial = body.useTrial === true;
+    if (trial && (!prepaid || !config.students || body.useCredit === true)) deny(403);
+    if (prepaid && !trial && body.useCredit !== true) deny(402);
     const provider = await connect();
     // Compare with the exact call shown by check. A stale tab or replay must
     // never hang up a newer session, even if two replacements race.
@@ -190,7 +194,10 @@ function service({
         if (!row.active.id || replacementTag(row.active.nonce) !== body.replace) deny(409);
         if (!prepaid && (usedCalls(row) >= config.calls ||
             (!config.ownerRound && total.seconds + config.seconds > config.budget))) deny(429);
-        if (prepaid && !row.balance && !(row.active.held > pack.minimum)) deny(402);
+        if (prepaid) {
+          const refund = Boolean(row.active.trial) === trial ? releasable(row.active, now()) : 0;
+          if (!(trial ? trialLeft(row) : row.balance) && !refund) deny(402);
+        }
         return row.active.nonce;
       });
       if (previous) {
@@ -209,13 +216,15 @@ function service({
       )
         deny(409);
       if (prepaid) {
-        if (!row.balance) deny(402);
+        const available = trial ? trialLeft(row) : row.balance;
+        if (!available) deny(402);
         if (row.paidAttempts?.includes(nonce)) deny(409);
-        const held = Math.min(config.seconds, row.balance);
-        row.balance -= held;
+        const held = Math.min(config.seconds, available);
+        if (trial) row.trialSeconds = available - held;
+        else row.balance -= held;
         row.paidAttempts = [...(row.paidAttempts || []).slice(-255), nonce];
         const deadline = now() + held * 1000;
-        row.active = { nonce, deadline, lease: now() + 15000, held };
+        row.active = { nonce, deadline, lease: now() + 15000, held, trial };
         return deadline;
       }
       const usedSeconds = config.ownerRound ? (total.ownerSeconds20270102 ?? 0) : total.seconds;

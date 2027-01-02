@@ -35,6 +35,7 @@ export async function requestLive(
         day: lesson.day,
         chapter: lesson.chapter,
         replace: action === "start" ? lesson.replace : undefined,
+        useTrial: action === "start" && lesson.useTrial === true,
         useCredit: action === "start" && lesson.useCredit === true,
       }),
       keepalive: action === "end",
