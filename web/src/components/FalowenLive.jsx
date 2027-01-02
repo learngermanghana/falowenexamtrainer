@@ -160,6 +160,8 @@ function Practice({ token, section, lesson }) {
   const [state, set] = useState(null);
   const [note, say] = useState("");
   const [revision, refresh] = useState(0);
+  const [conflict, setConflict] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
   const [buying, setBuying] = useState(false);
   const mounted = useRef(false);
   const portrait = useRef(),
@@ -170,7 +172,10 @@ function Practice({ token, section, lesson }) {
     mounted.current = true;
     requestLive(token, "check", undefined, undefined, section, lesson)
       .then((x) => {
-        if (current) setPilot(x);
+        if (!current) return;
+        if (typeof x.busy === "boolean") setConflict(false);
+        if (x.callsLeft === 0) setLimitReached(false);
+        setPilot(x);
       })
       .catch(() => {
         if (current) setPilot(null);
@@ -200,9 +205,10 @@ function Practice({ token, section, lesson }) {
     );
   const topic =
     (appointment && topics.get(section)) || pilot.title || "German practice";
-  const { pack, balance, busy } = pilot;
+  const { pack, balance } = pilot;
+  const busy = pilot.busy || conflict;
   const available = pack ? Math.min(balance, pilot.seconds) : pilot.seconds;
-  const canCall = !busy && available > 0 && pilot.callsLeft !== 0;
+  const canCall = !limitReached && !busy && available > 0 && pilot.callsLeft !== 0;
   async function buy() {
     if (buying || !pack) return;
     setBuying(true);
@@ -225,6 +231,7 @@ function Practice({ token, section, lesson }) {
   }
   function start() {
     if (call.current || !canCall || buying) return;
+    say("");
     set({
       line: "Hallo! Hast du eine Grammatikfrage oder möchtest du ein Gespräch üben?",
     });
@@ -238,7 +245,11 @@ function Practice({ token, section, lesson }) {
       finished: (message, shutdown) => {
         call.current = null;
         set(null);
-        say(message);
+        const denied = message === "A call is already open.";
+        setConflict(denied);
+        const exhausted = message === "Pilot allowance used.";
+        setLimitReached(exhausted);
+        say(denied || exhausted ? "" : message);
         if (mounted.current && !pilot.mock) {
           setPilot(undefined);
           Promise.resolve(shutdown).then(() => {
@@ -269,7 +280,12 @@ function Practice({ token, section, lesson }) {
         </div>
       )}
       {busy ? (
-        <p>A call is already open. Check again after it ends.</p>
+        <p role="status">
+          A previous call may still be open. End it in any other tab, then check
+          again. If you disconnected, wait {pilot.seconds} seconds first.
+        </p>
+      ) : limitReached ? (
+        <p role="status">The pilot limit has been reached. You can still type a question.</p>
       ) : pilot.callsLeft === 0 ? (
         <p>Your pilot calls are used up. You can still type a question.</p>
       ) : (
@@ -314,9 +330,15 @@ function Practice({ token, section, lesson }) {
           className="buddy-refresh"
           type="button"
           disabled={buying}
-          onClick={() => refresh((n) => n + 1)}
+          onClick={() => {
+            // Older pilot servers omit busy. A manual recheck lets the
+            // learner retry, but the server always arbitrates the next start.
+            setConflict(false);
+            setPilot(undefined);
+            refresh((n) => n + 1);
+          }}
         >
-          Refresh balance
+          {busy ? "Check call status" : "Refresh balance"}
         </button>
       )}
       <span role="status">{note}</span>
@@ -343,6 +365,11 @@ function Practice({ token, section, lesson }) {
             <TutorPortrait portrait={portrait} />
             <strong>Study Buddy · AI German tutor</strong>
             <p>{topic}</p>
+            {state.playbackBlocked && (
+              <button type="button" onClick={() => call.current?.playAudio()}>
+                Tap to hear Study Buddy
+              </button>
+            )}
             {!state.connected ? (
               <p>Connecting…</p>
             ) : (

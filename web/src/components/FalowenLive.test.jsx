@@ -102,3 +102,22 @@ test("zero minutes shows the prepaid offer without opening the microphone or che
   expect(liveCall).not.toHaveBeenCalled();
   expect(requestLive.mock.calls.map((c) => c[1])).toEqual(["check"]);
 });
+
+test("a rejected start offers a status check, never an automatic new call", async () => {
+  liveCall.mockClear();
+  const access = { seconds: 30, mock: false };
+  requestLive.mockResolvedValueOnce(access).mockResolvedValueOnce(access)
+    .mockResolvedValueOnce({ ...access, busy: false, callsLeft: 0 });
+  liveCall.mockImplementation(({ finished }) => ({
+    start: () => finished("A call is already open.", Promise.resolve()),
+    end: jest.fn(),
+  }));
+  render(<FalowenLive token="test" location={{ pathname: "/campus/course/lesson/A2/21" }} />);
+  fireEvent.click(await screen.findByText("Start live practice"));
+  const check = await screen.findByText("Check call status");
+  expect(screen.queryByText("Start live practice")).toBeNull();
+  fireEvent.click(check);
+  expect(await screen.findByText(/pilot calls are used up/)).toBeInTheDocument();
+  expect(screen.queryByText(/previous call/)).toBeNull();
+  expect(liveCall).toHaveBeenCalledTimes(1);
+});

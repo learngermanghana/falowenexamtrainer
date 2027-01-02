@@ -67,6 +67,12 @@ One Firestore transaction reserves a full call across all levels in falowenLiveP
 
 Run one trusted local host and one OS account per pilot. Private SQLite files in that account's home directory separate mock and openai quotas. They contain hashed user counters, random deduplication keys and temporary session handles for shutdown. Keep the database across restarts. Do not sync it or run independent copies. Each accepted attempt reserves its entire maximum once, including early disconnects or uncertain provider failures. The ledger measures reserved seconds, not provider invoices. The server checks deadlines every 250 ms, expires missing heartbeats after 15 seconds, retries failed hangups and blocks reuse until resolved. Restart sweeps outstanding handles. Host failure or loss of provider connectivity can delay shutdown. This is a supervised local prototype only.
 
+### Interrupted calls and phone playback
+
+If a previous call is open, end it in the original tab. After disconnecting, wait for the displayed call limit and select **Check call status**. This checks the signed-in learner’s own session without opening the microphone or starting another call. The server retries overdue shutdowns and keeps access blocked until cleanup succeeds. Checking status never resets the pilot allowance. The private owner round provides four 120-second calls with an eight-minute total. The original 30-second attempt remains in the historical count. Re-enabling this same round does not refill the allowance. Active sessions and pending shutdowns still block a second call.
+
+If the browser blocks playback after connecting, select **Tap to hear Study Buddy**. This retries playback in the same session. The timer continues while playback is blocked. Use **End call** if audio remains unavailable.
+
 ### Local rehearsal
 
 1. Use Node 24 on the prototype branch. Run `npm --prefix web ci --ignore-scripts` and `npm --prefix functions install --package-lock=false --legacy-peer-deps --ignore-scripts` from the root. The latter avoids modifying the existing out-of-sync lockfile.
