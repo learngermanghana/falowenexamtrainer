@@ -28,8 +28,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event.before == '0afe7e10a54323e7be2a76692542463608966b98' &&
-        startsWith(github.event.head_commit.message, 'Recover owner phone pilot (#4358)')))
+       (github.event.before == 'a353a2d0dc002aff8fafc8aff98f226260875a2f' &&
+        startsWith(github.event.head_commit.message, 'Deploy owner voice update from PR 4359')))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
