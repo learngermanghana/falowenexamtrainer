@@ -1,7 +1,7 @@
 name: Configure the private Falowen Live phone test
 
 on:
-  # One release only. Later pushes, including subsequent workflow edits, do not match.
+  # Read-only verification of one release. Later pushes, including subsequent workflow edits, do not match.
   push:
     branches: [main]
     paths: [".github/workflows/configure-live-owner-pilot.yml"]
@@ -28,8 +28,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event.before == 'a353a2d0dc002aff8fafc8aff98f226260875a2f' &&
-        startsWith(github.event.head_commit.message, 'Deploy owner voice update from PR 4359')))
+       (github.event.before == 'fff2142d36b5e33400a2da36b28aa833d484eebb' &&
+        startsWith(github.event.head_commit.message, 'Verify deployed voice functions after PR 4359')))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -56,10 +56,11 @@ jobs:
         with:
           project_id: '${{ env.PROJECT }}'
       - name: Configure the existing signalling and shutdown functions
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         working-directory: functions
         env:
-          OPERATION: ${{ github.event_name == 'push' && 'enable' || inputs.operation }}
+          OPERATION: ${{ inputs.operation }}
           PILOT_OWNER_EMAIL: ${{ secrets.FALOWEN_LIVE_OWNER_EMAIL }}
         run: |
           set -euo pipefail
@@ -121,6 +122,19 @@ jobs:
           OPERATION: ${{ github.event_name == 'push' && 'enable' || inputs.operation }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            for fn in falowenLive falowenLiveGuard; do
+              state="$(gcloud functions describe "$fn" --gen2 --region "$REGION" --project "$PROJECT" --format='value(state)')"
+              [[ "$state" == ACTIVE ]]
+              updated="$(gcloud functions describe "$fn" --gen2 --region "$REGION" --project "$PROJECT" --format='value(updateTime)')"
+              echo "$fn active, updated $updated"
+              [[ "$(date -d "$updated" +%s)" -ge "$(date -d '2027-01-02T09:35:04Z' +%s)" ]]
+              [[ "$(gcloud functions describe "$fn" --gen2 --region "$REGION" --project "$PROJECT" --format='value(serviceConfig.environmentVariables.LIVE_SECONDS)')" == 600 ]]
+            done
+            endpoint="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLiveGuard"
+            status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$endpoint")"
+            [[ "$status" == 401 || "$status" == 403 ]]
+          fi
           url="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLive"
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
           if [[ "$OPERATION" == enable ]]; then
