@@ -69,7 +69,7 @@ Run one trusted local host and one OS account per pilot. Private SQLite files in
 
 ### Interrupted calls and phone playback
 
-If a previous call is open, end it in the original tab. After disconnecting, wait for the displayed call limit and select **Check call status**. This checks the signed-in learner’s own session without opening the microphone or starting another call. The server retries overdue shutdowns and keeps access blocked until cleanup succeeds. Checking status never resets the pilot allowance. The owner test is configured separately from the standard pilot and may allow only one 30-second call.
+If a previous call is open, end it in the original tab. After disconnecting, wait for the displayed call limit and select **Check call status**. This checks the signed-in learner’s own session without opening the microphone or starting another call. The server retries overdue shutdowns and keeps access blocked until cleanup succeeds. Checking status never resets the pilot allowance. The private owner round provides four 120-second calls with an eight-minute total. The original 30-second attempt remains in the historical count. Re-enabling this same round does not refill the allowance. Active sessions and pending shutdowns still block a second call.
 
 If the browser blocks playback after connecting, select **Tap to hear Study Buddy**. This retries playback in the same session. The timer continues while playback is blocked. Use **End call** if audio remains unavailable.
 

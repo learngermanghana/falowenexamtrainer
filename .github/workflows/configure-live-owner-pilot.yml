@@ -1,10 +1,14 @@
 name: Configure the private Falowen Live phone test
 
 on:
+  # One release only. Later pushes, including subsequent workflow edits, do not match.
+  push:
+    branches: [main]
+    paths: [".github/workflows/configure-live-owner-pilot.yml"]
   workflow_dispatch:
     inputs:
       operation:
-        description: Set up one owner-only call, or return to disabled.
+        description: Enable the owner-only four-call pilot, or return to disabled.
         required: true
         default: disable
         type: choice
@@ -21,7 +25,11 @@ concurrency:
 
 jobs:
   configure:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.before == '0afe7e10a54323e7be2a76692542463608966b98' &&
+        startsWith(github.event.head_commit.message, 'Recover owner phone pilot (#4358)')))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -51,7 +59,7 @@ jobs:
         shell: bash
         working-directory: functions
         env:
-          OPERATION: ${{ inputs.operation }}
+          OPERATION: ${{ github.event_name == 'push' && 'enable' || inputs.operation }}
           PILOT_OWNER_EMAIL: ${{ secrets.FALOWEN_LIVE_OWNER_EMAIL }}
         run: |
           set -euo pipefail
@@ -85,9 +93,11 @@ jobs:
               "LIVE_ENABLED=1",
               "LIVE_UIDS=" + account.uid,
               "LIVE_SEATS=1",
-              "LIVE_CALLS=1",
-              "LIVE_SECONDS=30",
-              "LIVE_MINUTES=1",
+              "LIVE_CALLS=4",
+              "LIVE_SECONDS=120",
+              "LIVE_MINUTES=8",
+              "LIVE_OWNER_ROUND=owner-20270102",
+              "LIVE_PREPAID=0",
               "",
             ].join("\n"), { mode: 0o600 });
             console.log("One active German learner matched the private pilot account.");
@@ -96,7 +106,7 @@ jobs:
             process.exitCode = 1;
           });
           NODE
-            echo "Voice is restricted to one verified account and one 30-second test." >> "$GITHUB_STEP_SUMMARY"
+            echo "Voice is restricted to one verified account and four calls of up to 120 seconds for this round." >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$OPERATION" == disable ]]; then
             printf 'LIVE_ENABLED=0\nLIVE_UIDS=\n' > "$PILOT_ENV"
           else
@@ -108,13 +118,17 @@ jobs:
       - name: Verify deployed access gate without opening a call
         shell: bash
         env:
-          OPERATION: ${{ inputs.operation }}
+          OPERATION: ${{ github.event_name == 'push' && 'enable' || inputs.operation }}
         run: |
           set -euo pipefail
           url="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLive"
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
           if [[ "$OPERATION" == enable ]]; then
             [[ "$status" == 401 ]]
+            for pair in LIVE_CALLS:4 LIVE_SEATS:1 LIVE_SECONDS:120 LIVE_MINUTES:8 LIVE_OWNER_ROUND:owner-20270102 LIVE_PREPAID:0; do
+              value="$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format="value(serviceConfig.environmentVariables.${pair%:*})")"
+              [[ "$value" == "${pair#*:}" ]]
+            done
             expected=1
           else
             [[ "$status" == 404 ]]

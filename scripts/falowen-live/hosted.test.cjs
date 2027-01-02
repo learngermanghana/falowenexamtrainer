@@ -412,3 +412,30 @@ test("a failed hangup stays busy and can be retried without opening another call
   assert.equal(f.calls.length, 1);
   assert.equal(tries, 2);
 });
+
+test("owner renewal preserves the old call and lock, and grants exactly four fresh calls once", async () => {
+  const f = fixture({}, { LIVE_UIDS: "one", LIVE_SEATS: 1, LIVE_CALLS: 1, LIVE_MINUTES: 1, LIVE_SECONDS: 30 });
+  const first = start();
+  await f.instance().request("one", first);
+  const config = limits({ LIVE_UIDS: "one", LIVE_SEATS: 1, LIVE_CALLS: 4, LIVE_SECONDS: 120, LIVE_MINUTES: 8, LIVE_OWNER_ROUND: "owner-20270102" });
+  const owner = () => service({
+    store: firestoreStore(f.db), config, verify: async uid => ({ uid }),
+    access: async () => ({ mode: "full", levels }), now: () => 2000,
+    connect: async () => ({start: async () => ({ id: "test", answer: "answer" })}),
+    schedule: async () => {}, hangup: async () => {},
+  });
+  await assert.rejects(owner().request("two", check()), {status:403});
+  await assert.rejects(owner().request("one", start()), {status:409});
+  await f.instance().request("one", { action:"end", nonce:first.nonce });
+  await assert.rejects(owner().request("one", first), {status:409});
+  for (let left=4; left>0; left--) {
+    assert.equal((await owner().request("one", check())).callsLeft, left);
+    const attempt = start();
+    assert.equal((await owner().request("one", attempt)).remaining, 120000);
+    await owner().request("one", { action:"end", nonce:attempt.nonce });
+  }
+  await assert.rejects(owner().request("one", start()), {status:429});
+  assert.equal(f.docs.get("falowenLivePilot/german").seconds, 510);
+  assert.equal(f.docs.get("falowenLivePilot/german").ownerSeconds20270102, 480);
+  assert.throws(() => limits({LIVE_UIDS:"one,two",LIVE_OWNER_ROUND:"owner-20270102"}));
+});

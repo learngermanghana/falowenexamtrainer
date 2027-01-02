@@ -15,7 +15,11 @@ function limits(env) {
   );
   const seats = bounded("SEATS", 25);
   if (users.size > seats) throw Error("Too many pilot learners");
+  const ownerRound = env.LIVE_OWNER_ROUND === "owner-20270102";
+  if (ownerRound && (users.size !== 1 || seats !== 1 || env.LIVE_PREPAID === "1"))
+    throw Error("Owner round requires a single private pilot seat");
   return {
+    ownerRound,
     users,
     seats,
     calls: bounded("CALLS", 4),
