@@ -134,3 +134,23 @@ test("a busy learner can start a replacement without first closing another tab",
   expect(liveCall.mock.calls[0][0].lesson.replace).toBe("old-tag");
   expect(start).toHaveBeenCalledTimes(1);
 });
+
+test("shutdown clears automatically and restart requires a tap", async () => {
+  liveCall.mockClear();
+  const ready = { seconds: 30, busy: false, callsLeft: 2 };
+  requestLive.mockResolvedValueOnce(ready)
+    .mockResolvedValueOnce({ ...ready, busy: true })
+    .mockResolvedValue(ready);
+  liveCall.mockImplementation(({ finished }) => ({
+    start: () => finished("Call ended.", Promise.resolve()),
+    end: jest.fn(),
+  }));
+  render(<FalowenLive token="test" location={{ pathname: "/campus/course/lesson/A2/21" }} />);
+  fireEvent.click(await screen.findByText("Start live practice"));
+  expect(await screen.findByText(/Finishing your last call/)).toBeInTheDocument();
+  const restart = await screen.findByText("Start new call", {}, { timeout: 3500 });
+  expect(liveCall).toHaveBeenCalledTimes(1);
+  fireEvent.click(restart);
+  expect(liveCall).toHaveBeenCalledTimes(2);
+  await screen.findByText("Start new call");
+});

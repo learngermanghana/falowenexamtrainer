@@ -518,3 +518,18 @@ test("extended owner lease expires at disconnect and paid calls cap at ten minut
   await api.request("one",{action:"end",nonce:b.nonce});
   assert.equal((await api.request("one",check())).balance,570);
 });
+
+test("student mode bypasses private seats but keeps lesson and budget checks", async () => {
+  const env = { LIVE_AUDIENCE: "students", LIVE_UIDS: "", LIVE_SEATS: 1, LIVE_MINUTES: 6 };
+  const api = fixture({ access: async () => ({ mode: "full", levels: ["A1"] }) }, env).instance();
+  await assert.rejects(api.request("", start()), { status: 401 });
+  await assert.rejects(api.request("student", start("C2")), { status: 403 });
+  const first = start();
+  await api.request("student", first);
+  await api.request("second", start());
+  await api.request("student", { action: "end", nonce: first.nonce });
+  assert.equal((await api.request("student", check())).busy, false);
+  await api.request("student", start());
+  await assert.rejects(api.request("third", start()), { status: 429 });
+  assert.throws(() => limits({ ...env, LIVE_PREPAID: "1" }));
+});
