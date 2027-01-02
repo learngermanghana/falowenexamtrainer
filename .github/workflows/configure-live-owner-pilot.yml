@@ -1,4 +1,4 @@
-name: Configure the private Falowen Live phone test
+name: Configure Falowen Live access
 
 on:
   # Read-only verification of one release. Later pushes, including subsequent workflow edits, do not match.
@@ -8,13 +8,14 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Enable the owner-only four-call pilot, or return to disabled.
+        description: Choose students for all entitled learners, enable for owner only, or disable.
         required: true
         default: disable
         type: choice
         options:
           - disable
           - enable
+          - students
 
 permissions:
   contents: read
@@ -72,11 +73,15 @@ jobs:
             gcloud functions describe "$1" --gen2 --region "$REGION" --project "$PROJECT" --format='value(state)'
           }
           [[ "$(check_state falowenLive)" == ACTIVE ]]
-          if [[ "$OPERATION" == enable ]]; then
+          if [[ "$OPERATION" == enable || "$OPERATION" == students ]]; then
             [[ "$(check_state falowenLiveGuard)" == ACTIVE ]]
             endpoint="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLiveGuard"
             status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$endpoint")"
             [[ "$status" == 401 || "$status" == 403 ]]
+            if [[ "$OPERATION" == students ]]; then
+              printf '%s\n' LIVE_ENABLED=1 LIVE_AUDIENCE=students LIVE_UIDS= LIVE_OWNER_ROUND= LIVE_PREPAID=1 LIVE_SECONDS=600 > "$PILOT_ENV"
+              echo "Eligible German learners use their own purchased minutes. Paystack checkout is enabled." >> "$GITHUB_STEP_SUMMARY"
+            else
             node <<'NODE'
           const fs = require("node:fs");
           const admin = require("firebase-admin");
@@ -92,6 +97,7 @@ jobs:
             if (access?.mode !== "full") throw Error("confirmed full-course entitlement required");
             fs.writeFileSync(process.env.PILOT_ENV, [
               "LIVE_ENABLED=1",
+              "LIVE_AUDIENCE=private",
               "LIVE_UIDS=" + account.uid,
               "LIVE_SEATS=1",
               "LIVE_CALLS=4",
@@ -108,6 +114,7 @@ jobs:
           });
           NODE
             echo "Voice is restricted to one verified account and up to four calls sharing eight minutes for this round." >> "$GITHUB_STEP_SUMMARY"
+            fi
           elif [[ "$OPERATION" == disable ]]; then
             printf 'LIVE_ENABLED=0\nLIVE_UIDS=\n' > "$PILOT_ENV"
           else
@@ -137,7 +144,14 @@ jobs:
           fi
           url="https://${REGION}-${PROJECT}.cloudfunctions.net/falowenLive"
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
-          if [[ "$OPERATION" == enable ]]; then
+          if [[ "$OPERATION" == students ]]; then
+            [[ "$status" == 401 ]]
+            for pair in LIVE_AUDIENCE:students LIVE_SECONDS:600 LIVE_PREPAID:1; do
+              value="$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format="value(serviceConfig.environmentVariables.${pair%:*})")"
+              [[ "$value" == "${pair#*:}" ]]
+            done
+            expected=1
+          elif [[ "$OPERATION" == enable ]]; then
             [[ "$status" == 401 ]]
             for pair in LIVE_CALLS:4 LIVE_SEATS:1 LIVE_SECONDS:600 LIVE_MINUTES:8 LIVE_OWNER_ROUND:owner-20270102 LIVE_PREPAID:0; do
               value="$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format="value(serviceConfig.environmentVariables.${pair%:*})")"

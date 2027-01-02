@@ -110,7 +110,7 @@ function service({
       await stop(key, nonce);
       return {};
     }
-    if (!config.users.has(identity.uid)) deny(403);
+    if (!(config.students && prepaid) && !config.users.has(identity.uid)) deny(403);
     if (action === "beat") {
       await store(key, false, (row) => {
         const a = row.active;
@@ -137,7 +137,7 @@ function service({
         return {
           retry: pending[0] || (due ? active.nonce : undefined),
           busy: Boolean(active || pending.length),
-          ...(active?.id && !pending.length
+          ...(active?.id && !due && !pending.length
             ? { replace: replacementTag(active.nonce) } : {}),
           ...(config.ownerRound && !active ? {
             seconds: Math.max(0, Math.min(config.seconds,

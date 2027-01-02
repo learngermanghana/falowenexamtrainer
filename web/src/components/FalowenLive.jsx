@@ -169,6 +169,8 @@ function Practice({ token, section, lesson }) {
   const [conflict, setConflict] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
   const [buying, setBuying] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const retries = useRef(0);
   const mounted = useRef(false);
   const portrait = useRef(),
     call = useRef(),
@@ -192,6 +194,15 @@ function Practice({ token, section, lesson }) {
       call.current?.end();
     };
   }, [token, revision]);
+  // Poll only while shutdown is pending. Never initiate a call from a timer.
+  useEffect(() => {
+    if (!pilot?.busy || pilot.replace || retries.current >= 10) return;
+    const timer = setTimeout(() => {
+      retries.current++;
+      refresh((n) => n + 1);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [pilot]);
   const [writing, setWriting] = useState(false);
   const open = !!state;
   useEffect(() => {
@@ -214,8 +225,9 @@ function Practice({ token, section, lesson }) {
   const { pack, balance } = pilot;
   const busy = pilot.busy || conflict;
   const replacing = busy && Boolean(pilot.replace);
+  const remainingBalance = pack ? balance + (pilot.reclaimable || 0) : 0;
   const available = pack
-    ? Math.min(balance + (pilot.reclaimable || 0), pilot.seconds)
+    ? Math.min(remainingBalance, pilot.seconds)
     : pilot.seconds;
   const canCall = !limitReached && (!busy || replacing) && available > 0 && pilot.callsLeft !== 0;
   async function buy() {
@@ -254,6 +266,8 @@ function Practice({ token, section, lesson }) {
       finished: (message, shutdown) => {
         call.current = null;
         set(null);
+        setEnded(true);
+        retries.current = 0;
         const denied = message === "A call is already open.";
         setConflict(denied);
         const exhausted = message === "Pilot allowance used.";
@@ -261,7 +275,7 @@ function Practice({ token, section, lesson }) {
         say(denied || exhausted ? "" : message);
         if (mounted.current && !pilot.mock) {
           setPilot(undefined);
-          Promise.resolve(shutdown).then(() => {
+          Promise.resolve(shutdown).catch(() => {}).then(() => {
             if (mounted.current) refresh((n) => n + 1);
           });
         }
@@ -282,14 +296,14 @@ function Practice({ token, section, lesson }) {
       </div>
       {pack && (
         <div className="buddy-balance">
-          <span>Voice balance</span>
+          <span>Voice time remaining</span>
           <strong>
-            {Math.floor(balance / 60)} min {balance % 60} sec
+            {Math.floor(remainingBalance / 60)} min {remainingBalance % 60} sec
           </strong>
         </div>
       )}
       {busy && !replacing ? (
-        <p role="status">The last call is still closing. Check its status before starting again.</p>
+        <p role="status">Finishing your last call…</p>
       ) : limitReached || (!available && !pack) ? (
         <p role="status">The pilot limit has been reached. You can still type a question.</p>
       ) : pilot.callsLeft === 0 ? (
@@ -310,7 +324,7 @@ function Practice({ token, section, lesson }) {
               </p>
             )}
             <button type="button" disabled={buying} onClick={start}>
-              {replacing ? "Start new call" : "Start live practice"}
+              {replacing || ended ? "Start new call" : "Start live practice"}
             </button>
           </>
         )
@@ -360,7 +374,7 @@ function Practice({ token, section, lesson }) {
           >
             <div>
               FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
-              {state.seconds ?? "…"} s
+              {state.seconds ?? "…"} s left in this call
             </div>
             {state.endingSoon && <p role="status">One minute or less remaining.</p>}
             {workbookEnabled() && state.connected && section === "schreiben" && (
