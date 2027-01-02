@@ -97,6 +97,8 @@ test("zero minutes shows the prepaid offer without opening the microphone or che
       location={{ pathname: "/campus/course/lesson/A1/1" }}
     />,
   );
+  expect(await screen.findByText("Voice time remaining")).toBeInTheDocument();
+  expect(screen.getByText("0 min 0 sec")).toBeInTheDocument();
   expect(await screen.findByText(/Buy 60 minutes · GH₵60/)).toBeInTheDocument();
   expect(screen.queryByText("Start live practice")).toBeNull();
   expect(liveCall).not.toHaveBeenCalled();

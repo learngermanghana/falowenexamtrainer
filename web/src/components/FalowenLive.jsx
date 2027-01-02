@@ -225,8 +225,9 @@ function Practice({ token, section, lesson }) {
   const { pack, balance } = pilot;
   const busy = pilot.busy || conflict;
   const replacing = busy && Boolean(pilot.replace);
+  const remainingBalance = pack ? balance + (pilot.reclaimable || 0) : 0;
   const available = pack
-    ? Math.min(balance + (pilot.reclaimable || 0), pilot.seconds)
+    ? Math.min(remainingBalance, pilot.seconds)
     : pilot.seconds;
   const canCall = !limitReached && (!busy || replacing) && available > 0 && pilot.callsLeft !== 0;
   async function buy() {
@@ -295,9 +296,9 @@ function Practice({ token, section, lesson }) {
       </div>
       {pack && (
         <div className="buddy-balance">
-          <span>Voice balance</span>
+          <span>Voice time remaining</span>
           <strong>
-            {Math.floor(balance / 60)} min {balance % 60} sec
+            {Math.floor(remainingBalance / 60)} min {remainingBalance % 60} sec
           </strong>
         </div>
       )}
@@ -373,7 +374,7 @@ function Practice({ token, section, lesson }) {
           >
             <div>
               FALOWEN LIVE · {lesson.level} · Day {lesson.day} ·{" "}
-              {state.seconds ?? "…"} s
+              {state.seconds ?? "…"} s left in this call
             </div>
             {state.endingSoon && <p role="status">One minute or less remaining.</p>}
             {workbookEnabled() && state.connected && section === "schreiben" && (

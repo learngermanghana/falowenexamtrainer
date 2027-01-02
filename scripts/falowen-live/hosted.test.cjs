@@ -276,11 +276,11 @@ const {
   settle,
   pack,
 } = require("../../functions/functionz/live/prepaid.cjs");
-async function purchase(f) {
+async function purchase(f, uid = "one") {
   let event;
   const key = require("node:crypto")
     .createHash("sha256")
-    .update("one")
+    .update(uid)
     .digest("hex");
   await checkout(
     f.db,
@@ -519,17 +519,24 @@ test("extended owner lease expires at disconnect and paid calls cap at ten minut
   assert.equal((await api.request("one",check())).balance,570);
 });
 
-test("student mode bypasses private seats but keeps lesson and budget checks", async () => {
-  const env = { LIVE_AUDIENCE: "students", LIVE_UIDS: "", LIVE_SEATS: 1, LIVE_MINUTES: 6 };
-  const api = fixture({ access: async () => ({ mode: "full", levels: ["A1"] }) }, env).instance();
-  await assert.rejects(api.request("", start()), { status: 401 });
-  await assert.rejects(api.request("student", start("C2")), { status: 403 });
-  const first = start();
-  await api.request("student", first);
-  await api.request("second", start());
-  await api.request("student", { action: "end", nonce: first.nonce });
-  assert.equal((await api.request("student", check())).busy, false);
-  await api.request("student", start());
-  await assert.rejects(api.request("third", start()), { status: 429 });
-  assert.throws(() => limits({ ...env, LIVE_PREPAID: "1" }));
+test("student wallets ignore pilot caps and settle independently across restarts", async () => {
+  const env = { LIVE_AUDIENCE: "students", LIVE_UIDS: "", LIVE_PREPAID: "1",
+    LIVE_SEATS: 1, LIVE_CALLS: 1, LIVE_MINUTES: 1, LIVE_SECONDS: 600 };
+  const f = fixture({ prepaid: true, access: async () => ({ mode: "full", levels: ["A1"] }) }, env);
+  const api = f.instance();
+  const call = () => ({ ...start(), useCredit: true });
+  await assert.rejects(api.request("", call()), { status: 401 });
+  await assert.rejects(api.request("first", start("C2")), { status: 403 });
+  await settle(f.db, await purchase(f, "first"));
+  await assert.rejects(api.request("second", call()), { status: 402 });
+  await settle(f.db, await purchase(f, "second"));
+  for (const uid of ["first", "second", "first", "first", "first", "first"]) {
+    const request = call();
+    await api.request(uid, request);
+    f.advance(1000);
+    await api.request(uid, { action: "end", nonce: request.nonce });
+  }
+  assert.equal((await api.request("first", check())).balance, 3525);
+  assert.equal((await api.request("second", check())).balance, 3585);
+  assert.throws(() => limits({ ...env, LIVE_PREPAID: "0" }));
 });

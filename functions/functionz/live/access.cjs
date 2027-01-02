@@ -19,8 +19,8 @@ function limits(env) {
   if (ownerRound && (users.size !== 1 || seats !== 1 || env.LIVE_PREPAID === "1"))
     throw Error("Owner round requires a single private pilot seat");
   const students = env.LIVE_AUDIENCE === "students";
-  if (students && (ownerRound || env.LIVE_PREPAID === "1" || users.size))
-    throw Error("Student access requires a separate non-prepaid configuration");
+  if (students && (ownerRound || env.LIVE_PREPAID !== "1" || users.size))
+    throw Error("Student access requires prepaid mode without a private list");
   const extended = ownerRound || env.LIVE_PREPAID === "1";
   return {
     students,

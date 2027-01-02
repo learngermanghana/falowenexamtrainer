@@ -110,7 +110,7 @@ function service({
       await stop(key, nonce);
       return {};
     }
-    if (!config.students && !config.users.has(identity.uid)) deny(403);
+    if (!(config.students && prepaid) && !config.users.has(identity.uid)) deny(403);
     if (action === "beat") {
       await store(key, false, (row) => {
         const a = row.active;
@@ -224,7 +224,7 @@ function service({
         : config.seconds;
       if (
         duration <= 0 ||
-        (!config.students && !row.attempts.length && total.seats >= config.seats) ||
+        (!row.attempts.length && total.seats >= config.seats) ||
         usedCalls(row) >= config.calls ||
         usedSeconds + duration > config.budget
       )

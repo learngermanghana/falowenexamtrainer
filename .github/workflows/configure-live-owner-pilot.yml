@@ -79,8 +79,8 @@ jobs:
             status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"data":{}}' "$endpoint")"
             [[ "$status" == 401 || "$status" == 403 ]]
             if [[ "$OPERATION" == students ]]; then
-              printf '%s\n' LIVE_ENABLED=1 LIVE_AUDIENCE=students LIVE_UIDS= LIVE_OWNER_ROUND= LIVE_PREPAID=0 LIVE_CALLS=4 LIVE_SECONDS=120 LIVE_MINUTES=8 > "$PILOT_ENV"
-              echo "All eligible German learners share the existing eight-minute budget." >> "$GITHUB_STEP_SUMMARY"
+              printf '%s\n' LIVE_ENABLED=1 LIVE_AUDIENCE=students LIVE_UIDS= LIVE_OWNER_ROUND= LIVE_PREPAID=1 LIVE_SECONDS=600 > "$PILOT_ENV"
+              echo "Eligible German learners use their own purchased minutes. Paystack checkout is enabled." >> "$GITHUB_STEP_SUMMARY"
             else
             node <<'NODE'
           const fs = require("node:fs");
@@ -146,7 +146,7 @@ jobs:
           status="$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"action":"check"}' "$url")"
           if [[ "$OPERATION" == students ]]; then
             [[ "$status" == 401 ]]
-            for pair in LIVE_AUDIENCE:students LIVE_SECONDS:120 LIVE_CALLS:4 LIVE_MINUTES:8 LIVE_PREPAID:0; do
+            for pair in LIVE_AUDIENCE:students LIVE_SECONDS:600 LIVE_PREPAID:1; do
               value="$(gcloud functions describe falowenLive --gen2 --region "$REGION" --project "$PROJECT" --format="value(serviceConfig.environmentVariables.${pair%:*})")"
               [[ "$value" == "${pair#*:}" ]]
             done
